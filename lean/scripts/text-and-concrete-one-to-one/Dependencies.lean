@@ -13,8 +13,11 @@
   自動生成の補助（`._proof_1`・`.match_1` など）の本体が使うものも、それを生んだ宣言が使うものに数える。
   存在から一つを選ぶ `Classical.choose`・`Exists.choose`（と `choose_spec`）の述語の引数は数えない（`bodyConstants`）。
   使わない束縛の値（`have _h := 補題; …` の `補題`）も数えない（`bodyConstants`）。
+別の `.lake/text-and-concrete-one-to-one/external.tsv` には、同じ数え方で Ising2D の宣言の本体が直接使う
+Ising2D の外の定数を `USES  <宣言>  <定数>` の行で書く。迂回の検査は、具体版から補助宣言をたどって読む。
 -/
 import Ising2D
+import Lean.Meta.Tactic.Delta
 open Lean
 
 def userName (n : Name) : Name := (privateToUserName? n).getD n
@@ -141,8 +144,298 @@ def leadingBold (doc : String) : String :=
     | _ => ""
   else ""
 
+/-- 型の β・let・略記を正規化し、対象の数または行列の型を識別する。
+型変数や展開できない式は未判定のままにする。 -/
+partial def bypassTypeTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
+  match e with
+  | .mdata _ body =>
+    if fuel == 0 then return "UNRESOLVED"
+    return ← bypassTypeTag body (fuel - 1)
+  | .letE _ _ value body _ =>
+    if fuel == 0 then return "UNRESOLVED"
+    return ← bypassTypeTag (body.instantiate1 value) (fuel - 1)
+  | .forallE _ _ body _ =>
+    if fuel == 0 || body.hasLooseBVar 0 then return "UNRESOLVED"
+    match body with
+    | .forallE _ _ element _ =>
+      if element.hasLooseBVar 0 then return "UNRESOLVED"
+      let tag ← bypassTypeTag element (fuel - 1)
+      if tag == "Complex" then return "MatrixComplex"
+      if tag == "Real" then return "MatrixReal"
+      if tag == "UNRESOLVED" then return "UNRESOLVED"
+      return "Other"
+    | _ =>
+      let tag ← bypassTypeTag body (fuel - 1)
+      if ["Complex", "Real", "Int"].contains tag then return "Other"
+      return "UNRESOLVED"
+  | _ => pure ()
+  let reduced := e.headBeta
+  if reduced != e then
+    if fuel == 0 then return "UNRESOLVED"
+    return ← bypassTypeTag reduced (fuel - 1)
+  let head := e.getAppFn
+  if !head.isConst then return "UNRESOLVED"
+  let name := head.constName!
+  if name == ``Int then return "Int"
+  if name == ``Real then return "Real"
+  if name == ``Complex then return "Complex"
+  if name == ``Matrix then
+    let args := e.getAppArgs
+    if args.size != 3 then return "UNRESOLVED"
+    let coefficient ← bypassTypeTag args[2]! fuel
+    if coefficient == "Real" then return "MatrixReal"
+    if coefficient == "Complex" then return "MatrixComplex"
+    if coefficient == "UNRESOLVED" then return "UNRESOLVED"
+    return "Other"
+  match (← getEnv).find? name with
+  | some (.inductInfo _) => return "Other"
+  | some (.defnInfo _) =>
+    if fuel == 0 then return "UNRESOLVED"
+    if let some unfolded ← Lean.Meta.delta? e (fun n => n == name) then
+      return ← bypassTypeTag unfolded (fuel - 1)
+    return "UNRESOLVED"
+  | _ => return "UNRESOLVED"
+
+#eval show CoreM Unit from do
+  let real := mkConst ``Real
+  let complex := mkConst ``Complex
+  let matrix := mkApp3 (mkConst ``Matrix) (mkApp (mkConst ``Fin) (mkNatLit 2))
+    (mkApp (mkConst ``Fin) (mkNatLit 2)) complex
+  let matrixAlias := mkApp (mkConst ``Ising2D.TensorPow) (mkNatLit 2)
+  let betaComplex := mkApp (.lam `T (mkSort .zero) (.bvar 0) .default) complex
+  let letComplex := Expr.letE `T (mkSort .zero) complex (.bvar 0) false
+  let functionType ← mkArrow complex complex
+  let matrixFunctionType ← mkArrow (mkApp (mkConst ``Fin) (mkNatLit 2))
+    (← mkArrow (mkApp (mkConst ``Fin) (mkNatLit 2)) complex)
+  let matrixRealFunctionType ← mkArrow (mkApp (mkConst ``Fin) (mkNatLit 2))
+    (← mkArrow (mkApp (mkConst ``Fin) (mkNatLit 2)) real)
+  let unknownFunctionType ← mkArrow complex (.bvar 0)
+  let unknownMatrixFunctionType ← mkArrow complex (← mkArrow complex (.bvar 0))
+  for (e, expected) in #[(real, "Real"), (complex, "Complex"), (matrix, "MatrixComplex"),
+      (matrixAlias, "MatrixComplex"), (betaComplex, "Complex"), (letComplex, "Complex"),
+      (functionType, "Other"), (matrixFunctionType, "MatrixComplex"),
+      (matrixRealFunctionType, "MatrixReal"), (unknownFunctionType, "UNRESOLVED"),
+      (unknownMatrixFunctionType, "UNRESOLVED"), (mkConst ``Nat, "Other"),
+      (Expr.bvar 0, "UNRESOLVED")] do
+    let actual ← bypassTypeTag e
+    unless actual == expected do
+      throwError "型ガードの負テスト: {expected} と判定すべき式を {actual} と判定した"
+  unless (← bypassTypeTag complex 0) == "Complex" do
+    throwError "型ガードの負テスト: 展開回数の上限で既知の複素数型を見失った"
+  unless (← bypassTypeTag (.bvar 0) 0) == "UNRESOLVED" do
+    throwError "型ガードの負テスト: 型変数を確定した型と誤認した"
+
+/-- 汎用宣言の最初の型引数そのもの、またはその型の行列か。 -/
+def bypassSourceTypeShape (e : Expr) (sourceType : Option Nat) : String := Id.run do
+  let some index := sourceType | return "UNRESOLVED_TYPE"
+  if e == .bvar index then return "PARAM"
+  if e.isAppOf ``Matrix && e.getAppArgs.size == 3 && e.getAppArgs[2]! == .bvar index then
+    return "MATRIX_PARAM"
+  match e with
+  | .forallE _ _ (.forallE _ _ element _) _ =>
+    if element == .bvar (index + 2) then return "MATRIX_PARAM"
+  | _ => pure ()
+  return "UNRESOLVED_TYPE"
+
+/-- 補題の最大の適用から型引数を読む。部分適用を重ねて記録しない。 -/
+partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat)))
+    (e : Expr) (sourceType : Option Nat) (allowType : Bool) :
+    StateT (Std.HashSet (Expr × Option Nat) × Std.HashSet (Name × String)) CoreM Unit := do
+  if (← get).1.contains (e, sourceType) then return
+  modify fun (seen, found) => (seen.insert (e, sourceType), found)
+  let reduced := e.headBeta
+  if reduced != e then
+    typedExternalUsesAux guards reduced sourceType allowType
+    return
+  match e with
+  | .const name _ =>
+    if let some guard := guards[name]? then
+      let tag := if guard.isNone then "-" else "UNRESOLVED_BARE"
+      modify fun (seen, found) => (seen, found.insert (name, tag))
+  | .app f a =>
+    if let .lam _ _ b _ := f then
+      typedExternalUsesAux guards (b.instantiate1 a) sourceType allowType
+      return
+    if e.isAppOfArity ``letFun 4 then
+      if let .lam _ _ b _ := e.appArg! then
+        typedExternalUsesAux guards (b.instantiate1 (e.getAppArgs[2]!)) sourceType allowType
+        return
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if fn.isConst then
+      let name := fn.constName!
+      if let some guard := guards[name]? then
+        let tag ← match guard with
+          | none => pure "-"
+          | some indices =>
+            if indices.any (· ≥ args.size) then pure "UNRESOLVED_PARTIAL"
+            else do
+              let mut tags : Array String := #[]
+              for index in indices do
+                let classified ← bypassTypeTag args[index]!
+                let classified := if classified == "UNRESOLVED" then
+                    bypassSourceTypeShape args[index]! sourceType else classified
+                tags := tags.push classified
+              pure (if tags.contains "UNRESOLVED" || tags.contains "UNRESOLVED_TYPE" then "UNRESOLVED_TYPE" else
+                String.intercalate "," tags.toList)
+        modify fun (seen, found) => (seen, found.insert (name, tag))
+      if choicePredicateFns.contains name && args.size ≥ 2 then
+        for i in [0:args.size] do
+          if i != 1 then typedExternalUsesAux guards args[i]! sourceType allowType
+        return
+    if !fn.isConst then typedExternalUsesAux guards fn sourceType allowType
+    for arg in args do typedExternalUsesAux guards arg sourceType allowType
+  | .letE _ t v b _ =>
+    if b.hasLooseBVar 0 then
+      typedExternalUsesAux guards t sourceType allowType
+      typedExternalUsesAux guards v sourceType allowType
+    typedExternalUsesAux guards b (sourceType.map (· + 1)) allowType
+  | .lam _ t b _ =>
+    typedExternalUsesAux guards t sourceType allowType
+    let next := if sourceType.isNone && allowType && t.isSort then some 0 else sourceType.map (· + 1)
+    typedExternalUsesAux guards b next allowType
+  | .forallE _ t b _ =>
+    typedExternalUsesAux guards t sourceType allowType
+    typedExternalUsesAux guards b (sourceType.map (· + 1)) allowType
+  | .mdata _ b | .proj _ _ b => typedExternalUsesAux guards b sourceType allowType
+  | _ => pure ()
+
+def typedExternalUses (guards : Std.HashMap Name (Option (Array Nat))) (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
+  let allowType := match e with
+    | .lam _ t _ _ => t.isSort
+    | _ => false
+  return (← (typedExternalUsesAux guards e none allowType).run ({}, {})).2.2
+
+#eval show CoreM Unit from do
+  let guards : Std.HashMap Name (Option (Array Nat)) :=
+    ({} : Std.HashMap Name (Option (Array Nat))).insert ``mul_assoc (some #[0])
+  let applied := mkApp
+    (.lam `T (mkSort .zero) (mkApp (mkConst ``mul_assoc) (.bvar 0)) .default)
+    (mkConst ``Complex)
+  let found ← typedExternalUses guards applied
+  unless found.contains (``mul_assoc, "Complex") &&
+      !found.contains (``mul_assoc, "UNRESOLVED_TYPE") do
+    throwError "型引数を適用した無名関数を未判定として扱った"
+  let further ← typedExternalUses guards (mkApp applied (mkNatLit 0))
+  unless further.contains (``mul_assoc, "Complex") &&
+      !further.contains (``mul_assoc, "UNRESOLVED_TYPE") do
+    throwError "追加の引数を適用した無名関数の型引数を失った"
+
+/-- 行列二項定理へ至る経路で、呼出し側の最初の型引数を渡したかを記録する。
+判定できない引数は具体型に推測せず UNKNOWN として残す。 -/
+def matrixTypeFlowTargets : List Name :=
+  [``Ising2D.matrix_exp_product, ``Ising2D.matrix_exp_partial_sum_add_eq_sum_triangle,
+    ``Ising2D.matrix_add_pow_of_mul_comm]
+
+partial def matrixTypeFlowAux (e : Expr) (sourceType : Option Nat) (allowType : Bool) :
+    StateT (Std.HashSet (Expr × Option Nat) × Std.HashSet (Name × String)) CoreM Unit := do
+  if (← get).1.contains (e, sourceType) then return
+  modify fun (seen, found) => (seen.insert (e, sourceType), found)
+  let reduced := e.headBeta
+  if reduced != e then
+    matrixTypeFlowAux reduced sourceType allowType
+    return
+  match e with
+  | .app f a =>
+    if let .lam _ _ body _ := f then
+      matrixTypeFlowAux (body.instantiate1 a) sourceType allowType
+      return
+    if e.isAppOfArity ``letFun 4 then
+      if let .lam _ _ body _ := e.appArg! then
+        matrixTypeFlowAux (body.instantiate1 (e.getAppArgs[2]!)) sourceType allowType
+        return
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if fn.isConst && matrixTypeFlowTargets.contains fn.constName! then
+      let tag ← if args.isEmpty then pure "UNKNOWN" else do
+        let direct ← bypassTypeTag args[0]!
+        if direct == "Real" || direct == "Complex" then pure direct
+        else
+          match args[0]!, sourceType with
+          | .bvar i, some j => pure (if i == j then "SAME" else "UNKNOWN")
+          | _, _ => pure "UNKNOWN"
+      modify fun (seen, found) => (seen, found.insert (fn.constName!, tag))
+    if fn.isConst then
+      for i in [0:args.size] do
+        if !choicePredicateFns.contains fn.constName! || i != 1 then
+          matrixTypeFlowAux args[i]! sourceType allowType
+    else
+      matrixTypeFlowAux f sourceType allowType
+      matrixTypeFlowAux a sourceType allowType
+  | .lam _ t body _ =>
+    matrixTypeFlowAux t sourceType allowType
+    let next := if sourceType.isNone && allowType && t.isSort then some 0 else sourceType.map (· + 1)
+    matrixTypeFlowAux body next allowType
+  | .forallE _ t body _ =>
+    matrixTypeFlowAux t sourceType allowType
+    matrixTypeFlowAux body (sourceType.map (· + 1)) allowType
+  | .letE _ t value body _ =>
+    if body.hasLooseBVar 0 then
+      matrixTypeFlowAux t sourceType allowType
+      matrixTypeFlowAux value sourceType allowType
+    matrixTypeFlowAux body (sourceType.map (· + 1)) allowType
+  | .mdata _ body | .proj _ _ body => matrixTypeFlowAux body sourceType allowType
+  | _ => pure ()
+
+def matrixTypeFlow (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
+  let allowType := match e with
+    | .lam _ t _ _ => t.isSort
+    | _ => false
+  return (← (matrixTypeFlowAux e none allowType).run ({}, {})).2.2
+
+#eval show CoreM Unit from do
+  let target := ``Ising2D.matrix_add_pow_of_mul_comm
+  let direct ← matrixTypeFlow (mkApp (mkConst target) (mkConst ``Complex))
+  unless direct.contains (target, "Complex") do
+    throwError "型特殊化の負テスト: 複素数への直接適用を失った"
+  let complete ← matrixTypeFlow (mkApp2 (mkConst target) (mkConst ``Real) (mkNatLit 0))
+  unless complete.contains (target, "Real") && !complete.contains (target, "UNKNOWN") do
+    throwError "型特殊化の負テスト: 部分適用の走査で既知の実数型を未判定にした"
+  let generic ← matrixTypeFlow (.lam `K (mkSort .zero) (mkApp (mkConst target) (.bvar 0)) .default)
+  unless generic.contains (target, "SAME") do
+    throwError "型特殊化の負テスト: 汎用型引数の伝播を失った"
+  let applied := mkApp
+    (.lam `K (mkSort .zero) (mkApp (mkConst target) (.bvar 0)) .default)
+    (mkConst ``Complex)
+  let reduced ← matrixTypeFlow applied
+  unless reduced.contains (target, "Complex") && !reduced.contains (target, "UNKNOWN") do
+    throwError "型特殊化の負テスト: 適用済みの型引数を追えない"
+  let further ← matrixTypeFlow (mkApp applied (mkNatLit 0))
+  unless further.contains (target, "Complex") && !further.contains (target, "UNKNOWN") do
+    throwError "型特殊化の負テスト: 追加の引数を適用したときに型引数を失った"
+  unless bypassSourceTypeShape (.bvar 0) (some 0) == "PARAM" do
+    throwError "型特殊化の負テスト: 汎用スカラー型を識別できない"
+  let matrixArg := mkApp3 (mkConst ``Matrix) (mkConst ``Nat) (mkConst ``Nat) (.bvar 0)
+  unless bypassSourceTypeShape matrixArg (some 0) == "MATRIX_PARAM" do
+    throwError "型特殊化の負テスト: 汎用行列型を識別できない"
+  let matrixFunction := .forallE `i (mkConst ``Nat)
+    (.forallE `j (mkConst ``Nat) (.bvar 2) .default) .default
+  unless bypassSourceTypeShape matrixFunction (some 0) == "MATRIX_PARAM" do
+    throwError "型特殊化の負テスト: 二引数関数に展開された行列型を失った"
+  unless bypassSourceTypeShape (.bvar 1) (some 0) == "UNRESOLVED_TYPE" do
+    throwError "型特殊化の負テスト: 別の型変数を具体型と誤認した"
+
 #eval show CoreM Unit from do
   let env ← getEnv
+  let mut guards : Std.HashMap Name (Option (Array Nat)) := {}
+  let guardLines ← IO.FS.lines "scripts/no-mathlib-bypass/proved-claim-mathlib-lemmas.tsv"
+  for raw in guardLines do
+    let line := raw.trimAscii.toString
+    if line.isEmpty || line.startsWith "#" then continue
+    match line.splitOn "\t" with
+    | [_label, lemmaName, guard] =>
+      let mut indices : Array Nat := #[]
+      if guard != "-" then
+        for part in guard.splitOn "," do
+          let some index := (part.splitOn ":").head!.toNat?
+            | throwError "不正な型ガード: {line}"
+          indices := indices.push index
+      let positions := if guard == "-" then none else some indices
+      let name := lemmaName.toName
+      if let some old := guards[name]? then
+        unless old == positions do throwError "同じ補題の型引数の位置が一致しない: {lemmaName}"
+      guards := guards.insert name positions
+    | _ => throwError "不正な対応表の行: {line}"
   let moduleNames := env.header.moduleNames
   let isingModules : Array Bool := moduleNames.map isIsingModule
   let countedModules : Array Bool := moduleNames.map countedModule
@@ -152,6 +445,8 @@ def leadingBold (doc : String) : String :=
     | none => false
   -- 親の宣言ごとに、証明が使う宣言を集める。
   let mut uses : Std.HashMap Name (Std.HashSet Name) := {}
+  let mut externalUses : Std.HashMap Name (Std.HashSet (Name × String)) := {}
+  let mut typeFlow : Std.HashMap Name (Std.HashSet (Name × String)) := {}
   let mut roots : Std.HashSet Name := {}
   for (n, ci) in env.constants.toList do
     unless inIsing n do continue
@@ -162,12 +457,24 @@ def leadingBold (doc : String) : String :=
     -- 定義を開いて使う定理が使うものに数えるため、定義の分も書き出す（たどるかは compare.ts が決める）。
     let some v := ci.value? (allowOpaque := true) | continue
     let mut s := uses.getD r {}
+    let mut ext := externalUses.getD r {}
+    let mut flow := typeFlow.getD r {}
     for d in bodyConstants v do
       if inIsing d then
         let dr := rootDecl env d
         if dr != r && inIsing dr then s := s.insert dr
+      else
+        if !guards.contains d then ext := ext.insert (d, "-")
+    for tagged in (← typedExternalUses guards v).toList do
+      ext := ext.insert tagged
+    for tagged in (← matrixTypeFlow v).toList do
+      flow := flow.insert tagged
     uses := uses.insert r s
+    externalUses := externalUses.insert r ext
+    typeFlow := typeFlow.insert r flow
   let out ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/lean.tsv") .write
+  let externalOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/external.tsv") .write
+  let typeFlowOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/type-flow.tsv") .write
   for r in roots.toList do
     let some ridx := env.getModuleIdxFor? r | continue
     let m := moduleNames[ridx.toNat]!
@@ -181,3 +488,7 @@ def leadingBold (doc : String) : String :=
     out.putStrLn s!"DECL\t{u}\t{m}\t{kind}\t{if concrete then 1 else 0}\t{bold}"
     for d in (uses.getD r {}).toList do
       out.putStrLn s!"USES\t{u}\t{userName d}"
+    for (d, tag) in (externalUses.getD r {}).toList do
+      externalOut.putStrLn s!"USES\t{u}\t{d}\t{tag}"
+    for (d, tag) in (typeFlow.getD r {}).toList do
+      typeFlowOut.putStrLn s!"FLOW\t{u}\t{userName d}\t{tag}"
