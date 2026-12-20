@@ -29,6 +29,14 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
 
 namespace Ising2D
 
+/-- 位相因子を原始単位根の整数べきへ移す、必要十分版への橋。 -/
+theorem expPhase_eq_zpow (M : ℕ) (k : ℤ) :
+    expPhase M k = (Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (M : ℂ))) ^ (-k) := by
+  rw [← Complex.exp_int_mul, expPhase]
+  congr 1
+  push_cast
+  ring
+
 /-- 原文の位相因子の底 `exp(2π√-1/M)`（`expPhase M k = zetaM M ^ (-k)`）。 -/
 noncomputable def zetaM (M : ℕ) : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (M : ℂ))
 
