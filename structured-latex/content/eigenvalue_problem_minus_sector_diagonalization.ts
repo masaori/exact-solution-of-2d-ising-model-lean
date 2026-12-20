@@ -15563,7 +15563,7 @@ w
     kind: "claim",
     title: { tex: String.raw`\hat{n}_\mu \text{ の同時固有空間分解（各空間は 1 次元）}` },
     labels: ["hat_joint_eigenspace_decomposition"],
-    lean: ["Ising2D.HatFermiSetup.hat_joint_eigenspace_decomposition", "Ising2D.HatFermiSetup.Qproj_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.HatFermiSetup.Qproj_mul_self", "Ising2D.HatFermiSetup.Qproj_sq_step1", "Ising2D.HatFermiSetup.sum_Qproj", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.HatFermiSetup.commute_nOp_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.HatFermiSetup.trace_Qproj", "Ising2D.HatFermiSetup.finrank_range_Qproj"],
+    lean: ["Ising2D.HatFermiSetup.hat_joint_eigenspace_decomposition", "Ising2D.HatFermiSetup.Qproj_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.HatFermiSetup.Qproj_mul_self", "Ising2D.HatFermiSetup.Qproj_sq_step1", "Ising2D.HatFermiSetup.sum_Qproj", "Ising2D.HatFermiSetup.nOp_mul_Qproj_scalar_step3", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.HatFermiSetup.commute_nOp_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.HatFermiSetup.trace_Qproj", "Ising2D.HatFermiSetup.finrank_range_Qproj"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),

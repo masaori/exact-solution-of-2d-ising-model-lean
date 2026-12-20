@@ -135,21 +135,25 @@ theorem nOp_sub_half_mul_Qproj (i : HatIdx M) (T : Finset (HatIdx M)) :
     (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M)) * F.Qproj T
       = (((if i ∈ T then (1 : ℝ) else 0) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by
   rw [sub_mul_matrix, smul_mul_matrix_tensorPow, identity_matrix_mul_tensorPow]
+  have hjoint : F.nOp i * F.Qproj T = epsC T i • F.Qproj T := by
+    match M, F, i, T with
+    | 0, F, _, _ => exact absurd F.hM (by omega)
+    | 1, F, _, _ => exact absurd F.hM (by omega)
+    | r + 2, F, i, T =>
+      obtain ⟨j, rfl⟩ := hatIdxOfFin_surjective i
+      exact nOp_mul_Qproj_scalar_step3 F j T
   by_cases hi : i ∈ T
-  · rw [F.nOp_mul_Qproj_of_mem hi]
+  · rw [hjoint, epsC_of_mem hi]
     simp only [if_pos hi]
     calc
-      F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
-          = (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by
-              rw [one_smul_tensorPow]
-      _ = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
+          = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
       _ = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
-  · rw [F.nOp_mul_Qproj_of_not_mem hi]
+  · rw [hjoint, epsC_of_notMem hi]
     simp only [if_neg hi]
     calc
-      (0 : TensorPow M) - (1 / 2 : ℂ) • F.Qproj T
-          = (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by rw [zero_smul]
-      _ = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
+          = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
       _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
 
 /-- 本文 Step 1 の左の和: `X̂Q̂_ε = ĝ(ε)Q̂_ε`。 -/
@@ -181,21 +185,30 @@ theorem Qproj_mul_nOp_sub_half (i : HatIdx M) (T : Finset (HatIdx M)) :
     F.Qproj T * (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M))
       = (((if i ∈ T then (1 : ℝ) else 0) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by
   rw [mul_sub_matrix, mul_smul_matrix_tensorPow, mul_identity_matrix_tensorPow]
+  have hjoint : F.Qproj T * F.nOp i = epsC T i • F.Qproj T := by
+    have hcomm : F.Qproj T * F.nOp i = F.nOp i * F.Qproj T := by
+      by_cases hi : i ∈ T
+      · rw [F.Qproj_mul_nOp_of_mem hi, F.nOp_mul_Qproj_of_mem hi]
+      · rw [F.Qproj_mul_nOp_of_not_mem hi, F.nOp_mul_Qproj_of_not_mem hi]
+    rw [hcomm]
+    match M, F, i, T with
+    | 0, F, _, _ => exact absurd F.hM (by omega)
+    | 1, F, _, _ => exact absurd F.hM (by omega)
+    | r + 2, F, i, T =>
+      obtain ⟨j, rfl⟩ := hatIdxOfFin_surjective i
+      exact nOp_mul_Qproj_scalar_step3 F j T
   by_cases hi : i ∈ T
-  · rw [F.Qproj_mul_nOp_of_mem hi]
+  · rw [hjoint, epsC_of_mem hi]
     simp only [if_pos hi]
     calc
-      F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
-          = (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by
-              rw [one_smul_tensorPow]
-      _ = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
+          = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
       _ = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
-  · rw [F.Qproj_mul_nOp_of_not_mem hi]
+  · rw [hjoint, epsC_of_notMem hi]
     simp only [if_neg hi]
     calc
-      (0 : TensorPow M) - (1 / 2 : ℂ) • F.Qproj T
-          = (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by rw [zero_smul]
-      _ = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
+          = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
       _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
 
 /-- 本文 Step 1 の右の和: `Q̂_εX̂ = ĝ(ε)Q̂_ε`。 -/
