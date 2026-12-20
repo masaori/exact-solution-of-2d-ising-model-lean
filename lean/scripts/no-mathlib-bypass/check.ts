@@ -46,11 +46,15 @@ for (const raw of readFileSync(noEquivalentPath, "utf8").split("\n")) {
 }
 
 const proved = new Set<string>();
+const textConcrete = new Set<string>();
 for (const file of readdirSync(contentDir).filter((f) => f.endsWith(".ts")).sort()) {
   const mod = await import(resolve(join(contentDir, file)));
   for (const value of Object.values(mod)) {
     if (!Array.isArray(value)) continue;
     for (const block of value) {
+      if (block && Array.isArray(block.lean)) {
+        for (const declaration of block.lean) textConcrete.add(declaration);
+      }
       if (!block || !["claim", "theorem"].includes(block.kind) ||
           !Array.isArray(block.labels) || !Array.isArray(block.proof) || !block.proof.length) continue;
       for (const label of block.labels) proved.add(label);
@@ -62,6 +66,7 @@ for (const label of assessed) {
 }
 const unassessed = [...proved].filter((label) => !assessed.has(label)).sort();
 for (const label of unassessed) console.error(`UNASSESSED\t${label}`);
+if (!textConcrete.size) throw new Error("本文の対応欄に具体版の宣言が無い");
 
 const decls = new Map<string, boolean>();
 const uses: Array<[string, string]> = [];
@@ -78,6 +83,9 @@ for (const line of readFileSync(declarationsPath, "utf8").split("\n")) {
   }
 }
 if (![...decls.values()].some(Boolean)) throw new Error("具体版の宣言が書き出されていない");
+for (const declaration of textConcrete) {
+  if (!decls.get(declaration)) throw new Error(`本文の対応欄が具体版の宣言を指さない: ${declaration}`);
+}
 
 const reverse = new Map<string, Set<string>>();
 const edges = new Set(uses.map(([source, target]) => `${source}\t${target}`));
@@ -137,7 +145,7 @@ function pathToConcrete(direct: string): string[] | null {
   const next = new Map<string, string | null>([[direct, null]]);
   for (let i = 0; i < queue.length; i++) {
     const current = queue[i];
-    if (decls.get(current)) {
+    if (textConcrete.has(current)) {
       const path = [current];
       while (next.get(path.at(-1)!) !== null) {
         const following = next.get(path.at(-1)!);
@@ -166,7 +174,7 @@ function pathToConcreteSpecialization(direct: string, desired: "Real" | "Complex
     const key = `${current}\t${fixed}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    if (fixed && decls.get(current)) return [...path].reverse();
+    if (fixed && textConcrete.has(current)) return [...path].reverse();
     for (const [parent, tag] of typedReverse.get(current) ?? []) {
       if (!fixed && (tag === "UNKNOWN" || (tag !== "SAME" && tag !== desired))) continue;
       queue.push({ current: parent, fixed: fixed || tag === desired, path: [...path, parent] });
@@ -183,7 +191,7 @@ function unknownPathToConcrete(direct: string): string[] | null {
     const current = path.at(-1)!;
     if (seen.has(current)) continue;
     seen.add(current);
-    if (decls.get(current)) return [...path].reverse();
+    if (textConcrete.has(current)) return [...path].reverse();
     for (const parent of reverse.get(current) ?? []) {
       const tags = (typedReverse.get(current) ?? [])
         .filter(([source]) => source === parent).map(([, tag]) => tag);
