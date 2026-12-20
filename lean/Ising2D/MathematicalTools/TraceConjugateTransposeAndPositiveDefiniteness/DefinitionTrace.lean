@@ -290,6 +290,8 @@ theorem idempotent_mulVec_of_eq_mulVec (Q : Matrix n n ℂ) (hQQ : Q * Q = Q) (x
     _ = Q * x := by rw [hQQ]                                -- 準備の `QQ = Q`
     _ = v := hv.symm                                        -- `v_j = Qx_j`
 
+variable [Nonempty n]
+
 /-- **人手 Step 2 の基底 `v_1, …, v_n`**: `im Q` の基底 `v_1, …, v_r`（`r := dim_ℂ im Q`）と `ker Q` の基底
 `v_{r+1}, …, v_n`（`s := dim_ℂ ker Q` 個）をつないだ族。各部分空間の基底は `def_dimension` の `matDim_spec` が与えるもの
 （人手の「基底を取る」）、つなぐのは `Fin.append`。人手の添字 `1, …, n` は Lean では `Fin (r + s)` で、行列 `Q` の添字の型 `n`
