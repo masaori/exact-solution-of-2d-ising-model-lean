@@ -253,11 +253,23 @@ function validSymbolOrigin(c: TextBlock, { tex, lean }: SymbolOrigin): boolean {
     (fieldStarts.get(c) ?? []).some((d) => d.typeUses.includes(lean));
 }
 
-/** 主張の「記号 は 参照」の並びだけを、記号の出どころの引用とする。 */
-function hasLocalSymbolCitation(node: unknown, from: string, tex: string): boolean {
-  if (Array.isArray(node)) return node.some((x) => hasLocalSymbolCitation(x, from, tex));
-  if (node === null || typeof node !== "object") return false;
+/** 同じ引用元を根拠にも引いていれば、記号の出どころだけの引用として扱わない。 */
+function countRefOccurrences(node: unknown, from: string): number {
+  if (typeof node === "string")
+    return [...node.matchAll(/\\blkref\{([^}]+)\}/g)].filter((m) => m[1] === from).length;
+  if (Array.isArray(node)) return node.reduce((n, x) => n + countRefOccurrences(x, from), 0);
+  if (node === null || typeof node !== "object") return 0;
   const o = node as Record<string, unknown>;
+  return (o.type === "ref" && o.target === from ? 1 : 0) +
+    Object.values(o).reduce((n, v) => n + countRefOccurrences(v, from), 0);
+}
+
+/** 主張の「記号 は 参照」の並びに当たる引用の数。 */
+function countLocalSymbolCitations(node: unknown, from: string, tex: string): number {
+  if (Array.isArray(node)) return node.reduce((n, x) => n + countLocalSymbolCitations(x, from, tex), 0);
+  if (node === null || typeof node !== "object") return 0;
+  const o = node as Record<string, unknown>;
+  let count = 0;
   if (o.type === "paragraph" && Array.isArray(o.children)) {
     const children = o.children as Array<Record<string, unknown>>;
     for (let i = 2; i < children.length; i++) {
@@ -267,10 +279,10 @@ function hasLocalSymbolCitation(node: unknown, from: string, tex: string): boole
       if (citation?.type === "ref" && citation.target === from &&
           connector?.type === "text" && typeof connector.value === "string" &&
           /^\s*は\s*$/.test(connector.value) &&
-          symbol?.type === "math" && symbol.tex === tex) return true;
+          symbol?.type === "math" && symbol.tex === tex) count++;
     }
   }
-  return Object.values(o).some((v) => hasLocalSymbolCitation(v, from, tex));
+  return count + Object.values(o).reduce((n, v) => n + countLocalSymbolCitations(v, from, tex), 0);
 }
 
 function validSymbolUse(b: TextBlock, use: SymbolUse, starts: Decl[]): boolean {
@@ -278,12 +290,15 @@ function validSymbolUse(b: TextBlock, use: SymbolUse, starts: Decl[]): boolean {
   return !!c && b.statementCites.has(use.from) && !b.proofCites.has(use.from) &&
     c.symbolOrigins.some((origin) => origin.tex === use.tex && origin.lean === use.lean &&
       validSymbolOrigin(c, origin)) &&
-    hasLocalSymbolCitation(b.statement, use.from, use.tex) &&
+    countLocalSymbolCitations(b.statement, use.from, use.tex) > 0 &&
     !!starts[0]?.typeUses.includes(use.lean);
 }
 
 function hasSymbolOriginInType(b: TextBlock, c: TextBlock, starts: Decl[]): boolean {
-  return b.symbolUses.some((use) => c.labels.includes(use.from) && validSymbolUse(b, use, starts));
+  const uses = b.symbolUses.filter((use) => c.labels.includes(use.from) && validSymbolUse(b, use, starts));
+  return uses.length > 0 && c.labels.every((label) =>
+    countRefOccurrences(b.statement, label) === uses.filter((use) => use.from === label)
+      .reduce((n, use) => n + countLocalSymbolCitations(b.statement, label, use.tex), 0));
 }
 
 const fieldRows: string[] = [];

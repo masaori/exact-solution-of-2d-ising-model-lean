@@ -46,6 +46,13 @@ try {
         { type: "math", tex: "\\pi" }, { type: "text", value: " は本文では定義せずに用いる。" },
       ] }],
       symbolOrigins: [{ tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.originMain"] },
+    { id: "origin_two", kind: "theorem", labels: ["two_symbol_origin_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "math", tex: "\\cos" },
+        { type: "text", value: " は本文では定義せずに用いる。" },
+      ] }], symbolOrigins: [
+        { tex: "\\pi", lean: "Real.pi" }, { tex: "\\cos", lean: "Real.cos" },
+      ], lean: ["Ising2D.originTwoMain"] },
     { id: "unrelated", kind: "theorem", labels: ["unrelated_label"], statement: [{ type: "math", tex: "\\pi" }],
       symbolOrigins: [{ tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.unrelatedMain"] },
     { id: "wrong", kind: "theorem", labels: ["wrong_origin_label"], statement: [{ type: "paragraph", children: [
@@ -116,6 +123,31 @@ try {
         { type: "math", tex: "\\pi^2" }, { type: "text", value: " は " },
         { type: "ref", target: "symbol_origin_label" },
       ] }], symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.aaMain"] },
+    // 同じ引用元を記号の出どころと数学的根拠の両方に使う場合、型の記号だけでは後者を満たせない。
+    { id: "ab", kind: "claim", labels: ["block_ab_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は " },
+        { type: "ref", target: "symbol_origin_label" },
+        { type: "text", value: "。余弦の値は " }, { type: "ref", target: "symbol_origin_label" },
+      ] }], symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.abMain"] },
+    { id: "ac", kind: "claim", labels: ["block_ac_label"],
+      statement: [
+        { type: "paragraph", children: [
+          { type: "math", tex: "\\pi" }, { type: "text", value: " は " },
+          { type: "ref", target: "symbol_origin_label" },
+        ] },
+        { type: "displayMath", tex: "x=y\\quad(\\because\\ \\blkref{symbol_origin_label})" },
+      ], symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.acMain"] },
+    { id: "ad", kind: "claim", labels: ["block_ad_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は " },
+        { type: "ref", target: "two_symbol_origin_label" },
+        { type: "math", tex: "\\cos" }, { type: "text", value: " は " },
+        { type: "ref", target: "two_symbol_origin_label" },
+      ] }], symbolUses: [
+        { from: "two_symbol_origin_label", tex: "\\pi", lean: "Real.pi" },
+        { from: "two_symbol_origin_label", tex: "\\cos", lean: "Real.cos" },
+      ], lean: ["Ising2D.adMain"] },
   ];
   writeFileSync(join(content, "blocks.ts"), `export default ${JSON.stringify(blocks)};\n`);
   const lawBlocks = [{ id: "law", kind: "claim", labels: ["block_law_label"], statement: [], lean: ["Ising2D.lawMain"] }];
@@ -147,6 +179,8 @@ try {
     ["DECL", "Ising2D.lawMain", "Ising2D.M", "theorem", "1", ""],
     ["TYPE", "Ising2D.qMain", "Real.pi"],
     ["TYPE", "Ising2D.originMain", "Real.pi"],
+    ["TYPE", "Ising2D.originTwoMain", "Real.pi"],
+    ["TYPE", "Ising2D.originTwoMain", "Real.cos"],
     ["TYPE", "Ising2D.unrelatedMain", "Real.pi"],
     ["TYPE", "Ising2D.wrongMain", "Real.pi"],
     ["TYPE", "Ising2D.previousMain", "Real.pi"],
@@ -160,7 +194,12 @@ try {
     ["TYPE", "Ising2D.yMain", "Real.pi"],
     ["TYPE", "Ising2D.zMain", "Real.pi"],
     ["TYPE", "Ising2D.aaMain", "Real.pi"],
+    ["TYPE", "Ising2D.abMain", "Real.pi"],
+    ["TYPE", "Ising2D.acMain", "Real.pi"],
+    ["TYPE", "Ising2D.adMain", "Real.pi"],
+    ["TYPE", "Ising2D.adMain", "Real.cos"],
     ["DECL", "Ising2D.originMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.originTwoMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.unrelatedMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.wrongMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.previousMain", "Ising2D.M", "theorem", "1", ""],
@@ -176,6 +215,9 @@ try {
     ["DECL", "Ising2D.yMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.zMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.aaMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.abMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.acMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.adMain", "Ising2D.M", "theorem", "1", ""],
     ["USES", "Ising2D.pMain", "Ising2D.lawMain"],
     ["USES", "Ising2D.kMain", "Ising2D.kHelperDef"],
     ["USES", "Ising2D.kHelperDef", "Ising2D.lMain"],
@@ -230,6 +272,8 @@ try {
     "CITED_ONLY_IN_TEXT\tblock_y_label\tsymbol_origin_label",
     "CITED_ONLY_IN_TEXT\tblock_z_label\tsymbol_origin_label",
     "CITED_ONLY_IN_TEXT\tblock_aa_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_ab_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_ac_label\tsymbol_origin_label",
     "SYMBOL_USE_INVALID\tblock_y_label\tsymbol_origin_label\t\\pi\tReal.pi",
     "SYMBOL_USE_INVALID\tblock_z_label\tsymbol_origin_label\t\\pi\tReal.pi",
     "SYMBOL_USE_INVALID\tblock_aa_label\tsymbol_origin_label\t\\pi\tReal.pi",
@@ -239,6 +283,7 @@ try {
     "CITED_ONLY_IN_TEXT\tblock_f_label\tblock_g_label",
     "USED_ONLY_IN_LEAN\tblock_f_label\tblock_h_label",
     "CITED_ONLY_IN_TEXT\tblock_q_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_ad_label\ttwo_symbol_origin_label",
   ];
   const lines = new Set(out.split("\n"));
   const missing = expected.filter((e) => !lines.has(e));
