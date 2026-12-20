@@ -132,10 +132,10 @@ namespace HatFermiSetup
 variable {M : ℕ} (F : HatFermiSetup M)
 
 /-- 本文 `def_hat_fermi` の `ψ̂_μ^†`（具体版 `Ising2D.hatPsiDag`）。 -/
-noncomputable def psiDag (μ : ℤ) : TensorPow M := hatPsiDag F.P.const M μ
+noncomputable def psiDag (μ : ℤ) : TensorPow M := hatPsiDag F.P.const M F.hM μ
 
 /-- 本文 `def_hat_fermi` の `ψ̂_μ`（具体版 `Ising2D.hatPsi`）。 -/
-noncomputable def psi (μ : ℤ) : TensorPow M := hatPsi F.P.const M μ
+noncomputable def psi (μ : ℤ) : TensorPow M := hatPsi F.P.const M F.hM μ
 
 /-- `[ψ̂_μ^†, ψ̂_ν^†]_+ = O`（`μ, ν ∈ 𝓜̂`）。本文 `anticommutator_of_hat_psi` の第 1 式。 -/
 theorem hcc (μ ν : ℤ) (hμ : IntegerMomentumIndex M μ) (hν : IntegerMomentumIndex M ν) :

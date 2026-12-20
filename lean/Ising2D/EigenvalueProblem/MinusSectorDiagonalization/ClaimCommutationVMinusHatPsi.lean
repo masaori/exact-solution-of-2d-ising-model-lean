@@ -81,7 +81,7 @@ noncomputable def hatDmat (P : IsingParam) (M : ℕ) (μ : ℤ) : Matrix (Fin 2)
 /-- 本文の準備 4 の `P̂_μ⁻¹ P̂_μ = I₂`。 -/
 theorem hatPmat_inv_mul_hatPmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
     {μ : ℤ} (hμ : IntegerMomentumIndex M μ) :
-    (hatPmat P.const M μ)⁻¹ * hatPmat P.const M μ = 1 := by
+    (hatPmat P.const M hM μ)⁻¹ * hatPmat P.const M hM μ = 1 := by
   by_cases hzero : μ = (M : ℤ)
   · subst μ
     rw [hatPmat_zero_mode, zeroModeSignedP_inv M hM]
@@ -91,7 +91,7 @@ theorem hatPmat_inv_mul_hatPmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
       · exact hμ.1
       · have hle := hμ.2
         omega
-    rw [hatPmat_of_nonzero P.const M hnonzero]
+    rw [hatPmat_of_nonzero P.const M hM hnonzero]
     have hgamma := gamma2_thetaInteger_ne_zero P M hM μ hnonzero
     have hM_int : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
     have hdiag := diagonalization_P_D_general_theta P hM_int
@@ -108,11 +108,11 @@ theorem hatPmat_inv_mul_hatPmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
 theorem AMat_eq_hatPmat_hatDmat_mul_inv (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
     {μ : ℤ} (hμ : IntegerMomentumIndex M μ) :
     AMat P.const (thetaInteger M μ) =
-      (hatPmat P.const M μ * hatDmat P M μ) * (hatPmat P.const M μ)⁻¹ := by
+      (hatPmat P.const M hM μ * hatDmat P M μ) * (hatPmat P.const M hM μ)⁻¹ := by
   by_cases hzero : μ = (M : ℤ)
   · subst μ
     rw [hatDmat, hatEpsilon_zero_mode]
-    have hD : zeroModeSignedD P =
+    have hD : zeroModeSignedD P M hM =
         !![((Real.exp (zeroModeEnergy P) : ℝ) : ℂ), 0;
            0, ((Real.exp (-zeroModeEnergy P) : ℝ) : ℂ)] := rfl
     rw [← hD]
@@ -122,7 +122,7 @@ theorem AMat_eq_hatPmat_hatDmat_mul_inv (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
       · exact hμ.1
       · have hle := hμ.2
         omega
-    rw [hatPmat_of_nonzero P.const M hnonzero]
+    rw [hatPmat_of_nonzero P.const M hM hnonzero]
     have hgamma := gamma2_thetaInteger_ne_zero P M hM μ hnonzero
     have hdiag := diagonalization_of_A_integer_momentum P M hM μ hμ
     simpa [integerDiagonalP, hgamma, hatDmat, hatEpsilon_of_nonzero P hnonzero]
@@ -131,12 +131,12 @@ theorem AMat_eq_hatPmat_hatDmat_mul_inv (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
 /-- 本文の準備 4 の対角化から、最初の置換と逆元の消去を述べる。 -/
 theorem AMat_hatPmat_eq_hatPmat_hatDmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
     {μ : ℤ} (hμ : IntegerMomentumIndex M μ) :
-    (AMat P.const (thetaInteger M μ) * hatPmat P.const M μ =
-      ((hatPmat P.const M μ * hatDmat P M μ) * (hatPmat P.const M μ)⁻¹) *
-        hatPmat P.const M μ) ∧
-    AMat P.const (thetaInteger M μ) * hatPmat P.const M μ =
-      hatPmat P.const M μ * hatDmat P M μ := by
-  let Q := hatPmat P.const M μ
+    (AMat P.const (thetaInteger M μ) * hatPmat P.const M hM μ =
+      ((hatPmat P.const M hM μ * hatDmat P M μ) * (hatPmat P.const M hM μ)⁻¹) *
+        hatPmat P.const M hM μ) ∧
+    AMat P.const (thetaInteger M μ) * hatPmat P.const M hM μ =
+      hatPmat P.const M hM μ * hatDmat P M μ := by
+  let Q := hatPmat P.const M hM μ
   let D := hatDmat P M μ
   have hfactor : AMat P.const (thetaInteger M μ) * Q = ((Q * D) * Q⁻¹) * Q := by
     rw [AMat_eq_hatPmat_hatDmat_mul_inv P hM hμ]
@@ -151,25 +151,25 @@ theorem AMat_hatPmat_eq_hatPmat_hatDmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
 /-- 本文 `commutation_V_minus_hat_psi` の二式。`T_{(V^{(-)})}` は `TVMinus`。 -/
 theorem TVMinus_hatPsi_pair (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
     {μ : ℤ} (hμ : IntegerMomentumIndex M μ) :
-    TVMinus M P.K2_pos P.K1 (hatPsiDag P.const M μ) =
-        ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ ∧
-    TVMinus M P.K2_pos P.K1 (hatPsi P.const M μ) =
-        ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ := by
+    TVMinus M P.K2_pos P.K1 (hatPsiDag P.const M hM μ) =
+        ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M hM μ ∧
+    TVMinus M P.K2_pos P.K1 (hatPsi P.const M hM μ) =
+        ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M hM μ := by
   let T := TVMinus M P.K2_pos P.K1
   let p := (integerHatZ M μ, integerHatY M μ)
-  let Q := hatPmat P.const M μ
+  let Q := hatPmat P.const M hM μ
   let D := hatDmat P M μ
-  have hrow : (hatPsiDag P.const M μ, hatPsi P.const M μ) = rowMul p Q := rfl
+  have hrow : (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ) = rowMul p Q := rfl
   have hT : ActsBy T p.1 p.2 (AMat P.const (thetaInteger M μ)) :=
     TVMinus_integerHatZ_integerHatY M hM P μ
   have hlin : PreservesLinComb T := by
     change PreservesLinComb (TVMinus M P.K2_pos P.K1)
     rw [TVMinus_eq_TConj P.K2_pos P.K1]
     exact TConj_preservesLinComb _
-  have hpair : rowApply T (hatPsiDag P.const M μ, hatPsi P.const M μ) =
-      rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D := by
+  have hpair : rowApply T (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ) =
+      rowMul (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ) D := by
     calc
-      rowApply T (hatPsiDag P.const M μ, hatPsi P.const M μ)
+      rowApply T (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ)
           = rowApply T (rowMul p Q) := by rw [hrow]
       _ = rowMul (rowApply T p) Q := rowApply_rowMul T hlin p Q
       _ = rowMul (rowMul p (AMat P.const (thetaInteger M μ))) Q := by
@@ -181,27 +181,27 @@ theorem TVMinus_hatPsi_pair (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
       _ = rowMul p ((Q * D) * 1) := by rw [hatPmat_inv_mul_hatPmat P hM hμ]
       _ = rowMul p (Q * D) := by rw [mul_identity_matrix]
       _ = rowMul (rowMul p Q) D := (rowMul_rowMul_minus p Q D).symm
-      _ = rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D := by rw [hrow]
-  have hresult : rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D =
-      (((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ,
-       ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ) := by
+      _ = rowMul (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ) D := by rw [hrow]
+  have hresult : rowMul (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ) D =
+      (((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M hM μ,
+       ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M hM μ) := by
     apply Prod.ext
     · calc
-        (rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D).1
-            = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ +
-                (0 : ℂ) • hatPsi P.const M μ := rfl
-        _ = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ +
+        (rowMul (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ) D).1
+            = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M hM μ +
+                (0 : ℂ) • hatPsi P.const M hM μ := rfl
+        _ = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M hM μ +
               (0 : TensorPow M) := by rw [zero_smul_tensorPow]
-        _ = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ :=
+        _ = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M hM μ :=
               matrix_add_zero_matrix_tensorPow _
     · calc
-        (rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D).2
-            = (0 : ℂ) • hatPsiDag P.const M μ +
-                ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ := rfl
+        (rowMul (hatPsiDag P.const M hM μ, hatPsi P.const M hM μ) D).2
+            = (0 : ℂ) • hatPsiDag P.const M hM μ +
+                ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M hM μ := rfl
         _ = (0 : TensorPow M) +
-              ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ := by
+              ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M hM μ := by
                 rw [zero_smul_tensorPow]
-        _ = ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ :=
+        _ = ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M hM μ :=
               zero_matrix_add_tensorPow _
   constructor
   · exact congrArg Prod.fst (hpair.trans hresult)

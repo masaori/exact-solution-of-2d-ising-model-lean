@@ -1432,7 +1432,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 依存待ち（可換性・平方根・スカラー倍の引用は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | `site_pauli_prefix_product_kronecker_form` と `V1_in_Z_Y_epsilon` の引用差は、Lean の `siteProd_mul` と本文 `kronecker_product_rule` (1) の対応が未整備なため残る |
 | 一対一 | 分配関数の転送行列表示の残りの一対一 | 依存待ち（二行二列の転送行列の九行は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | `second_transfer_matrix_pauli_form` の残る引用差は、Lean の `siteProd_mul` と本文 `kronecker_product_rule` (1) の対応が未整備なため残る |
 | 一対一 | 負セクターの実対称性と正定値性の具体版を本文に合わせる | 進行中（境界項の因子表示を含む 4 行は済み） | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusPositiveDefinite.lean`。行列積の定理を上流の対応欄へ入れた後、残る 1 行を確かめる |
-| 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中（逆元の一意性の 2 行は済み、5 行と三定義の対応が残る） | 三角関数・複素指数を含む上流の表示 | `ClaimZeroModeSignedDiagonalization.lean` の三定義は本文が格子幅 2 以上を前提とするが、現行 Lean の定義は前提を持たず、下流のフェルミ演算子が全自然数で使う。残る引用差は上流の `AMat_eq` と本文の対応も要する |
+| 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中（逆元の一意性の 2 行と零モードの三定義の対応は済み、5 行が残る） | 三角関数・複素指数を含む上流の表示 | 零モードの三定義と下流のフェルミ演算子へ格子幅 2 以上の前提を伝搬した。残る引用差は上流の `AMat_eq` と本文の対応も要する |
 | 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（実数の複素包含を合わせ、2 行が残る） | 指数共役と複素指数の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る行は別章の証明経路を揃えてから進める |
 | 一対一 | 負セクターの同時固有空間の具体版を本文に合わせる | 進行中（乗法の単位元を具体版へ接続し、1 行が残る） | 次元と部分空間の基底の上流の対応 | `MinusSectorDiagonalization/ClaimHatJointEigenspace.lean` の残る引用差は、Lean の次元の定義から部分空間の基底を経由する間接依存。本文に対応する定義があるかを数学的道具立ての章で照合する |
 | 一対一 | 負セクターの零モードのエネルギーを本文に合わせる | 進行中（9行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeEnergy.lean` の余弦の零角の値を本文の前提に合わせ、引用差10行を照合する |

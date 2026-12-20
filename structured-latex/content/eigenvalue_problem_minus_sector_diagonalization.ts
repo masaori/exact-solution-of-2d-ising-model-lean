@@ -9891,6 +9891,7 @@ s_2^*\left(c_1 - s_1c_2\right)
     kind: "definition",
     title: { tex: String.raw`P_0 \text{（零モードの }A(\theta_{M_{\mathrm{col}}})\text{ を対角化する行列）}` },
     labels: ["def_zero_mode_P0"],
+    lean: ["Ising2D.zeroModeSignedP"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -9957,6 +9958,7 @@ s_2^*\left(c_1 - s_1c_2\right)
     kind: "definition",
     title: { tex: String.raw`R_0 \text{（}P_0\text{ の逆元になる行列）}` },
     labels: ["def_zero_mode_R0"],
+    lean: ["Ising2D.zeroModeSignedR"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -10001,6 +10003,7 @@ i\sqrt{M_{\mathrm{col}}} & \sqrt{M_{\mathrm{col}}}
     kind: "definition",
     title: { tex: String.raw`D_0 \text{（零モードの }A(\theta_{M_{\mathrm{col}}})\text{ の固有値を並べた対角行列）}` },
     labels: ["def_zero_mode_D0"],
+    lean: ["Ising2D.zeroModeSignedD"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),

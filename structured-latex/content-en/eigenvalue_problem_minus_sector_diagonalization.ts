@@ -9990,6 +9990,7 @@ s_2^*\left(c_1 - s_1c_2\right)
     kind: "definition",
     title: { tex: String.raw`P_0 \text{ (the matrix diagonalizing }A(\theta_{M_{\mathrm{col}}})\text{ for the zero mode)}` },
     labels: ["def_zero_mode_P0"],
+    lean: ["Ising2D.zeroModeSignedP"],
     statement: [
       paragraph([
         "Let ",
@@ -10057,6 +10058,7 @@ s_2^*\left(c_1 - s_1c_2\right)
     kind: "definition",
     title: { tex: String.raw`R_0 \text{ (the matrix that is the inverse of }P_0\text{)}` },
     labels: ["def_zero_mode_R0"],
+    lean: ["Ising2D.zeroModeSignedR"],
     statement: [
       paragraph([
         "Let ",
@@ -10102,6 +10104,7 @@ i\sqrt{M_{\mathrm{col}}} & \sqrt{M_{\mathrm{col}}}
     kind: "definition",
     title: { tex: String.raw`D_0 \text{ (the diagonal matrix of the eigenvalues of }A(\theta_{M_{\mathrm{col}}})\text{ for the zero mode)}` },
     labels: ["def_zero_mode_D0"],
+    lean: ["Ising2D.zeroModeSignedD"],
     statement: [
       paragraph([
         "With the notation of ",

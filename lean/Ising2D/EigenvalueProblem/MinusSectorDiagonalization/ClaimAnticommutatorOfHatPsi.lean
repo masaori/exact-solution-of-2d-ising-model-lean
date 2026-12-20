@@ -147,11 +147,11 @@ theorem hatPsiCar_t_ne_zero {M : ℕ} (hM : 2 ≤ M) : hatPsiCarT M ≠ 0 :=
 /-- 本文の準備: `λ ∈ 𝓜̂` について `ψ̂_λ^† = u^-_λ Ẑ_λ + h Ŷ_λ`（∵ `def_hat_fermi`）。 -/
 theorem hatPsiCar_hatPsiDag_eq (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {lam : ℤ}
     (hlam : IntegerMomentumIndex M lam) :
-    hatPsiDag P.const M lam
+    hatPsiDag P.const M hM lam
       = hatPsiCarUMinus P.const M lam • integerHatZ M lam + hatPsiCarH M • integerHatY M lam := by
   by_cases h : lam = (M : ℤ)
   · subst h
-    rw [hatPsiDag_zero_mode, hatPsiCarUMinus, if_pos rfl, hatPsiCarH,
+    rw [hatPsiDag_zero_mode _ _ hM, hatPsiCarUMinus, if_pos rfl, hatPsiCarH,
       complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM),
       complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM)]
     rfl
@@ -164,11 +164,11 @@ theorem hatPsiCar_hatPsiDag_eq (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {lam : 
 /-- 本文の準備: `λ ∈ 𝓜̂` について `ψ̂_λ = u^+_λ Ẑ_λ + h Ŷ_λ`（∵ `def_hat_fermi`）。 -/
 theorem hatPsiCar_hatPsi_eq (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {lam : ℤ}
     (hlam : IntegerMomentumIndex M lam) :
-    hatPsi P.const M lam
+    hatPsi P.const M hM lam
       = hatPsiCarUPlus P.const M lam • integerHatZ M lam + hatPsiCarH M • integerHatY M lam := by
   by_cases h : lam = (M : ℤ)
   · subst h
-    rw [hatPsi_zero_mode, hatPsiCarUPlus, if_pos rfl, hatPsiCarH,
+    rw [hatPsi_zero_mode _ _ hM, hatPsiCarUPlus, if_pos rfl, hatPsiCarH,
       complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM),
       complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM)]
     rfl
@@ -555,14 +555,14 @@ theorem hatPsiCar_prep5_sums (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ
 `[ψ̂_μ^†, ψ̂_ν^†]_+ = O`、`[ψ̂_μ^†, ψ̂_ν]_+ = δ_{ν, μ̄} I`、`[ψ̂_μ, ψ̂_ν]_+ = O`。 -/
 theorem anticommutator_of_hat_psi (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ ν : ℤ}
     (hμ : IntegerMomentumIndex M μ) (hν : IntegerMomentumIndex M ν) :
-    acomm (hatPsiDag P.const M μ) (hatPsiDag P.const M ν) = 0
-      ∧ acomm (hatPsiDag P.const M μ) (hatPsi P.const M ν)
+    acomm (hatPsiDag P.const M hM μ) (hatPsiDag P.const M hM ν) = 0
+      ∧ acomm (hatPsiDag P.const M hM μ) (hatPsi P.const M hM ν)
           = (if ν = integerMomentumConjugateIndex M μ then (1 : ℂ) else 0) • (1 : TensorPow M)
-      ∧ acomm (hatPsi P.const M μ) (hatPsi P.const M ν) = 0 := by
+      ∧ acomm (hatPsi P.const M hM μ) (hatPsi P.const M hM ν) = 0 := by
   set δ : ℂ := if ν = integerMomentumConjugateIndex M μ then (1 : ℂ) else 0 with hδ
   refine ⟨?_, ?_, ?_⟩
   · -- 第 1 式
-    calc acomm (hatPsiDag P.const M μ) (hatPsiDag P.const M ν)
+    calc acomm (hatPsiDag P.const M hM μ) (hatPsiDag P.const M hM ν)
         = acomm (hatPsiCarUMinus P.const M μ • integerHatZ M μ + hatPsiCarH M • integerHatY M μ) (hatPsiCarUMinus P.const M ν • integerHatZ M ν + hatPsiCarH M • integerHatY M ν) := by
           rw [hatPsiCar_hatPsiDag_eq P hM hμ, hatPsiCar_hatPsiDag_eq P hM hν]
                                                       -- (∵ def_hat_fermi を 2 箇所へ同時適用)
@@ -578,7 +578,7 @@ theorem anticommutator_of_hat_psi (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ 
               _ = 0 := zero_smul_tensorPow _          -- (∵ zero_scalar_multiple_is_zero_matrix)
           · exact (hatPsiCar_prep3 hc _).1            -- ν ≠ μ̄ のとき (∵ 準備 3 を w = u^-_μ u^-_ν + hh で)
   · -- 第 2 式
-    calc acomm (hatPsiDag P.const M μ) (hatPsi P.const M ν)
+    calc acomm (hatPsiDag P.const M hM μ) (hatPsi P.const M hM ν)
         = acomm (hatPsiCarUMinus P.const M μ • integerHatZ M μ + hatPsiCarH M • integerHatY M μ) (hatPsiCarUPlus P.const M ν • integerHatZ M ν + hatPsiCarH M • integerHatY M ν) := by
           rw [hatPsiCar_hatPsiDag_eq P hM hμ, hatPsiCar_hatPsi_eq P hM hν]
                                                       -- (∵ def_hat_fermi を 2 箇所へ同時適用)
@@ -597,7 +597,7 @@ theorem anticommutator_of_hat_psi (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ 
                                                       -- ν ≠ μ̄ のとき (∵ 準備 3 を w = u^-_μ u^+_ν + hh で、
                                                       --    準備 3 の δ I = O を右辺から左辺へ)
   · -- 第 3 式
-    calc acomm (hatPsi P.const M μ) (hatPsi P.const M ν)
+    calc acomm (hatPsi P.const M hM μ) (hatPsi P.const M hM ν)
         = acomm (hatPsiCarUPlus P.const M μ • integerHatZ M μ + hatPsiCarH M • integerHatY M μ) (hatPsiCarUPlus P.const M ν • integerHatZ M ν + hatPsiCarH M • integerHatY M ν) := by
           rw [hatPsiCar_hatPsi_eq P hM hμ, hatPsiCar_hatPsi_eq P hM hν]
                                                       -- (∵ def_hat_fermi を 2 箇所へ同時適用)

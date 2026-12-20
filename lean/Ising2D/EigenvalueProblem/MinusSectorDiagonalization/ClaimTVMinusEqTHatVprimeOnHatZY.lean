@@ -22,14 +22,14 @@ variable {M : ℕ}
 
 /-- 本文の準備 2 の `P̂_μ P̂_μ⁻¹=I₂`。 -/
 theorem hatPmat_mul_inv (P : IsingParam) (hM : 2 ≤ M) (i : HatIdx M) :
-    hatPmat P.const M i.1 * (hatPmat P.const M i.1)⁻¹ = 1 := by
+    hatPmat P.const M hM i.1 * (hatPmat P.const M hM i.1)⁻¹ = 1 := by
   by_cases hzero : i.1 = (M : ℤ)
-  · rw [hzero, hatPmat_zero_mode, zeroModeSignedP_inv M hM]
+  · rw [hzero, hatPmat_zero_mode _ _ hM, zeroModeSignedP_inv M hM]
     exact (diagonalization_A_zero_mode_signed P M hM).1
   · have hnonzero : IntegerMomentumNonzeroIndex M i.1 := by
       have hi := HatIdx.prop' i
       exact ⟨hi.1, by have := hi.2; omega⟩
-    rw [hatPmat_of_nonzero P.const M hnonzero]
+    rw [hatPmat_of_nonzero P.const M hM hnonzero]
     have hgamma := gamma2_thetaInteger_ne_zero P M hM i.1 hnonzero
     have hdiag := diagonalization_P_D_general_theta P
       (show (2 : ℤ) ≤ (M : ℤ) by exact_mod_cast hM) (thetaInteger M i.1) hgamma
@@ -57,8 +57,8 @@ theorem hatPmat_mul_inv (P : IsingParam) (hM : 2 ≤ M) (i : HatIdx M) :
 theorem hatZY_component_eq_inv_sum (P : IsingParam) (hM : 2 ≤ M)
     (j : HatIdx M) (l : Fin 2) :
     let X : Fin 2 → TensorPow M := ![integerHatZ M j.1, integerHatY M j.1]
-    let Ψ : Fin 2 → TensorPow M := ![hatPsiDag P.const M j.1, hatPsi P.const M j.1]
-    let Q := hatPmat P.const M j.1
+    let Ψ : Fin 2 → TensorPow M := ![hatPsiDag P.const M hM j.1, hatPsi P.const M hM j.1]
+    let Q := hatPmat P.const M hM j.1
     let q := Q⁻¹
     X l = ∑ k : Fin 2, q k l • Ψ k := by
   intro X Ψ Q q
@@ -119,15 +119,15 @@ theorem hatZY_component_eq_inv_sum (P : IsingParam) (hM : 2 ≤ M)
 /-- 本文の準備 2 の第一成分。 -/
 theorem hatZ_eq_inv_col (P : IsingParam) (hM : 2 ≤ M) (i : HatIdx M) :
     integerHatZ M i.1 =
-      (hatPmat P.const M i.1)⁻¹ 0 0 • hatPsiDag P.const M i.1 +
-      (hatPmat P.const M i.1)⁻¹ 1 0 • hatPsi P.const M i.1 := by
+      (hatPmat P.const M hM i.1)⁻¹ 0 0 • hatPsiDag P.const M hM i.1 +
+      (hatPmat P.const M hM i.1)⁻¹ 1 0 • hatPsi P.const M hM i.1 := by
   simpa [Fin.sum_univ_two] using hatZY_component_eq_inv_sum P hM i 0
 
 /-- 本文の準備 2 の第二成分。 -/
 theorem hatY_eq_inv_col (P : IsingParam) (hM : 2 ≤ M) (i : HatIdx M) :
     integerHatY M i.1 =
-      (hatPmat P.const M i.1)⁻¹ 0 1 • hatPsiDag P.const M i.1 +
-      (hatPmat P.const M i.1)⁻¹ 1 1 • hatPsi P.const M i.1 := by
+      (hatPmat P.const M hM i.1)⁻¹ 0 1 • hatPsiDag P.const M hM i.1 +
+      (hatPmat P.const M hM i.1)⁻¹ 1 1 • hatPsi P.const M hM i.1 := by
   simpa [Fin.sum_univ_two] using hatZY_component_eq_inv_sum P hM i 1
 
 namespace HatFermiSetup
@@ -140,9 +140,9 @@ theorem TVMinus_eq_TVprime_on_hatZY (i : HatIdx M) :
       TConj F.VprimeUnits (integerHatZ M i.1) ∧
     TVMinus M F.P.K2_pos F.P.K1 (integerHatY M i.1) =
       TConj F.VprimeUnits (integerHatY M i.1) := by
-  let q := (hatPmat F.P.const M i.1)⁻¹
-  let a := hatPsiDag F.P.const M i.1
-  let b := hatPsi F.P.const M i.1
+  let q := (hatPmat F.P.const M F.hM i.1)⁻¹
+  let a := hatPsiDag F.P.const M F.hM i.1
+  let b := hatPsi F.P.const M F.hM i.1
   let T := TVMinus M F.P.K2_pos F.P.K1
   let U := TConj F.VprimeUnits
   have hTlin : PreservesLinComb T := by
