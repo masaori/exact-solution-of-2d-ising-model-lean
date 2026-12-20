@@ -1,0 +1,266 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+
+const checker = join(dirname(new URL(import.meta.url).pathname), "check.ts");
+const table = join(dirname(new URL(import.meta.url).pathname), "proved-claim-mathlib-lemmas.tsv");
+const temp = mkdtempSync(join(tmpdir(), "no-mathlib-bypass-"));
+
+function runCase(name: string, input: {
+  labels: string[];
+  pairs: string;
+  noEquivalent?: string;
+  declarations: string;
+  external: string;
+  typeFlow?: string;
+}, expectedExit: number, expectedText: string,
+expectedLines?: { bypass?: number; unresolved?: number }): void {
+  const directory = join(temp, name);
+  const content = join(directory, "content");
+  mkdirSync(content, { recursive: true });
+  writeFileSync(join(content, "claims.ts"),
+    `export default ${JSON.stringify(input.labels.map((label) => ({ kind: "claim", labels: [label], proof: [{}] })))};\n`);
+  const pairs = join(directory, "pairs.tsv");
+  const noEquivalent = join(directory, "no-equivalent.tsv");
+  const declarations = join(directory, "lean.tsv");
+  const external = join(directory, "external.tsv");
+  const typeFlow = join(directory, "type-flow.tsv");
+  writeFileSync(pairs, input.pairs);
+  writeFileSync(noEquivalent, input.noEquivalent ?? "");
+  writeFileSync(declarations, input.declarations);
+  writeFileSync(external, input.external);
+  writeFileSync(typeFlow, input.typeFlow ?? "");
+
+  const result = spawnSync(process.execPath,
+    [checker, pairs, noEquivalent, declarations, external, content, typeFlow],
+    { encoding: "utf8" });
+  assert.equal(result.status, expectedExit, `${name}: ${result.stderr}\n${result.stdout}`);
+  assert.match(result.stderr + result.stdout, new RegExp(expectedText), name);
+  if (expectedLines?.bypass !== undefined) {
+    assert.equal((result.stderr.match(/^BYPASS\t/gm) ?? []).length, expectedLines.bypass, name);
+  }
+  if (expectedLines?.unresolved !== undefined) {
+    assert.equal((result.stderr.match(/^UNRESOLVED\t/gm) ?? []).length, expectedLines.unresolved, name);
+  }
+}
+
+try {
+  const declaration = "DECL\tIsing2D.example\tIsing2D.Test\ttheorem\t1\t\n";
+  const genericMatrix = "Ising2D.matrix_add_pow_of_mul_comm";
+  const matrixDeclarations =
+    "DECL\tIsing2D.realProof\tIsing2D.Test\ttheorem\t1\t\n" +
+    "DECL\tIsing2D.complexProof\tIsing2D.Test\ttheorem\t1\t\n" +
+    `DECL\t${genericMatrix}\tIsing2D.Test\ttheorem\t0\t\n` +
+    `USES\tIsing2D.realProof\t${genericMatrix}\n` +
+    `USES\tIsing2D.complexProof\t${genericMatrix}\n`;
+  runCase("generic-matrix-real-and-complex-specializations", {
+    labels: ["matrix_scalar_assoc_real", "matrix_scalar_assoc_complex",
+      "matrix_add_assoc_real", "matrix_add_assoc_complex"],
+    pairs: "matrix_scalar_assoc_real\tMatrix.mul_assoc\t4:Real\n" +
+      "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n" +
+      "matrix_add_assoc_real\tadd_assoc\t0:MatrixReal\n" +
+      "matrix_add_assoc_complex\tadd_assoc\t0:MatrixComplex\n",
+    declarations: matrixDeclarations,
+    external: `USES\t${genericMatrix}\tMatrix.mul_assoc\tPARAM\n` +
+      `USES\t${genericMatrix}\tadd_assoc\tMATRIX_PARAM\n`,
+    typeFlow: `FLOW\tIsing2D.realProof\t${genericMatrix}\tReal\n` +
+      `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n`,
+  }, 1, "MatrixComplex.*Ising2D.complexProof", { bypass: 4, unresolved: 0 });
+
+  runCase("generic-matrix-itself-concrete-stays-unresolved", {
+    labels: ["matrix_scalar_assoc_real", "matrix_scalar_assoc_complex",
+      "matrix_add_assoc_real", "matrix_add_assoc_complex"],
+    pairs: "matrix_scalar_assoc_real\tMatrix.mul_assoc\t4:Real\n" +
+      "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n" +
+      "matrix_add_assoc_real\tadd_assoc\t0:MatrixReal\n" +
+      "matrix_add_assoc_complex\tadd_assoc\t0:MatrixComplex\n",
+    declarations: matrixDeclarations.replace(`theorem\t0\t\nUSES`, `theorem\t1\t\nUSES`),
+    external: `USES\t${genericMatrix}\tMatrix.mul_assoc\tPARAM\n` +
+      `USES\t${genericMatrix}\tadd_assoc\tMATRIX_PARAM\n`,
+    typeFlow: `FLOW\tIsing2D.realProof\t${genericMatrix}\tReal\n` +
+      `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n`,
+  }, 1, "UNRESOLVED.*Matrix.mul_assoc", { bypass: 4, unresolved: 2 });
+
+  runCase("generic-matrix-uninstantiated-stays-unresolved", {
+    labels: ["matrix_scalar_assoc_complex"],
+    pairs: "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n",
+    declarations: declaration +
+      `DECL\t${genericMatrix}\tIsing2D.Test\ttheorem\t0\t\n` +
+      `USES\tIsing2D.example\t${genericMatrix}\n`,
+    external: `USES\t${genericMatrix}\tMatrix.mul_assoc\tPARAM\n`,
+    typeFlow: `FLOW\tIsing2D.example\t${genericMatrix}\tUNKNOWN\n`,
+  }, 1, "UNRESOLVED.*Matrix.mul_assoc", { bypass: 0, unresolved: 1 });
+
+  runCase("generic-matrix-specialized-and-unknown-stays-unresolved", {
+    labels: ["matrix_scalar_assoc_complex"],
+    pairs: "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n",
+    declarations: matrixDeclarations +
+      "DECL\tIsing2D.unknownProof\tIsing2D.Test\ttheorem\t1\t\n" +
+      `USES\tIsing2D.unknownProof\t${genericMatrix}\n`,
+    external: `USES\t${genericMatrix}\tMatrix.mul_assoc\tPARAM\n`,
+    typeFlow: `FLOW\tIsing2D.realProof\t${genericMatrix}\tReal\n` +
+      `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n` +
+      `FLOW\tIsing2D.unknownProof\t${genericMatrix}\tUNKNOWN\n`,
+  }, 1, "UNRESOLVED.*Matrix.mul_assoc", { bypass: 1, unresolved: 1 });
+  runCase("multiple-polymorphic-type-arguments-stay-unresolved", {
+    labels: ["matrix_scalar_assoc_complex"],
+    pairs: "matrix_scalar_assoc_complex\tMatrix.mulVec_smul\t2:Complex,3:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.mulVec_smul\tPARAM,PARAM\n",
+  }, 1, "UNRESOLVED.*Matrix.mulVec_smul", { bypass: 0, unresolved: 1 });
+  runCase("direct", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tMatrix.mul_assoc\t4:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.mul_assoc\tComplex\n",
+  }, 1, "BYPASS.*Matrix\\.mul_assoc");
+
+  runCase("complex-field-zero-ne-one", {
+    labels: ["complex_numbers_form_a_field"],
+    pairs: "complex_numbers_form_a_field\tzero_ne_one\t0:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tzero_ne_one\tComplex\n",
+  }, 1, "BYPASS.*zero_ne_one");
+
+  runCase("complex-field-group-with-zero-inverse", {
+    labels: ["complex_numbers_form_a_field"],
+    pairs: "complex_numbers_form_a_field\tGroupWithZero.mul_inv_cancel\t0:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tGroupWithZero.mul_inv_cancel\tComplex\n",
+  }, 1, "BYPASS.*GroupWithZero\\.mul_inv_cancel");
+
+  runCase("through-helper", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.helper\n",
+    external: "USES\tIsing2D.helper\tmul_assoc\tMatrixComplex\n",
+  }, 1, "BYPASS.*Ising2D\\.example → Ising2D\\.helper");
+
+  runCase("shared-direct-use-has-one-path", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.second\tIsing2D.Test\ttheorem\t1\t\n" +
+      "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.helper\n" +
+      "USES\tIsing2D.second\tIsing2D.helper\n",
+    external: "USES\tIsing2D.helper\tmul_assoc\tMatrixComplex\n",
+  }, 1, "直接使用 1 件", { bypass: 1 });
+
+  runCase("shared-unresolved-use-has-one-path", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.second\tIsing2D.Test\ttheorem\t1\t\n" +
+      "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.helper\n" +
+      "USES\tIsing2D.second\tIsing2D.helper\n",
+    external: "USES\tIsing2D.helper\tmul_assoc\tUNRESOLVED_BARE\n" +
+      "USES\tIsing2D.helper\tmul_assoc\tUNRESOLVED_TYPE\n",
+  }, 1, "裸の多相補題 1 宣言", { unresolved: 1 });
+
+  runCase("unassessed", {
+    labels: ["mat_mult_associative", "another_proved_claim"],
+    pairs: "mat_mult_associative\tMatrix.mul_assoc\t4:Complex\n",
+    declarations: declaration,
+    external: "",
+  }, 1, "UNASSESSED.*another_proved_claim");
+
+  runCase("permitted-premise", {
+    labels: ["mat_mult_associative", "another_proved_claim"],
+    pairs: "mat_mult_associative\tMatrix.mul_assoc\t4:Complex\n",
+    noEquivalent: "another_proved_claim\tno matching mathlib lemma\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tReal.cos_zero\t-\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  for (const [index, line] of readFileSync(table, "utf8").split("\n")
+    .filter((row) => row && !row.startsWith("#")).entries()) {
+    const [label, lemma, guard] = line.split("\t");
+    const tag = guard === "-" ? "-" : guard.split(",").map((part) => part.split(":")[1]).join(",");
+    runCase(`table-pair-${index}`, {
+      labels: [label], pairs: `${line}\n`, declarations: declaration,
+      external: `USES\tIsing2D.example\t${lemma}\t${tag}\n`,
+    }, 1, `BYPASS.*${lemma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
+  }
+
+  runCase("scalar-associativity-does-not-match-matrix", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tReal\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("integer-power-bound-matches-integer", {
+    labels: ["power_of_two_in_integers_is_at_least_one"],
+    pairs: "power_of_two_in_integers_is_at_least_one\tone_le_pow₀\t0:Int\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tone_le_pow₀\tInt\n",
+  }, 1, "BYPASS.*one_le_pow₀");
+
+  for (const type of ["Real", "Complex"]) {
+    runCase(`integer-power-bound-rejects-${type}`, {
+      labels: ["power_of_two_in_integers_is_at_least_one"],
+      pairs: "power_of_two_in_integers_is_at_least_one\tone_le_pow₀\t0:Int\n",
+      declarations: declaration,
+      external: `USES\tIsing2D.example\tone_le_pow₀\t${type}\n`,
+    }, 0, "OK: 本文の証明付き主張を全て査定");
+  }
+
+  runCase("inductive-type-associativity-does-not-match-matrix", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tOther\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("matrix-sum-does-not-match-real-sum", {
+    labels: ["finite_sum_of_negated_real_numbers"],
+    pairs: "finite_sum_of_negated_real_numbers\tFinset.sum_neg_distrib\t1:Real\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tFinset.sum_neg_distrib\tMatrixComplex\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("multiple-type-guards-match", {
+    labels: ["transpose_of_matrix_scalar_multiple"],
+    pairs: "transpose_of_matrix_scalar_multiple\tMatrix.transpose_smul\t2:Complex,3:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.transpose_smul\tComplex,Complex\n",
+  }, 1, "BYPASS.*Matrix\\.transpose_smul");
+
+  runCase("multiple-type-guards-reject-other-coefficient", {
+    labels: ["transpose_of_matrix_scalar_multiple"],
+    pairs: "transpose_of_matrix_scalar_multiple\tMatrix.transpose_smul\t2:Complex,3:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.transpose_smul\tOther,Complex\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("multiple-type-guards-reject-duplicate-position", {
+    labels: ["transpose_of_matrix_scalar_multiple"],
+    pairs: "transpose_of_matrix_scalar_multiple\tMatrix.transpose_smul\t2:Complex,2:Complex\n",
+    declarations: declaration,
+    external: "",
+  }, 1, "主張と補題の表の行が不正");
+
+  runCase("unknown-type-fails", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tUNRESOLVED\n",
+  }, 1, "UNRESOLVED.*mul_assoc");
+
+  runCase("invalid-type-tag-fails", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tUnknownTag\n",
+  }, 1, "mathlib の使用の書き出しが不正");
+} finally {
+  rmSync(temp, { recursive: true, force: true });
+}
+
+console.log("OK: 迂回・未査定・正当な前提の合成入力");
