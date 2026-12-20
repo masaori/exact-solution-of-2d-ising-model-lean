@@ -8,6 +8,7 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionH1Minus
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCommutatorHCheckZY
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Mathlib.LinearAlgebra.Matrix.Reindex
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 
@@ -18,15 +19,19 @@ variable {M : ℕ}
 private theorem zero_matrix_sum_fin (M n : ℕ) :
     ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
   cases n with
-  | zero => simp
+  | zero => simp only [Finset.univ_eq_empty, Finset.sum_empty]
   | succ r =>
-    apply Matrix.ext
-    intro i k
-    have h := congrArg
-      (fun A : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
-        A (finFunctionFinEquiv i) (finFunctionFinEquiv k))
-      (finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r)
-    simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
+    let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
+    let R : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ ≃+ TensorPow M :=
+      Matrix.reindexAddEquiv ℂ e.symm e.symm
+    calc
+      ∑ _j : Fin (r + 1), (0 : TensorPow M)
+          = ∑ _j : Fin (r + 1), R (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ) := by
+            simp only [R.map_zero]
+      _ = R (∑ _j : Fin (r + 1), (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ)) := by
+            rw [map_sum R]
+      _ = R 0 := by rw [finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r]
+      _ = 0 := R.map_zero
 
 private theorem zero_matrix_sum_finset (s : Finset (Fin M)) :
     ∑ j ∈ s, (0 : TensorPow M) = 0 := by
