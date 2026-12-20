@@ -12,6 +12,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 
 namespace Ising2D
@@ -82,7 +83,7 @@ theorem H1JordanWigner_eq_sub (r : ℕ) :
   · have hlast : ((Fin.last (r + 1) : Fin (r + 2)) : ℕ) + 1 = r + 2 := by simp
     have hnext : nextSite (Fin.last (r + 1)) = 0 :=
       Fin.ext (by rw [nextSite_val_of_last hlast]; rfl)
-    rw [if_pos hlast, hnext, mul_assoc]
+    rw [if_pos hlast, hnext, mat_mult_associative_tensorPow]
 
 private noncomputable def minusGenerator (r : ℕ) (K1 : ℝ) : TensorPow (r + 2) :=
   (Complex.I * (K1 : ℂ)) • H1JordanWigner (r + 2)
@@ -109,7 +110,7 @@ theorem minus_generators_commute_epsilon (r : ℕ) (K1 : ℝ) :
           = epsilon (r + 2) * (R * epsilon (r + 2)) :=
             congrArg (fun X : TensorPow (r + 2) => epsilon (r + 2) * X) hR.eq
       _ = (epsilon (r + 2) * R) * epsilon (r + 2) :=
-        (mul_assoc _ _ _).symm
+        (mat_mult_associative_tensorPow _ _ _).symm
   have hG : Commute (epsilon (r + 2)) (minusGenerator r K1) := by
     unfold minusGenerator
     rw [H1JordanWigner_eq_sub]
