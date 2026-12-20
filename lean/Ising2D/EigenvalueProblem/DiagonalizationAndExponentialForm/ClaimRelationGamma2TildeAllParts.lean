@@ -1,1 +1,1 @@
-import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimRelationGamma2TildeAllParts
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
