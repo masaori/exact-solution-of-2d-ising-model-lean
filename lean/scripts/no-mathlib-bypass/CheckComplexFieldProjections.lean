@@ -130,7 +130,7 @@ partial def fieldIsConcreteProof (field : Expr) (fuel : Nat := 8) : MetaM Bool :
 def projectionFieldIsConcreteProof (e : Expr) (info : ProjectionFunctionInfo) : MetaM Bool := do
   let args := e.getAppArgs
   unless info.numParams < args.size do return false
-  if args[info.numParams]!.hasLooseBVar then return false
+  if args[info.numParams]!.hasLooseBVar 0 then return false
   let instExpr ← whnf args[info.numParams]!
   unless instExpr.getAppFn.isConst && instExpr.getAppFn.constName! == info.ctorName do return false
   let fields := instExpr.getAppArgs
