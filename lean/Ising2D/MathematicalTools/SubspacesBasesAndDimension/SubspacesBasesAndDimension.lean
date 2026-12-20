@@ -76,17 +76,27 @@ variable [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 def MatIsLinComb (A : Matrix ι κ ℂ) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   ∃ c : Fin p → ℂ, A = matLinComb c u
 
-/-- `def_spanning_family`: 部分空間を張る族の定義。 -/
+/-- 部分集合の元を張るという、基底の証明で使う補助条件。 -/
 def MatSpans (U : Set (Matrix ι κ ℂ)) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   (∀ t, u t ∈ U) ∧ ∀ A ∈ U, MatIsLinComb A u
+
+/-- `def_spanning_family`: 部分空間 `U` を張る族。 -/
+def MatSpansSubspace (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U)
+    {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
+  MatSpans U u
 
 /-- `def_linearly_independent`: 複素行列の族の線型独立性の定義。 -/
 def MatLinIndep {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   ∀ c : Fin p → ℂ, matLinComb c u = 0 → ∀ t, c t = 0
 
-/-- **`def_basis`**。 -/
+/-- 基底の証明で使う、部分集合に対する補助条件。 -/
 def MatIsBasis (U : Set (Matrix ι κ ℂ)) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   MatSpans U u ∧ MatLinIndep u
+
+/-- `def_basis`: 部分空間 `U` の基底。 -/
+def MatIsBasisSubspace (U : Set (Matrix ι κ ℂ)) (hU : IsSubspaceMat U)
+    {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
+  MatSpansSubspace U hU u ∧ MatLinIndep u
 
 /-- 本文にブロックの無い補助（二つの部分空間の直和の定義）: `V = U ⊕ W`。 -/
 def IsDirectSumOfTwoMat (Vs U W : Set (Matrix ι κ ℂ)) : Prop :=
@@ -177,7 +187,12 @@ theorem linearly_independent_family_has_no_zero_element {p : ℕ} {u : Fin p →
       _ = 0 := sum_zero_finite_matrix                         -- `finite_sum_of_zero_matrices`
   have := hu _ hsum s                                        -- 線型独立性
   rw [if_pos rfl] at this
-  exact one_ne_zero this                                     -- `1_ℂ = (1,0) ≠ (0,0) = 0_ℂ`
+  have h_one_ne_zero : (1 : ℂ) ≠ 0 := by
+    rw [complex_one_eq_ofReal_one, complex_ofReal_eq_mk,
+      complex_zero_eq_ofReal_zero, complex_ofReal_eq_mk]      -- `inclusion_rr_to_cc` の座標表示
+    intro h
+    exact one_ne_zero ((complex_mk_eq_mk_iff 1 0 0 0).1 h).1  -- `ℝ` で `1 ≠ 0`
+  exact h_one_ne_zero this
 
 end MatrixSpace
 
@@ -188,21 +203,23 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
       ∃ c : Fin p → ℂ, (∃ i, c i ≠ 0) ∧ ∀ j, ∑ i, c i * a i j = 0
   | 0, p, hp, _ => by
     -- `q = 0`: `c_1 := 1_ℂ`、他は `0_ℂ`。式の条件は空
-    refine ⟨fun i => if (i : ℕ) = 0 then 1 else 0, ⟨⟨0, hp⟩, by simp⟩, fun j => j.elim0⟩
+    refine ⟨fun i => if (i : ℕ) = 0 then 1 else 0, ⟨⟨0, hp⟩, ?_⟩, fun j => j.elim0⟩
+    exact complex_numbers_form_a_field_chain_one_ne_zero
   | q + 1, p, hp, a => by
     obtain ⟨p', rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
     by_cases hcase : ∀ j, a (Fin.last p') j = 0
     · -- 場合 1
-      refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', by simp⟩, fun j => ?_⟩
-      rw [Fin.sum_univ_castSucc]                             -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
-      simp only [Fin.snoc_castSucc, Fin.snoc_last, complex_zero_times_is_zero, -- `c_i` の置き方・`complex_zero_times_is_zero`
-        finite_sum_of_complex_zeros_any, complex_zero_plus_is_original, complex_one_is_multiplicative_identity_left] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
-      exact hcase j                                           -- 場合 1 の仮定
+      refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', ?_⟩, fun j => ?_⟩
+      · simpa only [Fin.snoc_last] using complex_numbers_form_a_field_chain_one_ne_zero
+      · rw [Fin.sum_univ_castSucc]                            -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
+        simp only [Fin.snoc_castSucc, Fin.snoc_last, complex_zero_times_is_zero, -- `c_i` の置き方・`complex_zero_times_is_zero`
+          finite_sum_of_complex_zeros_any, complex_zero_plus_is_original, complex_one_is_multiplicative_identity_left] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
+        exact hcase j                                          -- 場合 1 の仮定
     · -- 場合 2
       push_neg at hcase
       obtain ⟨j₀, hj₀⟩ := hcase
-      set α := (a (Fin.last p') j₀)⁻¹ with hα
-      have hαa : α * a (Fin.last p') j₀ = 1 := inv_mul_cancel₀ hj₀   -- `complex_numbers_form_a_field` の乗法の逆元
+      obtain ⟨α, _, hαa⟩ := complex_numbers_form_a_field_chain_exists_inv (a (Fin.last p') j₀) hj₀
+        -- `complex_numbers_form_a_field` の乗法の逆元
       let τ : Fin (q + 1) → ℂ := fun j => -(α * a (Fin.last p') j)
       let g : Fin p' → Fin (q + 1) → ℂ := fun k j => a k.castSucc j + a k.castSucc j₀ * τ j
       have hg₀ : ∀ k, g k j₀ = 0 := fun k => by
@@ -380,8 +397,9 @@ section BasisExistence
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- `subspace_has_basis`: 部分空間が基底を持つ（人手の `N := mn` は `Fintype.card (ι × κ)`）。 -/
-theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) :
-    ∃ p, p ≤ Fintype.card ι * Fintype.card κ ∧ ∃ u : Fin p → Matrix ι κ ℂ, MatIsBasis U u := by
+theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (hU : IsSubspaceMat U) :
+    ∃ p, p ≤ Fintype.card ι * Fintype.card κ ∧ ∃ u : Fin p → Matrix ι κ ℂ,
+      MatIsBasisSubspace U hU u := by
   classical
   have hN : Fintype.card (ι × κ) = Fintype.card ι * Fintype.card κ := Fintype.card_prod ι κ
   let S : ℕ → Prop := fun p => ∃ u : Fin p → Matrix ι κ ℂ, (∀ t, u t ∈ U) ∧ MatLinIndep u

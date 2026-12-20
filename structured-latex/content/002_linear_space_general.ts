@@ -9365,7 +9365,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     kind: "definition",
     title: { text: "部分空間を張る族" },
     labels: ["def_spanning_family"],
-    lean: ["Ising2D.MatSpans"],
+    lean: ["Ising2D.MatSpansSubspace"],
     statement: [
       paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、", math(String.raw`p\in\mathbb Z_{\geq0}`),
         "、部分空間 ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), "（", ref("def_subspace"), "）と、",
@@ -9395,7 +9395,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     kind: "definition",
     title: { text: "複素行列の部分空間の基底" },
     labels: ["def_basis"],
-    lean: ["Ising2D.MatIsBasis"],
+    lean: ["Ising2D.MatIsBasisSubspace"],
     statement: [
       paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、", math(String.raw`p\in\mathbb Z_{\geq0}`),
         "、部分空間 ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), "（", ref("def_subspace"), "）と ",
