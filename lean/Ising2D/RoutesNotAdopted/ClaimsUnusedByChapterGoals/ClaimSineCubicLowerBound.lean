@@ -1,7 +1,7 @@
 /-
 # `sin t - t + t³/6 ≥ 0`（`0 ≤ t ≤ π/2`）（**具体版**）
 
-正本: `structured-latex/content/020_critical_point.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`critical_claim_sine_cubic_lower_bound`、ラベル `sine_cubic_lower_bound`）
 
 - 人手の (R4)（微分積分学の基本定理）は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、(R3) の単調性は
@@ -12,7 +12,7 @@
 必要十分版は置かない。主張は特定の関数 `sin`・`cos` についての評価で、抽象度を上げる対象の構造を持たない。
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineQuadraticLowerBound
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimCosineQuadraticLowerBound
 
 namespace Ising2D
 
