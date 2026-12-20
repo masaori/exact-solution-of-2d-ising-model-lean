@@ -51,10 +51,9 @@ theorem checkPhase_antiperiodic (hM : M ≠ 0) (μ : ℤ) : checkPhase M (inclus
   checkPhase_M hM μ
 
 /-- （読み）`checkPhase M k l` は人手の `exp(-i(k_ℝ θ~_l)_ℂ)`（`def_half_integer_checkZ`・`def_half_integer_checkY` の係数。
-`-i(·)_ℂ` は `(-i)(·)_ℂ` の読み）そのもの。`checkPhase_eq_exp` の `-(i · k_ℂ · θ~_ℂ)` を、積の像 `real_inclusion_mul`
-（人手 `real_inclusion_preserves_product`）を右辺から左辺へ当てて人手の形に直す。 -/
-theorem checkPhase_eq_exp_neg_I_mul (hM : M ≠ 0) (k l : ℤ) :
+`-i(·)_ℂ` は `(-i)(·)_ℂ` の読み）そのもの。 -/
+theorem checkPhase_eq_exp_neg_I_mul (_hM : M ≠ 0) (k l : ℤ) :
     checkPhase M k l = Complex.exp ((-Complex.I) * (((k : ℝ) * thetaTilde M l : ℝ) : ℂ)) := by
-  rw [checkPhase_eq_exp hM k _, ← real_inclusion_mul, Complex.ofReal_intCast, neg_mul, mul_assoc]
+  rfl
 
 end Ising2D

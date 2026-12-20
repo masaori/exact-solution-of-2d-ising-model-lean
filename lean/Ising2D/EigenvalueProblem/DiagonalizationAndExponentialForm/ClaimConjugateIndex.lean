@@ -276,10 +276,10 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
         ring
 
 /-- (2) を `2M` 乗根の位相因子で書いた形: `e^{-ij θ~_{M+1-μ}} = exp(2π√-1 · j(2μ-1)/(2M))`。
-`(2)` の右辺 `checkPhase M (-j) μ` を `checkPhase` の定義で開いたものである。 -/
+`(2)` の右辺 `checkPhase M (-j) μ` を複素数の根の表示に直したものである。 -/
 theorem checkPhase_conj (hM : M ≠ 0) (k μ : ℤ) :
     checkPhase M k ((M : ℤ) + 1 - μ) = expPhase (2 * M) (-(k * (2 * μ - 1))) := by
-  rw [checkPhase_conj' hM, checkPhase]
+  rw [checkPhase_conj' hM, checkPhase_eq_expPhase hM]
   congr 1
   ring
 
