@@ -82,14 +82,15 @@ open Matrix
 
 /-- **人手 `iH_is_real_symmetric` Step 1 の `Z_mY_m = (-i)σ^x_m` の 8 行の鎖**。1・2 段は Step 1 の準備の `Z_m`・`Y_m` の表示
 （`Z_prefix_kronecker_form`・`Y_prefix_kronecker_form`。それぞれ人手の 4 行の鎖と 1 対 1）、3〜8 段は `Z_mul_Y_same` の `calc` の 3〜8 段
-（`Z_mul_Y_same` の 1・2 段は Lean の `Z`・`Y` の定義による `rfl` なので、2 段目の右辺はその主張の左辺そのものである）。
+（`Z_mul_Y_same` の 1・2 段は `Z_eq_siteProd`・`Y_eq_siteProd` による表示であり、2 段目の右辺はその主張の 2 段目の右辺と一致する）。
 `Z_mul_Y_same` は `DefinitionTransferMatrixSymbols.lean` にあり、有限積の具体版を import できないので、準備の表示はここで当てる。 -/
 theorem Z_mul_Y_same_by_kronecker_form {M : ℕ} (m : Fin M) : Z m * Y m = (-Complex.I) • sigmaX m :=
   calc Z m * Y m = siteProd M (jwFamily m pauliZ) * Y m := by
         rw [Z_prefix_kronecker_form m]                         -- 準備の `Z_m` の表示
     _ = siteProd M (jwFamily m pauliZ) * siteProd M (jwFamily m pauliY) := by
         rw [Y_prefix_kronecker_form m]                         -- 準備の `Y_m` の表示
-    _ = (-Complex.I) • sigmaX m := Z_mul_Y_same m       -- `Z_mul_Y_same` の 3〜8 段
+    _ = (-Complex.I) • sigmaX m := by
+        simpa only [Z_eq_siteProd, Y_eq_siteProd] using Z_mul_Y_same m -- `Z_mul_Y_same` の 3〜8 段
 
 /-- 人手 `iH_is_real_symmetric` の主張の `G` の因子 `F_k^{(G)}`（`M_col = r + 2`）: Lean の `j : Fin (r + 2)` の因子が人手の `F_k^{(G)}`
 （`k = finIndexToZZ (r + 2) j`。`def_index_set_from_one_to_n`）である。第 1 因子（像が `1_ℤ` の `j = 0`）と第 `M_col` 因子
@@ -885,10 +886,12 @@ theorem H1plus_one_apply (s t : Conf 1) :
     H1plus 1 s t = (-Complex.I) * pauliX (s 0) (t 0) := by
   have hnext : nextSite (0 : Fin 1) = 0 := Subsingleton.elim _ _
   have hsign : lastSign (M := 1) (-1) 0 = -1 := lastSign_of_last (by simp)
-  rw [H1plus, Fin.sum_univ_one, hsign, hnext, Matrix.smul_apply, Y, Z, Matrix.mul_apply,
+  rw [H1plus, Fin.sum_univ_one, hsign, hnext, Matrix.smul_apply, Y, Z]
+  simp only [Fin.val_zero, jwPrefix_zero, one_mul]
+  rw [Matrix.mul_apply,
     ← Equiv.sum_comp (Equiv.funUnique (Fin 1) (Fin 2)).symm]
-  simp only [siteProd_apply, Fin.prod_univ_one, jwFamily_self, Equiv.funUnique_symm_apply,
-    Fin.sum_univ_two]
+  simp only [sigmaY, sigmaZ, siteOp_apply, siteProd_apply, Fin.prod_univ_one,
+    Function.update_self, Equiv.funUnique_symm_apply, Fin.sum_univ_two]
   generalize s 0 = a
   generalize t 0 = b
   fin_cases a <;> fin_cases b <;> simp [pauliX, pauliY, pauliZ, uniqueElim]

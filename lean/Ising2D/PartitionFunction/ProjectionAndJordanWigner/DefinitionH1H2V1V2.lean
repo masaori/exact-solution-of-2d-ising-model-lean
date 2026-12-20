@@ -221,7 +221,8 @@ theorem I_smul_H2_eq_sum_sigmaX :
     calc Z m * Y m
         = siteProd M (jwFamily m pauliZ) * siteProd M (jwFamily m pauliY) := by
           rw [Z_prefix_kronecker_form, Y_prefix_kronecker_form]
-      _ = (-Complex.I) • sigmaX m := Z_mul_Y_same m
+      _ = (-Complex.I) • sigmaX m := by
+        simpa only [Z_eq_siteProd, Y_eq_siteProd] using Z_mul_Y_same m
   rw [hsite, smul_smul]
   norm_num [Complex.I_mul_I]
 

@@ -16,6 +16,7 @@ import Mathlib.LinearAlgebra.Multilinear.Basic
 import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 import Mathlib.LinearAlgebra.Matrix.StdBasis
 import Ising2D.Basic
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerProductSumFactorization
 
 open scoped TensorProduct
 open Module
@@ -41,21 +42,66 @@ noncomputable def siteProd (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) : TensorPo
 theorem siteProd_apply (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (s t : Conf M) :
     siteProd M x s t = ∏ i : Fin M, x i (s i) (t i) := rfl
 
-/-- `siteProd` は単位元を単位元に送る。 -/
-theorem siteProd_one : siteProd M 1 = 1 := by
+/-- **人手 `kronecker_product_rule` (2)**: `siteProd` は単位元を単位元に送る。 -/
+theorem siteProd_one_positive (m : ℕ) : siteProd (m + 1) 1 = 1 := by
   ext s t
   simp only [siteProd_apply, Pi.one_apply, Matrix.one_apply]
-  rw [Finset.prod_boole]
-  simp [funext_iff]
+  by_cases hst : s = t
+  · subst t
+    simp
+  · have hdiff : ∃ k : Fin (m + 1), s k ≠ t k := by
+      by_contra h
+      apply hst
+      funext k
+      by_contra hk
+      exact h ⟨k, hk⟩
+    obtain ⟨k, hk⟩ := hdiff
+    rw [if_neg hst]
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (by simp [hk])
 
-/-- `siteProd` は積を保つ。証明の要は `Finset.prod_univ_sum`
-（積と和の入れ替えで、行列積の添字和がスピン配置全体の和になる）。 -/
+/-- 空の因子列も含めた `siteProd_one_positive`。 -/
+theorem siteProd_one : siteProd M 1 = 1 := by
+  cases M with
+  | zero =>
+      ext s t
+      have hst : s = t := funext fun k => k.elim0
+      subst t
+      simp [siteProd_apply]
+  | succ m => exact siteProd_one_positive m
+
+/-- **人手 `kronecker_product_rule` (1)**: `siteProd` は積を保つ。
+行列積の成分、各因子の積の成分、多重添字の和の分解、各因子の行列積の成分の順に照合する。 -/
+theorem siteProd_mul_positive (m : ℕ)
+    (x y : Fin (m + 1) → Matrix (Fin 2) (Fin 2) ℂ) :
+    siteProd (m + 1) (x * y) = siteProd (m + 1) x * siteProd (m + 1) y := by
+  apply Eq.symm
+  ext s t
+  calc
+    (siteProd (m + 1) x * siteProd (m + 1) y) s t
+        = ∑ K : Conf (m + 1), siteProd (m + 1) x s K * siteProd (m + 1) y K t := rfl
+    _ = ∑ K : Conf (m + 1),
+          (∏ k : Fin (m + 1), x k (s k) (K k)) *
+          (∏ k : Fin (m + 1), y k (K k) (t k)) := rfl
+    _ = ∑ K : Conf (m + 1), ∏ k : Fin (m + 1),
+          x k (s k) (K k) * y k (K k) (t k) := by
+            apply Finset.sum_congr rfl
+            intro K _
+            exact complex_product_mul_pairwise
+              (fun k => x k (s k) (K k)) (fun k => y k (K k) (t k))
+    _ = ∏ k : Fin (m + 1), ∑ u : Fin 2, x k (s k) u * y k u (t k) :=
+        sum_over_multi_index_of_product_eq_product_of_sums m
+          (fun k u => x k (s k) u * y k u (t k))
+    _ = ∏ k : Fin (m + 1), (x k * y k) (s k) (t k) := rfl
+    _ = siteProd (m + 1) (x * y) s t := rfl
+
+/-- 空の因子列も含めた `siteProd_mul_positive`。 -/
 theorem siteProd_mul (x y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
     siteProd M (x * y) = siteProd M x * siteProd M y := by
-  ext s t
-  simp only [siteProd_apply, Pi.mul_apply, Matrix.mul_apply]
-  rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
-  exact Finset.sum_congr rfl fun u _ => Finset.prod_mul_distrib
+  cases M with
+  | zero =>
+      ext s t
+      simp [siteProd_apply, Matrix.mul_apply]
+  | succ m => exact siteProd_mul_positive m x y
 
 end Bridge
 

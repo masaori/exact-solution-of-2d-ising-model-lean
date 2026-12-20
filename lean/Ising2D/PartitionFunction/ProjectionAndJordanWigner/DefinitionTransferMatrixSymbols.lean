@@ -29,7 +29,7 @@ Pauli 行列の積の 6 式（`pauliX_mul_pauliX`・`pauliY_mul_pauliY`・`pauli
 
 原文はサイトを `1, …, M` で番号づけるが、Lean では `Fin M`（`0, …, M-1`）を使う。
 原文の添字 `m ∈ {1,…,M}` は、`finIndexToZZ M ⟨m', _⟩ = m`（`def_index_set_from_one_to_n`）を満たす Lean の `⟨m', _⟩ : Fin M` である（下の段落）。
-したがって原文の `Z_1 = σ^z_1`（空の文字列）は、像が `1_ℤ` の `Z ⟨0, _⟩ = sigmaZ ⟨0, _⟩` にあたり、`xString` の値が `1` になることで自動的に満たされる
+したがって原文の `Z_1 = σ^z_1`（空の文字列）は、像が `1_ℤ` の `Z ⟨0, _⟩ = sigmaZ ⟨0, _⟩` にあたり、`jwPrefix` の値が `1` になることで自動的に満たされる
 （旧 Typst の原文が場合分けとして書いている `Z_1 := σ^z_1` は、Lean では特別扱い不要。いまの人手 `def_jordan_wigner_Z_matrices` も場合分けを置かず、`Z_1 = σ_1^z` を有限積の `r = 1` の場合として導く）。
 
 人手の添字 `j ∈ {1,…,M}` と Lean の `i : Fin M` の行き来は、名前を付けた写像 `finIndexToZZ M`（`def_index_set_from_one_to_n`。`i ↦ ι_{ℕ→ℤ}(i.val) + 1_ℤ`）を通す。
@@ -623,12 +623,22 @@ theorem jwFamily_of_gt {m i : Fin M} {A : Matrix (Fin 2) (Fin 2) ℂ}
   have h2 : i ≠ m := fun he => absurd (congrArg Fin.val he) (by omega)
   simp [jwFamily, h1, h2]
 
-/-- 旧 Typst の原文の `Z_m := σ^x_1 ⋯ σ^x_{m-1} σ^z_m`（`Z_1 := σ^z_1`）。
-原文の添字 `k ∈ {1,…,M}` の `Z_k` は、`finIndexToZZ M m = k`（`def_index_set_from_one_to_n`）を満たす `m : Fin M` の `Z m` で、像が `1_ℤ` の `Z ⟨0, _⟩` が原文の `Z_1` にあたる。 -/
-noncomputable def Z (m : Fin M) : TensorPow M := siteProd M (jwFamily m pauliZ)
+/-- サイト行列を左から順に掛けた接頭積。 -/
+noncomputable def jwPrefix (M : ℕ) : ℕ → TensorPow M
+  | 0 => 1
+  | r + 1 => jwPrefix M r * if h : r < M then sigmaX ⟨r, h⟩ else 1
 
-/-- 旧 Typst の原文の `Y_m := σ^x_1 ⋯ σ^x_{m-1} σ^y_m`（`Y_1 := σ^y_1`）。 -/
-noncomputable def Y (m : Fin M) : TensorPow M := siteProd M (jwFamily m pauliY)
+theorem jwPrefix_zero : jwPrefix M 0 = 1 := rfl
+
+theorem jwPrefix_succ (r : ℕ) (h : r < M) :
+    jwPrefix M (r + 1) = jwPrefix M r * sigmaX ⟨r, h⟩ := by
+  rw [jwPrefix, dif_pos h]
+
+/-- `Z_m := σ^x_1 ⋯ σ^x_{m-1} σ^z_m`。 -/
+noncomputable def Z (m : Fin M) : TensorPow M := jwPrefix M (m : ℕ) * sigmaZ m
+
+/-- `Y_m := σ^x_1 ⋯ σ^x_{m-1} σ^y_m`。 -/
+noncomputable def Y (m : Fin M) : TensorPow M := jwPrefix M (m : ℕ) * sigmaY m
 
 /-- Jordan–Wigner 文字列。人手の `P_m = σ^x_1 ⋯ σ^x_m`（`m ∈ ℕ`）で、因子 `σ^x` を置くのは人手の添字 `finIndexToZZ M i` が `ι_{ℕ→ℤ}(m)` 以下のサイト
 （`finIndexToZZ_le_inclusion_iff_val_lt` で定義の条件 `(i : ℕ) < m` と同値）。
@@ -666,10 +676,16 @@ theorem xString_succ (m : ℕ) (h : m < M) :
       if_neg hne, mul_one]
 
 /-- 原文どおりの分解 `Z_m = (σ^x_1 ⋯ σ^x_{m-1}) σ^z_m`。 -/
-theorem Z_eq_xString_mul (m : Fin M) : Z m = xString M (m : ℕ) * sigmaZ m := by
+theorem jwPrefix_eq_xString : ∀ r : ℕ, r ≤ M → jwPrefix M r = xString M r
+  | 0, _ => by rw [jwPrefix, xString_zero]
+  | r + 1, h => by
+      have hr : r < M := Nat.lt_of_succ_le h
+      rw [jwPrefix, dif_pos hr, jwPrefix_eq_xString r (Nat.le_of_lt hr), xString_succ r hr]
+
+theorem siteProd_jwZ_eq_xString_mul (m : Fin M) :
+    siteProd M (jwFamily m pauliZ) = xString M (m : ℕ) * sigmaZ m := by
   calc
-    -- 本文: `Z_m` の定義を、接頭文字列とサイト行列の積へ書き換える。
-    Z m = siteProd M (jwFamily m pauliZ) := rfl
+    siteProd M (jwFamily m pauliZ) = siteProd M (jwFamily m pauliZ) := rfl
     -- 本文: 各因子を、接頭文字列の因子とサイト行列の因子との積へ分ける。
     _ = siteProd M ((fun i : Fin M => if (i : ℕ) < (m : ℕ) then pauliX else 1) *
         Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) m pauliZ) := by
@@ -696,10 +712,10 @@ theorem Z_eq_xString_mul (m : Fin M) : Z m = xString M (m : ℕ) * sigmaZ m := b
     _ = xString M (m : ℕ) * sigmaZ m := rfl
 
 /-- 原文どおりの分解 `Y_m = (σ^x_1 ⋯ σ^x_{m-1}) σ^y_m`。 -/
-theorem Y_eq_xString_mul (m : Fin M) : Y m = xString M (m : ℕ) * sigmaY m := by
+theorem siteProd_jwY_eq_xString_mul (m : Fin M) :
+    siteProd M (jwFamily m pauliY) = xString M (m : ℕ) * sigmaY m := by
   calc
-    -- 本文: `Y_m` の定義を、接頭文字列とサイト行列の積へ書き換える。
-    Y m = siteProd M (jwFamily m pauliY) := rfl
+    siteProd M (jwFamily m pauliY) = siteProd M (jwFamily m pauliY) := rfl
     -- 本文: 各因子を、接頭文字列の因子とサイト行列の因子との積へ分ける。
     _ = siteProd M ((fun i : Fin M => if (i : ℕ) < (m : ℕ) then pauliX else 1) *
         Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) m pauliY) := by
@@ -725,6 +741,18 @@ theorem Y_eq_xString_mul (m : Fin M) : Y m = xString M (m : ℕ) * sigmaY m := b
     -- 本文: サイト行列を `σ_m^y` の定義へ戻す。
     _ = xString M (m : ℕ) * sigmaY m := rfl
 
+theorem Z_eq_xString_mul (m : Fin M) : Z m = xString M (m : ℕ) * sigmaZ m := by
+  rw [Z, jwPrefix_eq_xString (m : ℕ) (Nat.le_of_lt m.isLt)]
+
+theorem Y_eq_xString_mul (m : Fin M) : Y m = xString M (m : ℕ) * sigmaY m := by
+  rw [Y, jwPrefix_eq_xString (m : ℕ) (Nat.le_of_lt m.isLt)]
+
+theorem Z_eq_siteProd (m : Fin M) : Z m = siteProd M (jwFamily m pauliZ) := by
+  rw [Z_eq_xString_mul, siteProd_jwZ_eq_xString_mul]
+
+theorem Y_eq_siteProd (m : Fin M) : Y m = siteProd M (jwFamily m pauliY) := by
+  rw [Y_eq_xString_mul, siteProd_jwY_eq_xString_mul]
+
 /-- 原文の `Z_1 = σ^z_1`（Lean の添字では `Z 0 = σ^z_0`）。
 旧 Typst の原文では場合分けで与えている（いまの人手は有限積の `r = 1` の場合として導く）が、`xString` の空積が `I` になるので自動的に従う。 -/
 theorem Z_zero (h : 0 < M) : Z (⟨0, h⟩ : Fin M) = sigmaZ ⟨0, h⟩ := by
@@ -735,16 +763,15 @@ theorem Z_zero (h : 0 < M) : Z (⟨0, h⟩ : Fin M) = sigmaZ ⟨0, h⟩ := by
 `Z_mY_m` の鎖も同じ道で、そちらは 1・2 行目を 1 行にまとめている）。
 
 人手との対応: 人手の準備の `Z_m`・`Y_m` のクロネッカー積表示（`def_jordan_wigner_Z_matrices`・`def_jordan_wigner_Y_matrices` と
-`site_pauli_prefix_product_kronecker_form`）は、Lean では `Z`・`Y` の定義そのもの（`siteProd` に `jwFamily` を入れたもの）なので、
-`calc` の 1・2 段は `rfl` である（Lean の `Z`・`Y` が人手の積 `∏_{j=1}^{m}F_j^{(z)}`・`∏_{j=1}^{m}F_j^{(y)}` に等しいことは、
-`site_pauli_prefix_product_kronecker_form` の具体版を使う `Z_eq_finiteMatrixProduct`・`Y_eq_finiteMatrixProduct`（`ClaimSitePauliPrefixProductKroneckerForm.lean`）が持つ）。
+`site_pauli_prefix_product_kronecker_form`）は `Z_eq_siteProd`・`Y_eq_siteProd` で読む。Lean の `Z`・`Y` が人手の積 `∏_{j=1}^{m}F_j^{(z)}`・`∏_{j=1}^{m}F_j^{(y)}` に等しいことは、
+`site_pauli_prefix_product_kronecker_form` の具体版を使う `Z_eq_finiteMatrixProduct`・`Y_eq_finiteMatrixProduct`（`ClaimSitePauliPrefixProductKroneckerForm.lean`）が持つ。
 人手の添字 `k ∈ {1,…,M}`（人手の鎖では `m`）は `finIndexToZZ M m = k`（`def_index_set_from_one_to_n`）を満たす Lean の `m : Fin M` で、人手の「第 `1` から第 `k-1` 因子」「第 `k+1` 以降の因子」は
 像の ℤ の比較 `finIndexToZZ M i < finIndexToZZ M m`・`finIndexToZZ M m < finIndexToZZ M i` である（定義 `jwFamily` へは `finIndexToZZ_lt_iff_val_lt` で移す）。 -/
 theorem Z_mul_Y_same (m : Fin M) : Z m * Y m = (-Complex.I) • sigmaX m := by
   calc
-    Z m * Y m = siteProd M (jwFamily m pauliZ) * Y m := rfl
+    Z m * Y m = siteProd M (jwFamily m pauliZ) * Y m := by rw [Z_eq_siteProd]
                                                         -- 準備の `Z_m` の表示
-    _ = siteProd M (jwFamily m pauliZ) * siteProd M (jwFamily m pauliY) := rfl
+    _ = siteProd M (jwFamily m pauliZ) * siteProd M (jwFamily m pauliY) := by rw [Y_eq_siteProd]
                                                         -- 準備の `Y_m` の表示
     _ = siteProd M (fun i =>
         if finIndexToZZ M i < finIndexToZZ M m then pauliX * pauliX

@@ -4,7 +4,7 @@
 対応する人手証明のラベル: `site_pauli_prefix_product_kronecker_form`
 （`structured-latex/content/partition_function_projection_and_jordan_wigner.ts` の
 `projection_claim_site_pauli_prefix_product_kronecker_form`）。
-同じファイルで、Lean の `Z`・`Y`（クロネッカー積 `siteProd` で定義）が人手の定義
+同じファイルで、Lean の `Z`・`Y`（サイト行列の順序付き積で定義）が人手の定義
 `def_jordan_wigner_Z_matrices`・`def_jordan_wigner_Y_matrices` の行列の有限積 `∏_{j=1}^{m}F_j^{(z)}`・`∏_{j=1}^{m}F_j^{(y)}`
 （因子 `F_j^{(z)}`・`F_j^{(y)}` と積の読み方は同じ 2 つの定義が定める）に等しいことを示す。
 
@@ -225,7 +225,7 @@ theorem finiteMatrixProduct_jwFactor_kronecker_form (m : Fin M) (A : Matrix (Fin
           rw [jwFamily_of_gt hv, prefixKroneckerFamily, dif_neg (by omega)]
 
 /-- `σ_1^x⋯σ_{m-1}^x σ_m^{A} = ∏_{j=1}^{m}F_j`（人手の `m` は Lean の `m + 1`）。`Z`・`Y` に共通の鎖。
-左辺の `siteProd M (jwFamily m A)` が Lean の `Z`・`Y` の定義、右辺が人手の `def_jordan_wigner_Z_matrices`・`def_jordan_wigner_Y_matrices`
+左辺の `siteProd M (jwFamily m A)` は `Z`・`Y` のクロネッカー表示、右辺が人手の `def_jordan_wigner_Z_matrices`・`def_jordan_wigner_Y_matrices`
 の積を `def_finite_product_of_matrices` で読んだものである。 -/
 theorem jw_eq_finiteMatrixProduct (m : Fin M) (A : Matrix (Fin 2) (Fin 2) ℂ) :
     siteProd M (jwFamily m A) = finiteMatrixProduct (m : ℕ) (jwFactor m A) :=
@@ -233,12 +233,12 @@ theorem jw_eq_finiteMatrixProduct (m : Fin M) (A : Matrix (Fin 2) (Fin 2) ℂ) :
 
 /-- **Lean の `Z` は人手 `def_jordan_wigner_Z_matrices` の `Z_m = σ_1^x⋯σ_{m-1}^xσ_m^z = ∏_{j=1}^{m}F_j^{(z)}`**（人手の `m` は Lean の `m + 1`）。 -/
 theorem Z_eq_finiteMatrixProduct (m : Fin M) : Z m = finiteMatrixProduct (m : ℕ) (jwFactor m pauliZ) :=
-  calc Z m = siteProd M (jwFamily m pauliZ) := rfl     -- Lean の `Z` の定義
+  calc Z m = siteProd M (jwFamily m pauliZ) := Z_eq_siteProd m
     _ = finiteMatrixProduct (m : ℕ) (jwFactor m pauliZ) := jw_eq_finiteMatrixProduct m pauliZ
 
 /-- **Lean の `Y` は人手 `def_jordan_wigner_Y_matrices` の `Y_m = σ_1^x⋯σ_{m-1}^xσ_m^y = ∏_{j=1}^{m}F_j^{(y)}`**（人手の `m` は Lean の `m + 1`）。 -/
 theorem Y_eq_finiteMatrixProduct (m : Fin M) : Y m = finiteMatrixProduct (m : ℕ) (jwFactor m pauliY) :=
-  calc Y m = siteProd M (jwFamily m pauliY) := rfl     -- Lean の `Y` の定義
+  calc Y m = siteProd M (jwFamily m pauliY) := Y_eq_siteProd m
     _ = finiteMatrixProduct (m : ℕ) (jwFactor m pauliY) := jw_eq_finiteMatrixProduct m pauliY
 
 /-- **`Z_m` の表示の 4 行**（人手 `iH_is_real_symmetric` の Step 1 の準備と `H1_plus_in_sigma_z_form` の準備 1 が共有する。人手の `m` は Lean の `m + 1`）:

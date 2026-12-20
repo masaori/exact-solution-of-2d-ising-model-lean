@@ -70,10 +70,13 @@ variable {M : ℕ}
 /-! ## Step 1: サイト演算子との関係 -/
 
 /-- `ε = σ^x_1 ⋯ σ^x_M` は全サイトに `σ^x` を置いたクロネッカー積である（人手 `global_spin_flip_kronecker_form`）。
-人手の `M_col ∈ ℤ_{≥1}` は `global_spin_flip_kronecker_form`（人手の 2 行の鎖と 1 対 1）で、人手に無い `M = 0` は
-`epsilon_eq_siteProd_pauliX_by_induction` で埋める。 -/
+人手の `M_col ∈ ℤ_{≥1}` は `global_spin_flip_kronecker_form`（人手の 2 行の鎖と 1 対 1）で、空のサイト集合の場合は定義から示す。 -/
 theorem epsilon_eq_siteProd : ∀ M : ℕ, epsilon M = siteProd M (fun _ => pauliX)
-  | 0 => epsilon_eq_siteProd_pauliX_by_induction
+  | 0 => by
+      ext s t
+      have hst : s = t := funext fun k => k.elim0
+      subst t
+      simp [epsilon, sigmaXPrefixProduct, siteProd_apply]
   | n + 1 => global_spin_flip_kronecker_form n
 
 /-- ただ 1 サイトで反可換なら `ε` と反交換する、の形にした補助補題。 -/

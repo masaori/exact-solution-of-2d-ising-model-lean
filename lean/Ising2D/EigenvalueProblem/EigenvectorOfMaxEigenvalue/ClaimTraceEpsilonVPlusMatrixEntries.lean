@@ -29,8 +29,9 @@
 `Gf_{ι(s)} = (s(M_col)s(1))_ℂf_{ι(s)}` は `boundaryG_mulVec_basisVec`（`D0_G_diagonal_action`）、`exp_of_diagonal_matrix` は
 `matExp_diagonal`、`real_inclusion_preserves_product` は `real_inclusion_mul` である。`complex_exp_of_real_argument` は
 具体版 `complex_exp_of_real_argument`（`ClaimComplexExpOfRealArgument.lean`）を引く。
-人手 (b) の理由のうち「`ε` はすべての成分を入れ替える」は `epsilon_mulVec_basisVec`（`ε f_I = f_{π(I)}`、
-`π` は `flipConf`）であり、`ι` のもとで `π(ι(s)) = ι(-s)` となること（人手の `+1 ↦ 1`, `-1 ↦ 2` の入れ替え）を
+人手 (b) の理由のうち「`ε` はすべての成分を入れ替える」は `epsilon_mulVec_basisVec_kronecker`
+（各 `σ_m^x` の作用を `kronecker_product_rule_mulVec` で示し、接頭積で積み上げる）であり、
+`ι` のもとで `π(ι(s)) = ι(-s)` となること（人手の `+1 ↦ 1`, `-1 ↦ 2` の入れ替え）を
 `configBasisIso_negSpinConf` で示す。
 人手 Step 4 は (b) の 3 行（列 `ord(s)` の成分 `ε_{ord(s'),ord(s)} = δ_{-s=s'}`）を、`s → t`、`s' → s` と置いて行 `ord(s)` の成分に使う。
 `ε_{ord(s),ord(t)} = δ_{-t=s}` が `1_ℂ` になるのは `t = -s` のときだけで、それには `-(-s) = s` を使う。人手はこれを
@@ -48,6 +49,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerProductRuleOnVectors
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSigmaZDiagonalAction
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonD0GCommuteAndDiagonalAction
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
@@ -346,6 +349,74 @@ theorem boundaryG_apply_configBasisIso_self (hM : M ≠ 0) (s : SpinConf M) :
 
 /-! ## Step 3 (b) -/
 
+private theorem pauliX_mulVec_single_plus (b : Fin 2) :
+    pauliX *ᵥ (Pi.single b (1 : ℂ)) = Pi.single (flipIdx b) 1 := by
+  funext i
+  fin_cases b <;> fin_cases i <;>
+    simp [pauliX, Matrix.mulVec, dotProduct, Fin.sum_univ_two, flipIdx, Pi.single]
+
+/-- `σ_m^x` は第 `m` 因子だけの基底ベクトルを入れ替える。 -/
+private theorem sigmaX_mulVec_basisVec_kronecker (n : ℕ) (m : Fin (n + 1))
+    (I : Conf (n + 1)) :
+    sigmaX m *ᵥ basisVec I = basisVec (Function.update I m (flipIdx (I m))) := by
+  calc
+    sigmaX m *ᵥ basisVec I =
+        siteProd (n + 1) (Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) m pauliX) *ᵥ
+          vecKron (n + 1) (fun k => (Pi.single (I k) (1 : ℂ) : Fin 2 → ℂ)) := by
+          rw [sigmaX, siteOp_apply, basisVec_eq_vecKron]
+    _ = vecKron (n + 1) (fun k => Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) m pauliX k *ᵥ
+          (Pi.single (I k) (1 : ℂ) : Fin 2 → ℂ)) :=
+      kronecker_product_rule_mulVec n (Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) m pauliX)
+        (fun k => (Pi.single (I k) (1 : ℂ) : Fin 2 → ℂ))
+    _ = vecKron (n + 1) (fun k =>
+          (Pi.single (Function.update I m (flipIdx (I m)) k) (1 : ℂ) : Fin 2 → ℂ)) := by
+      congr 1
+      funext k
+      by_cases h : k = m
+      · subst k
+        simp only [Function.update_self]
+        exact pauliX_mulVec_single_plus (I m)
+      · rw [Function.update_of_ne h, Function.update_of_ne h]
+        exact Matrix.one_mulVec _
+    _ = basisVec (Function.update I m (flipIdx (I m))) := by
+      rw [basisVec_eq_vecKron]
+
+/-- `σ_1^x⋯σ_k^x` は第 `1,…,k` 因子を順に入れ替える。 -/
+private theorem sigmaXPrefixProduct_mulVec_basisVec_kronecker (n : ℕ) :
+    ∀ k, k ≤ n + 1 → ∀ I : Conf (n + 1),
+      sigmaXPrefixProduct (n + 1) k *ᵥ basisVec I = basisVec (flipBelow k I)
+  | 0, _, I => by
+      rw [sigmaXPrefixProduct, Matrix.one_mulVec]
+      exact congrArg basisVec (funext fun m => by simp [flipBelow])
+  | k + 1, hk, I => by
+      have hkM : k < n + 1 := by omega
+      rw [sigmaXPrefixProduct, dif_pos hkM, ← Matrix.mulVec_mulVec,
+        sigmaX_mulVec_basisVec_kronecker n, sigmaXPrefixProduct_mulVec_basisVec_kronecker n k (by omega)]
+      congr 1
+      funext m
+      simp only [flipBelow, Function.update_apply]
+      rcases lt_trichotomy (m : ℕ) k with h | h | h
+      · have hne : m ≠ ⟨k, hkM⟩ := fun hc => by rw [hc] at h; exact lt_irrefl _ h
+        rw [if_pos h, if_neg hne, if_pos (by omega)]
+      · have heq : m = ⟨k, hkM⟩ := Fin.ext h
+        rw [if_neg (by omega), if_pos heq, if_pos (by omega), heq]
+      · have hne : m ≠ ⟨k, hkM⟩ := fun hc => by rw [hc] at h; exact lt_irrefl _ h
+        rw [if_neg (by omega), if_neg hne, if_neg (by omega)]
+
+/-- `εf_I = f_{π(I)}` は各 `σ_m^x` の作用を積み上げて得る。 -/
+private theorem epsilon_mulVec_basisVec_kronecker (n : ℕ) (I : Conf (n + 1)) :
+    epsilon (n + 1) *ᵥ basisVec I = basisVec (flipConf I) := by
+  calc
+    epsilon (n + 1) *ᵥ basisVec I =
+        sigmaXPrefixProduct (n + 1) (n + 1) *ᵥ basisVec I := rfl
+    _ = basisVec (flipBelow (n + 1) I) :=
+      sigmaXPrefixProduct_mulVec_basisVec_kronecker n (n + 1) le_rfl I
+    _ = basisVec (flipConf I) := by
+      congr 1
+      funext m
+      have hm : (m : ℕ) < n + 1 := m.isLt
+      simp [flipBelow, flipConf, hm]
+
 /-- 人手 (b) の理由の、`ι`（`+1 ↦ 1`, `-1 ↦ 2`）のもとで全成分の入れ替えが `s ↦ -s` になる段:
 `π(ι(s)) = ι(-s)`。 -/
 theorem configBasisIso_negSpinConf (s : SpinConf M) :
@@ -360,10 +431,18 @@ theorem configBasisIso_negSpinConf (s : SpinConf M) :
 
 /-- **人手 Step 3 (b)**: `εf_{ι(s)} = f_{ι(-s)}`。 -/
 theorem epsilon_mulVec_basisVec_configBasisIso (s : SpinConf M) :
-    epsilon M *ᵥ basisVec (configBasisIso M s) = basisVec (configBasisIso M (negSpinConf s)) :=
-  calc epsilon M *ᵥ basisVec (configBasisIso M s)
-      = basisVec (flipConf (configBasisIso M s)) := epsilon_mulVec_basisVec _
-    _ = basisVec (configBasisIso M (negSpinConf s)) := by rw [configBasisIso_negSpinConf]
+    epsilon M *ᵥ basisVec (configBasisIso M s) = basisVec (configBasisIso M (negSpinConf s)) := by
+  cases M with
+  | zero =>
+      calc epsilon 0 *ᵥ basisVec (configBasisIso 0 s)
+          = basisVec (flipConf (configBasisIso 0 s)) := epsilon_mulVec_basisVec _
+        _ = basisVec (configBasisIso 0 (negSpinConf s)) := by rw [configBasisIso_negSpinConf]
+  | succ n =>
+      calc epsilon (n + 1) *ᵥ basisVec (configBasisIso (n + 1) s)
+          = basisVec (flipConf (configBasisIso (n + 1) s)) :=
+            epsilon_mulVec_basisVec_kronecker n _
+        _ = basisVec (configBasisIso (n + 1) (negSpinConf s)) := by
+            rw [configBasisIso_negSpinConf]
 
 open Classical in
 /-- **人手 Step 3 (b) の 3 行**: `ε_{ord(s'),ord(s)} = (εf_{ι(s)})_{ord(s')} = (f_{ι(-s)})_{ord(s')} = δ_{-s=s'}`。

@@ -9,8 +9,8 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 準備の `M = 1`（両辺とも `c_1(1) + c_1(2)`） | `sum_over_multi_index_of_product_eq_product_of_sums` の `0` の節の `calc` の 2 段 |
-| 準備の `M → M+1` の 5 行（最後の成分で有限和を分ける → 有限積の最後の因子を分ける → 分配律 → 帰納法の仮定 → 有限積の最後の因子を戻す） | 同じく `M + 1` の節の `calc` の 4 段（1 段目の `sum_conf_succ_eq_sum_last_sum_init` が人手の 1・2 行目を 2 段の `calc` で持つ） |
+| 準備の `M = 1`（両辺とも `c_1(1) + c_1(2)`） | `ClaimKroneckerProductSumFactorization.lean` の `sum_over_multi_index_of_product_eq_product_of_sums` の `0` の節の `calc` の 2 段 |
+| 準備の `M → M+1` の 5 行（最後の成分で有限和を分ける → 有限積の最後の因子を分ける → 分配律 → 帰納法の仮定 → 有限積の最後の因子を戻す） | 同ファイルの `M + 1` の節の `calc` の 4 段（1 段目の `sum_conf_succ_eq_sum_last_sum_init` が人手の 1・2 行目を 2 段の `calc` で持つ） |
 | (3) の 6 行（行列と数ベクトルの積の定義 → `ν` は全単射・`⊠` の定義 → 複素数の積の可換律・結合律 → 準備を `c_k(t) = (A_k)_{i_kt}(v_k)_t` に適用 → 行列と数ベクトルの積の定義 → `⊠` の定義） | `kronecker_product_rule_mulVec` の `calc` の 6 段 |
 
 - 人手の `M ∈ ℤ_{≥1}` は Lean の `M + 1` である（添字は 0 始まりで、人手の `k` は `k - 1`、成分の番号 `1, 2` は `0, 1`）。
@@ -33,6 +33,7 @@
 （3 段目の可換律・結合律が必要十分版の仮定 `hmed` を `finProdLeft_mul'` へ渡す段）に当たる。
 -/
 import Ising2D.Representation
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerProductSumFactorization
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionKroneckerProductOfVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
@@ -41,59 +42,6 @@ import Mathlib.Data.Fin.Tuple.Basic
 namespace Ising2D
 
 open Matrix
-
-/-- 人手の準備の `M → M+1` の 1・2 行目（最後の成分で有限和を分けることと、
-`def_finite_product_of_complex_numbers` の帰納の式で最後の因子を分ける段）:
-`Σ_{(t_1,…,t_{M+1}) ∈ 𝓘_{M+1}} Π_{k=1}^{M+1} c_k(t_k) = Σ_{t=1}^{2} Σ_{K ∈ 𝓘_M} (Π_{k=1}^{M} c_k(t_k)) c_{M+1}(t)`
-（人手の `M` は Lean の `M + 1`）。 -/
-theorem sum_conf_succ_eq_sum_last_sum_init (M : ℕ) (c : Fin (M + 2) → Fin 2 → ℂ) :
-    ∑ K : Conf (M + 2), ∏ k, c k (K k)
-      = ∑ t : Fin 2, ∑ K : Conf (M + 1),
-          (∏ k : Fin (M + 1), c (Fin.castSucc k) (K k)) * c (Fin.last (M + 1)) t :=
-  calc ∑ K : Conf (M + 2), ∏ k, c k (K k)
-      = ∑ t : Fin 2, ∑ K : Conf (M + 1), ∏ k, c k ((Fin.snoc K t : Conf (M + 2)) k) :=
-        calc ∑ K : Conf (M + 2), ∏ k, c k (K k)
-            = ∑ p : Fin 2 × Conf (M + 1),
-                ∏ k, c k ((Fin.snoc p.2 p.1 : Conf (M + 2)) k) :=
-              (Fintype.sum_equiv (Fin.snocEquiv (fun _ => Fin 2)) _ _ (fun _ => rfl)).symm
-          _ = ∑ t : Fin 2, ∑ K : Conf (M + 1),
-                ∏ k, c k ((Fin.snoc K t : Conf (M + 2)) k) :=
-              Fintype.sum_prod_type _
-                                                                                -- 最後の成分で有限和を分割
-    _ = ∑ t : Fin 2, ∑ K : Conf (M + 1),
-          (∏ k : Fin (M + 1), c (Fin.castSucc k) (K k)) * c (Fin.last (M + 1)) t :=
-        Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun K _ => by
-          rw [Fin.prod_univ_castSucc]
-          simp only [Fin.snoc_castSucc, Fin.snoc_last]                           -- `def_finite_product_of_complex_numbers` の帰納の式（最後の因子を分ける）
-
-/-- **人手 `kronecker_product_rule` の証明の準備**（多重添字の和を各因子ごとの和の積へ直すこと）:
-`Σ_{K ∈ 𝓘_M} Π_{k=1}^{M} c_k(t_k) = Π_{k=1}^{M} (Σ_{t=1}^{2} c_k(t))`（人手の `M` は Lean の `M + 1`）。 -/
-theorem sum_over_multi_index_of_product_eq_product_of_sums :
-    ∀ (M : ℕ) (c : Fin (M + 1) → Fin 2 → ℂ),
-      ∑ K : Conf (M + 1), ∏ k, c k (K k) = ∏ k, ∑ t : Fin 2, c k t
-  | 0, c =>
-    calc ∑ K : Conf 1, ∏ k, c k (K k)
-        = c 0 0 + c 0 1 := by                                                 -- 左辺は `c_1(1) + c_1(2)`
-          rw [Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)) _ (fun t => c 0 t)
-            (fun K => Fin.prod_univ_one _)]
-          exact Fin.sum_univ_two _
-      _ = ∏ k, ∑ t : Fin 2, c k t := by                                       -- 右辺も `c_1(1) + c_1(2)`
-          rw [Fin.prod_univ_one, Fin.sum_univ_two]
-  | M + 1, c =>
-    calc ∑ K : Conf (M + 2), ∏ k, c k (K k)
-        = ∑ t : Fin 2, ∑ K : Conf (M + 1),
-            (∏ k : Fin (M + 1), c (Fin.castSucc k) (K k)) * c (Fin.last (M + 1)) t :=
-          sum_conf_succ_eq_sum_last_sum_init M c                              -- 最後の成分で場合分けした有限和の分割
-      _ = (∑ K : Conf (M + 1), ∏ k : Fin (M + 1), c (Fin.castSucc k) (K k))
-            * ∑ t : Fin 2, c (Fin.last (M + 1)) t := by
-          rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl fun t _ => (Finset.sum_mul _ _ _).symm   -- 分配律
-      _ = (∏ k : Fin (M + 1), ∑ s : Fin 2, c (Fin.castSucc k) s)
-            * ∑ t : Fin 2, c (Fin.last (M + 1)) t := by
-          rw [sum_over_multi_index_of_product_eq_product_of_sums M (fun k => c (Fin.castSucc k))]
-                                                                              -- 帰納法の仮定
-      _ = ∏ k, ∑ t : Fin 2, c k t :=
-          (Fin.prod_univ_castSucc (fun k => ∑ t : Fin 2, c k t)).symm         -- 有限積の最後の因子を戻した（積の定義）
 
 /-- **人手 `kronecker_product_rule` (3)**: `(A_1⊠⋯⊠A_M)(v_1⊠⋯⊠v_M) = (A_1v_1)⊠⋯⊠(A_Mv_M)`
 （人手の `M` は Lean の `M + 1`）。 -/
@@ -110,26 +58,7 @@ theorem kronecker_product_rule_mulVec (M : ℕ) (A : Fin (M + 1) → Matrix (Fin
             let a : Fin (M + 1) → ℂ := fun k => A k (I k) (K k)
             let b : Fin (M + 1) → ℂ := fun k => v k (K k)
             change (∏ k, a k) * (∏ k, b k) = ∏ k, a k * b k
-            have hprod : ∀ s : Finset (Fin (M + 1)),
-                s.prod a * s.prod b = s.prod (fun k => a k * b k) := by
-              intro s
-              induction s using Finset.induction_on with
-              | empty => simp
-              | @insert k s hk ih =>
-                simp only [Finset.prod_insert hk]
-                calc (a k * s.prod a) * (b k * s.prod b)
-                    = a k * (s.prod a * (b k * s.prod b)) :=
-                      complex_numbers_form_a_field_mul_assoc _ _ _
-                  _ = a k * ((s.prod a * b k) * s.prod b) := by
-                      rw [← complex_numbers_form_a_field_mul_assoc (s.prod a) (b k) (s.prod b)]
-                  _ = a k * ((b k * s.prod a) * s.prod b) := by
-                      rw [complex_numbers_form_a_field_mul_comm (s.prod a) (b k)]
-                  _ = a k * (b k * (s.prod a * s.prod b)) := by
-                      rw [complex_numbers_form_a_field_mul_assoc (b k) (s.prod a) (s.prod b)]
-                  _ = (a k * b k) * (s.prod a * s.prod b) :=
-                      (complex_numbers_form_a_field_mul_assoc _ _ _).symm
-                  _ = (a k * b k) * s.prod (fun k => a k * b k) := by rw [ih]
-            exact hprod Finset.univ
+            exact complex_product_mul_pairwise a b
                                                                               -- 複素数の積の可換律・結合律を各添字へ帰納的に適用
     _ = ∏ k, ∑ t : Fin 2, A k (I k) t * v k t :=
           sum_over_multi_index_of_product_eq_product_of_sums M (fun k t => A k (I k) t * v k t)

@@ -26,7 +26,7 @@
 * 冒頭の `I^* = I` は、人手が `identity_matrix_is_positive_definite`（`I` は正定値なのでエルミート）を引いているので、その `TensorPow M` の
   具体版 `identity_matrix_is_positive_definite_tensorPow`（`ClaimIdentityMatrixIsPositiveDefinite.lean`）の第 1 成分を引く。
 * このファイルの `identity_conjTranspose_tensorPow`（`I^* = I` の成分の 5 段）と `star_identity_entry_tensorPow` は、
-  `check_number_operator_is_hermitian` の `Z_j^*` の鎖の空の積 `I`（`ClaimPositiveDefinite.lean` の `xString_conjTranspose`）などが使う。
+  `check_number_operator_is_hermitian` の `Z_j^*` の鎖の空の積 `I`（`ClaimPositiveDefinite.lean` の `jwPrefix_conjTranspose`）などが使う。
 * `def_matrix_power` の冪 `A^0 := I`・`A^{m+1} := A^mA` は、`TensorPow M` での一致の補題 `tensorPow_pow_zero_and_succ`
   （`DefinitionMatrixOperationsOverMultiIndices.lean`）の二つの式で引く。
 * 部分和の係数 `(1/m!)_ℂ`（実数 `1/m!` の包含）は Lean では `((m! : ℂ))⁻¹` と書いてある（`expPartialSum`）。8 行のうち 5 行目の

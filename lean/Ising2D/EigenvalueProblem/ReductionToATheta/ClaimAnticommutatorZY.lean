@@ -210,12 +210,13 @@ theorem anticomm_Z_Z (μ ν : Fin M) :
   rw [acomm]
   by_cases h : finIndexToZZ M μ = finIndexToZZ M ν
   · have he : μ = ν := (finIndexToZZ_bijective_onto_index_set M).1 μ ν h
-    have h1 : Z μ * Z ν = 1 := by rw [he]; exact jw_sq ν pauliZ pauliZ_mul_pauliZ
-    have h2 : Z ν * Z μ = 1 := by rw [he]; exact jw_sq ν pauliZ pauliZ_mul_pauliZ
+    have h1 : Z μ * Z ν = 1 := by rw [he, Z_eq_siteProd]; exact jw_sq ν pauliZ pauliZ_mul_pauliZ
+    have h2 : Z ν * Z μ = 1 := by rw [he, Z_eq_siteProd]; exact jw_sq ν pauliZ pauliZ_mul_pauliZ
     rw [h1, h2, deltaM_of_image_eq μ ν h, mul_one, two_smul]
-  · have h0 : Z μ * Z ν + Z ν * Z μ = 0 :=
-      jw_anticomm μ ν pauliZ pauliZ pauliZ_mul_pauliX pauliZ_mul_pauliX
-        fun he => absurd (congrArg (finIndexToZZ M) he) h
+  · have h0 : Z μ * Z ν + Z ν * Z μ = 0 := by
+      simpa only [Z_eq_siteProd] using
+        jw_anticomm μ ν pauliZ pauliZ pauliZ_mul_pauliX pauliZ_mul_pauliX
+          fun he => absurd (congrArg (finIndexToZZ M) he) h
     rw [h0, deltaM_of_image_ne μ ν h, mul_zero, zero_smul]
 
 /-- **`[Z_μ, Y_ν]₊ = 0`**（`<anticommutator_of_Z_and_Y>` 第 2 式、原文では TODO）。
@@ -224,8 +225,9 @@ theorem anticomm_Z_Z (μ ν : Fin M) :
 （`σ^y σ^z = -σ^z σ^y` があるので対角成分も消える）。 -/
 theorem anticomm_Z_Y (μ ν : Fin M) : acomm (Z μ) (Y ν) = 0 := by
   rw [acomm]
-  exact jw_anticomm μ ν pauliZ pauliY pauliZ_mul_pauliX pauliY_mul_pauliX
-    fun _ => pauliY_mul_pauliZ_anticomm
+  simpa only [Z_eq_siteProd, Y_eq_siteProd] using
+    (jw_anticomm μ ν pauliZ pauliY pauliZ_mul_pauliX pauliY_mul_pauliX
+      fun _ => pauliY_mul_pauliZ_anticomm)
 
 /-- **`[Y_μ, Y_ν]₊ = 2 I δ^M_{(μ,ν)}`**（`<anticommutator_of_Z_and_Y>` 第 3 式、原文では TODO）。
 人手の添字 `finIndexToZZ M μ, finIndexToZZ M ν ∈ {1, …, M}` の等号で場合を分ける。 -/
@@ -234,12 +236,13 @@ theorem anticomm_Y_Y (μ ν : Fin M) :
   rw [acomm]
   by_cases h : finIndexToZZ M μ = finIndexToZZ M ν
   · have he : μ = ν := (finIndexToZZ_bijective_onto_index_set M).1 μ ν h
-    have h1 : Y μ * Y ν = 1 := by rw [he]; exact jw_sq ν pauliY pauliY_mul_pauliY
-    have h2 : Y ν * Y μ = 1 := by rw [he]; exact jw_sq ν pauliY pauliY_mul_pauliY
+    have h1 : Y μ * Y ν = 1 := by rw [he, Y_eq_siteProd]; exact jw_sq ν pauliY pauliY_mul_pauliY
+    have h2 : Y ν * Y μ = 1 := by rw [he, Y_eq_siteProd]; exact jw_sq ν pauliY pauliY_mul_pauliY
     rw [h1, h2, deltaM_of_image_eq μ ν h, mul_one, two_smul]
-  · have h0 : Y μ * Y ν + Y ν * Y μ = 0 :=
-      jw_anticomm μ ν pauliY pauliY pauliY_mul_pauliX pauliY_mul_pauliX
-        fun he => absurd (congrArg (finIndexToZZ M) he) h
+  · have h0 : Y μ * Y ν + Y ν * Y μ = 0 := by
+      simpa only [Y_eq_siteProd] using
+        jw_anticomm μ ν pauliY pauliY pauliY_mul_pauliX pauliY_mul_pauliX
+          fun he => absurd (congrArg (finIndexToZZ M) he) h
     rw [h0, deltaM_of_image_ne μ ν h, mul_zero, zero_smul]
 
 /-- `[Y_μ, Z_ν]₊ = 0`（`anticomm_Z_Y` の対称版）。 -/

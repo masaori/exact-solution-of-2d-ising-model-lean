@@ -162,7 +162,8 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
   have hnext : finIndexToZZ M (nextSite m) = finIndexToZZ M m + 1 :=
     finIndexToZZ_nextSite_of_lt (by omega)
   have hinj := (finIndexToZZ_bijective_onto_index_set M).1
-  rw [Y, Z, ← siteProd_mul, sigmaZ, sigmaZ, siteOp_apply, siteOp_apply, ← siteProd_mul]
+  rw [Y_eq_siteProd m, Z_eq_siteProd (nextSite m), ← siteProd_mul,
+    sigmaZ, sigmaZ, siteOp_apply, siteOp_apply, ← siteProd_mul]
   let c : Fin M → ℂ := Function.update 1 m (-Complex.I)
   let base : Fin M → Matrix (Fin 2) (Fin 2) ℂ :=
     Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) m pauliZ *
@@ -216,7 +217,8 @@ theorem epsilon_mul_Y_mul_Z_next_of_last (hM : 2 ≤ M) (m : Fin M)
   have hM2 : 2 ≤ inclusionNNtoZZ M := by rw [inclusionNNtoZZ_eq_natCast]; omega
   have hinj := (finIndexToZZ_bijective_onto_index_set M).1
   have hrange := (finIndexToZZ_bijective_onto_index_set M).2.1
-  rw [epsilon_eq_siteProd_for_jordanWigner, Y, Z, ← siteProd_mul, ← siteProd_mul,
+  rw [epsilon_eq_siteProd_for_jordanWigner, Y_eq_siteProd m,
+    Z_eq_siteProd (nextSite m), ← siteProd_mul, ← siteProd_mul,
     sigmaZ, sigmaZ, siteOp_apply, siteOp_apply, ← siteProd_mul]
   let c : Fin M → ℂ := Function.update 1 m Complex.I
   let base : Fin M → Matrix (Fin 2) (Fin 2) ℂ :=

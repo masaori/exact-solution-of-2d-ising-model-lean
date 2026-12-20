@@ -75,20 +75,22 @@ theorem anticomm_Z_Z_of_necSuf (μ ν : Fin M) :
     acomm (Z μ) (Z ν) = (2 * deltaM μ ν) • (1 : TensorPow M) := by
   by_cases h : μ = ν
   · have h1 : Z μ * Z ν = 1 := by
-      rw [h]; exact jw_sq_of_necSuf ν pauliZ pauliZ_mul_pauliZ
+      rw [h, Z_eq_siteProd]; exact jw_sq_of_necSuf ν pauliZ pauliZ_mul_pauliZ
     have h2 : Z ν * Z μ = 1 := by
-      rw [h]; exact jw_sq_of_necSuf ν pauliZ pauliZ_mul_pauliZ
+      rw [h, Z_eq_siteProd]; exact jw_sq_of_necSuf ν pauliZ pauliZ_mul_pauliZ
     rw [acomm, h1, h2, h, deltaM_self, mul_one, two_smul]
-  · have h0 : acomm (Z μ) (Z ν) = 0 :=
-      jw_anticomm_of_necSuf μ ν pauliZ pauliZ pauliZ_mul_pauliX pauliZ_mul_pauliX
-        fun he => absurd he h
+  · have h0 : acomm (Z μ) (Z ν) = 0 := by
+      simpa only [Z_eq_siteProd] using
+        jw_anticomm_of_necSuf μ ν pauliZ pauliZ pauliZ_mul_pauliX pauliZ_mul_pauliX
+          fun he => absurd he h
     rw [h0, deltaM_of_ne h, mul_zero, zero_smul]
 
 /-- **`[Z_μ, Y_ν]₊ = 0` を必要十分版の特殊化として導出した形**
 （`<anticommutator_of_Z_and_Y>` 第 2 式）。 -/
-theorem anticomm_Z_Y_of_necSuf (μ ν : Fin M) : acomm (Z μ) (Y ν) = 0 :=
-  jw_anticomm_of_necSuf μ ν pauliZ pauliY pauliZ_mul_pauliX pauliY_mul_pauliX
-    fun _ => pauliY_mul_pauliZ_anticomm
+theorem anticomm_Z_Y_of_necSuf (μ ν : Fin M) : acomm (Z μ) (Y ν) = 0 := by
+  simpa only [Z_eq_siteProd, Y_eq_siteProd] using
+    (jw_anticomm_of_necSuf μ ν pauliZ pauliY pauliZ_mul_pauliX pauliY_mul_pauliX
+      fun _ => pauliY_mul_pauliZ_anticomm)
 
 /-- **`[Y_μ, Y_ν]₊ = 2 I δ^M_{(μ,ν)}` を必要十分版の特殊化として導出した形**
 （`<anticommutator_of_Z_and_Y>` 第 3 式）。 -/
@@ -96,13 +98,14 @@ theorem anticomm_Y_Y_of_necSuf (μ ν : Fin M) :
     acomm (Y μ) (Y ν) = (2 * deltaM μ ν) • (1 : TensorPow M) := by
   by_cases h : μ = ν
   · have h1 : Y μ * Y ν = 1 := by
-      rw [h]; exact jw_sq_of_necSuf ν pauliY pauliY_mul_pauliY
+      rw [h, Y_eq_siteProd]; exact jw_sq_of_necSuf ν pauliY pauliY_mul_pauliY
     have h2 : Y ν * Y μ = 1 := by
-      rw [h]; exact jw_sq_of_necSuf ν pauliY pauliY_mul_pauliY
+      rw [h, Y_eq_siteProd]; exact jw_sq_of_necSuf ν pauliY pauliY_mul_pauliY
     rw [acomm, h1, h2, h, deltaM_self, mul_one, two_smul]
-  · have h0 : acomm (Y μ) (Y ν) = 0 :=
-      jw_anticomm_of_necSuf μ ν pauliY pauliY pauliY_mul_pauliX pauliY_mul_pauliX
-        fun he => absurd he h
+  · have h0 : acomm (Y μ) (Y ν) = 0 := by
+      simpa only [Y_eq_siteProd] using
+        jw_anticomm_of_necSuf μ ν pauliY pauliY pauliY_mul_pauliX pauliY_mul_pauliX
+          fun he => absurd he h
     rw [h0, deltaM_of_ne h, mul_zero, zero_smul]
 
 /-! ## `Z, Y` の反交換関係を Clifford 形に書き直す
