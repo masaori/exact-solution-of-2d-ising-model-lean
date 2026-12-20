@@ -1,4 +1,18 @@
 import Ising2D
+import Mathlib.Algebra.Ring.Identities
+import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Topology.Algebra.MulAction
+import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.LinearAlgebra.Projection
 open Lean
 
 #eval show CoreM Unit from do
@@ -9,17 +23,27 @@ open Lean
     if line.isEmpty || line.startsWith "#" then continue
     match line.splitOn "\t" with
     | [_label, lemmaName, guard] =>
-      unless guard == "-" ||
-          (match guard.splitOn ":" with
-            | [index, kind] => index.toNat?.isSome &&
-                ["Real", "Complex", "MatrixReal", "MatrixComplex"].contains kind
-            | _ => false) do
+      let guardParts := guard.splitOn ","
+      let mut positions : List Nat := []
+      let mut valid := guard == "-"
+      if guard != "-" then
+        valid := !guardParts.isEmpty
+        for part in guardParts do
+          match part.splitOn ":" with
+          | [index, kind] =>
+            match index.toNat? with
+            | some i =>
+              if !( ["Int", "Real", "Complex", "MatrixReal", "MatrixComplex"].contains kind) ||
+                  positions.any (· ≥ i) then valid := false
+              positions := positions ++ [i]
+            | none => valid := false
+          | _ => valid := false
+      unless valid do
         throwError "表の型ガードが不正: {line}"
       let name := lemmaName.toName
       unless env.contains name do
         throwError "表の mathlib 補題が Lean の環境に無い: {lemmaName}"
-      if guard != "-" then
-        let index := (guard.splitOn ":").head!.toNat!
+      for index in positions do
         let mut ty := (env.find? name).get!.type
         for _ in [0:index] do
           match ty with

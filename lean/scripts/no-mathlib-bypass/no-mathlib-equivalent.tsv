@@ -1,0 +1,363 @@
+# 本文の証明付き主張のラベル<TAB>対応する mathlib 補題が無いと査定した根拠
+onsager_exact_solution	本文の結論は Ising 分配関数の二重極限を特定の γ 積分に等置する。mathlib の Ising・Onsager 定理の検索に該当がなく、一般の極限・積分定理の変数への代入だけでは分配関数の値を固定できない。
+onsager_free_energy_expression	本文の結論は定義済み Λ の対数の極限を γ 積分と 2 sinh(2K₂) の対数の和に同定する。mathlib にこの Λ・γ の関係を結論とする定理はなく、一般の Riemann 和の定理だけでは係数と対数項を定めない。
+partition_function_four_term_formula	本文の結論は Ising 分配関数を二つの運動量族の cosh・sinh 有限積四項で表す。mathlib に Ising・Onsager 定理の該当がなく、一般の和・トレースの定理はこの四項とその符号を単独では定めない。
+second_derivative_log_divergence	本文の結論は定義済み積分 G の二階導関数と (2π)⁻¹ log(1/|κ|) の差を 6/5 以下に抑える具体的評価である。一般の微分・積分定理の特殊化だけでは G の被積分関数に依存する係数と定数や、同時に主張する G の一次導関数の評価を与えない。
+specific_heat_log_divergence	本文の結論は Ising 自由エネルギー f の二階導関数の対数発散を係数 8/π と誤差 45・49 で評価する。mathlib に Ising・Onsager 定理の該当がなく、一般の連鎖律・積分定理の特殊化だけではこれらの定数を導けない。
+det_A_general_theta	本文は固有の γ₁・γ₂ の複素等式と絶対値を使う実等式の二つを示す。mathlib の Matrix.det_fin_two は一般の 2 次行列式を a*d-b*c に展開するだけで、本文の γ₂(θ)γ₂(-θ) の計算と cos²θ+sin²θ=1・双曲線関数の恒等式を経なければ両結論を得られない。Mathlib/ に γ₁・γ₂ の定義もこの結論の補題も無い。
+det_A_theta_tilde	本文の γ₁(θ̃μ)²=1+|γ₂(θ̃μ)|² は、固有の γ₂(−θ̃μ) と γ₂(θ̃μ) の共役関係、および行列式の具体計算を合わせた結論である。mathlib の Matrix.det_fin_two は成分式まで、Complex.normSq 等は絶対値の一般式までで、この二つを代入するだけでは結論にならない。Mathlib/ に γ₁・γ₂ の定義と同じ結論の補題は無い。
+factorization_of_A_theta_general	本文の具体的な B₁(θ)・B₂・A(θ) について B₁(θ)B₂B₁(θ)=A(θ) を示す。mathlib の Matrix.mul_apply は積の各成分を和に展開するだけで、本文の exp(iθ)=cosθ+i sinθ と双曲線係数の恒等式を各成分へ適用しなければ等式にならない。Mathlib/ にこの三行列の定義と同じ結論の補題は無い。
+critical_point_iff_kappa_zero	本文は sinh(2K₁)sinh(2K₂)=1、K₁=K₂*、κ=0 の三条件の同値を示す。mathlib の sub_eq_zero は K₁=K₂* と κ=0 の段だけを扱い、残る同値には本文で定める双対結合定数 K₂* と sinh の積の具体的関係を証明する必要がある。Mathlib/ に双対結合定数の定義と三条件を結ぶ補題は無い。
+gamma_kappa_identity	本文は γ₁(θ)=cosh γ(θ)=cosh κ+2A sin²(θ/2)、sinh²(γ(θ)/2) の式、γ(θ) の arcsinh 表示の三結論を同時に示す。mathlib の cosh 半角公式・sinh 二乗公式・arsinh の逆関数定理は各変形の一部だけで、本文固有の κ・A と γ₁ の関係を代入するだけで三結論を与えない。Mathlib/ にこれらを結ぶ単一定理は無い。
+partition_function_via_transfer_matrix	本文は Ising のスピン配置和 Z と具体的な二つの転送行列の積の N 乗のトレースを等置する。mathlib に Ising・転送行列の定理はなく、一般のトレース・行列積の定理は配置の重みと行列成分の一致を与えない。
+trace_of_W_power_four_term_formula	本文は固有の W の冪のトレースを二つの運動量族の cosh・sinh 積四項と符号まで指定して表す。mathlib の一般的なスペクトル・トレース定理は、W の固有値とセクター重みの具体値を与えないため、この結論全体を単独では導けない。
+Lambda_zero_via_integer_momentum_energies	本文は固有の Λ の零モードを γ(θμ) の和と |e(0)| を含む指数式に同定する。一般の有限和・指数法則は Λ の定義と零モードのエネルギー値を指定しないので、この等式を単独では与えない。
+H1_plus_in_sigma_z_form	本文は Pauli サイト作用素から作った H₁⁽⁺⁾ を開鎖項 D₀ と周期境界項 εG に等置する。mathlib に Pauli・Ising の作用素の定義はなく、一般の行列演算補題は各サイトの積と境界符号を決定しない。
+H1_minus_in_sigma_z_form	本文は Pauli サイト作用素から作った H₁⁽⁻⁾ を開鎖項 D₀ と周期境界項 −εG に等置する。mathlib に Pauli・Ising の作用素の定義はなく、一般の行列演算補題は各サイトの積と境界符号を決定しない。
+D0_G_diagonal_action	本文は開鎖項 D₀ と境界項 G の配置基底での作用を隣接スピン積の和と端点スピン積でそれぞれ指定する。一般の対角行列・行列ベクトル積の補題は Pauli サイト作用素が配置に与える符号を指定しない。
+V1_in_Z_Y_epsilon	本文は Ising の転送行列 V₁ を Jordan–Wigner 作用素 Z・Y と全体スピン反転 ε を含む指数行列に等置する。一般の行列指数補題は転送行列の成分とこれらの作用素の積を同定しない。
+V2_in_Z_Y	本文は転送行列 V₂ を双対結合定数と Z・Y 作用素の和を含む指数行列に、具体的な sinh 係数まで含めて等置する。一般の行列指数補題は転送行列の成分と双対結合定数の関係を指定しない。
+two_by_two_transfer_identity	本文は定義済み二行二列の転送行列 A を Pauli 行列 σˣ の指数行列と具体的な sinh 係数に等置する。mathlib に Pauli・転送行列の定理はなく、一般の行列指数補題は A の成分と双対結合定数を指定しない。
+open_chain_partition_sum	本文は開鎖スピン配置ごとの exp(K E(s)) の和を 2(2 cosh K)^(M−1) と評価する。一般の有限和・指数法則の特殊化だけでは開鎖エネルギー E(s) の配置ごとの値とその重複度を与えない。
+A_theta_zero_mode_identity_when_zero_mode_energy_vanishes	本文は e(0)=0 のもと零モードの具体行列 A(θ_M)=I₂ と γ(θ_M)=0 を同時に示す。一般の単位行列・arccosh の補題は、定義済み γ₁・γ₂ の零モードでの値と e(0) の関係を固定しない。
+T_actions_on_check_Z_Y	本文は偶セクターの半整数運動量ごとに二つの共役写像が Ž・Y̌ へ与える四つの作用を、exp(±iθ̃) と cosh・sinh の具体係数で示す。一般の行列共役・指数補題は Jordan–Wigner 作用素の交換関係と運動量位相を指定しない。
+T_actions_on_hat_Z_Y	本文は奇セクターの整数運動量ごとに二つの共役写像が Ẑ・Ŷ へ与える四つの作用を、exp(±iθ) と cosh・sinh の具体係数で示す。一般の行列共役・指数補題は Jordan–Wigner 作用素の交換関係と運動量位相を指定しない。
+T_V_plus_check_Z_Y	本文は偶セクターの共役作用を具体的な二次行列 A(θ̃μ) による Ž・Y̌ の変換へ同定する。一般の写像合成・行列積の補題は二つの転送行列の作用係数と A の成分の一致を決めない。
+T_V_minus_hat_Z_Y	本文は奇セクターの共役作用を具体的な二次行列 A(θμ) による Ẑ・Ŷ の変換へ同定する。一般の写像合成・行列積の補題は二つの転送行列の作用係数と A の成分の一致を決めない。
+T_V_plus_eq_T_check_Vprime_on_check_Z_Y	本文は転送行列 V⁽⁺⁾ と対角化後の V̌′ による二つの共役作用が全ての半整数運動量の Ž・Y̌ 上で一致すると示す。一般の共役写像の補題は双方の具体的な作用係数を計算しないため、この二系列の等式を単独では与えない。
+T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y	本文は転送行列 V⁽⁻⁾ と対角化後の V̂′ による二つの共役作用が全ての整数運動量の Ẑ・Ŷ 上で一致すると示す。一般の共役写像の補題は双方の具体的な作用係数を計算しないため、この二系列の等式を単独では与えない。
+Z_Y_generate_algebra	本文は特定の Jordan–Wigner 行列 Zₘ・Yₘ が生成する部分代数が Mat(2^M,ℂ) 全体に等しいと示す。一般の生成部分代数・行列単位の補題はこれら作用素から全行列単位を構成する関係を指定しない。
+eigenvector_of_A_general_theta	本文は γ₂(θ)≠0 の下で、A(θ) の具体的な二つの固有値 λ±(θ) とベクトル v±(θ) を同時に特定する。mathlib の固有ベクトルの一般定義へ A(θ) と v±(θ) を代入しても、必要な二成分の積の等式と v±(θ)≠0 は出ず、本文の γ₁²=1+|γ₂|² を使う具体計算が必要である。Mathlib/ にこの固有値とベクトルを結論とする補題は無い。
+diagonalization_P_D_general_theta	本文は固有の P_A(θ) の行列式を -|γ₂(θ)|/(2M_col γ₂(-θ)) と計算して非零を示し、さらに A(θ)=P_A(θ)D_A(θ)P_A(θ)⁻¹ を示す。mathlib の Matrix.det_fin_two は行列式の成分式までで、固有値・固有ベクトルの一般論だけでは明示的な行列式の値を出せない。Mathlib/ にこの二結論を与える単一補題は無い。
+lambda_eq_exp_gamma_general_theta	本文の二等式 λ±(θ)=exp(±γ(θ)) には、γ=arcosh γ₁ の下で mathlib の Real.exp_arcosh が与える √(γ₁²−1) と、本文の |γ₂(θ)| が等しいという行列式の具体恒等式が要る。Real.exp_arcosh の代入だけでは λ± の定義式との一致を与えず、Mathlib/ に両等式をまとめた補題は無い。
+full_spectrum_of_symmetrized_transfer_matrix	本文は Ising の対称化転送行列 W の固有値全体を、偶・奇の二つの運動量族の指数積と重み χ^(±) による和集合として特定する。mathlib の一般の固有値・スペクトル定理を W に代入しても、二つの族の各固有値の式と重みの選別は出ず、本文の両セクターの固有射影の計算が必要である。Mathlib/ に同じ結論の補題は無い。
+eigenvalues_of_V_plus	本文は V^(+) と各固有射影 Q̌ε の左右の積を明示的な Λ̌ε 倍に同定し、全固有値、最大・最小値とその積まで求める。mathlib の一般の固有射影・指数関数の定理を代入するだけでは Λ̌ε の運動量和と全εでの極値を同時に得られず、本文の射影と正値性の計算が要る。Mathlib/ に結論全体の補題は無い。
+eigenvalues_of_V_minus	本文は V^(−) と各固有射影 Q̂ε の左右の積を明示的な Λ̂ε 倍に同定し、全固有値も特定する。mathlib の一般の固有射影定理では、零モードの符号つきエネルギーを含む Λ̂ε の値と全射影による尽くしを代入だけで導けない。Mathlib/ に結論全体の補題は無い。
+critical_condition_c1_eq_s1_c2	本文は正の K₁,K₂ について cosh(2K₁)=sinh(2K₁)cosh(2K₂) と sinh(2K₁)sinh(2K₂)=1 の同値を示す。mathlib の cosh²−sinh²=1 は各変数の一つの恒等式であり、正値性を用いた二方向の割り算と式変形を経ない限りこの二変数の同値にならない。Mathlib/ に同じ同値を単独で述べる補題は無い。
+critical_point_sinh_K_c_and_second_derivative_log_divergence	本文は K_c=(1/2)log(1+√2) が sinh(2K_c)=1 の唯一の正解であることと、自由エネルギー f の二階導関数の対数発散を誤差49で評価することを同時に示す。mathlib の sinh の単調性や微分・積分の一般定理の特殊化は、Ising 固有の f と誤差定数49を与えない。Mathlib/ にこの二結論を与える補題は無い。
+max_eigenvalue_of_V_plus_simple	本文は V^(+) の最大固有値を Λ^(1/2)_M と同定し、他の全ての Λ̌ε との狭義不等式、対応する固有空間が rank 1 の Q̌ の像であることを同時に示す。mathlib の一般の最大値・単純固有値の定理だけでは運動量和 γ(θ̃μ)>0 による狭義不等式と、この固有射影の rank を与えない。Mathlib/ に結論全体の補題は無い。
+max_odd_sector_eigenvalue_of_V_minus	本文は奇セクターの明示的な語 ε° が固有値を与え、任意の奇セクター固有値を符号つき零モードを含む Λ̂ε として表し、その値が Λ̂ε° 以下であることを示す。mathlib の有限集合の最大値定理は ε° のパリティと零モードを含む和の符号を計算しない。Mathlib/ に結論全体の補題は無い。
+eigenvector_of_A_theta_tilde	本文は各半整数運動量 θ̃μ の具体的な A(θ̃μ) について、二つの明示的な固有値 λ±,μ とベクトル v±,μ を特定する。mathlib の固有ベクトルの定義を代入するだけでは、γ₂(−θ̃μ)=−conj γ₂(θ̃μ) と γ₁²=1+|γ₂|² を用いる成分計算やベクトルの非零性は出ない。Mathlib/ に同じ結論の補題は無い。
+diagonalization_check_P_D	本文は半整数運動量での具体的な P̌μ の分母・行列式の非零と、A(θ̃μ)=P̌μ Ďμ P̌μ⁻¹ を示す。mathlib の Matrix.det_fin_two と一般の対角化の定理を代入するだけでは、γ₂(θ̃μ) の非零性と P̌μ の成分から行列式・逆行列を得られない。Mathlib/ に結論全体の補題は無い。
+gamma1_lower_bound_all_theta	本文は全ての実数 θ で γ₁(θ)=c₁c₂*−s₁s₂* cos θ が cosh(2K₁−2K₂*) 以上かつ 1 以上と示す。mathlib の cos θ≤1 と 1≤cosh x は端の一般評価だけであり、s₁s₂*>0 と双曲線関数の差の公式から中間のモデル固有の下界を計算する必要がある。Mathlib/ に結論全体の補題は無い。
+gamma_2_theta_tilde_nonzero	本文は全ての正の結合定数と全ての半整数運動量 θ̃μ で γ₂(θ̃μ)≠0 を示す。mathlib の複素数の非零判定や sin・cos の零点の一般補題だけでは、γ₂ の実部・虚部の連立条件と半整数運動量がその零点を避けることを示せない。Mathlib/ に結論全体の補題は無い。
+gamma_2_theta_integer_momentum_nonzero	本文は零モードを除く整数運動量 θμ の全てで γ₂(θμ)≠0 を示す。mathlib の三角関数の周期性や複素数の非零判定だけでは、γ₂ の成分から得る零点条件と μ∈{1,…,M_col−1} の排除を導けない。Mathlib/ に結論全体の補題は無い。
+gamma_at_zero_is_abs_zero_mode_energy	本文は γ₁(0)=cosh e(0) と γ(0)=|e(0)| の二等式を示す。mathlib の Real.arcosh_cosh は非負の引数について後者の一般的な一段を与えるだけであり、γ₁(0) の式を e(0)=2K₁−2K₂* の cosh に同定する双曲線係数の計算が要る。Mathlib/ に両結論を与える補題は無い。
+gamma_at_zero_mode	本文は θ_{M_col}=2π で γ₁(θ_{M_col})=γ₁(0)=cosh e(0) と γ(θ_{M_col})=γ(0)=|e(0)| を示す。mathlib の cos の周期性は θ_{M_col} の値と γ₁(0) の具体計算を与えず、arcosh の一般補題もこれらの連鎖全体を与えない。Mathlib/ に結論全体の補題は無い。
+gamma_2_at_zero_mode_nonzero_iff	本文は零モードの γ₂(θ_{M_col})≠0 と e(0)≠0 の同値を示す。mathlib の複素数の非零判定や sinh x=0 の一般補題だけでは、θ_{M_col}=2π の代入後の γ₂ と e(0)=2K₁−2K₂* の関係を計算できない。Mathlib/ に同じ同値の補題は無い。
+commutator_of_H_and_check_Z_Y	本文は H₁^(+)・H₂ と半整数運動量の Žμ・Y̌μ の四つの交換子を、exp(±iθ̃μ) と係数 ±2 を含む式で同時に与える。mathlib の交換子の双線型性だけでは、Pauli サイト演算子の反周期境界の符号と Fourier 位相を計算できない。Mathlib/ に結論全体の補題は無い。
+commutator_of_H_minus_and_hat_Z_Y	本文は H₁^(−)・H₂ と整数運動量の Ẑμ・Ŷμ の四つの交換子を、exp(±iθμ) と係数 ±2 を含む式で同時に与える。mathlib の交換子の双線型性だけでは、Pauli サイト演算子の周期境界の符号と Fourier 位相を計算できない。Mathlib/ に結論全体の補題は無い。
+calc_of_TxT_check_Z_Y	本文は V₁^(+) の半指数と V₂ による二つの共役作用が、半整数運動量の組 (Žμ,Y̌μ) に対して具体的な二行二列の B₁(θ̃μ)・B₂ の作用になると示す。mathlib の行列指数と共役の一般補題は、これらの転送行列の係数・位相を計算しない。Mathlib/ に両結論の補題は無い。
+calc_of_TxT_hat_Z_Y	本文は V₁^(−) の半指数と V₂ による二つの共役作用が、整数運動量の組 (Ẑμ,Ŷμ) に対して具体的な二行二列の B₁(θμ)・B₂ の作用になると示す。mathlib の行列指数と共役の一般補題は、これらの転送行列の係数・位相と周期境界を計算しない。Mathlib/ に両結論の補題は無い。
+commutation_V_plus_check_psi	本文は偶セクターの転送行列 V^(+) の共役が生成・消滅演算子 ψ̌μ†・ψ̌μ をそれぞれ exp(±γ(θ̃μ)) 倍する二等式を示す。mathlib の対角化や共役の一般定理の特殊化だけでは、このセクターの固有演算子と γ(θ̃μ) の係数を同定できない。Mathlib/ に両結論の補題は無い。
+commutation_V_minus_hat_psi	本文は奇セクターの転送行列 V^(−) の共役が生成・消滅演算子 ψ̂μ†・ψ̂μ をそれぞれ exp(±ε̂μ) 倍する二等式を示し、零モードで ε̂μ の符号も保持する。mathlib の対角化や共役の一般定理の特殊化だけでは、このセクターの固有演算子と符号つき零モードの係数を同定できない。Mathlib/ に両結論の補題は無い。
+second_transfer_matrix_pauli_form	本文は配置ごとの成分で定めた V₂ を、前係数 (2 sinh 2K₂)^(M_col/2) とサイト Pauli 行列の和の指数関数の積に同定する。mathlib の行列指数の積公式や Kronecker 積の一般式を代入しても、二行二列の転送行列の各成分と前係数の具体的な等式は出ず、本文の成分計算が必要である。
+symmetrized_transfer_matrix_on_sectors	本文は対称化転送行列 W と偶セクターの V⁽⁺⁾ について W P⁽⁺⁾=V⁽⁺⁾P⁽⁺⁾ を示す。一般の射影との積の定理を代入しても、V₁ の平方根が偶固有空間上で V₁⁽⁺⁾ の平方根と同じ作用をするという具体的な同定は得られず、この同定と V₂ との積の計算が必要である。
+symmetrized_transfer_matrix_on_minus_sector	本文は対称化転送行列 W と奇セクターの V⁽⁻⁾ について W P⁽⁻⁾=V⁽⁻⁾P⁽⁻⁾ を示す。一般の射影との積の定理を代入しても、V₁ の平方根が奇固有空間上で V₁⁽⁻⁾ の平方根と同じ作用をするという具体的な同定は得られず、この同定と V₂ との積の計算が必要である。
+odd_sector_eigenvalues_of_V_minus	本文は奇セクターの固有値集合を重み η̂ε=-1 で選んだ Λ̂ε の集合に同定し、零モードのエネルギーが非零ならパリティ条件、零なら選別の消失という二つの場合も示す。mathlib の対角作用素の固有値定理だけでは、射影の奇セクターへの所属と零モードによる縮退を決められず、本文の η̂ε と Λ̂ε の計算が要る。
+selection_rule_of_V_minus_off_critical_point	本文は零モードのエネルギーが非零のとき、全占有語での η̂=+1 と各語での η̂ε=(-1)^(M_col-|ε|) を示す。一般の符号積や射影の定理を代入しても、転送行列のトレース差から全占有語の符号を固定する具体計算は出ない。
+selection_rule_of_V_minus_at_critical_point	本文は零モードのエネルギーが零のとき、最後の占有数を反転しても Λ̂ が等しく η̂ の符号が反転し、対応する二つの射影像のうち一方だけが奇セクターに入ることを示す。一般の置換・固有射影の定理だけでは、零モードの項が指数から消えることと η̂ の符号を同時に決められない。
+value_of_max_odd_sector_eigenvalue_of_V_minus	本文は奇セクター最大の固有値を Λ^(0)_{M_col} exp(-(e(0)+|e(0)|)/2) と計算し、e(0) の符号による二つの値も示す。mathlib の有限集合の最大値・指数関数の一般定理を代入しても、整数運動量の和と零モードを分けた Λ̂ の指数の具体的な値は出ない。
+trace_of_check_Vprime	本文は具体的な偶セクターの行列 V̌′ について、可逆性・逆行列 exp(−X̌)・両者のトレースの一致・各モードの 2cosh(γ/2) の積への同定・積の正性を同時に示す。mathlib の trace_kronecker は積のトレースを因子のトレースの積にするだけで、V̌′ の因子と γ の関係や逆行列・正性を与えない。
+trace_of_hat_Vprime	本文は具体的な奇セクターの行列 V̂′ について、可逆性・逆行列 exp(−X̂)・両者のトレースの一致・各モードの 2cosh(ε̂/2) の積への同定・積の正性を同時に示す。mathlib の trace_kronecker は積のトレースを因子のトレースの積にするだけで、V̂′ の因子と ε̂ の関係や逆行列・正性を与えない。
+trace_of_epsilon_V_plus	本文は具体的な偶セクター転送行列の ε を掛けたトレースを、K₁・K₂ に依存する二つの冪の和に等置し、その値が正であることも示す。mathlib の trace_mul_cycle は因子を巡回させるだけで、配置基底の対角成分から開鎖スピン和を評価してこの二項と正性を得る計算を含まない。
+trace_of_epsilon_V_minus	本文は具体的な奇セクター転送行列の ε を掛けたトレースを、K₁・K₂ に依存する二つの冪の差に等置する。mathlib の trace_mul_cycle は因子を巡回させるだけで、配置基底の対角成分と奇セクターの符号を用いる開鎖スピン和からこの差を得る計算を含まない。
+trace_of_epsilon_V_plus_via_check_eigenvalues	本文は偶セクターの εV⁽⁺⁾ のトレースを固有値の符号 η と具体的な γ の sinh 有限積 κ の積に同定し、κ>0 と η=+1 とトレースの正性の同値も示す。一般のトレース・固有値定理は、この転送行列の固有値に対応する γ の積および κ の正性を指定しない。
+trace_of_check_number_operator_product	本文は偶セクターの相異なるモードの占有数行列 ňμ と I−ňμ の任意の積について、トレースを 2^(M_col−k) と評価し、一モードおよび全モードの値も示す。mathlib の Matrix.trace_mul_cycle や trace_sum はトレースの操作則であり、具体的なフェルミオンの占有数行列が各二値配置を一度ずつ選ぶという計算を与えない。
+trace_of_hat_number_operator_product	本文は奇セクターの相異なるモードの占有数行列 n̂μ と I−n̂μ の任意の積について、トレースを 2^(M_col−k) と評価し、一モードおよび全モードの値も示す。mathlib の Matrix.trace_mul_cycle や trace_sum はトレースの操作則であり、具体的なフェルミオンの占有数行列が各二値配置を一度ずつ選ぶという計算を与えない。
+open_chain_endpoint_product_sum	本文は定義済み開鎖エネルギー E(s) を持つ全スピン配置について、両端スピンの積で重み付けした指数和を 2(2sinh K)^(M_col−1) と評価する。一般の有限和・指数・積の補題だけでは、開鎖の隣接スピンから結合変数への対応と両端符号の積を評価できない。
+trace_of_epsilon_V_minus_via_hat_eigenvalues	本文は奇セクター転送行列 εV⁽⁻⁾ のトレースを、全占有モードの固有値符号 η̂ と、定義済み ε̂μ の sinh 積 κ̂ の積に同定する。一般の固有値とトレースの関係だけでは、この行列の固有値を各モードの ε̂μ によって計算し、各語の符号を全占有語の η̂ に対して表す部分を与えない。
+partition_function_sandwich	本文は具体的な Ising 分配関数 Z(K₁,K₂) を、転送行列から定めた Rayleigh 上限 c(M_col) の N_row 乗と 2^M_col 倍の間に挟み、正性も主張する。一般の行列冪のトレース評価だけでは、Z と具体的な転送行列 W の冪のトレースとの同一性および c(M_col) との関係を与えない。
+anticommutator_of_Z_and_Y	本文は Pauli 行列から組んだ各サイトの Zμ・Yμ について、同種の反交換子が 2Iδμν、異種が零となる三等式を同時に示す。mathlib の反交換子の定義や行列の分配律は、サイトが一致する場合の Pauli 積と異なる場合のクロネッカー因子の交換を計算しない。Mathlib/ に結論全体の補題は無い。
+anticommutator_of_check_Z_Y	本文は半整数運動量の Žμ・Y̌μ の三反交換子を、2M_col δ_{ν,M_col+1−μ}I と零に同定する。mathlib の有限和・反交換子の一般補題だけでは、反周期位相の和が共役添字で M_col となる Fourier 計算を与えない。Mathlib/ に結論全体の補題は無い。
+anticommutator_of_check_psi	本文は半整数運動量の生成・消滅演算子 ψ̌μ†・ψ̌μ の三反交換子を、零と δ_{ν,M_col+1−μ}I に同定する。mathlib の反交換子の双線型性だけでは、Ž・Y̌ の三関係と正規化係数を組み合わせた共役添字の値を与えない。Mathlib/ に結論全体の補題は無い。
+anticommutator_of_hat_Z_Y	本文は整数運動量の Ẑμ・Ŷμ の三反交換子を、2M_col δ_{ν,μ̄}I と零に同定する。mathlib の有限和・反交換子の一般補題だけでは、周期位相の和と零モードを含む共役添字 μ̄ の値を計算できない。Mathlib/ に結論全体の補題は無い。
+anticommutator_of_hat_psi	本文は整数運動量の生成・消滅演算子 ψ̂μ†・ψ̂μ の三反交換子を、零と δ_{ν,μ̄}I に同定する。mathlib の反交換子の双線型性だけでは、Ẑ・Ŷ の三関係、正規化係数、零モードを含む共役添字を計算できない。Mathlib/ に結論全体の補題は無い。
+check_joint_eigenspace_decomposition	本文は具体的な Q̌ε の直交冪等性、全 ε にわたる和が I、各 ňν の左右固有値 ε_ν、さらに tr Q̌ε=1 と像の複素次元1を同時に示す。mathlib の可換冪等元の一般論だけでは、この射影の全和と各トレースを計算できず、一次元性まで出ない。Mathlib/ に結論全体の補題は無い。
+check_number_operator_idempotent	本文は ψ̌μ† と対応する消滅演算子の各二乗が零、その積が I−ňμ、さらに ňμ²=ňμ と示す。mathlib の冪等元の一般補題は結論を仮定して利用するだけで、本文固有の反交換関係から三結論を導かない。Mathlib/ に結論全体の補題は無い。
+check_number_operator_is_hermitian	本文はサイトの Z・Y、半整数運動量の Ž・Y̌ と ψ̌、さらに ňμ と Q̌ε の共役転置式を連鎖し、x*Q̌εx=‖Q̌εx‖²≥0 も示す。mathlib の共役転置の積・和の一般式だけでは、Fourier 位相の共役添字と各具体的な作用素の式を同定できない。Mathlib/ に結論全体の補題は無い。
+check_number_operators_commute	本文は μ≠ν で生成・消滅演算子と他方の ňν の二つの交換等式、および ňμňν=ňνňμ を示す。mathlib の交換子の一般式だけでは、異なるモードの四反交換関係からこの三等式を導けない。Mathlib/ に結論全体の補題は無い。
+conjugate_index_of_check_Z_Y	本文は半整数運動量の θ̃_{M_col+1−μ}=2π−θ̃μ と、任意の整数 j で exp(−ijθ̃_{M_col+1−μ})=exp(ijθ̃μ) を示す。mathlib の指数関数の周期性だけでは、半整数の添字の差と位相の 2πj を具体的に計算できない。Mathlib/ に両結論の補題は無い。
+conjugate_index_of_hat_Z_Y	本文は整数運動量の θ_{M_col−μ}=2π−θμ を全ての整数 μ で示す。mathlib の環・体の等式変形だけでは、θμ=2πμ/M_col の具体定義と M_col≠0 を代入しなければこの結論にならない。Mathlib/ に同じ運動量の等式を述べる補題は無い。
+real_factor_of_pauli_y_has_real_entries	本文は具体的に定義した Pauli 行列の実数因子 Rʸ の全成分が実数であると示す。一般の行列写像や実部の補題を代入するだけでは Rʸ の各成分を固定できず、定義から二次行列の四成分を計算する必要がある。
+sum_of_plus_and_minus_sector_weights	本文は偶・奇セクターの固有値項の重み χ⁽⁺⁾・χ⁽⁻⁾ の有限和を合わせて 2^M_col と評価し、重み 1 の項数も両セクターで 2^(M_col−1) と特定する。一般の Finset.sum の補題だけでは、定義済みの両重みが符号固有値からどの配置を選ぶかと各配置数を決められない。
+trace_of_eigenprojector_of_W_is_multiplicity	本文は具体的な転送行列 W の λ 固有射影 Πλ をセクター重み付き射影から定義し、そのトレースが同じ重みから定義した重複度 mλ に等しいと示す。mathlib の Matrix.trace_sum は和のトレースを分配するだけで、各セクター射影のトレースと重みから mλ の具体式に到達する計算を含まない。
+trace_of_W_power_via_full_spectrum	本文は具体的な転送行列 W の全ての非負整数冪のトレースを、偶・奇セクターの重み χ と固有値 Λ の二つの有限和に同定する。一般の対角化やトレースの補題だけでは、W の二系列の固有値、射影の重み、セクター別の寄与を特定できない。
+trace_of_W_power_sector_decomposition	本文は具体的な W の全ての非負整数冪のトレースを、偶・奇の転送行列 V⁽⁺⁾・V⁽⁻⁾ の冪に対応する射影 P⁽⁺⁾・P⁽⁻⁾ を掛けた二つのトレースの和に同定する。mathlib の Matrix.trace_blockDiagonal や trace_sum は既知の分解に対するトレース則であり、W と二つのセクター行列の冪の具体的な対応を与えない。
+V1_restriction_to_eigenspaces	本文は転送行列 V₁ の偶パリティ固有空間上の作用を、境界項の符号を替えた具体的な Pauli 行列指数の作用に同定する。一般の写像の制限・指数行列の補題は ε の固有値が境界項へ与える符号を指定しない。
+V1_restriction_to_odd_eigenspace	本文は転送行列 V₁ と奇セクター行列 V₁⁽⁻⁾ が ε の奇固有空間上で同じ作用をすることを示す。一般の行列ベクトル積や制限の補題は V₁ の境界項と奇パリティの符号を同定しない。
+V2_invertible	本文は具体的な転送行列 V₂ の可逆性に加え、逆元を (a⁻¹)ℂ exp(−Y) と指定する。一般の指数行列の可逆性・積の逆元の補題は V₂ の前係数 a と指数 Y との具体的な表示を単独では与えない。
+V_plus_is_invertible	本文は V⁽⁺⁾ と明示した R⁽⁺⁾ の左右両積が単位行列であること、可逆性、逆元の三つの指数行列と係数による具体式を同時に示す。一般の積の逆元・指数行列の補題はこの表示と両積の等式を単独では決定しない。
+V_minus_is_invertible	本文は V⁽⁻⁾ と明示した R⁽⁻⁾ の左右両積が単位行列であること、可逆性、逆元の三つの指数行列と係数による具体式を同時に示す。一般の積の逆元・指数行列の補題はこの表示と両積の等式を単独では決定しない。
+W_has_positive_entries	本文は対称化転送行列 W の全成分が正実数の複素埋め込みであると示す。一般の正値行列積の補題は W の配置基底での各成分を構成する Boltzmann 重みと添字の対応を指定しない。
+W_real_has_positive_entries	本文は W の全成分の正値性を Wℝ の定義によって実成分へ移す。mathlib の一般の実行列の正値性補題は、定義済み W と Wℝ の成分の対応を与えない。
+W_is_real_symmetric_positive_definite	本文は W の全成分が実数、転置対称、正定値、可逆という四性質を同時に示す。一般の行列の正定値・合同変換・可逆性の定理は、W を構成する転送行列の具体係数と対称化の関係を単独では決定しない。
+cosh_sinh_coefficient_conversion_for_hat	本文は奇セクターの具体行列 H₁⁽⁻⁾・H₂ と整数運動量の Ẑμ・Ŷμ について、四種類の n 重交換子を n の奇偶ごとに exp(±iθμ)、K₁^n、(2K₂*)^n の係数で同定する。mathlib の一般の ad の冪や双曲線関数の補題は、これら行列間の交換関係と運動量位相を計算しないため四つの結論を与えない。
+cosh_sinh_coefficient_conversion_for_check	本文は偶セクターの具体行列 H₁⁽⁺⁾・H₂ と半整数運動量の Žμ・Y̌μ について、四種類の n 重交換子を n の奇偶ごとに exp(±iθ̃μ)、K₁^n、(2K₂*)^n の係数で同定する。mathlib の一般の ad の冪や双曲線関数の補題は、これら行列間の交換関係と運動量位相を計算しないため四つの結論を与えない。
+conjugate_transpose_of_pauli_x	本文は具体的な二次 Pauli 行列 σˣ の共役転置が σˣ 自身に等しいと示す。mathlib の Matrix.conjTranspose_apply は成分を転置して共役にする一般式までで、σˣ の四成分 0・1 を代入して固定点であることを計算する必要がある。Mathlib/ にこの具体行列の結論を述べる補題は無い。
+conjugate_transpose_of_pauli_y	本文は具体的な二次 Pauli 行列 σʸ の共役転置が σʸ 自身に等しいと示す。mathlib の Matrix.conjTranspose_apply は成分式までで、σʸ の非対角成分 i・−i を入れ替え、Complex.conj_I と符号反転の式で一致を計算する必要がある。Mathlib/ にこの具体行列の結論を述べる補題は無い。
+conjugate_transpose_of_pauli_z	本文は具体的な二次 Pauli 行列 σᶻ の共役転置が σᶻ 自身に等しいと示す。mathlib の Matrix.conjTranspose_apply は成分式までで、σᶻ の四成分 1・0・−1 を代入して固定点であることを計算する必要がある。Mathlib/ にこの具体行列の結論を述べる補題は無い。
+kronecker_product_rule	本文は M 個の二次行列についてクロネッカー積の積の規則、単位行列、数ベクトルへの作用の三結論を示す。mathlib の Matrix.mul_kronecker_mul は二因子の行列積の式だけで、本文の M 重の添字付け、単位行列の式、ベクトル作用と多重和の積への変換を一度の特殊化では与えない。Mathlib/ に結論全体の補題は無い。
+kronecker_multilinear	本文は M 重クロネッカー積の任意の第 j 因子で有限線型結合を外へ出す式、単一スカラー倍の式、数ベクトル版の同じ式を示す。mathlib の二因子の kroneckerMap 加法・スカラー倍補題だけでは、任意位置の第 j 因子と有限和、およびベクトル版までを一度の特殊化では与えない。Mathlib/ に結論全体の補題は無い。
+kronecker_transpose	本文は M 個の二次行列のクロネッカー積を転置すると各因子を転置した M 重クロネッカー積になると示す。mathlib の Matrix.kroneckerMap_transpose は二因子の式であり、本文の M 重の具体的な添字付けに従う全因子の式へは反復計算が要る。Mathlib/ にこの M 重の結論の補題は無い。
+kronecker_of_real_entry_matrices_has_real_entries	本文は各因子が実数成分を持つ M 重クロネッカー積の全成分が実数であると示す。mathlib の二因子のクロネッカー積の成分式だけでは、本文の M 重の番号付けに従う成分を実数の有限積として同定し、その複素包含を構成する計算まで与えない。Mathlib/ にこの M 重の結論の補題は無い。
+sum_of_multiplicities_over_distinct_eigenvalues_of_W	本文は具体的な転送行列 W の異なる固有値 λ に対し、偶・奇セクターの射影重みから定義した重複度 mλ の総和を 2^M_col と示す。一般の有限次元行列の重複度総和定理を使うにも、この mλ が抽象的な代数的重複度と一致すること、両セクターの重み付き射影が全空間を尽くすことを具体的に示す必要があり、定理の単純な代入では本文の結論にならない。
+sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero	本文は具体的な行反転行列 ε_R と、非負成分を持つ非零ベクトル u について u+ε_Ru≠0 を示す。一般のベクトル和・順序の補題だけでは、ε_R が各成分を非負のまま置換する作用と u の正成分が和で消えないことを固定できない。
+V1_plus_exponential_representation	本文は有限和で定めた第一転送行列 V₁⁽⁺⁾ を、境界項を含む具体的な生成子 H₁⁽⁺⁾ の行列指数と同定する。一般の指数関数の合同性は、両方の定義に現れる Jordan–Wigner 作用素の和と境界項の一致を単独では決定しない。
+V2_exponential_representation	本文は Jordan–Wigner 表示の第二転送行列 V₂ を、具体的な係数 (2s₂)^(M/2) と生成子 H₂ の行列指数によって表す。一般の指数関数・スカラー倍の補題は、V₂ の表示の有限和が H₂ と一致することを単独では決定しない。
+W_on_weighted_check_Q	本文は偶セクターの重み χ⁽⁺⁾ と射影 Q̌ について W(χQ̌)=(χQ̌)W=(χΛ̌)Q̌ を両側で示し、χ=1 の場合も述べる。一般のスカラー倍・固有射影の補題は、W が偶セクターで V⁽⁺⁾ と一致する関係と、Q̌ の固有値 Λ̌ を単独では与えない。
+W_on_weighted_hat_Q	本文は奇セクターの重み χ⁽⁻⁾ と射影 Q̂ について W(χQ̂)=(χQ̂)W=(χΛ̂)Q̂ を両側で示し、χ=1 の場合も述べる。一般のスカラー倍・固有射影の補題は、W が奇セクターで V⁽⁻⁾ と一致する関係と、Q̂ の固有値 Λ̂ を単独では与えない。
+V1_plus_square_root_property	Matrix.exp_nsmul と Matrix.exp_add_of_commute は指数行列の積を変形するだけで、本文の V₁⁽⁺⁾ の平方根性には指数の係数の計算と V1_plus_exponential_representation による転送行列への同定が要る。
+V1_minus_square_root_property	Matrix.exp_nsmul と Matrix.exp_add_of_commute は指数行列の積を変形するだけで、本文の V₁⁽⁻⁾ の平方根性には指数の係数の計算と def_V1_minus による転送行列への同定が要る。
+ad_binomial	本文は複素行列 X,Y の m 重交換子を、全ての k=0,…,m について二項係数を持つ X^k Y (−X)^(m−k) の有限和に同定する。一般の二項定理は非可換積の Y の位置を扱わず、交換子の反復定義からこの順序付き有限和を導く帰納計算が要る。Mathlib/ に結論全体の単一補題は無い。
+antiperiodic_exp_sum	本文は半整数運動量 θ̃μ に沿う複素指数和を、k が M_col の倍数なら M_col(−1)^l、そうでなければ零と求め、|k|<M_col の特例も示す。一般の等比級数・根の和の補題だけでは、θ̃μ の反周期位相から (−1)^l を得る計算と整数の剰余の場合分けを同時に与えない。Mathlib/ に結論全体の単一補題は無い。
+arcsinh_argument_is_positive	本文は任意の実数 y に対して y+√(y²+1)>0 を示す。mathlib の平方根の非負性だけでは y<0 の場合の厳密不等式を与えず、(y+√(y²+1))(√(y²+1)−y)=1 と両因子の和が正であることを組み合わせる計算が要る。Mathlib/ にこの結論の単一補題は無い。
+arcsinh_argument_times_conjugate_is_one	本文は任意の実数 y について (y+√(y²+1))(√(y²+1)−y)=1 を示す。一般の平方差の公式だけでは √(y²+1) の二乗を y²+1 と同定する具体的な平方根の計算が残る。Mathlib/ の Real.arsinh 関連補題にもこの積の結論を直接述べるものは無い。
+arcsinh_argument_two_sided_bounds	本文は y>0 で 2y≤y+√(y²+1)≤2y+1/(2y) の両側を同時に示す。一般の平方根の単調性や逆数の単調性だけでは、平方根を含むこの二つの境界値と上限の係数 1/(2y) を決められない。Mathlib/ に結論全体の単一補題は無い。
+arcsinh_two_sided_log_bounds	本文は y>0 で log(2y)≤arcsinh(y)≤log(2y)+1/(4y²) の両側を同時に示す。mathlib の Real.arsinh の定義や対数単調性だけでは、平方根の両側評価と log(1+t)≤t を組み合わせた具体的な誤差 1/(4y²) を与えない。Mathlib/ に結論全体の単一補題は無い。
+binary_word_to_sign_word_is_bijective	本文は e↦2e−1 による {0,1} から {−1,1} への具体的な写像を各成分に適用し、長さ r の語の全単射を示す。mathlib の全単射を成分ごとに持ち上げる一般定理だけでは、基底の二値写像が逆写像 τ↦(τ+1)/2 を持つことを決定しない。Mathlib/ にこの写像の全結論を述べる単一補題は無い。
+closed_form_log_integral	本文は δ>0 に対し ∫₀^π 1/√(δ²+θ²/4)dθ=2 arcsinh(π/(2δ)) を示す。mathlib の Real.arsinh の導関数や積分の基本定理だけでは、θ/(2δ) への置換、被積分関数との一致、および両端点の値を一度の特殊化で与えない。Mathlib/ にこの定積分の単一補題は無い。
+config_numbering_equals_kronecker_numbering	本文はスピン配置 μ の順序番号 ord(μ) と、その配置をクロネッカー積の基底添字へ写した後の番号 ν(ι(μ)) が一致すると示す。mathlib の有限列や基数の一般定理だけでは、二つの具体的な二進番号付けの各桁の式と ι の成分を同定できない。Mathlib/ にこの結論の単一補題は無い。
+W_times_eigenprojector_is_lambda_times_eigenprojector	本文は具体的な転送行列 W と、偶・奇セクターの重み付き固有射影から定義した Πλ について WΠλ=λΠλ を示す。一般の固有空間の射影に関する定理を代入するには、Πλ の各項が W の λ 固有空間へ入ることを、二系列の固有値・符号重み・δλ の具体式から示す必要がある。
+Z_equals_trace_of_W	本文は具体的な転送行列 V₁・V₂ と対称化行列 W について、任意の正整数 n で tr((V₁V₂)^n)=tr(W^n) を示し、さらに Ising 分配関数 Z(K₁,K₂) が tr(W^N_row) に等しいと結論する。mathlib の Matrix.trace_mul_cycle は積の巡回だけで、V₁ の平方根による W の具体的な対称化と、配置和で定義した Z の転送行列表示を単独では与えない。
+V_plus_factors_invertible	本文は半指数行列 B と第二転送行列 V₂ の可逆性から、具体的な積 V⁽⁺⁾=(BV₂)B が可逆であると示す。一般の可逆元の積の補題は二度の適用と V⁽⁺⁾ の定義による同定を要し、単独ではこの結論を与えない。
+V_minus_factors_invertible	本文は半指数行列 B と第二転送行列 V₂ の可逆性から、具体的な積 V⁽⁻⁾=(BV₂)B が可逆であると示す。一般の可逆元の積の補題は二度の適用と V⁽⁻⁾ の定義による同定を要し、単独ではこの結論を与えない。
+V_plus_is_positive_definite	本文は V⁽⁺⁾ を正の係数と三つの具体的な行列指数の積で表示し、その行列の正定値性も示す。一般の指数行列・正定値合同変換の補題は係数と生成子を持つ表示の同定を単独では与えない。
+V_minus_is_positive_definite	本文は V⁽⁻⁾ を正の係数と三つの具体的な行列指数の積で表示し、その行列の正定値性も示す。一般の指数行列・正定値合同変換の補題は係数と生成子を持つ表示の同定を単独では与えない。
+V_plus_eq_c_check_Vprime	本文は二つの転送行列の共役作用が一致することを用い、V⁽⁺⁾ が V̌′ の非零複素数倍であると示す。一般の行列中心や共役作用の補題は、この二つの具体的な共役作用が一致することを単独では与えない。
+V_minus_eq_c_hat_Vprime	本文は二つの転送行列の共役作用が一致することを用い、V⁽⁻⁾ が V̂′ の非零複素数倍であると示す。一般の行列中心や共役作用の補題は、この二つの具体的な共役作用が一致することを単独では与えない。
+W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice	本文は非負ベクトル u とパリティ像 εℝu の和について、具体的な Wℝ の二次形式が u の値の二倍以上と示す。一般の双線形形式の展開・非負性の補題は Wℝ の成分の正値性、εℝ との可換性、εℝ²=I を単独では与えない。
+epsilon_commutes_with_site_sigma_x	本文は全スピン反転行列 ε と任意サイトの σˣ_k の可換性を示す。一般の可換積・クロネッカー積の補題は、ε の全因子と σˣ_k の第 k 因子が同じ Pauli 行列で、それ以外は単位行列であるという具体的な因子の同定を単独では与えない。
+epsilon_anticommutes_with_site_sigma_z	本文は εσᶻ_k=−σᶻ_kε を示す。一般の反交換子・クロネッカー積の補題だけでは、第 k 因子の Pauli 行列 σˣσᶻ=−σᶻσˣ と他の因子の可換性を組み合わせた符号を決められない。
+epsilon_anticommutes_with_jordan_wigner_Z	本文は任意サイトの Jordan–Wigner 行列 Z_m と ε の反可換性を示す。一般の積の反交換補題だけでは、Z_m の Pauli 因子列で反可換な因子がちょうど一つであることを決められない。
+epsilon_anticommutes_with_jordan_wigner_Y	本文は任意サイトの Jordan–Wigner 行列 Y_m と ε の反可換性を示す。一般の積の反交換補題だけでは、Y_m の Pauli 因子列で反可換な因子がちょうど一つであることを決められない。
+epsilon_anticommutes_with_check_Z_Y	本文は ε とサイトの Z・Y、半整数運動量の Ž・Y̌、生成・消滅演算子 ψ̌†・ψ̌ の反可換性、さらに ň と Q̌ との可換性を同時に示す。一般の反交換・有限和・積の補題だけでは Fourier 位相付きの具体的な作用素を通る全関係を一度に同定できない。
+epsilon_anticommutes_with_hat_Z_Y	本文は ε とサイトの Z・Y、整数運動量の Ẑ・Ŷ、生成・消滅演算子 ψ̂†・ψ̂ の反可換性、さらに n̂ と Q̂ との可換性を同時に示す。一般の反交換・有限和・積の補題だけでは整数運動量の具体的な作用素を通る全関係を一度に同定できない。
+epsilon_eigenvalue_on_check_Q	本文は各 Q̌ε への ε の固有符号の存在と一意性、語の一成分を変えたときの符号反転、全て1の語からの符号公式を示す。一般の射影・対合の補題は、生成演算子による具体的な語の移動と各符号の関係を単独では決定しない。
+epsilon_eigenvalue_on_hat_Q	本文は各 Q̂ε への ε の固有符号の存在と一意性、語の一成分を変えたときの符号反転、全て1の語からの符号公式を示す。一般の射影・対合の補題は、整数運動量の生成演算子による具体的な語の移動と各符号の関係を単独では決定しない。
+epsilon_is_real_symmetric	本文は具体的な全スピン反転行列 ε の全成分が実数であることと εᵀ=ε を同時に示す。一般の転置・クロネッカー積の補題は、全因子が実成分かつ対称な σˣ であることを単独では決定しない。
+epsilon_real_is_symmetric	本文は ε の各複素成分から定めた実行列 εℝ が対称であると示す。一般の実行列への移行や転置の補題だけでは、元の ε が Pauli σˣ のクロネッカー積で転置対称であることを単独では与えない。
+epsilon_real_square_is_identity	本文は実行列 εℝ の二乗が単位行列に等しいと示す。一般の対合・置換行列の定理だけでは、εℝ が全スピンを反転させ、その反転を二度行うと元の配置に戻るという成分計算を単独では与えない。
+epsilon_entries_in_row_configuration_numbering	本文は配置 s,s′ に対応する ε の成分を、s′=−s なら1、そうでなければ0と同定する。一般の置換行列の成分定理は、クロネッカー積で定めた ε の番号付けと配置の全スピン反転が一致することを単独では決定しない。
+epsilon_real_permutes_entries_by_spin_flip	本文は実行列 εℝ のベクトル作用について、配置 s の成分を反転配置 −s の成分 u_ord(−s) と同定する。一般の置換行列・行列ベクトル積の補題だけでは、εℝ の非零成分の位置と配置番号 ord の関係を単独では決定しない。
+epsilon_real_preserves_nonnegative_vectors	本文は全成分が非負の u に対して εℝu の全成分も非負と示す。一般の非負行列の作用の補題だけでは、εℝ の成分がスピン反転の位置で1、それ以外で0となる具体的な成分の非負性を単独では与えない。
+epsilon_real_preserves_norm	本文は任意の実ベクトル u に対して ‖εℝu‖=‖u‖ を示す。一般の置換行列の等長性の補題だけでは、εℝ が配置 s↦−s に対応する置換行列であることと、本文の数ベクトルのノルムとの同定を単独では与えない。
+epsilon_real_commutes_with_W_real	本文は実行列 εℝ と具体的な対称化転送行列 Wℝ が可換と示す。一般の行列積・可換性の補題だけでは、複素行列の εW=Wε と、両行列の成分が実数であることを用いた実行列への移行を単独では与えない。
+eigenvalues_of_check_Vprime	本文は具体的な偶セクターの V̌′ と各二値モード配置の射影 Q̌ε について、左右からの積がともに exp(ǧ(ε))Q̌ε に等しいこと、および射影の像の非零元がその固有ベクトルであることを示す。行列指数や固有空間の一般補題は、V̌′ の指数に入る数演算子の各モードでの値を ǧ(ε) と同定する計算を与えない。
+eigenvalues_of_hat_Vprime	本文は具体的な奇セクターの V̂′ と各二値モード配置の射影 Q̂ε について、左右からの積がともに exp(ĝ(ε))Q̂ε に等しいこと、および射影の像の非零元がその固有ベクトルであることを示す。行列指数や固有空間の一般補題は、V̂′ の指数に入る数演算子の各モードでの値を ĝ(ε) と同定する計算を与えない。
+eigenprojector_fixes_eigenvectors_of_W	本文は具体的な W の λ 固有ベクトル x を、偶・奇セクターの重み付き射影と固有値一致指示子から定義した Πλ が固定することを示す。一般の固有射影の性質を代入するには、この Πλ が両セクターの射影を尽くし、異なる固有値の成分を消すことを具体的な重み・固有値の式から示す必要がある。
+T_V_plus_is_conjugation	本文は三つの具体的な転送行列因子の共役写像の合成が、積 V⁽⁺⁾ 全体による共役写像と一致すると示す。一般の共役写像の積の法則は二度の合成と V⁽⁺⁾=(SV₂)S の同定を要し、単独ではこの具体的な写像の等式を与えない。
+T_V_minus_is_conjugation	本文は三つの具体的な転送行列因子の共役写像の合成が、積 V⁽⁻⁾ 全体による共役写像と一致すると示す。一般の共役写像の積の法則は二度の合成と V⁽⁻⁾=(SV₂)S の同定を要し、単独ではこの具体的な写像の等式を与えない。
+T_V_plus_eq_T_check_Vprime	本文は偶セクターの転送行列 V⁽⁺⁾ と対角化後の V̌′ の共役作用が全ての複素行列上で一致すると示す。一般の写像の外延性や生成元上の一致の補題は、具体的な Jordan–Wigner 生成元上の両作用の計算を単独では与えない。
+T_V_minus_eq_T_hat_Vprime	本文は奇セクターの転送行列 V⁽⁻⁾ と対角化後の V̂′ の共役作用が全ての複素行列上で一致すると示す。一般の写像の外延性や生成元上の一致の補題は、具体的な Jordan–Wigner 生成元上の両作用の計算を単独では与えない。
+action_of_T_check_Vprime_on_check_psi	本文は偶セクターの具体的な共役作用が二種類のフェルミ演算子 ψ̌μ†・ψ̌μ をそれぞれ exp(±γ(θ̃μ)) 倍へ写すと示す。一般の指数共役・交換子の補題は具体的な演算子の交換関係と γ(θ̃μ) の係数を単独では決定しない。
+action_of_T_hat_Vprime_on_hat_psi	本文は奇セクターの具体的な共役作用が二種類のフェルミ演算子 ψ̂μ†・ψ̂μ をそれぞれ exp(±ε̂μ) 倍へ写すと示す。一般の指数共役・交換子の補題は具体的な演算子の交換関係と零モードを含む ε̂μ の係数を単独では決定しない。
+W_real_is_positive_definite	本文は具体的な複素行列 W の正定値性から、実行列 Wℝ の任意の非零実ベクトル x に対する xᵀWℝx>0 を導く。一般の正定値行列の二次形式の補題を使うには、x の複素埋め込みが非零であり、その複素二次形式が実二次形式の埋め込みに一致することを別に示す必要がある。
+gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy	本文は零モードを除く整数運動量で γ(θμ)>|e(0)|≥e(0) を示す。mathlib の arcosh の単調性は、γ₁(θμ) と零モードの cosh 値を比較する具体的な cos θμ<1 と結合定数の計算を単独では与えない。
+gamma1_gt_1_theta_tilde	本文は半整数運動量の γ₁(θ̃μ)≥1 と厳密な γ₁(θ̃μ)>1 を同時に示す。一般の平方・順序補題だけでは、γ₁²=1+|γ₂|² と γ₂(θ̃μ)≠0 をこの運動量で確立するモデル固有の計算を与えない。
+gamma1_gt_1_general_theta	本文は γ₂(θ)≠0 を仮定して γ₁(θ)≥1 と >1 を同時に示す。一般の平方・順序補題だけでは、具体的な行列 A(θ) の行列式から γ₁(θ)²=1+|γ₂(θ)|² を得て正の根を選ぶ計算を単独では与えない。
+gamma_derivatives_in_kappa	本文は γ(θ,κ) の半角双曲線関数の四式、κ≠0 での S と sinh γ の正値、一次・二次導関数の具体式、および一次導関数の絶対値の上界を同時に示す。mathlib の連鎖律・arsinh の導関数だけでは S(θ,κ) の具体式を微分し全ての等式と上界を一度に得られない。
+gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy	本文は整数運動量の正負の零モードで γ₂(±θ_M)=i sinh(e(0)) を両方示す。一般の三角・双曲線関数の補題だけでは、θ_M の位相が 2π であることと γ₂・e(0) の具体的な結合定数の式を同定できない。
+hat_varkappa_factorizes_through_zero_mode	本文は奇セクターの具体的な積 κ̂ を零モード以外の正の積 κ̂° と 2sinh(e(0)/2) の積に分け、κ̂°>0 も示す。一般の有限積の分割・正値性の補題は零モードの符号付きエネルギーと各非零モードの係数を単独では同定しない。
+hat_number_operator_idempotent	本文は具体的な奇セクター生成・消滅演算子について二種類の二乗零、反交換式 ψ̂̄μψ̂μ†=I−n̂μ、数演算子 n̂μ の冪等性を同時に示す。一般の冪等性の補題はこれらの演算子の具体的な反交換関係を単独では与えない。
+hat_number_operators_commute	本文は異なる奇運動量の生成演算子 ψ̂μ† と数演算子 n̂ν の可換性、および二つの数演算子の可換性を示す。一般の可換積の補題は具体的な ψ̂ の反交換関係と共役添字を単独では与えない。
+hat_joint_eigenspace_decomposition	本文は具体的な Q̂ε の直交性・冪等性、全 Q̂ε の和が I、数演算子の両側固有作用、各射影のトレースと像の次元が一であることを同時に示す。一般の同時固有空間の分解定理は、これらの具体的な Q̂ε が全ての一意な占有語を表すことと各空間の一次元性を単独では与えない。
+hat_X_in_number_operators	本文は奇セクターの具体的な指数生成子 X̂ を符号付き零モードまで含む数演算子 n̂μ の有限和と同定し、V̂′=exp(X̂) も示す。一般の指数・有限和の補題は X̂ の係数 ε̂μ と n̂μ の関係を単独では与えない。
+first_transfer_matrix_pauli_form	本文はスピン配置から定めた第一転送行列 V₁ を、周期境界を含むサイト Pauli 行列の二体積の有限和の指数と同定し、省略しない和と展開形の両方を示す。一般の行列指数の補題は配置間の Boltzmann 重みと Pauli 行列の成分の一致を単独では与えない。
+global_spin_flip_kronecker_form	本文はサイトごとの σˣ の積で定めた全スピン反転行列 ε を、M 個の σˣ の具体的な Kronecker 積と同定する。一般の Kronecker 積の結合法則はサイト作用素が各位置に同じ σˣ を置くことを単独では与えない。
+half_integer_phase_antiperiodicity	本文は半整数運動量 θ̃μ の具体式から exp(−iMθ̃μ)=−1 を示す。一般の複素指数の周期性は Mθ̃μ が奇数倍の π になる係数計算を単独では与えない。
+hat_Q_has_nonzero_fixed_column	本文は具体的な奇セクター固有射影 Q̂ε の列の中に、零でなく Q̂εq=q を満たすベクトルがあり、像にも属すると示す。一般の射影・列の補題は Q̂ε の階数が一であることと、その列に非零成分があることを単独では与えない。
+hat_Q_image_sector_by_eta	本文は Q̂ε の像が奇または偶のパリティ固有空間に含まれることと、固有符号 η̂ε=−1 または +1 がそれぞれ同値と示す。一般の固有空間・射影の補題は εQ̂ε=η̂εQ̂ε と Q̂ε≠0 の具体的な関係を単独では与えない。
+anticommutator_of_finite_sums_of_scalar_multiples	二つの有限和の反交換子を係数積の二重和へ展開する結論であり、mathlib の双線形性の和・スカラー倍の各補題を複数回適用する必要がある。
+bijection_composed_with_index_skipping_map_is_bijective	Fin.succAbove_right_injective と Fin.range_succAbove は添字を除く写像の性質だけを与える。指定された置換との合成が末尾を除く添字集合への全単射になる結論には、置換の単射性・全射性と π(k)=last を組み合わせる必要がある。
+bijection_composed_with_index_skipping_map_stays_in_lower_indices	Fin.succAbove_ne は除いた添字と異なることだけを与える。置換後の添字が末尾でない結論には π(k)=last と π の単射性をさらに適用する必要がある。
+binary_words_form_a_finite_list	二進語の具体的な再帰的列挙と各語が一度だけ現れること、列の長さの倍化を同時に主張する。一般の Fintype や Finset.univ はその列挙と再帰を与えない。
+c_between_Lambda_half_and_twice_Lambda_half	Ising の W と偶奇セクターについて定めた Rayleigh 上限 c(M) を固有値 Λ_half で上下から評価する。一般の固有値・上限の補題だけでは係数2を含む評価は出ない。
+c_plus_equals_Lambda_half_integer	偶セクター上限が半整数運動量の最大固有値および具体的な積表示に一致し、上限が達成される。一般のスペクトル補題だけでは固有の積表示を得られない。
+c_plus_value_c_sandwich_and_double_limit_of_log_Z	現在の本文結論は二重極限の Onsager 積分表示。mathlib の上限・極限の一般補題の特殊化では Ising 固有の積分値は出ない。
+commutator_via_anticommutators	積の交換子を二つの反交換子の差として表す非可換環の恒等式。mathlib の交換子・反交換子の定義展開と分配則だけでは一つの補題の結論にならない。
+conjugate_bilinear_value_of_congruence	(BᴴAB) の共役双線形値と (Bx)ᴴA(By) の等式。mathlib の行列積・mulVec・共役転置の個別補題を連結する必要がある。
+conjugation_is_ring_homomorphism	本文の共役写像は、任意の正則複素行列 B に対し X↦BXB⁻¹ と定める。mathlib の環準同型の map_mul・map_one は写像が環準同型であることを前提とし、この具体的な共役写像の積保存・単位保存・合成則を証明せずに結論しない。
+constant_c_value_even_sector	偶セクターの具体的転送行列からスカラー c の値を (2 sinh(2K₂))^(M/2) と確定する。一般のスカラー倍・trace の補題だけではこの値は出ない。
+constant_c_value_odd_sector	奇セクターの具体的転送行列からスカラー c の値を (2 sinh(2K₂))^(M/2) と確定する。一般のスカラー倍・trace の補題だけではこの値は出ない。
+cosh_half_angle_formula	cosh x=1+2 sinh(x/2)^2。mathlib の Real.cosh_two_mul は二つの平方の和、Real.cosh_sq' は平方差から1を与えるため、両定理を組み合わせる必要がある。
+count_of_minus_sector_weights	本文は負セクターの固有射影の重み χ⁽⁻⁾ を全二値語で合計し 2^(M_col−1) と特定する。一般の Finset.sum や二値語の数え上げだけでは、この重みが整数運動量の選択則により 0 または 1 となる判定と零モードの場合分けを与えない。
+count_of_plus_sector_weights	本文は正セクターの固有射影の重み χ⁽⁺⁾ を全二値語で合計し 2^(M_col−1) と特定する。一般の Finset.sum や二値語の数え上げだけでは、この重みを η によって 0 または 1 と判定する選択則を与えない。
+diagonalization_of_A_theta_integer_momentum	本文は定義済み A(θμ) を具体的な Qμ と exp γ(θμ) で対角化し、γ₂(θμ)=0 の条件も特定する。一般の 2×2 行列対角化・行列式の定理を特殊化しても γ₁・γ₂ と整数運動量の具体計算なしに両結論は出ない。
+diagonalization_of_A_theta_zero_mode_signed	本文は零モードの具体的な P₀,R₀,D₀ について P₀R₀=R₀P₀=I₂ と A(θ_M)=P₀D₀P₀⁻¹ を同時に示す。一般の逆行列・対角化定理はこの三行列の具体的な成分積と符号別の零モード計算を定めない。
+difference_of_trace_bases_via_zero_mode_energy	本文は双対結合 K₂* と e(0)=2(K₂*−K₁) を用いた二つの転送行列トレース基底の差を 4cosh(K₂)exp(−K₂*)sinh(e(0)/2) に同定する。一般の exp・sinh 恒等式だけでは K₂* の双対関係を含む左辺の係数を定めない。
+distinct_site_pauli_matrices_commute	本文は具体的な多因子クロネッカー積で埋め込んだ Pauli 行列 σ_j^a と σ_k^b の j≠k での可換性を示す。一般の異なる因子の作用が可換という定理を代入するには、両行列がその因子へ作用することを具体的な積の定義から証明する必要がある。
+duality_c2_star_eq_s2_star_c2	本文は K₂*=−(1/2)log(tanh K₂) の定義から sinh(2K₂*)=1/sinh(2K₂) と cosh(2K₂*)=cosh(2K₂)/sinh(2K₂) の二式を同時に計算する。一般の双曲線関数・対数の補題は、この双対結合の定義を代入するだけでは両式を結論しない。
+each_hat_Lambda_is_eigenvalue_of_V_minus	本文は各整数運動量の二値語 ε について非零ベクトル q を構成し、Q̂εq=q と V⁽⁻⁾q=Λ̂εq を同時に示す。一般の固有射影・固有値定理の特殊化には、定義済み Q̂ε の非零性と V⁽⁻⁾ の具体的な作用の計算が別途必要である。
+eigenprojector_of_W_is_idempotent	本文の Πλ は二つのセクターの重み付き固有射影を足した具体的な行列である。一般の冪等射影定理を使うには、セクター内外の交差項が零になることと各重みの 0/1 性をこの定義から確かめる必要がある。
+eigenspace_of_W_is_image_of_eigenprojector	本文は定義済み W の λ 固有空間が、セクター重みから構成した Πλ の像に等しいとする。一般の射影の像・核の定理だけでは、WΠλ=λΠλ と全固有空間を尽くす射影分解の二方向を与えない。
+eigenvalues_of_inverse_of_check_Vprime	本文は具体的な check V′ の逆元が各 check Qε 上で exp(−check g(ε)) として作用すると特定する。一般の逆元の固有値則は check V′ の固有射影上の作用と exp(check g(ε))≠0 の計算を別途要求する。
+eigenvalues_of_inverse_of_hat_Vprime	本文は具体的な hat V′ の逆元が各 hat Qε 上で exp(−hat g(ε)) として作用すると特定する。一般の逆元の固有値則は hat V′ の固有射影上の作用と exp(hat g(ε))≠0 の計算を別途要求する。
+difference_of_negated_matrices	本文の等式 −A−(−B)=−(A−B) には、mathlib の neg_sub_neg が左辺を B−A に、neg_sub が右辺を B−A にする二段が要る。neg_sub_neg 一件だけの結論は本文の右辺を含まない。
+difference_of_real_entry_matrices_has_real_entries	本文は各成分が実数である複素行列 A,B の差の各成分も実数であるという閉性を述べる。mathlib の Complex.ofReal_sub は実数二つの差の像を述べるが、各成分の実数表示と Matrix.sub_apply を併せないと行列全体の結論にならない。
+difference_of_real_powers_factors_through_difference	本文は正数 a,b の m 因子積の差が (a−b) と正数 S の積になる存在を述べる。mathlib の geom_sum₂_mul は冪の差の代数的因数分解を与えるが、本文の有限積と冪の同定および幾何和の各項が非負で一項が正であることを要し、単独では S>0 を結論しない。
+end_preserves_matrix_exponential	本文は end(exp A) を各ベクトルに作用させた値が、end(A) の冪の有限部分和のノルム極限に等しいと述べる。mathlib の NormedSpace.map_exp は代数準同型が二つの指数関数を移す等式までで、右辺の具体的な部分和と極限への展開には指数級数の収束と end の作用の計算が別途要る。
+epsilon_D0_G_pairwise_commute	ε・開鎖和 D₀・境界積 G の三対の可換性を同時に結論する。一般の可換積・有限和の補題は、σᶻ の各サイトと境界項の二度の反可換符号を具体的に同定しない。
+epsilon_commutes_with_H1_minus	H₁⁽⁻⁾ の開鎖和と境界項の具体的な符号を使い、ε と各 YZ 項の可換性を示す必要がある。一般の有限和の可換性だけでは H₁⁽⁻⁾ の全項を確定しない。
+epsilon_commutes_with_H1_plus	H₁⁽⁺⁾ の開鎖和と境界項の具体的な符号を使い、ε と各 YZ 項の可換性を示す必要がある。一般の有限和の可換性だけでは H₁⁽⁺⁾ の全項を確定しない。
+epsilon_commutes_with_V1_minus_square_root	半指数行列の具体的な生成子が H₁⁽⁻⁾ のスカラー倍であることと、ε がその生成子と可換であることの同定が要る。Commute.exp_right は指数への一段だけである。
+epsilon_commutes_with_V1_plus	V₁⁽⁺⁾ の具体的な指数表示と、ε が H₁⁽⁺⁾ と可換であることを組み合わせる必要がある。Commute.exp_right は指数への一段だけである。
+epsilon_commutes_with_V1_plus_square_root	半指数行列の具体的な生成子が H₁⁽⁺⁾ のスカラー倍であることと、ε がその生成子と可換であることの同定が要る。Commute.exp_right は指数への一段だけである。
+epsilon_commutes_with_V2	V₂ の前係数とサイト σˣ の有限和による指数表示、および ε が各 σˣ と可換であることを要する。Commute.exp_right とスカラーの可換性だけでは表示の同定を与えない。
+epsilon_commutes_with_W	W=B V₂ B の具体的な三因子表示と ε が B,V₂ と可換である先行主張を使う。Commute.mul_right の一回の特殊化だけでは三因子全体と W の同定を与えない。
+epsilon_commutes_with_bond_sum	周期境界を含む各 σᶻ_mσᶻ_{m+1} に ε を通すと反可換符号が二度相殺することを確かめる必要がある。一般の有限和の可換性だけでは各結合項の可換性を与えない。
+epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors	εℝx=x と複素埋め込み ι(x) が ε の偶固有空間に属することの同値には、εℝ と ε の成分の埋め込み関係とその単射性を要する。一般の固有空間定理はこの実複素の対応を単独では与えない。
+epsilon_square_and_eigenvalues	本文の結論は具体的な全スピン反転行列 ε²=I。一般のクロネッカー積の積の定理だけでは、ε が M 個の σˣ の積で各 σˣ²=I であることを同定しない。
+epsilon_square_identity	同一ブロックの別ラベルで、結論は ε²=I。一般のクロネッカー積の積の定理だけでは、ε が M 個の σˣ の積で各 σˣ²=I であることを同定しない。
+elementary_sine_bounds	本文の結論 θ/2−sin(θ/2)≤θ³/48 には、持ち込んだ正弦下界を θ/2 に適用した後の不等式変形と係数計算が要る。Real.sin_ge_sub_cube は本文が根拠に挙げる準備の下界だけであり、その使用を迂回とみなせない。
+end_is_algebra_isomorphism	本文の end はクロネッカー基底の行列単位を具体的な Θ に送って線型拡張した写像である。Matrix.toLinAlgEquiv' は標準の行列作用に関する同型であり、両者の一致には本文が証明する基底と成分の計算が要る。
+end_agrees_with_matrix_vector_product	本文の end はクロネッカー基底による独自の定義である。Matrix.toLinAlgEquiv'_apply は標準の行列作用の成分を述べるだけで、独自の end とその作用が一致することは本文の基底・成分計算を経なければ得られない。
+congruence_preserves_positive_definite	本文は複素行列 A のエルミート正定値性と B の左逆から BᴴAB の正定値性を示す。Matrix.PosDef.conjTranspose_mul_mul_same は係数環に PartialOrder を要求し、順序構造の無い ℂ へ適用できない。mathlib のこの補題一つで本文の複素二次形式の結論を置換できない。
+exp_X_Y_exp_-X	本文は具体的な行列指数の共役、Ad、線型写像 exp(ad_X) と反復交換子の無限級数の四表示を同時に等置する。一般の指数・共役補題一件は四表示と級数収束を結論しない。
+exp_converges	本文は行列指数部分和のベクトル作用・各成分の収束に加え、任意の線型写像 Φ の級数極限との交換を結論する。一般の連続線型写像の極限保存だけでは、本文の全部分と具体的な有限和の式を単独では与えない。
+exp_hermitian_is_positive_definite	Matrix.IsHermitian.exp は exp(S) のエルミート性だけを与える。本文が結論する非零ベクトルでの共役二次形式の厳密な正値性は別に要る。mathlib の行列指数補題に PosDef(exp S) を直接結論するものはない。
+exp_of_real_symmetric_is_real_symmetric	Matrix.IsSymm.exp は指数行列の対称性だけを与え、複素行列の各成分が実数であることを結論しない。本文の実対称性には両方が要る。
+exp_sum	本文は整数 k の複素指数和を M_col での整除を表す δ に同定する。一般の有限群の指標直交性を使う場合も、複素指数がその指標であることと本文の 1 始まりの添字・δ への同定を別途示す必要がある。
+expansion_of_finite_product_of_two_term_sums	本文の行列積は添字順の非可換積である。mathlib の Finset.prod_univ_sum は CommSemiring を要求するため行列へ特殊化できず、行列積の順序を保つ二進語展開を単独で与えない。
+exponential_series_of_even_odd_power_terms	本文は偶数・奇数で別々の行列項を持つ級数の収束と、cosh x A + c sinh x B への値の同定を同時に結論する。一般の偶奇分割・級数の線型性だけではこの具体的な値まで単独では得られない。
+extract_taylor_coefficient_of_check_Z_Y	本文は半整数運動量の check Z・check Y に対する具体的な H₁⁽⁺⁾・H₂ の反復交換子級数から Taylor 係数を特定する。一般の Taylor 係数則では各行列の固有の交換子計算を与えない。
+extract_taylor_coefficient_of_hat_Z_Y	本文は整数運動量の hat Z・hat Y に対する具体的な H₁⁽⁻⁾・H₂ の反復交換子級数から Taylor 係数を特定する。一般の Taylor 係数則では境界符号を含む固有の交換子計算を与えない。
+finite_sum_of_real_entry_matrices_has_real_entries	本文の「複素行列の全成分が実数」という述語を有限和が保つには、各成分の和への展開と実数埋込みの和の保存が要る。一般の Finset.sum_mem は該当する部分加群の構成なしにはこの述語を直接結論しない。
+gamma_is_continuous	本文の γ は具体的な arcosh・双曲線関数と結合定数で定義される。一般の連続関数合成定理を適用するにも引数の範囲と接続点での値をこの定義から確かめる必要がある。
+hermitian_and_transpose_invariant_matrix_is_real_symmetric	本文は Aᴴ=A と Aᵀ=A から、対称性に加え各複素成分の虚部が零であることを結論する。mathlib の転置・共役転置の個別補題を連結して成分ごとの実数性を示す必要がある。
+iH_is_real_symmetric	本文は具体的な Pauli 行列と境界項 G の表示から S₁⁽⁺⁾ と S₂ の実対称性・エルミート性を結論する。一般の和・積の対称性だけでは G の二つの σʸ 因子の実数性と転置符号を計算できない。
+iH_minus_is_real_symmetric	本文は奇セクターの境界項を含む S₁⁽⁻⁾ の具体表示と実対称性・エルミート性を結論する。一般の和・積の対称性だけでは G の二つの σʸ 因子と境界符号の計算を与えない。
+idempotent_with_trace_one_has_nonzero_fixed_column	本文は QQ=Q と tr(Q)=1 から非零の列 q_k を選び Qq_k=q_k と結論する。一般の冪等元の trace 補題は Q≠0 までで、具体的な非零列の選択と列への作用を単独では与えない。
+identity_as_weighted_sum_of_joint_eigenprojectors	本文は Ising の正負セクターの重み χ と固有射影 check Q・hat Q の二重和を単位行列に同定する。一般の射影分解定理だけでは各重みの選択則と二つのセクターの具体的な射影和を与えない。
+identity_matrix_of_order_two_has_real_entries	本文は複素 2×2 単位行列の四成分が実数埋込みの像にあると結論する。mathlib の Matrix.one_apply と Complex.ofReal_zero・ofReal_one は各成分の等式を与えるが、全成分の実数性を一件で結論しない。
+integer_momentum_phase_periodicity	本文は θ_μ=2πμ/M_col を指数の位相へ代入し、M_col θ_μ=2πμ と計算して exp(−i2πμ)=1 を得る。mathlib の Complex.exp_int_mul_two_pi_mul_I は最後の周期性のみで、整数運動量の定義を使った位相の同定を含まない。
+isotropic_A_equals_one	本文の A は双曲線関数で定めた臨界条件用の積であり、等方条件 K₁=K₂=K のもとで双対結合の関係を用いて A=1 と計算する。一般の積や双曲線関数の恒等式一つを代入するだけでは双対結合を含む A の具体式は消えない。
+isotropic_gamma_in_kappa	本文は固有の γ(θ) を等方条件下で κ(K) の一変数表示に書き換える。一般の arcosh・arcsinh 恒等式だけでは A=1、κ=κ(K)、γ と κ の既証関係を同時に結び付けられない。
+isotropic_kappa_equals_kappa_of_K	本文は K₁=K₂=K を用いて一般の κ=2(K₂*−K₁) と等方用 κ(K) の二つの定義を一致させる。mathlib の算術等式は両者の定義と双対結合 K₂*=K* の同定を結論に持たない。
+kappa_of_K_basic	本文は Ising の κ(K) について導関数・狭義単調性・臨界零点・二階導関数に加え、K_c 周辺の具体的数値境界を同時に示す。一般の微分・平均値定理を一つ特殊化しても κ の双対結合の導関数と数値定数 3.53、4.72、9.19、87、24.7 を得られない。
+kronecker_family_of_spanning_family_spans	本文は任意の四つの Mat(2,ℂ) の張る族から、具体的クロネッカー積で作った Mat(2^M,ℂ) の族が張ることを示す。mathlib の TensorProduct.span_tmul_eq_top は抽象テンソル積の主張であり、具体的行列の成分とクロネッカー積への同定を単独では与えない。
+lambda_eq_exp_gamma_theta_tilde	本文は定義済み二つの λ_{±,μ} を exp(±γ(θ̃_μ)) に同時に同定する。一般の arcosh・exp 恒等式だけでは λ の γ₁・γ₂ による具体式、|γ₂| の計算、正負両式を一度に与えない。
+limit_of_log_Z_in_N_row	本文は具体的 Ising 分配関数 Z の行数極限を最大固有値 c(M_col) の対数で特定する。一般の挟み撃ち定理は、先に証明した Z と c(M_col) の上下界、対数と行数での正規化、誤差項の消滅を単独では定めない。
+linearity_of_T	本文の T_g(X)=gXg⁻¹ について aX+bW の像を二つの像の線型結合とする。一般の線型写像の map_add・map_smul は、基底展開で定義した T_g が線型写像であること自体を前提にし、行列積の両側分配を含む本文全体の結論を単独では証明しない。
+linearity_of_T_V2	本文は具体的 V₂ の可逆性を確認して T_{V₂} へ既証の linearity_of_T を適用する。一般の線型写像の補題だけでは V₂ の可逆性と共役写像 T_{V₂} への同定を与えず、本文が使う先行主張を置換しない。
+linearity_of_T_on_check_Z_Y	本文は具体的 (V₁⁽⁺⁾)¹ᐟ² の可逆性を確認して、check Z_μ・check Y_μ に既証の linearity_of_T を適用する。一般の線型写像の補題だけでは半指数行列の可逆性とこの二行列への共役作用の同定を与えない。
+linearity_of_sum_over_binary_words_of_complex_numbers	本文は二値語で添字付けた複素有限和に対し、a z_ε+b w_ε の和が二つのスカラー倍した和に等しいことを示す。mathlib の Finset.sum_add_distrib と Finset.mul_sum は加法と各スカラー倍を別々に移す途中段で、単一補題では全等式を与えない。
+log_integral_two_sided_bounds	本文は δ>0 の積分を閉形式へ変換し、arcsinh の上下界から 2log(π/δ) とその δ² 誤差による二側評価を得る。一般の積分公式または対数不等式の片方だけでは閉形式の同定と両側の具体係数を併せて与えない。
+mat_columnwise	本文は任意の列 b₁,…,b_p を並べた行列について A[b₁…b_p]=[Ab₁…Ab_p] と行列全体を同定する。mathlib の Matrix.mul_apply は各成分の積和だけを与え、列行列の定義で各列を同定する段を含まない。
+mat_conj	本文は正則行列による共役写像の加法保存と複素スカラー倍保存を同時に示す。mathlib の加法保存とスカラー倍保存は別の性質で、単一補題は両結論を含まない。
+matrix_completeness	本文は ℝ/ℂ 行列列の Cauchy 完備性に加え、絶対収束級数の収束と和のノルム評価を一つの主張に束ねる。mathlib の CompleteSpace と Summable の一般結果はいずれも結論の一部だけを与える。
+matrix_conjugation_preserves_difference	本文の共役写像は B(X−W)B⁻¹。一般の map_sub はこの写像を加法準同型として先に構成した場合だけ使え、行列積の左右分配を要する結論を単独では与えない。
+matrix_conjugation_preserves_finite_sum	有限和に対する B(ΣXⱼ)B⁻¹=Σ(BXⱼB⁻¹)。一般の map_sum は共役写像の加法準同型性を別に示す必要があり、独自の再帰的有限和を直接扱わない。
+matrix_conjugation_preserves_negation	B(−W)B⁻¹=−BWB⁻¹ は一般の map_neg を使うには共役写像の加法準同型を別に構成する必要がある。mathlib の neg_mul・mul_neg はそれぞれ一側の符号移動だけを与える。
+matrix_exp_conjugation	本文は exp(X)Yexp(−X) を反復交換子の無限級数に同定する。mathlib の Matrix.exp_conj は exp(BAB⁻¹) の共役則であり、反復交換子級数の結論を与えない。
+matrix_exp_series_converges	部分和の exp(A) への収束と、各部分和・極限の具体的上界 ‖I‖+E(‖A‖) を同時に主張する。mathlib の expSeries_summable は収束のみでこの共通上界を含まない。
+matrix_multiplication_continuity	本文は独自の Frobenius ノルムで ‖AₙB−AB‖→0 を主張する。一般の continuous_mul は行列積の連続性を与えるが、本文のノルム収束とその位相の同定を単独では与えない。
+matrix_multiplication_continuity_in_right_factor	本文は独自の Frobenius ノルムで ‖BAₙ−BA‖→0 を主張する。一般の continuous_mul は本文のノルム収束とその位相の同定を単独では与えない。
+matrix_norm_triangle_inequality	本文は行列ノルムの非負・零判定、斉次性、三角不等式、極限の一意性を束ねる。norm_add_le 等の一般補題は個々の結論だけを与える。
+matrix_norm_vector_bound	本文の Frobenius 行列ノルムと Euclid ベクトルノルムの間の ‖Aw‖≤‖A‖‖w‖。mathlib の一般的な作用素ノルム評価は作用素ノルムから Frobenius ノルムへの比較を単独では含まない。
+max_eigenvector_in_even_sector	最大固有ベクトルが偶セクターに属する結論には、Ising 固有の ηε の符号と固有射影の計算が要る。一般の固有空間定理だけではその符号を決定しない。
+minus_projector_as_weighted_sum_of_hat_Q	奇セクター射影の作用と重み χ⁽⁻⁾ε を使う射影の和を具体的に示す。一般の直交射影の和の補題は各射影の固有符号と χ の値を決定しない。
+minus_sector_weight_by_value_of_hat_eta	Ising で定めた χ⁽⁻⁾ε が固有符号 η̂ε に応じて 1 または 0 になる。一般の (1−η)/2 の代数計算だけでは χ の定義と η̂ε の具体値を結び付けない。
+negative_i_times_i_is_one_in_cc	mathlib の Complex.I_mul_I は i²=−1 のみを与える。本文の (−i)i=1 にはさらに neg_mul と −(−1)=1 が必要で、一つの補題では結論に届かない。
+nesting_of_commutator_of_H_and_check_Z	四族の反復交換子を奇偶 n ごとの指数位相と係数で明示する。一般の交換子・冪の補題の特殊化だけでは H と Z/Y の具体的交換関係を計算しない。
+nesting_of_commutator_of_H_minus_and_hat_Z	整数運動量の四族の反復交換子を奇偶 n ごとの指数位相と係数で明示する。一般の交換子・冪の補題の特殊化だけでは H⁽⁻⁾ と Z/Y の具体的交換関係を計算しない。
+norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four	‖u+εℝu‖²≤4 は εℝ が配置を反転する具体的置換行列でノルムを保つことと u の単位ノルムを合わせる。一般の norm_add_le だけでは εℝ の等長性を与えない。
+open_chain_bond_map_is_bijective	開鎖スピン配置を初期スピンと隣接積列へ送る Φ の全単射。一般の積型や Finset の全単射定理だけでは、隣接積から元のスピンを再構成する逆写像を与えない。
+open_chain_spin_sums_positive	開鎖の二つのスピン和の具体的値がそれぞれ正である。一般の正項の有限和の補題だけでは、端点積付き和の符号と具体的評価を与えない。
+inclusion_zz_to_rr_of_successor	Int.cast_add を n と 1 に当てると ↑(n+1)=↑n+↑1 まで得るが、本文の ↑(n+1)=↑n+1 には Int.cast_one の別の適用が要る。この補題一つで本文の結論全体を置換できない。
+identity_matrix_is_positive_definite	本文は複素単位行列のエルミート性と非零複素ベクトルに対する共役二次形式の厳密な正値性を示す。Matrix.PosDef.one は係数環の PartialOrder を要求し、順序構造の無い ℂ へ適用できない。
+pair_of_matrices_times_matrix_times_column_associative	本文は d×d 行列の組、複素 2×2 行列、複素列の独自の混合積について結合律を示す。Matrix.mulVec_mulVec は同じ係数環の通常の行列積であり、行列値の組と複素数係数との混合積をそのまま扱わない。
+pauli_matrix_products	本文は定義した三つの Pauli 行列の各自の平方と相互の反可換関係を同時に計算する。mathlib にこれらの Pauli 行列の具体的な成分は定義されず、一般の行列積補題だけで成分値は決まらない。
+pauli_x_has_real_entries	本文は具体的な σˣ の四成分が実数埋込みの像にあると示す。一般の Matrix.of や Complex.ofReal 補題は定義された σˣ の各成分値を計算しない。
+pauli_x_times_pauli_z	本文は具体的な σˣσᶻ=(-i)σʸ を成分計算で示す。一般の行列積定理は三つの Pauli 行列の成分関係を与えない。
+pauli_y_is_i_times_real_factor	本文は具体的な σʸ を i と具体的な実行列 Rʸ の積に同定する。一般の複素行列のスカラー倍の補題は両行列の成分値を定めない。
+pauli_y_times_pauli_x	本文は具体的な σʸσˣ=(-i)σᶻ を成分計算で示す。一般の行列積定理は Pauli 行列の成分関係を与えない。
+pauli_z_has_real_entries	本文は具体的な σᶻ の四成分が実数埋込みの像にあると示す。一般の Matrix.of や Complex.ofReal 補題は定義された σᶻ の各成分値を計算しない。
+periodicity_of_check_fermi	本文は半整数運動量の共役添字について γ₁・γ₂ の周期性と符号変化を、具体的な位相の式から同時に示す。一般の三角関数の周期性だけでは添字変換と γ の定義の結合が残る。
+periodicity_of_hat_fermi	本文は整数運動量の共役添字で γ₁・γ₂・γ の複数の等式を同時に示す。一般の三角関数の偶奇性・周期性だけでは整数運動量の添字変換と γ の定義を処理しない。
+pi_squared_numerical_bounds	本文の 9.8696≤π²≤9.8697 は両側の特定の有理数境界である。mathlib の π の既存上下界をそれぞれ二乗し数値比較する必要があり、両側を一件で結論する補題はない。
+plus_projector_as_weighted_sum_of_check_Q	本文は偶セクター射影を固有射影 check Qε と具体的な重み χ⁽⁺⁾ε の和に同定する。一般の直交射影和の定理だけでは各重みと固有符号の選択則を決定しない。
+plus_sector_weight_by_value_of_eta	本文は Ising で定義した χ⁽⁺⁾ε が ηε の符号に応じて 1 または 0 になると結論する。一般の (1+η)/2 の代数計算だけでは χ の定義と ηε の具体的作用を結び付けない。
+positive_real_multiple_preserves_positive_definite	Matrix.PosDef.smul は mathlib の Matrix.PosDef を前提とするが、本文の正定値性は複素共役二次形式で独自に定義され、標準の ℂ には要求される PartialOrder ℂ の実例がない。複素スカラーへ埋めた正の実数倍について本文の定義からエルミート性と二次形式の正値性を個別に示す必要がある。
+power_of_real_symmetric_complex_matrix_is_real_symmetric	Matrix.IsSymm.pow は冪の転置対称性だけを与え、複素行列の全成分が実数であることを結論しない。本文の実対称性には両方が要る。
+product_of_anticommuting_matrices_commutes	本文は G と X・Y の二つの反可換式から G(XY)=(XY)G を示す。一般の積の結合律や反可換性の補題をそれぞれ適用する必要があり、この組の仮定から積との可換性を単独で結論する補題は見つからない。
+product_of_real_entry_matrices_has_real_entries	本文は実数成分を持つ二つの複素行列の積について各成分の実数性を示す。Matrix.mul_apply の有限和と Complex.ofReal_mul・ofReal_sum を合わせる必要があり、単一補題では行列全体の実数性まで届かない。
+product_of_two_finite_products_of_matrices	本文は j<i の交差可換性の下で、順序付きの二つの非可換行列積を因子別の積に組み替える。Finset.prod_mul_distrib は可換モノイドを要求し、本文の行列積と交差可換の条件に直接適用できない。
+psd_cauchy_schwarz	本文は実対称半正定値行列 P の双線型値について (yᵀPx)²≤(xᵀPx)(yᵀPy) を示す。一般の内積 Cauchy–Schwarz を使うには半正定値 P からの半内積構成と双線型値の同定が別途必要で、mathlib の単一定理はその行列式を直接結論しない。
+rayleigh_bounds_operator_norm	本文は Ising の Wℝ の作用素ノルムを偶セクター最大固有値から定めた c(M_col) で評価する。一般の Rayleigh 評価では具体的な c と Wℝ のスペクトルの同定が残る。
+real_bilinear_value_at_most_value_at_absolute_vector	本文は非負成分の P について xᵀPx≤|x|ᵀP|x| を各項で示す。一般の有限和の順序保存と |xᵢxⱼ| の評価を組み合わせる必要があり、P と成分別絶対値を含む単一補題は見つからない。
+real_bilinear_value_is_sum_with_real_matrix_vector_product	本文の左辺は二重和で定義された uᵀPv、右辺は Σₖuₖ(Pv)ₖ である。Matrix.dot_mulVec_eq_sum_sum は二重和の順序を反転した形を与え、本文の式へは添字和の交換と積の結合をさらに要する。
+real_bilinear_value_of_normalized_vector	本文は成分別商 v̂ₖ=vₖ/‖v‖ と双線型値を用いて v̂ᵀPv=(vᵀPv)/‖v‖² を示す。一般のスカラー倍の二次形式則を使うには v̂ のスカラー倍への同定と分母の非零性が要る。
+real_bilinear_value_of_scalar_multiple_vector	本文は成分ごとの wₖ=cuₖ から wᵀPw=(cc)(uᵀPu) を結論する。一般のスカラー倍則は w=cu と本文の二重和の双線型値への同定を別に要する。
+real_bilinear_value_with_nonnegative_entries_is_nonnegative	本文は P・x・y の全成分が非負なら xᵀPy≥0 とする。一般の Finset.sum_nonneg は各二重和の項の非負性を P・x・y から導く補題を別に要する。
+real_exp_series_converges	本文は E_N(a) の単調性・有界性・極限、E_N≤E、剰余 R_N≥0 と R_N→0、区間和の剰余による上界を一つに束ねる。mathlib の指数級数の Summable 補題一件では全結論に届かない。
+real_matrix_fixed_vector_stays_fixed_after_normalization	本文は Pv=v の成分式から、独自に定めた v̂ₖ=vₖ/‖v‖ について Pv̂=v̂ を示す。Matrix.mulVec_smul は一般のスカラー倍との可換性だけで、正規化の成分式と元の固定条件を同時には結論しない。
+real_matrix_of_real_entry_matrix_preserves_power	本文は実成分の行列の冪が再び実成分であることと実数行列化が冪を保つことを併せて示す。Matrix.map_pow は埋め込みの順方向だけで、実数行列化の逆向きと閉性を単独では与えない。
+real_matrix_of_real_entry_matrix_preserves_product	本文は実成分の二行列の積の実成分性と実数行列化が積を保つことを併せて示す。Matrix.map_mul は実数から複素数への順方向だけで、実数行列化の逆向きと閉性を単独では与えない。
+real_scalar_multiple_of_real_entry_matrix_has_real_entries	本文は実数係数と実成分複素行列の積について全成分の実数性を示す。Complex.ofReal_mul は個々の成分の乗法だけで、実数成分を各成分から選び全行列へ戻す結論を持たない。
+real_symmetric_matrix_is_hermitian	本文は複素行列の各成分が実数の像にあることと転置対称性からエルミート性を得る。Matrix.isHermitian_iff_isSymm は係数型全体が TrivialStar であることを要求し複素数には使えず、Matrix.isHermitian_map_iff には行列を実数行列の map として同定する別段が要る。
+real_vector_inclusion_is_injective	Pi.map_injective は各成分の埋め込みの単射性を前提にする最後の一般法則で、本文が引用する実数から複素数への埋め込みの単射性そのものを置換しない。
+recover_Z_Y_from_check_Z_Y	本文は具体的 Fourier モードの位相と直交性から Z・Y を check Z・check Y の和として復元する。一般の Fourier 逆変換定理の単独代入では本文のモードと位相の同定を与えない。
+recover_Z_Y_from_hat_Z_Y	本文は具体的 Fourier モードの位相と直交性から Z・Y を hat Z・hat Y の和として復元する。一般の Fourier 逆変換定理の単独代入では本文のモードと位相の同定を与えない。
+relation_of_gamma_2_general_theta	本文固有の γ₂ と結合定数による式は、その定義の展開と双曲線関数の複数の恒等式で得る。一般恒等式一つは γ₂ の具体式を結論に含まない。
+relation_of_gamma_2_nonzero_general_theta	本文は結合定数と角度から定めた γ₂ が零でない条件を具体式から導く。一般の積や双曲線関数の非零補題一つだけでは γ₂ の定義との同定を与えない。
+relation_of_gamma_2_theta_tilde	本文は半整数運動量 θ̃ を具体式へ代入して γ₂ の符号と値の関係を示す。一般の三角関数の符号補題だけでは運動量の位相と γ₂ の式を同時に与えない。
+riemann_sum_to_integral	本文はずれた格子点の Riemann 和の積分への収束と連続性の法による明示的な誤差評価を同時に示す。一般の Riemann 和収束定理だけではこの誤差評価を与えない。
+row_configuration_numbering_bijective	本文の ord は ±1 の各スピンを二進数字へ変えて 1 から 2^M まで番号付けする固有の写像である。一般の有限集合の全単射定理はこの ord の単射性と全射性を直接含まない。
+second_dual_coupling_relation	本文は第二双対結合の定義を tanh と対数で展開し sinh の積が 1 になる具体式を示す。mathlib の一般的な双曲線関数恒等式一つは双対結合の定義を含まない。
+sigma_z_diagonal_action	本文は具体的 Pauli の σ_z が標準基底へ作用した際の各成分の符号を計算する。一般の対角行列の作用定理だけでは σ_z の具体的対角値の同定を含まない。
+sigma_z_product_action	本文は σ_z の各格子位置での積がスピン配置の基底へ作用した際の符号積を計算する。一般の行列積作用定理だけでは各因子の具体値と符号積を与えない。
+sign_flip_conjugation	本文は具体的符号反転行列の共役による作用を Pauli 行列と基底の計算から同定する。一般の共役作用補題はこの行列の具体的作用を結論に持たない。
+sign_flip_conjugation_minus	本文は負符号を伴う具体的符号反転共役の作用を Pauli 行列と基底の計算から同定する。一般の共役作用補題は負符号と具体的作用を同時に与えない。
+signed_sum_over_binary_words_of_exponentials_is_product_of_sinh	本文は各二値語の符号と指数関数の積を展開し有限和を sinh の積に同定する。一般の積の和への分配法則だけでは指数関数の差と符号の対応を含まない。
+sine_bound_constant_numerical_bounds	本文は独自に定めた π を含む定数の具体的数値上下界を示す。一般の π の粗い界または算術不等式一つでは定数の定義と両側の数値評価を与えない。
+sine_half_angle_linear_bounds	本文は sin の半角について定義済み定数を係数とする二側線形評価を示す。mathlib の一般的な sin の上下界は係数の具体値と両側の結論を単独では与えない。
+sine_integral_constant_numerical_bound	本文は sin を含む積分から定めた定数の具体的な数値評価を示す。一般の積分評価補題一つでは被積分関数の具体式と定数の数値値を同時に与えない。
+sine_integral_two_sided	本文は sin を含む固有の積分に対し対数項と誤差項の具体的二側評価を示す。一般の積分比較・対数不等式一つでは両側の具体係数と誤差を併せて与えない。
+site_pauli_prefix_product_kronecker_form	Pauli 行列の各サイト作用の積を指定順の Kronecker 積へ同定する。一般の Kronecker 積の乗法則だけでは各サイトの単位因子と同じ位置の Pauli 因子を計算しない。
+site_sigma_z_is_diagonal	特定サイトの σᶻ が対角である結論には Pauli 行列とサイト作用の具体的な成分式が要る。一般の対角行列に関する補題はその成分を与えない。
+site_sigma_z_product_diagonal_entry	σᶻ_mσᶻ_m' の配置基底上の対角成分を二つのスピンの積に同定する。一般の行列積の成分式だけでは Pauli 作用と配置番号の対応を与えない。
+site_sigma_z_product_is_diagonal	各 σᶻ の対角性を示してから対角行列の積の一般則を使う主張。一般則だけではサイト作用の因子が対角であることを示せない。
+sum_of_real_entry_matrices_has_real_entries	各成分が実数の二つの複素行列の和も同じ性質を持つ。一般の加法保存は、本文の成分ごとの実数 witness とその和への包含を単独では示さない。
+sum_over_binary_words_of_exponentials_is_product_of_cosh	二進語の指数和を ∏2cosh(aⱼ/2) と同定する。一般の積和展開だけでは exp の加法則と cosh の定義を各因子に適用する必要が残る。
+sum_over_binary_words_of_real_ones	二進語全体の実数値1の和を 2^r と同定する。一般の定数和補題は二進語の総数が 2^r であるという別の計算を要する。
+tensor_anticommutation_from_single_site	一サイトの反交換関係から、指定した複数の Kronecker 因子の積が零になる。一般の Kronecker 乗法則だけでは該当サイトの反交換子零と他サイトの可換性を合わせる必要がある。
+tensor_basis	Kronecker 行列単位と Kronecker 基底ベクトルの双方が基底であり、次元がそれぞれ 4^M・2^M と示す。mathlib の単一の基底定理はこの二つの基底と両次元を同時に与えない。
+tensor_commutation_from_all_sites	各サイトの可換性から二つの具体的 Kronecker 行列積全体の可換性を示す。一般の Kronecker 乗法則の一適用だけでは全サイトでの交換と因子順の同定が残る。
+three_halves_power_integral_bound	δ,a>0 の有限区間での具体的な 3/2 乗分母の積分を 2/(aδ²) で評価する。一般の積分単調性は原始関数の評価と端点計算を含まない。
+trace_V_minus_is_positive	Ising の V⁽⁻⁾ のトレースが正の実数である。一般の正定値行列のトレースの性質だけでは V⁽⁻⁾ の具体的な正定値性と複素値の実性を示さない。
+trace_V_plus_is_positive	Ising の V⁽⁺⁾ のトレースが正の実数である。一般の正定値行列のトレースの性質だけでは V⁽⁺⁾ の具体的な正定値性と複素値の実性を示さない。
+trace_of_W_power_via_W_real	複素行列 W の冪のトレースを実行列 Wℝ の冪の対角和の複素包含と同定する。一般の trace の成分式だけでは包含が冪と和を保つ二段の同定を示さない。
+trace_of_positive_definite_is_positive	本文の複素エルミート正定値性からトレースが正の実数であることを示す。mathlib の Matrix.PosDef は PartialOrder ℂ を要して複素行列へ直接適用できず、対角成分の実性と正性の計算が残る。
+trace_power_sandwich	Ising の c(M) と Wℝ の冪について上下二つの評価を同時に示す。一般の固有値・トレース評価は c(M) が Rayleigh 上限であることと次元 2^M の同定を単独では与えない。
+trace_power_upper_bound	Ising の Wℝ の冪の対角和を 2^M c(M)^n で評価する。一般の trace・作用素ノルム評価は c(M) と最大固有値の同定および 2^M 次元の計算を別に要する。
+transpose_of_pauli_x	具体的な σˣ の転置が自身に等しい。一般の転置補題は σˣ の二行二列の成分値と対称性を計算しない。
+transpose_of_pauli_y	具体的な σʸ の転置が −σʸ に等しい。一般の転置補題は虚数成分の符号と交代性を計算しない。
+transpose_of_pauli_z	具体的な σᶻ の転置が自身に等しい。一般の転置補題は σᶻ の対角成分と非対角零を計算しない。
+transpose_preserves_matrix_limits	独自 Frobenius ノルムで ‖Aₙ−A‖→0 なら転置後も同じノルム収束となる。一般の転置の連続性は本文のノルム保存と差の転置を具体的に結ぶ段を含まない。
+unit_norm_vector_is_nonzero	本文は独自 Euclid ノルムが1の実ベクトルは零でないと述べる。一般の norm_ne_zero_iff はノルムが零でないという別の段を要し、独自ノルムへの同定も要る。
+c_plus_le_c	本文は偶セクターの Rayleigh 値集合が全空間の値集合に含まれることから上限を比べる。mathlib の csSup_le_csSup は集合の包含を仮定する上限比較だけであり、二つの値集合の包含は模型の定義から証明する必要がある。
+config_basis_vector_own_component	本文の配置基底は Kronecker 積として定義される。mathlib の Pi.single_eq_same は一因子の成分だけを与え、配置番号と全因子の積が同じ成分になる結論は与えない。
+epsilon_G_is_involution	本文は全体スピン反転 ε と周期境界項 G の具体的な作用から積の二乗を計算する。mathlib の一般の積・対合の補題には、この二作用素の可換性と各々の二乗の計算は含まれない。
+epsilon_commutes_with_jordan_wigner_Y_Z_product	本文は ε と Jordan–Wigner の Y・Z の積の可換性を、各因子の符号反転を二回使って示す。mathlib の一般の可換積の補題は、この二つの符号反転を与えない。
+epsilon_commutes_with_open_chain_Y_Z_bond_sum	本文は ε と開鎖の Y・Z 結合の有限和の可換性を、各項の具体的な可換性から示す。mathlib の和と可換性の一般補題は、各結合項の可換性を与えない。
+epsilon_minus_projector_commutes_with_V1_minus_square_root	本文は負セクター射影と第1転送行列の平方根の可換性を、ε との具体的な可換性と射影の定義から示す。一般の射影補題は、対象の転送行列との可換性を与えない。
+epsilon_minus_projector_commutes_with_V2	本文は負セクター射影と第2転送行列の可換性を、ε と V₂ の具体的な可換性から示す。一般の射影補題は、この模型の V₂ との関係を与えない。
+epsilon_minus_projector_commutes_with_V_minus	本文は負セクター射影と V⁽⁻⁾ の可換性を、V⁽⁻⁾ の因子と ε の可換性から示す。一般の射影補題は、転送行列の因子に関する計算を含まない。
+epsilon_minus_projector_commutes_with_epsilon_commuting_matrix	本文は ε と可換な行列について、負射影を ε の多項式として展開して可換性を示す。mathlib の一般の射影補題は、この ε で定めた負射影を直接扱わない。
+epsilon_minus_projector_on_epsilon_eigen_matrix	本文は ε の固有値が −1 の行列に負射影を作用させ、ε の固有関係と射影の具体式から元の行列を得る。一般の固有空間・射影補題だけでは、この射影の係数を与えない。
+epsilon_minus_projector_properties	本文は ε の二乗と負射影の具体式から、負射影の冪等性と像を計算する。mathlib の一般の射影補題は、この ε の具体式と固有空間への同定を与えない。
+epsilon_projector_commutes_with_V1_plus_square_root	本文は正セクター射影と第1転送行列の平方根の可換性を、ε との具体的な可換性と射影の定義から示す。一般の射影補題は、対象の転送行列との可換性を与えない。
+epsilon_projector_commutes_with_V2	本文は正セクター射影と第2転送行列の可換性を、ε と V₂ の具体的な可換性から示す。一般の射影補題は、この模型の V₂ との関係を与えない。
+epsilon_projector_commutes_with_V_plus	本文は正セクター射影と V⁽⁺⁾ の可換性を、V⁽⁺⁾ の因子と ε の可換性から示す。一般の射影補題は、転送行列の因子に関する計算を含まない。
+epsilon_projector_commutes_with_epsilon_commuting_matrix	本文は ε と可換な行列について、正射影を ε の多項式として展開して可換性を示す。mathlib の一般の射影補題は、この ε で定めた正射影を直接扱わない。
+epsilon_projector_properties	本文は ε の二乗と正射影の具体式から、正射影の冪等性と像を計算する。mathlib の一般の射影補題は、この ε の具体式と固有空間への同定を与えない。
+epsilon_projectors_on_epsilon_eigen_matrix	本文は ε の二つの固有値の行列に正負の射影を作用させ、固有関係と射影の具体式から値を示す。一般の固有空間補題は、この射影の係数を与えない。
+epsilon_projectors_sum_to_identity	本文は ε から定めた正負の射影の具体式を足し、単位行列になることを示す。mathlib の一般の射影分解の補題は、これらの射影が補射影であることを前提とし、具体式からは導かない。
+epsilon_real_fixes_sum_of_vector_and_its_image	本文は実数行列 ε の二乗が単位であることから、u+εu への作用を展開して固定性を示す。mathlib の一般の線形作用の補題は、この模型で定めた ε の二乗を与えない。
+negated_row_configuration_is_involutive	本文は行配置の符号反転を各成分で二回適用する。mathlib の neg_neg は一成分の計算であり、配置の定義と全成分の同一性を直接与えない。
+matrix_power_agrees_on_image_of_commuting_idempotent	本文は射影の冪等性、行列との可換性、像の上での二行列の一致から冪の一致を帰納する。mathlib の冪・可換性の補題は、この三条件と指定された像の関係を一度に与えない。
+moment_log_convexity	本文は具体的な実対称行列 W とその冪から定めたモーメントに Cauchy–Schwarz を適用する。一般の Cauchy–Schwarz は W の冪とモーメントの関係および半正定値性を与えない。
+norm_of_vector_of_absolute_values_equals_norm	本文は実数ベクトルの各成分を絶対値に置き換えたときの定義済みノルムを比べる。一般のノルム補題は、各成分の絶対値の二乗と本文のノルムの有限和を直接同定しない。
+sign_product_over_binary_word_is_parity	本文は二進語から定めた符号の積を重みの偶奇で表す。mathlib の Finset.prod_eq_pow_card は一定値の積を冪にする段だけで、値が1の添字の個数と符号の関係を与えない。
+sinh_at_most_argument_times_cosh	本文は非負実数での双曲線正弦と x cosh x の不等式を積分比較から示す。mathlib の双曲線関数の基本恒等式と微分の補題に同じ不等式の結論はなく、比較の証明が要る。
