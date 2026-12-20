@@ -49,9 +49,10 @@ private theorem toFinMatrix_neg (X : Matrix ι κ ℂ) :
 private theorem toFinMatrix_sum {α : Type*} [Fintype α] (X : α → Matrix ι κ ℂ) :
     toFinMatrix (∑ a, X a) = ∑ a, toFinMatrix (X a) := by
   ext i j
-  simpa only [toFinMatrix, Matrix.sum_apply] using
-    (finite_sum_of_matrices_entrywise_fintype X
-      ((Fintype.equivFin ι).symm i) ((Fintype.equivFin κ).symm j))
+  change (∑ a, X a) ((Fintype.equivFin ι).symm i) ((Fintype.equivFin κ).symm j) =
+    (∑ a, toFinMatrix (X a)) i j
+  rw [finite_sum_of_matrices_entrywise_fintype, finite_sum_of_matrices_entrywise_fintype]
+  rfl
 
 /-- `matrix_sum_is_commutative` を有限添字型の行列へ移す。 -/
 theorem add_comm_finite_matrix (X Y : Matrix ι κ ℂ) : X + Y = Y + X := by
