@@ -28,7 +28,7 @@
 | `Ising2D.gamma2_neg_thetaTilde_eq` | (1) `γ_2(-θ~) = -conj γ_2(θ~)` | 同 (1) |
 | `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
 | `Ising2D.absGamma2_thetaTilde_pos` | (3) `|γ_2(θ~_μ)| > 0` | 同 (3) |
-| 参照用の `ClaimRelationGamma2TildeAllParts.lean` | 偏角と複素平方根による帰結 | 本文では使わない |
+| `Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimRelationGamma2TildeAllParts.lean` と参照用の `ClaimRelationGamma2TildeAllParts.lean` | 偏角と複素平方根による帰結 | 本文では使わない |
 | `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（導出は `Ising2D.absGamma2_pos_of_ne_zero_of_necSuf`） | 同 (3) の `|γ_2| > 0` |
 | `Ising2D.sq_absGamma2` / `absGamma2_thetaTilde_sq_pos` / `neg_absGamma2_thetaTilde_sq_neg`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimRelationGamma2TildeAllParts.lean`）とそれらの必要十分版からの導出（同 `ClaimRelationGamma2TildeAllPartsFromNecSuf.lean`） | 本文が使わない平方と符号の補足 | 参照用 |
 | `Ising2D.lambdaPlusR` / `lambdaMinusR` | `λ_{±,μ} = γ_1(θ~_μ) ± |γ_2(θ~_μ)| ∈ ℝ` | `eigenvector_of_A_theta_tilde` |
