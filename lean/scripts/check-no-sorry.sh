@@ -376,6 +376,9 @@ targets=(
   Ising2D.expPhase_natCast_mul
   Ising2D.expPhase_eq_zpow
   Ising2D.expPhase_eq_one_iff
+  Ising2D.route_expPhase_add
+  Ising2D.route_expPhase_eq_zpow
+  Ising2D.route_expPhase_eq_one_iff
   Ising2D.expPhasePositive_sum
   Ising2D.expPhase_sum
   Ising2D.dvd_sub_iff_eq
@@ -1439,6 +1442,7 @@ targets=(
   Ising2D.NecSuf.inverse_dft_antiperiodic
   Ising2D.NecSuf.acomm_antiperiodic_fourier_clifford
   Ising2D.expPhase_zpow
+  Ising2D.route_expPhase_zpow
   Ising2D.expPhase_two_mul
   Ising2D.expPhase_two_mul_half
   Ising2D.checkPhase_eq_exp

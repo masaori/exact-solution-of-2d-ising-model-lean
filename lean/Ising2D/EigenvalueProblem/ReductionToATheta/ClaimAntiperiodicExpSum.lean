@@ -60,7 +60,7 @@
   人手の証明の `N_ℝ ≥ ((1_ℕ)_ℤ)_ℝ = 1_ℝ > 0_ℝ` の段は、`expPhase_two_mul` の `M_ℂ ≠ 0`（`hMR`。`N → M`）で `inclusion_nn_to_zz_preserves_order`・
   `inclusion_nn_to_zz_image_is_nonnegative`・`inclusion_zz_to_rr_is_monotone_on_nonnegatives` を引いて示す。ほかの補題の `M_ℂ ≠ 0` は `Nat.cast_ne_zero` のままである。
   人手の前置きの `(M_col)_ℝ ≥ 2_ℝ` の段は、Lean が `M ≠ 0` だけを使うので持たない。
-  残りの `push_cast`（`k` の像、`expPhase_zpow` の周波数、`2_ℝ` による約分の前の整理）は、
+  残りの `push_cast`（`k` の像、位相因子の周波数、`2_ℝ` による約分の前の整理）は、
   `expPhase` で書くための Lean 側の橋の計算である。
   ただし整除の補題（`antiperiodic_exp_sum_dvd` の 2 本の `hdelta2`、`antiperiodic_exp_sum_not_dvd` の `hk2`）の
   `push_cast`・`ring` は、人手の整除の行（`2M ∣ lM ⟺ 2 ∣ l`・`M ≠ 0` による約分・`2M ∣ k` なら `M ∣ k` の対偶）と未対応である。
@@ -96,13 +96,6 @@ namespace Ising2D
 variable {M : ℕ}
 
 /-! ## 位相因子の補助（`expPhase` を `2M` で使う） -/
-
-/-- `expPhase N (l a) = (expPhase N a)^l`（`l : ℤ`）。 -/
-theorem expPhase_zpow (N : ℕ) (l a : ℤ) : expPhase N (l * a) = (expPhase N a) ^ l := by
-  rw [expPhase, expPhase, ← Complex.exp_int_mul]
-  congr 1
-  push_cast
-  ring
 
 /-- `2M` 乗根の偶数周波数は `M` 乗根そのもの: `expPhase (2M) (2n) = expPhase M n`。 -/
 theorem expPhase_two_mul (hM : M ≠ 0) (n : ℤ) : expPhase (2 * M) (2 * n) = expPhase M n := by
