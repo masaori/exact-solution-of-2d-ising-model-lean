@@ -28,8 +28,8 @@ for (Yv, Zv) in ZERO_MODE_COUPLINGS:
         rep.check(g2p == I_*sh, f"(Y,Z)=({Yv},{Zv}), M={M}: (1) γ_2(θ_M) = i sinh e(0)")
         rep.check(g2m == I2*sh, f"(Y,Z)=({Yv},{Zv}), M={M}: (2) γ_2(-θ_M) = i sinh e(0)")
         rep.check(Ep2 == Em, f"M={M}: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致")
-        chain1 = [I_*Ep*s2s*(c1*co - I_*si - s1*c2), I_*1*s2s*(c1*1 - I_*0 - s1*c2), I_*(s2s*(c1 - s1*c2)), I_*sh]
-        rep.check(all(chain1[j] == chain1[j+1] for j in range(3)), f"(Y,Z)=({Yv},{Zv}), M={M}: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）")
+        chain1 = [I_*Ep*s2s*(c1*co - I_*si - s1*c2), I_*1*s2s*(c1*1 - I_*0 - s1*c2), I_*s2s*(c1 - s1*c2), I_*(s2s*(c1 - s1*c2)), I_*sh]
+        rep.check(all(chain1[j] == chain1[j+1] for j in range(len(chain1)-1)), f"(Y,Z)=({Yv},{Zv}), M={M}: (1) の鎖の要所（位相と cos・sin の値の代入、積の結合律、実数の鎖）")
         if sgn != 0:
             rep.check(g2p != -I_*sh, f"対照 (Y,Z)=({Yv},{Zv}), M={M}: γ_2(θ_M) ≠ -i sinh e(0)")
     M = 4

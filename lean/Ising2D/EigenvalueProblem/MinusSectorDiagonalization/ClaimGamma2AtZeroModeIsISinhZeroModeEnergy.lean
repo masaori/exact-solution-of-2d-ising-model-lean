@@ -15,6 +15,7 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimIntegerMomentum
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMinusZeroIsSelf
@@ -146,9 +147,13 @@ theorem gamma2_zero_mode_tail_eq_I_sinh_zeroModeEnergy (P : IsingParam) :
           ((P.const.c1 - P.const.s1 * P.const.c2 : ℝ) : ℂ) := by
         rw [real_inclusion_sub P.const.c1 (P.const.s1 * P.const.c2)]
         -- 10 行目: `real_inclusion_preserves_difference`（`y → c_1`, `z → s_1c_2`）
+    _ = Complex.I * ((P.const.s2star : ℂ) *
+          ((P.const.c1 - P.const.s1 * P.const.c2 : ℝ) : ℂ)) := by
+        rw [complex_multiplication_is_associative]
+        -- `complex_multiplication_is_associative`
     _ = Complex.I * ((P.const.s2star * (P.const.c1 - P.const.s1 * P.const.c2) : ℝ) : ℂ) := by
-        rw [mul_assoc, real_inclusion_mul]
-        -- 11 行目: `real_inclusion_preserves_product`（`s_2^*, c_1 - s_1c_2`）
+        rw [real_inclusion_mul]
+        -- `real_inclusion_preserves_product`（`s_2^*, c_1 - s_1c_2`）
     _ = Complex.I * ((Real.sinh (zeroModeEnergy P) : ℝ) : ℂ) := by
         rw [s2star_mul_c1_sub_s1_mul_c2_eq_sinh_zeroModeEnergy P]
         -- 12 行目: 準備の実数の鎖

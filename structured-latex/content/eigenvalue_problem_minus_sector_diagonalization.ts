@@ -9854,6 +9854,8 @@ s_2^*\left(c_1 - s_1c_2\right)
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (s_1, c_2)\bigr)\\
 &= i\,(s_2^*)_{\mathbb C}\bigl(c_1 - s_1c_2\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_difference}\ (y \to c_1,\ z \to s_1c_2)\bigr)\\
+&= i\,\bigl((s_2^*)_{\mathbb C}\bigl(c_1 - s_1c_2\bigr)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{complex_multiplication_is_associative}\bigr)\\
 &= i\,\bigl(s_2^*(c_1 - s_1c_2)\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (s_2^*, c_1 - s_1c_2)\bigr)\\
 &= i\,\bigl(\sinh e(0)\bigr)_{\mathbb C}

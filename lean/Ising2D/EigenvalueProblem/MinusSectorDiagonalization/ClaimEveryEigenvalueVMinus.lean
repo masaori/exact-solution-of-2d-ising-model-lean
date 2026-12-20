@@ -7,6 +7,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 
@@ -97,9 +98,7 @@ private theorem colVec_one_smul {M : ℕ} (v : Conf M → ℂ) : (1 : ℂ) • v
 /-- `Mat(2^M,1,ℂ)` の `scalar_multiple_is_associative`。 -/
 private theorem colVec_smul_assoc {M : ℕ} (a b : ℂ) (v : Conf M → ℂ) :
     (a * b) • v = a • (b • v) := by
-  funext i
-  change (a * b) * v i = a * (b * v i)
-  exact mul_assoc a b (v i)
+  exact (scalar_multiple_is_associative_confVec a b v).symm
 
 /-- `Mat(2^M,1,ℂ)` の `scalar_multiple_of_zero_matrix`。 -/
 private theorem colVec_smul_zero {M : ℕ} (a : ℂ) :
