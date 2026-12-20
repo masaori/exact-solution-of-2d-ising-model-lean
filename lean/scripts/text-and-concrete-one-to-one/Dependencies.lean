@@ -284,13 +284,13 @@ partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
     throwError "行列和の添字型の判定が不正"
 
 partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat)))
-    (e : Expr) (sourceType : Option Nat) (allowType : Bool) :
-    StateT (Std.HashSet (Expr × Option Nat) × Std.HashSet (Name × String)) CoreM Unit := do
-  if (← get).1.contains (e, sourceType) then return
-  modify fun (seen, found) => (seen.insert (e, sourceType), found)
+    (e : Expr) (sourceType : Option Nat) (finiteTypes : List Nat) (allowType : Bool) :
+    StateT (Std.HashSet (Expr × Option Nat × List Nat) × Std.HashSet (Name × String)) CoreM Unit := do
+  if (← get).1.contains (e, sourceType, finiteTypes) then return
+  modify fun (seen, found) => (seen.insert (e, sourceType, finiteTypes), found)
   let reduced := e.headBeta
   if reduced != e then
-    typedExternalUsesAux guards reduced sourceType allowType
+    typedExternalUsesAux guards reduced sourceType finiteTypes allowType
     return
   match e with
   | .const name _ =>
@@ -299,11 +299,11 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat))
       modify fun (seen, found) => (seen, found.insert (name, tag))
   | .app f a =>
     if let .lam _ _ b _ := f then
-      typedExternalUsesAux guards (b.instantiate1 a) sourceType allowType
+      typedExternalUsesAux guards (b.instantiate1 a) sourceType finiteTypes allowType
       return
     if e.isAppOfArity ``letFun 4 then
       if let .lam _ _ b _ := e.appArg! then
-        typedExternalUsesAux guards (b.instantiate1 (e.getAppArgs[2]!)) sourceType allowType
+        typedExternalUsesAux guards (b.instantiate1 (e.getAppArgs[2]!)) sourceType finiteTypes allowType
         return
     let fn := e.getAppFn
     let args := e.getAppArgs
@@ -318,7 +318,9 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat))
               let mut tags : Array String := #[]
               for index in indices do
                 let classified ← if name == ``Matrix.sum_apply && index == 3 then
-                    matrixSumIndexTag args[index]!
+                    if let .bvar i := args[index]! then
+                      pure (if finiteTypes.contains i then "FiniteTypeParam" else "UNRESOLVED_TYPE")
+                    else matrixSumIndexTag args[index]!
                   else bypassTypeTag args[index]!
                 let classified := if classified == "UNRESOLVED" then
                     bypassSourceTypeShape args[index]! sourceType else classified
@@ -328,30 +330,52 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat))
         modify fun (seen, found) => (seen, found.insert (name, tag))
       if choicePredicateFns.contains name && args.size ≥ 2 then
         for i in [0:args.size] do
-          if i != 1 then typedExternalUsesAux guards args[i]! sourceType allowType
+          if i != 1 then typedExternalUsesAux guards args[i]! sourceType finiteTypes allowType
         return
-    if !fn.isConst then typedExternalUsesAux guards fn sourceType allowType
-    for arg in args do typedExternalUsesAux guards arg sourceType allowType
+    if !fn.isConst then typedExternalUsesAux guards fn sourceType finiteTypes allowType
+    for arg in args do typedExternalUsesAux guards arg sourceType finiteTypes allowType
   | .letE _ t v b _ =>
     if b.hasLooseBVar 0 then
-      typedExternalUsesAux guards t sourceType allowType
-      typedExternalUsesAux guards v sourceType allowType
-    typedExternalUsesAux guards b (sourceType.map (· + 1)) allowType
+      typedExternalUsesAux guards t sourceType finiteTypes allowType
+      typedExternalUsesAux guards v sourceType finiteTypes allowType
+    typedExternalUsesAux guards b (sourceType.map (· + 1)) (finiteTypes.map (· + 1)) allowType
   | .lam _ t b _ =>
-    typedExternalUsesAux guards t sourceType allowType
+    typedExternalUsesAux guards t sourceType finiteTypes allowType
     let next := if sourceType.isNone && allowType && t.isSort then some 0 else sourceType.map (· + 1)
-    typedExternalUsesAux guards b next allowType
+    let nextFinite := match t with
+      | .app (.const ``Fintype _) (.bvar i) => i + 1 :: finiteTypes.map (· + 1)
+      | _ => finiteTypes.map (· + 1)
+    typedExternalUsesAux guards b next nextFinite allowType
   | .forallE _ t b _ =>
-    typedExternalUsesAux guards t sourceType allowType
-    typedExternalUsesAux guards b (sourceType.map (· + 1)) allowType
-  | .mdata _ b | .proj _ _ b => typedExternalUsesAux guards b sourceType allowType
+    typedExternalUsesAux guards t sourceType finiteTypes allowType
+    typedExternalUsesAux guards b (sourceType.map (· + 1)) (finiteTypes.map (· + 1)) allowType
+  | .mdata _ b | .proj _ _ b => typedExternalUsesAux guards b sourceType finiteTypes allowType
   | _ => pure ()
 
 def typedExternalUses (guards : Std.HashMap Name (Option (Array Nat))) (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
   let allowType := match e with
     | .lam _ t _ _ => t.isSort
     | _ => false
-  return (← (typedExternalUsesAux guards e none allowType).run ({}, {})).2.2
+  return (← (typedExternalUsesAux guards e none [] allowType).run ({}, {})).2.2
+
+#eval show CoreM Unit from do
+  let guards : Std.HashMap Name (Option (Array Nat)) :=
+    ({} : Std.HashMap Name (Option (Array Nat))).insert ``Matrix.sum_apply (some #[2, 3])
+  let application (index : Expr) := mkAppN (mkConst ``Matrix.sum_apply)
+    #[mkConst ``Nat, mkConst ``Nat, mkConst ``Complex, index]
+  let generic := .lam `ι (mkSort .zero) (application (.bvar 0)) .default
+  let finite := .lam `ι (mkSort .zero)
+    (.lam `inst (mkApp (mkConst ``Fintype) (.bvar 0))
+      (application (.bvar 1)) .default) .default
+  unless (← typedExternalUses guards generic).contains (``Matrix.sum_apply, "UNRESOLVED_TYPE") do
+    throwError "有限型の根拠がない添字を確定した"
+  unless (← typedExternalUses guards finite).contains (``Matrix.sum_apply, "Complex,FiniteTypeParam") do
+    throwError "有限型の仮定を持つ添字を見失った"
+  for (index, expected) in #[(mkConst ``Nat, "Complex,OtherIndex"),
+      (mkApp (mkConst ``Fin) (mkNatLit 3), "Complex,FinIndex")] do
+    let actual ← typedExternalUses guards ((mkApp generic index).headBeta)
+    unless actual.contains (``Matrix.sum_apply, expected) do
+      throwError "呼出側で確定した添字型 {expected} を見失った"
 
 #eval show CoreM Unit from do
   let guards : Std.HashMap Name (Option (Array Nat)) :=
@@ -579,6 +603,8 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   let mut bypassExternalUses : Std.HashMap Name (Std.HashSet (Name × String)) := {}
   let mut bypassTypeFlow : Std.HashMap Name (Std.HashSet (Name × String)) := {}
   let mut unresolvedGenerated : Std.HashMap Name (Std.HashSet (Name × String)) := {}
+  let mut unresolvedIndex : Std.HashMap Name (Std.HashSet (Name × String)) := {}
+  let mut indexTypeFlow : Std.HashSet (Name × Name × String) := {}
   let mut typeFlow : Std.HashMap Name (Std.HashSet (Name × String)) := {}
   let mut roots : Std.HashSet Name := {}
   for (n, ci) in env.constants.toList do
@@ -608,6 +634,10 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
       else
         bypassExternalUses := bypassExternalUses.insert n
           ((bypassExternalUses.getD n {}).insert tagged)
+      if n == r && tagged.1 == ``Matrix.sum_apply &&
+          (tagged.2 == "UNRESOLVED_TYPE" || tagged.2.endsWith ",FiniteTypeParam") then
+        unresolvedIndex := unresolvedIndex.insert n
+          ((unresolvedIndex.getD n {}).insert tagged)
     for tagged in (← matrixTypeFlow v).toList do
       flow := flow.insert tagged
       bypassTypeFlow := bypassTypeFlow.insert n
@@ -660,6 +690,22 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
       if unresolved then
         bypassExternalUses := bypassExternalUses.insert child
           ((bypassExternalUses.getD child {}).insert (external, reason))
+  -- 型変数を添字に持つ有限和は、各呼出しの適用から添字型を確定する。
+  let indexTargets := unresolvedIndex.toList.foldl
+    (fun names (child, _) => names.insert child) ({} : Std.HashSet Name)
+  for (caller, used) in bypassUses.toList do
+    if (used.toList.filter indexTargets.contains).isEmpty then continue
+    let some ci := env.find? caller | continue
+    let some value := ci.value? (allowOpaque := true) | continue
+    for (child, application) in generatedCalls indexTargets value do
+      let some childValue := (env.find? child).bind (·.value? (allowOpaque := true)) | continue
+      let instantiated := (mkAppN childValue application.getAppArgs).headBeta
+      let tagged := (← typedExternalUses guards instantiated).toList.filter
+        (fun p => p.1 == ``Matrix.sum_apply)
+      if tagged.isEmpty then
+        indexTypeFlow := indexTypeFlow.insert (caller, child, "UNRESOLVED_TYPE")
+      for (_, tag) in tagged do
+        indexTypeFlow := indexTypeFlow.insert (caller, child, tag)
   let out ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/lean.tsv") .write
   let externalOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/external.tsv") .write
   let bypassLeanOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/bypass-lean.tsv") .write
@@ -704,3 +750,5 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
     for (d, tag) in (bypassTypeFlow.getD n {}).toList do
       if (bypassUses.getD n {}).contains d then
         bypassFlowOut.putStrLn s!"FLOW\t{u}\t{userName d}\t{tag}"
+  for (caller, child, tag) in indexTypeFlow.toList do
+    bypassFlowOut.putStrLn s!"INDEX_FLOW\t{userName caller}\t{userName child}\t{tag}"
