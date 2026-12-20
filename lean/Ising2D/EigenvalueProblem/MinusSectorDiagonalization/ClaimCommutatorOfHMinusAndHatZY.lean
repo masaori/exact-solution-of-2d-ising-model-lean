@@ -61,6 +61,16 @@ private theorem sum_eq_single_with_right_zero {n : ℕ} (f : Fin n → TensorPow
     _ = f p + 0 := by rw [zero_matrix_sum_finset]
     _ = f p := matrix_add_zero_matrix_tensorPow _
 
+private theorem complex_add_four_swap_commutator (a b c d : ℂ) :
+    (a + b) + (c + d) = (a + c) + (b + d) := by
+  calc
+    (a + b) + (c + d) = ((a + b) + c) + d :=
+      (complex_numbers_form_a_field_add_assoc (a + b) c d).symm
+    _ = (a + (b + c)) + d := by rw [complex_numbers_form_a_field_add_assoc a b c]
+    _ = (a + (c + b)) + d := by rw [complex_numbers_form_a_field_add_comm b c]
+    _ = ((a + c) + b) + d := by rw [complex_numbers_form_a_field_add_assoc a c b]
+    _ = (a + c) + (b + d) := complex_numbers_form_a_field_add_assoc (a + c) b d
+
 private theorem commutator_add_left (A B C : TensorPow M) :
     ⁅A + B, C⁆ = ⁅A, C⁆ + ⁅B, C⁆ :=
   calc
@@ -69,7 +79,11 @@ private theorem commutator_add_left (A B C : TensorPow M) :
     _ = (A * C + B * C) - (C * A + C * B) := by rw [mul_add_matrix_tensorPow]
     _ = (A * C + B * C) + -(C * A + C * B) := sub_eq_add_neg_tensorPow _ _
     _ = (A * C + B * C) + (-(C * A) + -(C * B)) := by rw [neg_add_tensorPow]
-    _ = (A * C + -(C * A)) + (B * C + -(C * B)) := by abel
+    _ = (A * C + -(C * A)) + (B * C + -(C * B)) := by
+      ext i j
+      simpa only [Matrix.add_apply, Matrix.neg_apply] using
+        complex_add_four_swap_commutator ((A * C) i j) ((B * C) i j)
+          (-((C * A) i j)) (-((C * B) i j))
     _ = (A * C - C * A) + (B * C - C * B) := by
       rw [sub_eq_add_neg_tensorPow, sub_eq_add_neg_tensorPow]
     _ = ⁅A, C⁆ + ⁅B, C⁆ := by rw [Ring.lie_def, Ring.lie_def]

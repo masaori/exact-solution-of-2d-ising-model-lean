@@ -2571,7 +2571,7 @@ X^{k+1}P
 &= (AC+BC)-(CA+CB) &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
 &= (AC+BC)+(-(CA+CB)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
 &= (AC+BC)+((-CA)+(-CB)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
-&= (AC+(-CA))+(BC+(-CB)) &&(\because \text{associativity and commutativity of addition in }\mathbb{C}\ \blkref{complex_numbers_form_a_field}\text{ entrywise}) \\
+&= (AC+(-CA))+(BC+(-CB)) &&(\because \mathbb{C}\text{ addition associativity and commutativity }\blkref{complex_numbers_form_a_field}\text{ applied entrywise}) \\
 &= (AC-CA)+(BC-CB) &&(\because \blkref{matrix_difference_is_sum_with_negation}\text{ in reverse}) \\
 &= [A,C]+[B,C] &&(\because \blkref{def_matrix_commutator}\text{ in reverse})
 \end{aligned}`),
