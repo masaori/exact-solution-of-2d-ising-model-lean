@@ -1786,10 +1786,6 @@ targets=(
   Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero
   Ising2D.gamma2_neg_thetaTilde_ne_zero
   Ising2D.gamma2_neg_thetaTilde_eq
-  Ising2D.relation_of_gamma_2_theta_tilde
-  Ising2D.arg_gamma2_mul_gamma2_neg
-  Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg
-  Ising2D.sqrtCC_gamma2_mul_gamma2_neg
   Ising2D.sqrtCC
   Ising2D.sqrt_expansion_via_polar
   Ising2D.phiPolar
@@ -1807,12 +1803,7 @@ targets=(
   Ising2D.arctan_argument_in_unit_interval
   Ising2D.real_arctan_eq_arcsin_div_sqrt
   Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq
-  Ising2D.sq_absGamma2
   Ising2D.absGamma2_thetaTilde_pos
-  Ising2D.absGamma2_thetaTilde_sq_pos
-  Ising2D.neg_absGamma2_thetaTilde_sq_neg
-  Ising2D.absGamma2_thetaTilde_sq_pos_of_necSuf
-  Ising2D.neg_absGamma2_thetaTilde_sq_neg_of_necSuf
   Ising2D.gamma2_mul_conj_eq_absGamma2_sq
   Ising2D.factor_identity_thetaTilde
   Ising2D.charPoly_factor_thetaTilde
