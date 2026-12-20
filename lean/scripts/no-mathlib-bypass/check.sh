@@ -9,6 +9,6 @@ lake env lean "$here/../text-and-concrete-one-to-one/Dependencies.lean"
 lake env lean "$here/CheckComplexFieldProjections.lean"
 node "$here/negative-test.ts"
 node "$here/check.ts" "$here/proved-claim-mathlib-lemmas.tsv" "$here/no-mathlib-equivalent.tsv" \
-  .lake/text-and-concrete-one-to-one/lean.tsv \
-  .lake/text-and-concrete-one-to-one/external.tsv ../structured-latex/content \
-  .lake/text-and-concrete-one-to-one/type-flow.tsv
+  .lake/text-and-concrete-one-to-one/bypass-lean.tsv \
+  .lake/text-and-concrete-one-to-one/bypass-external.tsv ../structured-latex/content \
+  .lake/text-and-concrete-one-to-one/bypass-type-flow.tsv
