@@ -49,6 +49,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 namespace Ising2D
 
@@ -84,8 +85,7 @@ theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : 
     -- `pi_is_positive`
   -- Step 2 の鎖の 1 行目: `sin θ~_μ = 0 ⟹ ∃k ∈ ℤ, θ~_μ = kπ`
   obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaTilde M μ = (k : ℝ) * Real.pi := by
-    obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.1 hsin
-    exact ⟨n, hn.symm⟩
+    exact imported_real_sin_eq_zero (thetaTilde M μ) hsin
     -- `sin t = 0 ⟺ ∃k ∈ ℤ, t = kπ`（`t → θ~_μ`）
   -- 2 行目: `2π(μ − 1/2)/M_col = kπ`
   have h2 : 2 * Real.pi * ((μ : ℝ) - 1 / 2) / ((inclusionNNtoZZ M : ℤ) : ℝ) = (k : ℝ) * Real.pi := hk
@@ -144,10 +144,8 @@ theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : 
         rw [inclusion_zz_to_rr_of_one_intCast]
     _ = Real.cos (((2 * (l : ℝ) + 1)) * Real.pi) := by norm_num
     _ = Real.cos (Real.pi + 2 * Real.pi * (l : ℝ)) := by ring
-    _ = Real.cos Real.pi := by
-        rw [mul_comm (2 * Real.pi) (l : ℝ)]
-        exact Real.cos_add_int_mul_two_pi Real.pi l
-    _ = -1 := Real.cos_pi
+    _ = Real.cos Real.pi := imported_real_cos_period Real.pi l
+    _ = -1 := imported_real_cos_pi
 
 /-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 1**: `c_1 cos θ − s_1c_2 = 0` と `c_1 cos θ = s_1c_2` の
 同値を示す二つの鎖（同値の鎖の 5 行目の根拠）。人手の 8 行と 3 行に 1 段ずつ対応する。
