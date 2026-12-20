@@ -74,10 +74,13 @@ private theorem recover_sum_smul_one (hM : M ≠ 0) (c : Fin M → ℂ) (A : Ten
 
 /-- （読み）`checkPhase M (-k) λ` は人手の準備の `f_{k,λ} = exp(i(k_ℝ θ~_λ)_ℂ)` そのもの。
 `checkPhase_eq_exp_neg_I_mul` の `exp((-i)(((-k)_ℝ) θ~_λ)_ℂ)` を、`ℤ → ℝ` が符号反転を保つこと・`(-a)b = -(ab)`・
-`neg_I_mul_real_inclusion_neg`（人手 `conjugate_index_of_check_Z_Y` の準備の第二の鎖 `(-i)(-x)_ℂ = i x_ℂ`）で直す。 -/
+`negative_i_times_complex_is_negation_of_i_times` と
+`i_times_negated_real_is_negation_of_i_times` で直す。 -/
 theorem checkPhase_neg_eq_exp_I_mul (hM : M ≠ 0) (k l : ℤ) :
     checkPhase M (-k) l = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M l : ℝ) : ℂ)) := by
-  rw [checkPhase_eq_exp_neg_I_mul hM, Int.cast_neg, neg_mul (k : ℝ), neg_I_mul_real_inclusion_neg]
+  rw [checkPhase_eq_exp_neg_I_mul hM, Int.cast_neg,
+    real_negation_times_is_negation_of_product, neg_I_mul_eq_neg_of_I_mul,
+    I_mul_real_neg_eq_neg_I_mul, neg_neg]
 
 /-- **準備 2 の実数の鎖**: `j_ℝx + (-(k_ℝx)) = (j_ℤ - k_ℤ)_ℝ x`。
 人手の `j`・`k` は Lean の `k`・`l`（`ℤ` の元。人手の `j_ℝ = (j_ℤ)_ℝ`）。人手の 4 行に 1 段ずつ対応する。 -/
