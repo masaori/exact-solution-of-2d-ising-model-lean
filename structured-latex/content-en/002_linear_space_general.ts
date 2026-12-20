@@ -9776,6 +9776,257 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     },
   },
   {
+    id: "linear_space_general_claim_linear_combination_splits_into_two_blocks",
+    kind: "claim",
+    title: { text: "Splitting a linear combination into two consecutive families" },
+    labels: ["linear_combination_splits_into_two_blocks"],
+    lean: ["Ising2D.linear_combination_splits_into_two_blocks", "Ising2D.matrix_sum_is_associative"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ",
+        math(String.raw`r,s\in\mathbb Z_{\geq0}`), ", ",
+        math(String.raw`u_1,\dots,u_{r+s}\in\mathrm{Mat}(m,n,\mathbb C)`), ", and ",
+        math(String.raw`c_1,\dots,c_{r+s}\in\mathbb C`), ". The linear combination (",
+        ref("def_linear_combination"), ") satisfies",
+      ]),
+      displayMath(String.raw`\sum_{t=1}^{r+s}c_tu_t
+=\Bigl(\sum_{t=1}^{r}c_tu_t\Bigr)+\Bigl(\sum_{t=r+1}^{r+s}c_tu_t\Bigr)`),
+      paragraph(["where an empty sum is the zero matrix."]),
+    ],
+    proof: [
+      paragraph([
+        "Fix ", math(String.raw`r,s\in\mathbb Z_{\geq0}`), ". Put ",
+        math(String.raw`A:=\sum_{t=1}^{r}c_tu_t`), " and ",
+        math(String.raw`B_s:=\sum_{t=r+1}^{r+s}c_tu_t`), ". If ",
+        math(String.raw`s=0`), " then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{r}c_tu_t
+&=A+O_{m,n}
+&&(\because\ \blkref{matrix_plus_zero_matrix}\ \text{in reverse})\\
+&=A+B_0
+&&(\because\ \blkref{def_linear_combination}\ \text{for the empty sum})
+\end{aligned}`),
+      paragraph(["Assume the identity for ", math(String.raw`s\geq0`), ". Then"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{r+(s+1)}c_tu_t
+&=\Bigl(\sum_{t=1}^{r+s}c_tu_t\Bigr)+c_{r+s+1}u_{r+s+1}
+&&(\because\ \blkref{linear_combination_splits_off_last_term})\\
+&=(A+B_s)+c_{r+s+1}u_{r+s+1}
+&&(\because\ \text{induction hypothesis})\\
+&=A+(B_s+c_{r+s+1}u_{r+s+1})
+&&(\because\ \blkref{def_matrix_sum}\ \text{and additive associativity in}\ \blkref{complex_numbers_form_a_field}\ \text{componentwise})\\
+&=A+B_{s+1}
+&&(\because\ \blkref{linear_combination_splits_off_last_term}\ \text{applied to the second family in reverse})
+\end{aligned}`),
+      paragraph(["The induction proves the identity for every ", math(String.raw`s\in\mathbb Z_{\geq0}`), "."]),
+    ],
+    conversion: { status: "added", notes: ["The linear-combination split used for concatenating bases follows by induction from splitting off the last term."] },
+  },
+  {
+    id: "linear_space_general_claim_bases_of_direct_sum_form_basis",
+    kind: "claim",
+    title: { text: "Concatenating bases of a direct sum gives a basis" },
+    labels: ["bases_of_direct_sum_form_basis"],
+    lean: ["Ising2D.concatenated_bases_of_direct_sum_form_basis", "Ising2D.linear_combination_of_subspace_elements_stays_in_subspace"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ",
+        math(String.raw`r,s\in\mathbb Z_{\geq0}`), ", and ",
+        math(String.raw`U,W\subseteq V\subseteq\mathrm{Mat}(m,n,\mathbb C)`), ". Assume ",
+        math(String.raw`U,W,V`), " are subspaces (", ref("def_subspace"), "), every ",
+        math(String.raw`x\in V`), " has a decomposition ",
+        math(String.raw`x=a+b`), " with ", math(String.raw`a\in U,\ b\in W`),
+        ", and ", math(String.raw`U\cap W=\{O_{m,n}\}`), ". If ",
+        math(String.raw`u_1,\dots,u_r`), " is a basis of ",
+        math(String.raw`U`), " and ", math(String.raw`w_1,\dots,w_s`),
+        " is a basis of ", math(String.raw`W`), " (", ref("def_basis"), "), then ",
+        math(String.raw`u_1,\dots,u_r,w_1,\dots,w_s`), " is a basis of ",
+        math(String.raw`V`), ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "First, every linear combination of elements ",
+        math(String.raw`u_1,\dots,u_p`), " of a subspace ",
+        math(String.raw`U`), " lies in ", math(String.raw`U`), ". For ",
+        math(String.raw`p=0`), " the empty sum is the zero matrix, contained in ",
+        math(String.raw`U`), " by condition (1) (", ref("def_linear_combination"),
+        ", ", ref("def_subspace"), "). With ", math(String.raw`p+1`), " terms,",
+      ]),
+      displayMath(String.raw`\sum_{t=1}^{p+1}c_tu_t
+=\Bigl(\sum_{t=1}^{p}c_tu_t\Bigr)+c_{p+1}u_{p+1}
+\quad(\because\ \blkref{linear_combination_splits_off_last_term})`),
+      paragraph([
+        "and the first term belongs to ", math(String.raw`U`), " by induction, the second by scalar closure (3),",
+        " and their sum by additive closure (2) (", ref("def_subspace"), "). The same proof applies to ",
+        math(String.raw`W`), ".",
+      ]),
+      paragraph([
+        "To prove spanning, take ", math(String.raw`x\in V`), " and write ",
+        math(String.raw`x=a+b`), " with ", math(String.raw`a\in U,\ b\in W`),
+        ". Since each family is a basis (", ref("def_basis"), "), choose complex coefficients with ",
+        math(String.raw`a=\sum_{j=1}^{r}\alpha_j u_j`), " and ",
+        math(String.raw`b=\sum_{k=1}^{s}\beta_k w_k`), ". Let ",
+        math(String.raw`v_1,\dots,v_{r+s}`), " be the concatenated family and set ",
+        math(String.raw`c_j:=\alpha_j`), " for ", math(String.raw`j\leq r`),
+        " and ", math(String.raw`c_{r+k}:=\beta_k`), " for ",
+        math(String.raw`k\leq s`), ". Then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+x
+&=a+b
+&&(\because\ \text{direct-sum assumption})\\
+&=\Bigl(\sum_{j=1}^{r}\alpha_ju_j\Bigr)+\Bigl(\sum_{k=1}^{s}\beta_kw_k\Bigr)
+&&(\because\ \blkref{def_basis}\ \text{spanning})\\
+&=\sum_{t=1}^{r+s}c_tv_t
+&&(\because\ \blkref{linear_combination_splits_into_two_blocks}\ \text{in reverse})
+\end{aligned}`),
+      paragraph([
+        "To prove independence, suppose ", math(String.raw`\sum_{t=1}^{r+s}c_tv_t=O_{m,n}`),
+        " and put ", math(String.raw`A:=\sum_{j=1}^{r}c_ju_j\in U`), " and ",
+        math(String.raw`B:=\sum_{k=1}^{s}c_{r+k}w_k\in W`),
+        ". Membership follows from the induction above.",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+A+B
+&=\sum_{t=1}^{r+s}c_tv_t
+&&(\because\ \blkref{linear_combination_splits_into_two_blocks}\ \text{in reverse})\\
+&=O_{m,n}
+&&(\because\ \text{independence assumption})
+\end{aligned}`),
+      paragraph([
+        "Hence ", math(String.raw`A=(-1_{\mathbb C})B`), " (",
+        ref("matrix_equals_negation_if_sum_is_zero"), ", ",
+        ref("negation_is_scalar_multiple_by_minus_one"), "). As ",
+        math(String.raw`B\in W`), " scalar closure (3) gives ",
+        math(String.raw`A\in W`), ". Thus ", math(String.raw`A\in U\cap W=\{O_{m,n}\}`),
+        " and ", math(String.raw`A=O_{m,n}`), ". Substitute into ",
+        math(String.raw`A+B=O_{m,n}`); ", ref("zero_matrix_plus_matrix"),
+        " gives ", math(String.raw`B=O_{m,n}`), ". Independence of the two bases (",
+        ref("def_basis"), ") implies every ", math(String.raw`c_t=0_{\mathbb C}`), ".",
+      ]),
+    ],
+    conversion: { status: "added", notes: ["The omitted direct-sum basis argument follows from splitting the linear combination and the three subspace conditions."] },
+  },
+  {
+    id: "linear_space_general_claim_matrix_of_basis_columns_has_inverse",
+    kind: "claim",
+    title: { text: "The column matrix of a basis has a two-sided inverse" },
+    labels: ["matrix_of_basis_columns_has_inverse"],
+    lean: ["Ising2D.matrix_of_basis_columns_has_inverse"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`n,N\in\mathbb Z_{\geq1}`), " and let ",
+        math(String.raw`v_1,\dots,v_N\in\mathbb C^n`), " be a basis of ",
+        math(String.raw`\mathbb C^n`), " (", ref("def_basis"), "). For ",
+        math(String.raw`P:=[v_1\ \cdots\ v_N]\in\mathrm{Mat}(n,N,\mathbb C)`),
+        " (", ref("mat_columnwise"), "), there exists ",
+        math(String.raw`C\in\mathrm{Mat}(N,n,\mathbb C)`), " such that ",
+        math(String.raw`CP=I_N,\ PC=I_n`), ". The product is that of ",
+        ref("mat_mult"), " and the identity is that of ", ref("def_identity_matrix"), ".",
+      ]),
+    ],
+    proof: [
+      paragraph(["For ", math(String.raw`y\in\mathbb C^N`), " and ",
+        math(String.raw`i\in\{1,\dots,n\}`), ","]),
+      displayMath(String.raw`\begin{aligned}
+(Py)_i
+&=\sum_{j=1}^{N}P_{ij}y_j
+&&(\because\ \blkref{mat_mult})\\
+&=\sum_{j=1}^{N}(v_j)_iy_j
+&&(\because\ \blkref{mat_columnwise})\\
+&=\sum_{j=1}^{N}y_j(v_j)_i
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{multiplicative commutativity})\\
+&=\Bigl(\sum_{j=1}^{N}y_jv_j\Bigr)_i
+&&(\because\ \blkref{finite_sum_of_matrices_entrywise}\ \text{and}\ \blkref{def_matrix_scalar_multiple})
+\end{aligned}`),
+      paragraph([
+        "For each ", math(String.raw`k\in\{1,\dots,n\}`),
+        " define the standard column ", math(String.raw`e_k\in\mathbb C^n`),
+        " by ", math(String.raw`(e_k)_i:=\delta_{ik}`),
+        " (", ref("def_kronecker_delta"), "). By spanning (",
+        ref("def_basis"), "), choose ", math(String.raw`c_{1k},\dots,c_{Nk}\in\mathbb C`),
+        " so that ", math(String.raw`e_k=\sum_{j=1}^{N}c_{jk}v_j`),
+        ". Define ", math(String.raw`C:=(c_{jk})\in\mathrm{Mat}(N,n,\mathbb C)`), ". Then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(PC)_{ik}
+&=\sum_{j=1}^{N}P_{ij}C_{jk}
+&&(\because\ \blkref{mat_mult})\\
+&=\sum_{j=1}^{N}(v_j)_ic_{jk}
+&&(\because\ \text{definitions of}\ P,C)\\
+&=\sum_{j=1}^{N}c_{jk}(v_j)_i
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{multiplicative commutativity})\\
+&=\Bigl(\sum_{j=1}^{N}c_{jk}v_j\Bigr)_i
+&&(\because\ \blkref{finite_sum_of_matrices_entrywise}\ \text{and}\ \blkref{def_matrix_scalar_multiple})\\
+&=(e_k)_i
+&&(\because\ \text{choice of}\ c_{jk})\\
+&=\delta_{ik}
+&&(\because\ \text{definition of}\ e_k)\\
+&=(I_n)_{ik}
+&&(\because\ \blkref{def_identity_matrix})
+\end{aligned}`),
+      paragraph([
+        "Thus ", math(String.raw`PC=I_n`), ". For each ",
+        math(String.raw`l\in\{1,\dots,N\}`), " define ",
+        math(String.raw`e'_l\in\mathbb C^N`), " by ",
+        math(String.raw`(e'_l)_j:=\delta_{jl}`), ". Put ",
+        math(String.raw`y:=(CP)e'_l-e'_l\in\mathbb C^N`), ". Then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Py
+&=P\bigl((CP)e'_l-e'_l\bigr)
+&&(\because\ \text{definition of}\ y)\\
+&=P((CP)e'_l)-Pe'_l
+&&(\because\ \blkref{mat_mult_vector_difference})\\
+&=(P(CP))e'_l-Pe'_l
+&&(\because\ \blkref{mat_mult_associative})\\
+&=((PC)P)e'_l-Pe'_l
+&&(\because\ \blkref{mat_mult_associative})\\
+&=(I_nP)e'_l-Pe'_l
+&&(\because\ PC=I_n)\\
+&=Pe'_l-Pe'_l
+&&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})\\
+&=O_{n,1}
+&&(\because\ \blkref{matrix_difference_zero_iff_equal})
+\end{aligned}`),
+      paragraph([
+        "The first calculation gives ",
+        math(String.raw`\sum_j y_jv_j=O_{n,1}`),
+        ". Linear independence (", ref("def_basis"), ") forces every ",
+        math(String.raw`y_j=0_{\mathbb C}`), ". Componentwise equality and ", ref("def_zero_matrix"),
+        " give ", math(String.raw`y=O_{N,1}`), ". The definition of ", math(String.raw`y`),
+        " then gives ", math(String.raw`(CP)e'_l-e'_l=O_{N,1}`), ", so ",
+        ref("matrix_difference_zero_iff_equal"), " gives ", math(String.raw`(CP)e'_l=e'_l`), ". For each ", math(String.raw`j`), ",",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\bigl((CP)e'_l\bigr)_j
+&=\sum_{k=1}^{N}(CP)_{jk}(e'_l)_k
+&&(\because\ \blkref{mat_mult})\\
+&=(CP)_{jl}(e'_l)_l
+&&(\because\ \blkref{finite_sum_with_single_nonzero_term};\ k\ne l\ \text{terms vanish by}\ \blkref{complex_times_zero_is_zero})\\
+&=(CP)_{jl}1_{\mathbb C}
+&&(\because\ \text{definition of}\ e'_l\ \text{and}\ \blkref{def_kronecker_delta})\\
+&=(CP)_{jl}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{multiplicative identity})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+(CP)_{jl}
+&=\bigl((CP)e'_l\bigr)_j
+&&(\because\ \text{the component calculation above})\\
+&=(e'_l)_j
+&&(\because\ (CP)e'_l=e'_l)\\
+&=\delta_{jl}
+&&(\because\ \text{definition of}\ e'_l)\\
+&=(I_N)_{jl}
+&&(\because\ \blkref{def_identity_matrix})
+\end{aligned}`),
+      paragraph(["Thus ", math(String.raw`CP=I_N`), "."]),
+    ],
+    conversion: { status: "added", notes: ["The omitted componentwise proof of a two-sided inverse for the basis-column matrix is supplied for trace_of_idempotent."] },
+  },
+  {
     id: "linear_space_general_claim_linearly_independent_family_has_no_zero_element",
     kind: "claim",
     title: { text: "No element of a linearly independent family is zero" },
@@ -10544,7 +10795,7 @@ L
     kind: "definition",
     title: { text: "Dimension" },
     labels: ["def_dimension"],
-    lean: ["Ising2D.matDim", "Ising2D.matDim_eq_of_isBasis"],
+    lean: ["Ising2D.matDim", "Ising2D.matDim_eq_of_isBasis", "Ising2D.matDim_spec"],
     statement: [
       paragraph([
         "Let ", math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),

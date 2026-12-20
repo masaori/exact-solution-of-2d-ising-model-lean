@@ -9587,6 +9587,266 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     },
   },
   {
+    id: "linear_space_general_claim_linear_combination_splits_into_two_blocks",
+    kind: "claim",
+    title: { text: "線型結合を二つの連続した族に分ける" },
+    labels: ["linear_combination_splits_into_two_blocks"],
+    lean: ["Ising2D.linear_combination_splits_into_two_blocks", "Ising2D.matrix_sum_is_associative"],
+    statement: [
+      paragraph([
+        math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、",
+        math(String.raw`r,s\in\mathbb Z_{\geq0}`), "、",
+        math(String.raw`u_1,\dots,u_{r+s}\in\mathrm{Mat}(m,n,\mathbb C)`), "、",
+        math(String.raw`c_1,\dots,c_{r+s}\in\mathbb C`), " とする。線型結合（",
+        ref("def_linear_combination"), "）は",
+      ]),
+      displayMath(String.raw`\sum_{t=1}^{r+s}c_tu_t
+=\Bigl(\sum_{t=1}^{r}c_tu_t\Bigr)+\Bigl(\sum_{t=r+1}^{r+s}c_tu_t\Bigr)`),
+      paragraph(["を満たす。空の和は零行列とする。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`r,s\in\mathbb Z_{\geq0}`), " とする。",
+        math(String.raw`A:=\sum_{t=1}^{r}c_tu_t`), "、",
+        math(String.raw`B_s:=\sum_{t=r+1}^{r+s}c_tu_t`), " とおく。",
+        math(String.raw`s=0`), " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{r}c_tu_t
+&=A+O_{m,n}
+&&(\because\ \blkref{matrix_plus_zero_matrix}\ \text{を右辺から左辺へ})\\
+&=A+B_0
+&&(\because\ \blkref{def_linear_combination}\ \text{の空の和})
+\end{aligned}`),
+      paragraph([math(String.raw`s\geq0`), " で等式を仮定すると、"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{r+(s+1)}c_tu_t
+&=\Bigl(\sum_{t=1}^{r+s}c_tu_t\Bigr)+c_{r+s+1}u_{r+s+1}
+&&(\because\ \blkref{linear_combination_splits_off_last_term})\\
+&=(A+B_s)+c_{r+s+1}u_{r+s+1}
+&&(\because\ \text{帰納法の仮定})\\
+&=A+(B_s+c_{r+s+1}u_{r+s+1})
+&&(\because\ \blkref{def_matrix_sum}\ \text{と}\ \blkref{complex_numbers_form_a_field}\ \text{の加法結合律を各成分に})\\
+&=A+B_{s+1}
+&&(\because\ \blkref{linear_combination_splits_off_last_term}\ \text{を後半の族へ右辺から左辺に})
+\end{aligned}`),
+      paragraph(["となる。帰納法により任意の ", math(String.raw`s\in\mathbb Z_{\geq0}`), " で成り立つ。"]),
+    ],
+    conversion: { status: "added", notes: ["trace_of_idempotent の基底連結で使う線型結合の分割を、末項分離から帰納法で示した。"] },
+  },
+  {
+    id: "linear_space_general_claim_bases_of_direct_sum_form_basis",
+    kind: "claim",
+    title: { text: "直和の二つの基底をつないだ族は基底" },
+    labels: ["bases_of_direct_sum_form_basis"],
+    lean: ["Ising2D.concatenated_bases_of_direct_sum_form_basis", "Ising2D.linear_combination_of_subspace_elements_stays_in_subspace"],
+    statement: [
+      paragraph([
+        math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、",
+        math(String.raw`r,s\in\mathbb Z_{\geq0}`), " とし、",
+        math(String.raw`U,W\subseteq V\subseteq\mathrm{Mat}(m,n,\mathbb C)`), " とする。",
+        math(String.raw`U,W,V`), " は部分空間（", ref("def_subspace"), "）であり、任意の ",
+        math(String.raw`x\in V`), " は ", math(String.raw`x=a+b`), "（",
+        math(String.raw`a\in U,\ b\in W`), "）と書け、",
+        math(String.raw`U\cap W=\{O_{m,n}\}`), " とする。",
+        math(String.raw`u_1,\dots,u_r`), " を ", math(String.raw`U`), " の基底、",
+        math(String.raw`w_1,\dots,w_s`), " を ", math(String.raw`W`), " の基底（",
+        ref("def_basis"), "）とすると、",
+        math(String.raw`u_1,\dots,u_r,w_1,\dots,w_s`), " は ",
+        math(String.raw`V`), " の基底である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "まず、部分空間 ", math(String.raw`U`), " の元 ",
+        math(String.raw`u_1,\dots,u_p`), " の任意の線型結合は ",
+        math(String.raw`U`), " に属する。", math(String.raw`p=0`),
+        " なら空の和は零行列で部分空間の条件 (1) による（",
+        ref("def_linear_combination"), "、", ref("def_subspace"), "）。",
+        math(String.raw`p+1`), " 個なら",
+      ]),
+      displayMath(String.raw`\sum_{t=1}^{p+1}c_tu_t
+=\Bigl(\sum_{t=1}^{p}c_tu_t\Bigr)+c_{p+1}u_{p+1}
+\quad(\because\ \blkref{linear_combination_splits_off_last_term})`),
+      paragraph([
+        "であり、右辺の第一項は帰納法の仮定、第二項は部分空間のスカラー倍の条件 (3) により ",
+        math(String.raw`U`), " に属するので、和の条件 (2) により全体も ",
+        math(String.raw`U`), " に属する（", ref("def_subspace"), "）。",
+        math(String.raw`W`), " にも同じ証明を当てる。",
+      ]),
+      paragraph([
+        "張ることを示す。", math(String.raw`x\in V`), " を取り、仮定から ",
+        math(String.raw`x=a+b`), "（", math(String.raw`a\in U,\ b\in W`), "）とする。",
+        "二つの族がそれぞれの部分空間の基底なので（", ref("def_basis"), "）、",
+        math(String.raw`a=\sum_{j=1}^{r}\alpha_j u_j`), "、",
+        math(String.raw`b=\sum_{k=1}^{s}\beta_k w_k`),
+        " となる複素係数を取れる。", math(String.raw`v_1,\dots,v_{r+s}`),
+        " を二つの族の連結とし、", math(String.raw`c_j:=\alpha_j`),
+        "（", math(String.raw`j\leq r`), "）、",
+        math(String.raw`c_{r+k}:=\beta_k`), "（", math(String.raw`k\leq s`), "）と置くと",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+x
+&=a+b
+&&(\because\ \text{直和の仮定})\\
+&=\Bigl(\sum_{j=1}^{r}\alpha_ju_j\Bigr)+\Bigl(\sum_{k=1}^{s}\beta_kw_k\Bigr)
+&&(\because\ \blkref{def_basis}\ \text{の張る条件})\\
+&=\sum_{t=1}^{r+s}c_tv_t
+&&(\because\ \blkref{linear_combination_splits_into_two_blocks}\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "となる。線型独立を示す。", math(String.raw`\sum_{t=1}^{r+s}c_tv_t=O_{m,n}`),
+        " とし、", math(String.raw`A:=\sum_{j=1}^{r}c_ju_j\in U`), "、",
+        math(String.raw`B:=\sum_{k=1}^{s}c_{r+k}w_k\in W`), " と置く。",
+        "それぞれの所属は冒頭の帰納法による。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+A+B
+&=\sum_{t=1}^{r+s}c_tv_t
+&&(\because\ \blkref{linear_combination_splits_into_two_blocks}\ \text{を右辺から左辺へ})\\
+&=O_{m,n}
+&&(\because\ \text{線型独立を示すための仮定})
+\end{aligned}`),
+      paragraph([
+        "したがって ", math(String.raw`A=(-1_{\mathbb C})B`),
+        "（", ref("matrix_equals_negation_if_sum_is_zero"), "、",
+        ref("negation_is_scalar_multiple_by_minus_one"), "）。",
+        math(String.raw`B\in W`), " から部分空間の条件 (3) により ",
+        math(String.raw`A\in W`), " であり、",
+        math(String.raw`A\in U\cap W=\{O_{m,n}\}`), " なので ",
+        math(String.raw`A=O_{m,n}`), " である。",
+        math(String.raw`A+B=O_{m,n}`), " に代入し、",
+        ref("zero_matrix_plus_matrix"), " から ",
+        math(String.raw`B=O_{m,n}`), " となる。",
+        "各基底の線型独立性（", ref("def_basis"), "）により全ての ",
+        math(String.raw`c_t=0_{\mathbb C}`), " が従う。",
+      ]),
+    ],
+    conversion: { status: "added", notes: ["trace_of_idempotent の直和から連結基底を得る段の根拠を、線型結合の分割と部分空間の三条件から補った。"] },
+  },
+  {
+    id: "linear_space_general_claim_matrix_of_basis_columns_has_inverse",
+    kind: "claim",
+    title: { text: "基底を列に並べた行列は両側逆行列を持つ" },
+    labels: ["matrix_of_basis_columns_has_inverse"],
+    lean: ["Ising2D.matrix_of_basis_columns_has_inverse"],
+    statement: [
+      paragraph([
+        math(String.raw`n,N\in\mathbb Z_{\geq1}`), " とし、",
+        math(String.raw`v_1,\dots,v_N\in\mathbb C^n`), " が ",
+        math(String.raw`\mathbb C^n`), " の基底（", ref("def_basis"), "）であるとする。",
+        math(String.raw`P:=[v_1\ \cdots\ v_N]\in\mathrm{Mat}(n,N,\mathbb C)`),
+        "（", ref("mat_columnwise"), "）には、",
+        math(String.raw`CP=I_N,\ PC=I_n`), " を満たす ",
+        math(String.raw`C\in\mathrm{Mat}(N,n,\mathbb C)`), " が存在する。",
+        "積は ", ref("mat_mult"), "、単位行列は ", ref("def_identity_matrix"), " による。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "任意の ", math(String.raw`y\in\mathbb C^N`), " と ",
+        math(String.raw`i\in\{1,\dots,n\}`), " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(Py)_i
+&=\sum_{j=1}^{N}P_{ij}y_j
+&&(\because\ \blkref{mat_mult})\\
+&=\sum_{j=1}^{N}(v_j)_iy_j
+&&(\because\ \blkref{mat_columnwise})\\
+&=\sum_{j=1}^{N}y_j(v_j)_i
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の可換律})\\
+&=\Bigl(\sum_{j=1}^{N}y_jv_j\Bigr)_i
+&&(\because\ \blkref{finite_sum_of_matrices_entrywise}\ \text{と}\ \blkref{def_matrix_scalar_multiple})
+\end{aligned}`),
+      paragraph([
+        "である。", math(String.raw`k\in\{1,\dots,n\}`),
+        " ごとに標準列 ", math(String.raw`e_k\in\mathbb C^n`),
+        " を ", math(String.raw`(e_k)_i:=\delta_{ik}`),
+        " と定める（", ref("def_kronecker_delta"), "）。基底の張る条件（",
+        ref("def_basis"), "）より、各 ", math(String.raw`k`), " に対して ",
+        math(String.raw`e_k=\sum_{j=1}^{N}c_{jk}v_j`),
+        " となる ", math(String.raw`c_{1k},\dots,c_{Nk}\in\mathbb C`),
+        " を取れる。", math(String.raw`C:=(c_{jk})\in\mathrm{Mat}(N,n,\mathbb C)`),
+        " と定めると、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(PC)_{ik}
+&=\sum_{j=1}^{N}P_{ij}C_{jk}
+&&(\because\ \blkref{mat_mult})\\
+&=\sum_{j=1}^{N}(v_j)_ic_{jk}
+&&(\because\ P,C\ \text{の定め方})\\
+&=\sum_{j=1}^{N}c_{jk}(v_j)_i
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の可換律})\\
+&=\Bigl(\sum_{j=1}^{N}c_{jk}v_j\Bigr)_i
+&&(\because\ \blkref{finite_sum_of_matrices_entrywise}\ \text{と}\ \blkref{def_matrix_scalar_multiple})\\
+&=(e_k)_i
+&&(\because\ c_{jk}\ \text{の取り方})\\
+&=\delta_{ik}
+&&(\because\ e_k\ \text{の定め方})\\
+&=(I_n)_{ik}
+&&(\because\ \blkref{def_identity_matrix})
+\end{aligned}`),
+      paragraph([
+        "なので ", math(String.raw`PC=I_n`), " である。",
+        math(String.raw`l\in\{1,\dots,N\}`), " ごとに ",
+        math(String.raw`e'_l\in\mathbb C^N`), " を ",
+        math(String.raw`(e'_l)_j:=\delta_{jl}`), " と定める。",
+        math(String.raw`y:=(CP)e'_l-e'_l\in\mathbb C^N`), " と置くと",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Py
+&=P\bigl((CP)e'_l-e'_l\bigr)
+&&(\because\ y\ \text{の定め方})\\
+&=P((CP)e'_l)-Pe'_l
+&&(\because\ \blkref{mat_mult_vector_difference})\\
+&=(P(CP))e'_l-Pe'_l
+&&(\because\ \blkref{mat_mult_associative})\\
+&=((PC)P)e'_l-Pe'_l
+&&(\because\ \blkref{mat_mult_associative})\\
+&=(I_nP)e'_l-Pe'_l
+&&(\because\ PC=I_n)\\
+&=Pe'_l-Pe'_l
+&&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})\\
+&=O_{n,1}
+&&(\because\ \blkref{matrix_difference_zero_iff_equal})
+\end{aligned}`),
+      paragraph([
+        "である。冒頭の ", math(String.raw`(Py)_i=(\sum_j y_jv_j)_i`),
+        " より ", math(String.raw`\sum_j y_jv_j=O_{n,1}`),
+        " なので、基底の線型独立性（", ref("def_basis"),
+        "）から全ての ", math(String.raw`y_j=0_{\mathbb C}`),
+        " が従う。成分ごとの等号と ", ref("def_zero_matrix"), " から ", math(String.raw`y=O_{N,1}`),
+        " である。", math(String.raw`y=(CP)e'_l-e'_l`), " の定め方から ",
+        math(String.raw`(CP)e'_l-e'_l=O_{N,1}`), " となり、", ref("matrix_difference_zero_iff_equal"),
+        " により ", math(String.raw`(CP)e'_l=e'_l`), " である。各 ", math(String.raw`j`), " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\bigl((CP)e'_l\bigr)_j
+&=\sum_{k=1}^{N}(CP)_{jk}(e'_l)_k
+&&(\because\ \blkref{mat_mult})\\
+&=(CP)_{jl}(e'_l)_l
+&&(\because\ \blkref{finite_sum_with_single_nonzero_term};\ k\ne l\ \text{の項は}\ \blkref{complex_times_zero_is_zero})\\
+&=(CP)_{jl}1_{\mathbb C}
+&&(\because\ e'_l\ \text{の定め方と}\ \blkref{def_kronecker_delta})\\
+&=(CP)_{jl}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+(CP)_{jl}
+&=\bigl((CP)e'_l\bigr)_j
+&&(\because\ \text{上の成分計算})\\
+&=(e'_l)_j
+&&(\because\ (CP)e'_l=e'_l)\\
+&=\delta_{jl}
+&&(\because\ e'_l\ \text{の定め方})\\
+&=(I_N)_{jl}
+&&(\because\ \blkref{def_identity_matrix})
+\end{aligned}`),
+      paragraph(["なので ", math(String.raw`CP=I_N`), " である。"]),
+    ],
+    conversion: { status: "added", notes: ["trace_of_idempotent の基底列行列の逆行列存在に欠けていた成分ごとの証明を補った。"] },
+  },
+  {
     id: "linear_space_general_claim_linearly_independent_family_has_no_zero_element",
     kind: "claim",
     title: { text: "線型独立な族の元は零行列でない" },
@@ -10450,7 +10710,7 @@ L
     kind: "definition",
     title: { text: "次元" },
     labels: ["def_dimension"],
-    lean: ["Ising2D.matDim", "Ising2D.matDim_eq_of_isBasis"],
+    lean: ["Ising2D.matDim", "Ising2D.matDim_eq_of_isBasis", "Ising2D.matDim_spec"],
     statement: [
       paragraph([
         math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),

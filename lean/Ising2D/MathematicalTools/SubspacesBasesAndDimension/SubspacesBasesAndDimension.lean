@@ -34,7 +34,11 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimF
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixIsRightZeroOfMatMult
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimMatMultVectorDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimIndexSkippingMapProperties
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.ConcreteFiniteMatrixArithmetic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
@@ -143,7 +147,7 @@ theorem matrix_sum_is_associative (A B C : Matrix ι κ ℂ) : (A + B) + C = A +
   simp only [Matrix.add_apply]                               -- `def_matrix_sum`
   exact complex_numbers_form_a_field_add_assoc _ _ _  -- `complex_numbers_form_a_field` の和の結合律
 
-/-- 本文にブロックの無い補助（線型結合を二つの塊に分けること）（`s` についての帰納法）。 -/
+/-- `linear_combination_splits_into_two_blocks`: `s` についての帰納法。 -/
 theorem linear_combination_splits_into_two_blocks {r : ℕ} :
     ∀ (s : ℕ) (c : Fin (r + s) → ℂ) (v : Fin (r + s) → Matrix ι κ ℂ),
       matLinComb c v
@@ -460,29 +464,96 @@ section ImageKernel
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
-/-- 本文にブロックの無い補助（行列の像が部分空間であること）: `im Q := {Qx | x ∈ ℂ^n}` は `ℂ^m` の部分空間。 -/
+private theorem image_kernel_mul_zero_fintype {α β γ : Type*}
+    [Fintype α] [Fintype β] [Fintype γ] (A : Matrix α β ℂ) :
+    A * (0 : Matrix β γ ℂ) = 0 := by
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  let ec : γ ≃ Fin (Fintype.card γ) := Fintype.equivFin γ
+  apply (Matrix.reindex ea ec).injective
+  have h := matrix_mul_zero_matrix (Matrix.reindex ea eb A) (p := Fintype.card γ)
+  have hm (X : Matrix β γ ℂ) :
+      Matrix.reindex ea ec (A * X) = Matrix.reindex ea eb A * Matrix.reindex eb ec X :=
+    (Matrix.submatrix_mul_equiv A X ea.symm eb.symm ec.symm).symm
+  have hz : Matrix.reindex eb ec (0 : Matrix β γ ℂ) = 0 := by ext i j; rfl
+  have hz' : Matrix.reindex ea ec (0 : Matrix α γ ℂ) = 0 := by ext i j; rfl
+  calc Matrix.reindex ea ec (A * (0 : Matrix β γ ℂ))
+      = Matrix.reindex ea eb A * Matrix.reindex eb ec 0 := hm 0
+    _ = Matrix.reindex ea eb A * (0 : Matrix (Fin (Fintype.card β)) (Fin (Fintype.card γ)) ℂ) := by rw [hz]
+    _ = (0 : Matrix (Fin (Fintype.card α)) (Fin (Fintype.card γ)) ℂ) := h
+    _ = Matrix.reindex ea ec (0 : Matrix α γ ℂ) := hz'.symm
+
+private theorem image_kernel_mul_add_fintype {α β γ : Type*}
+    [Fintype α] [Fintype β] [Fintype γ]
+    (A : Matrix α β ℂ) (B C : Matrix β γ ℂ) :
+    A * (B + C) = A * B + A * C := by
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  let ec : γ ≃ Fin (Fintype.card γ) := Fintype.equivFin γ
+  apply (Matrix.reindex ea ec).injective
+  have h := mul_add_matrix (Matrix.reindex ea eb A) (Matrix.reindex eb ec B)
+    (Matrix.reindex eb ec C)
+  have hm (X : Matrix β γ ℂ) :
+      Matrix.reindex ea ec (A * X) = Matrix.reindex ea eb A * Matrix.reindex eb ec X :=
+    (Matrix.submatrix_mul_equiv A X ea.symm eb.symm ec.symm).symm
+  have ha (X Y : Matrix β γ ℂ) :
+      Matrix.reindex eb ec (X + Y) = Matrix.reindex eb ec X + Matrix.reindex eb ec Y := by
+    ext i j; rfl
+  have ha' (X Y : Matrix α γ ℂ) :
+      Matrix.reindex ea ec (X + Y) = Matrix.reindex ea ec X + Matrix.reindex ea ec Y := by
+    ext i j; rfl
+  calc Matrix.reindex ea ec (A * (B + C))
+      = Matrix.reindex ea eb A * Matrix.reindex eb ec (B + C) := hm _
+    _ = Matrix.reindex ea eb A * (Matrix.reindex eb ec B + Matrix.reindex eb ec C) := by rw [ha]
+    _ = Matrix.reindex ea eb A * Matrix.reindex eb ec B +
+        Matrix.reindex ea eb A * Matrix.reindex eb ec C := h
+    _ = Matrix.reindex ea ec (A * B + A * C) := by rw [ha', hm, hm]
+
+private theorem image_kernel_mul_smul_fintype {α β γ : Type*}
+    [Fintype α] [Fintype β] [Fintype γ]
+    (a : ℂ) (A : Matrix α β ℂ) (B : Matrix β γ ℂ) :
+    A * (a • B) = a • (A * B) := by
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  let ec : γ ≃ Fin (Fintype.card γ) := Fintype.equivFin γ
+  apply (Matrix.reindex ea ec).injective
+  have h := mul_smul_matrix a (Matrix.reindex ea eb A) (Matrix.reindex eb ec B)
+  have hm (X : Matrix β γ ℂ) :
+      Matrix.reindex ea ec (A * X) = Matrix.reindex ea eb A * Matrix.reindex eb ec X :=
+    (Matrix.submatrix_mul_equiv A X ea.symm eb.symm ec.symm).symm
+  have hs (X : Matrix β γ ℂ) :
+      Matrix.reindex eb ec (a • X) = a • Matrix.reindex eb ec X := by ext i j; rfl
+  have hs' (X : Matrix α γ ℂ) :
+      Matrix.reindex ea ec (a • X) = a • Matrix.reindex ea ec X := by ext i j; rfl
+  calc Matrix.reindex ea ec (A * (a • B))
+      = Matrix.reindex ea eb A * Matrix.reindex eb ec (a • B) := hm _
+    _ = Matrix.reindex ea eb A * (a • Matrix.reindex eb ec B) := by rw [hs]
+    _ = a • (Matrix.reindex ea eb A * Matrix.reindex eb ec B) := h
+    _ = Matrix.reindex ea ec (a • (A * B)) := by rw [hs', hm]
+
+/-- `image_and_kernel_are_subspaces` の像の側: `im Q := {Qx | x ∈ ℂ^n}` は `ℂ^m` の部分空間。 -/
 theorem image_of_matrix_is_subspace (Q : Matrix ι κ ℂ) :
     IsSubspaceMat {y : Matrix ι (Fin 1) ℂ | ∃ x : Matrix κ (Fin 1) ℂ, y = Q * x} where
-  zero_mem := ⟨0, (Matrix.mul_zero Q).symm⟩                    -- `zero_matrix_is_right_zero_of_mat_mult`
+  zero_mem := ⟨0, (image_kernel_mul_zero_fintype Q).symm⟩
   add_mem := by
     rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩
-    exact ⟨x + y, (Matrix.mul_add Q x y).symm⟩                -- `mat_mult_distributes_over_sum_in_right_factor`
+    exact ⟨x + y, (image_kernel_mul_add_fintype Q x y).symm⟩
   smul_mem := by
     rintro a _ ⟨x, rfl⟩
-    exact ⟨a • x, (Matrix.mul_smul Q a x).symm⟩               -- `scalar_multiple_factors_out_of_right_factor`
+    exact ⟨a • x, (image_kernel_mul_smul_fintype a Q x).symm⟩
 
-/-- 本文にブロックの無い補助（行列の核が部分空間であること）: `ker Q := {x | Qx = O}` は `ℂ^n` の部分空間。 -/
+/-- `image_and_kernel_are_subspaces` の核の側: `{x | Qx = O}` は `ℂ^n` の部分空間。 -/
 theorem kernel_of_matrix_is_subspace (Q : Matrix ι κ ℂ) :
     IsSubspaceMat {x : Matrix κ (Fin 1) ℂ | Q * x = 0} where
-  zero_mem := Matrix.mul_zero Q                                -- `zero_matrix_is_right_zero_of_mat_mult`
+  zero_mem := image_kernel_mul_zero_fintype Q
   add_mem := by
     intro x y hx hy
     show Q * (x + y) = 0
-    rw [Matrix.mul_add, hx, hy, add_zero]                     -- `mat_mult_distributes_over_sum_in_right_factor`・`matrix_plus_zero_matrix`
+    rw [image_kernel_mul_add_fintype, hx, hy, add_zero_finite_matrix]
   smul_mem := by
     intro a x hx
     show Q * (a • x) = 0
-    rw [Matrix.mul_smul, hx, smul_zero]                       -- `scalar_multiple_factors_out_of_right_factor`・`scalar_multiple_of_zero_matrix`
+    rw [image_kernel_mul_smul_fintype, hx, smul_zero_finite_matrix]
 
 /-- 本文にブロックの無い補助（固有値の方程式の解の集合が部分空間であること）: `E_λ(A) := {x | Ax = λx}` は `ℂ^n` の部分空間。 -/
 theorem eigenvalue_equation_solution_set_is_subspace (A : Matrix κ κ ℂ) (lam : ℂ) :
@@ -506,7 +577,7 @@ section DirectSum
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
-/-- 本文にブロックの無い補助（直和の各部分空間の基底をつないだ族が基底になること）（つないだ族は `Fin.append u w`）。 -/
+/-- `bases_of_direct_sum_form_basis`: つないだ族は `Fin.append u w`。 -/
 theorem concatenated_bases_of_direct_sum_form_basis {Vs U W : Set (Matrix ι κ ℂ)}
     (hU : IsSubspaceMat U) (hW : IsSubspaceMat W) (hds : IsDirectSumOfTwoMat Vs U W)
     {r s : ℕ} {u : Fin r → Matrix ι κ ℂ} {w : Fin s → Matrix ι κ ℂ} (hu : MatIsBasis U u) (hw : MatIsBasis W w) :
@@ -541,10 +612,64 @@ theorem concatenated_bases_of_direct_sum_form_basis {Vs U W : Set (Matrix ι κ 
 
 end DirectSum
 
-/-- 本文にブロックの無い補助（基底を列に並べた行列が逆行列を持つこと）: 基底 `v_1, …, v_N` を列に並べた `P` は両側逆行列を持つ。
+private theorem basis_mat_mult_associative_fintype {α β γ δ : Type*}
+    [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
+    (A : Matrix α β ℂ) (B : Matrix β γ ℂ) (C : Matrix γ δ ℂ) :
+    (A * B) * C = A * (B * C) := by
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  let ec : γ ≃ Fin (Fintype.card γ) := Fintype.equivFin γ
+  let ed : δ ≃ Fin (Fintype.card δ) := Fintype.equivFin δ
+  apply (Matrix.reindex ea ed).injective
+  have h := mat_mult_associative (Matrix.reindex ea eb A) (Matrix.reindex eb ec B)
+    (Matrix.reindex ec ed C)
+  simpa only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv] using h
+
+private theorem basis_identity_matrix_mul_fintype {α β : Type*}
+    [Fintype α] [Fintype β] [DecidableEq α] (A : Matrix α β ℂ) :
+    (1 : Matrix α α ℂ) * A = A := by
+  classical
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  apply (Matrix.reindex ea eb).injective
+  have h := identity_matrix_mul (Matrix.reindex ea eb A)
+  calc Matrix.reindex ea eb ((1 : Matrix α α ℂ) * A)
+      = Matrix.reindex ea ea (1 : Matrix α α ℂ) * Matrix.reindex ea eb A := by
+          exact (Matrix.submatrix_mul_equiv (1 : Matrix α α ℂ) A
+            ea.symm ea.symm eb.symm).symm
+    _ = (1 : Matrix (Fin (Fintype.card α)) (Fin (Fintype.card α)) ℂ) *
+        Matrix.reindex ea eb A := by rw [Matrix.reindex_apply, Matrix.submatrix_one_equiv]
+    _ = Matrix.reindex ea eb A := h
+
+private theorem basis_matrix_sub_eq_zero_iff {α β : Type*} [Fintype α] [Fintype β]
+    (A B : Matrix α β ℂ) : A - B = 0 ↔ A = B := by
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  have hsub (X Y : Matrix α β ℂ) :
+      Matrix.reindex ea eb (X - Y) =
+        Matrix.reindex ea eb X - Matrix.reindex ea eb Y := by
+    ext i j
+    rfl
+  have hz : Matrix.reindex ea eb (0 : Matrix α β ℂ) = 0 := by
+    ext i j
+    rfl
+  constructor
+  · intro h
+    apply (Matrix.reindex ea eb).injective
+    apply (matrix_sub_eq_zero_iff _ _).mp
+    have hr := congrArg (Matrix.reindex ea eb) h
+    simpa only [hsub, hz] using hr
+  · intro h
+    rw [h]
+    apply (Matrix.reindex ea eb).injective
+    have hr := (matrix_sub_eq_zero_iff
+      (Matrix.reindex ea eb B) (Matrix.reindex ea eb B)).mpr rfl
+    simpa only [hsub, hz] using hr
+
+/-- `matrix_of_basis_columns_has_inverse`: 基底 `v_1, …, v_N` を列に並べた `P` は両側逆行列を持つ。
 数ベクトルの添字は一般の有限型 `n`、基底の番号は `Fin N` に取る（`trace_of_idempotent` の Step 3 で、数ベクトルの添字が `Conf M` の行列と、
 `im Q`・`ker Q` の基底をつないだ番号 `Fin (r + s)` へ当てるため。`N` が `n` の元の個数に等しいことは使わず、仮定もしない）。
-この補助定理では添字が一般の有限型 `n` なので、積の結合には `Matrix.mul_assoc` を使う。
+添字が一般の有限型 `n` の箇所では、`Fin` 添字の具体補題を付け替えて使う。
 複素係数の積の交換律と単位元は `complex_numbers_form_a_field` から取る。 -/
 theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [Nonempty n] [DecidableEq n] {N : ℕ}
     (v : Fin N → Matrix n (Fin 1) ℂ) (hv : MatIsBasis Set.univ v) :
@@ -558,7 +683,7 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [Nonempty n]
     subst hz
     rw [Matrix.mul_apply]                                     -- `mat_mult`
     unfold matLinComb
-    rw [Matrix.sum_apply]                                     -- `finite_sum_of_matrices_entrywise` を右辺から左辺へ
+    rw [finite_sum_of_matrices_entrywise_fintype]             -- `finite_sum_of_matrices_entrywise` を右辺から左辺へ
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [hP, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, complex_numbers_form_a_field_mul_comm]
       -- `mat_columnwise` の成分・`complex_numbers_form_a_field` の積の交換律・`def_matrix_scalar_multiple`
@@ -574,7 +699,9 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [Nonempty n]
     rw [Matrix.mul_apply]                                     -- `mat_mult`
     simp only [C, Matrix.of_apply]                            -- `C`・`c^{(k)}` の定め方
     rw [h, ← hcc k]                                           -- (L)・`c_{jk}` の取り方
-    simp [e, Matrix.one_apply, eq_comm]                       -- `e_k` の定め方・`def_identity_matrix`
+    calc
+      (e k) i 0 = if i = k then 1 else 0 := by simp [e, eq_comm]
+      _ = (1 : Matrix n n ℂ) i k := by rw [Matrix.one_apply]
   -- 係数の側の標準基底 `e'_l`（`(e'_l)_t = δ_{lt}`、`l ∈ Fin N`）
   let e' : Fin N → Matrix (Fin N) (Fin 1) ℂ := fun l => Matrix.of fun t _ => if l = t then 1 else 0
   -- Step 2: `CP = I`
@@ -582,19 +709,36 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [Nonempty n]
     ext j l
     let y : Matrix (Fin N) (Fin 1) ℂ := (C * P) * e' l - e' l
     have hPy : P * y = 0 := by
-      simp only [y, Matrix.mul_sub, ← Matrix.mul_assoc, hPC, Matrix.one_mul, sub_self]
-        -- `mat_mult_vector_difference`・`mat_mult_associative`・Step 1・`identity_matrix_is_left_unit_of_mat_mult`・`matrix_difference_zero_iff_equal`
+      calc P * y
+          = P * ((C * P) * e' l - e' l) := rfl
+        _ = P * ((C * P) * e' l) - P * e' l :=
+            mat_mult_vector_difference P ((C * P) * e' l) (e' l)
+        _ = (P * (C * P)) * e' l - P * e' l := by
+            rw [← basis_mat_mult_associative_fintype P (C * P) (e' l)]
+        _ = ((P * C) * P) * e' l - P * e' l := by
+            rw [← basis_mat_mult_associative_fintype P C P]
+        _ = ((1 : Matrix n n ℂ) * P) * e' l - P * e' l := by rw [hPC]
+        _ = P * e' l - P * e' l := by rw [basis_identity_matrix_mul_fintype P]
+        _ = 0 := (basis_matrix_sub_eq_zero_iff _ _).mpr rfl
     have hy : ∀ t, y t 0 = 0 := hv.2 _ (by rw [← hL]; exact hPy)   -- (L) と線型独立性
     have hcol : ((C * P) * e' l) j 0 = (C * P) j l := by       -- `finite_sum_with_single_nonzero_term`
-      rw [Matrix.mul_apply]
-      simp only [e', Matrix.of_apply, mul_ite, complex_numbers_form_a_field_mul_one, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
-      rw [Finset.sum_ite_eq]
-      simp
-    have h := hy j
-    simp only [y, Matrix.sub_apply, hcol] at h
-    rw [sub_eq_zero] at h                                     -- `matrix_difference_zero_iff_equal` の `⇒`
-    rw [h]
-    simp [e', Matrix.one_apply, eq_comm]                      -- `e'_l` の定め方・`def_identity_matrix`
+      calc ((C * P) * e' l) j 0
+          = ∑ k, (C * P) j k * (e' l) k 0 := Matrix.mul_apply
+        _ = (C * P) j l * (e' l) l 0 :=
+            finite_sum_with_single_nonzero_term_fintype _ l
+              (fun k hk => by
+                simp only [e', Matrix.of_apply, if_neg (Ne.symm hk)]
+                exact complex_times_zero_is_zero _)
+        _ = (C * P) j l * 1 := by simp [e']
+        _ = (C * P) j l := complex_numbers_form_a_field_mul_one _
+    have hdiff : ((C * P) * e' l) j 0 - (e' l) j 0 = 0 := by
+      simpa only [y, Matrix.sub_apply] using hy j
+    have heq : ((C * P) * e' l) j 0 = (e' l) j 0 := sub_eq_zero.mp hdiff
+    calc
+      (C * P) j l = ((C * P) * e' l) j 0 := hcol.symm
+      _ = (e' l) j 0 := heq
+      _ = if j = l then 1 else 0 := by simp [e', eq_comm]
+      _ = (1 : Matrix (Fin N) (Fin N) ℂ) j l := by rw [Matrix.one_apply]
   exact ⟨C, hCP, hPC⟩
 
 end Ising2D

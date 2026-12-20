@@ -322,12 +322,46 @@ export default defineBlocks([
   },
 
   {
+    id: "eigenvalues_of_V_claim_image_and_kernel_are_subspaces",
+    kind: "claim",
+    title: { text: "行列の像と核は部分空間" },
+    labels: ["image_and_kernel_are_subspaces"],
+    lean: ["Ising2D.image_of_matrix_is_subspace", "Ising2D.kernel_of_matrix_is_subspace"],
+    statement: [paragraph([
+      math(String.raw`n\in\mathbb Z_{\geq1}`), "、", math(String.raw`Q\in\mathrm{Mat}(n,\mathbb C)`),
+      " とする。", ref("def_matrix_image"), " の ", math(String.raw`\mathrm{im}\,Q`),
+      " と ", math(String.raw`\{x\in\mathbb C^n\mid Qx=0\}`),
+      " は、それぞれ ", math(String.raw`\mathbb C^n`), " の部分空間（", ref("def_subspace"), "）である。",
+    ])],
+    proof: [
+      paragraph(["像の零元は ", math(String.raw`x=0`), " を取った ", math(String.raw`Q0=0`), "（", ref("zero_matrix_is_right_zero_of_mat_mult"), "）から従う。任意の ", math(String.raw`a\in\mathbb C`), " と ", math(String.raw`u=Qx`), "、", math(String.raw`v=Qy`), " を取ると、"]),
+      displayMath(String.raw`\begin{aligned}
+u+v&=Qx+Qy&& (\because\ u=Qx,\ v=Qy)\\
+&=Q(x+y)&& (\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor})\\
+a u&=a(Qx)&& (\because\ u=Qx)\\
+&=Q(ax)&& (\because\ \blkref{scalar_multiple_factors_out_of_right_factor})
+\end{aligned}`),
+      paragraph(["なので像は和とスカラー倍で閉じる。核の零元は再び ", ref("zero_matrix_is_right_zero_of_mat_mult"), " から従う。", math(String.raw`Qx=Qy=0`), " なら"]),
+      displayMath(String.raw`\begin{aligned}
+Q(x+y)&=Qx+Qy&& (\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor})\\
+&=0+0&& (\because\ Qx=Qy=0)\\
+&=0&& (\because\ \blkref{matrix_plus_zero_matrix})\\
+Q(ax)&=a(Qx)&& (\because\ \blkref{scalar_multiple_factors_out_of_right_factor})\\
+&=a0&& (\because\ Qx=0)\\
+&=0&& (\because\ \blkref{scalar_multiple_of_zero_matrix})
+\end{aligned}`),
+      paragraph(["なので核も和とスカラー倍で閉じる。", ref("def_subspace"), " の三条件を満たす。"]),
+    ],
+    conversion: { status: "added", notes: ["像と核の基底を取る前に要る部分空間の三条件を示した。"] },
+  },
+
+  {
     id: "eigenvalues_of_V_003_claim_trace_of_idempotent",
     kind: "claim",
     origin: { path: SRC, ordinal: 5 },
     title: { text: "冪等行列のトレースは像の次元" },
     labels: ["trace_of_idempotent"],
-    lean: ["Ising2D.trace_of_idempotent", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
+    lean: ["Ising2D.trace_of_idempotent", "Ising2D.idempotentAdaptedBasis_length", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
     statement: [
       paragraph([
         "トレースは ", ref("def_trace"), "、行列の積は ", ref("mat_mult"), "、行列の冪 ",
@@ -487,15 +521,22 @@ y
         math(String.raw`\mathrm{im}\,Q`),
         " の基底 ",
         math(String.raw`v_1,\dots,v_r`),
-        " と ",
+        " と ", math(String.raw`s:=\dim_{\mathbb C}\ker Q`), " 個の ",
         math(String.raw`\ker Q`),
         " の基底 ",
-        math(String.raw`v_{r+1},\dots,v_n`),
-        " を取る（基底は ", ref("def_basis"), " の意味。Step 1 の直和分解より ",
-        math(String.raw`v_1,\dots,v_n`),
+        math(String.raw`v_{r+1},\dots,v_{r+s}`),
+        " を取る（像と核が部分空間であることは ", ref("image_and_kernel_are_subspaces"), "、基底の存在は ", ref("def_dimension"), "。基底は ", ref("def_basis"), " の意味。Step 1 の直和分解より ",
+        math(String.raw`v_1,\dots,v_{r+s}`),
         " は ",
         math(String.raw`\mathbb{C}^n`),
-        " の基底）。",
+        " の基底。", ref("bases_of_direct_sum_form_basis"), "）。",
+        math(String.raw`\mathbb C^n=\mathrm{Mat}(n,1,\mathbb C)`), " の行列単位は ", ref("matrix_units_form_basis"),
+        " により ", math(String.raw`n`), " 個の基底である。同じ空間の基底の元数は ",
+        ref("bases_of_subspace_have_same_number_of_elements"), " で一致するので ",
+        math(String.raw`r+s=n`), " であり、以後 ", math(String.raw`v_1,\dots,v_n`), " と書く。",
+        "基底の番号と数ベクトルの成分番号をこの等式で同一視し、以下の ",
+        math(String.raw`P,P',D`), " をすべて ", math(String.raw`n\times n`),
+        " 行列として読む。添字の付け替えは各成分を変えない。",
         math(String.raw`j \in \{1,\dots,r\}`),
         " のとき ",
         math(String.raw`v_j = Qx_j`),
@@ -589,7 +630,7 @@ Qv_j
         math(String.raw`P'P = PP' = I`),
         " を満たす ",
         math(String.raw`P' \in \mathrm{Mat}(n,\mathbb{C})`),
-        " が取れる。",
+        " が取れる（", ref("matrix_of_basis_columns_has_inverse"), "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \mathrm{tr}(Q)

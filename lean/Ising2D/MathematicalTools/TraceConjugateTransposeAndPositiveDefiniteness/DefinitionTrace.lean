@@ -295,8 +295,7 @@ variable [Nonempty n]
 /-- **人手 Step 2 の基底 `v_1, …, v_n`**: `im Q` の基底 `v_1, …, v_r`（`r := dim_ℂ im Q`）と `ker Q` の基底
 `v_{r+1}, …, v_n`（`s := dim_ℂ ker Q` 個）をつないだ族。各部分空間の基底は `def_dimension` の `matDim_spec` が与えるもの
 （人手の「基底を取る」）、つなぐのは `Fin.append`。人手の添字 `1, …, n` は Lean では `Fin (r + s)` で、行列 `Q` の添字の型 `n`
-とは別の型になる。人手は `r + s = n` を暗に使って `P` を正方行列にするが、Lean は列の添字を `Fin (r + s)` に取るので
-この等式を使わずに済み、`P` は長方行列になる。 -/
+とは別の型になる。`idempotentAdaptedBasis_length` が `r+s=Fintype.card n` を示し、Step 3 では列の添字を `n` へ付け替える。 -/
 noncomputable def idempotentAdaptedBasis (Q : Matrix n n ℂ) :
     Fin (matDim {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x} (image_of_matrix_is_subspace Q)
       + matDim {x : Matrix n (Fin 1) ℂ | Q * x = 0} (kernel_of_matrix_is_subspace Q)) → Matrix n (Fin 1) ℂ :=
@@ -389,8 +388,8 @@ theorem idempotent_mul_columns_eq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
     _ = (Q * P) i l := congrArg (fun C : Matrix n (Fin (r + s)) ℂ => C i l)
         (matrix_mul_columns_fintype Q v).symm                                      -- `mat_columnwise`
 
-/-- **人手 `trace_basic_properties` (4)** を、行と列の添字の型が違う行列 `P : ι × n`、`P' : n × ι` へ当てる形:
-`P'P = I` なら `tr(P(AP')) = tr(A)`。人手 Step 3 の `P`（行が `ℂ^n` の添字 `n`、列が基底の添字 `Fin (r + s)` の長方行列。`idempotentAdaptedBasis` の注を見よ）と `P'` へ、`P → P'`・`P' → P` と入れ替えて当てる。
+/-- **人手 `trace_basic_properties` (4)** の具体版: `P'P = I` なら `tr(P(AP')) = tr(A)`。
+人手 Step 3 では基底の長さ `r+s` が `n` に等しいことを確認し、添字を付け替えた正方行列に適用する。
 トレースは **`def_trace`** の具体版 `tensorPowTrace` で、本文の前提 `n ∈ ℤ_{≥1}` を、`P(AP')` の添字 `ι` の個数について `hdι`、
 `A` の添字 `n` の個数について `hdn` に取る（本文では二つの行列の大きさがどちらも `n` である）。
 手順は `trace_similarity_invariant_tensorPow`（`ClaimTensorPowTraceSimilarityInvariant.lean`）の 5 行と同じ。
@@ -408,24 +407,22 @@ theorem trace_similarity_invariant_of_columns {ι : Type*} [Fintype ι]
     _ = tensorPowTrace hdn ((1 : Matrix n n ℂ) * A) := by rw [h]        -- `P'P = I`
     _ = tensorPowTrace hdn A := by rw [identity_matrix_mul_fintype]     -- `identity_matrix_is_left_unit_of_mat_mult`
 
-omit [DecidableEq n] in
-/-- 本文にブロックの無い補助（Lean だけの段）: `P : n × ι`、`P' : ι × n` が `PP' = I` を満たし、`n` の個数が 1 以上なら、`ι` の個数も 1 以上。
-人手 Step 3 は基底の個数を `n` と書き、`P'`・`D` を `Mat(n, ℂ)` の元とするので、`tr(P'(QP))`・`tr(D)` に要る前提 `n ∈ ℤ_{≥1}` は
-主張の前提そのものである。Lean は基底の添字を `Fin (r + s)` に取って `r + s = n` を使わない（`idempotentAdaptedBasis` の注）ので、
-`Fin (r + s)` の個数が 1 以上であることをここで `PP' = I` から示す: `ι` が空なら `(PP')_{ii}` は空の和で `0_ℂ` だが、`I_{ii} = 1_ℂ` である。 -/
-theorem one_le_card_of_mul_eq_one {ι : Type*} [Fintype ι] [DecidableEq n]
-    (P : Matrix n ι ℂ) (P' : Matrix ι n ℂ) (h : P * P' = 1) (hdn : 1 ≤ Fintype.card n) :
-    1 ≤ Fintype.card ι := by
-  obtain ⟨i⟩ : Nonempty n := Fintype.card_pos_iff.mp hdn
-  by_contra hι
-  have hempty : IsEmpty ι := Fintype.card_eq_zero_iff.mp (by omega)
-  have hii := congrArg (fun C : Matrix n n ℂ => C i i) h
-  simp only [Matrix.mul_apply, Finset.univ_eq_empty, Finset.sum_empty, Matrix.one_apply_eq] at hii
-  exact zero_ne_one hii
-
 /-- **人手 `def_matrix_image`** の `im Q := {Qx | x ∈ ℂ^n}`（数ベクトルは `n` 行 1 列の行列）。 -/
 abbrev matImage {n : Type*} [Fintype n] (Q : Matrix n n ℂ) : Set (Matrix n (Fin 1) ℂ) :=
   {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x}
+
+/-- 直和の基底の長さは、数ベクトル空間の行列単位の基底と同じ。 -/
+theorem idempotentAdaptedBasis_length (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
+    matDim (matImage Q) (image_of_matrix_is_subspace Q) +
+      matDim {x : Matrix n (Fin 1) ℂ | Q * x = 0} (kernel_of_matrix_is_subspace Q) =
+      Fintype.card n := by
+  let π : Fin (Fintype.card (n × Fin 1)) ≃ n × Fin 1 :=
+    (Fintype.equivFin (n × Fin 1)).symm
+  have hU : IsSubspaceMat (Set.univ : Set (Matrix n (Fin 1) ℂ)) :=
+    ⟨trivial, by intro A B hA hB; trivial, by intro a A hA; trivial⟩
+  have hlen := bases_of_subspace_have_same_number_of_elements hU
+    (idempotentAdaptedBasis_isBasis Q hQ) (matrix_units_form_basis π)
+  simpa only [Fintype.card_prod, Fintype.card_fin, mul_one] using hlen
 
 /-- **人手 `trace_of_idempotent`**: `n ∈ ℤ_{≥1}`（添字 `n` の個数が 1 以上であることの証明 `hd`）、`Q^2 = Q` なら
 `tr(Q) = dim_ℂ (im Q)`（直和分解は `isCompl_range_ker_of_idempotent`）。トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提に `hd` を当てる。
@@ -433,7 +430,7 @@ abbrev matImage {n : Type*} [Fintype n] (Q : Matrix n n ℂ) : Set (Matrix n (Fi
 （`1_ℂ` をその個数だけ足した元）。
 Step 3 の鎖を人手の 9 行と 1 対 1 の `calc` で書く（Step 2 は `idempotent_mul_columns_eq`。人手の「`v_1, …, v_n` は基底なので
 `P'P = PP' = I` を満たす `P'` が取れる」は `SubspacesBasesAndDimension.lean` の `matrix_of_basis_columns_has_inverse`）。
-`tr(P'(QP))`・`tr(D)` の前提（基底の添字 `Fin (r + s)` の個数が 1 以上）は `one_le_card_of_mul_eq_one` が `PP' = I` と `hd` から与える。
+連結した基底の長さが `n` であることは、行列単位基底との元数の一致から示す。
 `Σ_{k=1}^{n} D_{kk}` を `Σ_{k=1}^{r}` と `Σ_{k=r+1}^{n}` に分ける段は `Fin.sum_univ_add`（人手の「`D` の定め方」の行に含まれる）。 -/
 theorem trace_of_idempotent (hd : 1 ≤ Fintype.card n) (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
     tensorPowTrace hd Q = (matDim (matImage Q) (image_of_matrix_is_subspace Q) : ℂ) := by
@@ -444,14 +441,48 @@ theorem trace_of_idempotent (hd : 1 ≤ Fintype.card n) (Q : Matrix n n ℂ) (hQ
   have hQP : Q * P = P * D := idempotent_mul_columns_eq Q hQ
   obtain ⟨P', hP'P, hPP'⟩ :=
     matrix_of_basis_columns_has_inverse (idempotentAdaptedBasis Q) (idempotentAdaptedBasis_isBasis Q hQ)
-  have hdD : 1 ≤ Fintype.card (Fin (r + s)) := one_le_card_of_mul_eq_one P P' hPP' hd
+  have hsize : r + s = Fintype.card n := idempotentAdaptedBasis_length Q hQ
+  have hdD : 1 ≤ Fintype.card (Fin (r + s)) := by simpa only [Fintype.card_fin, hsize] using hd
+  let e : Fin (r + s) ≃ n := (finCongr hsize).trans (Fintype.equivFin n).symm
+  let Ps : Matrix n n ℂ := Matrix.reindex (Equiv.refl n) e P
+  let Cs : Matrix n n ℂ := Matrix.reindex e (Equiv.refl n) P'
+  let Ds : Matrix n n ℂ := Matrix.reindex e e D
+  have hPsCs : Ps * Cs = 1 := by
+    change P.submatrix id e.symm * P'.submatrix e.symm id = 1
+    calc P.submatrix id e.symm * P'.submatrix e.symm id
+        = (P * P').submatrix id id := Matrix.submatrix_mul_equiv P P' id e.symm id
+      _ = 1 := by simpa [hPP']
+  have hCsPs : Cs * Ps = 1 := by
+    change P'.submatrix e.symm id * P.submatrix id e.symm = 1
+    calc P'.submatrix e.symm id * P.submatrix id e.symm
+        = (P' * P).submatrix e.symm e.symm := Matrix.submatrix_mul_equiv P' P e.symm (Equiv.refl n) e.symm
+      _ = 1 := by rw [hP'P]; simpa only [Matrix.submatrix_one_equiv]
+  have hQPs : Q * Ps = Ps * Ds := by
+    change Q * P.submatrix id e.symm =
+      P.submatrix id e.symm * D.submatrix e.symm e.symm
+    calc Q * P.submatrix id e.symm
+        = (Q * P).submatrix id e.symm := by
+          have hQ : Q.submatrix id (Equiv.refl n) = Q := by ext i j; rfl
+          have hP : P.submatrix (Equiv.refl n) e.symm = P.submatrix id e.symm := by ext i j; rfl
+          simpa only [hQ, hP] using
+            (Matrix.submatrix_mul_equiv Q P id (Equiv.refl n) e.symm)
+      _ = (P * D).submatrix id e.symm := by rw [hQP]
+      _ = P.submatrix id e.symm * D.submatrix e.symm e.symm :=
+          (Matrix.submatrix_mul_equiv P D id e.symm e.symm).symm
+  have htrDs : tensorPowTrace hd Ds = tensorPowTrace hdD D := by
+    change (∑ j : n, D (e.symm j) (e.symm j)) = ∑ k : Fin (r + s), D k k
+    calc (∑ j : n, D (e.symm j) (e.symm j))
+        = ∑ k : Fin (r + s), D (e.symm (e k)) (e.symm (e k)) :=
+          (e.sum_comp (fun j : n => D (e.symm j) (e.symm j))).symm
+      _ = ∑ k : Fin (r + s), D k k := by simp
   calc tensorPowTrace hd Q
-      = tensorPowTrace hdD (P' * (Q * P)) := (trace_similarity_invariant_of_columns hdD hd P' P Q hPP').symm
+      = tensorPowTrace hd (Cs * (Q * Ps)) := (trace_similarity_invariant_of_columns hd hd Cs Ps Q hPsCs).symm
                                                             -- `trace_basic_properties` (4) を `P → P'`、`P' → P`、`A → Q` に。`PP' = I`
-    _ = tensorPowTrace hdD (P' * (P * D)) := by rw [hQP]                 -- Step 2 の `QP = PD`
-    _ = tensorPowTrace hdD ((P' * P) * D) := by rw [mat_mult_associative_fintype]    -- `mat_mult_associative`
-    _ = tensorPowTrace hdD ((1 : Matrix (Fin (r + s)) (Fin (r + s)) ℂ) * D) := by rw [hP'P]   -- `P'P = I`
-    _ = tensorPowTrace hdD D := by rw [identity_matrix_mul D]            -- `identity_matrix_is_left_unit_of_mat_mult`（`m → r + s`、`n → r + s`、`A → D`）
+    _ = tensorPowTrace hd (Cs * (Ps * Ds)) := by rw [hQPs]                 -- Step 2 の `QP = PD`
+    _ = tensorPowTrace hd ((Cs * Ps) * Ds) := by rw [mat_mult_associative_fintype]    -- `mat_mult_associative`
+    _ = tensorPowTrace hd ((1 : Matrix n n ℂ) * Ds) := by rw [hCsPs]   -- `P'P = I`
+    _ = tensorPowTrace hd Ds := by rw [identity_matrix_mul_fintype Ds]            -- `identity_matrix_is_left_unit_of_mat_mult`
+    _ = tensorPowTrace hdD D := htrDs
     _ = ∑ k, D k k := trace_eq_sum_diag hdD D               -- `def_trace`
     _ = ∑ _k : Fin r, (1 : ℂ) + ∑ _k : Fin s, (0 : ℂ) := by -- `D` の定め方
         rw [Fin.sum_univ_add]

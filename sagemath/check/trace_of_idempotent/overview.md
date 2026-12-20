@@ -18,6 +18,9 @@
 | Step 1 `Q(x-Qx) = Qx-Q(Qx)`（`mat_mult_vector_difference`）`= Qx-(QQ)x`（`mat_mult_associative`）`= Qx-Qx`（`QQ = Q`）`= 0`（`matrix_difference_zero_iff_equal`） | 同上 | 本文の積・差・零ベクトルの組み方で 5 行の値を比べ、Sage の行列積でも `Q(x-Qx) = 0` を確かめる。否定コントロールとして冪等でない `2I` では `0` にならないこと | **PASS** | 同上 |
 | Step 1 `y = Qx = (QQ)x = Q(Qx) = Qy` | 同上 | `y := Qx` とおいて 5 個の値を比べる | **PASS** | 同上 |
 | Step 1 `Qy = 0`（`y ∈ ker Q`）と主張の直和分解 | 同上 | `x` を不定元のままでは `y ∈ ker Q` を課せないので、Sage の `column_space`・`right_kernel` で `im Q ∩ ker Q = {0}`、`im Q + ker Q = ℂ^n`、`dim im Q + dim ker Q = n`、`dim im Q = r` を確かめる | **PASS** | 同上 |
+| 線型結合の二分割 | `check_steps2_3_trace.sage` | 基底の係数を `QQ(i)` で定め、後半の長さ `s = 0,…,n-r` ごとに空和・末項分離・帰納法の代入・加法結合律・後半の末項結合の五段を比較する | **PASS** | `n = 1,…,5`、各 `r = 0,…,n` で 3 個ずつの `Q` |
+| 直和の基底の連結 | 同上 | 標準列を `Qe_k + (e_k-Qe_k)` に分け、像と核の基底それぞれの係数を求め、二つの線型結合を連結した族の線型結合と比較する | **PASS** | 同上 |
+| 基底列行列の両側逆行列 | 同上 | 各標準列の基底展開の係数から `P'` を作り、`PP'=I` と `P'P=I` を検査する。後者の証明では `P((P'P)e'_l-e'_l)` から零までの六段を比較する | **PASS** | 同上 |
 | Step 2 `Qv_j = Q(Qx_j) = (QQ)x_j = Qx_j = v_j`（`j ≤ r`）と `Qv_j = 0`（`j > r`） | `check_steps2_3_trace.sage` | `im Q`・`ker Q` の基底を Sage から取り、`x_j` を `solve_right` で求めて `v_j = Qx_j` を確かめ、5 個の値を比べる | **PASS** | 同上 |
 | Step 2 `(PD)_{il} = Σ_k P_ik D_kl = P_il D_ll + Σ_{k≠l} P_ik D_kl = P_il D_ll + Σ_{k≠l} P_ik 0 = P_il D_ll + Σ_{k≠l} 0 = P_il D_ll = (v_l)_i D_ll = {(v_l)_i 1, (v_l)_i 0} = {(v_l)_i, 0} = (Qv_l)_i = ([Qv_1…Qv_n])_{il} = (QP)_{il}` | 同上 | `P` を基底を列に並べた行列、`D` を本文の定め方の対角行列として、全成分で 12 個の値を比べる（`k ≠ l` で `D_kl = 0` も確かめる）。`QP = PD` を Sage の行列積でも確かめる | **PASS** | 同上 |
 | Step 3 `tr(Q) = tr(P'(QP))`（`trace_basic_properties` (4)）`= tr(P'(PD)) = tr((P'P)D) = tr(ID) = tr(D) = ΣD_kk = Σ_{k≤r}1 + Σ_{k>r}0 = Σ_{k≤r}1 = dim im Q` | 同上 | `P'` を Sage の `inverse` で求め、仮定 `P'P = PP' = I` を本文の積で確かめてから 10 個の値を比べる。両端を Sage の `trace`・`rank` と比べる。否定コントロールとして冪等でない `2I` では `tr(Q) ≠ dim im Q` | **PASS** | 同上 |
@@ -40,8 +43,7 @@
 
 - 定義を開く行（`def_matrix_sum`・`def_matrix_difference`・`def_trace`・`def_exp` (1)・`mat_mult`・`P` と `D` の定め方の行）は、
   検算での組み方そのものが定義なので隣り合う行の比較は同語反復である。独立な確認は、鎖の両端を Sage の組み込みと比べる検査が担う。
-- 「`im Q` の基底と `ker Q` の基底を合わせると `ℂ^n` の基底になる」「基底を列に並べた行列は `P'P = PP' = I` を満たす `P'` を持つ」は、
-  本文に定義と証明のない線型代数の事実である（状態台帳の「検算で見つかった本文の誤り」）。検算は具体の行列でそれが成り立つことを確かめるにとどまる。
+- 基底の連結と基底列行列の逆行列の一般の場合は本文と Lean の証明が担う。検算は `QQ(i)` の具体の行列で各段を確かめる。
 - Step 3 の最終行の、自然数 `r` を `1_C` の `r` 個の和として読むことは主張の読み方の約束であり、検算では `K(r)` との一致として確かめた。
 
 ## 実行方法
