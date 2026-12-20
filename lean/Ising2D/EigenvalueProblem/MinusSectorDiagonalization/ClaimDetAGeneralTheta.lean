@@ -38,18 +38,18 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 + -(s₂' ^ 2 * (a₀ ^ 2 + v ^ 2)) := by
         rw [gamma2_mul_gamma2_neg_sin_form K θ a₀ ha]
                           -- 2 行目: 上の `γ_2(θ)γ_2(-θ)` の鎖（`gamma2_mul_gamma2_neg_sin_form`）
-    _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + v ^ 2) := (sub_eq_add_neg _ _).symm
+    _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + v ^ 2) := (complex_sub_eq_add_neg _ _).symm
                           -- 3 行目: `def_complex_difference` を右辺から左辺へ
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + (1 - u ^ 2)) := by rw [hv]
                           -- 4 行目: 上の `u^2 + v^2 = 1_ℂ` を移項した `v^2 = 1 - u^2`
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + (1 + -u ^ 2)) := by
-        rw [sub_eq_add_neg (1 : ℂ) (u ^ 2)]
+        rw [complex_sub_eq_add_neg (1 : ℂ) (u ^ 2)]
                           -- 5 行目: `def_complex_difference`
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + 1 + -u ^ 2) := by
         rw [← complex_numbers_form_a_field_add_assoc (a₀ ^ 2) 1 (-u ^ 2)]
                           -- 6 行目: `complex_numbers_form_a_field` の和の結合律
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * (a₀ ^ 2 + 1 - u ^ 2) := by
-        rw [← sub_eq_add_neg (a₀ ^ 2 + 1) (u ^ 2)]
+        rw [← complex_sub_eq_add_neg (a₀ ^ 2 + 1) (u ^ 2)]
                           -- 7 行目: `def_complex_difference` を右辺から左辺へ
     _ = (c₁ * c₂' - s₁ * s₂' * u) ^ 2 - s₂' ^ 2 * ((c₁ * u - s₁ * c₂) ^ 2 + 1 - u ^ 2) := by
         rw [ha]
@@ -74,12 +74,12 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
                           -- 12 行目: `square_of_complex_number_is_product` の `z^2 = zz` を 11 箇所へ右辺から左辺へ
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + -(s₂' ^ 2 * (c₁ ^ 2 * u ^ 2 - 2 * c₁ * s₁ * c₂ * u + s₁ ^ 2 * c₂ ^ 2 + 1 - u ^ 2)) :=
-        sub_eq_add_neg _ _
+        complex_sub_eq_add_neg _ _
                           -- 13 行目: `def_complex_difference`
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + -(s₂' ^ 2 * (c₁ ^ 2 * u ^ 2 + -(2 * c₁ * s₁ * c₂ * u) + s₁ ^ 2 * c₂ ^ 2 + 1 + -u ^ 2)) := by
-        rw [sub_eq_add_neg (c₁ ^ 2 * u ^ 2) (2 * c₁ * s₁ * c₂ * u),
-          sub_eq_add_neg (c₁ ^ 2 * u ^ 2 + -(2 * c₁ * s₁ * c₂ * u) + s₁ ^ 2 * c₂ ^ 2 + 1) (u ^ 2)]
+        rw [complex_sub_eq_add_neg (c₁ ^ 2 * u ^ 2) (2 * c₁ * s₁ * c₂ * u),
+          complex_sub_eq_add_neg (c₁ ^ 2 * u ^ 2 + -(2 * c₁ * s₁ * c₂ * u) + s₁ ^ 2 * c₂ ^ 2 + 1) (u ^ 2)]
                           -- 14 行目: `def_complex_difference` を 2 箇所へ
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (s₂' ^ 2 * (c₁ ^ 2 * u ^ 2 + (-1) * (2 * c₁ * s₁ * c₂ * u) + s₁ ^ 2 * c₂ ^ 2 + 1
@@ -136,7 +136,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           - c₁ ^ 2 * s₂' ^ 2 * u ^ 2 + 2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u
           - s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2 - s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        simp only [← sub_eq_add_neg]
+        simp only [← complex_sub_eq_add_neg]
                           -- 24 行目: `def_complex_difference` を 3 箇所へ右辺から左辺へ
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           - c₁ ^ 2 * s₂' ^ 2 * u ^ 2 + 2 * c₁ * s₁ * c₂ * (s₂' * s₂') * u
@@ -176,7 +176,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
       - s₁ ^ 2 * c₂' ^ 2 - s₂' ^ 2 + s₂' ^ 2 * u ^ 2
     _ = c₁ ^ 2 * c₂' ^ 2 + -(2 * c₁ * c₂' * s₁ * s₂' * u) + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + -(c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + (2 * c₁ * c₂' * s₁ * s₂' * u)
           + -(s₁ ^ 2 * c₂' ^ 2) + -s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        simp only [sub_eq_add_neg]
+        simp only [complex_sub_eq_add_neg]
                           -- 30 行目: `def_complex_difference` を 4 箇所へ
     _ = c₁ ^ 2 * c₂' ^ 2 + (-1) * (2 * c₁ * c₂' * s₁ * s₂' * u) + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + (2 * c₁ * c₂' * s₁ * s₂' * u)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
@@ -248,7 +248,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 47 行目: `multiply_by_minus_one` を 2 箇所へ右辺から左辺へ
     _ = (c₁ ^ 2 - s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * (c₁ ^ 2 - s₁ ^ 2) + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [← sub_eq_add_neg (c₁ ^ 2) (s₁ ^ 2)]
+        rw [← complex_sub_eq_add_neg (c₁ ^ 2) (s₁ ^ 2)]
                           -- 48 行目: `def_complex_difference` を 2 箇所へ右辺から左辺へ
     _ = 1 * c₂' ^ 2 + (-1) * s₂' ^ 2 + ((-1) * 1 + 1) * (s₂' ^ 2 * u ^ 2) := by
         rw [H1]
@@ -272,7 +272,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
         rw [neg_one_mul (s₂' ^ 2)]
                           -- 55 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = c₂' ^ 2 - s₂' ^ 2 := by
-        rw [← sub_eq_add_neg]
+        rw [← complex_sub_eq_add_neg]
                           -- 56 行目: `def_complex_difference` を右辺から左辺へ
     _ = 1 := H2
                           -- 57 行目: 上の `(c_2^*)^2 - (s_2^*)^2 = 1`（`IsingParam.c2star_sq_sub_s2star_sq_inclusion`）

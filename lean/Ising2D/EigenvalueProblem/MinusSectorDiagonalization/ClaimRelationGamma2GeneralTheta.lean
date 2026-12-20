@@ -61,7 +61,9 @@ private theorem conj_exp_I_mul_real_minus_general_theta (θ : ℝ) :
     star (Complex.exp (Complex.I * (θ : ℂ))) = Complex.exp (-(Complex.I * (θ : ℂ))) :=
   calc star (Complex.exp (Complex.I * (θ : ℂ)))
       = star (((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ)) := by
-        rw [mul_comm Complex.I, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, mul_comm _ Complex.I]
+        rw [complex_numbers_form_a_field_mul_comm Complex.I, Complex.exp_mul_I,
+          ← Complex.ofReal_cos, ← Complex.ofReal_sin,
+          complex_numbers_form_a_field_mul_comm _ Complex.I]
                                                                    -- 1 行目: `real_cos_sin_and_pi_used_without_proof` の Euler の公式
     _ = star ((Real.cos θ : ℝ) : ℂ) + star (Complex.I * ((Real.sin θ : ℝ) : ℂ)) := by
         rw [complex_conjugate_of_sum_two]         -- 2 行目: `complex_conjugate_of_sum` を `m = 2` で

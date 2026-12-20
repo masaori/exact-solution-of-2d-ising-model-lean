@@ -149,7 +149,7 @@ theorem nOp_sub_half_mul_Qproj (i : HatIdx M) (T : Finset (HatIdx M)) :
       (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
           = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
       _ = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
-  · rw [hjoint, epsC_of_notMem hi]
+  · simp only [hjoint, epsC_of_notMem hi]
     simp only [if_neg hi]
     calc
       (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
@@ -204,7 +204,7 @@ theorem Qproj_mul_nOp_sub_half (i : HatIdx M) (T : Finset (HatIdx M)) :
       (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
           = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
       _ = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
-  · rw [hjoint, epsC_of_notMem hi]
+  · simp only [hjoint, epsC_of_notMem hi]
     simp only [if_neg hi]
     calc
       (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
