@@ -191,6 +191,32 @@ try {
     declarations: declaration,
     external: "USES\tIsing2D.example\tMatrix.sum_apply\tReal,FiniteTypeParam\n",
   }, 0, "査定済み", { bypass: 0, unresolved: 0 });
+  const genericIndexDeclarations =
+    "DECL\tIsing2D.exp_converges\tIsing2D.Test\ttheorem\t1\t\n" +
+    "DECL\tIsing2D.genericCaller\tIsing2D.Test\ttheorem\t0\t\n" +
+    "DECL\tIsing2D.genericFiniteSum\tIsing2D.Test\ttheorem\t0\t\n" +
+    "USES\tIsing2D.exp_converges\tIsing2D.genericCaller\n" +
+    "USES\tIsing2D.genericCaller\tIsing2D.genericFiniteSum\n";
+  const genericIndexFlow =
+    "FLOW\tIsing2D.exp_converges\tIsing2D.genericCaller\tSAME\n" +
+    "INDEX_FLOW\tIsing2D.genericCaller\tIsing2D.genericFiniteSum\tPARAM,FiniteTypeParam\n";
+  runCase("matrix-sum-generic-finite-type-from-real-and-complex-roots", {
+    labels: ["finite_sum_of_matrices_entrywise"],
+    pairs: "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FiniteTypeParam\n",
+    declarations: genericIndexDeclarations,
+    lean: ["Ising2D.exp_converges"],
+    external: "USES\tIsing2D.genericFiniteSum\tMatrix.sum_apply\tUNRESOLVED_TYPE\n",
+    typeFlow: "ROOT\tIsing2D.exp_converges\tReal\n" +
+      "ROOT\tIsing2D.exp_converges\tComplex\n" + genericIndexFlow,
+  }, 1, "BYPASS.*finite_sum_of_matrices_entrywise", { bypass: 1, unresolved: 0 });
+  runCase("matrix-sum-generic-finite-type-without-specialized-root", {
+    labels: ["finite_sum_of_matrices_entrywise"],
+    pairs: "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FiniteTypeParam\n",
+    declarations: genericIndexDeclarations,
+    lean: ["Ising2D.exp_converges"],
+    external: "USES\tIsing2D.genericFiniteSum\tMatrix.sum_apply\tUNRESOLVED_TYPE\n",
+    typeFlow: genericIndexFlow,
+  }, 1, "UNRESOLVED.*Matrix\\.sum_apply", { bypass: 0, unresolved: 1 });
   const genericMatrix = "Ising2D.matrix_add_pow_of_mul_comm";
   const matrixDeclarations =
     "DECL\tIsing2D.realProof\tIsing2D.Test\ttheorem\t1\t\n" +

@@ -416,11 +416,57 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat))
   | .mdata _ b | .proj _ _ b => typedExternalUsesAux guards b sourceType finiteTypes allowType
   | _ => pure ()
 
-def typedExternalUses (guards : Std.HashMap Name (Option (Array Nat))) (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
+def typedExternalUses (guards : Std.HashMap Name (Option (Array Nat))) (e : Expr)
+    (sourceType : Option Nat := none) (finiteTypes : List Nat := []) : CoreM (Std.HashSet (Name × String)) := do
   let allowType := match e with
     | .lam _ t _ _ => t.isSort
     | _ => false
-  return (← (typedExternalUsesAux guards e none [] allowType).run ({}, {})).2.2
+  return (← (typedExternalUsesAux guards e sourceType finiteTypes allowType).run ({}, {})).2.2
+
+/-- 呼出しで有限型の仮定を持つ型引数。型引数だけから有限性を推測しない。 -/
+def finiteTypeArguments (declarationType : Expr) (arguments : Array Expr) : List Nat := Id.run do
+  let mut type := declarationType
+  let mut finiteTypes := []
+  for position in [0:arguments.size] do
+    match type with
+    | .forallE _ binderType body _ =>
+      if let .app (.const ``Fintype _) (.bvar index) := binderType then
+        if index < position then
+          let argument := arguments[position - index - 1]!
+          if argument.isBVar then finiteTypes := argument.bvarIdx! :: finiteTypes
+      type := body
+    | _ => break
+  return finiteTypes
+
+/-- `RCLike` の仮定を伴う型引数。具体型へ特殊化していなければ型変数として追う。 -/
+def sourceTypeArgument (declarationType : Expr) (arguments : Array Expr) : Option Nat := Id.run do
+  let mut type := declarationType
+  let mut candidates := []
+  for position in [0:arguments.size] do
+    match type with
+    | .forallE _ binderType body _ =>
+      if let .app (.const ``RCLike _) (.bvar index) := binderType then
+        if index < position then
+          let argument := arguments[position - index - 1]!
+          if argument.isBVar && !candidates.contains argument.bvarIdx! then
+            candidates := argument.bvarIdx! :: candidates
+      type := body
+    | _ => break
+  return if candidates.length == 1 then candidates.head? else none
+
+#eval show CoreM Unit from do
+  let finiteType := mkForall `α BinderInfo.implicit (mkSort .zero)
+    (mkForall `inst BinderInfo.instImplicit (mkApp (mkConst ``Fintype) (.bvar 0))
+      (mkConst ``True))
+  unless finiteTypeArguments finiteType #[.bvar 4, .bvar 3] == [4] &&
+      finiteTypeArguments finiteType #[.bvar 4] == [] do
+    throwError "有限型の呼出し引数の判定が不正"
+  let scalarType := mkForall `𝕂 BinderInfo.implicit (mkSort .zero)
+    (mkForall `inst BinderInfo.instImplicit (mkApp (mkConst ``RCLike) (.bvar 0))
+      (mkConst ``True))
+  unless sourceTypeArgument scalarType #[.bvar 5, .bvar 4] == some 5 &&
+      sourceTypeArgument scalarType #[.bvar 5] == none do
+    throwError "係数型の呼出し引数の判定が不正"
 
 #eval show CoreM Unit from do
   let guards : Std.HashMap Name (Option (Array Nat)) :=
@@ -762,9 +808,12 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
     let some ci := env.find? caller | continue
     let some value := ci.value? (allowOpaque := true) | continue
     for (child, application) in generatedCalls indexTargets value do
-      let some childValue := (env.find? child).bind (·.value? (allowOpaque := true)) | continue
+      let some childInfo := env.find? child | continue
+      let some childValue := childInfo.value? (allowOpaque := true) | continue
       let instantiated := (mkAppN childValue application.getAppArgs).headBeta
-      let tagged := (← typedExternalUses guards instantiated).toList.filter
+      let finiteTypes := finiteTypeArguments childInfo.type application.getAppArgs
+      let sourceType := sourceTypeArgument childInfo.type application.getAppArgs
+      let tagged := (← typedExternalUses guards instantiated sourceType finiteTypes).toList.filter
         (fun p => p.1 == ``Matrix.sum_apply)
       if tagged.isEmpty then
         indexTypeFlow := indexTypeFlow.insert (caller, child, "UNRESOLVED_TYPE")

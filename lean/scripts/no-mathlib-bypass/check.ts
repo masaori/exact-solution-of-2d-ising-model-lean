@@ -126,7 +126,7 @@ for (const line of readFileSync(typeFlowPath, "utf8").split("\n")) {
   if (cols.length === 4 && cols[0] === "INDEX_FLOW") {
     if (!edges.has(`${cols[1]}\t${cols[2]}`) ||
         !/^(Real|Complex),(FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)$/.test(cols[3]) &&
-        cols[3] !== "UNRESOLVED_TYPE") {
+        !["PARAM,FiniteTypeParam", "UNRESOLVED_TYPE"].includes(cols[3])) {
       throw new Error(`添字型特殊化の書き出しが不正: ${line}`);
     }
     const flows = indexFlows.get(cols[2]) ?? [];
@@ -307,12 +307,18 @@ for (const line of unresolved) {
 const resolvedIndexUses = new Set<string>();
 function reportIndexFlows(direct: string, lemma: string): void {
   for (const [source, tag] of indexFlows.get(direct) ?? []) {
-    const path = pathToConcrete(source);
-    if (!path) continue;
-    const labels = labelsByLemma.get(lemma)?.get(tag);
-    if (!labels) continue;
-    bypassDirect.add(`${direct}\t${lemma}\t${tag}`);
-    for (const label of labels) violations.add(`${label}\t${lemma}\t${direct}\t${tag}\t${[...path, direct].join(" → ")}`);
+    const types = tag === "PARAM,FiniteTypeParam"
+      ? (["Real,FiniteTypeParam", "Complex,FiniteTypeParam"] as const) : [tag];
+    for (const type of types) {
+      const path = tag === "PARAM,FiniteTypeParam"
+        ? pathToConcreteSpecialization(source, type.startsWith("Real") ? "Real" : "Complex")
+        : pathToConcrete(source);
+      if (!path) continue;
+      const labels = labelsByLemma.get(lemma)?.get(type);
+      if (!labels) continue;
+      bypassDirect.add(`${direct}\t${lemma}\t${type}`);
+      for (const label of labels) violations.add(`${label}\t${lemma}\t${direct}\t${type}\t${[...path, direct].join(" → ")}`);
+    }
   }
 }
 for (const direct of directByLemma.get("Matrix.sum_apply")?.get("Complex,FiniteTypeParam") ?? []) {
@@ -332,7 +338,10 @@ for (const line of unresolved) {
   reportIndexFlows(direct, lemma);
   if (textConcrete.has(direct) || !reachableParents.length ||
       reachableParents.some((parent) => !flows.some(([source]) => source === parent)) ||
-      flows.some(([source, tag]) => pathToConcrete(source) && tag === "UNRESOLVED_TYPE")) continue;
+      flows.some(([source, tag]) => pathToConcrete(source) &&
+        (tag === "UNRESOLVED_TYPE" || tag === "PARAM,FiniteTypeParam" &&
+          !pathToConcreteSpecialization(source, "Real") &&
+          !pathToConcreteSpecialization(source, "Complex")))) continue;
   resolvedIndexUses.add(line);
 }
 for (const line of [...violations].sort()) console.error(`BYPASS\t${line}`);
