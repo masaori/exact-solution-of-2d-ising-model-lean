@@ -65,7 +65,7 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
   -- 人手の準備: `π > 0`（人手 `pi_is_positive` には具体版の宣言が無いので mathlib の `Real.pi_pos` で受ける）、
   -- `c₀ ≥ 0.5887 > 0`（人手 `sine_bound_constant_numerical_bounds` には欄 `lean` が無いので、
   -- `c0_bounds` から得る `c0_pos` で受ける）
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hc0 : 0 < c0 := c0_pos
   set f2 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹ with hf2
   set f1 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹ with hf1
@@ -226,8 +226,8 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
               field_simp
               ring
       · -- `p = 0` のとき: `s = sin 0 = 0 = p` なので `D₂ = D₁`、`θ = 2p = 0`
-        -- （人手 `sine_zero`）
-        have hsp' : s = p := by rw [hs, ← hpz, Ising2D.sine_zero]
+        -- （本文が前提とする `sin 0 = 0`）
+        have hsp' : s = p := by rw [hs, ← hpz, Real.sin_zero]
         have hDe : D2 = D1 := by rw [hD2, hD1, hsp']
         have hθ0 : θ = 0 := by linarith [hp, hpz]
         rw [hDe, hθ0, sub_self, zero_div]

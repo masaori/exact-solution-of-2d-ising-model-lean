@@ -1,7 +1,7 @@
 /-
 # `cos v ≤ 1`（`v ∈ [-π/2, π/2]`）（**具体版**）
 
-正本: `structured-latex/content/020_critical_point.ts`（`critical_claim_cosine_at_most_one`、ラベル `cosine_at_most_one`）
+正本: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`（ラベル `cosine_at_most_one`）
 
 - 人手の `cos`（`def_cos`）の式 `cos v = √(1-(sin v)^2)` は `real_cos_eq_sqrt_one_sub_sin_sq`（`DefinitionCos.lean`）で、
   `definition_of_sqrt_r_positive` の `y ≥ 0`・`y^2 = x` は `real_sqrt_nonneg_and_sq` で読む。

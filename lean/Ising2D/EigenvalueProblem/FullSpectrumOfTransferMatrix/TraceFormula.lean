@@ -357,8 +357,11 @@ theorem eigenvalue_power_from_exponential (r n : ℕ) (c : ℝ)
           | zero => simp
           | succ k => exact (real_exp_of_finite_sum k (fun _ => g)).symm
     _ = c ^ n * Real.exp ((n : ℝ) * g) := by
-          rw [finite_sum_of_constant_real_number]
-          norm_cast
+          cases n with
+          | zero => simp
+          | succ k =>
+              rw [finite_sum_of_constant_real_number (k + 1) g (Nat.succ_pos k)]
+              norm_cast
     _ = c ^ n * Real.exp ((n : ℝ) * ∑ j, a j * (((e j).val : ℝ) - 1 / 2)) := rfl
     _ = c ^ n * Real.exp
           (∑ j, (n : ℝ) * (a j * (((e j).val : ℝ) - 1 / 2))) := by

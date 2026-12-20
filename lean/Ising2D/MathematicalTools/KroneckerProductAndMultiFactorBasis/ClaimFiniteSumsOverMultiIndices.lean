@@ -115,17 +115,16 @@ theorem finite_sum_over_multi_indices_of_nonnegative_reals_ge_term (a : Conf M �
 /-- 人手 `finite_sum_of_constant_real_number` を `𝓘_M`（Lean の `Conf M`）の上の和へ当てたもの: `Σ_{I∈𝓘_M} r = ι_{ℤ→ℝ}(n) r`。
 `n` は `ν^{-1}` の定義域 `{1,…,n}` の大きさ（`def_inverse_of_kronecker_numbering`。`n = 2^M` だが、主張の型に冪の記号を出さないため
 `exists_inverse_of_kronecker_numbering` と同じ条件で受け取る）。和を `{1,…,n}` の上の和へ開き、具体版 `finite_sum_of_constant_real_number`（`m → n`）を当てる。
-仮定 `1 ≤ n` は、使う側の本文が `m → d ∈ ℤ_{≥1}`（`d := 2_ℤ^{M_col}` と `power_of_two_in_integers_is_at_least_one`）で引くのに合わせて置いたもので、
-証明は使わない（本文の `finite_sum_of_constant_real_number` は `m ∈ ℤ_{≥0}` で成り立つ）。 -/
+仮定 `1 ≤ n` は、本文の `m → d ∈ ℤ_{≥1}`（`d := 2_ℤ^{M_col}` と `power_of_two_in_integers_is_at_least_one`）に対応する。 -/
 theorem finite_sum_over_multi_indices_of_constant_real_number (n : ℕ)
     (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
-    (σ : Fin n → Conf M) (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) (_hn1 : 1 ≤ n) (r : ℝ) :
+    (σ : Fin n → Conf M) (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) (hn1 : 1 ≤ n) (r : ℝ) :
     ∑ _I : Conf M, r = (((n : ℤ)) : ℝ) * r := by
   calc ∑ _I : Conf M, r
       = ∑ _k : Fin n, r :=
         finset_sum_conf_real_eq_finite_sum_over_multi_indices M n hord σ hσ (fun _ => r)
                                                                             -- `def_finite_sum_of_real_numbers_over_multi_indices`
-    _ = (((n : ℤ)) : ℝ) * r := finite_sum_of_constant_real_number n r       -- `finite_sum_of_constant_real_number`（`m → n`）
+    _ = (((n : ℤ)) : ℝ) * r := finite_sum_of_constant_real_number n r hn1   -- `finite_sum_of_constant_real_number`（`m → n`）
 
 /-- 人手 `finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing` を `𝓘_M`（Lean の `Conf M`）の上の和へ当てたもの:
 `π : 𝓘_M → 𝓘_M` が全単射なら `Σ_{I∈𝓘_M} a(π(I)) = Σ_{I∈𝓘_M} a(I)`（全単射は、単射 `hπinj` と全射 `hπsurj` を等号と存在で書いた二つの仮定で受け取る）。

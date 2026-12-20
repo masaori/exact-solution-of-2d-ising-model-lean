@@ -3011,8 +3011,8 @@ F(0)
         math(String.raw`G(\theta) := \dfrac{\theta}{\delta^2\,r(\theta)}`),
         ". Since ",
         math(String.raw`w(\theta) \geq \delta^2 > 0`),
-        ", for the same reason as in ",
-        ref("def_three_halves_power"),
+        ", by ",
+        ref("sqrt_of_positive_real_is_positive"),
         ", ",
         math(String.raw`r(\theta) > 0`),
         ", and ",
@@ -3094,17 +3094,24 @@ G'(\theta)
         math(String.raw`0 < a\pi\,r(\pi)`),
         "; since in ",
         math(String.raw`\mathbb{R}`),
-        " the reciprocal of a positive number is positive (again because it is an ordered field), ",
+        " the reciprocal of a positive number is positive (",
+        ref("real_inverse_of_positive_is_positive"),
+        "), ",
         math(String.raw`0 < \tfrac{1}{a\pi\,r(\pi)}`),
         ", and its product with ",
         math(String.raw`0 < 2`),
+        " (",
+        ref("real_zero_less_than_two"),
+        ")",
         " gives ",
         math(String.raw`0 < \tfrac{2}{a\pi\,r(\pi)}`),
         ". From the assumption ",
         math(String.raw`0 < \delta`),
         ", for the same reason, ",
         math(String.raw`0 < \delta^2`),
-        "; taking reciprocals, ",
+        "; taking reciprocals by ",
+        ref("real_inverse_of_positive_is_positive"),
+        ", ",
         math(String.raw`0 < \tfrac{1}{\delta^2}`),
         ", and its product with ",
         math(String.raw`0 < \pi`),
@@ -3116,7 +3123,8 @@ G'(\theta)
       ]),
       displayMath(String.raw`\begin{aligned}
 r(\pi)^2
-&= r(\pi)\cdot r(\pi)\\
+&= r(\pi)\cdot r(\pi)
+&&(\because\ \blkref{square_of_real_number_is_product})\\
 &\leq \frac{a\pi}{2}\cdot r(\pi)
 &&(\because\ \text{the assumption with both sides multiplied by}\ r(\pi) > 0\ \text{})\\
 &\leq \frac{a\pi}{2}\cdot\frac{a\pi}{2}

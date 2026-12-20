@@ -2952,8 +2952,8 @@ F(0)
         " と置く。",
         math(String.raw`w(\theta) \geq \delta^2 > 0`),
         " なので、",
-        ref("def_three_halves_power"),
-        " と同じ理由で ",
+        ref("sqrt_of_positive_real_is_positive"),
+        " により ",
         math(String.raw`r(\theta) > 0`),
         " であり、",
         math(String.raw`r(\theta)^2 = w(\theta)`),
@@ -3034,17 +3034,24 @@ G'(\theta)
         math(String.raw`0 < a\pi\,r(\pi)`),
         "、",
         math(String.raw`\mathbb{R}`),
-        " で正の数の逆数は正（同じく順序体）なので ",
+        " で正の数の逆数は正（",
+        ref("real_inverse_of_positive_is_positive"),
+        "）なので ",
         math(String.raw`0 < \tfrac{1}{a\pi\,r(\pi)}`),
         "、これと ",
         math(String.raw`0 < 2`),
+        "（",
+        ref("real_zero_less_than_two"),
+        "）",
         " の積で ",
         math(String.raw`0 < \tfrac{2}{a\pi\,r(\pi)}`),
         " である。仮定の ",
         math(String.raw`0 < \delta`),
         " から同じ理由で ",
         math(String.raw`0 < \delta^2`),
-        "、逆数をとって ",
+        "、",
+        ref("real_inverse_of_positive_is_positive"),
+        " により逆数をとって ",
         math(String.raw`0 < \tfrac{1}{\delta^2}`),
         "、これと ",
         math(String.raw`0 < \pi`),
@@ -3056,7 +3063,8 @@ G'(\theta)
       ]),
       displayMath(String.raw`\begin{aligned}
 r(\pi)^2
-&= r(\pi)\cdot r(\pi)\\
+&= r(\pi)\cdot r(\pi)
+&&(\because\ \blkref{square_of_real_number_is_product})\\
 &\leq \frac{a\pi}{2}\cdot r(\pi)
 &&(\because\ \text{仮定の両辺に}\ r(\pi) > 0\ \text{を掛ける})\\
 &\leq \frac{a\pi}{2}\cdot\frac{a\pi}{2}

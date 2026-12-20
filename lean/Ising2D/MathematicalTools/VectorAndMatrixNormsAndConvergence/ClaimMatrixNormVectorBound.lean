@@ -60,7 +60,7 @@ private theorem scalar_sum_zero_from_real_or_complex (j₀ : n) : (∑ _k : n, (
     calc (∑ _k : n, (0 : ℝ))
         = ∑ _k : Fin (m + 1), (0 : ℝ) := by
           exact (Equiv.sum_comp e.symm (fun _ : n => (0 : ℝ))).symm
-      _ = ((((m + 1 : ℕ) : ℤ) : ℝ)) * 0 := finite_sum_of_constant_real_number (m + 1) 0
+      _ = ((((m + 1 : ℕ) : ℤ) : ℝ)) * 0 := finite_sum_of_constant_real_number (m + 1) 0 (Nat.succ_pos m)
       _ = 0 := real_times_zero_is_zero _
   · let f := RCLike.complexRingEquiv hC
     apply f.injective
