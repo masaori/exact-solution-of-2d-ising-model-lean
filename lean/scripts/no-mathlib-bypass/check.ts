@@ -8,7 +8,7 @@ if (!pairsPath || !noEquivalentPath || !declarationsPath || !usesPath || !conten
 }
 
 const pairs = new Set<string>();
-const guardPattern = /^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex))*$/;
+const guardPattern = /^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex))*$/;
 function validGuard(guard: string): boolean {
   if (guard === "-") return true;
   if (!guardPattern.test(guard)) return false;
