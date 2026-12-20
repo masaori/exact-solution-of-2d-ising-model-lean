@@ -26,11 +26,44 @@
 別の特殊化である（重みの取り方が違うだけ）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
+import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSumFromNecSuf
 import Ising2D.NecSuf.AntiperiodicFourier
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfNaturalNumberMultipleIsPower
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+/-- 位相因子の加法を積へ移す、必要十分版への橋。 -/
+theorem expPhase_add (M : ℕ) (k l : ℤ) :
+    expPhase M (k + l) = expPhase M k * expPhase M l := by
+  rw [expPhase, expPhase, expPhase, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+/-- 位相因子の自然数倍を指数の冪へ移す、必要十分版への橋。 -/
+theorem expPhase_natCast_mul (M : ℕ) (n : ℕ) (k : ℤ) :
+    expPhase M ((n : ℤ) * k) = expPhase M k ^ n := by
+  unfold expPhase
+  have harg : -(2 * (Real.pi : ℂ) * Complex.I * (((n : ℤ) * k : ℤ) : ℂ)) / (M : ℂ) =
+      (((((n : ℤ) : ℝ) : ℂ)) * (-(2 * (Real.pi : ℂ) * Complex.I * (k : ℂ)) / (M : ℂ))) := by
+    push_cast
+    ring
+  rw [harg]
+  exact complex_exp_of_natural_number_multiple_is_power n _
+
+/-- 位相因子が一に等しい添字を、原始単位根を通して判定する。 -/
+theorem expPhase_eq_one_iff {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
+    expPhase M k = 1 ↔ (M : ℤ) ∣ k := by
+  rw [expPhase_eq_zpow, (Complex.isPrimitiveRoot_exp M hM).zpow_eq_one_iff_dvd, dvd_neg]
+
+/-- 位相因子を整数べきへ移す、必要十分版への橋。 -/
+theorem expPhase_zpow (N : ℕ) (l a : ℤ) : expPhase N (l * a) = (expPhase N a) ^ l := by
+  rw [expPhase, expPhase, ← Complex.exp_int_mul]
+  congr 1
+  push_cast
+  ring
 
 /-! ## 橋渡し: `expPhase N 1` は 1 の原始 `N` 乗根 -/
 

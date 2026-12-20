@@ -1203,7 +1203,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.ZY_coeffs_eq_zero` | `(Z_1,…,Z_M,Y_1,…,Y_M)` の複素係数和が零なら各係数が零 | `004/001`（**形式化時点の原文は TODO**） |
 | `Ising2D.ZY_linearIndependent_of_necSuf` | 上の主張を線型独立性の型で、必要十分版の特殊化として得た版（導出ファイル） | 同上 |
 | `Ising2D.expPhase` | 位相因子 `exp(-√-1·2πk/M)`（`k : ℤ`） | `<def_integer_momentum_hatZ>` / `<def_integer_momentum_hatY>` |
-| `Ising2D.expPhase_eq_one_iff` | `exp(-√-1·2πk/M) = 1 ⟺ M ∣ k` | 反周期指数和の具体版 |
+| `Ising2D.expPhase_eq_one_iff` | `exp(-√-1·2πk/M) = 1 ⟺ M ∣ k` | 反周期指数和を必要十分版から導くための橋（`ClaimAntiperiodicExpSumFromNecSuf.lean`）。参照用経路は `route_expPhase_eq_one_iff` を使う |
 | `Ising2D.expPhasePositive_sum` | `∑_{j=1}^M exp(+√-1·2πjk/M) = M δ^M_{k,0}` | `<exp_sum>` |
 | `Ising2D.expPhase_sum` | `∑_{j=1}^M exp(-√-1·2πjk/M) = M δ^M_{k,0}` | `<exp_sum>` からの帰結 |
 | `Ising2D.deltaMod` | `δ^M_{(μ,ν)}` の整数添字版 | `parts/004/007_definition_…` |
