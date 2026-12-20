@@ -73,9 +73,7 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNo
 /-- 人手 `exp_converges` Step 1: `B ∈ Mat(n,K)` の成分の絶対値はノルム以下 `|b_{ij}| ≤ ‖B‖`。 -/
 theorem exp_converges_entry_norm_le (B : Matrix n n 𝕂) (i j : n) : ‖B i j‖ ≤ ‖B‖ := by
   have hdef : ‖B‖ ^ 2 = ∑ k, ∑ l, ‖B k l‖ ^ 2 := by
-    rw [Matrix.frobenius_norm_def, ← Real.sqrt_eq_rpow]
-    simp only [Real.rpow_two]
-    exact Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    exact matrix_norm_sq_eq_sum_sq B
   have hsq : ‖B i j‖ ^ 2 ≤ ‖B‖ ^ 2 :=
     calc ‖B i j‖ ^ 2
         ≤ ∑ l, ‖B i l‖ ^ 2 :=
@@ -250,13 +248,16 @@ private theorem exp_converges_linear_map_bound_of_expansion
   set u : n × n → ℝ := fun p => ‖Y p.1 p.2‖
   set w : n × n → ℝ := fun p => ‖Φ (Matrix.single p.1 p.2 (1 : 𝕂))‖
   have hYsq : ∑ p : n × n, u p ^ 2 = ‖Y‖ ^ 2 := by
-    rw [Fintype.sum_prod_type, Matrix.frobenius_norm_def, ← Real.sqrt_eq_rpow]
-    simp only [Real.rpow_two, u]
-    exact (Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).symm
+    rw [Fintype.sum_prod_type]
+    change (∑ k, ∑ l, ‖Y k l‖ ^ 2) = ‖Y‖ ^ 2
+    exact (matrix_norm_sq_eq_sum_sq Y).symm
   have hcsq : ∑ p : n × n, w p ^ 2 = expConvergesConstant Φ ^ 2 := by
     rw [Fintype.sum_prod_type, expConvergesConstant]
-    exact (Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).symm
-  have hc0 : 0 ≤ expConvergesConstant Φ := Real.sqrt_nonneg _
+    exact (real_sqrt_nonneg_and_sq _
+      (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).2.symm
+  have hc0 : 0 ≤ expConvergesConstant Φ :=
+    (real_sqrt_nonneg_and_sq _
+      (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).1
   -- Cauchy--Schwarz の鎖
   have hCS : (∑ p : n × n, u p * w p) ^ 2 ≤ (expConvergesConstant Φ * ‖Y‖) ^ 2 :=
     calc (∑ p : n × n, u p * w p) ^ 2
@@ -313,7 +314,9 @@ theorem exp_converges_linear_map_iterate (Φ : Matrix n n 𝕂 → Matrix n n �
         _ ≤ expConvergesConstant Φ * ‖Φ^[m] Y‖ :=
             exp_converges_linear_map_bound Φ hadd hsmul _  -- Step 5 を `Y = Φ^m(Y)` に適用する
         _ ≤ expConvergesConstant Φ * (expConvergesConstant Φ ^ m * ‖Y‖) :=
-            mul_le_mul_of_nonneg_left (ihnorm Y) (Real.sqrt_nonneg _)  -- 帰納法の仮定と `c_Φ ≥ 0`
+            mul_le_mul_of_nonneg_left (ihnorm Y)
+              ((real_sqrt_nonneg_and_sq _
+                (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).1)
         _ = expConvergesConstant Φ ^ (m + 1) * ‖Y‖ := by ring  -- 非負実数の冪の指数法則
 
 /-- 人手 `exp_converges` Step 7 の (2c): 部分和 `T_N(Y)` は `T(Y)` へ収束する。 -/
@@ -321,7 +324,9 @@ theorem exp_converges_linear_map_series_tendsto (Φ : Matrix n n 𝕂 → Matrix
     (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y : Matrix n n 𝕂) :
     Tendsto (linMapExpPartialSum Φ Y) atTop (𝓝 (linMapExpSum Φ Y)) := by
   set c := expConvergesConstant Φ
-  have hc0 : 0 ≤ c := Real.sqrt_nonneg _
+  have hc0 : 0 ≤ c :=
+    (real_sqrt_nonneg_and_sq _
+      (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).1
   have hpart : ∀ N, ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖
       ≤ ‖Y‖ * realExpSeriesSum c := fun N =>
     calc ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖
