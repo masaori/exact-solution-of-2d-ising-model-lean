@@ -361,6 +361,7 @@ t
     kind: "definition",
     title: { tex: String.raw`Z, Y\text{: subsets containing them and closed under sums, scalar multiples, and products}` },
     labels: ["def_closed_subset_containing_Z_Y"],
+    lean: ["Ising2D.ZYClosed", "Ising2D.ZYSet"],
     statement: [
       paragraph([
         "For ",
@@ -423,6 +424,7 @@ t
     kind: "definition",
     title: { tex: String.raw`Z, Y\text{: the smallest closed subset containing them, }\mathcal{A}` },
     labels: ["def_algebra_generated_by_Z_Y"],
+    lean: ["Ising2D.ZYGenerated", "Ising2D.ZYGenerated_closed"],
     statement: [
       paragraph([
         "\"Closed\" is meant in the sense of ",

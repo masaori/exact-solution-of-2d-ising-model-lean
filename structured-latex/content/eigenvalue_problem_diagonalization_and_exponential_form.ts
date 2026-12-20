@@ -359,6 +359,7 @@ t
     kind: "definition",
     title: { tex: String.raw`Z, Y\text{ を含み和・スカラー倍・積で閉じている部分集合}` },
     labels: ["def_closed_subset_containing_Z_Y"],
+    lean: ["Ising2D.ZYClosed", "Ising2D.ZYSet"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -419,6 +420,7 @@ t
     kind: "definition",
     title: { tex: String.raw`Z, Y\text{ を含み閉じている部分集合のうち最小のもの }\mathcal{A}` },
     labels: ["def_algebra_generated_by_Z_Y"],
+    lean: ["Ising2D.ZYGenerated", "Ising2D.ZYGenerated_closed"],
     statement: [
       paragraph([
         "「閉じている」は ",
