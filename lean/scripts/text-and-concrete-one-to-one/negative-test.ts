@@ -40,6 +40,82 @@ try {
     // 演算律の章の名前のファイルの主張 law を、o は本文で引くのに具体版が使わず、p は具体版が使うのに本文が引かない（どちらも比べる）。
     { id: "o", kind: "claim", labels: ["block_o_label"], proof: [{ type: "ref", target: "block_law_label" }], lean: ["Ising2D.oMain"] },
     { id: "p", kind: "claim", labels: ["block_p_label"], statement: [], lean: ["Ising2D.pMain"] },
+    // 記号の出どころは、本文の主張と Lean の型に同じ記号がある場合だけ満たす。
+    { id: "origin", kind: "theorem", labels: ["symbol_origin_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は本文では定義せずに用いる。" },
+      ] }],
+      symbolOrigins: [{ tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.originMain"] },
+    { id: "unrelated", kind: "theorem", labels: ["unrelated_label"], statement: [{ type: "math", tex: "\\pi" }],
+      symbolOrigins: [{ tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.unrelatedMain"] },
+    { id: "wrong", kind: "theorem", labels: ["wrong_origin_label"], statement: [{ type: "paragraph", children: [
+      { type: "math", tex: "x" }, { type: "text", value: " は本文では定義せずに用いる。" },
+      { type: "math", tex: "\\pi" },
+    ] }], symbolOrigins: [{ tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.wrongMain"] },
+    { id: "previous", kind: "theorem", labels: ["previous_sentence_label"], statement: [{ type: "paragraph", children: [
+      { type: "math", tex: "\\pi" }, { type: "text", value: " の性質を使う。" },
+      { type: "math", tex: "x" }, { type: "text", value: " は本文では定義せずに用いる。" },
+    ] }], symbolOrigins: [{ tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.previousMain"] },
+    { id: "q", kind: "claim", labels: ["block_q_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は " }, { type: "ref", target: "symbol_origin_label" },
+      ] }],
+      symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.qMain"] },
+    // 証明での引用には型の記号を代用できない。
+    { id: "r", kind: "claim", labels: ["block_r_label"],
+      proof: [{ type: "ref", target: "symbol_origin_label" }], statement: [{ type: "math", tex: "\\pi" }],
+      symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.rMain"] },
+    // 本文の主張に記号が無い場合、型に現れても出どころにはならない。
+    { id: "s", kind: "claim", labels: ["block_s_label"],
+      statement: [{ type: "ref", target: "symbol_origin_label" }],
+      symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.sMain"] },
+    // 型が違う記号を持つ場合と、TeX の別の制御綴りの場合も出どころにはならない。
+    { id: "t", kind: "claim", labels: ["block_t_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は " }, { type: "ref", target: "symbol_origin_label" },
+      ] }],
+      symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.tMain"] },
+    { id: "u", kind: "claim", labels: ["block_u_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pizz" }, { type: "text", value: " は " }, { type: "ref", target: "symbol_origin_label" },
+      ] }],
+      symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.uMain"] },
+    // 引用元が宣言していない対応は使えない。
+    { id: "v", kind: "claim", labels: ["block_v_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は " }, { type: "ref", target: "symbol_origin_label" },
+      ] }],
+      symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.sin" }], lean: ["Ising2D.vMain"] },
+    // 補助宣言の型だけに記号があっても、主宣言の結論の対応にはならない。
+    { id: "w", kind: "claim", labels: ["block_w_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は " }, { type: "ref", target: "symbol_origin_label" },
+      ] }],
+      symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }],
+      lean: ["Ising2D.wMain", "Ising2D.wAux"] },
+    { id: "x", kind: "claim", labels: ["block_x_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi" }, { type: "text", value: " は " }, { type: "ref", target: "symbol_origin_label" },
+      ] }],
+      symbolUses: [
+        { from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" },
+        { from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" },
+      ], lean: ["Ising2D.xMain"] },
+    { id: "y", kind: "claim", labels: ["block_y_label"],
+      statement: [
+        { type: "paragraph", children: [{ type: "math", tex: "P(\\pi)" }, { type: "text", value: " を使う。" }] },
+        { type: "paragraph", children: [{ type: "text", value: "余弦の値は " }, { type: "ref", target: "symbol_origin_label" }] },
+      ], symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.yMain"] },
+    { id: "z", kind: "claim", labels: ["block_z_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "P(\\pi)" }, { type: "text", value: " を使う。余弦の値は " },
+        { type: "ref", target: "symbol_origin_label" },
+      ] }], symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.zMain"] },
+    { id: "aa", kind: "claim", labels: ["block_aa_label"],
+      statement: [{ type: "paragraph", children: [
+        { type: "math", tex: "\\pi^2" }, { type: "text", value: " は " },
+        { type: "ref", target: "symbol_origin_label" },
+      ] }], symbolUses: [{ from: "symbol_origin_label", tex: "\\pi", lean: "Real.pi" }], lean: ["Ising2D.aaMain"] },
   ];
   writeFileSync(join(content, "blocks.ts"), `export default ${JSON.stringify(blocks)};\n`);
   const lawBlocks = [{ id: "law", kind: "claim", labels: ["block_law_label"], statement: [], lean: ["Ising2D.lawMain"] }];
@@ -69,6 +145,37 @@ try {
     ["DECL", "Ising2D.oMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.pMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.lawMain", "Ising2D.M", "theorem", "1", ""],
+    ["TYPE", "Ising2D.qMain", "Real.pi"],
+    ["TYPE", "Ising2D.originMain", "Real.pi"],
+    ["TYPE", "Ising2D.unrelatedMain", "Real.pi"],
+    ["TYPE", "Ising2D.wrongMain", "Real.pi"],
+    ["TYPE", "Ising2D.previousMain", "Real.pi"],
+    ["TYPE", "Ising2D.rMain", "Real.pi"],
+    ["TYPE", "Ising2D.sMain", "Real.pi"],
+    ["TYPE", "Ising2D.tMain", "Real.sin"],
+    ["TYPE", "Ising2D.uMain", "Real.pi"],
+    ["TYPE", "Ising2D.vMain", "Real.sin"],
+    ["TYPE", "Ising2D.wAux", "Real.pi"],
+    ["TYPE", "Ising2D.xMain", "Real.pi"],
+    ["TYPE", "Ising2D.yMain", "Real.pi"],
+    ["TYPE", "Ising2D.zMain", "Real.pi"],
+    ["TYPE", "Ising2D.aaMain", "Real.pi"],
+    ["DECL", "Ising2D.originMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.unrelatedMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.wrongMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.previousMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.qMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.rMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.sMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.tMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.uMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.vMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.wMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.wAux", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.xMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.yMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.zMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.aaMain", "Ising2D.M", "theorem", "1", ""],
     ["USES", "Ising2D.pMain", "Ising2D.lawMain"],
     ["USES", "Ising2D.kMain", "Ising2D.kHelperDef"],
     ["USES", "Ising2D.kHelperDef", "Ising2D.lMain"],
@@ -104,11 +211,34 @@ try {
     // 演算律の章の主張も比べる。
     "CITED_ONLY_IN_TEXT\tblock_o_label\tblock_law_label",
     "USED_ONLY_IN_LEAN\tblock_p_label\tblock_law_label",
+    "CITED_ONLY_IN_TEXT\tblock_r_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_s_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_t_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_u_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_v_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_w_label\tsymbol_origin_label",
+    "SYMBOL_ORIGIN_INVALID\tunrelated_label\t\\pi\tReal.pi",
+    "SYMBOL_ORIGIN_INVALID\twrong_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_ORIGIN_INVALID\tprevious_sentence_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_r_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_s_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_t_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_u_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_v_label\tsymbol_origin_label\t\\pi\tReal.sin",
+    "SYMBOL_USE_INVALID\tblock_w_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_x_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "CITED_ONLY_IN_TEXT\tblock_y_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_z_label\tsymbol_origin_label",
+    "CITED_ONLY_IN_TEXT\tblock_aa_label\tsymbol_origin_label",
+    "SYMBOL_USE_INVALID\tblock_y_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_z_label\tsymbol_origin_label\t\\pi\tReal.pi",
+    "SYMBOL_USE_INVALID\tblock_aa_label\tsymbol_origin_label\t\\pi\tReal.pi",
   ];
   // 同じ補題を経た g は使ったと数え、必要十分版を経た h は数えない。
   const unexpected = [
     "CITED_ONLY_IN_TEXT\tblock_f_label\tblock_g_label",
     "USED_ONLY_IN_LEAN\tblock_f_label\tblock_h_label",
+    "CITED_ONLY_IN_TEXT\tblock_q_label\tsymbol_origin_label",
   ];
   const lines = new Set(out.split("\n"));
   const missing = expected.filter((e) => !lines.has(e));

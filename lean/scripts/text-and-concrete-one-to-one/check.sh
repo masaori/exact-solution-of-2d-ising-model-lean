@@ -62,9 +62,9 @@ echo "Ising2D: 本文が引くのに具体版が使わない組: $(grep -c $'^CI
 echo "Ising2D: 具体版が使うのに本文が引かない組: $(grep -c $'^USED_ONLY_IN_LEAN\t' "$tmp/now.txt" || true)"
 
 status=0
-if grep -q '^LEAN_FIELD_' "$tmp/ledger.txt"; then
-  echo "NG: 台帳に欄 lean の誤りの行がある（この行は台帳に載せられない。欄を直して台帳から消す）:" >&2
-  grep '^LEAN_FIELD_' "$tmp/ledger.txt" >&2
+if grep -qE '^(LEAN_FIELD_|SYMBOL_)' "$tmp/ledger.txt"; then
+  echo "NG: 台帳に対応欄か記号対応の誤りの行がある（この行は台帳に載せられない）:" >&2
+  grep -E '^(LEAN_FIELD_|SYMBOL_)' "$tmp/ledger.txt" >&2
   status=1
 fi
 if [ -n "$new" ]; then

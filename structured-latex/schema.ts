@@ -60,6 +60,10 @@ export type Conversion = {
  */
 export type ConversionMeta = {
   conversion?: Conversion;
+  /** 本文で定義せずに用いる記号と、その Lean での具体的な定数。 */
+  symbolOrigins?: readonly { tex: string; lean: string }[];
+  /** 主張中で引用した記号の出どころと、型に使う Lean の定数。 */
+  symbolUses?: readonly { from: Label; tex: string; lean: string }[];
   /**
    * このブロックに対応する Lean の具体版の宣言の完全な名前（例 `Ising2D.sigmaZ_eq_diagonal`）。
    * 主の宣言を先頭に置き、Step ごとの宣言や特殊化した宣言を続ける。具体版の宣言が無いブロックには書かない。
@@ -83,10 +87,12 @@ export const { defineBlocks, defineNotes, ref } = createStructuredTextSchema<
 export const runtimeSchema = createRuntimeSchema<
   Label,
   ConversionMeta,
-  { conversion: z.ZodTypeAny; lean: z.ZodTypeAny }
+  { conversion: z.ZodTypeAny; lean: z.ZodTypeAny; symbolOrigins: z.ZodTypeAny; symbolUses: z.ZodTypeAny }
 >({
   blockMeta: {
     lean: z.array(z.string().regex(/^Ising2D\.[^\s]+$/)).min(1).optional(),
+    symbolOrigins: z.array(z.object({ tex: z.string().min(1), lean: z.string().min(1) }).strict()).min(1).optional(),
+    symbolUses: z.array(z.object({ from: z.string().min(1), tex: z.string().min(1), lean: z.string().min(1) }).strict()).min(1).optional(),
     conversion: z
       .object({
         status: z.enum(["converted", "added"]),

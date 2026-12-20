@@ -13,6 +13,8 @@
   自動生成の補助（`._proof_1`・`.match_1` など）の本体が使うものも、それを生んだ宣言が使うものに数える。
   存在から一つを選ぶ `Classical.choose`・`Exists.choose`（と `choose_spec`）の述語の引数は数えない（`bodyConstants`）。
   使わない束縛の値（`have _h := 補題; …` の `補題`）も数えない（`bodyConstants`）。
+- `TYPE  <宣言>  <型に現れる定数>`
+  主張で引く記号の出どころを確かめるため、宣言の型に現れる定数を本体とは別に書き出す。
 -/
 import Ising2D
 open Lean
@@ -114,6 +116,12 @@ partial def bodyConstantsAux (e : Expr) : StateM (Std.HashSet Expr × Std.HashSe
 def bodyConstants (e : Expr) : Array Name :=
   ((bodyConstantsAux e).run ({}, {})).2.2.toArray
 
+/-- 定理の仮定と束縛変数を除いた結論。記号の使用は結論だけで確かめる。 -/
+partial def conclusion (e : Expr) : Expr :=
+  match e with
+  | .forallE _ _ body _ => conclusion body
+  | _ => e
+
 def hasComponent (n : Name) (c : String) : Bool :=
   n.components.any fun x => x.toString == c
 
@@ -179,5 +187,8 @@ def leadingBold (doc : String) : String :=
     let doc ← findDocString? env r
     let bold := leadingBold (doc.getD "")
     out.putStrLn s!"DECL\t{u}\t{m}\t{kind}\t{if concrete then 1 else 0}\t{bold}"
+    let some info := env.find? r | continue
+    for d in bodyConstants (conclusion info.type) do
+      out.putStrLn s!"TYPE\t{u}\t{userName d}"
     for d in (uses.getD r {}).toList do
       out.putStrLn s!"USES\t{u}\t{userName d}"

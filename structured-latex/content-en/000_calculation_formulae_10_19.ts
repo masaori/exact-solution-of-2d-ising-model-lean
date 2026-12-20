@@ -31,6 +31,11 @@ export default defineBlocks([
     kind: "theorem",
     title: { text: "Properties of the real cosine, sine and pi brought in without proof" },
     labels: ["real_cos_sin_and_pi_used_without_proof"],
+    symbolOrigins: [
+      { tex: String.raw`\cos`, lean: "Real.cos" },
+      { tex: String.raw`\sin`, lean: "Real.sin" },
+      { tex: String.raw`\pi`, lean: "Real.pi" },
+    ],
     lean: [
       "Ising2D.imported_real_euler",
       "Ising2D.imported_real_cos_neg",
