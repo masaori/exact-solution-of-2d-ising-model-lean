@@ -118,6 +118,27 @@ try {
     external: "USES\tIsing2D.helper\tMatrix.sum_apply\tComplex,FiniteTypeParam\n",
     typeFlow: "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tComplex,BinaryWordIndex\n",
   }, 1, "BYPASS.*sum_over_binary_words_entrywise", { bypass: 3, unresolved: 0 });
+  runCase("matrix-sum-finite-helper-with-unknown-index-call", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: indexDeclarations,
+    external: "USES\tIsing2D.helper\tMatrix.sum_apply\tComplex,FiniteTypeParam\n",
+    typeFlow: "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tUNRESOLVED_TYPE\n",
+  }, 1, "UNRESOLVED.*Matrix\\.sum_apply", { bypass: 1, unresolved: 1 });
+  runCase("matrix-sum-finite-helper-with-missing-index-flow", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: indexDeclarations,
+    external: "USES\tIsing2D.helper\tMatrix.sum_apply\tComplex,FiniteTypeParam\n",
+  }, 1, "UNRESOLVED.*Matrix\\.sum_apply", { bypass: 1, unresolved: 1 });
+  runCase("matrix-sum-finite-helper-with-binary-and-unknown-calls", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: indexDeclarations,
+    external: "USES\tIsing2D.helper\tMatrix.sum_apply\tComplex,FiniteTypeParam\n",
+    typeFlow: "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tComplex,BinaryWordIndex\n" +
+      "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tUNRESOLVED_TYPE\n",
+  }, 1, "UNRESOLVED.*Matrix\\.sum_apply", { bypass: 3, unresolved: 1 });
   runCase("matrix-sum-finite-type-parameter", {
     labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
     pairs: indexPairs,
