@@ -180,10 +180,10 @@ theorem gamma2_neg_for_relation :
         rw [I_mul_real_neg_eq_neg_I_mul]          -- 2 行目: `i_times_negated_real_is_negation_of_i_times`
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (Real.sin (-θ) : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [Real.cos_neg]                         -- 3 行目: 前提の `cos(-θ) = cos θ`
+        rw [imported_real_cos_neg]                 -- 3 行目: 前提の `cos(-θ) = cos θ`
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * ((-(Real.sin θ) : ℝ) : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [Real.sin_neg]                         -- 4 行目: 前提の `sin(-θ) = -sin θ`
+        rw [imported_real_sin_neg]                 -- 4 行目: 前提の `sin(-θ) = -sin θ`
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
         rw [I_mul_real_neg_eq_neg_I_mul (Real.sin θ)]
