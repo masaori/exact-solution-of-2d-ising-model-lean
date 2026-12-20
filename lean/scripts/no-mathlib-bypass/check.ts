@@ -103,7 +103,7 @@ for (const line of readFileSync(typeFlowPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
   if (cols.length !== 4 || cols[0] !== "FLOW" || !edges.has(`${cols[1]}\t${cols[2]}`) ||
-      !["Real", "Complex", "SAME", "UNKNOWN"].includes(cols[3])) {
+      !["Real", "Complex", "MatrixReal", "MatrixComplex", "SAME", "UNKNOWN"].includes(cols[3])) {
     throw new Error(`型特殊化の書き出しが不正: ${line}`);
   }
   const parents = typedReverse.get(cols[2]) ?? [];
@@ -165,7 +165,8 @@ function pathToConcrete(direct: string): string[] | null {
   return null;
 }
 
-function pathToConcreteSpecialization(direct: string, desired: "Real" | "Complex"): string[] | null {
+function pathToConcreteSpecialization(direct: string,
+    desired: "Real" | "Complex" | "MatrixReal" | "MatrixComplex"): string[] | null {
   const queue: Array<{ current: string; fixed: boolean; path: string[] }> =
     [{ current: direct, fixed: false, path: [direct] }];
   const seen = new Set<string>();
@@ -217,7 +218,8 @@ for (const [lemma, byGuard] of labelsByLemma) for (const [tag, labels] of byGuar
 for (const line of unresolved) {
   const [direct, lemma, shape] = line.split("\t");
   if (!["PARAM", "MATRIX_PARAM"].includes(shape)) continue;
-  for (const desired of ["Real", "Complex"] as const) {
+  for (const desired of ["Real", "Complex", "MatrixReal", "MatrixComplex"] as const) {
+    if (shape === "MATRIX_PARAM" && desired.startsWith("Matrix")) continue;
     const tag = shape === "PARAM" ? desired : `Matrix${desired}`;
     const labels = labelsByLemma.get(lemma)?.get(tag);
     if (!labels) continue;
