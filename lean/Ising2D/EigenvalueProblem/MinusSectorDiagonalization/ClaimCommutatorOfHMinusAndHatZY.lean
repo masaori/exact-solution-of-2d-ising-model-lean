@@ -33,7 +33,7 @@ private theorem zero_matrix_sum_fin (M n : ℕ) :
       _ = R 0 := by rw [finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r]
       _ = 0 := R.map_zero
 
-private theorem zero_matrix_sum_finset (s : Finset (Fin M)) :
+private theorem zero_matrix_sum_finset {n : ℕ} (s : Finset (Fin n)) :
     ∑ j ∈ s, (0 : TensorPow M) = 0 := by
   let e := Fintype.equivFin {j // j ∈ s}
   calc
@@ -44,7 +44,7 @@ private theorem zero_matrix_sum_finset (s : Finset (Fin M)) :
           (e.symm.sum_comp (fun _ => (0 : TensorPow M))).symm
     _ = 0 := zero_matrix_sum_fin M _
 
-private theorem sum_eq_single_with_right_zero (f : Fin M → TensorPow M) (p : Fin M)
+private theorem sum_eq_single_with_right_zero {n : ℕ} (f : Fin n → TensorPow M) (p : Fin n)
     (h : ∀ m, m ≠ p → f m = 0) :
     (∑ m, f m) = f p := by
   calc
@@ -58,19 +58,10 @@ private theorem sum_eq_single_with_right_zero (f : Fin M → TensorPow M) (p : F
     _ = f p + 0 := by rw [zero_matrix_sum_finset]
     _ = f p := matrix_add_zero_matrix_tensorPow _
 
-private theorem sum_eq_single_with_left_zero (f : Fin M → TensorPow M) (p : Fin M)
-    (h : ∀ m, m ≠ p → f m = 0) :
-    (∑ m, f m) = f p := by
-  calc
-    (∑ m, f m) = (∑ m ∈ Finset.univ.erase p, f m) + f p :=
-      (Finset.sum_erase_add Finset.univ f (Finset.mem_univ p)).symm
-    _ = (∑ m ∈ Finset.univ.erase p, (0 : TensorPow M)) + f p := by
-      congr 1
-      apply Finset.sum_congr rfl
-      intro m hm
-      exact h m (Finset.mem_erase.mp hm).1
-    _ = 0 + f p := by rw [zero_matrix_sum_finset]
-    _ = f p := zero_matrix_plus_matrix_tensorPow _
+private theorem commutator_add_left (A B C : TensorPow M) :
+    ⁅A + B, C⁆ = ⁅A, C⁆ + ⁅B, C⁆ := by
+  simp only [Ring.lie_def, add_mul, mul_add]
+  abel
 
 /-- `Fin M` による本文の周期的な `j-1`。 -/
 def previousSite (M : ℕ) (hM : 2 ≤ M) (j : Fin M) : Fin M :=
@@ -235,27 +226,91 @@ private theorem integerPhase_next_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
 /-- 本文 Step 1 の第三式。前サイトの一項だけが残る。 -/
 theorem commutator_H1minus_Z_site (hM : 2 ≤ M) (j : Fin M) :
     ⁅H1minus M, Z j⁆ = (2 : ℂ) • Y (previousSite M hM j) := by
-  let p := previousSite M hM j
-  have hp : nextSite p = j := nextSite_previousSite hM j
-  calc
-    ⁅H1minus M, Z j⁆
-        = ⁅∑ m : Fin M, lastSign 1 m • (Y m * Z (nextSite m)), Z j⁆ := rfl
-    _ = ∑ m : Fin M, lastSign 1 m • ⁅Y m * Z (nextSite m), Z j⁆ :=
-          lie_sum_smul_left' _ _ _
-    _ = lastSign 1 p • ⁅Y p * Z (nextSite p), Z j⁆ := by
-          have hzero (m : Fin M) (hm : m ≠ p) :
-              lastSign 1 m • ⁅Y m * Z (nextSite m), Z j⁆ = 0 := by
-            have hne : nextSite m ≠ j := by
-              intro he
-              apply hm
-              exact nextSite_injective hM (he.trans hp.symm)
-            rw [lie_YZ_Z_of_ne _ hne, smul_zero]
-          by_cases hj : (j : ℕ) = 0
-          · exact sum_eq_single_with_left_zero _ p hzero
-          · exact sum_eq_single_with_right_zero _ p hzero
-    _ = (1 : ℂ) • ((2 : ℂ) • Y p) := by
-          rw [show lastSign 1 p = 1 by simp [lastSign], hp, lie_YZ_Z_right]
-    _ = (2 : ℂ) • Y (previousSite M hM j) := by simp [p]
+  cases M with
+  | zero => omega
+  | succ m =>
+    cases m with
+    | zero => omega
+    | succ r =>
+      have hnext (k : Fin (r + 1)) :
+          nextSite (Fin.castSucc k : Fin (r + 2)) = Fin.succ k := by
+        apply Fin.ext
+        rw [nextSite_val_of_lt (by simp; omega)]
+        simp
+      have hboundary : nextSite (Fin.last (r + 1) : Fin (r + 2)) = 0 := by
+        apply Fin.ext
+        rw [nextSite_val_of_last (by simp)]
+        rfl
+      by_cases hj : j = 0
+      · subst j
+        have hprev : previousSite (r + 2) hM (0 : Fin (r + 2)) = Fin.last (r + 1) := by
+          apply Fin.ext
+          simp [previousSite]
+        calc
+          ⁅H1minus (r + 2), Z (0 : Fin (r + 2))⁆
+              = ⁅(∑ k : Fin (r + 1), Y (Fin.castSucc k) * Z (Fin.succ k)) +
+                    Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by rw [H1minus_eq_add r]
+          _ = (∑ k : Fin (r + 1), ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z 0⁆) +
+                ⁅Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by rw [commutator_add_left, sum_lie']
+          _ = (∑ _k : Fin (r + 1), (0 : TensorPow (r + 2))) +
+                ⁅Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by
+                congr 1
+                apply Finset.sum_congr rfl
+                intro k _
+                rw [← hnext k]
+                exact lie_YZ_Z_of_ne _ (by rw [hnext]; exact Fin.succ_ne_zero k)
+          _ = (0 : TensorPow (r + 2)) + ⁅Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by
+                rw [zero_matrix_sum_fin]
+          _ = ⁅Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := zero_matrix_plus_matrix_tensorPow _
+          _ = (2 : ℂ) • Y (Fin.last (r + 1)) := by
+                rw [← hboundary, lie_YZ_Z_right]
+          _ = (2 : ℂ) • Y (previousSite (r + 2) hM 0) := by rw [hprev]
+      · let k : Fin (r + 1) := ⟨j.val - 1, by have := j.isLt; omega⟩
+        have hjval : (j : ℕ) ≠ 0 := by
+          intro h
+          apply hj
+          exact Fin.ext h
+        have hcast : (Fin.castSucc k : Fin (r + 2)) = previousSite (r + 2) hM j := by
+          apply Fin.ext
+          simp only [k, Fin.val_castSucc, previousSite, dif_neg hjval, Fin.val_mk]
+        have hsucc : Fin.succ k = j := by
+          apply Fin.ext
+          simp only [k, Fin.val_succ]
+          have hjpos : 0 < (j : ℕ) := Nat.pos_of_ne_zero hjval
+          omega
+        have hboundary_zero : ⁅Y (Fin.last (r + 1)) * Z 0, Z j⁆ = 0 := by
+          rw [← hboundary]
+          exact lie_YZ_Z_of_ne _ (by rw [hboundary]; exact Ne.symm hj)
+        have hsingle :
+            (∑ t : Fin (r + 1), ⁅Y (Fin.castSucc t) * Z (Fin.succ t), Z j⁆) =
+              ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z j⁆ := by
+          apply sum_eq_single_with_right_zero
+          intro t ht
+          rw [← hnext t]
+          apply lie_YZ_Z_of_ne
+          rw [hnext]
+          intro he
+          apply ht
+          apply Fin.ext
+          have hv := congrArg Fin.val (he.trans hsucc.symm)
+          simp at hv
+          omega
+        calc
+          ⁅H1minus (r + 2), Z j⁆
+              = ⁅(∑ t : Fin (r + 1), Y (Fin.castSucc t) * Z (Fin.succ t)) +
+                    Y (Fin.last (r + 1)) * Z 0, Z j⁆ := by rw [H1minus_eq_add r]
+          _ = (∑ t : Fin (r + 1), ⁅Y (Fin.castSucc t) * Z (Fin.succ t), Z j⁆) +
+                ⁅Y (Fin.last (r + 1)) * Z 0, Z j⁆ := by rw [commutator_add_left, sum_lie']
+          _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z j⁆ + 0 := by
+                rw [hsingle, hboundary_zero]
+          _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z j⁆ := matrix_add_zero_matrix_tensorPow _
+          _ = (2 : ℂ) • Y (Fin.castSucc k) := by
+                calc
+                  ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z j⁆
+                      = ⁅Y (Fin.castSucc k) * Z (nextSite (Fin.castSucc k)),
+                          Z (nextSite (Fin.castSucc k))⁆ := by rw [hnext, hsucc]
+                  _ = (2 : ℂ) • Y (Fin.castSucc k) := lie_YZ_Z_right _ _
+          _ = (2 : ℂ) • Y (previousSite (r + 2) hM j) := by rw [hcast]
 
 /-- 本文 Step 1 の第一式。 -/
 theorem commutator_H2_integer_Z_site (j : Fin M) :
@@ -278,23 +333,81 @@ theorem commutator_H2_integer_Y_site (j : Fin M) :
     _ = (2 : ℂ) • Z j := lie_ZY_Y_self j
 
 /-- 本文 Step 1 の第四式。`nextSite` は境界でサイト一へ戻る。 -/
-theorem commutator_H1minus_Y_site (j : Fin M) :
+theorem commutator_H1minus_Y_site (hM : 2 ≤ M) (j : Fin M) :
     ⁅H1minus M, Y j⁆ = (-2 : ℂ) • Z (nextSite j) := by
-  calc
-    ⁅H1minus M, Y j⁆
-        = ⁅∑ m : Fin M, lastSign 1 m • (Y m * Z (nextSite m)), Y j⁆ := rfl
-    _ = ∑ m : Fin M, lastSign 1 m • ⁅Y m * Z (nextSite m), Y j⁆ :=
-          lie_sum_smul_left' _ _ _
-    _ = lastSign 1 j • ⁅Y j * Z (nextSite j), Y j⁆ := by
-          have hzero (m : Fin M) (hm : m ≠ j) :
-              lastSign 1 m • ⁅Y m * Z (nextSite m), Y j⁆ = 0 := by
-            rw [lie_YZ_Y_of_ne _ hm, smul_zero]
-          by_cases hj : (j : ℕ) + 1 = M
-          · exact sum_eq_single_with_left_zero _ j hzero
-          · exact sum_eq_single_with_right_zero _ j hzero
-    _ = (1 : ℂ) • ((-2 : ℂ) • Z (nextSite j)) := by
-          rw [show lastSign 1 j = 1 by simp [lastSign], lie_YZ_Y_left]
-    _ = (-2 : ℂ) • Z (nextSite j) := by rw [one_smul]
+  cases M with
+  | zero => omega
+  | succ m =>
+    cases m with
+    | zero => omega
+    | succ r =>
+      have hnext (k : Fin (r + 1)) :
+          nextSite (Fin.castSucc k : Fin (r + 2)) = Fin.succ k := by
+        apply Fin.ext
+        rw [nextSite_val_of_lt (by simp; omega)]
+        simp
+      have hboundary : nextSite (Fin.last (r + 1) : Fin (r + 2)) = 0 := by
+        apply Fin.ext
+        rw [nextSite_val_of_last (by simp)]
+        rfl
+      by_cases hj : j = Fin.last (r + 1)
+      · subst j
+        have hzero (k : Fin (r + 1)) :
+            ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y (Fin.last (r + 1))⁆ = 0 :=
+          lie_YZ_Y_of_ne _ (by apply Fin.ne_of_lt; simp)
+        calc
+          ⁅H1minus (r + 2), Y (Fin.last (r + 1))⁆
+              = ⁅(∑ k : Fin (r + 1), Y (Fin.castSucc k) * Z (Fin.succ k)) +
+                    Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by rw [H1minus_eq_add r]
+          _ = (∑ k : Fin (r + 1), ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y (Fin.last (r + 1))⁆) +
+                ⁅Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by rw [commutator_add_left, sum_lie']
+          _ = (∑ _k : Fin (r + 1), (0 : TensorPow (r + 2))) +
+                ⁅Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by
+                congr 1
+                exact Finset.sum_congr rfl fun k _ => hzero k
+          _ = (0 : TensorPow (r + 2)) + ⁅Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by
+                rw [zero_matrix_sum_fin]
+          _ = ⁅Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := zero_matrix_plus_matrix_tensorPow _
+          _ = (-2 : ℂ) • Z 0 := by rw [← hboundary, lie_YZ_Y_left]
+          _ = (-2 : ℂ) • Z (nextSite (Fin.last (r + 1))) := by rw [hboundary]
+      · have hjval : j.val < r + 1 := by
+          have hlt := j.isLt
+          have hneq : j.val ≠ r + 1 := by
+            intro he
+            apply hj
+            apply Fin.ext
+            simpa using he
+          omega
+        let k : Fin (r + 1) := ⟨j.val, hjval⟩
+        have hcast : (Fin.castSucc k : Fin (r + 2)) = j := Fin.ext rfl
+        have hboundary_zero : ⁅Y (Fin.last (r + 1)) * Z 0, Y j⁆ = 0 :=
+          lie_YZ_Y_of_ne _ (Ne.symm hj)
+        have hsingle :
+            (∑ t : Fin (r + 1), ⁅Y (Fin.castSucc t) * Z (Fin.succ t), Y j⁆) =
+              ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y j⁆ := by
+          apply sum_eq_single_with_right_zero
+          intro t ht
+          apply lie_YZ_Y_of_ne
+          intro he
+          apply ht
+          apply Fin.ext
+          have hv := congrArg Fin.val (he.trans hcast.symm)
+          simpa using hv
+        calc
+          ⁅H1minus (r + 2), Y j⁆
+              = ⁅(∑ t : Fin (r + 1), Y (Fin.castSucc t) * Z (Fin.succ t)) +
+                    Y (Fin.last (r + 1)) * Z 0, Y j⁆ := by rw [H1minus_eq_add r]
+          _ = (∑ t : Fin (r + 1), ⁅Y (Fin.castSucc t) * Z (Fin.succ t), Y j⁆) +
+                ⁅Y (Fin.last (r + 1)) * Z 0, Y j⁆ := by rw [commutator_add_left, sum_lie']
+          _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y j⁆ + 0 := by
+                rw [hsingle, hboundary_zero]
+          _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y j⁆ := matrix_add_zero_matrix_tensorPow _
+          _ = (-2 : ℂ) • Z (Fin.succ k) := by
+                calc
+                  ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y j⁆
+                      = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y (Fin.castSucc k)⁆ := by rw [hcast]
+                  _ = (-2 : ℂ) • Z (Fin.succ k) := lie_YZ_Y_left _ _
+          _ = (-2 : ℂ) • Z (nextSite j) := by rw [← hnext k, hcast]
 
 /-- 本文 (C): サイトごとの第一式を Fourier 和へ代入する。 -/
 theorem commutator_H2_integerHatZ (μ : ℤ) :
@@ -484,7 +597,7 @@ theorem commutator_H1minus_integerHatY (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
     _ = ∑ j : Fin M, integerPhase M μ j • ⁅H1minus M, Y j⁆ :=
           lie_sum_smul_right' _ _ _
     _ = ∑ j : Fin M, integerPhase M μ j • ((-2 : ℂ) • Z (nextSite j)) := by
-          simp only [commutator_H1minus_Y_site]
+          simp only [commutator_H1minus_Y_site hM]
     _ = (-2 : ℂ) • ∑ j : Fin M, integerPhase M μ j • Z (nextSite j) := by
           rw [Finset.smul_sum]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
