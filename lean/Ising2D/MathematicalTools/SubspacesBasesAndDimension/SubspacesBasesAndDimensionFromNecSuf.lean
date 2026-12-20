@@ -16,7 +16,7 @@ namespace Ising2D
 
 section Definitions
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 theorem isSubspaceMat_iff_necSuf (U : Set (Matrix ι κ ℂ)) : IsSubspaceMat U ↔ NecSuf.IsSubspaceSet ℂ U :=
   ⟨fun h => ⟨h.1, h.2, h.3⟩, fun h => ⟨h.1, h.2, h.3⟩⟩
@@ -65,7 +65,7 @@ def matMulLeftLinear {ι κ : Type*} [Fintype ι] [Fintype κ] (Q : Matrix ι κ
 
 section Claims
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 theorem linear_combination_splits_into_two_blocks_of_necSuf {r : ℕ} (s : ℕ) (c : Fin (r + s) → ℂ)
     (v : Fin (r + s) → Matrix ι κ ℂ) :
@@ -132,7 +132,7 @@ theorem one_dimensional_subspace_is_multiples_of_nonzero_element_of_necSuf {U : 
 
 end Claims
 
-theorem matrix_of_basis_columns_has_inverse_of_necSuf {n : Type*} [Fintype n] [DecidableEq n] {N : ℕ}
+theorem matrix_of_basis_columns_has_inverse_of_necSuf {n : Type*} [Fintype n] [Nonempty n] [DecidableEq n] {N : ℕ}
     (v : Fin N → Matrix n (Fin 1) ℂ) (hv : MatIsBasis Set.univ v) :
     ∃ P' : Matrix (Fin N) n ℂ,
       P' * Matrix.of (fun i j => v j i 0) = 1 ∧ Matrix.of (fun i j => v j i 0) * P' = 1 :=

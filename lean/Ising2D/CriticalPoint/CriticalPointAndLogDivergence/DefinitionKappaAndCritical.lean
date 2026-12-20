@@ -24,6 +24,7 @@
 `isotropic_kappa_equals_kappa_of_K` の準備 `K_2^* = K^*` は `isoParam_K2star` に当たる。
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
@@ -140,13 +141,15 @@ theorem critical_condition_c1_eq_s1_c2 {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K
         = Real.sinh (2 * K1) ^ 2 + Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 :=
       calc Real.cosh (2 * K1) ^ 2
           = (Real.sinh (2 * K1) * Real.cosh (2 * K2)) ^ 2 := by rw [h]
-        _ = Real.sinh (2 * K1) ^ 2 * Real.cosh (2 * K2) ^ 2 := mul_pow _ _ 2
+        _ = Real.sinh (2 * K1) ^ 2 * Real.cosh (2 * K2) ^ 2 :=
+          (product_of_real_powers_is_power_of_product 2 _ _).symm
         _ = Real.sinh (2 * K1) ^ 2 * (1 + Real.sinh (2 * K2) ^ 2) := by rw [hc2sq]
         _ = Real.sinh (2 * K1) ^ 2 + Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 := by ring
     -- `s_1^2` を引く鎖 `(s_1s_2)^2 = s_1^2s_2^2 = c_1^2 − s_1^2 = (1+s_1^2) − s_1^2 = 1`
     have hsq : (Real.sinh (2 * K1) * Real.sinh (2 * K2)) ^ 2 = 1 ^ 2 :=
       calc (Real.sinh (2 * K1) * Real.sinh (2 * K2)) ^ 2
-          = Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 := mul_pow _ _ 2
+          = Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 :=
+            (product_of_real_powers_is_power_of_product 2 _ _).symm
         _ = Real.cosh (2 * K1) ^ 2 - Real.sinh (2 * K1) ^ 2 := by rw [e1]; ring
         _ = (1 + Real.sinh (2 * K1) ^ 2) - Real.sinh (2 * K1) ^ 2 := by rw [hc1sq]
         _ = 1 ^ 2 := by ring
@@ -157,11 +160,12 @@ theorem critical_condition_c1_eq_s1_c2 {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K
     -- 鎖 `(s_1c_2)^2 = s_1^2c_2^2 = s_1^2(1+s_2^2) = s_1^2 + s_1^2s_2^2 = s_1^2 + (s_1s_2)^2 = s_1^2 + 1 = c_1^2`
     have hsq : (Real.sinh (2 * K1) * Real.cosh (2 * K2)) ^ 2 = Real.cosh (2 * K1) ^ 2 :=
       calc (Real.sinh (2 * K1) * Real.cosh (2 * K2)) ^ 2
-          = Real.sinh (2 * K1) ^ 2 * Real.cosh (2 * K2) ^ 2 := mul_pow _ _ 2
+          = Real.sinh (2 * K1) ^ 2 * Real.cosh (2 * K2) ^ 2 :=
+            (product_of_real_powers_is_power_of_product 2 _ _).symm
         _ = Real.sinh (2 * K1) ^ 2 * (1 + Real.sinh (2 * K2) ^ 2) := by rw [hc2sq]
         _ = Real.sinh (2 * K1) ^ 2 + Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 := by ring
         _ = Real.sinh (2 * K1) ^ 2 + (Real.sinh (2 * K1) * Real.sinh (2 * K2)) ^ 2 := by
-            rw [mul_pow]
+            rw [product_of_real_powers_is_power_of_product 2 (Real.sinh (2 * K1)) (Real.sinh (2 * K2))]
         _ = Real.sinh (2 * K1) ^ 2 + 1 := by rw [h, one_pow]
         _ = Real.cosh (2 * K1) ^ 2 := by rw [hc1sq]; ring
     -- `s_1c_2 > 0 ∧ c_1 > 0 ∧ (s_1c_2)^2 = c_1^2 ⟹ s_1c_2 = c_1`（正の実数の二乗の一意性、(4)）

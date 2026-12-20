@@ -85,7 +85,7 @@ end Reindex
 
 section SimpleEigenvalue
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι]
 
 /-- `E_λ(A) := {x ∈ ℂ^n | Ax = λx}`（`def_simple_eigenvalue`）。
 ベクトルは `n` 行 `1` 列の複素行列として持つ。 -/

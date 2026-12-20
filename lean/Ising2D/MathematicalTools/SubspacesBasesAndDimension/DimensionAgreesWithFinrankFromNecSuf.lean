@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 namespace Ising2D
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- `def_subspace` の部分空間を、mathlib の `Submodule` として読んだもの（台集合は同じ `U`）。 -/
 def IsSubspaceMat.toSubmodule {U : Set (Matrix ι κ ℂ)} (hU : IsSubspaceMat U) : Submodule ℂ (Matrix ι κ ℂ) where
