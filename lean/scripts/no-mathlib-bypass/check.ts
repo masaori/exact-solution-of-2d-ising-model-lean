@@ -100,18 +100,21 @@ for (const [source, target] of uses) {
 
 const typedReverse = new Map<string, Array<[string, string]>>();
 const indexFlows = new Map<string, Array<[string, string]>>();
-const matrixExpRoot = "Ising2D.matrix_exp_product";
-const matrixExpRootTypes = new Set<string>();
+const rootTypes = new Map<string, Set<string>>([
+  ["Ising2D.matrix_exp_product", new Set<string>()],
+  ["Ising2D.exp_converges", new Set<string>()],
+]);
 for (const line of readFileSync(typeFlowPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
   if (cols[0] === "ROOT") {
-    if (cols.length !== 3 || cols[1] !== matrixExpRoot ||
+    const types = rootTypes.get(cols[1]);
+    if (cols.length !== 3 || !types ||
         !decls.has(cols[1]) || !["Real", "Complex"].includes(cols[2]) ||
-        matrixExpRootTypes.has(cols[2])) {
+        types.has(cols[2])) {
       throw new Error(`根の型特殊化の書き出しが不正: ${line}`);
     }
-    matrixExpRootTypes.add(cols[2]);
+    types.add(cols[2]);
     continue;
   }
   if (cols.length === 4 && cols[0] === "INDEX_FLOW") {
@@ -199,7 +202,7 @@ function pathToConcreteSpecialization(direct: string,
     if (seen.has(key)) continue;
     seen.add(key);
     if (textConcrete.has(current) &&
-        (fixed || current === matrixExpRoot && matrixExpRootTypes.has(desired))) {
+        (fixed || rootTypes.get(current)?.has(desired))) {
       return [...path].reverse();
     }
     for (const [parent, tag] of typedReverse.get(current) ?? []) {
@@ -224,8 +227,8 @@ function unknownPathToConcrete(direct: string): string[] | null {
     if (seen.has(key)) continue;
     seen.add(key);
     if (textConcrete.has(current)) {
-      if (current !== matrixExpRoot || !clean ||
-          !matrixExpRootTypes.has("Real") || !matrixExpRootTypes.has("Complex")) {
+      const types = rootTypes.get(current);
+      if (!types || !clean || !types.has("Real") || !types.has("Complex")) {
         return [...path].reverse();
       }
       continue;
