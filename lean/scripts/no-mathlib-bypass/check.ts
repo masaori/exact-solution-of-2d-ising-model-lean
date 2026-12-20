@@ -100,9 +100,20 @@ for (const [source, target] of uses) {
 
 const typedReverse = new Map<string, Array<[string, string]>>();
 const indexFlows = new Map<string, Array<[string, string]>>();
+const matrixExpRoot = "Ising2D.matrix_exp_product";
+const matrixExpRootTypes = new Set<string>();
 for (const line of readFileSync(typeFlowPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
+  if (cols[0] === "ROOT") {
+    if (cols.length !== 3 || cols[1] !== matrixExpRoot ||
+        !decls.has(cols[1]) || !["Real", "Complex"].includes(cols[2]) ||
+        matrixExpRootTypes.has(cols[2])) {
+      throw new Error(`根の型特殊化の書き出しが不正: ${line}`);
+    }
+    matrixExpRootTypes.add(cols[2]);
+    continue;
+  }
   if (cols.length === 4 && cols[0] === "INDEX_FLOW") {
     if (!edges.has(`${cols[1]}\t${cols[2]}`) ||
         !/^(Real|Complex),(FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)$/.test(cols[3]) &&
@@ -187,29 +198,71 @@ function pathToConcreteSpecialization(direct: string,
     const key = `${current}\t${fixed}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    if (fixed && textConcrete.has(current)) return [...path].reverse();
+    if (textConcrete.has(current) &&
+        (fixed || current === matrixExpRoot && matrixExpRootTypes.has(desired))) {
+      return [...path].reverse();
+    }
     for (const [parent, tag] of typedReverse.get(current) ?? []) {
       if (!fixed && (tag === "UNKNOWN" || (tag !== "SAME" && tag !== desired))) continue;
       queue.push({ current: parent, fixed: fixed || tag === desired, path: [...path, parent] });
+    }
+    if (fixed) for (const parent of reverse.get(current) ?? []) {
+      if (!(typedReverse.get(current) ?? []).some(([source]) => source === parent))
+        queue.push({ current: parent, fixed: true, path: [...path, parent] });
     }
   }
   return null;
 }
 
 function unknownPathToConcrete(direct: string): string[] | null {
-  const queue: string[][] = [[direct]];
+  const queue: Array<{ path: string[]; clean: boolean }> = [{ path: [direct], clean: true }];
   const seen = new Set<string>();
   for (let i = 0; i < queue.length; i++) {
-    const path = queue[i];
+    const { path, clean } = queue[i];
     const current = path.at(-1)!;
-    if (seen.has(current)) continue;
-    seen.add(current);
-    if (textConcrete.has(current)) return [...path].reverse();
+    const key = `${current}\t${clean}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (textConcrete.has(current)) {
+      if (current !== matrixExpRoot || !clean ||
+          !matrixExpRootTypes.has("Real") || !matrixExpRootTypes.has("Complex")) {
+        return [...path].reverse();
+      }
+      continue;
+    }
     for (const parent of reverse.get(current) ?? []) {
       const tags = (typedReverse.get(current) ?? [])
         .filter(([source]) => source === parent).map(([, tag]) => tag);
-      if (!tags.length || tags.includes("UNKNOWN") || tags.includes("SAME")) {
-        queue.push([...path, parent]);
+      if (!tags.length || tags.includes("UNKNOWN"))
+        queue.push({ path: [...path, parent], clean: false });
+      if (tags.includes("SAME"))
+        queue.push({ path: [...path, parent], clean });
+    }
+  }
+  return null;
+}
+
+function uncertainTypedPathToConcrete(direct: string): string[] | null {
+  const queue: Array<{ path: string[]; uncertain: boolean }> =
+    [{ path: [direct], uncertain: false }];
+  const seen = new Set<string>();
+  for (let i = 0; i < queue.length; i++) {
+    const { path, uncertain } = queue[i];
+    const current = path.at(-1)!;
+    const key = `${current}\t${uncertain}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (textConcrete.has(current) && uncertain) return [...path].reverse();
+    for (const parent of reverse.get(current) ?? []) {
+      const tags = (typedReverse.get(current) ?? [])
+        .filter(([source]) => source === parent).map(([, tag]) => tag);
+      if (uncertain) {
+        queue.push({ path: [...path, parent], uncertain: true });
+      } else {
+        if (!tags.length || tags.includes("UNKNOWN"))
+          queue.push({ path: [...path, parent], uncertain: true });
+        if (tags.includes("SAME"))
+          queue.push({ path: [...path, parent], uncertain: false });
       }
     }
   }
@@ -281,8 +334,15 @@ for (const line of unresolved) {
   if (resolvedIndexUses.has(line)) continue;
   const [direct, lemma, reason] = line.split("\t");
   if (reason === "UNRESOLVED_BARE") bareDecls.add(direct);
-  const path = ["PARAM", "MATRIX_PARAM"].includes(reason)
+  let path = ["PARAM", "MATRIX_PARAM"].includes(reason)
     ? unknownPathToConcrete(direct) : pathToConcrete(direct);
+  if (!path && ["PARAM", "MATRIX_PARAM"].includes(reason)) {
+    const relevantTags = reason === "PARAM"
+      ? ["Real", "Complex", "MatrixReal", "MatrixComplex"]
+      : ["MatrixReal", "MatrixComplex"];
+    if (relevantTags.some((tag) => labelsByLemma.get(lemma)?.has(tag)))
+      path = uncertainTypedPathToConcrete(direct);
+  }
   if (!path) continue;
   if (reason === "UNRESOLVED_BARE") reachableBareDecls.add(direct);
   const key = `${lemma}\t${direct}\t${path.join(" → ")}`;
