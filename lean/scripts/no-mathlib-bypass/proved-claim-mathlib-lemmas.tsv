@@ -46,7 +46,6 @@ multiplicative_group_of_cc	Complex.inv_re	-
 multiplicative_group_of_cc	Complex.inv_im	-
 euler_formula_cos_sin	Complex.two_cos	-
 euler_formula_cos_sin	Complex.two_sin	-
-sqrt_of_square_plus_one_is_positive	Real.sqrt_pos	-
 trace_of_idempotent	LinearMap.IsIdempotentElem.isCompl	-
 real_inclusion_preserves_sum_over_binary_words	Complex.ofReal_sum	-
 real_finite_sequence_cauchy_schwarz	Finset.sum_mul_sq_le_sq_mul_sq	1:Real
@@ -364,7 +363,4 @@ cosh_sinh_basic_properties	Real.cosh_sq_sub_sinh_sq	-
 cosh_sinh_basic_properties	Real.cosh_pos	-
 cosh_sinh_basic_properties	Real.sinh_lt_cosh	-
 cosh_sinh_basic_properties	Real.sinh_pos_iff	-
-indexed_hyperbolic_abbreviations_positive	Real.cosh_pos	-
-indexed_hyperbolic_abbreviations_positive	Real.sinh_pos_iff	-
-indexed_hyperbolic_abbreviations_positive	Real.sinh_lt_cosh	-
 integer_momentum_special_values	Complex.exp_int_mul_two_pi_mul_I	-
