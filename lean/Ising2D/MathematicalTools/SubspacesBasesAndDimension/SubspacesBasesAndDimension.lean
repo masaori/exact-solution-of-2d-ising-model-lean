@@ -56,16 +56,21 @@ private theorem finite_sum_of_complex_zeros_any (n : ℕ) :
 
 section Definitions
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*}
 
 /-- **`def_subspace`**: `O` を含み、和とスカラー倍で閉じた `Mat(m,n,ℂ)` の部分集合。 -/
-structure IsSubspaceMat (U : Set (Matrix ι κ ℂ)) : Prop where
+structure IsSubspaceMat [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
+    (U : Set (Matrix ι κ ℂ)) : Prop where
   zero_mem : (0 : Matrix ι κ ℂ) ∈ U
   add_mem : ∀ {A B : Matrix ι κ ℂ}, A ∈ U → B ∈ U → A + B ∈ U
   smul_mem : ∀ (a : ℂ) {A : Matrix ι κ ℂ}, A ∈ U → a • A ∈ U
 
 /-- `def_linear_combination`: `Σ_{t=1}^{p} c_t u_t`（`p = 0` では `O`）。 -/
-def matLinComb {p : ℕ} (c : Fin p → ℂ) (u : Fin p → Matrix ι κ ℂ) : Matrix ι κ ℂ := ∑ t, c t • u t
+def matLinComb [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
+    {p : ℕ} (c : Fin p → ℂ) (u : Fin p → Matrix ι κ ℂ) : Matrix ι κ ℂ :=
+  ∑ t, c t • u t
+
+variable [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- `def_is_linear_combination`: `A` が族 `(u_1,…,u_p)` の線型結合であること。 -/
 def MatIsLinComb (A : Matrix ι κ ℂ) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
@@ -108,7 +113,7 @@ theorem finite_sum_of_complex_numbers_times_complex_number' {m : ℕ} (y : Fin m
 
 section MatrixSpace
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- `linear_combination_splits_off_last_term`: 線型結合から最後の項を分ける。 -/
 theorem linear_combination_splits_off_last_term {p : ℕ} (c : Fin (p + 1) → ℂ) (u : Fin (p + 1) → Matrix ι κ ℂ) :
@@ -235,7 +240,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
 
 section MatrixSpace2
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- `linearly_independent_family_is_no_longer_than_spanning_family`（人手の `q ≥ 1`。Lean の証明はこれを使わない）。 -/
 theorem linearly_independent_family_is_no_longer_than_spanning_family {p q : ℕ} (_hq : 1 ≤ q)
@@ -318,11 +323,14 @@ end MatrixSpace2
 
 section MatrixUnits
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+variable {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
 
 /-- `def_matrix_unit`: `(E^{(m,n)}_{ij})_{kl} := δ_{ik} δ_{jl}`。 -/
-def matUnit (i : ι) (j : κ) : Matrix ι κ ℂ :=
+def matUnit [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
+    (i : ι) (j : κ) : Matrix ι κ ℂ :=
   Matrix.of fun k l => (if i = k then (1 : ℂ) else 0) * (if j = l then (1 : ℂ) else 0)
+
+variable [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- `matrix_units_form_basis` の Step 1 の式 (C): `(Σ_t b_t F_t)_{kl} = b_{π^{-1}(k,l)}`。 -/
 theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N → ℂ) (k : ι) (l : κ) :
@@ -369,7 +377,7 @@ end MatrixUnits
 
 section BasisExistence
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- `subspace_has_basis`: 部分空間が基底を持つ（人手の `N := mn` は `Fintype.card (ι × κ)`）。 -/
 theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) :
@@ -381,15 +389,8 @@ theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) 
   have h0 : S 0 := ⟨Fin.elim0, fun t => t.elim0, fun _ _ t => t.elim0⟩
   -- Step 2: `p ∈ 𝒮 ⇒ p ≤ N`（`matrix_units_form_basis` と `linearly_independent_family_is_no_longer_than_spanning_family`）
   have hle : ∀ p, S p → p ≤ Fintype.card (ι × κ) := fun p ⟨u, _, hind⟩ => by
-    by_cases hq : 1 ≤ Fintype.card (ι × κ)
-    · exact linearly_independent_family_is_no_longer_than_spanning_family hq u _ (fun i => matUnit_spans (u i)) hind
-    · -- `N = 0`（人手では `m, n ≥ 1` なので起きない）: 行列は `O` だけなので、線型独立な族は元を持たない
-      have hemp : IsEmpty (ι × κ) := Fintype.card_eq_zero_iff.mp (by omega)
-      rcases Nat.eq_zero_or_pos p with hp | hp
-      · omega
-      · have hsum : matLinComb (fun _ => (1 : ℂ)) u = 0 :=
-          Matrix.ext fun k l => (hemp.false (k, l)).elim
-        exact False.elim (one_ne_zero (hind _ hsum ⟨0, hp⟩))
+    have hq : 1 ≤ Fintype.card (ι × κ) := Fintype.card_pos_iff.mpr inferInstance
+    exact linearly_independent_family_is_no_longer_than_spanning_family hq u _ (fun i => matUnit_spans (u i)) hind
   -- Step 3: 最大元 `p₀` と、その族が張ること
   set p₀ := Nat.findGreatest S (Fintype.card (ι × κ))
   obtain ⟨u, huU, hind⟩ : S p₀ := Nat.findGreatest_spec (Nat.zero_le _) h0
@@ -439,7 +440,7 @@ end BasisExistence
 
 section ImageKernel
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- 本文にブロックの無い補助（行列の像が部分空間であること）: `im Q := {Qx | x ∈ ℂ^n}` は `ℂ^m` の部分空間。 -/
 theorem image_of_matrix_is_subspace (Q : Matrix ι κ ℂ) :
@@ -485,7 +486,7 @@ end ImageKernel
 
 section DirectSum
 
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
 
 /-- 本文にブロックの無い補助（直和の各部分空間の基底をつないだ族が基底になること）（つないだ族は `Fin.append u w`）。 -/
 theorem concatenated_bases_of_direct_sum_form_basis {Vs U W : Set (Matrix ι κ ℂ)}
@@ -527,7 +528,7 @@ end DirectSum
 `im Q`・`ker Q` の基底をつないだ番号 `Fin (r + s)` へ当てるため。`N` が `n` の元の個数に等しいことは使わず、仮定もしない）。
 この補助定理では添字が一般の有限型 `n` なので、積の結合には `Matrix.mul_assoc` を使う。
 複素係数の積の交換律と単位元は `complex_numbers_form_a_field` から取る。 -/
-theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [DecidableEq n] {N : ℕ}
+theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [Nonempty n] [DecidableEq n] {N : ℕ}
     (v : Fin N → Matrix n (Fin 1) ℂ) (hv : MatIsBasis Set.univ v) :
     ∃ P' : Matrix (Fin N) n ℂ,
       P' * Matrix.of (fun i j => v j i 0) = 1 ∧ Matrix.of (fun i j => v j i 0) * P' = 1 := by
