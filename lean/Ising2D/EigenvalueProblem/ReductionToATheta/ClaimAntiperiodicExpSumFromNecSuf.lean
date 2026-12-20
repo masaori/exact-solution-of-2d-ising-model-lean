@@ -27,6 +27,7 @@
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.NecSuf.AntiperiodicFourier
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimExpPhaseNatCastMul
 
 namespace Ising2D
 
