@@ -46,7 +46,7 @@ namespace Ising2D
 open Finset
 
 private theorem field_zero_mul (a : ℂ) : (0 : ℂ) * a = 0 := by
-  exact complex_zero_times_is_zero a
+  rw [complex_numbers_form_a_field_mul_comm 0 a, complex_times_zero_is_zero a]
 
 private theorem finite_sum_of_complex_zeros_any (n : ℕ) :
     ∑ _j : Fin n, (0 : ℂ) = 0 := by
@@ -190,7 +190,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
     · -- 場合 1
       refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', by simp⟩, fun j => ?_⟩
       rw [Fin.sum_univ_castSucc]                             -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
-      simp only [Fin.snoc_castSucc, Fin.snoc_last, field_zero_mul,  -- `c_i` の置き方・`complex_numbers_form_a_field` の交換律・`complex_times_zero_is_zero`
+      simp only [Fin.snoc_castSucc, Fin.snoc_last, complex_zero_times_is_zero, -- `c_i` の置き方・`complex_zero_times_is_zero`
         finite_sum_of_complex_zeros_any, complex_zero_plus_is_original, complex_one_is_multiplicative_identity_left] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
       exact hcase j                                           -- 場合 1 の仮定
     · -- 場合 2
@@ -292,10 +292,10 @@ theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin 
   have hlast : c (Fin.last p) = 0 := by
     by_contra hne
     apply hx
-    set β := (c (Fin.last p))⁻¹
+    obtain ⟨β, _, hβ⟩ := complex_numbers_form_a_field_chain_exists_inv (c (Fin.last p)) hne
     refine ⟨fun t => -β * c t.castSucc, ?_⟩
     calc x = (1 : ℂ) • x := (one_smul_finite_matrix x).symm   -- `scalar_multiple_by_one`
-      _ = (β * c (Fin.last p)) • x := by rw [inv_mul_cancel₀ hne]  -- `β c_{p+1} = 1_ℂ`
+      _ = (β * c (Fin.last p)) • x := by rw [hβ]  -- `complex_numbers_form_a_field` の乗法逆元
       _ = β • (c (Fin.last p) • x) := (smul_smul_finite_matrix β (c (Fin.last p)) x).symm -- `scalar_multiple_is_associative`
       _ = β • (-L) := by rw [hneg]                            -- `c_{p+1}x = -L`
       _ = β • ((-1 : ℂ) • L) := by rw [neg_one_smul_finite_matrix] -- `negation_is_scalar_multiple_by_minus_one`（`A → L`）
