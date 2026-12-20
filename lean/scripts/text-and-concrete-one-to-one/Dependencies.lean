@@ -154,11 +154,19 @@ partial def bypassTypeTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
   | .letE _ _ value body _ =>
     if fuel == 0 then return "UNRESOLVED"
     return ← bypassTypeTag (body.instantiate1 value) (fuel - 1)
-  | .forallE _ _ body _ =>
+  | .forallE _ domain body _ =>
     if fuel == 0 || body.hasLooseBVar 0 then return "UNRESOLVED"
     match body with
-    | .forallE _ _ element _ =>
+    | .forallE _ innerDomain element _ =>
       if element.hasLooseBVar 0 then return "UNRESOLVED"
+      let outerIndex := domain.getAppFn.isConst && domain.getAppFn.constName! == ``Fin
+      let innerIndex := innerDomain.getAppFn.isConst && innerDomain.getAppFn.constName! == ``Fin
+      unless outerIndex && innerIndex do
+        let outer ← bypassTypeTag domain (fuel - 1)
+        let inner ← bypassTypeTag innerDomain (fuel - 1)
+        if ["Int", "Real", "Complex"].contains outer ||
+            ["Int", "Real", "Complex"].contains inner then return "Other"
+        return "UNRESOLVED"
       let tag ← bypassTypeTag element (fuel - 1)
       if tag == "Complex" then return "MatrixComplex"
       if tag == "Real" then return "MatrixReal"
@@ -211,11 +219,13 @@ partial def bypassTypeTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
     (← mkArrow (mkApp (mkConst ``Fin) (mkNatLit 2)) real)
   let unknownFunctionType ← mkArrow complex (.bvar 0)
   let unknownMatrixFunctionType ← mkArrow complex (← mkArrow complex (.bvar 0))
+  let complexFunctionType ← mkArrow complex (← mkArrow complex complex)
   for (e, expected) in #[(real, "Real"), (complex, "Complex"), (matrix, "MatrixComplex"),
       (matrixAlias, "MatrixComplex"), (betaComplex, "Complex"), (letComplex, "Complex"),
       (functionType, "Other"), (matrixFunctionType, "MatrixComplex"),
       (matrixRealFunctionType, "MatrixReal"), (unknownFunctionType, "UNRESOLVED"),
-      (unknownMatrixFunctionType, "UNRESOLVED"), (mkConst ``Nat, "Other"),
+      (unknownMatrixFunctionType, "UNRESOLVED"), (complexFunctionType, "Other"),
+      (mkConst ``Nat, "Other"),
       (Expr.bvar 0, "UNRESOLVED")] do
     let actual ← bypassTypeTag e
     unless actual == expected do
