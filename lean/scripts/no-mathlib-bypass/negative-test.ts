@@ -49,6 +49,20 @@ expectedLines?: { bypass?: number; unresolved?: number }): void {
 
 try {
   const declaration = "DECL\tIsing2D.example\tIsing2D.Test\ttheorem\t1\t\n";
+  runCase("matrix-sum-finite-index", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FinIndex\n" +
+      "sum_over_binary_words_entrywise\tMatrix.sum_apply\t2:Complex,3:BinaryWordIndex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.sum_apply\tComplex,FinIndex\n",
+  }, 1, "BYPASS.*finite_sum_of_matrices_entrywise", { bypass: 1 });
+  runCase("matrix-sum-binary-word-index", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FinIndex\n" +
+      "sum_over_binary_words_entrywise\tMatrix.sum_apply\t2:Complex,3:BinaryWordIndex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.sum_apply\tComplex,BinaryWordIndex\n",
+  }, 1, "BYPASS.*sum_over_binary_words_entrywise", { bypass: 1 });
   const genericMatrix = "Ising2D.matrix_add_pow_of_mul_comm";
   const matrixDeclarations =
     "DECL\tIsing2D.realProof\tIsing2D.Test\ttheorem\t1\t\n" +
