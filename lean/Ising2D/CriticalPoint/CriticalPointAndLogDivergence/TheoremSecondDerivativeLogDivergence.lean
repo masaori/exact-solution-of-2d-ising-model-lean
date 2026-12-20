@@ -894,12 +894,12 @@ theorem Gfun_neg (κ : ℝ) : Gfun (-κ) = Gfun κ :=
 
 /-- `∂γ/∂κ` の式は `κ` について奇関数（`sinh` の奇関数性と `gammaK_neg`）。`Gfirst_eq_neg_Gfirst_neg` のための Lean だけの段。 -/
 theorem dgammaK_neg (θ κ : ℝ) : dgammaK θ (-κ) = -dgammaK θ κ := by
-  simp only [dgammaK, gammaK_neg, Real.sinh_neg, neg_div]
+  simp only [dgammaK, gammaK_neg, sinh_is_odd, neg_div]
 
 /-- `∂²γ/∂κ²` の式は `κ` について偶関数（`sinh` の奇関数性・`cosh` の偶関数性と `gammaK_neg`）。
 `Gsecond_eq_Gsecond_neg` のための Lean だけの段。 -/
 theorem d2gammaK_neg (θ κ : ℝ) : d2gammaK θ (-κ) = d2gammaK θ κ := by
-  simp only [d2gammaK, gammaK_neg, Real.sinh_neg, Real.cosh_neg, neg_sq]
+  simp only [d2gammaK, gammaK_neg, sinh_is_odd, Real.cosh_neg, neg_sq]
 
 /-- Lean の `G'` の積分の式は奇関数: `Gfirst κ = −Gfirst (−κ)`。
 人手の `G'` は `G` の微分で、`κ < 0` での値は Step 0 の合成関数の微分が `−G'(−κ)` と定める。Lean の `Gfirst` は
