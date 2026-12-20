@@ -107,6 +107,8 @@ structure VPlusData (M : ℕ) (F : CheckFermi M) where
   hCdef : C = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
   /-- `M_col ≠ 0`（`checkFermiSetupOf` の仮定） -/
   hM : M ≠ 0
+  /-- 本文の列数の範囲。 -/
+  hM2 : 2 ≤ M
   /-- 章「V^{(+)} の固有値」の `ψ̌` の組（添字 `𝓜̌ = CheckIdx M`） -/
   Fs : CheckFermiSetup M
   /-- `Fs` は章 016 の `ψ̌` から作った `checkFermiSetupOf` -/
@@ -156,7 +158,7 @@ theorem V_mul_Qproj (T : Finset (Fin M)) :
             (T.map (finCheckIdxEquiv M).toEmbedding) : ℝ) : ℂ)
           • D.Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) := by
         rw [D.hFs]
-        exact (VPlus_mul_Qproj_checkFermiSetupOf D.P D.hM _).1
+        exact (VPlus_mul_Qproj_checkFermiSetupOf D.P D.hM D.hM2 _).1
                                                         -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂQ̌_ε`
     _ = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T := by
         rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T] -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）

@@ -3583,6 +3583,7 @@ s_1c_2
     kind: "definition",
     title: { tex: String.raw`v_{\pm,\mu} \text{ (definition)}` },
     labels: ["def_v_pm_theta_tilde"],
+    lean: ["Ising2D.vPlusThetaTilde", "Ising2D.vMinusThetaTilde"],
     statement: [
       paragraph([
         "Let ",

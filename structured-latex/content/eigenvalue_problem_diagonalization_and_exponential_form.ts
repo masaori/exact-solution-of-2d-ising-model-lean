@@ -3557,6 +3557,7 @@ s_1c_2
     kind: "definition",
     title: { tex: String.raw`v_{\pm,\mu} \text{ の定義}` },
     labels: ["def_v_pm_theta_tilde"],
+    lean: ["Ising2D.vPlusThetaTilde", "Ising2D.vMinusThetaTilde"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

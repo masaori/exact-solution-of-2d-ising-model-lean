@@ -176,7 +176,8 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY_generic (P : IsingParam) (g : ℤ → 
 
 /-- `T_V_plus_eq_T_check_Vprime_on_check_Z_Y` の実際の転送行列に対する形。
 本文の `T_{(V^{(+)})} = T_{V^{(+)}}` を `TVPlus_eq_TConj` で読む。 -/
-theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (hM : M ≠ 0) (j : Fin M) :
+theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (j : Fin M) :
     TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
         (checkZ M (finIndexToZZ M j)) =
       TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkZ M (finIndexToZZ M j))
@@ -200,7 +201,8 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (hM : M ≠ 0) (j : F
   have h := TVPlus_eq_TCheckVprime_on_checkZY_generic P (gammaTildeC P M)
     (gammaTilde P M) hM
     (TConj_preservesLinComb _)
-    (fun k => TVPlus_checkPsiDag_checkPsi P hM (finIndexToZZ M k))
+    (fun k => TVPlus_checkPsiDag_checkPsi P hM hM2 (finIndexToZZ M k)
+      (checkIndex_checkIdx M k))
     (fun k => TCheckVprime_checkPsi_pair P hM k) j
   constructor
   · calc

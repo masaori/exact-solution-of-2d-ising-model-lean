@@ -168,7 +168,7 @@ Lean の `trace_of_epsilon_V_plus` は `∈ ℝ_{>0}` を `0 < Re tr(εV^{(+)})`
 theorem vPlusDataOf_eta_univ_eq_one (P : IsingParam) (hM2 : 2 ≤ M) :
     (checkFermiOf P (by omega : M ≠ 0)).eta (Finset.univ : Finset (Fin M)) = 1 := by
   have hM : M ≠ 0 := by omega
-  set D := vPlusDataOf P hM with hD
+  set D := vPlusDataOf P hM hM2 with hD
   set r : ℝ := (2 * Real.exp (-P.K2) * Real.cosh P.K1) ^ M + (2 * Real.exp P.K2 * Real.sinh P.K1) ^ M with hr
   -- 人手 1 行目: `tr(εV^{(+)}) = r_ℂ` かつ `r ∈ ℝ_{>0}`（`trace_of_epsilon_V_plus`）
   have h1 : tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = (r : ℂ) ∧ 0 < r := by
@@ -209,7 +209,8 @@ theorem checkFermiOf_Qproj_univ_mul_self (P : IsingParam) {r : ℕ} :
 人手の (3) が引く `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`・`Q̌_εV^{(+)} = Λ̌_εQ̌_ε` は、具体的な `V^{(+)}` について述べた
 `VPlus_mul_Qproj_checkFermiSetupOf`、`γ(θ~_μ) > 0` は `gamma_theta_tilde_mu_positive` の `gammaFn_thetaTilde_pos`、
 `2 sinh 2K_2 > 0` は `def_second_transfer_matrix_prefactor` の底の正値性（`secondTransferPrefactor_base_pos`）。 -/
-theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingParam) {r : ℕ} :
+theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf
+    (P : IsingParam) {r : ℕ} (hM2 : 2 ≤ r + 1) :
     {x : Conf (r + 1) → ℂ |
         (VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)) *ᵥ x
           = ((checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r)) (fun i => gammaTilde P (r + 1) i.1)
@@ -217,8 +218,8 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
       = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
           x = (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj Finset.univ *ᵥ z} := by
   -- `eigenvalues_of_V_plus` (1) の右から・左から掛ける形
-  have hR := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) T).1
-  have hL := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) T).2
+  have hR := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) hM2 T).1
+  have hL := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) hM2 T).2
   -- `max_eigenvalue_of_V_plus_simple` (3) の集合の等号
   exact (max_eigenvalue_of_V_plus_simple (checkFermiSetupOf P (Nat.succ_ne_zero r)) P
     (fun i => gammaTilde P (r + 1) i.1) (fun _ => rfl) hR hL).2.2.1
@@ -240,7 +241,7 @@ theorem eigenspace_VPlus_max_subset_evenSector (P : IsingParam) (hM2 : 2 ≤ M) 
         ⊆ {y : Conf M → ℂ | epsilon M *ᵥ y = y} := by
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
   refine ⟨?_, ?_⟩
-  · rw [eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf P, checkFermiOf_Qproj_univ_eq P]
+  · rw [eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf P hM2, checkFermiOf_Qproj_univ_eq P]
                                                         -- 人手 1: `max_eigenvalue_of_V_plus_simple` (3)（`Q̌` を運ぶ段を含む）
   · rintro y ⟨x, rfl⟩                                   -- 人手 2: 上で示した包含（`y = Q̌_{(1,…,1)}x`）
     have heta := vPlusDataOf_eta_univ_eq_one P hM2

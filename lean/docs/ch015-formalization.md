@@ -51,6 +51,7 @@
 | `Ising2D.vec_sub_eq_zero_iff` / `identity_matrix_mulVec` / `smul_mulVec_eq` / `sub_mulVec_eq`（`ClaimIdentityScalarMultipleAndDifferenceOnVectors.lean`。必要十分版からの導出は `ClaimIdentityScalarMultipleAndDifferenceOnVectorsFromNecSuf.lean`） | `u - w = 0 ⟺ u = w`、`Iv = v`、`(λB)v = λ(Bv)`、`Av - Bv = (A - B)v`（成分ごとの鎖） | `matrix_difference_zero_iff_equal`・`identity_matrix_is_left_unit_of_mat_mult`・`scalar_multiple_factors_out_of_left_factor`（右の因子が数ベクトルの場合）・`matrix_difference_mul_vector`。同 Step 1 の同値の鎖の 2〜5 段で引く |
 | `Ising2D.AMat_mulVec_eigen_pos` / `..._neg` | `v_± = (∓|γ_2|, γ_2(-θ~))` が固有ベクトル（成分ごとの鎖） | 同 Step 2 |
 | `Ising2D.isEigenvector_smul_eigen_pos` / `..._neg` | `c ≠ 0` なら `c v_±` は `λ_±` に属する固有ベクトル（`def_eigenvector`） | 同 statement |
+| `Ising2D.vPlusThetaTilde` / `vMinusThetaTilde`（`DefinitionVpmThetaTilde.lean`） | `M≥2` と半整数添字のもとで定める `v_{+,μ}`・`v_{-,μ}` | `def_v_pm_theta_tilde` |
 | `Ising2D.eigenvector_pos_ne_zero` / `eigenvector_neg_ne_zero` / `AMat_mulVec_smul_eigen_pos` / `..._neg`（`ClaimEigenATildeDiag.lean`） | `v_± ≠ 0` と `c` 倍の固有ベクトル | 同 Step 2 |
 | `Ising2D.lambdaPlusR_ne_lambdaMinusR` | `λ_+ ≠ λ_-`（固有値の分離） | 同 Step 1 末尾（参照用へ移動） |
 | `Ising2D.checkPmat` / `checkDmat` / `checkC` | 人手証明の `P̌_μ`, `Ď_μ`, 任意定数 `c` | `diagonalization_check_P_D` |
