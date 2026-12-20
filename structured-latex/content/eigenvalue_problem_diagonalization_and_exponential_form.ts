@@ -5347,8 +5347,6 @@ c_2s_2^*
         " を含み、",
         math(String.raw`g`),
         " は実数の exp と ",
-        ref("real_cos_sin_and_pi_used_without_proof"),
-        " の ",
         math(String.raw`\cos`),
         " の値から、",
         math(String.raw`r`),
