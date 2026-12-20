@@ -288,7 +288,14 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
             have hn1 : 1 ≤ n := by omega
             have ha1 := inclusion_zz_to_rr_of_positive_is_at_least_one n hn1
             have hnreal : (n : ℝ) = ((-a : ℤ) : ℝ) := by exact_mod_cast hn
-            have hneg : ((-a : ℤ) : ℝ) = 0 := by simp [ha0]
+            have hneg : ((-a : ℤ) : ℝ) = 0 := by
+              calc
+                ((-a : ℤ) : ℝ) = (((0 : ℤ) - a : ℤ) : ℝ) := by rw [zero_sub]
+                _ = ((0 : ℤ) : ℝ) - (a : ℝ) :=
+                  inclusion_zz_to_rr_preserves_difference 0 a
+                _ = (0 : ℝ) - (a : ℝ) := by rw [inclusion_zz_to_rr_zero_intCast]
+                _ = (0 : ℝ) - 0 := by rw [ha0]
+                _ = 0 := real_minus_zero_is_self 0
             linarith
           · omega
       exact hdvd (by
