@@ -173,6 +173,108 @@ try {
       `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n`,
   }, 1, "MatrixComplex.*Ising2D.complexProof", { bypass: 4, unresolved: 0 });
 
+  const expRoot = "Ising2D.matrix_exp_product";
+  const expHelper = "Ising2D.matrix_add_pow_of_mul_comm";
+  const expRootDeclarations =
+    `DECL\t${expRoot}\tIsing2D.Test\ttheorem\t1\t\n` +
+    `DECL\t${expHelper}\tIsing2D.Test\ttheorem\t0\t\n` +
+    `USES\t${expRoot}\t${expHelper}\n`;
+  const expRootExternal = `USES\t${expHelper}\tadd_assoc\tMATRIX_PARAM\n`;
+  const expRootPairs = "matrix_sum_is_associative\tadd_assoc\t0:MatrixComplex\n";
+  const expRootTypes = `ROOT\t${expRoot}\tReal\nROOT\t${expRoot}\tComplex\n`;
+  runCase("matrix-exp-root-specializes-same-type-flow", {
+    labels: ["matrix_sum_is_associative"],
+    pairs: expRootPairs,
+    lean: [expRoot],
+    declarations: expRootDeclarations,
+    external: expRootExternal,
+    typeFlow: expRootTypes + `FLOW\t${expRoot}\t${expHelper}\tSAME\n`,
+  }, 1, "BYPASS.*matrix_sum_is_associative", { bypass: 1, unresolved: 0 });
+  runCase("matrix-exp-root-rejects-unknown-type-flow", {
+    labels: ["matrix_sum_is_associative"],
+    pairs: expRootPairs,
+    lean: [expRoot],
+    declarations: expRootDeclarations,
+    external: expRootExternal,
+    typeFlow: expRootTypes + `FLOW\t${expRoot}\t${expHelper}\tUNKNOWN\n`,
+  }, 1, "UNRESOLVED.*add_assoc", { bypass: 0, unresolved: 1 });
+  runCase("matrix-exp-root-keeps-known-and-unknown-flows", {
+    labels: ["matrix_sum_is_associative"],
+    pairs: expRootPairs,
+    lean: [expRoot],
+    declarations: expRootDeclarations,
+    external: expRootExternal,
+    typeFlow: expRootTypes + `FLOW\t${expRoot}\t${expHelper}\tSAME\n` +
+      `FLOW\t${expRoot}\t${expHelper}\tUNKNOWN\n`,
+  }, 1, "UNRESOLVED.*add_assoc", { bypass: 1, unresolved: 1 });
+  runCase("matrix-exp-root-keeps-missing-type-flow-unresolved", {
+    labels: ["matrix_sum_is_associative"],
+    pairs: expRootPairs,
+    lean: [expRoot],
+    declarations: expRootDeclarations,
+    external: expRootExternal,
+    typeFlow: expRootTypes,
+  }, 1, "UNRESOLVED.*add_assoc", { bypass: 0, unresolved: 1 });
+  const expMiddle = "Ising2D.genericCaller";
+  const twoEdgeDeclarations = expRootDeclarations.replace(
+    `USES\t${expRoot}\t${expHelper}\n`,
+    `DECL\t${expMiddle}\tIsing2D.Test\ttheorem\t0\t\n` +
+      `USES\t${expRoot}\t${expMiddle}\nUSES\t${expMiddle}\t${expHelper}\n`);
+  for (const [inner, outer, bypass, unresolved] of [
+    ["Complex", "UNKNOWN", 1, 0],
+    ["Complex", "", 1, 0],
+    ["Complex", "Real", 1, 0],
+    ["UNKNOWN", "Complex", 0, 1],
+    ["", "Complex", 0, 1],
+    ["UNKNOWN", "Real", 0, 1],
+    ["", "Real", 0, 1],
+  ] as const) {
+    runCase(`matrix-exp-root-two-edges-${inner || "missing"}-${outer || "missing"}`, {
+      labels: ["matrix_sum_is_associative"],
+      pairs: expRootPairs,
+      lean: [expRoot],
+      declarations: twoEdgeDeclarations,
+      external: expRootExternal,
+      typeFlow: expRootTypes +
+        (inner ? `FLOW\t${expMiddle}\t${expHelper}\t${inner}\n` : "") +
+        (outer ? `FLOW\t${expRoot}\t${expMiddle}\t${outer}\n` : ""),
+    }, 1, bypass ? "BYPASS.*matrix_sum_is_associative" : "UNRESOLVED.*add_assoc",
+      { bypass, unresolved });
+  }
+  runCase("matrix-exp-root-real-then-complex-keeps-real-only", {
+    labels: ["matrix_sum_is_associative", "matrix_sum_is_associative_real"],
+    pairs: expRootPairs + "matrix_sum_is_associative_real\tadd_assoc\t0:MatrixReal\n",
+    lean: [expRoot],
+    declarations: twoEdgeDeclarations,
+    external: expRootExternal,
+    typeFlow: expRootTypes + `FLOW\t${expMiddle}\t${expHelper}\tReal\n` +
+      `FLOW\t${expRoot}\t${expMiddle}\tComplex\n`,
+  }, 1, "BYPASS.*matrix_sum_is_associative_real", { bypass: 1, unresolved: 0 });
+  runCase("matrix-exp-root-does-not-confuse-real-with-complex", {
+    labels: ["matrix_sum_is_associative"],
+    pairs: expRootPairs,
+    lean: [expRoot],
+    declarations: expRootDeclarations,
+    external: expRootExternal,
+    typeFlow: expRootTypes + `FLOW\t${expRoot}\t${expHelper}\tReal\n`,
+  }, 0, "査定済み", { bypass: 0, unresolved: 0 });
+  runCase("unregistered-root-does-not-specialize", {
+    labels: ["matrix_sum_is_associative"],
+    pairs: expRootPairs,
+    lean: ["Ising2D.other"],
+    declarations: expRootDeclarations.replaceAll(expRoot, "Ising2D.other"),
+    external: expRootExternal,
+    typeFlow: `FLOW\tIsing2D.other\t${expHelper}\tSAME\n`,
+  }, 1, "UNRESOLVED.*add_assoc", { bypass: 0, unresolved: 1 });
+  runCase("invalid-root-specialization-is-rejected", {
+    labels: ["matrix_sum_is_associative"],
+    pairs: expRootPairs,
+    lean: ["Ising2D.other"],
+    declarations: expRootDeclarations.replaceAll(expRoot, "Ising2D.other"),
+    external: expRootExternal,
+    typeFlow: `ROOT\tIsing2D.other\tComplex\n`,
+  }, 1, "根の型特殊化の書き出しが不正");
+
   runCase("polymorphic-ring-specialized-to-complex-matrices", {
     labels: ["matrix_sum_is_commutative", "complex_numbers_form_a_field"],
     pairs: "matrix_sum_is_commutative\tadd_comm\t0:MatrixComplex\n" +
