@@ -18,6 +18,7 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimConjugateIndexO
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGamma2AtZeroModeIsISinhZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumIndexSet
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 namespace Ising2D
 
@@ -124,9 +125,8 @@ theorem hatFermi_conjugate_index_nonzero (P : IsingParam) (M : ℕ) (hM : 2 ≤ 
           -- 4 行目: (∵ def_gamma1_gamma2_of_theta を -θ_μ に適用)
       _ = P.const.c1 * P.const.c2star
             - P.const.s1 * P.const.s2star * Real.cos (thetaInteger M μ) := by
-          rw [inclusion_rr_to_cc_is_injective (real_inclusion_cos_neg (thetaInteger M μ))]
-          -- 5 行目: (∵ cos_of_negated_real (θ → θ_μ) と inclusion_rr_to_cc_is_injective
-          --          (a → cos(-θ_μ), b → cos θ_μ))
+          rw [imported_real_cos_neg (thetaInteger M μ)]
+          -- 5 行目: (∵ real_cos_sin_and_pi_used_without_proof の偶奇性 (θ → θ_μ))
       _ = gamma1R P.const (thetaInteger M μ) := rfl
           -- 6 行目: (∵ def_gamma1_gamma2_of_theta)
   refine ⟨?_, ?_, hγ1, ?_⟩
