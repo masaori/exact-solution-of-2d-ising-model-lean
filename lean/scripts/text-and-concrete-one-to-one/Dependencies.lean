@@ -331,11 +331,9 @@ def typedExternalUses (guards : Std.HashMap Name (Option (Array Nat))) (e : Expr
       !further.contains (``mul_assoc, "UNRESOLVED_TYPE") do
     throwError "追加の引数を適用した無名関数の型引数を失った"
 
-/-- 行列二項定理へ至る経路で、呼出し側の最初の型引数を渡したかを記録する。
+/-- 補助宣言へ至る経路で、呼出し側の最初の型引数を渡したかを記録する。
 判定できない引数は具体型に推測せず UNKNOWN として残す。 -/
-def matrixTypeFlowTargets : List Name :=
-  [``Ising2D.matrix_exp_product, ``Ising2D.matrix_exp_partial_sum_add_eq_sum_triangle,
-    ``Ising2D.matrix_add_pow_of_mul_comm]
+def isIsingUserName (n : Name) : Bool := (`Ising2D).isPrefixOf (userName n)
 
 partial def matrixTypeFlowAux (e : Expr) (sourceType : Option Nat) (allowType : Bool) :
     StateT (Std.HashSet (Expr × Option Nat) × Std.HashSet (Name × String)) CoreM Unit := do
@@ -356,7 +354,7 @@ partial def matrixTypeFlowAux (e : Expr) (sourceType : Option Nat) (allowType : 
         return
     let fn := e.getAppFn
     let args := e.getAppArgs
-    if fn.isConst && matrixTypeFlowTargets.contains fn.constName! then
+    if fn.isConst && isIsingUserName fn.constName! then
       let tag ← if args.isEmpty then pure "UNKNOWN" else do
         let direct ← bypassTypeTag args[0]!
         if direct == "Real" || direct == "Complex" then pure direct
@@ -501,4 +499,6 @@ def matrixTypeFlow (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
     for (d, tag) in (externalUses.getD r {}).toList do
       externalOut.putStrLn s!"USES\t{u}\t{d}\t{tag}"
     for (d, tag) in (typeFlow.getD r {}).toList do
-      typeFlowOut.putStrLn s!"FLOW\t{u}\t{userName d}\t{tag}"
+      let target := rootDecl env d
+      if (uses.getD r {}).contains target then
+        typeFlowOut.putStrLn s!"FLOW\t{u}\t{userName target}\t{tag}"

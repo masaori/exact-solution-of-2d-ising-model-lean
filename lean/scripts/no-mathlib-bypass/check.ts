@@ -168,7 +168,7 @@ function pathToConcreteSpecialization(direct: string, desired: "Real" | "Complex
     seen.add(key);
     if (fixed && decls.get(current)) return [...path].reverse();
     for (const [parent, tag] of typedReverse.get(current) ?? []) {
-      if (tag === "UNKNOWN" || (tag !== "SAME" && tag !== desired)) continue;
+      if (!fixed && (tag === "UNKNOWN" || (tag !== "SAME" && tag !== desired))) continue;
       queue.push({ current: parent, fixed: fixed || tag === desired, path: [...path, parent] });
     }
   }
@@ -205,11 +205,10 @@ for (const [lemma, byGuard] of labelsByLemma) for (const [tag, labels] of byGuar
     for (const label of labels) violations.add(`${label}\t${lemma}\t${direct}\t${tag}\t${path.join(" → ")}`);
   }
 }
-// 汎用行列二項定理の型引数を、具体版からの実際の適用に沿って確定する。
+// 多相補助宣言の型引数を、具体版からの実際の適用に沿って確定する。
 for (const line of unresolved) {
   const [direct, lemma, shape] = line.split("\t");
-  if (direct !== "Ising2D.matrix_add_pow_of_mul_comm" ||
-      !["PARAM", "MATRIX_PARAM"].includes(shape)) continue;
+  if (!["PARAM", "MATRIX_PARAM"].includes(shape)) continue;
   for (const desired of ["Real", "Complex"] as const) {
     const tag = shape === "PARAM" ? desired : `Matrix${desired}`;
     const labels = labelsByLemma.get(lemma)?.get(tag);
@@ -227,8 +226,7 @@ const reachableBareDecls = new Set<string>();
 for (const line of unresolved) {
   const [direct, lemma, reason] = line.split("\t");
   if (reason === "UNRESOLVED_BARE") bareDecls.add(direct);
-  const path = direct === "Ising2D.matrix_add_pow_of_mul_comm" &&
-      ["PARAM", "MATRIX_PARAM"].includes(reason)
+  const path = ["PARAM", "MATRIX_PARAM"].includes(reason)
     ? unknownPathToConcrete(direct) : pathToConcrete(direct);
   if (!path) continue;
   if (reason === "UNRESOLVED_BARE") reachableBareDecls.add(direct);

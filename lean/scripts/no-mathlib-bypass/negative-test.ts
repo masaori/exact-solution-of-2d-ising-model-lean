@@ -69,6 +69,30 @@ try {
       `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n`,
   }, 1, "MatrixComplex.*Ising2D.complexProof", { bypass: 4, unresolved: 0 });
 
+  runCase("arbitrary-generic-helper-specializes-through-its-callers", {
+    labels: ["matrix_scalar_assoc_complex"],
+    pairs: "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.genericHelper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.genericHelper\n",
+    external: "USES\tIsing2D.genericHelper\tMatrix.mul_assoc\tPARAM\n",
+    typeFlow: "FLOW\tIsing2D.example\tIsing2D.genericHelper\tComplex\n",
+  }, 1, "BYPASS.*Ising2D.example → Ising2D.genericHelper", { bypass: 1, unresolved: 0 });
+
+  runCase("specialized-helper-keeps-its-type-through-an-untyped-caller-edge", {
+    labels: ["matrix_scalar_assoc_complex"],
+    pairs: "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.specializedHelper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "DECL\tIsing2D.genericHelper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.specializedHelper\n" +
+      "USES\tIsing2D.specializedHelper\tIsing2D.genericHelper\n",
+    external: "USES\tIsing2D.genericHelper\tMatrix.mul_assoc\tPARAM\n",
+    typeFlow: "FLOW\tIsing2D.example\tIsing2D.specializedHelper\tUNKNOWN\n" +
+      "FLOW\tIsing2D.specializedHelper\tIsing2D.genericHelper\tComplex\n",
+  }, 1, "BYPASS.*Ising2D.example → Ising2D.specializedHelper → Ising2D.genericHelper",
+    { bypass: 1, unresolved: 0 });
+
   runCase("generic-matrix-itself-concrete-stays-unresolved", {
     labels: ["matrix_scalar_assoc_real", "matrix_scalar_assoc_complex",
       "matrix_add_assoc_real", "matrix_add_assoc_complex"],
