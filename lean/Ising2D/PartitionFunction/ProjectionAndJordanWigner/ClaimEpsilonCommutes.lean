@@ -242,9 +242,10 @@ theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
     cases n with
     | zero =>
       rw [H1plus]
-      refine Commute.sum_right _ _ _ fun m _ => ?_
-      exact (commute_of_two_anticomm (epsilon_anticomm_Y m)
-        (epsilon_anticomm_Z (nextSite m))).smul_right _
+      exact commuting_with_finite_sum_tensorPow 0 (epsilon 1) _ fun m =>
+        mul_smul_comm_of_commute_tensorPow _ _ _
+          (commute_of_two_anticomm (epsilon_anticomm_Y m)
+            (epsilon_anticomm_Z (nextSite m))).eq
     | succ r =>
       rw [H1plus_eq_sub r]
       have hsum : epsilon (r + 2) *
