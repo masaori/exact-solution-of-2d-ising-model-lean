@@ -1,9 +1,4 @@
 # 本文で証明する主張のラベル<TAB>同じ結論の候補となる mathlib の定理・定義<TAB>型引数の位置:型
-sqrt_nonnegative_existence_uniqueness	Real.sq_sqrt	-
-sqrt_nonnegative_existence_uniqueness	sq_eq_sq₀	0:Real
-sqrt_nonnegative_existence_uniqueness	Real.mul_self_sqrt	-
-sqrt_nonnegative_existence_uniqueness	Real.sqrt_eq_iff_mul_self_eq	-
-sqrt_nonnegative_existence_uniqueness	Real.sqrt_eq_iff_eq_sq	-
 expansion_of_finite_product_of_two_term_sums_of_real_numbers	Finset.prod_univ_sum	1:Real
 expansion_of_finite_product_of_two_term_sums_of_real_numbers	Fintype.prod_sum	1:Real
 expansion_of_finite_product_of_two_term_sums_of_real_numbers	Fintype.prod_add	1:Real
