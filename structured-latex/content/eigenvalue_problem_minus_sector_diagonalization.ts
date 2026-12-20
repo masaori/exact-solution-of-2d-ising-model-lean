@@ -2515,6 +2515,21 @@ X^{k+1}P
     ],
     proof: [
       paragraph([
+        "準備として、", math(String.raw`A,B,C \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " に対する交換子の第 1 引数の加法性を、成分ごとの行列の和（", ref("def_matrix_sum"), "）から示す。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[A+B,C]
+&= (A+B)C-C(A+B) &&(\because \blkref{def_matrix_commutator}) \\
+&= (AC+BC)-C(A+B) &&(\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+&= (AC+BC)-(CA+CB) &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
+&= (AC+BC)+(-(CA+CB)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= (AC+BC)+((-CA)+(-CB)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
+&= (AC+(-CA))+(BC+(-CB)) &&(\because \mathbb{C}\text{ の加法の結合律・交換律 }\blkref{complex_numbers_form_a_field}\text{ を各成分に適用}) \\
+&= (AC-CA)+(BC-CB) &&(\because \blkref{matrix_difference_is_sum_with_negation}\text{ を逆向きに適用}) \\
+&= [A,C]+[B,C] &&(\because \blkref{def_matrix_commutator}\text{ を逆向きに適用})
+\end{aligned}`),
+      paragraph([
         "Step 1（サイトごとの交換関係）。",
         math(String.raw`j \in \{1,\dots,M_{\mathrm{col}}\}`),
         " について次を示す。",
@@ -2846,7 +2861,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left[\sum_{a=1}^{M_{\mathrm{col}}} Z_aY_a,\ Z_j\right]
    &&(\because \blkref{def_H2}) \\
 &= \sum_{a=1}^{M_{\mathrm{col}}}\left[Z_aY_a,\ Z_j\right]
-   &&(\because \text{交換子の第 1 引数についての } \mathbb{C} \text{ 線型性}) \\
+   &&(\because \text{上の準備で示した加法性を有限和に反復適用}) \\
 &= \left[Z_jY_j,\ Z_j\right] + \sum_{\substack{1 \leq a \leq M_{\mathrm{col}} \\ a \neq j}}\left[Z_aY_a,\ Z_j\right]
    &&(\because a = j \text{ の項を有限和から分ける}) \\
 &= \left[Z_jY_j,\ Z_j\right] + \sum_{\substack{1 \leq a \leq M_{\mathrm{col}} \\ a \neq j}} O
@@ -2866,7 +2881,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left[\sum_{a=1}^{M_{\mathrm{col}}} Z_aY_a,\ Y_j\right]
    &&(\because \blkref{def_H2}) \\
 &= \sum_{a=1}^{M_{\mathrm{col}}}\left[Z_aY_a,\ Y_j\right]
-   &&(\because \text{交換子の第 1 引数についての } \mathbb{C} \text{ 線型性}) \\
+   &&(\because \text{上の準備で示した加法性を有限和に反復適用}) \\
 &= \left[Z_jY_j,\ Y_j\right] + \sum_{\substack{1 \leq a \leq M_{\mathrm{col}} \\ a \neq j}}\left[Z_aY_a,\ Y_j\right]
    &&(\because a = j \text{ の項を有限和から分ける}) \\
 &= \left[Z_jY_j,\ Y_j\right] + \sum_{\substack{1 \leq a \leq M_{\mathrm{col}} \\ a \neq j}} O
@@ -2894,7 +2909,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left[\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\right) + Y_{M_{\mathrm{col}}}Z_1,\ Z_j\right]
    &&(\because \blkref{def_H1_minus}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Z_j\right] + \left[Y_{M_{\mathrm{col}}}Z_1,\ Z_j\right]
-   &&(\because \text{交換子の第 1 引数についての } \mathbb{C} \text{ 線型性}) \\
+   &&(\because \text{上の準備で示した加法性を有限和に反復適用}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Z_j\right] + O
    &&(\because \text{上で示した } \left[Y_aZ_b, Z_j\right] = O\ (b \neq j) \text{ を } a = M_{\mathrm{col}},\ b = 1 \neq j \text{ に適用}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Z_j\right]
@@ -2923,7 +2938,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left[\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\right) + Y_{M_{\mathrm{col}}}Z_1,\ Z_1\right]
    &&(\because \blkref{def_H1_minus}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Z_1\right] + \left[Y_{M_{\mathrm{col}}}Z_1,\ Z_1\right]
-   &&(\because \text{交換子の第 1 引数についての加法性}) \\
+   &&(\because \text{上の準備で示した加法性}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1} O + \left[Y_{M_{\mathrm{col}}}Z_1,\ Z_1\right]
    &&(\because \text{上で示した } \left[Y_aZ_b, Z_j\right] = O\ (b \neq j) \text{ を } a = m,\ b = m+1 \geq 2,\ j = 1 \text{ として各項へ同時適用}) \\
 &= O + \left[Y_{M_{\mathrm{col}}}Z_1,\ Z_1\right]
@@ -2951,7 +2966,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left[\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\right) + Y_{M_{\mathrm{col}}}Z_1,\ Y_j\right]
    &&(\because \blkref{def_H1_minus}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Y_j\right] + \left[Y_{M_{\mathrm{col}}}Z_1,\ Y_j\right]
-   &&(\because \text{交換子の第 1 引数についての } \mathbb{C} \text{ 線型性}) \\
+   &&(\because \text{上の準備で示した加法性を有限和に反復適用}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Y_j\right] + O
    &&(\because \text{上で示した } \left[Y_aZ_b, Y_j\right] = O\ (a \neq j) \text{ を } a = M_{\mathrm{col}} \neq j,\ b = 1 \text{ に適用}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Y_j\right]
@@ -2980,7 +2995,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left[\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\right) + Y_{M_{\mathrm{col}}}Z_1,\ Y_{M_{\mathrm{col}}}\right]
    &&(\because \blkref{def_H1_minus}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1}\left[Y_mZ_{m+1},\ Y_{M_{\mathrm{col}}}\right] + \left[Y_{M_{\mathrm{col}}}Z_1,\ Y_{M_{\mathrm{col}}}\right]
-   &&(\because \text{交換子の第 1 引数についての加法性}) \\
+   &&(\because \text{上の準備で示した加法性}) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1} O + \left[Y_{M_{\mathrm{col}}}Z_1,\ Y_{M_{\mathrm{col}}}\right]
    &&(\because \text{上で示した } \left[Y_aZ_b, Y_j\right] = O\ (a \neq j) \text{ を } a = m \leq M_{\mathrm{col}}-1,\ b = m+1,\ j = M_{\mathrm{col}} \text{ として各項へ同時適用}) \\
 &= O + \left[Y_{M_{\mathrm{col}}}Z_1,\ Y_{M_{\mathrm{col}}}\right]
