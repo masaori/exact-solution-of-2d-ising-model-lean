@@ -27,8 +27,8 @@
   （実数の側 `anticomm_exponent_real_chain`、複素数の側 `anticomm_exponent_complex_chain`）を補題として立て、
   人手の行と 1 段ずつ対応させる。その前後の 2 段は人手の行ではなく読みである:
   `checkPhase M j λ` を人手の `e_{j,λ} = exp((-i)(j_ℝ θ~_λ)_ℂ)` と読む段（`checkPhase_eq_exp_neg_I_mul`。`ReductionToATheta/DefinitionHalfIntegerModes.lean`）と、
-  `exp_sum` の Lean の形 `expPhase_sum`（`exp(-√-1·2π jk/M)` の和）を人手の読み
-  「左辺の指数 `2πijκ/N` は `i(y_j)_ℂ`」の形に直した `exp_sum_as_I_mul_real`（`k ↦ -κ` で当て、`M ∣ x ⟺ M ∣ -x`）。
+  本文と同じ正の虚指数の `expPhasePositive_sum` を人手の読み
+  「左辺の指数 `2πijκ/N` は `i(y_j)_ℂ`」の形に直した `exp_sum_as_I_mul_real`。
   `exp_sum_as_I_mul_real` の和の添字と `checkZ`・`checkY` の位相の添字は、どちらも人手の添字の像 `finIndexToZZ M j`（`def_index_set_from_one_to_n`）である。
 * 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
 * 準備 2 の 2 本の鎖が実際に使うのは、実数の鎖では標数 2 でない体の等式（`1/2 + 1/2 = 1`）と `ℤ` からの環準同型が
@@ -219,8 +219,8 @@ theorem anticomm_exponent_complex_chain {a b y : ℝ} (h : a + b = -y) :
 
 /-- （読み）人手の `exp_sum` を `N` と `κ` で当てた形:
 `∑_{j=1}^{N} exp(i(y_j)_ℂ) = (M_col)_ℂ δ^{(M_col)}_{(κ,0)}`（`y_j = 2π j_ℝ κ_ℝ / (M_col)_ℝ`）。
-人手は「`exp_sum` の左辺の指数 `2πijκ/N` は `i(y_j)_ℂ`」と読む。Lean の `exp_sum` の具体版 `expPhase_sum` は
-`exp(-√-1·2π jk/M)` の和で述べてあるので、`k ↦ -κ` で当て、`M ∣ x ⟺ M ∣ -x` で `δ` を戻す。 -/
+人手は「`exp_sum` の左辺の指数 `2πijκ/N` は `i(y_j)_ℂ`」と読む。
+Lean でも正の虚指数の具体版 `expPhasePositive_sum` を `k ↦ κ` で当てる。 -/
 theorem exp_sum_as_I_mul_real (hM : M ≠ 0) (κ : ℤ) :
     ∑ j : Fin M, Complex.exp (Complex.I
         * ((2 * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * (κ : ℝ) / ((inclusionNNtoZZ M : ℤ) : ℝ) : ℝ) : ℂ))
@@ -229,16 +229,23 @@ theorem exp_sum_as_I_mul_real (hM : M ≠ 0) (κ : ℤ) :
   have hterm : ∀ j : Fin M,
       Complex.exp (Complex.I
           * ((2 * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * (κ : ℝ) / ((inclusionNNtoZZ M : ℤ) : ℝ) : ℝ) : ℂ))
-        = expPhase M (finIndexToZZ M j * (-κ)) := by
+        = Complex.exp (Complex.I *
+            ((((2 : ℝ) * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * (κ : ℝ) /
+              (M : ℝ) : ℝ) : ℂ))) := by
     intro j
-    -- Lean だけの段: 分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` の `(M : ℤ)` へ移す（`expPhase` の分母 `(M : ℂ)` へは続く `push_cast` が運ぶ）
-    rw [expPhase, inclusionNNtoZZ_eq_natCast]
-    congr 1
-    push_cast
-    ring
-  rw [Finset.sum_congr rfl fun j _ => hterm j, expPhase_sum hM (-κ), deltaMod, deltaMod,
-    sub_zero, sub_zero]
-  simp only [dvd_neg]
+    rw [inclusionNNtoZZ_eq_natCast]
+    norm_cast
+  calc
+    (∑ j : Fin M, Complex.exp (Complex.I
+        * ((2 * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * (κ : ℝ) /
+            ((inclusionNNtoZZ M : ℤ) : ℝ) : ℝ) : ℂ))) =
+        ∑ j : Fin M, Complex.exp (Complex.I *
+          ((((2 : ℝ) * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * (κ : ℝ) /
+            (M : ℝ) : ℝ) : ℂ))) := by
+              apply Finset.sum_congr rfl
+              intro j _
+              exact hterm j
+    _ = (M : ℂ) * deltaMod M κ 0 := expPhasePositive_sum hM κ
 
 /-! ## 原文の 3 つの反交換関係（`μ, ν ∈ ℤ` 版） -/
 
