@@ -11,6 +11,9 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
 
 namespace Ising2D
 
@@ -59,9 +62,17 @@ private theorem sum_eq_single_with_right_zero {n : ℕ} (f : Fin n → TensorPow
     _ = f p := matrix_add_zero_matrix_tensorPow _
 
 private theorem commutator_add_left (A B C : TensorPow M) :
-    ⁅A + B, C⁆ = ⁅A, C⁆ + ⁅B, C⁆ := by
-  simp only [Ring.lie_def, add_mul, mul_add]
-  abel
+    ⁅A + B, C⁆ = ⁅A, C⁆ + ⁅B, C⁆ :=
+  calc
+    ⁅A + B, C⁆ = (A + B) * C - C * (A + B) := Ring.lie_def _ _
+    _ = (A * C + B * C) - C * (A + B) := by rw [add_mul_matrix_tensorPow]
+    _ = (A * C + B * C) - (C * A + C * B) := by rw [mul_add_matrix_tensorPow]
+    _ = (A * C + B * C) + -(C * A + C * B) := sub_eq_add_neg_tensorPow _ _
+    _ = (A * C + B * C) + (-(C * A) + -(C * B)) := by rw [neg_add_tensorPow]
+    _ = (A * C + -(C * A)) + (B * C + -(C * B)) := by abel
+    _ = (A * C - C * A) + (B * C - C * B) := by
+      rw [sub_eq_add_neg_tensorPow, sub_eq_add_neg_tensorPow]
+    _ = ⁅A, C⁆ + ⁅B, C⁆ := by rw [Ring.lie_def, Ring.lie_def]
 
 /-- `Fin M` による本文の周期的な `j-1`。 -/
 def previousSite (M : ℕ) (hM : 2 ≤ M) (j : Fin M) : Fin M :=
