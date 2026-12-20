@@ -37,6 +37,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 
 namespace Ising2D
 
@@ -287,7 +288,7 @@ theorem abs_dgammaK_le_one {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : |dgammaK θ 
         _ < |Real.sinh κ| * Real.sinh (gammaK θ κ) := mul_lt_mul_of_pos_right hc hpos
         _ < |Real.sinh κ| * |Real.sinh κ| := mul_lt_mul_of_pos_left hc h0
         _ = |Real.sinh κ| ^ 2 := by ring
-        _ = Real.sinh κ ^ 2 := sq_abs (Real.sinh κ)
+        _ = Real.sinh κ ^ 2 := square_of_real_absolute_value (Real.sinh κ)
     exact absurd hle (not_le.2 hgt)
   rw [dgammaK, abs_div, abs_of_pos hpos, div_le_one hpos]
   exact habs

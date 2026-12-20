@@ -2245,7 +2245,7 @@ S > 0
         String.raw`\begin{aligned}
 \sinh^2\kappa
 &= |\sinh\kappa|^2
-   &&(\because\ \text{the square of the absolute value of a real number equals its square}) \\
+   &&(\because\ \blkref{square_of_real_absolute_value}\ (q \to \sinh\kappa)) \\
 &= |\sinh\kappa|\cdot|\sinh\kappa|
    &&(\because\ \text{the notation for powers}) \\
 &> |\sinh\kappa|\cdot\sinh\gamma

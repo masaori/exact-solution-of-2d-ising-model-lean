@@ -338,13 +338,16 @@ theorem ann_conjTranspose (i : Fin M) : (F.ann i)ᴴ = F.cre i := by
 
 /-- **原文 (4) 前半**: `ň_μ^* = ň_μ`。 -/
 theorem nOp_conjTranspose (i : Fin M) : (F.nOp i)ᴴ = F.nOp i := by
-  rw [nOp_def, Matrix.conjTranspose_mul, F.ann_conjTranspose, F.hstar, ← nOp_def]
+  rw [nOp_def, conjTranspose_mul_tensorPow, F.ann_conjTranspose, F.hstar, ← nOp_def]
 
 /-- `R_ν^{(ε(ν))}` はエルミート（`ň_ν^* = ň_ν` と `(I − ň_ν)^* = I − ň_ν`）。 -/
 theorem defFactor_conjTranspose (T : Finset (Fin M)) (ν : Fin M) : (F.defFactor T ν)ᴴ = F.defFactor T ν := by
   by_cases h : ν ∈ T
   · rw [F.defFactor_of_mem' h, F.nOp_conjTranspose]
-  · rw [F.defFactor_of_notMem' h, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, F.nOp_conjTranspose]
+  · rw [F.defFactor_of_notMem' h]
+    have hlin := conjTranspose_add_smul_tensorPow (1 : ℂ) (-1 : ℂ) (1 : TensorPow M) (F.nOp ν)
+    simpa only [one_smul, neg_one_smul, star_one, star_neg, sub_eq_add_neg,
+      Matrix.conjTranspose_one, F.nOp_conjTranspose] using hlin
 
 /-- **原文 (4) 後半**: `Q̌_ε^* = Q̌_ε`（`Q̌_ε` の定義（冒頭）の積を開き、積の順の反転・各因子のエルミート性・因子の可換性を当てる）。 -/
 theorem Qproj_conjTranspose : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), (F.Qproj T)ᴴ = F.Qproj T

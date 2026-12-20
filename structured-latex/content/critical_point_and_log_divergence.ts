@@ -2222,7 +2222,7 @@ S > 0
         String.raw`\begin{aligned}
 \sinh^2\kappa
 &= |\sinh\kappa|^2
-   &&(\because\ \text{実数の絶対値の 2 乗は 2 乗に等しい}) \\
+   &&(\because\ \blkref{square_of_real_absolute_value}\ (q \to \sinh\kappa)) \\
 &= |\sinh\kappa|\cdot|\sinh\kappa|
    &&(\because\ \text{冪の記法}) \\
 &> |\sinh\kappa|\cdot\sinh\gamma
