@@ -66,6 +66,7 @@ partial def isComplexScalarType (e : Expr) (fuel : Nat := 12) : MetaM Bool := do
   unless head.isConst do return false
   let name := head.constName!
   if name == ``Complex then return true
+  if e.hasLooseBVar 0 then return false
   if fuel == 0 then return false
   if let some unfolded ← Lean.Meta.delta? e (fun n => n == name) then
     return ← isComplexScalarType unfolded (fuel - 1)
@@ -79,6 +80,7 @@ partial def isComplexMatrixType (e : Expr) (fuel : Nat := 12) : MetaM Bool := do
     let args := e.getAppArgs
     if args.size != 3 then return false
     return ← isComplexScalarType args[2]!
+  if e.hasLooseBVar 0 then return false
   if fuel == 0 then return false
   if let some unfolded ← Lean.Meta.delta? e (fun n => n == name) then
     return ← isComplexMatrixType unfolded (fuel - 1)
@@ -149,8 +151,9 @@ def directComplexMatrixLaw? (e : Expr) : MetaM (Option (String × Name)) := do
   unless info.fromClass do return none
   let args := e.getAppArgs
   unless info.numParams < args.size && !args.isEmpty do return none
-  if ← projectionFieldIsConcreteProof e info then return none
-  if ← isComplexMatrixType args[0]! then return some (label, name)
+  if ← isComplexMatrixType args[0]! then
+    if ← projectionFieldIsConcreteProof e info then return none
+    return some (label, name)
   return none
 
 /-- 複素数の体の主張と同じ等式を返すクラス射影を、通常の演算射影と区別する。 -/
@@ -164,8 +167,8 @@ def directComplexFieldAxiom? (e : Expr) : MetaM (Option Name) := do
   unless info.fromClass do return none
   let args := e.getAppArgs
   unless info.numParams < args.size && !args.isEmpty do return none
-  if ← projectionFieldIsConcreteProof e info then return none
   unless ← isComplexScalarType args[0]! do return none
+  if ← projectionFieldIsConcreteProof e info then return none
   let some ci := env.find? name | return none
   let proof ← forallTelescope ci.type fun _ body => isProp body
   return if proof then some name else none
@@ -213,6 +216,7 @@ partial def genericProjectionType (e : Expr) (fuel : Nat := 12) : MetaM (Option 
     let args := e.getAppArgs
     if args.size != 3 then return none
     return if (← genericProjectionType args[2]! (fuel - 1)).isSome then some "Matrix" else none
+  if e.hasLooseBVar 0 then return some "Unknown"
   if fuel == 0 then return none
   if let some unfolded ← Lean.Meta.delta? e (fun n => n == head.constName!) then
     return ← genericProjectionType unfolded (fuel - 1)
@@ -229,7 +233,6 @@ def directGenericFieldProjection? (e : Expr) : MetaM (Option (Name × String)) :
   unless info.fromClass do return none
   let args := e.getAppArgs
   unless info.numParams < args.size && !args.isEmpty do return none
-  if ← projectionFieldIsConcreteProof e info then return none
   let some shape ← genericProjectionType args[0]! | return none
   return some (name, shape)
 
@@ -522,11 +525,14 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     for (label, projection) in (← complexFieldAxioms value).toList do
       violations := violations.insert (label, root, projection)
     for (projection, shape) in (← genericFieldProjections value).toList do
-      if shape == "Any" && complexFieldAxiomProjections.contains projection then
+      if (shape == "Any" || shape == "Unknown") &&
+          complexFieldAxiomProjections.contains projection then
         generic := generic.insert (root, "complex_numbers_form_a_field", projection, "Complex")
       if let some label := complexMatrixLawLabel? projection then
-        generic := generic.insert (root, label, projection,
-          if shape == "Matrix" then "Complex" else "MatrixComplex")
+        if shape == "Matrix" || shape == "Unknown" then
+          generic := generic.insert (root, label, projection, "Complex")
+        if shape == "Any" || shape == "Unknown" then
+          generic := generic.insert (root, label, projection, "MatrixComplex")
   for (label, name, projection) in violations.toList do
     IO.eprintln s!"BYPASS\t{label}\t{name}\t{projection}"
   let genericOut ← IO.FS.Handle.mk
