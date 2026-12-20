@@ -5805,9 +5805,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
         math(String.raw`w \neq 0_{\mathbb{C}}`),
         " について ",
         math(String.raw`w^{-1}`),
-        " はその乗法の逆元（",
-        ref("multiplicative_group_of_cc"),
-        " の逆元と同じ元）、商は ",
+        " はその乗法の逆元であり、商は ",
         ref("def_complex_quotient"),
         " の ",
         math(String.raw`z/w = z\,w^{-1}`),
@@ -7358,9 +7356,25 @@ d\,u
         math(String.raw`g \to P_A(\theta)`),
         "）から ",
         math(String.raw`P_A(\theta) \in R^{\times}`),
-        " であり、",
-        ref("def_invertible_elements_of_R"),
-        " の逆元の一意性から ",
+        " である。逆行列との一致は次の鎖で示す。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+P_A(\theta)^{-1}
+&= P_A(\theta)^{-1}I_{\mathrm{Mat}(2,\mathbb{C})}
+   &&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{を右辺から左辺へ})\\
+&= P_A(\theta)^{-1}(P_A(\theta)h)
+   &&(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\ (B\to P_A(\theta))\text{: }P_A(\theta)h=I_{\mathrm{Mat}(2,\mathbb{C})})\\
+&= (P_A(\theta)^{-1}P_A(\theta))h
+   &&(\because\ \blkref{mat_mult_associative}\ \text{を右辺から左辺へ})\\
+&= I_{\mathrm{Mat}(2,\mathbb{C})}h
+   &&(\because\ \blkref{def_invertible_elements_of_R}\ \text{の逆元の性質})\\
+&= h
+   &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})
+\end{aligned}`,
+      ),
+      paragraph([
+        "したがって ",
         math(String.raw`P_A(\theta)^{-1} = h`),
         "、特に ",
         math(String.raw`P_A(\theta)P_A(\theta)^{-1} = I_{\mathrm{Mat}(2,\mathbb{C})}`),

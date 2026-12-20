@@ -27,6 +27,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Th
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 
 namespace Ising2D
 
@@ -96,7 +97,7 @@ theorem onsager_free_energy_expression (P : IsingParam) {δ : ℝ} (hδ0 : 0 ≤
     Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM P δ M)) atTop
       (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
         + 1 / (4 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaFn P θ)) := by
-  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  have hpi : Real.pi ≠ 0 := ne_of_gt pi_is_positive
   -- 人手の極限の鎖の第 4 行の収束（∵ `gamma_is_continuous` と `riemann_sum_to_integral`。実数解析への移行点）
   have hsum := riemann_sum_to_integral (gamma_is_continuous P) hδ0 hδ1.le
   -- 人手の極限の鎖の第 3 行（∵ 収束する実数列の定数倍は収束し、極限が定数倍になる）
@@ -108,7 +109,7 @@ theorem onsager_free_energy_expression (P : IsingParam) {δ : ℝ} (hδ0 : 0 ≤
       + 1 / 2 * (1 / (2 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaFn P θ)
       = 1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
         + 1 / (4 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaFn P θ := by
-    field_simp
+    field_simp [hpi]
     ring
   rw [← hval]
   -- 人手の極限の鎖の第 1 行（∵ 上で得た `(1/M) log Λ^{(δ)}_M` の表示を代入。`M > 0` の項で一致）

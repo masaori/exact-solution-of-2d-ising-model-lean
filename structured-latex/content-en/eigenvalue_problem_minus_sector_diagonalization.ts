@@ -5870,9 +5870,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
         math(String.raw`w \neq 0_{\mathbb{C}}`),
         ", ",
         math(String.raw`w^{-1}`),
-        " is its multiplicative inverse (the same element as the inverse of ",
-        ref("multiplicative_group_of_cc"),
-        "), and the quotient is ",
+        " is its multiplicative inverse, and the quotient is ",
         math(String.raw`z/w = z\,w^{-1}`),
         " of ",
         ref("def_complex_quotient"),
@@ -7432,9 +7430,25 @@ d\,u
         math(String.raw`g \to P_A(\theta)`),
         ") gives ",
         math(String.raw`P_A(\theta) \in R^{\times}`),
-        ", and uniqueness of the inverse in ",
-        ref("def_invertible_elements_of_R"),
-        " gives ",
+        ". The inverse agrees with the displayed matrix by the following chain.",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+P_A(\theta)^{-1}
+&= P_A(\theta)^{-1}I_{\mathrm{Mat}(2,\mathbb{C})}
+   &&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{from the right-hand side to the left-hand side})\\
+&= P_A(\theta)^{-1}(P_A(\theta)h)
+   &&(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\ (B\to P_A(\theta))\text{: }P_A(\theta)h=I_{\mathrm{Mat}(2,\mathbb{C})})\\
+&= (P_A(\theta)^{-1}P_A(\theta))h
+   &&(\because\ \blkref{mat_mult_associative}\ \text{from the right-hand side to the left-hand side})\\
+&= I_{\mathrm{Mat}(2,\mathbb{C})}h
+   &&(\because\ \blkref{def_invertible_elements_of_R}\ \text{: inverse property})\\
+&= h
+   &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Thus ",
         math(String.raw`P_A(\theta)^{-1} = h`),
         "; in particular ",
         math(String.raw`P_A(\theta)P_A(\theta)^{-1} = I_{\mathrm{Mat}(2,\mathbb{C})}`),

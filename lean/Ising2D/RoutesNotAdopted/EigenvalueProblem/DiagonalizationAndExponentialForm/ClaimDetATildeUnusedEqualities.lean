@@ -6,6 +6,29 @@
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
 
+namespace Ising2D.DetAGeneralTheta
+
+/-- 参照用の複素数の積の逆元の導出。 -/
+private theorem inverse_of_complex_product (a b : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) :
+    (a * b)⁻¹ = a⁻¹ * b⁻¹ := by
+  have hab : a * b ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero a b ha hb
+  have hright : (a * b) * (a⁻¹ * b⁻¹) = 1 := by
+    calc (a * b) * (a⁻¹ * b⁻¹)
+        = a * (b * (a⁻¹ * b⁻¹)) := complex_numbers_form_a_field_mul_assoc a b (a⁻¹ * b⁻¹)
+      _ = a * ((b * a⁻¹) * b⁻¹) := by rw [← complex_numbers_form_a_field_mul_assoc b a⁻¹ b⁻¹]
+      _ = a * ((a⁻¹ * b) * b⁻¹) := by rw [complex_numbers_form_a_field_mul_comm b a⁻¹]
+      _ = (a * (a⁻¹ * b)) * b⁻¹ := (complex_numbers_form_a_field_mul_assoc a (a⁻¹ * b) b⁻¹).symm
+      _ = ((a * a⁻¹) * b) * b⁻¹ := by rw [← complex_numbers_form_a_field_mul_assoc a a⁻¹ b]
+      _ = (a * a⁻¹) * (b * b⁻¹) := complex_numbers_form_a_field_mul_assoc (a * a⁻¹) b b⁻¹
+      _ = 1 * 1 := by rw [complex_mul_inv_cancel a ha, complex_mul_inv_cancel b hb]
+      _ = 1 := complex_numbers_form_a_field_one_mul 1
+  have hleft : (a⁻¹ * b⁻¹) * (a * b) = 1 :=
+    (complex_numbers_form_a_field_mul_comm _ _).trans hright
+  exact (multiplicative_group_of_cc_chain_inverse_unique (a * b) (a⁻¹ * b⁻¹) (a * b)⁻¹
+    ⟨hright, hleft⟩ ⟨complex_mul_inv_cancel _ hab, complex_inv_mul_cancel _ hab⟩).symm
+
+end Ising2D.DetAGeneralTheta
+
 namespace Ising2D
 
 variable (P : IsingParam)

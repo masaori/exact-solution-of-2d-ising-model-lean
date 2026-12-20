@@ -21,25 +21,6 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 
 namespace Ising2D.DetAGeneralTheta
 
-/-- 本文 `det_A_general_theta` の前置きで用いる、非零な複素数の積の逆元。 -/
-private theorem inverse_of_complex_product (a b : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) :
-    (a * b)⁻¹ = a⁻¹ * b⁻¹ := by
-  have hab : a * b ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero a b ha hb
-  have hright : (a * b) * (a⁻¹ * b⁻¹) = 1 := by
-    calc (a * b) * (a⁻¹ * b⁻¹)
-        = a * (b * (a⁻¹ * b⁻¹)) := complex_numbers_form_a_field_mul_assoc a b (a⁻¹ * b⁻¹)
-      _ = a * ((b * a⁻¹) * b⁻¹) := by rw [← complex_numbers_form_a_field_mul_assoc b a⁻¹ b⁻¹]
-      _ = a * ((a⁻¹ * b) * b⁻¹) := by rw [complex_numbers_form_a_field_mul_comm b a⁻¹]
-      _ = (a * (a⁻¹ * b)) * b⁻¹ := (complex_numbers_form_a_field_mul_assoc a (a⁻¹ * b) b⁻¹).symm
-      _ = ((a * a⁻¹) * b) * b⁻¹ := by rw [← complex_numbers_form_a_field_mul_assoc a a⁻¹ b]
-      _ = (a * a⁻¹) * (b * b⁻¹) := complex_numbers_form_a_field_mul_assoc (a * a⁻¹) b b⁻¹
-      _ = 1 * 1 := by rw [complex_mul_inv_cancel a ha, complex_mul_inv_cancel b hb]
-      _ = 1 := complex_numbers_form_a_field_one_mul 1
-  have hleft : (a⁻¹ * b⁻¹) * (a * b) = 1 :=
-    (complex_numbers_form_a_field_mul_comm _ _).trans hright
-  exact (multiplicative_group_of_cc_chain_inverse_unique (a * b) (a⁻¹ * b⁻¹) (a * b)⁻¹
-    ⟨hright, hleft⟩ ⟨complex_mul_inv_cancel _ hab, complex_inv_mul_cancel _ hab⟩).symm
-
 variable (P : IsingParam)
 
 /-- (i) `c_1^2 - s_1^2 = 1`（`cosh^2 - sinh^2 = 1`）。 -/
@@ -252,75 +233,16 @@ theorem complex_sub_sq_chain (x y : ℂ) :
     _ = x ^ 2 - 2 * (x * y) + y ^ 2 := by rw [square_of_complex_number_is_product x, square_of_complex_number_is_product y]
                           -- 18 行目: `square_of_complex_number_is_product` の `z^2 = zz` を 2 箇所へ右辺から左辺へ
 
-/-- 人手証明 `det_A_general_theta` の前置きの `2_ℂ i = (2·0 − 0·1, 2·1 + 0·0) = (0, 2) ≠ 0_ℂ`
-（`definition_of_cc` の積で成分を出し、第 2 成分が `0` でないので `0_ℂ = (0, 0)` と異なる）。 -/
-theorem det_prep_two_mul_I_ne_zero : (2 : ℂ) * Complex.I ≠ 0 := by
-  intro h
-  have hmk : (2 : ℂ) * Complex.I = ⟨2 * 0 - 0 * 1, 2 * 1 + 0 * 0⟩ := by
-    rw [complex_two_eq_ofReal_two, complex_ofReal_eq_mk, complex_I_eq_mk, complex_mk_mul_mk]
-                          -- `2_ℂ = (2, 0)`（`inclusion_rr_to_cc`）・`i = (0, 1)`（`def_imaginary_unit`）と `definition_of_cc` の積
-  have him : (2 * 1 + 0 * 0 : ℝ) = 0 := congrArg Complex.im (hmk.symm.trans h)
-                          -- 仮定 `2_ℂ i = 0_ℂ` の第 2 成分（`0_ℂ = (0, 0)`）
-  rw [mul_one, mul_zero, add_zero] at him
-                          -- 第 2 成分 `2·1 + 0·0 = 2`（`ℝ` の計算）
-  exact two_ne_zero him   -- `ℝ` で `2 ≠ 0`
-
-/-- **人手証明 `det_A_general_theta` の第一の準備の `u + iv = e_+`**（`u = (cos θ)_ℂ`、`v = (sin θ)_ℂ`、
-`e_+ = exp(iθ)`、人手の 19 行）。`e_- = exp(-iθ)` の `-iθ` は `-(iθ)`（Lean の `-(Complex.I * (θ : ℂ))`）。 -/
+/-- **人手証明 `det_A_general_theta` の第一の準備の `u + iv = e_+`**。
+本文が `real_cos_sin_and_pi_used_without_proof` で置く Euler の公式を `Complex.exp_ofReal_mul_I` で受ける。 -/
 theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
     (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) = Complex.exp (Complex.I * (θ : ℂ)) := by
-  set ep : ℂ := Complex.exp (Complex.I * (θ : ℂ))
-  set em : ℂ := Complex.exp (-(Complex.I * (θ : ℂ)))
-  have h2 : (2 : ℂ) ≠ 0 := two_ne_zero
   calc (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ)
-      = (ep + em) / 2 + Complex.I * ((ep - em) / (2 * Complex.I)) := by
-        rw [euler_cos_real_inclusion θ, euler_sin_real_inclusion θ]
-                          -- 1 行目: `euler_formula_cos_sin` を 2 箇所へ
-    _ = (ep + em) * (2 : ℂ)⁻¹ + Complex.I * ((ep - em) * (2 * Complex.I)⁻¹) := by
-        rw [complex_div_eq_mul_inv _ _ h2, complex_div_eq_mul_inv _ _ det_prep_two_mul_I_ne_zero]
-                          -- 2 行目: `def_complex_quotient`（`z/w := zw^{-1}`）を 2 箇所へ（具体版 `complex_div_eq_mul_inv`。前置きの `2_ℂ ≠ 0_ℂ`・`2_ℂ i ≠ 0_ℂ` を渡す）
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (Complex.I * (2 * Complex.I)⁻¹) := by
-        rw [← complex_numbers_form_a_field_mul_assoc Complex.I (ep - em), complex_numbers_form_a_field_mul_comm Complex.I (ep - em), complex_numbers_form_a_field_mul_assoc (ep - em) Complex.I]
-                          -- 3 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (Complex.I * ((2 : ℂ)⁻¹ * Complex.I⁻¹)) := by
-        rw [inverse_of_complex_product 2 Complex.I h2 complex_I_ne_zero_by_im]
-                          -- 4 行目: `complex_numbers_form_a_field` の乗法の逆元の一意性より `(2i)^{-1} = 2^{-1}i^{-1}`
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * ((2 : ℂ)⁻¹ * (Complex.I * Complex.I⁻¹)) := by
-        rw [← complex_numbers_form_a_field_mul_assoc Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_comm Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_assoc (2 : ℂ)⁻¹ Complex.I]
-                          -- 5 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * ((2 : ℂ)⁻¹ * 1) := by
-        rw [mul_inv_cancel₀ Complex.I_ne_zero]
-                          -- 6 行目: `complex_numbers_form_a_field` の逆元の存在
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_mul_one]
-                          -- 7 行目: `complex_numbers_form_a_field` の積の単位元
-    _ = ((ep + em) + (ep - em)) * (2 : ℂ)⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm
-                          -- 8 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
-    _ = ((ep + em) + (ep + (-em))) * (2 : ℂ)⁻¹ := by rw [sub_eq_add_neg ep em]
-                          -- 9 行目: `def_complex_difference`
-    _ = (ep + ep + (em + (-em))) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_assoc ep em (ep + (-em)), ← complex_numbers_form_a_field_add_assoc em ep (-em), complex_numbers_form_a_field_add_comm em ep, complex_numbers_form_a_field_add_assoc ep em (-em), ← complex_numbers_form_a_field_add_assoc ep ep (em + (-em))]
-                          -- 10 行目: `complex_numbers_form_a_field` の和の結合律・可換律
-    _ = (ep + ep + 0) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_neg em]
-                          -- 11 行目: `complex_numbers_form_a_field` の加法の逆元
-    _ = (ep + ep) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_zero]
-                          -- 12 行目: `complex_numbers_form_a_field` の零元
-    _ = (1 * ep + 1 * ep) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_one_mul ep]
-                          -- 13 行目: `complex_numbers_form_a_field` の積の単位元（右辺から左辺へ）
-    _ = ((1 + 1) * ep) * (2 : ℂ)⁻¹ := by rw [← complex_numbers_form_a_field_add_mul (1 : ℂ) 1 ep]
-                          -- 14 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
-    _ = ((((1 + 1 : ℝ)) : ℂ) * ep) * (2 : ℂ)⁻¹ := by
-        simpa only [Fin.sum_univ_two, Complex.ofReal_one] using
-          congrArg (fun z : ℂ => (z * ep) * (2 : ℂ)⁻¹)
-            (real_inclusion_of_finite_sum 2 (fun _ : Fin 2 => (1 : ℝ)))
-                          -- 15 行目: `real_inclusion_preserves_finite_sum` を `m = 2` で（`1_ℂ` は略記 `(1)_ℂ`）
-    _ = ((2 : ℂ) * ep) * (2 : ℂ)⁻¹ := by
-        rw [← real_two_eq_one_add_one, ← complex_two_eq_ofReal_two]
-                          -- 16 行目: `def_real_two` を右辺から左辺へ（`2_ℂ` は略記 `(2)_ℂ`）
-    _ = ep * ((2 : ℂ) * (2 : ℂ)⁻¹) := by rw [complex_numbers_form_a_field_mul_comm (2 : ℂ) ep, complex_numbers_form_a_field_mul_assoc]
-                          -- 17 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-    _ = ep * 1 := by rw [mul_inv_cancel₀ h2]
-                          -- 18 行目: `complex_numbers_form_a_field` の逆元の存在
-    _ = ep := complex_numbers_form_a_field_mul_one ep
-                          -- 19 行目: `complex_numbers_form_a_field` の積の単位元
+      = (Real.cos θ : ℂ) + (Real.sin θ : ℂ) * Complex.I := by
+          rw [complex_numbers_form_a_field_mul_comm Complex.I (Real.sin θ : ℂ)]
+    _ = Complex.exp ((θ : ℂ) * Complex.I) := (Complex.exp_ofReal_mul_I θ).symm
+    _ = Complex.exp (Complex.I * (θ : ℂ)) := by
+          rw [complex_numbers_form_a_field_mul_comm (θ : ℂ) Complex.I]
 
 /-- **人手証明 `det_A_general_theta` の第一の準備の `u^2 + v^2 = 1_ℂ`**（人手の 5 行）。 -/
 theorem cos_sq_add_sin_sq_complex_chain (θ : ℝ) :
