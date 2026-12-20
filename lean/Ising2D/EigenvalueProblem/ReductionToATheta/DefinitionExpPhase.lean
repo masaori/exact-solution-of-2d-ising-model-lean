@@ -2,12 +2,11 @@
 # 離散 Fourier 変換で共有する複素位相因子
 
 対応する人手本文:
-`structured-latex/content/004_transfer_matrix.ts` の `<def_hatZ_pm>` と `<def_hatY>`、
-および `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts` の `<exp_sum>` に共通して現れる位相因子
+`structured-latex/content/004_transfer_matrix.ts` の `<def_hatZ_pm>` と `<def_hatY>` に現れる位相因子
 
   `exp(-√-1 · 2π k / M)` (`k ∈ ℤ`).
 
-このファイルは `hat(Z)`、`hat(Y)` と指数和のどれにも依存しない先行定義だけを置く。
+このファイルは `hat(Z)`、`hat(Y)` に依存しない先行定義だけを置く。
 本文では複素指数関数そのものの先行定義が未整備なので、この Lean 上の分離だけで
 本文の節境界が確定したとは扱わない。
 -/
