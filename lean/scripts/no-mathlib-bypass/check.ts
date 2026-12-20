@@ -255,6 +255,12 @@ function reportIndexFlows(direct: string, lemma: string): void {
 }
 for (const direct of directByLemma.get("Matrix.sum_apply")?.get("Complex,FiniteTypeParam") ?? []) {
   reportIndexFlows(direct, "Matrix.sum_apply");
+  const flows = indexFlows.get(direct) ?? [];
+  const reachableParents = [...(reverse.get(direct) ?? [])].filter((parent) => pathToConcrete(parent));
+  if (reachableParents.some((parent) => !flows.some(([source]) => source === parent)) ||
+      flows.some(([source, tag]) => tag === "UNRESOLVED_TYPE" && pathToConcrete(source))) {
+    unresolved.add(`${direct}\tMatrix.sum_apply\tUNRESOLVED_TYPE`);
+  }
 }
 for (const line of unresolved) {
   const [direct, lemma, reason] = line.split("\t");
