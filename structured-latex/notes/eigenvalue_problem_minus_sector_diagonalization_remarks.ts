@@ -5,6 +5,19 @@ import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 
 export default defineNotes([
   {
+    id: "note_general_theta_eigenvector_abs_positive",
+    targets: ["eigenvector_of_A_general_theta"],
+    title: { tex: String.raw`r=|\gamma_2(\theta)| \text{ の正値性}` },
+    body: [paragraph([
+      math(String.raw`a:=\gamma_2(\theta)\neq 0`), " ならば ",
+      ref("abs_basic_properties"), " (2) より ",
+      math(String.raw`r:=|a|\neq 0`), " である。",
+      ref("def_complex_absolute_value"), " の ",
+      math(String.raw`r\geq 0`), " と合わせて ",
+      math(String.raw`r>0`), " を得る。",
+    ])],
+  },
+  {
     id: "note_constant_c_odd_sector_s1_notation_source",
     targets: ["constant_c_value_odd_sector"],
     title: { tex: String.raw`S_1 \text{ の表記}` },

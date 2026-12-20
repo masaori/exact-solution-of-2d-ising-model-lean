@@ -12,6 +12,26 @@ namespace Ising2D
 
 open Matrix
 
+/-- 本文 `def_lambda_pm_general_theta` の `λ₊(θ)`。 -/
+noncomputable abbrev lambdaPlusGeneralTheta (P : IsingParam) (θ : ℝ)
+    (_hγ : gamma2 P.const θ ≠ 0) : ℝ :=
+  gamma1R P.const θ + absGamma2 P.const θ
+
+/-- 本文 `def_lambda_pm_general_theta` の `λ₋(θ)`。 -/
+noncomputable abbrev lambdaMinusGeneralTheta (P : IsingParam) (θ : ℝ)
+    (_hγ : gamma2 P.const θ ≠ 0) : ℝ :=
+  gamma1R P.const θ - absGamma2 P.const θ
+
+/-- 本文 `def_v_pm_general_theta` の `v₊(θ)`。 -/
+noncomputable abbrev vPlusGeneralTheta (P : IsingParam) (θ : ℝ)
+    (_hγ : gamma2 P.const θ ≠ 0) (c : ℂ) (_hc : c ≠ 0) : Fin 2 → ℂ :=
+  c • ![-((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)]
+
+/-- 本文 `def_v_pm_general_theta` の `v₋(θ)`。 -/
+noncomputable abbrev vMinusGeneralTheta (P : IsingParam) (θ : ℝ)
+    (_hγ : gamma2 P.const θ ≠ 0) (c : ℂ) (_hc : c ≠ 0) : Fin 2 → ℂ :=
+  c • ![((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)]
+
 private theorem vector_two_scalar_multiple_is_associative (a b : ℂ) (v : Fin 2 → ℂ) :
     a • (b • v) = (a * b) • v := by
   funext i
@@ -153,10 +173,10 @@ private theorem AMat_mulVec_smul_eigen_neg_minus_general_theta (P : IsingParam) 
 /-- 本文の固有ベクトルの非零性と固有値等式。 -/
 theorem eigenvector_of_A_general_theta (P : IsingParam) (θ : ℝ)
     (hγ : gamma2 P.const θ ≠ 0) {c : ℂ} (hc : c ≠ 0) :
-    IsEigenvector (AMat P.const θ) ((lambdaPlusR P.const θ : ℝ) : ℂ)
-      (c • ![-((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)]) ∧
-    IsEigenvector (AMat P.const θ) ((lambdaMinusR P.const θ : ℝ) : ℂ)
-      (c • ![((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
+    IsEigenvector (AMat P.const θ) ((lambdaPlusGeneralTheta P θ hγ : ℝ) : ℂ)
+      (vPlusGeneralTheta P θ hγ c hc) ∧
+    IsEigenvector (AMat P.const θ) ((lambdaMinusGeneralTheta P θ hγ : ℝ) : ℂ)
+      (vMinusGeneralTheta P θ hγ c hc) := by
   have hb : gamma2 P.const (-θ) ≠ 0 :=
     (relation_of_gamma_2_nonzero_general_theta P θ hγ).2
   have hvplus : ![-((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)] ≠ 0 := by
