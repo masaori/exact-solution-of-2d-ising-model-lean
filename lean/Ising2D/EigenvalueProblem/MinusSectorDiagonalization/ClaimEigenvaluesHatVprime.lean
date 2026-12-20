@@ -154,7 +154,9 @@ theorem nOp_sub_half_mul_Qproj (i : HatIdx M) (T : Finset (HatIdx M)) :
     calc
       (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
           = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
-      _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
+      _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T :=
+        congrArg (· • F.Qproj T)
+          (by norm_num : (0 : ℂ) - 1 / 2 = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ))
 
 /-- 本文 Step 1 の左の和: `X̂Q̂_ε = ĝ(ε)Q̂_ε`。 -/
 theorem Xop_mul_Qproj (T : Finset (HatIdx M)) :
@@ -209,7 +211,9 @@ theorem Qproj_mul_nOp_sub_half (i : HatIdx M) (T : Finset (HatIdx M)) :
     calc
       (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
           = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
-      _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
+      _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T :=
+        congrArg (· • F.Qproj T)
+          (by norm_num : (0 : ℂ) - 1 / 2 = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ))
 
 /-- 本文 Step 1 の右の和: `Q̂_εX̂ = ĝ(ε)Q̂_ε`。 -/
 theorem Qproj_mul_Xop (T : Finset (HatIdx M)) :
