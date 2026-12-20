@@ -9557,7 +9557,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     kind: "definition",
     title: { text: "Family spanning a subspace" },
     labels: ["def_spanning_family"],
-    lean: ["Ising2D.MatSpans"],
+    lean: ["Ising2D.MatSpansSubspace"],
     statement: [
       paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ", math(String.raw`p\in\mathbb Z_{\geq0}`),
         ", a subspace ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), " (", ref("def_subspace"), "), and ",
@@ -9586,7 +9586,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     kind: "definition",
     title: { text: "Basis of a subspace of complex matrices" },
     labels: ["def_basis"],
-    lean: ["Ising2D.MatIsBasis"],
+    lean: ["Ising2D.MatIsBasisSubspace"],
     statement: [
       paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ", math(String.raw`p\in\mathbb Z_{\geq0}`),
         ", a subspace ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), " (", ref("def_subspace"), "), and ",
