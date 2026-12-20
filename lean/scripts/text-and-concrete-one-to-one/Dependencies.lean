@@ -38,6 +38,46 @@ example {m : Type*} [Fintype m] [DecidableEq m] (A : Matrix m m ℂ) : True := b
   have h := Ising2D.exp_converges A
   exact True.intro
 
+example {m : Type*} [Fintype m] (AN : ℕ → Matrix m m ℝ) (A A' : Matrix m m ℝ) : True := by
+  have h := Ising2D.matrix_limit_unique AN A A'
+  exact True.intro
+
+example {m : Type*} [Fintype m] (AN : ℕ → Matrix m m ℂ) (A A' : Matrix m m ℂ) : True := by
+  have h := Ising2D.matrix_limit_unique AN A A'
+  exact True.intro
+
+example (z : ℕ → ℝ) : True := by
+  have h := Ising2D.matrix_completeness_scalar z
+  exact True.intro
+
+example (z : ℕ → ℂ) : True := by
+  have h := Ising2D.matrix_completeness_scalar z
+  exact True.intro
+
+example (z w : ℝ) : True := by
+  have h := Ising2D.absolute_value_of_real_or_complex_basic_properties z w
+  exact True.intro
+
+example (z w : ℂ) : True := by
+  have h := Ising2D.absolute_value_of_real_or_complex_basic_properties z w
+  exact True.intro
+
+example (z : ℝ) : True := by
+  have h := Ising2D.matrix_completeness_abs_im_le_norm z
+  exact True.intro
+
+example (z : ℂ) : True := by
+  have h := Ising2D.matrix_completeness_abs_im_le_norm z
+  exact True.intro
+
+example {m : Type*} [Fintype m] (B : ℕ → Matrix m m ℝ) : True := by
+  have h := Ising2D.matrix_completeness_series B
+  exact True.intro
+
+example {m : Type*} [Fintype m] (B : ℕ → Matrix m m ℂ) : True := by
+  have h := Ising2D.matrix_completeness_series B
+  exact True.intro
+
 def userName (n : Name) : Name := (privateToUserName? n).getD n
 
 /-- 親の名前を環境で引く。private の宣言から生まれた match の式などは、親が private の接頭辞付きの名前では
@@ -774,3 +814,13 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_exp_product\tComplex"
   bypassFlowOut.putStrLn "ROOT\tIsing2D.exp_converges\tReal"
   bypassFlowOut.putStrLn "ROOT\tIsing2D.exp_converges\tComplex"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_limit_unique\tReal"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_limit_unique\tComplex"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_scalar\tReal"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_scalar\tComplex"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.absolute_value_of_real_or_complex_basic_properties\tReal"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.absolute_value_of_real_or_complex_basic_properties\tComplex"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_abs_im_le_norm\tReal"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_abs_im_le_norm\tComplex"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_series\tReal"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_series\tComplex"

@@ -320,6 +320,46 @@ try {
       `FLOW\t${convergenceRoot}\t${convergenceHelper}\tSAME\n` +
       `FLOW\t${convergenceRoot}\t${convergenceHelper}\tUNKNOWN\n`,
   }, 1, "UNRESOLVED.*", { bypass: 4, unresolved: 2 });
+  for (const root of ["Ising2D.matrix_limit_unique", "Ising2D.matrix_completeness_scalar",
+      "Ising2D.absolute_value_of_real_or_complex_basic_properties",
+      "Ising2D.matrix_completeness_abs_im_le_norm", "Ising2D.matrix_completeness_series"]) {
+    const helper = `${root}.helper`;
+    const declarations =
+      `DECL\t${root}\tIsing2D.Test\ttheorem\t1\t\n` +
+      `DECL\t${helper}\tIsing2D.Test\ttheorem\t0\t\n` +
+      `USES\t${root}\t${helper}\n`;
+    const external = `USES\t${helper}\tmul_one\tPARAM\n` +
+      `USES\t${helper}\tadd_zero\tMATRIX_PARAM\n`;
+    const roots = `ROOT\t${root}\tReal\nROOT\t${root}\tComplex\n`;
+    for (const [name, flow, bypass, unresolved] of [
+      ["same", "SAME", 4, 0],
+      ["unknown", "UNKNOWN", 0, 2],
+      ["missing", "", 0, 2],
+      ["mixed", "SAME\nUNKNOWN", 4, 2],
+    ] as const) {
+      const flows = flow.split("\n").filter(Boolean)
+        .map((tag) => `FLOW\t${root}\t${helper}\t${tag}\n`).join("");
+      runCase(`additional-root-${root}-${name}`, {
+        labels: ["complex_numbers_form_a_field", "real_multiplication_identity",
+          "matrix_plus_zero_matrix", "real_matrix_plus_zero_matrix"],
+        pairs: convergencePairs,
+        lean: [root],
+        declarations,
+        external,
+        typeFlow: roots + flows,
+      }, 1, unresolved ? "UNRESOLVED.*" : "BYPASS.*", { bypass, unresolved });
+    }
+  }
+  runCase("absolute-value-root-direct-polymorphic-use", {
+    labels: ["complex_numbers_form_a_field", "real_multiplication_identity"],
+    pairs: "complex_numbers_form_a_field\tmul_one\t0:Complex\n" +
+      "real_multiplication_identity\tmul_one\t0:Real\n",
+    lean: ["Ising2D.absolute_value_of_real_or_complex_basic_properties"],
+    declarations: "DECL\tIsing2D.absolute_value_of_real_or_complex_basic_properties\tIsing2D.Test\ttheorem\t1\t\n",
+    external: "USES\tIsing2D.absolute_value_of_real_or_complex_basic_properties\tmul_one\tPARAM\n",
+    typeFlow: "ROOT\tIsing2D.absolute_value_of_real_or_complex_basic_properties\tReal\n" +
+      "ROOT\tIsing2D.absolute_value_of_real_or_complex_basic_properties\tComplex\n",
+  }, 1, "BYPASS.*", { bypass: 2, unresolved: 0 });
 
   runCase("polymorphic-ring-specialized-to-complex-matrices", {
     labels: ["matrix_sum_is_commutative", "complex_numbers_form_a_field"],
