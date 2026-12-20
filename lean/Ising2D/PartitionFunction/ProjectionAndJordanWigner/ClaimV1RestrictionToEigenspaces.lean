@@ -76,8 +76,18 @@ theorem V1_restriction_epsilon_commute_H1JordanWigner : Commute (epsilon M) (H1J
         V1_restriction_epsilon_commute_YZ m (nextSite m)
       split_ifs
       · -- `ε(εW) = ε(Wε) = (εW)ε`
-        rw [mul_assoc]
-        exact ((Commute.refl (epsilon (r + 1))).mul_right hYZ).neg_right.eq
+        rw [mat_mult_associative_tensorPow (epsilon (r + 1)) (Y m) (Z (nextSite m))]
+        calc
+          epsilon (r + 1) * (-(epsilon (r + 1) * (Y m * Z (nextSite m))))
+              = -(epsilon (r + 1) * (epsilon (r + 1) * (Y m * Z (nextSite m)))) :=
+                mul_neg_matrix_tensorPow _ _
+          _ = -(epsilon (r + 1) * ((Y m * Z (nextSite m)) * epsilon (r + 1))) := by
+                rw [hYZ.eq]
+          _ = -((epsilon (r + 1) * (Y m * Z (nextSite m))) * epsilon (r + 1)) := by
+                exact congrArg Neg.neg
+                  (mat_mult_associative_tensorPow _ _ _).symm
+          _ = (-(epsilon (r + 1) * (Y m * Z (nextSite m)))) * epsilon (r + 1) :=
+                (neg_mul_matrix_tensorPow _ _).symm
       · exact hYZ.eq
 
 /-! ### `end` の性質の読み出し（`end_is_algebra_isomorphism`） -/
