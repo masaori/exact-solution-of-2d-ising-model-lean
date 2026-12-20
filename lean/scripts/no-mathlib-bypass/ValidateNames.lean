@@ -33,7 +33,7 @@ open Lean
           | [index, kind] =>
             match index.toNat? with
             | some i =>
-              if !( ["Int", "Real", "Complex", "MatrixReal", "MatrixComplex"].contains kind) ||
+              if !( ["Int", "Real", "Complex", "MatrixReal", "MatrixComplex", "FinIndex", "BinaryWordIndex"].contains kind) ||
                   positions.any (· ≥ i) then valid := false
               positions := positions ++ [i]
             | none => valid := false

@@ -181,7 +181,7 @@ negative_absolute_value_is_at_most_real_number	neg_abs_le	0:Real
 real_absolute_value_of_nonpositive	abs_of_nonpos	0:Real
 real_abs_triangle_inequality	abs_add_le	0:Real
 real_abs_of_product	abs_mul	0:Real
-finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex
+finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex,3:FinIndex
 mat_mult_distributes_over_sum_in_right_factor	Matrix.mul_add	3:Complex
 mat_mult_distributes_over_sum_in_left_factor	Matrix.add_mul	3:Complex
 zero_matrix_is_left_zero_of_mat_mult	Matrix.zero_mul	3:Complex
@@ -321,7 +321,7 @@ matrix_norm_submultiplicativity	Matrix.frobenius_norm_mul	3:Complex
 matrix_sum_with_itself_zero_implies_zero	smul_eq_zero	0:Complex,1:MatrixComplex
 exp_of_negative_i_two_pi_integer_is_one	Complex.exp_int_mul_two_pi_mul_I	-
 product_of_sums_of_two_squares_identity	sq_add_sq_mul_sq_add_sq	0:Real
-sum_over_binary_words_entrywise	Matrix.sum_apply	2:Complex
+sum_over_binary_words_entrywise	Matrix.sum_apply	2:Complex,3:BinaryWordIndex
 sum_over_binary_words_with_one_nonzero_term	Finset.sum_eq_single_of_mem	1:MatrixComplex
 V1_plus_half_invertible	Matrix.isUnit_exp	1:Complex
 V1_minus_half_invertible	Matrix.isUnit_exp	1:Complex
