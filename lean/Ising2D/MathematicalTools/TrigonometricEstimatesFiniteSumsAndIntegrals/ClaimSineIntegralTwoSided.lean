@@ -16,6 +16,7 @@
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimElementarySineBounds
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimClosedFormLogIntegral
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -43,8 +44,15 @@ variable {δ : ℝ}
 /-- 被積分関数 `1/√(δ²+sin²(θ/2))` は連続。 -/
 theorem continuous_sineIntegrand (hδ : 0 < δ) :
     Continuous fun θ : ℝ => (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹ := by
+  have hsin : Continuous Real.sin := by
+    rw [Metric.continuous_iff]
+    intro θ₀ ε hε
+    obtain ⟨η, hη, hbound⟩ := imported_real_cos_sin_continuous θ₀ ε hε
+    refine ⟨η, hη, ?_⟩
+    intro θ hθ
+    simpa [Real.dist_eq] using (hbound θ (by simpa [Real.dist_eq] using hθ)).2
   apply Continuous.inv₀
-  · fun_prop
+  · exact (continuous_const.add ((hsin.comp (by fun_prop : Continuous fun θ : ℝ => θ / 2)).pow 2)).sqrt
   · intro θ
     exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
 
@@ -62,10 +70,10 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
         ≤ (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹) ∧
       (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹)
         ≤ 2 * Real.log (Real.pi / δ) + 2 * δ ^ 2 / Real.pi ^ 2 + Bconst := by
-  -- 人手の準備: `π > 0`（人手 `pi_is_positive` には具体版の宣言が無いので mathlib の `Real.pi_pos` で受ける）、
+  -- 人手の準備: `π > 0` は `pi_is_positive` の具体版で受ける。
   -- `c₀ ≥ 0.5887 > 0`（人手 `sine_bound_constant_numerical_bounds` には欄 `lean` が無いので、
   -- `c0_bounds` から得る `c0_pos` で受ける）
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hc0 : 0 < c0 := c0_pos
   set f2 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹ with hf2
   set f1 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹ with hf1
@@ -226,8 +234,8 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
               field_simp
               ring
       · -- `p = 0` のとき: `s = sin 0 = 0 = p` なので `D₂ = D₁`、`θ = 2p = 0`
-        -- （人手 `sine_zero`）
-        have hsp' : s = p := by rw [hs, ← hpz, Ising2D.sine_zero]
+        -- （人手 `real_cos_sin_and_pi_used_without_proof` の零角の値）
+        have hsp' : s = p := by rw [hs, ← hpz, imported_real_sin_zero]
         have hDe : D2 = D1 := by rw [hD2, hD1, hsp']
         have hθ0 : θ = 0 := by linarith [hp, hpz]
         rw [hDe, hθ0, sub_self, zero_div]

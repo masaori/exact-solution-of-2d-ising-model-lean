@@ -1,7 +1,7 @@
 /-
 # `t - sin t ≥ 0`（`0 ≤ t ≤ π/2`）（**具体版**）
 
-正本: `structured-latex/content/020_critical_point.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`critical_claim_argument_minus_sine_nonnegative`、ラベル `argument_minus_sine_nonnegative`）
 
 - 人手の (R4)（微分積分学の基本定理）は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、(R3) の単調性は
@@ -13,7 +13,7 @@
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineZero
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineAtMostOne
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimCosineAtMostOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 
 namespace Ising2D
