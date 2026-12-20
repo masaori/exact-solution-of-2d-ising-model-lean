@@ -117,6 +117,12 @@ partial def bodyConstantsAux (e : Expr) : StateM (Std.HashSet Expr × Std.HashSe
 def bodyConstants (e : Expr) : Array Name :=
   ((bodyConstantsAux e).run ({}, {})).2.2.toArray
 
+def rawBodyUses (inIsing : Name → Bool) (constants : Array Name) : Std.HashSet Name := Id.run do
+  let mut used : Std.HashSet Name := {}
+  for d in constants do
+    if inIsing d then used := used.insert d
+  return used
+
 def hasComponent (n : Name) (c : String) : Bool :=
   n.components.any fun x => x.toString == c
 
@@ -459,6 +465,10 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   let bareActual ← typedExternalUses guards ((mkAppN value bare[0]!.2.getAppArgs).headBeta)
   unless bareActual.contains (``mul_assoc, "PARAM") do
     throwError "別の呼出しで型が確定しても、裸の補助宣言の未判定を残す必要がある"
+  let inSyntheticIsing (n : Name) := n == helper
+  unless (rawBodyUses inSyntheticIsing (bodyConstants call)).contains helper &&
+      (rawBodyUses inSyntheticIsing (bodyConstants (mkConst helper))).contains helper do
+    throwError "自己再帰の型付き・裸の呼出しを raw 依存から失った"
 
 #eval show CoreM Unit from do
   let target := ``Ising2D.matrix_add_pow_of_mul_comm
@@ -538,12 +548,12 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
     -- 定義を開いて使う定理が使うものに数えるため、定義の分も書き出す（たどるかは compare.ts が決める）。
     let some v := ci.value? (allowOpaque := true) | continue
     let mut s := uses.getD r {}
-    let mut raw := bypassUses.getD n {}
+    let constants := bodyConstants v
+    let raw := rawBodyUses inIsing constants
     let mut ext := externalUses.getD r {}
     let mut flow := typeFlow.getD r {}
-    for d in bodyConstants v do
+    for d in constants do
       if inIsing d then
-        if d != n then raw := raw.insert d
         let dr := rootDecl env d
         if dr != r && inIsing dr then s := s.insert dr
       else
@@ -568,9 +578,15 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   -- 親が実際に渡した型引数で置いてから外部補題を判定する。
   let targets := unresolvedGenerated.toList.foldl
     (fun names (child, _) => names.insert child) ({} : Std.HashSet Name)
+  let mut callersByChild : Std.HashMap Name (Std.HashSet Name) := {}
   let mut callsByChild : Std.HashMap Name (Array (Name × Expr)) := {}
-  for (caller, ci) in env.constants.toList do
-    unless inIsing caller do continue
+  for (caller, used) in bypassUses.toList do
+    let relevant := used.toList.filter targets.contains
+    if relevant.isEmpty then continue
+    for child in relevant do
+      callersByChild := callersByChild.insert child
+        ((callersByChild.getD child {}).insert caller)
+    let some ci := env.find? caller | continue
     let some value := ci.value? (allowOpaque := true) | continue
     for (child, application) in generatedCalls targets value do
       callsByChild := callsByChild.insert child
@@ -578,14 +594,18 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   for (child, candidates) in unresolvedGenerated.toList do
     let some childValue := (env.find? child).bind (·.value? (allowOpaque := true)) | continue
     let calls := callsByChild.getD child #[]
+    let mut actualCallers : Std.HashSet Name := {}
+    let mut evaluated : Array (Name × Std.HashSet (Name × String)) := #[]
+    for (caller, application) in calls do
+      actualCallers := actualCallers.insert caller
+      let instantiated := (mkAppN childValue application.getAppArgs).headBeta
+      evaluated := evaluated.push (caller, ← typedExternalUses guards instantiated)
+    let uncoveredIncoming := (callersByChild.getD child {}).toList.any
+      (fun caller => !actualCallers.contains caller)
     for (external, reason) in candidates.toList do
-      let mut unresolved := calls.isEmpty
-      for (caller, used) in bypassUses.toList do
-        if used.contains child && !calls.any (fun p => p.1 == caller) then
-          unresolved := true
-      for (caller, application) in calls do
-        let instantiated := (mkAppN childValue application.getAppArgs).headBeta
-        let matchedUses := (← typedExternalUses guards instantiated).toList.filter (fun p => p.1 == external)
+      let mut unresolved := calls.isEmpty || uncoveredIncoming
+      for (caller, typed) in evaluated do
+        let matchedUses := typed.toList.filter (fun p => p.1 == external)
         if matchedUses.isEmpty then
           unresolved := true
         for tagged in matchedUses do
