@@ -254,6 +254,31 @@ def bypassSourceTypeShape (e : Expr) (sourceType : Option Nat) : String := Id.ru
   return "UNRESOLVED_TYPE"
 
 /-- 補題の最大の適用から型引数を読む。部分適用を重ねて記録しない。 -/
+partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
+  if e.isAppOf ``Fin then return "FinIndex"
+  match e with
+  | .forallE _ domain body _ =>
+    if body.hasLooseBVar 0 then return "UNRESOLVED"
+    if domain.isAppOf ``Fin && body.isAppOf ``Fin &&
+        body.getAppArgs[0]! == mkNatLit 2 then
+      return "BinaryWordIndex"
+  | _ => pure ()
+  if fuel == 0 then return "UNRESOLVED"
+  let reduced := e.headBeta
+  if reduced != e then return ← matrixSumIndexTag reduced (fuel - 1)
+  if e.getAppFn.isConst then
+    if let some unfolded ← Lean.Meta.delta? e (fun n => n == e.getAppFn.constName!) then
+      return ← matrixSumIndexTag unfolded (fuel - 1)
+  return "OtherIndex"
+
+#eval show CoreM Unit from do
+  let fin := mkApp (mkConst ``Fin) (mkNatLit 3)
+  let binaryWord ← mkArrow fin (mkApp (mkConst ``Fin) (mkNatLit 2))
+  unless (← matrixSumIndexTag fin) == "FinIndex" &&
+      (← matrixSumIndexTag binaryWord) == "BinaryWordIndex" &&
+      (← matrixSumIndexTag (mkConst ``Nat)) == "OtherIndex" do
+    throwError "行列和の添字型の判定が不正"
+
 partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat)))
     (e : Expr) (sourceType : Option Nat) (allowType : Bool) :
     StateT (Std.HashSet (Expr × Option Nat) × Std.HashSet (Name × String)) CoreM Unit := do
@@ -288,7 +313,9 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat))
             else do
               let mut tags : Array String := #[]
               for index in indices do
-                let classified ← bypassTypeTag args[index]!
+                let classified ← if name == ``Matrix.sum_apply && index == 3 then
+                    matrixSumIndexTag args[index]!
+                  else bypassTypeTag args[index]!
                 let classified := if classified == "UNRESOLVED" then
                     bypassSourceTypeShape args[index]! sourceType else classified
                 tags := tags.push classified
