@@ -69,6 +69,26 @@ try {
       lean: [direct],
     }, 1, "BYPASS\\tsqrt_of_positive_real_is_positive\\tReal\\.sqrt_pos", { bypass: 1 });
   }
+  const hyperbolicLemmas = ["Real.cosh_pos", "Real.sinh_lt_cosh", "Real.sinh_pos_iff"];
+  const hyperbolicRows = readFileSync(table, "utf8").split("\n")
+    .filter((line) => hyperbolicLemmas.some((lemma) => line.includes(`\t${lemma}\t-`)));
+  assert.deepEqual(hyperbolicRows,
+    hyperbolicLemmas.map((lemma) => `cosh_sinh_basic_properties\t${lemma}\t-`));
+  assert.match(readFileSync(join(dirname(table), "no-mathlib-equivalent.tsv"), "utf8"),
+    /^indexed_hyperbolic_abbreviations_positive\t.+$/m);
+  for (const lemma of hyperbolicLemmas) {
+    const direct = lemma === "Real.sinh_lt_cosh"
+      ? "Ising2D.positive_coupling_tanh_lt_one" : "Ising2D.example";
+    runCase(`indexed-hyperbolic-abbreviations-${lemma}`, {
+      labels: ["indexed_hyperbolic_abbreviations_positive", "cosh_sinh_basic_properties"],
+      pairs: hyperbolicRows.join("\n") + "\n",
+      noEquivalent: "indexed_hyperbolic_abbreviations_positive\tno single equivalent lemma\n",
+      declarations: `DECL\t${direct}\tIsing2D.Test\ttheorem\t1\t\n`,
+      external: `USES\t${direct}\t${lemma}\t-\n`,
+      lean: [direct],
+    }, 1, `BYPASS\\tcosh_sinh_basic_properties\\t${lemma.replaceAll(".", "\\.")}`,
+      { bypass: 1 });
+  }
   runCase("matrix-sum-finite-index", {
     labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
     pairs: "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FinIndex\n" +
