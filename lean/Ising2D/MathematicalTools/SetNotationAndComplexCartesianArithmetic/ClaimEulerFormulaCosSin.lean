@@ -35,6 +35,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
@@ -59,12 +60,16 @@ theorem euler_formula_cos_sin (θ : ℝ) :
     exp_neg_I_mul_real_eq_cos_sub_I_mul_sin θ
   have h2 : (2 : ℂ) ≠ 0 := complex_two_ne_zero_by_re
   have h2I : (2 : ℂ) * Complex.I ≠ 0 := complex_two_mul_I_ne_zero
+  have hinv (z : ℂ) (hz : z ≠ 0) : z⁻¹ * z = 1 := by
+    change (⟨z.re, z.im⟩ : ℂ)⁻¹ * ⟨z.re, z.im⟩ = 1
+    rw [multiplicative_group_of_cc_chain_inv_eq z.re z.im hz]
+    exact (multiplicative_group_of_cc_chain_inverse z.re z.im hz).2.1
   constructor
   · -- 第 1 の等式
     calc c
         = 1 * c := (complex_numbers_form_a_field_one_mul c).symm
                                                   -- `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
-      _ = ((2 : ℂ)⁻¹ * 2) * c := by rw [complex_inv_mul_cancel 2 h2]
+      _ = ((2 : ℂ)⁻¹ * 2) * c := by rw [hinv 2 h2]
                                                   -- `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`）を右辺から左辺へ
       _ = (2 : ℂ)⁻¹ * (2 * c) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                   -- `complex_numbers_form_a_field` の積の結合律
@@ -83,7 +88,7 @@ theorem euler_formula_cos_sin (θ : ℝ) :
     calc s
         = 1 * s := (complex_numbers_form_a_field_one_mul s).symm
                                                   -- `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
-      _ = (((2 : ℂ) * Complex.I)⁻¹ * (2 * Complex.I)) * s := by rw [complex_inv_mul_cancel _ h2I]
+      _ = (((2 : ℂ) * Complex.I)⁻¹ * (2 * Complex.I)) * s := by rw [hinv _ h2I]
                                                   -- `multiplicative_group_of_cc` の逆元（`2_ℂ i ∈ ℂ^×`）を右辺から左辺へ
       _ = ((2 : ℂ) * Complex.I)⁻¹ * ((2 * Complex.I) * s) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                   -- `complex_numbers_form_a_field` の積の結合律
