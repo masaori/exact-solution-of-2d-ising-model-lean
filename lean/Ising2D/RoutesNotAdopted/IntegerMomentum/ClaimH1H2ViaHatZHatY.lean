@@ -39,6 +39,28 @@ import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionHatZHatY
 
 namespace Ising2D
 
+/-- 参照用の位相因子の加法則。 -/
+theorem route_expPhase_add (M : ℕ) (k l : ℤ) :
+    expPhase M (k + l) = expPhase M k * expPhase M l := by
+  rw [expPhase, expPhase, expPhase, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+/-- 参照用の位相因子を原始単位根の整数べきへ移す。 -/
+theorem route_expPhase_eq_zpow (M : ℕ) (k : ℤ) :
+    expPhase M k = (Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (M : ℂ))) ^ (-k) := by
+  rw [← Complex.exp_int_mul, expPhase]
+  congr 1
+  push_cast
+  ring
+
+/-- 参照用の位相因子が一になる添字を判定する。 -/
+theorem route_expPhase_eq_one_iff {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
+    expPhase M k = 1 ↔ (M : ℤ) ∣ k := by
+  rw [route_expPhase_eq_zpow, (Complex.isPrimitiveRoot_exp M hM).zpow_eq_one_iff_dvd,
+    dvd_neg]
+
 section SumSmulMul
 
 variable {R : Type*} [Ring R] {S : Type*} [CommSemiring S] [Algebra S R]
@@ -79,7 +101,7 @@ private theorem dvd_sub_iff_eq_valInH1H2ViaHatZHatY {M : ℕ} (j m : Fin M) :
 theorem expPhase_congr (hM : M ≠ 0) {a b : ℤ} (h : (M : ℤ) ∣ a - b) :
     expPhase M a = expPhase M b := by
   have hab : a = b + (a - b) := by ring
-  rw [hab, expPhase_add, (expPhase_eq_one_iff hM (a - b)).2 h, mul_one]
+  rw [hab, route_expPhase_add, (route_expPhase_eq_one_iff hM (a - b)).2 h, mul_one]
 
 /-- **`hat(Z)` の合同不変性**: `M ∣ μ - ν` なら `hat(Z)_μ^{(η)} = hat(Z)_ν^{(η)}`。 -/
 theorem hatZ_congr (hM : M ≠ 0) (η : ℂ) {μ ν : ℤ} (h : (M : ℤ) ∣ μ - ν) :
@@ -189,7 +211,7 @@ theorem H1_eq_hat_sum (hM : M ≠ 0) (η : ℂ) :
           (expPhase M (((j : ℕ) : ℤ) + 1) *
             expPhase M ((((k₁ : ℕ) : ℤ) + 1) * (((j : ℕ) : ℤ) + 1)) *
             expPhase M ((((k₂ : ℕ) : ℤ) + 1) * (-(((j : ℕ) : ℤ) + 1)))) := by ring
-    rw [hcomm, ← expPhase_add, ← expPhase_add]
+    rw [hcomm, ← route_expPhase_add, ← route_expPhase_add]
     congr 2
     ring
   -- (2) 和の順序を入れ替え、`j` の和を最内へ（原文の「exp をまとめる」以降）
@@ -242,7 +264,7 @@ theorem H2_eq_hat_sum (hM : M ≠ 0) :
     refine Finset.sum_congr rfl fun k₁ _ => ?_
     refine Finset.sum_congr rfl fun k₂ _ => ?_
     congr 1
-    rw [firstSign_one, one_mul, ← expPhase_add]
+    rw [firstSign_one, one_mul, ← route_expPhase_add]
     congr 1
     ring
   have hinner : ∀ k₁ k₂ : Fin M,

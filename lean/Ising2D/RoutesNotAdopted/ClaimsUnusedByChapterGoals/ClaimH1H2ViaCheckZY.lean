@@ -36,6 +36,14 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- 参照用の半整数位相経路で使う整数べきの式。 -/
+theorem route_expPhase_zpow (N : ℕ) (l a : ℤ) :
+    expPhase N (l * a) = (expPhase N a) ^ l := by
+  rw [expPhase, expPhase, ← Complex.exp_int_mul]
+  congr 1
+  push_cast
+  ring
+
 /-- 参照用の指数位相経路で使う `expPhase (2M) M = -1`。 -/
 theorem expPhase_two_mul_half (hM : M ≠ 0) : expPhase (2 * M) (M : ℤ) = -1 := by
   have hMC : ((M : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
@@ -48,7 +56,7 @@ theorem expPhase_two_mul_half (hM : M ≠ 0) : expPhase (2 * M) (M : ℤ) = -1 :
 
 /-- 参照用の指数位相経路で使う `expPhase (2M) (-M) = -1`。 -/
 theorem expPhase_two_mul_neg_half (hM : M ≠ 0) : expPhase (2 * M) (-(M : ℤ)) = -1 := by
-  rw [show (-(M : ℤ)) = (-1 : ℤ) * (M : ℤ) by ring, expPhase_zpow, expPhase_two_mul_half hM]
+  rw [show (-(M : ℤ)) = (-1 : ℤ) * (M : ℤ) by ring, route_expPhase_zpow, expPhase_two_mul_half hM]
   norm_num
 
 /-- 共役添字での `check(Z)` の展開（参照用ノートへ退避した `H1_H2_via_check_Z_Y` の証明の 1 行目）:
@@ -82,14 +90,14 @@ theorem expPhase_sum_zero_based (hM : M ≠ 0) (k : ℤ) :
       expPhase M (((μ : ℕ) : ℤ) * k)
         = expPhase M (finIndexToZZ M μ * k) * expPhase M (-k) := by
     intro μ
-    rw [← expPhase_add]
+    rw [← route_expPhase_add]
     congr 1
     simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     ring
   rw [Finset.sum_congr rfl fun μ _ => hterm μ, ← Finset.sum_mul, expPhase_sum hM]
   by_cases hd : (M : ℤ) ∣ k
   · rw [deltaMod, sub_zero, if_pos hd, mul_one,
-      (expPhase_eq_one_iff hM (-k)).2 ((dvd_neg).2 hd), mul_one]
+      (route_expPhase_eq_one_iff hM (-k)).2 ((dvd_neg).2 hd), mul_one]
   · rw [deltaMod, sub_zero, if_neg hd, mul_zero, zero_mul]
 
 /-- 反周期的指数和の、定数位相を括り出した閉形式:
@@ -104,7 +112,7 @@ theorem antiperiodic_exp_sum_closed_form (hM : M ≠ 0) (k : ℤ) :
       checkPhase M (-k) (finIndexToZZ M μ)
         = expPhase (2 * M) (-k) * expPhase M (((μ : ℕ) : ℤ) * (-k)) := by
     intro μ
-    rw [checkPhase, ← expPhase_two_mul hM (((μ : ℕ) : ℤ) * (-k)), ← expPhase_add]
+    rw [checkPhase, ← expPhase_two_mul hM (((μ : ℕ) : ℤ) * (-k)), ← route_expPhase_add]
     congr 1
     rw [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     ring
@@ -171,7 +179,7 @@ theorem H2_eq_check_sum (hM : M ≠ 0) :
     congr 1
     -- `checkZ`・`checkY` の位相の添字は人手の添字の像 `finIndexToZZ M k`。この退避した経路は値で書くので値へ戻す
     simp only [checkPhase, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
-    rw [← expPhase_add]
+    rw [← route_expPhase_add]
     congr 1
     ring
   have hinner : ∀ k₁ k₂ : Fin M,
@@ -225,7 +233,7 @@ theorem H1Plus_eq_check_sum (hM : M ≠ 0) :
     congr 1
     -- `checkZ`・`checkY` の位相の添字は人手の添字の像 `finIndexToZZ M k`。この退避した経路は値で書くので値へ戻す
     simp only [checkPhase, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
-    rw [← expPhase_add, ← expPhase_add]
+    rw [← route_expPhase_add, ← route_expPhase_add]
     congr 1
     ring
   have hinner : ∀ k₁ k₂ : Fin M,
