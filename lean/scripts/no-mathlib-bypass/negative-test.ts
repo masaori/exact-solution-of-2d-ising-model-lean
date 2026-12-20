@@ -342,7 +342,8 @@ try {
   }, 1, "UNRESOLVED.*", { bypass: 4, unresolved: 2 });
   for (const root of ["Ising2D.matrix_limit_unique", "Ising2D.matrix_completeness_scalar",
       "Ising2D.absolute_value_of_real_or_complex_basic_properties",
-      "Ising2D.matrix_completeness_abs_im_le_norm", "Ising2D.matrix_completeness_series"]) {
+      "Ising2D.matrix_completeness_abs_im_le_norm",
+      "Ising2D.matrix_completeness_abs_re_le_norm", "Ising2D.matrix_completeness_series"]) {
     const helper = `${root}.helper`;
     const declarations =
       `DECL\t${root}\tIsing2D.Test\ttheorem\t1\t\n` +
@@ -369,6 +370,36 @@ try {
         typeFlow: roots + flows,
       }, 1, unresolved ? "UNRESOLVED.*" : "BYPASS.*", { bypass, unresolved });
     }
+  }
+  const absReRoot = "Ising2D.matrix_completeness_abs_re_le_norm";
+  const absReHelper = "Ising2D.real_or_complex_norm_sq_components";
+  const absReDeclarations =
+    `DECL\t${absReRoot}\tIsing2D.Test\ttheorem\t1\t\n` +
+    `DECL\t${absReHelper}\tIsing2D.Test\ttheorem\t0\t\n` +
+    `USES\t${absReRoot}\t${absReHelper}\n`;
+  const absReExternal = `USES\t${absReHelper}\tadd_zero\tPARAM\n` +
+    `USES\t${absReHelper}\tMulZeroClass.mul_zero\tPARAM\n`;
+  const absRePairs = "complex_numbers_form_a_field\tadd_zero\t0:Complex\n" +
+    "complex_times_zero_is_zero\tMulZeroClass.mul_zero\t0:Complex\n" +
+    "real_times_zero_is_zero\tMulZeroClass.mul_zero\t0:Real\n";
+  const absReRoots = `ROOT\t${absReRoot}\tReal\nROOT\t${absReRoot}\tComplex\n`;
+  for (const [name, flow, bypass, unresolved] of [
+    ["same", "SAME", 3, 0],
+    ["unknown", "UNKNOWN", 0, 2],
+    ["missing", "", 0, 2],
+    ["mixed", "SAME\nUNKNOWN", 3, 2],
+  ] as const) {
+    const flows = flow.split("\n").filter(Boolean)
+      .map((tag) => `FLOW\t${absReRoot}\t${absReHelper}\t${tag}\n`).join("");
+    runCase(`matrix-completeness-real-part-${name}`, {
+      labels: ["complex_numbers_form_a_field", "complex_times_zero_is_zero",
+        "real_times_zero_is_zero"],
+      pairs: absRePairs,
+      lean: [absReRoot],
+      declarations: absReDeclarations,
+      external: absReExternal,
+      typeFlow: absReRoots + flows,
+    }, 1, unresolved ? "UNRESOLVED.*" : "BYPASS.*", { bypass, unresolved });
   }
   runCase("absolute-value-root-direct-polymorphic-use", {
     labels: ["complex_numbers_form_a_field", "real_multiplication_identity"],
