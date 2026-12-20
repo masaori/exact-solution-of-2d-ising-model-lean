@@ -8,7 +8,7 @@ if (!pairsPath || !noEquivalentPath || !declarationsPath || !usesPath || !conten
 }
 
 const pairs = new Set<string>();
-const guardPattern = /^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex))*$/;
+const guardPattern = /^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam))*$/;
 function validGuard(guard: string): boolean {
   if (guard === "-") return true;
   if (!guardPattern.test(guard)) return false;
@@ -99,9 +99,21 @@ for (const [source, target] of uses) {
 }
 
 const typedReverse = new Map<string, Array<[string, string]>>();
+const indexFlows = new Map<string, Array<[string, string]>>();
 for (const line of readFileSync(typeFlowPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
+  if (cols.length === 4 && cols[0] === "INDEX_FLOW") {
+    if (!edges.has(`${cols[1]}\t${cols[2]}`) ||
+        !/^(Real|Complex),(FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)$/.test(cols[3]) &&
+        cols[3] !== "UNRESOLVED_TYPE") {
+      throw new Error(`添字型特殊化の書き出しが不正: ${line}`);
+    }
+    const flows = indexFlows.get(cols[2]) ?? [];
+    flows.push([cols[1], cols[3]]);
+    indexFlows.set(cols[2], flows);
+    continue;
+  }
   if (cols.length !== 4 || cols[0] !== "FLOW" || !edges.has(`${cols[1]}\t${cols[2]}`) ||
       !["Real", "Complex", "MatrixReal", "MatrixComplex", "SAME", "UNKNOWN"].includes(cols[3])) {
     throw new Error(`型特殊化の書き出しが不正: ${line}`);
@@ -118,7 +130,7 @@ for (const line of readFileSync(usesPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
   if (cols.length !== 4 || cols[0] !== "USES" || !decls.has(cols[1]) ||
-      !(cols[3] === "-" || /^(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|Other|PARAM|MATRIX_PARAM)(,(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|Other|PARAM|MATRIX_PARAM))*$/.test(cols[3]) || unresolvedTags.has(cols[3]))) {
+      !(cols[3] === "-" || /^(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam|Other|PARAM|MATRIX_PARAM)(,(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam|Other|PARAM|MATRIX_PARAM))*$/.test(cols[3]) || unresolvedTags.has(cols[3]))) {
     throw new Error(`mathlib の使用の書き出しが不正: ${line}`);
   }
   const guards = labelsByLemma.get(cols[2]);
@@ -229,11 +241,38 @@ for (const line of unresolved) {
     for (const label of labels) violations.add(`${label}\t${lemma}\t${direct}\t${tag}\t${path.join(" → ")}`);
   }
 }
+// 一つの補助宣言を異なる添字型で使うときも、呼出しごとに照合する。
+const resolvedIndexUses = new Set<string>();
+function reportIndexFlows(direct: string, lemma: string): void {
+  for (const [source, tag] of indexFlows.get(direct) ?? []) {
+    const path = pathToConcrete(source);
+    if (!path) continue;
+    const labels = labelsByLemma.get(lemma)?.get(tag);
+    if (!labels) continue;
+    bypassDirect.add(`${direct}\t${lemma}\t${tag}`);
+    for (const label of labels) violations.add(`${label}\t${lemma}\t${direct}\t${tag}\t${[...path, direct].join(" → ")}`);
+  }
+}
+for (const direct of directByLemma.get("Matrix.sum_apply")?.get("Complex,FiniteTypeParam") ?? []) {
+  reportIndexFlows(direct, "Matrix.sum_apply");
+}
+for (const line of unresolved) {
+  const [direct, lemma, reason] = line.split("\t");
+  if (lemma !== "Matrix.sum_apply" || reason !== "UNRESOLVED_TYPE") continue;
+  const flows = indexFlows.get(direct) ?? [];
+  const reachableParents = [...(reverse.get(direct) ?? [])].filter((parent) => pathToConcrete(parent));
+  reportIndexFlows(direct, lemma);
+  if (textConcrete.has(direct) || !reachableParents.length ||
+      reachableParents.some((parent) => !flows.some(([source]) => source === parent)) ||
+      flows.some(([source, tag]) => pathToConcrete(source) && tag === "UNRESOLVED_TYPE")) continue;
+  resolvedIndexUses.add(line);
+}
 for (const line of [...violations].sort()) console.error(`BYPASS\t${line}`);
 const reachableUnresolved = new Map<string, Set<string>>();
 const bareDecls = new Set<string>();
 const reachableBareDecls = new Set<string>();
 for (const line of unresolved) {
+  if (resolvedIndexUses.has(line)) continue;
   const [direct, lemma, reason] = line.split("\t");
   if (reason === "UNRESOLVED_BARE") bareDecls.add(direct);
   const path = ["PARAM", "MATRIX_PARAM"].includes(reason)

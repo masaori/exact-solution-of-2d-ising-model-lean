@@ -85,6 +85,51 @@ try {
     declarations: declaration,
     external: "USES\tIsing2D.example\tMatrix.sum_apply\tUNRESOLVED_TYPE\n",
   }, 1, "UNRESOLVED.*Matrix\\.sum_apply", { bypass: 0, unresolved: 1 });
+  const indexPairs =
+    "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FinIndex\n" +
+    "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:BinaryWordIndex\n" +
+    "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:OtherIndex\n" +
+    "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FiniteTypeParam\n" +
+    "sum_over_binary_words_entrywise\tMatrix.sum_apply\t2:Complex,3:BinaryWordIndex\n";
+  const indexDeclarations =
+    "DECL\tIsing2D.example\tIsing2D.Test\ttheorem\t1\t\n" +
+    "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t1\t\n" +
+    "USES\tIsing2D.example\tIsing2D.helper\n";
+  runCase("matrix-sum-two-index-specializations", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: indexDeclarations,
+    external: "USES\tIsing2D.helper\tMatrix.sum_apply\tUNRESOLVED_TYPE\n",
+    typeFlow: "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tComplex,FinIndex\n" +
+      "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tComplex,OtherIndex\n",
+  }, 1, "BYPASS.*finite_sum_of_matrices_entrywise", { bypass: 2, unresolved: 0 });
+  runCase("matrix-sum-unknown-call-remains-unresolved", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: indexDeclarations,
+    external: "USES\tIsing2D.helper\tMatrix.sum_apply\tUNRESOLVED_TYPE\n",
+    typeFlow: "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tComplex,FinIndex\n" +
+      "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tUNRESOLVED_TYPE\n",
+  }, 1, "UNRESOLVED.*Matrix\\.sum_apply", { bypass: 1, unresolved: 1 });
+  runCase("matrix-sum-finite-helper-specialized-to-binary-words", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: indexDeclarations,
+    external: "USES\tIsing2D.helper\tMatrix.sum_apply\tComplex,FiniteTypeParam\n",
+    typeFlow: "INDEX_FLOW\tIsing2D.example\tIsing2D.helper\tComplex,BinaryWordIndex\n",
+  }, 1, "BYPASS.*sum_over_binary_words_entrywise", { bypass: 3, unresolved: 0 });
+  runCase("matrix-sum-finite-type-parameter", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.sum_apply\tComplex,FiniteTypeParam\n",
+  }, 1, "BYPASS.*finite_sum_of_matrices_entrywise", { bypass: 1, unresolved: 0 });
+  runCase("matrix-sum-real-finite-type-is-not-complex", {
+    labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
+    pairs: indexPairs,
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.sum_apply\tReal,FiniteTypeParam\n",
+  }, 0, "査定済み", { bypass: 0, unresolved: 0 });
   const genericMatrix = "Ising2D.matrix_add_pow_of_mul_comm";
   const matrixDeclarations =
     "DECL\tIsing2D.realProof\tIsing2D.Test\ttheorem\t1\t\n" +
