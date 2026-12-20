@@ -190,13 +190,6 @@ theorem rFactor_zero (ν : Fin M) : F.rFactor ν 0 = 1 - F.nOp ν := if_neg (by 
 /-- 人手の `Q̌_ε = ∏_{μ=1}^{M_col} R_μ^{(ε_μ)}`（証明の冒頭）の因子 `R_ν^{(ε_ν)}`。 -/
 noncomputable def defFactor (T : Finset (Fin M)) (ν : Fin M) : TensorPow M := F.rFactor ν (epsVal T ν)
 
-/-- 本文の因子 `A_ν = ε_ν ň_ν + (1-ε_ν)(I-ň_ν)`。 -/
-theorem defFactor_eq_weighted_sum (T : Finset (Fin M)) (ν : Fin M) :
-    F.defFactor T ν = epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν) := by
-  by_cases h : ν ∈ T
-  · simp [defFactor, rFactor, epsVal, epsC, h]
-  · simp [defFactor, rFactor, epsVal, epsC, h]
-
 theorem defFactor_of_mem' {T : Finset (Fin M)} {ν : Fin M} (h : ν ∈ T) : F.defFactor T ν = F.nOp ν := by
   rw [defFactor, epsVal_of_mem h, rFactor_one]
 
@@ -260,6 +253,13 @@ theorem coefFactor_of_notMem {T : Finset (Fin M)} {μ : Fin M} (h : μ ∉ T) : 
     _ = F.rFactor μ 0 := (F.rFactor_zero μ).symm        -- `R_μ^{(0)}` の定義（冒頭）
     _ = F.defFactor T μ := by rw [defFactor, epsVal_of_notMem h]
                                                         -- 場合の仮定 `ε_μ = 0`
+
+/-- 本文の因子 `A_ν = ε_ν ň_ν + (1-ε_ν)(I-ň_ν)`。二つの場合の式変形を引く。 -/
+theorem defFactor_eq_weighted_sum (T : Finset (Fin M)) (ν : Fin M) :
+    F.defFactor T ν = epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν) := by
+  by_cases h : ν ∈ T
+  · exact (F.coefFactor_of_mem h).symm
+  · exact (F.coefFactor_of_notMem h).symm
 
 /-- 証明の冒頭の 2 行: `Q̌_ε = ∏_{μ=1}^{M_col}(ε_μň_μ + (1 − ε_μ)(I − ň_μ)) = ∏_{μ=1}^{M_col} R_μ^{(ε_μ)}`
 （以下の鎖の「`Q̌_ε` の定義（冒頭）」）。 -/
