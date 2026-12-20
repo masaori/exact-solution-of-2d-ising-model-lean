@@ -367,7 +367,4 @@ cosh_sinh_basic_properties	Real.cosh_sq_sub_sinh_sq	-
 cosh_sinh_basic_properties	Real.cosh_pos	-
 cosh_sinh_basic_properties	Real.sinh_lt_cosh	-
 cosh_sinh_basic_properties	Real.sinh_pos_iff	-
-indexed_hyperbolic_abbreviations_positive	Real.cosh_pos	-
-indexed_hyperbolic_abbreviations_positive	Real.sinh_pos_iff	-
-indexed_hyperbolic_abbreviations_positive	Real.sinh_lt_cosh	-
 integer_momentum_special_values	Complex.exp_int_mul_two_pi_mul_I	-
