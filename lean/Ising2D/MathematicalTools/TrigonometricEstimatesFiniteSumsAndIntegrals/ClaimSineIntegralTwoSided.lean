@@ -46,7 +46,12 @@ theorem continuous_sineIntegrand (hδ : 0 < δ) :
   apply Continuous.inv₀
   · fun_prop
   · intro θ
-    exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
+    have hsq : δ ≤ Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2) := by
+      have hroot := real_sqrt_nonneg_and_sq _ (by positivity : 0 ≤ δ ^ 2 + Real.sin (θ / 2) ^ 2)
+      apply nonnegative_real_order_from_squares hδ.le hroot.1
+      rw [hroot.2]
+      nlinarith [sq_nonneg (Real.sin (θ / 2))]
+    exact ne_of_gt (lt_of_lt_of_le hδ hsq)
 
 /-- 比較対象 `1/√(δ²+θ²/4)` は連続。 -/
 theorem continuous_quadIntegrand (hδ : 0 < δ) :
@@ -54,7 +59,12 @@ theorem continuous_quadIntegrand (hδ : 0 < δ) :
   apply Continuous.inv₀
   · fun_prop
   · intro θ
-    exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
+    have hsq : δ ≤ Real.sqrt (δ ^ 2 + θ ^ 2 / 4) := by
+      have hroot := real_sqrt_nonneg_and_sq _ (by positivity : 0 ≤ δ ^ 2 + θ ^ 2 / 4)
+      apply nonnegative_real_order_from_squares hδ.le hroot.1
+      rw [hroot.2]
+      nlinarith [sq_nonneg θ]
+    exact ne_of_gt (lt_of_lt_of_le hδ hsq)
 
 /-- **人手証明 `sine_integral_two_sided`**。 -/
 theorem sine_integral_two_sided (hδ : 0 < δ) :
