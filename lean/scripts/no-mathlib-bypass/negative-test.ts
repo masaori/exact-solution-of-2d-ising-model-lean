@@ -15,13 +15,14 @@ function runCase(name: string, input: {
   declarations: string;
   external: string;
   typeFlow?: string;
+  lean?: string[];
 }, expectedExit: number, expectedText: string,
 expectedLines?: { bypass?: number; unresolved?: number }): void {
   const directory = join(temp, name);
   const content = join(directory, "content");
   mkdirSync(content, { recursive: true });
   writeFileSync(join(content, "claims.ts"),
-    `export default ${JSON.stringify(input.labels.map((label) => ({ kind: "claim", labels: [label], proof: [{}] })))};\n`);
+    `export default ${JSON.stringify(input.labels.map((label) => ({ kind: "claim", labels: [label], proof: [{}], lean: input.lean ?? ["Ising2D.example"] })))};\n`);
   const pairs = join(directory, "pairs.tsv");
   const noEquivalent = join(directory, "no-equivalent.tsv");
   const declarations = join(directory, "lean.tsv");
@@ -63,6 +64,7 @@ try {
       "matrix_add_assoc_real\tadd_assoc\t0:MatrixReal\n" +
       "matrix_add_assoc_complex\tadd_assoc\t0:MatrixComplex\n",
     declarations: matrixDeclarations,
+    lean: ["Ising2D.realProof", "Ising2D.complexProof"],
     external: `USES\t${genericMatrix}\tMatrix.mul_assoc\tPARAM\n` +
       `USES\t${genericMatrix}\tadd_assoc\tMATRIX_PARAM\n`,
     typeFlow: `FLOW\tIsing2D.realProof\t${genericMatrix}\tReal\n` +
@@ -101,11 +103,22 @@ try {
       "matrix_add_assoc_real\tadd_assoc\t0:MatrixReal\n" +
       "matrix_add_assoc_complex\tadd_assoc\t0:MatrixComplex\n",
     declarations: matrixDeclarations.replace(`theorem\t0\t\nUSES`, `theorem\t1\t\nUSES`),
+    lean: ["Ising2D.realProof", "Ising2D.complexProof", genericMatrix],
     external: `USES\t${genericMatrix}\tMatrix.mul_assoc\tPARAM\n` +
       `USES\t${genericMatrix}\tadd_assoc\tMATRIX_PARAM\n`,
     typeFlow: `FLOW\tIsing2D.realProof\t${genericMatrix}\tReal\n` +
       `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n`,
   }, 1, "UNRESOLVED.*Matrix.mul_assoc", { bypass: 4, unresolved: 2 });
+
+  runCase("concrete-helper-without-text-correspondence-uses-caller-types", {
+    labels: ["matrix_scalar_assoc_complex"],
+    pairs: "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.genericHelper\tIsing2D.Test\ttheorem\t1\t\n" +
+      "USES\tIsing2D.example\tIsing2D.genericHelper\n",
+    external: "USES\tIsing2D.genericHelper\tMatrix.mul_assoc\tPARAM\n",
+    typeFlow: "FLOW\tIsing2D.example\tIsing2D.genericHelper\tComplex\n",
+  }, 1, "BYPASS.*Ising2D.example → Ising2D.genericHelper", { bypass: 1, unresolved: 0 });
 
   runCase("generic-matrix-uninstantiated-stays-unresolved", {
     labels: ["matrix_scalar_assoc_complex"],
@@ -123,6 +136,7 @@ try {
     declarations: matrixDeclarations +
       "DECL\tIsing2D.unknownProof\tIsing2D.Test\ttheorem\t1\t\n" +
       `USES\tIsing2D.unknownProof\t${genericMatrix}\n`,
+    lean: ["Ising2D.realProof", "Ising2D.complexProof", "Ising2D.unknownProof"],
     external: `USES\t${genericMatrix}\tMatrix.mul_assoc\tPARAM\n`,
     typeFlow: `FLOW\tIsing2D.realProof\t${genericMatrix}\tReal\n` +
       `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n` +
