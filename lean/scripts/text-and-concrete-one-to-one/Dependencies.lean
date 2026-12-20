@@ -70,6 +70,12 @@ example (z : ℂ) : True := by
   have h := Ising2D.matrix_completeness_abs_im_le_norm z
   exact True.intro
 
+example (z : ℝ) : |RCLike.re z| ≤ ‖z‖ :=
+  Ising2D.matrix_completeness_abs_re_le_norm z
+
+example (z : ℂ) : |RCLike.re z| ≤ ‖z‖ :=
+  Ising2D.matrix_completeness_abs_re_le_norm z
+
 example {m : Type*} [Fintype m] (B : ℕ → Matrix m m ℝ) : True := by
   have h := Ising2D.matrix_completeness_series B
   exact True.intro
@@ -822,5 +828,7 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   bypassFlowOut.putStrLn "ROOT\tIsing2D.absolute_value_of_real_or_complex_basic_properties\tComplex"
   bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_abs_im_le_norm\tReal"
   bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_abs_im_le_norm\tComplex"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_abs_re_le_norm\tReal"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_abs_re_le_norm\tComplex"
   bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_series\tReal"
   bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_completeness_series\tComplex"
