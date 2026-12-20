@@ -391,6 +391,75 @@ def matrixTypeFlow (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
     | _ => false
   return (← (matrixTypeFlowAux e none allowType).run ({}, {})).2.2
 
+/-- 補助宣言の呼出しを、型引数を含む最大の適用として集める。 -/
+partial def generatedCallsAux (targets : Std.HashSet Name) (e : Expr) :
+    StateM (Array (Name × Expr)) Unit := do
+  match e with
+  | .app f a =>
+    if let .lam _ _ body _ := f then
+      if body.hasLooseBVar 0 then
+        generatedCallsAux targets (body.instantiate1 a)
+      else
+        generatedCallsAux targets body
+      return
+    if e.isAppOfArity ``letFun 4 then
+      if let .lam _ _ body _ := e.appArg! then
+        if body.hasLooseBVar 0 then
+          generatedCallsAux targets (body.instantiate1 (e.getAppArgs[2]!))
+        else
+          generatedCallsAux targets body
+        return
+    let fn := e.getAppFn
+    if fn.isConst then
+      let name := fn.constName!
+      if targets.contains name then modify (·.push (name, e))
+      let args := e.getAppArgs
+      for i in [0:args.size] do
+        if !choicePredicateFns.contains name || i != 1 then
+          generatedCallsAux targets args[i]!
+    else
+      generatedCallsAux targets f
+      generatedCallsAux targets a
+  | .letE _ t v b _ =>
+    if b.hasLooseBVar 0 then
+      generatedCallsAux targets t
+      generatedCallsAux targets v
+    generatedCallsAux targets b
+  | .lam _ t b _ | .forallE _ t b _ =>
+    generatedCallsAux targets t
+    generatedCallsAux targets b
+  | .mdata _ b | .proj _ _ b => generatedCallsAux targets b
+  | .const name _ =>
+    if targets.contains name then modify (·.push (name, e))
+  | _ => pure ()
+
+def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr) :=
+  (generatedCallsAux targets e).run #[] |>.2
+
+#eval show CoreM Unit from do
+  let helper := ``Ising2D.matrix_add_pow_of_mul_comm
+  let guards : Std.HashMap Name (Option (Array Nat)) :=
+    ({} : Std.HashMap Name (Option (Array Nat))).insert ``mul_assoc (some #[0])
+  let value := .lam `T (mkSort .zero) (mkApp (mkConst ``mul_assoc) (.bvar 0)) .default
+  let call := mkApp (mkConst helper) (mkConst ``Complex)
+  let calls := generatedCalls (({} : Std.HashSet Name).insert helper) call
+  unless calls.size == 1 do throwError "生成補助の最大の適用を一つとして拾えない"
+  let application := calls[0]!.2
+  let actual ← typedExternalUses guards ((mkAppN value application.getAppArgs).headBeta)
+  unless actual.contains (``mul_assoc, "Complex") do
+    throwError "生成補助への実際の型引数を外部補題まで伝えられない"
+  let natCall := mkApp (mkConst helper) (mkConst ``Nat)
+  let natApplication := (generatedCalls (({} : Std.HashSet Name).insert helper) natCall)[0]!.2
+  let natActual ← typedExternalUses guards ((mkAppN value natApplication.getAppArgs).headBeta)
+  if natActual.contains (``mul_assoc, "Complex") then
+    throwError "別の型の補助宣言を複素数型と誤判定した"
+  let bare := generatedCalls (({} : Std.HashSet Name).insert helper) (mkConst helper)
+  unless bare.size == 1 && bare[0]!.2.getAppArgs.isEmpty do
+    throwError "裸の補助宣言の呼出しを見失った"
+  let bareActual ← typedExternalUses guards ((mkAppN value bare[0]!.2.getAppArgs).headBeta)
+  unless bareActual.contains (``mul_assoc, "PARAM") do
+    throwError "別の呼出しで型が確定しても、裸の補助宣言の未判定を残す必要がある"
+
 #eval show CoreM Unit from do
   let target := ``Ising2D.matrix_add_pow_of_mul_comm
   let direct ← matrixTypeFlow (mkApp (mkConst target) (mkConst ``Complex))
@@ -454,6 +523,10 @@ def matrixTypeFlow (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
   -- 親の宣言ごとに、証明が使う宣言を集める。
   let mut uses : Std.HashMap Name (Std.HashSet Name) := {}
   let mut externalUses : Std.HashMap Name (Std.HashSet (Name × String)) := {}
+  let mut bypassUses : Std.HashMap Name (Std.HashSet Name) := {}
+  let mut bypassExternalUses : Std.HashMap Name (Std.HashSet (Name × String)) := {}
+  let mut bypassTypeFlow : Std.HashMap Name (Std.HashSet (Name × String)) := {}
+  let mut unresolvedGenerated : Std.HashMap Name (Std.HashSet (Name × String)) := {}
   let mut typeFlow : Std.HashMap Name (Std.HashSet (Name × String)) := {}
   let mut roots : Std.HashSet Name := {}
   for (n, ci) in env.constants.toList do
@@ -465,23 +538,71 @@ def matrixTypeFlow (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
     -- 定義を開いて使う定理が使うものに数えるため、定義の分も書き出す（たどるかは compare.ts が決める）。
     let some v := ci.value? (allowOpaque := true) | continue
     let mut s := uses.getD r {}
+    let mut raw := bypassUses.getD n {}
     let mut ext := externalUses.getD r {}
     let mut flow := typeFlow.getD r {}
     for d in bodyConstants v do
       if inIsing d then
+        if d != n then raw := raw.insert d
         let dr := rootDecl env d
         if dr != r && inIsing dr then s := s.insert dr
       else
         if !guards.contains d then ext := ext.insert (d, "-")
     for tagged in (← typedExternalUses guards v).toList do
       ext := ext.insert tagged
+      if n != r && ["UNRESOLVED_TYPE", "PARAM", "MATRIX_PARAM"].contains tagged.2 then
+        unresolvedGenerated := unresolvedGenerated.insert n
+          ((unresolvedGenerated.getD n {}).insert tagged)
+      else
+        bypassExternalUses := bypassExternalUses.insert n
+          ((bypassExternalUses.getD n {}).insert tagged)
     for tagged in (← matrixTypeFlow v).toList do
       flow := flow.insert tagged
+      bypassTypeFlow := bypassTypeFlow.insert n
+        ((bypassTypeFlow.getD n {}).insert tagged)
     uses := uses.insert r s
+    bypassUses := bypassUses.insert n raw
     externalUses := externalUses.insert r ext
     typeFlow := typeFlow.insert r flow
+  -- 一対一の書き出しでは生成補助を親へ畳む。迂回の検査では、生成補助の多相型を
+  -- 親が実際に渡した型引数で置いてから外部補題を判定する。
+  let targets := unresolvedGenerated.toList.foldl
+    (fun names (child, _) => names.insert child) ({} : Std.HashSet Name)
+  let mut callsByChild : Std.HashMap Name (Array (Name × Expr)) := {}
+  for (caller, ci) in env.constants.toList do
+    unless inIsing caller do continue
+    let some value := ci.value? (allowOpaque := true) | continue
+    for (child, application) in generatedCalls targets value do
+      callsByChild := callsByChild.insert child
+        ((callsByChild.getD child #[]).push (caller, application))
+  for (child, candidates) in unresolvedGenerated.toList do
+    let some childValue := (env.find? child).bind (·.value? (allowOpaque := true)) | continue
+    let calls := callsByChild.getD child #[]
+    for (external, reason) in candidates.toList do
+      let mut unresolved := calls.isEmpty
+      for (caller, used) in bypassUses.toList do
+        if used.contains child && !calls.any (fun p => p.1 == caller) then
+          unresolved := true
+      for (caller, application) in calls do
+        let instantiated := (mkAppN childValue application.getAppArgs).headBeta
+        let matchedUses := (← typedExternalUses guards instantiated).toList.filter (fun p => p.1 == external)
+        if matchedUses.isEmpty then
+          unresolved := true
+        for tagged in matchedUses do
+          if ["UNRESOLVED", "UNRESOLVED_BARE", "UNRESOLVED_PARTIAL", "UNRESOLVED_TYPE",
+              "PARAM", "MATRIX_PARAM"].contains tagged.2 then
+            unresolved := true
+          else
+            bypassExternalUses := bypassExternalUses.insert caller
+              ((bypassExternalUses.getD caller {}).insert tagged)
+      if unresolved then
+        bypassExternalUses := bypassExternalUses.insert child
+          ((bypassExternalUses.getD child {}).insert (external, reason))
   let out ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/lean.tsv") .write
   let externalOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/external.tsv") .write
+  let bypassLeanOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/bypass-lean.tsv") .write
+  let bypassOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/bypass-external.tsv") .write
+  let bypassFlowOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/bypass-type-flow.tsv") .write
   let typeFlowOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/type-flow.tsv") .write
   for r in roots.toList do
     let some ridx := env.getModuleIdxFor? r | continue
@@ -502,3 +623,22 @@ def matrixTypeFlow (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
       let target := rootDecl env d
       if (uses.getD r {}).contains target then
         typeFlowOut.putStrLn s!"FLOW\t{u}\t{userName target}\t{tag}"
+  for (n, _) in env.constants.toList do
+    unless inIsing n do continue
+    let r := rootDecl env n
+    unless inIsing r do continue
+    let some idx := env.getModuleIdxFor? n | continue
+    let m := moduleNames[idx.toNat]!
+    let u := userName n
+    let kind := match env.find? n with
+      | some (.thmInfo _) => "theorem"
+      | _ => "other"
+    let concrete := n == r && countedModules[idx.toNat]! && !necSufOrDerivationName u
+    bypassLeanOut.putStrLn s!"DECL\t{u}\t{m}\t{kind}\t{if concrete then 1 else 0}\t"
+    for d in (bypassUses.getD n {}).toList do
+      bypassLeanOut.putStrLn s!"USES\t{u}\t{userName d}"
+    for (d, tag) in (bypassExternalUses.getD n {}).toList do
+      bypassOut.putStrLn s!"USES\t{u}\t{d}\t{tag}"
+    for (d, tag) in (bypassTypeFlow.getD n {}).toList do
+      if (bypassUses.getD n {}).contains d then
+        bypassFlowOut.putStrLn s!"FLOW\t{u}\t{userName d}\t{tag}"
