@@ -60,6 +60,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionIteratedMatrixCommutator
 
 namespace Ising2D
 
@@ -72,14 +73,13 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {M : ℕ}
 
-/-- 人手証明 `def_ad_X_matrix` (1) の `ad_X(Y) = [X, Y] = XY - YX`（`X, Y ∈ M(n, ℂ)`）と、その反復 `ad_X^k(Y)`
-（`<ad_binomial>` の再帰。`k` 重の入れ子交換子）。`adPow X 1 Y = XY - YX` が `ad_X(Y)` である。
-`Mat(2,ℂ)^{⊗M}` では `n := Conf M` として使う。
+/-- 人手証明 `def_ad_X_matrix` (1) の `ad_X(Y) = [X, Y] = XY - YX`（`X, Y ∈ M(n, ℂ)`）と、その反復 `ad_X^k(Y)`。
+`iteratedMatrixCommutator` の別名で、`Mat(2,ℂ)^{⊗M}` では `n := Conf M` として使う。
 
 `adPow X 0 A = A`、`adPow X (k+1) A = [X, adPow X k A] = X (adPow X k A) - (adPow X k A) X`。 -/
-noncomputable def adPow {n : Type*} [Fintype n] (X : Matrix n n ℂ) : ℕ → Matrix n n ℂ → Matrix n n ℂ
-  | 0, A => A
-  | k + 1, A => X * adPow X k A - adPow X k A * X
+noncomputable abbrev adPow {n : Type*} [Fintype n] [Nonempty n]
+    (X : Matrix n n ℂ) : ℕ → Matrix n n ℂ → Matrix n n ℂ :=
+  iteratedMatrixCommutator X
 
 @[simp] theorem adPow_zero (X A : TensorPow M) : adPow X 0 A = A := rfl
 

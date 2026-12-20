@@ -509,6 +509,7 @@ y
     kind: "definition",
     title: { text: "The m-fold nested commutator" },
     labels: ["def_iterated_commutator"],
+    lean: ["Ising2D.iteratedMatrixCommutator"],
     statement: [
       paragraph(["The commutator is defined in ", ref("def_matrix_commutator"), "."]),
       paragraph([

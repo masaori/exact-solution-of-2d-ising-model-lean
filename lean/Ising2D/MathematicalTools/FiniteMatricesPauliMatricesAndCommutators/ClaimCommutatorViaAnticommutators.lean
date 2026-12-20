@@ -67,10 +67,15 @@ section ConcreteMatrix
 
 variable {n : ℕ}
 
+/-- 複素正方行列の交換子の成分計算。 -/
+def matrixCommutatorOnIndex {ι : Type*} [Fintype ι]
+    (x y : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  x * y - y * x
+
 /-- **`def_matrix_commutator`**: `n ≥ 1` の複素行列の交換子。 -/
 def matrixCommutatorComplex (n : {n : ℕ // 1 ≤ n})
     (x y : Matrix (Fin n.val) (Fin n.val) ℂ) : Matrix (Fin n.val) (Fin n.val) ℂ :=
-  x * y - y * x
+  matrixCommutatorOnIndex x y
 
 /-- **`def_matrix_commutator`**: 複素行列の交換子を積と差に展開する。 -/
 theorem matrixCommutatorComplex_def (n : {n : ℕ // 1 ≤ n})

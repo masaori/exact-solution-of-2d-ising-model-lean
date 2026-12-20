@@ -497,6 +497,7 @@ y
     kind: "definition",
     title: { text: "m 重の交換子" },
     labels: ["def_iterated_commutator"],
+    lean: ["Ising2D.iteratedMatrixCommutator"],
     statement: [
       paragraph(["交換子は ", ref("def_matrix_commutator"), " の定義による。"]),
       paragraph([
