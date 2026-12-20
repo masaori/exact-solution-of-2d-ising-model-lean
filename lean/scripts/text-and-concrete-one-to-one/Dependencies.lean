@@ -394,7 +394,7 @@ partial def matrixTypeFlowAux (e : Expr) (sourceType : Option Nat) (allowType : 
     if fn.isConst && isIsingUserName fn.constName! then
       let tag ← if args.isEmpty then pure "UNKNOWN" else do
         let direct ← bypassTypeTag args[0]!
-        if direct == "Real" || direct == "Complex" then pure direct
+        if ["Real", "Complex", "MatrixReal", "MatrixComplex"].contains direct then pure direct
         else
           match args[0]!, sourceType with
           | .bvar i, some j => pure (if i == j then "SAME" else "UNKNOWN")
@@ -509,6 +509,17 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   let complete ← matrixTypeFlow (mkApp2 (mkConst target) (mkConst ``Real) (mkNatLit 0))
   unless complete.contains (target, "Real") && !complete.contains (target, "UNKNOWN") do
     throwError "型特殊化の負テスト: 部分適用の走査で既知の実数型を未判定にした"
+  let matrixAlias := mkApp (mkConst ``Ising2D.TensorPow) (mkNatLit 2)
+  let matrixTarget := ``Ising2D.acomm_comm
+  let matrixDirect ← matrixTypeFlow (mkApp (mkConst matrixTarget) matrixAlias)
+  unless matrixDirect.contains (matrixTarget, "MatrixComplex") &&
+      !matrixDirect.contains (matrixTarget, "UNKNOWN") do
+    throwError "型特殊化の負テスト: 行列型への直接適用を失った"
+  let matrixUnknown ← matrixTypeFlow (.lam `R (mkSort .zero)
+    (mkApp (mkConst matrixTarget) (.bvar 0)) .default)
+  unless matrixUnknown.contains (matrixTarget, "SAME") &&
+      !matrixUnknown.contains (matrixTarget, "MatrixComplex") do
+    throwError "型特殊化の負テスト: 未指定の型変数を複素行列型と誤認した"
   let generic ← matrixTypeFlow (.lam `K (mkSort .zero) (mkApp (mkConst target) (.bvar 0)) .default)
   unless generic.contains (target, "SAME") do
     throwError "型特殊化の負テスト: 汎用型引数の伝播を失った"
