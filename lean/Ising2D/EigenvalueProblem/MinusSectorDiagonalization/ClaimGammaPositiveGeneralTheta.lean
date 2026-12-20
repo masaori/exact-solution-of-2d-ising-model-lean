@@ -3,6 +3,7 @@
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDetAGeneralTheta
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 
 namespace Ising2D
 
@@ -18,7 +19,7 @@ private theorem absGamma2_sq_pos_general_theta (P : IsingParam) (θ : ℝ)
   have hmul : 0 * absGamma2 P.const θ <
       absGamma2 P.const θ * absGamma2 P.const θ := mul_lt_mul_of_pos_right hr hr
   have hprod : 0 < absGamma2 P.const θ * absGamma2 P.const θ := by
-    rw [zero_mul] at hmul
+    rw [real_zero_times_is_zero] at hmul
     exact hmul
   rw [square_of_real_number_is_product]
   exact hprod

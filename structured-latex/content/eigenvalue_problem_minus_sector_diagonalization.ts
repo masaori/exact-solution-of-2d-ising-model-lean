@@ -7493,7 +7493,7 @@ A(\theta)
 &\Longrightarrow\ r \cdot r > 0 \cdot r
 &&(\because\ r > 0\ \text{の両辺に}\ 0 < r\ \text{を掛ける})\\
 &\Longrightarrow\ r \cdot r > 0
-&&(\because\ 0 \cdot r = 0)\\
+&&(\because\ \blkref{real_zero_times_is_zero}\ (x \to r))\\
 &\Longrightarrow\ r^2 > 0
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \left|\gamma_2(\theta)\right|)\ \text{を右辺から左辺へ}\bigr)
 \end{aligned}`,
