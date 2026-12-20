@@ -1600,7 +1600,7 @@ c(M_{\mathrm{col}})
 &\Longrightarrow \|W_{\mathbb{R}}x\|^2 \leq c^2\|x\|^2
   &&\bigl(\because\ \text{dividing both sides by}\ \|W_{\mathbb{R}}x\|^2>0\ \text{}\bigr)\\
 &\Longrightarrow \|W_{\mathbb{R}}x\|^2 \leq \bigl(c\|x\|\bigr)^2
-  &&\bigl(\because\ \text{law of exponents}\ c^2\|x\|^2=\bigl(c\|x\|\bigr)^2\bigr)\\
+  &&\bigl(\because\ \blkref{product_of_real_powers_is_power_of_product}\ (m \to 2,\ a \to c,\ b \to \|x\|)\ \text{gives}\ c^2\|x\|^2=\bigl(c\|x\|\bigr)^2\bigr)\\
 &\Longrightarrow \|W_{\mathbb{R}}x\| \leq c\|x\|
   &&\bigl(\because\ \blkref{nonnegative_real_order_from_squares}\ (u \to \|W_{\mathbb{R}}x\|,\ v \to c\|x\|)\ \text{and}\ \|W_{\mathbb{R}}x\| \geq 0,\ c\|x\| \geq 0\bigr)
 \end{aligned}`),

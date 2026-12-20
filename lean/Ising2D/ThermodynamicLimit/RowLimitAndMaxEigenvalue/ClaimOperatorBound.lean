@@ -34,6 +34,7 @@
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.DefinitionRayleighSup
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealMatrixVectorProductAssociativityAndIdentity
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
 
 set_option linter.unusedSectionVars false
 
@@ -88,7 +89,8 @@ theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ}
         rw [← pow_add]; exact h4
       exact le_of_mul_le_mul_right h4' hpos2                                  -- 両辺を `‖W_ℝx‖^2 > 0` で割る
     have h3 : vecNorm y ^ 2 ≤ (c * vecNorm x) ^ 2 := by
-      rw [mul_pow]; exact h2                                                  -- 冪の指数法則 `c^2‖x‖^2 = (c‖x‖)^2`
+      rw [← product_of_real_powers_is_power_of_product 2 c (vecNorm x)]
+      exact h2                                                                -- `product_of_real_powers_is_power_of_product`（`m → 2`）
     exact nonnegative_real_order_from_squares (vecNorm_nonneg y)
       (mul_nonneg hc.le (vecNorm_nonneg x)) h3                                -- `nonnegative_real_order_from_squares`（`u → ‖W_ℝx‖`、`v → c‖x‖`）
 

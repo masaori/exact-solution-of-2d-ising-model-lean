@@ -1578,7 +1578,7 @@ c(M_{\mathrm{col}})
 &\Longrightarrow \|W_{\mathbb{R}}x\|^2 \leq c^2\|x\|^2
   &&\bigl(\because\ \text{両辺を}\ \|W_{\mathbb{R}}x\|^2>0\ \text{で割る}\bigr)\\
 &\Longrightarrow \|W_{\mathbb{R}}x\|^2 \leq \bigl(c\|x\|\bigr)^2
-  &&\bigl(\because\ \text{冪の指数法則}\ c^2\|x\|^2=\bigl(c\|x\|\bigr)^2\bigr)\\
+  &&\bigl(\because\ \blkref{product_of_real_powers_is_power_of_product}\ (m \to 2,\ a \to c,\ b \to \|x\|)\ \text{の}\ c^2\|x\|^2=\bigl(c\|x\|\bigr)^2\bigr)\\
 &\Longrightarrow \|W_{\mathbb{R}}x\| \leq c\|x\|
   &&\bigl(\because\ \blkref{nonnegative_real_order_from_squares}\ (u \to \|W_{\mathbb{R}}x\|,\ v \to c\|x\|)\ \text{と}\ \|W_{\mathbb{R}}x\| \geq 0,\ c\|x\| \geq 0\bigr)
 \end{aligned}`),
