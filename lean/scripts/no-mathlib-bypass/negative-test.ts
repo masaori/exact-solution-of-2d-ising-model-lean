@@ -49,6 +49,26 @@ expectedLines?: { bypass?: number; unresolved?: number }): void {
 
 try {
   const declaration = "DECL\tIsing2D.example\tIsing2D.Test\ttheorem\t1\t\n";
+  const sqrtPairs = readFileSync(table, "utf8").split("\n").filter((line) =>
+    line.endsWith("\tReal.sqrt_pos\t-") && !line.startsWith("#"));
+  assert.deepEqual(sqrtPairs, ["sqrt_of_positive_real_is_positive\tReal.sqrt_pos\t-"]);
+  assert.match(readFileSync(join(dirname(table), "no-mathlib-equivalent.tsv"), "utf8"),
+    /^sqrt_of_square_plus_one_is_positive\t.+$/m);
+  const sqrtClaims = ["sqrt_of_square_plus_one_is_positive", "sqrt_of_positive_real_is_positive"];
+  const sqrtNoEquivalent = "sqrt_of_square_plus_one_is_positive\tno single equivalent lemma\n";
+  for (const [name, direct] of [
+    ["sqrt-of-matrix-width", "Ising2D.hatFermi_two_sqrt_ne_zero"],
+    ["sqrt-of-square-plus-one", "Ising2D.sqrt_of_square_plus_one_is_positive"],
+  ]) {
+    runCase(name, {
+      labels: sqrtClaims,
+      pairs: `${sqrtPairs[0]}\n`,
+      noEquivalent: sqrtNoEquivalent,
+      declarations: `DECL\t${direct}\tIsing2D.Test\ttheorem\t1\t\n`,
+      external: `USES\t${direct}\tReal.sqrt_pos\t-\n`,
+      lean: [direct],
+    }, 1, "BYPASS\\tsqrt_of_positive_real_is_positive\\tReal\\.sqrt_pos", { bypass: 1 });
+  }
   runCase("matrix-sum-finite-index", {
     labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
     pairs: "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FinIndex\n" +
