@@ -198,6 +198,65 @@ partial def complexFieldAxiomsAux (e : Expr) :
 def complexFieldAxioms (e : Expr) : MetaM (Std.HashSet (String × Name)) := do
   return (← (complexFieldAxiomsAux e).run ({}, {})).2.2
 
+partial def genericProjectionType (e : Expr) (fuel : Nat := 12) : MetaM (Option String) := do
+  if e.isBVar || e.isFVar || e.isMVar then return some "Any"
+  let head := e.getAppFn
+  unless head.isConst do return none
+  if head.constName! == ``Matrix then
+    let args := e.getAppArgs
+    if args.size != 3 then return none
+    return if (← genericProjectionType args[2]! (fuel - 1)).isSome then some "Matrix" else none
+  if fuel == 0 then return none
+  if let some unfolded ← Lean.Meta.delta? e (fun n => n == head.constName!) then
+    return ← genericProjectionType unfolded (fuel - 1)
+  return none
+
+def directGenericFieldProjection? (e : Expr) : MetaM (Option (Name × String)) := do
+  let fn := e.getAppFn
+  unless fn.isConst do return none
+  let name := fn.constName!
+  unless complexFieldAxiomProjections.contains name || (complexMatrixLawLabel? name).isSome do
+    return none
+  let env ← getEnv
+  let some info := env.getProjectionFnInfo? name | return none
+  unless info.fromClass do return none
+  let args := e.getAppArgs
+  unless info.numParams < args.size && !args.isEmpty do return none
+  if ← projectionFieldIsConcreteProof e info then return none
+  let some shape ← genericProjectionType args[0]! | return none
+  return some (name, shape)
+
+partial def genericFieldProjectionsAux (e : Expr) :
+    StateT (Std.HashSet Expr × Std.HashSet (Name × String)) MetaM Unit := do
+  if (← get).1.contains e then return
+  modify fun (seen, found) => (seen.insert e, found)
+  if let some projection ← directGenericFieldProjection? e then
+    modify fun (seen, found) => (seen, found.insert projection)
+  match e with
+  | .app f a =>
+    if let .lam _ _ b _ := f then
+      genericFieldProjectionsAux (b.instantiate1 a)
+      return
+    if e.isAppOfArity ``letFun 4 then
+      if let .lam _ _ b _ := e.appArg! then
+        genericFieldProjectionsAux (b.instantiate1 (e.getAppArgs[2]!))
+        return
+    let fn := e.getAppFn
+    if fn.isConst then
+      for arg in e.getAppArgs do genericFieldProjectionsAux arg
+    else
+      genericFieldProjectionsAux f
+      genericFieldProjectionsAux a
+  | .letE _ _ v b _ => genericFieldProjectionsAux (b.instantiate1 v)
+  | .lam _ t b _ | .forallE _ t b _ =>
+    genericFieldProjectionsAux t
+    genericFieldProjectionsAux b
+  | .mdata _ b | .proj _ _ b => genericFieldProjectionsAux b
+  | _ => pure ()
+
+def genericFieldProjections (e : Expr) : MetaM (Std.HashSet (Name × String)) := do
+  return (← (genericFieldProjectionsAux e).run ({}, {})).2.2
+
 theorem directFieldAxiomForNegativeTest (a b c : ℂ) :
     (a + b) + c = a + (b + c) :=
   (inferInstance : Field ℂ).add_assoc a b c
@@ -298,6 +357,10 @@ theorem realAssocProjectionForPositiveTest (a b c : ℝ) :
     a * b * c = a * (b * c) :=
   (inferInstance : Semigroup ℝ).mul_assoc a b c
 
+theorem genericAssocProjectionForNegativeTest {α : Type*} [Semigroup α] (a b c : α) :
+    a * b * c = a * (b * c) :=
+  (inferInstance : Semigroup α).mul_assoc a b c
+
 def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
 
 #eval show MetaM Unit from do
@@ -376,6 +439,14 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
   let some realAssocValue := realAssoc.value? (allowOpaque := true) | throwError "実数の正テストの証明が無い"
   unless (← complexFieldAxioms realAssocValue).isEmpty do
     throwError "実数の結合律を行列積と誤判定した"
+  unless (← genericFieldProjections realAssocValue).isEmpty do
+    throwError "実数の結合律を型未判定と誤判定した"
+  let some genericAssoc := env.find? ``genericAssocProjectionForNegativeTest |
+    throwError "多相の負テストが無い"
+  let some genericAssocValue := genericAssoc.value? (allowOpaque := true) |
+    throwError "多相の負テストの証明が無い"
+  unless (← genericFieldProjections genericAssocValue).contains (``Semigroup.mul_assoc, "Any") do
+    throwError "型変数を介した結合律の射影を検出できない"
   let some good := env.find? ``ordinaryComplexOperationForPositiveTest | throwError "正テストが無い"
   let some goodValue := good.value? (allowOpaque := true) | throwError "正テストの証明が無い"
   unless (← complexFieldAxioms goodValue).isEmpty do
@@ -412,6 +483,7 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
         reached := reached.insert next
         queue := queue.push next
   let mut violations : Std.HashSet (String × Name × Name) := {}
+  let mut generic : Std.HashSet (Name × String × Name × String) := {}
   let moduleNames := env.header.moduleNames
   for (name, ci) in env.constants.toList do
     let some moduleIndex := env.getModuleIdxFor? name | continue
@@ -421,8 +493,18 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     let some value := ci.value? (allowOpaque := true) | continue
     for (label, projection) in (← complexFieldAxioms value).toList do
       violations := violations.insert (label, root, projection)
+    for (projection, shape) in (← genericFieldProjections value).toList do
+      if shape == "Any" && complexFieldAxiomProjections.contains projection then
+        generic := generic.insert (root, "complex_numbers_form_a_field", projection, "Complex")
+      if let some label := complexMatrixLawLabel? projection then
+        generic := generic.insert (root, label, projection,
+          if shape == "Matrix" then "Complex" else "MatrixComplex")
   for (label, name, projection) in violations.toList do
     IO.eprintln s!"BYPASS\t{label}\t{name}\t{projection}"
+  let genericOut ← IO.FS.Handle.mk
+    (System.FilePath.mk ".lake/text-and-concrete-one-to-one/bypass-generic-projections.tsv") .write
+  for (name, label, projection, desired) in generic.toList do
+    genericOut.putStrLn s!"GENERIC\t{name}\t{label}\t{projection}\t{desired}"
   unless violations.isEmpty do
     throwError "具体版が本文で証明する演算律を mathlib のインスタンスから直接取り出した"
   IO.println s!"OK: 具体版から到達する宣言 {inspected.size} 件は本文で証明する演算律を直接引用しない"

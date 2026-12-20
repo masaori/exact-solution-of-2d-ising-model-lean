@@ -12,4 +12,5 @@ node "$here/negative-test.ts"
 node "$here/check.ts" "$here/proved-claim-mathlib-lemmas.tsv" "$here/no-mathlib-equivalent.tsv" \
   .lake/text-and-concrete-one-to-one/bypass-lean.tsv \
   .lake/text-and-concrete-one-to-one/bypass-external.tsv ../structured-latex/content \
-  .lake/text-and-concrete-one-to-one/bypass-type-flow.tsv
+  .lake/text-and-concrete-one-to-one/bypass-type-flow.tsv \
+  .lake/text-and-concrete-one-to-one/bypass-generic-projections.tsv
