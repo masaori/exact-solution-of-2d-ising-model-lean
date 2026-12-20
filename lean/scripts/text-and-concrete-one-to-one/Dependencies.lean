@@ -255,6 +255,7 @@ def bypassSourceTypeShape (e : Expr) (sourceType : Option Nat) : String := Id.ru
 
 /-- 補題の最大の適用から型引数を読む。部分適用を重ねて記録しない。 -/
 partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
+  if e.isBVar || e.isFVar || e.isMVar then return "UNRESOLVED_TYPE"
   if e.isAppOf ``Fin then return "FinIndex"
   match e with
   | .forallE _ domain body _ =>
@@ -269,14 +270,17 @@ partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
   if e.getAppFn.isConst then
     if let some unfolded ← Lean.Meta.delta? e (fun n => n == e.getAppFn.constName!) then
       return ← matrixSumIndexTag unfolded (fuel - 1)
-  return "OtherIndex"
+    return "OtherIndex"
+  return "UNRESOLVED_TYPE"
 
 #eval show CoreM Unit from do
   let fin := mkApp (mkConst ``Fin) (mkNatLit 3)
   let binaryWord ← mkArrow fin (mkApp (mkConst ``Fin) (mkNatLit 2))
   unless (← matrixSumIndexTag fin) == "FinIndex" &&
       (← matrixSumIndexTag binaryWord) == "BinaryWordIndex" &&
-      (← matrixSumIndexTag (mkConst ``Nat)) == "OtherIndex" do
+      (← matrixSumIndexTag (mkApp (mkConst ``Ising2D.Conf) (mkNatLit 3))) == "BinaryWordIndex" &&
+      (← matrixSumIndexTag (mkConst ``Nat)) == "OtherIndex" &&
+      (← matrixSumIndexTag (.bvar 0)) == "UNRESOLVED_TYPE" do
     throwError "行列和の添字型の判定が不正"
 
 partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat)))
