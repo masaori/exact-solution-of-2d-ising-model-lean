@@ -27,7 +27,7 @@
   `-s` は `negSpinConf s`（`ClaimTraceEpsilonVPlusMatrixEntries.lean`）である。
 - 番号から添字を取る段（番号 `ord(-s)` の成分 `u_{ord(-s)}` を読むところ）は `exists_index_with_kronecker_number`（`def_kronecker` の
   `ν` の全射の側）、添字の番号が `{1,…,2^{M_col}}` に入ることは `kroneckerNumbering_mem_Icc` である。
-- 人手の `global_spin_flip_kronecker_form` は `epsilon_eq_siteProd`、`def_kronecker` (2) は `siteProd_apply` である。
+- 人手の `global_spin_flip_kronecker_form` は同名の具体定理、`def_kronecker` (2) は `siteProd_apply` である。
 - 人手の `ε_ℝ` は `epsilonReal n`（人手の `M_col` は `n + 1`）、`def_epsilon_real` の `((ε_ℝ)_kl)_ℂ = ε_kl` は `ofReal_epsilonReal_apply`、
   `def_real_matrix_vector_product` は `*ᵥ`（成分は `dotProduct` で人手の式と `rfl`）である。
 - `row_configuration_numbering_bijective` で `l = ord(t)` と書く段は、添字 `l` の番号 `ν(l)` に `ord` の全射性を当てて
@@ -137,12 +137,15 @@ theorem epsilon_entries_in_row_configuration_numbering (hM : 1 ≤ M) (s s' : Sp
   have hμ' : μ' = s' := (row_configuration_numbering_bijective (M := M)).injOn (Set.mem_univ _) (Set.mem_univ _)
     (by rw [config_numbering_equals_kronecker_numbering μ', hJ])  -- 同じく（`μ → s'`）
   rw [hμ, hμ']
+  have hε : epsilon M = siteProd M (fun _ => pauliX) := by
+    obtain ⟨n, rfl⟩ : ∃ n : ℕ, M = n + 1 := ⟨M - 1, by omega⟩
+    exact global_spin_flip_kronecker_form n
   by_cases h : s' = negSpinConf s
   · -- `s' = -s`: すべての `m` で `s'(m) = -s(m)`
     rw [if_pos h]
     calc epsilon M (configBasisIso M s) (configBasisIso M s')
         = siteProd M (fun _ => pauliX) (configBasisIso M s) (configBasisIso M s') := by
-          rw [epsilon_eq_siteProd]                                  -- `global_spin_flip_kronecker_form`
+          rw [hε]                                                   -- `global_spin_flip_kronecker_form`
       _ = ∏ m : Fin M, pauliX (configBasisIso M s m) (configBasisIso M s' m) := by
           rw [siteProd_apply]                                       -- `def_kronecker` (2)（`A_k → σ^x`）
       _ = ∏ _m : Fin M, (1 : ℂ) :=
@@ -158,7 +161,7 @@ theorem epsilon_entries_in_row_configuration_numbering (hM : 1 ≤ M) (s s' : Sp
         (fun hc => hn (Subtype.ext (by rw [coe_negSpinConf_apply, hc])))
     calc epsilon M (configBasisIso M s) (configBasisIso M s')
         = siteProd M (fun _ => pauliX) (configBasisIso M s) (configBasisIso M s') := by
-          rw [epsilon_eq_siteProd]                                  -- `global_spin_flip_kronecker_form`
+          rw [hε]                                                   -- `global_spin_flip_kronecker_form`
       _ = ∏ m : Fin M, pauliX (configBasisIso M s m) (configBasisIso M s' m) := by
           rw [siteProd_apply]                                       -- `def_kronecker` (2)（`A_k → σ^x`）
       _ = 0 := finite_product_with_zero_factor_is_zero M hM _ n hn0 -- `finite_product_with_zero_factor_is_zero`（`n → n`）
