@@ -13,6 +13,7 @@
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineCubicLowerBound
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
@@ -25,12 +26,12 @@ noncomputable def c0 : ℝ := 1 - Real.pi ^ 2 / 24
 
 /-- **人手 `pi_squared_numerical_bounds`**: `9.8696 ≤ π² ≤ 9.8697`。
 人手が `remark_real_analysis_facts_R3_R4` から持ち込む円周率の数値の評価 `3.141592 ≤ π ≤ 3.141593` は
-mathlib の `Real.pi_gt_d6`・`Real.pi_lt_d6` で、`pi_is_positive` の `π > 0` は `Real.pi_pos` で引く。
+mathlib の `Real.pi_gt_d6`・`Real.pi_lt_d6` で、`π > 0` は `pi_is_positive` で引く。
 二つの `calc` は人手の二本の鎖と 1 対 1 である（下界の鎖は右から左へ読む）。 -/
 theorem pi_squared_numerical_bounds : (9.8696 : ℝ) ≤ Real.pi ^ 2 ∧ Real.pi ^ 2 ≤ 9.8697 := by
   have hl : (3.141592 : ℝ) ≤ Real.pi := Real.pi_gt_d6.le
   have hu : Real.pi ≤ 3.141593 := Real.pi_lt_d6.le
-  have hpos : 0 < Real.pi := Real.pi_pos                       -- `pi_is_positive`
+  have hpos : 0 < Real.pi := pi_is_positive                    -- `pi_is_positive`
   constructor
   · calc (9.8696 : ℝ)
         ≤ 3.141592 * 3.141592 := by norm_num                     -- `ℚ` の積と大小比較
@@ -73,7 +74,7 @@ theorem elementary_sine_bounds_cube {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ Rea
 
 /-- **人手 `sine_half_angle_linear_bounds`**: `c_0 θ/2 ≤ sin(θ/2) ≤ θ/2`（`0 ≤ θ ≤ π`）。
 準備の `0 < π/2` と `(θ/2)² ≤ π²/4` の鎖、上からの評価の鎖、下からの評価の鎖を人手どおりに写す
-（`pi_is_positive` は具体版が無く `Real.pi_pos`）。 -/
+（`π > 0` は `pi_is_positive`）。 -/
 theorem elementary_sine_bounds_linear {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ Real.pi) :
     c0 * (θ / 2) ≤ Real.sin (θ / 2) ∧ Real.sin (θ / 2) ≤ θ / 2 := by
   -- `0 ≤ θ ≤ π` の各辺を `2 > 0` で割って `0 ≤ θ/2 ≤ π/2`
@@ -86,7 +87,7 @@ theorem elementary_sine_bounds_linear {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ R
                                         -- `real_inverse_of_positive_is_positive`（`a → 2`）
   have hπhalf : 0 < Real.pi / 2 := by
     have h : 0 < Real.pi * (2:ℝ)⁻¹ :=
-      real_product_of_positives_is_positive _ _ Real.pi_pos hinv2
+      real_product_of_positives_is_positive _ _ pi_is_positive hinv2
                                         -- `pi_is_positive` と `real_product_of_positives_is_positive`（`a → π, b → 2^{-1}`）
     rwa [← real_div_eq_mul_inv Real.pi 2 h2ne] at h
                                         -- `def_real_quotient`（`y → π, z → 2`）を右辺から左辺へ
