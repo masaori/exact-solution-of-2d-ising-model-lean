@@ -376,6 +376,7 @@ targets=(
   Ising2D.expPhase_natCast_mul
   Ising2D.expPhase_eq_zpow
   Ising2D.expPhase_eq_one_iff
+  Ising2D.expPhasePositive_sum
   Ising2D.expPhase_sum
   Ising2D.dvd_sub_iff_eq
   Ising2D.nextSite
