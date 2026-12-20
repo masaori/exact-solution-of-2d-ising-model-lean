@@ -343,7 +343,7 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat))
     typedExternalUsesAux guards t sourceType finiteTypes allowType
     let next := if sourceType.isNone && allowType && t.isSort then some 0 else sourceType.map (· + 1)
     let nextFinite := match t with
-      | .app (.const ``Fintype _) (.bvar i) => i + 1 :: finiteTypes.map (· + 1)
+      | .app (.const ``Fintype _) (.bvar i) => (i + 1) :: finiteTypes.map (· + 1)
       | _ => finiteTypes.map (· + 1)
     typedExternalUsesAux guards b next nextFinite allowType
   | .forallE _ t b _ =>
