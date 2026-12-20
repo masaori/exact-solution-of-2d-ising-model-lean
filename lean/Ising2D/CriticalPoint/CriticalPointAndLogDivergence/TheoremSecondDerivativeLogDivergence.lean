@@ -300,9 +300,12 @@ theorem inv_sqrt_diff_S_Q {θ κ : ℝ} (hκ : κ ≠ 0) :
   have hasq : a ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ hS.le).2  -- `definition_of_sqrt_r_positive` の `r^2 = S`
   have hvsq : v ^ 2 = 1 + Sfun θ κ := (real_sqrt_nonneg_and_sq _ (by linarith)).2  -- `definition_of_sqrt_r_positive` の `t^2 = 1 + S`
   have hv1 : 1 ≤ v := by
-    rw [hv]
-    have : Real.sqrt 1 ≤ Real.sqrt (1 + Sfun θ κ) := Real.sqrt_le_sqrt (by linarith)
-    simpa using this
+    have hvnonneg : 0 ≤ v := (real_sqrt_nonneg_and_sq _ (by linarith)).1
+    by_contra h
+    have hvlt : v < 1 := lt_of_not_ge h
+    have hprod : 0 < (1 - v) * (1 + v) :=
+      mul_pos (sub_pos.mpr hvlt) (by linarith)
+    nlinarith [hprod, hvsq]
   have hQ : Real.sqrt (Qfun θ κ) = a * v := by
     rw [ha, hv, Qfun, Real.sqrt_mul hS.le]
   rw [hQ]
@@ -369,9 +372,12 @@ theorem coshgamma_div_sinhgamma_cube_le {θ κ : ℝ} (hκ : κ ≠ 0) :
   have hasq : a ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ hS.le).2  -- `definition_of_sqrt_r_positive` の `r^2 = S`
   have hvsq : v ^ 2 = 1 + Sfun θ κ := (real_sqrt_nonneg_and_sq _ (by linarith)).2  -- `definition_of_sqrt_r_positive` の `t^2 = 1 + S`
   have hv1 : 1 ≤ v := by
-    rw [hv]
-    have : Real.sqrt 1 ≤ Real.sqrt (1 + Sfun θ κ) := Real.sqrt_le_sqrt (by linarith)
-    simpa using this
+    have hvnonneg : 0 ≤ v := (real_sqrt_nonneg_and_sq _ (by linarith)).1
+    by_contra h
+    have hvlt : v < 1 := lt_of_not_ge h
+    have hprod : 0 < (1 - v) * (1 + v) :=
+      mul_pos (sub_pos.mpr hvlt) (by linarith)
+    nlinarith [hprod, hvsq]
   have hQ : Real.sqrt (Qfun θ κ) = a * v := by
     rw [ha, hv, Qfun, Real.sqrt_mul hS.le]
   have hQval : Qfun θ κ = Sfun θ κ * (1 + Sfun θ κ) := rfl
