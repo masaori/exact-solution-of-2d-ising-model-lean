@@ -241,11 +241,16 @@ theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
   | succ n =>
     cases n with
     | zero =>
-      rw [H1plus]
-      exact commuting_with_finite_sum_tensorPow 0 (epsilon 1) _ fun m =>
-        mul_smul_comm_of_commute_tensorPow _ _ _
-          (commute_of_two_anticomm (epsilon_anticomm_Y m)
-            (epsilon_anticomm_Z (nextSite m))).eq
+      have hH1 : H1plus 1 = -(Y (0 : Fin 1) * Z (nextSite 0)) := by
+        simp [H1plus, lastSign]
+      rw [hH1]
+      have hYZ := (commute_of_two_anticomm (epsilon_anticomm_Y (0 : Fin 1))
+        (epsilon_anticomm_Z (nextSite (0 : Fin 1)))).eq
+      calc
+        epsilon 1 * -(Y 0 * Z (nextSite 0))
+            = -(epsilon 1 * (Y 0 * Z (nextSite 0))) := mul_neg_matrix_tensorPow _ _
+        _ = -((Y 0 * Z (nextSite 0)) * epsilon 1) := by rw [hYZ]
+        _ = -(Y 0 * Z (nextSite 0)) * epsilon 1 := (neg_mul_matrix_tensorPow _ _).symm
     | succ r =>
       rw [H1plus_eq_sub r]
       have hsum : epsilon (r + 2) *
