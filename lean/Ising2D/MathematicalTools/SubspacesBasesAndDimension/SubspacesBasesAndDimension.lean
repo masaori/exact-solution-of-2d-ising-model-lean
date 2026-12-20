@@ -221,7 +221,8 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
         rw [hS, ← finite_sum_of_complex_numbers_times_complex_number' (fun k => c' k * a k.castSucc j₀) (τ j),
           ← finite_sum_of_complex_sums p' _ _]                -- `finite_sum_of_complex_sums` を右辺から左辺へ
         refine Finset.sum_congr rfl fun k _ => ?_
-        rw [complex_multiplication_is_associative, ← mul_add] -- `complex_multiplication_is_associative`・分配律
+        rw [complex_multiplication_is_associative, ← complex_numbers_form_a_field_mul_add]
+                                                               -- `complex_multiplication_is_associative`・分配律
       rw [hchain]
       by_cases hj : j = j₀
       · subst hj
