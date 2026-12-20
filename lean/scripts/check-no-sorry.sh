@@ -1447,6 +1447,9 @@ targets=(
   Ising2D.sum_checkPhase
   Ising2D.antiperiodic_exp_sum_dvd
   Ising2D.antiperiodic_exp_sum_not_dvd
+  Ising2D.antiperiodic_exp_sum_real_form
+  Ising2D.antiperiodic_complex_exp_sum_zero_real_form
+  Ising2D.antiperiodic_complex_exp_sum_nonzero_of_abs_lt_real_form
   Ising2D.two_real_inclusion_sub_one
   Ising2D.checkZ
   Ising2D.checkY
@@ -1498,7 +1501,6 @@ targets=(
   Ising2D.checkPhase_neg_eq_exp_I_mul
   Ising2D.recover_exponent_real_chain
   Ising2D.recover_exponent_complex_chain
-  Ising2D.exp_I_mul_int_mul_real
   Ising2D.recover_off_diagonal_term
   Ising2D.inverse_dft_check
   Ising2D.recover_checkZ

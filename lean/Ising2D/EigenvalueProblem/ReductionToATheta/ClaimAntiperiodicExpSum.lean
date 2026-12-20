@@ -662,4 +662,34 @@ theorem antiperiodic_complex_exp_sum_zero (hM : M ≠ 0) :
     _ = (M : ℂ) * 1 := by rw [zpow_zero]                                -- `(-1_ℂ)^0 = 1_ℂ`
     _ = (M : ℂ) := by rw [complex_numbers_form_a_field_mul_one]         -- `complex_numbers_form_a_field`
 
+/-- 本文の指数 `i((k_ℝ θ̃_μ)_ℂ)` を、同じ主張の複素数の積の形で読む。 -/
+theorem antiperiodic_exp_sum_real_form (k : ℤ) (v : ℂ)
+    (h : ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
+        (thetaTilde M (finIndexToZZ M μ) : ℂ)) = v) :
+    ∑ μ : Fin M, Complex.exp (Complex.I *
+        (((k : ℝ) * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ)) = v := by
+  calc
+    _ = ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
+          (thetaTilde M (finIndexToZZ M μ) : ℂ)) := by
+          apply Finset.sum_congr rfl
+          intro μ _
+          congr 1
+          rw [← real_inclusion_mul, Complex.ofReal_intCast, mul_assoc]
+    _ = v := h
+
+/-- **本文の「とくに」の非零の場合**を、本文と同じ実数の積の像で述べる。 -/
+theorem antiperiodic_complex_exp_sum_nonzero_of_abs_lt_real_form (hM : M ≠ 0) {k : ℤ}
+    (hklt : |k| < (M : ℤ)) (hk0 : k ≠ 0) :
+    ∑ μ : Fin M, Complex.exp (Complex.I *
+        (((k : ℝ) * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ)) = 0 :=
+  antiperiodic_exp_sum_real_form k 0
+    (antiperiodic_complex_exp_sum_nonzero_of_abs_lt hM hklt hk0)
+
+/-- **本文の「とくに」の零の場合**を、本文と同じ実数の積の像で述べる。 -/
+theorem antiperiodic_complex_exp_sum_zero_real_form (hM : M ≠ 0) :
+    ∑ μ : Fin M, Complex.exp (Complex.I *
+        ((((0 : ℤ) : ℝ) * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ)) = (M : ℂ) := by
+  apply antiperiodic_exp_sum_real_form 0 (M : ℂ)
+  simpa only [Int.cast_zero] using antiperiodic_complex_exp_sum_zero hM
+
 end Ising2D

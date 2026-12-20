@@ -379,35 +379,26 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の `x ∈ im Q̌_{(1,…,1)}`**: 固有値 `Λ̌_max` の固有ベクトルは
 `x = Q̌_{(1,…,1)}x` を満たす。
-人手の範囲 `M_col ≥ 2`（`M = r + 1` に含まれる）では、参照用へ退避した `check_joint_eigenspace_decomposition` (5) の `sum_Qproj_mulVec`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalization.lean`）と同じく、
+人手の範囲 `M_col ≥ 2` を含む正の幅 `M = r + 1` で、参照用へ退避した `check_joint_eigenspace_decomposition` (5) の `sum_Qproj_mulVec`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalization.lean`）と同じく、
 数ベクトルを 1 列の行列へ送る単射 `Matrix.replicateCol (Fin 1)` と、語から部分集合への全単射 `finsetOfBinWord` で
 人手の 4 行の calc `colVec_eq_Qproj_mul_of_zero` へ運ぶ（運ぶ段は人手の証明の行ではない）。`Q̌_εx = O` は
-`Qproj_mulVec_eq_zero_of_eigen`。`M = 0` は人手の範囲外で、mathlib の `Matrix.one_mulVec`・`Matrix.sum_mulVec`・
-`Finset.sum_eq_single` で閉じる。
+`Qproj_mulVec_eq_zero_of_eigen`。
 必要十分版 `NecSuf.eq_proj_of_eigen` の特殊化は `TheoremMaxEigenvalueSimpleFromNecSuf.lean` の `eq_Qproj_univ_mulVec_of_eigen_of_necSuf`。 -/
-theorem eq_Qproj_univ_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
+theorem eq_Qproj_univ_mulVec_of_eigen {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ)
     (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2)
-    (hL : ∀ T : Finset (CheckIdx M), F.Qproj T * VPlus M s2 K1 K2star
+    (hL : ∀ T : Finset (CheckIdx (r + 1)), F.Qproj T * VPlus (r + 1) s2 K1 K2star
       = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
-    {x : Conf M → ℂ}
-    (hx : (VPlus M s2 K1 K2star).mulVec x
+    {x : Conf (r + 1) → ℂ}
+    (hx : (VPlus (r + 1) s2 K1 K2star).mulVec x
             = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x) :
     x = (F.Qproj Finset.univ).mulVec x := by
   classical
-  have hz : ∀ T : Finset (CheckIdx M), T ≠ Finset.univ → (F.Qproj T).mulVec x = 0 :=
+  have hz : ∀ T : Finset (CheckIdx (r + 1)), T ≠ Finset.univ → (F.Qproj T).mulVec x = 0 :=
     fun T hT => Qproj_mulVec_eq_zero_of_eigen F g hgpos hs2 hL hx hT
-  cases M with
-  | zero =>
-    calc x = (1 : TensorPow 0).mulVec x := (Matrix.one_mulVec x).symm
-      _ = (∑ T : Finset (CheckIdx 0), F.Qproj T).mulVec x := by rw [F.sum_Qproj]
-      _ = ∑ T : Finset (CheckIdx 0), (F.Qproj T).mulVec x := Matrix.sum_mulVec _ _ _
-      _ = (F.Qproj Finset.univ).mulVec x :=
-          Finset.sum_eq_single Finset.univ (fun T _ hT => hz T hT) (fun h => absurd (Finset.mem_univ _) h)
-  | succ r =>
-    obtain ⟨ε₀, hε₀⟩ := CheckFermiSetup.finsetOfBinWord_bijective.2 (Finset.univ : Finset (CheckIdx (r + 1)))
+  obtain ⟨ε₀, hε₀⟩ := CheckFermiSetup.finsetOfBinWord_bijective.2 (Finset.univ : Finset (CheckIdx (r + 1)))
                                                         -- 人手の `(1,…,1)` に当たる語 `ε₀`（運ぶ段）
-    apply Matrix.replicateCol_injective (ι := Fin 1)
-    calc Matrix.replicateCol (Fin 1) x
+  apply Matrix.replicateCol_injective (ι := Fin 1)
+  calc Matrix.replicateCol (Fin 1) x
         = F.Qproj (CheckFermiSetup.finsetOfBinWord ε₀) * Matrix.replicateCol (Fin 1) x := by
           refine colVec_eq_Qproj_mul_of_zero F ε₀ _ (fun ε hε => ?_)
           have hT : CheckFermiSetup.finsetOfBinWord ε ≠ Finset.univ := fun h =>

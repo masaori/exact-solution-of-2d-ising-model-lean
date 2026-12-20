@@ -27,8 +27,7 @@
 * 人手の準備 2 の 2 本の鎖は、実数の側を `recover_exponent_real_chain`、複素数の側を `recover_exponent_complex_chain`
   として立て、`scalar_exp_product` の次の行で当てる。人手の準備 1 は `recover_off_diagonal_term`。
 * `checkPhase M (-j) λ` を人手の `f_{j,λ} = exp(i(j_ℝ θ~_λ)_ℂ)` と読む段（`checkPhase_neg_eq_exp_I_mul`）、
-  `checkPhase M k λ` を `e_{k,λ}` と読む段（`checkPhase_eq_exp_neg_I_mul`）、和 `∑ exp(i(n_ℝ θ~)_ℂ)` を
-  `antiperiodic_exp_sum` の Lean の形 `∑ exp(i n_ℂ θ~_ℂ)` に直す段（`exp_I_mul_int_mul_real`）は人手の行ではなく読みである。
+  `checkPhase M k λ` を `e_{k,λ}` と読む段（`checkPhase_eq_exp_neg_I_mul`）は人手の行ではなく読みである。
 * 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
   `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は
   `finite_sum_smul_tensorPow`・`finite_sum_smul_one_tensorPow` で表す。`finite_sum_of_matrices_with_single_nonzero_term` の行は
@@ -53,7 +52,6 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
@@ -109,14 +107,6 @@ theorem recover_exponent_complex_chain {a b c : ℝ} (h : a + (-b) = c) :
         rw [real_inclusion_add]                                               -- `real_inclusion_preserves_sum`
     _ = Complex.I * (c : ℂ) := by rw [h]                                      -- 直前の実数の鎖
 
-/-- （読み）`exp(i(n_ℝ x)_ℂ) = exp(i n_ℂ x_ℂ)`（`n ∈ ℤ`、`x ∈ ℝ`）。人手の和 `∑ exp(i((n)_ℝ θ~_μ)_ℂ)` を、
-`antiperiodic_exp_sum` の Lean の形（`antiperiodic_complex_exp_sum_zero` ほか）の `∑ exp(i n_ℂ θ~_ℂ)` に直す。
-積の像は `real_inclusion_mul`（人手 `real_inclusion_preserves_product`）を右辺から左辺へ当てる。 -/
-theorem exp_I_mul_int_mul_real (n : ℤ) (x : ℝ) :
-    Complex.exp (Complex.I * (((n : ℝ) * x : ℝ) : ℂ))
-      = Complex.exp (Complex.I * (n : ℂ) * (x : ℂ)) := by
-  rw [← real_inclusion_mul, Complex.ofReal_intCast, mul_assoc]
-
 /-- **準備 1**（`k ≠ j` の項）: `(∑_{μ=1}^{N} exp(i((j_ℤ - k_ℤ)_ℝ θ~_μ)_ℂ)) A = O`。
 `j, k ∈ Fin M` に当たる人手の `j_ℤ`・`k_ℤ` は像 `finIndexToZZ M j`・`finIndexToZZ M k`（`def_index_set_from_one_to_n`）。
 `k ≠ j` なら `j_ℤ - k_ℤ ≠ 0` かつ `|j_ℤ - k_ℤ| ≤ M_col - 1 < M_col` なので、`antiperiodic_exp_sum` の「とくに」
@@ -138,8 +128,7 @@ theorem recover_off_diagonal_term (hM : M ≠ 0) {j k : Fin M} (hkj : k ≠ j) (
           * ((((finIndexToZZ M j - finIndexToZZ M k : ℤ) : ℝ)
             * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ))) • A
       = (0 : ℂ) • A := by
-        simp_rw [exp_I_mul_int_mul_real]
-        rw [antiperiodic_complex_exp_sum_nonzero_of_abs_lt hM habs hne]
+        rw [antiperiodic_complex_exp_sum_nonzero_of_abs_lt_real_form hM habs hne]
                                 -- `antiperiodic_exp_sum` の「とくに」を `0 < |j_ℤ - k_ℤ| < M_col` の整数で
     _ = 0 := zero_smul_tensorPow A      -- `zero_scalar_multiple_is_zero_matrix`
 
@@ -211,8 +200,7 @@ theorem inverse_dft_check (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin M)
         rw [sub_self]
       -- (∵ antiperiodic_exp_sum の「とくに」を整数 0 で。和を Lean の形へ読む段を含む)
     _ = (M : ℂ) • x m := by
-        simp_rw [exp_I_mul_int_mul_real]
-        rw [Int.cast_zero, antiperiodic_complex_exp_sum_zero hM]
+        rw [antiperiodic_complex_exp_sum_zero_real_form hM]
 
 /-- **原文第 1 式（分母を払った形）**: `∑_{μ=1}^{M} check(Z)_μ e^{ij θ~_μ} = M Z_j`。 -/
 theorem recover_checkZ (hM : M ≠ 0) (m : Fin M) :

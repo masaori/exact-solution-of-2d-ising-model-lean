@@ -85,11 +85,11 @@
 | `Ising2D.checkPhase_neg_eq_exp_I_mul`（`ClaimRecoverZYFromCheckZY.lean`） | 準備の `f_{j,λ} = exp(i(j_ℝθ~_λ)_ℂ)` の読み（`checkPhase M (-j) λ` を人手の形に直す） | `recover_Z_Y_from_check_Z_Y` |
 | `Ising2D.recover_exponent_real_chain` | 準備 2 の実数の鎖 `j_ℝx + (-(k_ℝx)) = (j_ℤ-k_ℤ)_ℝ x`（人手の 4 行） | 同上 |
 | `Ising2D.recover_exponent_complex_chain` | 準備 2 の複素数の鎖 `i(j_ℝx)_ℂ + (-i)(k_ℝx)_ℂ = i((j_ℤ-k_ℤ)_ℝx)_ℂ`（人手の 5 行。`(-i)z = -(iz)` は `neg_I_mul_eq_neg_of_I_mul`、`i(-θ)_ℂ = -(iθ_ℂ)` は `I_mul_real_neg_eq_neg_I_mul`、和の像は `real_inclusion_add`） | 同上 |
-| `Ising2D.exp_I_mul_int_mul_real` | `exp(i(n_ℝx)_ℂ) = exp(i n_ℂ x_ℂ)` の読み（和を `antiperiodic_exp_sum` の Lean の形へ直す） | 同上 |
-| `Ising2D.recover_off_diagonal_term` | 準備 1（`k ≠ j` の項は `O`） | 同上 |
-| `Ising2D.inverse_dft_check` | 反周期的離散フーリエ逆変換（任意の族に対する形。人手の第 1 式の鎖と 1 段ずつ対応する calc） | 同上 |
-| `Ising2D.recover_checkZ` / `recover_checkY`（`ClaimRecoverZYFromCheckZY.lean`） | `∑_μ check(Z)_μ e^{ijθ~_μ} = M Z_j` ほか | 同上 |
-| `Ising2D.Z_eq_inverse_dft_check` / `Y_eq_inverse_dft_check` | `Z_j = (1/M) ∑_μ …` ほか | 同上 |
+| `Ising2D.antiperiodic_exp_sum_real_form`（`ClaimAntiperiodicExpSum.lean`） | `exp(i(n_ℝx)_ℂ) = exp(i n_ℂ x_ℂ)` の読み（指数和を本文と同じ実数の積の像で述べる） | `antiperiodic_exp_sum` |
+| `Ising2D.recover_off_diagonal_term` | 準備 1（`k ≠ j` の項は `O`） | `recover_Z_Y_from_check_Z_Y` |
+| `Ising2D.inverse_dft_check` | 反周期的離散フーリエ逆変換（任意の族に対する形。人手の第 1 式の鎖と 1 段ずつ対応する calc） | `recover_Z_Y_from_check_Z_Y` |
+| `Ising2D.recover_checkZ` / `recover_checkY`（`ClaimRecoverZYFromCheckZY.lean`） | `∑_μ check(Z)_μ e^{ijθ~_μ} = M Z_j` ほか | `recover_Z_Y_from_check_Z_Y` |
+| `Ising2D.Z_eq_inverse_dft_check` / `Y_eq_inverse_dft_check` | `Z_j = (1/M) ∑_μ …` ほか | `recover_Z_Y_from_check_Z_Y` |
 | `Ising2D.checkZ_checkY_generate_algebra`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckZYGeneratesAlgebra.lean`） | `check(Z), check(Y)` が `Mat(2^M,ℂ)` を生成する参照用の主張 | 参照用ノート |
 
 ### 必要十分版（`Ising2D/NecSuf/AntiperiodicFourier.lean`、名前空間 `Ising2D.NecSuf`）
