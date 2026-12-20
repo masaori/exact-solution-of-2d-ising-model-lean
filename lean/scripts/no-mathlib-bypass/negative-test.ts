@@ -275,6 +275,52 @@ try {
     typeFlow: `ROOT\tIsing2D.other\tComplex\n`,
   }, 1, "根の型特殊化の書き出しが不正");
 
+  const convergenceRoot = "Ising2D.exp_converges";
+  const convergenceHelper = "Ising2D.exp_converges_linear_map_series_add";
+  const convergenceDeclarations =
+    `DECL\t${convergenceRoot}\tIsing2D.Test\ttheorem\t1\t\n` +
+    `DECL\t${convergenceHelper}\tIsing2D.Test\ttheorem\t0\t\n` +
+    `USES\t${convergenceRoot}\t${convergenceHelper}\n`;
+  const convergencePairs =
+    "complex_numbers_form_a_field\tmul_one\t0:Complex\n" +
+    "real_multiplication_identity\tmul_one\t0:Real\n" +
+    "matrix_plus_zero_matrix\tadd_zero\t0:MatrixComplex\n" +
+    "real_matrix_plus_zero_matrix\tadd_zero\t0:MatrixReal\n";
+  const convergenceExternal =
+    `USES\t${convergenceHelper}\tmul_one\tPARAM\n` +
+    `USES\t${convergenceHelper}\tadd_zero\tMATRIX_PARAM\n`;
+  const convergenceTypes = `ROOT\t${convergenceRoot}\tReal\nROOT\t${convergenceRoot}\tComplex\n`;
+  for (const [name, flow, bypass, unresolved] of [
+    ["same", "SAME", 4, 0],
+    ["complex", "Complex", 2, 0],
+    ["unknown", "UNKNOWN", 0, 2],
+    ["missing", "", 0, 2],
+  ] as const) {
+    runCase(`exp-converges-root-${name}-type-flow`, {
+      labels: ["complex_numbers_form_a_field", "real_multiplication_identity",
+        "matrix_plus_zero_matrix", "real_matrix_plus_zero_matrix"],
+      pairs: convergencePairs,
+      lean: [convergenceRoot],
+      declarations: convergenceDeclarations,
+      external: convergenceExternal,
+      typeFlow: convergenceTypes + (flow ?
+        `FLOW\t${convergenceRoot}\t${convergenceHelper}\t${flow}\n` : ""),
+    }, bypass || unresolved ? 1 : 0,
+      bypass ? "BYPASS.*" : "UNRESOLVED.*",
+      { bypass, unresolved });
+  }
+  runCase("exp-converges-root-keeps-known-and-unknown-flows", {
+    labels: ["complex_numbers_form_a_field", "real_multiplication_identity",
+      "matrix_plus_zero_matrix", "real_matrix_plus_zero_matrix"],
+    pairs: convergencePairs,
+    lean: [convergenceRoot],
+    declarations: convergenceDeclarations,
+    external: convergenceExternal,
+    typeFlow: convergenceTypes +
+      `FLOW\t${convergenceRoot}\t${convergenceHelper}\tSAME\n` +
+      `FLOW\t${convergenceRoot}\t${convergenceHelper}\tUNKNOWN\n`,
+  }, 1, "UNRESOLVED.*", { bypass: 4, unresolved: 2 });
+
   runCase("polymorphic-ring-specialized-to-complex-matrices", {
     labels: ["matrix_sum_is_commutative", "complex_numbers_form_a_field"],
     pairs: "matrix_sum_is_commutative\tadd_comm\t0:MatrixComplex\n" +
