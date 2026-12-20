@@ -16,6 +16,8 @@ import Ising2D.NecSuf.DiffUnderIntegral
 
 namespace Ising2D
 
+open scoped Topology
+
 /-- `s = (κ/2, 3κ/2)` の上で `[0,2π]×s` は具体版 (4) の長方形 `[0,2π]×[κ/2, 3κ/2]` に含まれる。 -/
 theorem uIcc_prod_Ioo_subset_rect_of_necSuf {κ : ℝ} :
     Set.uIcc 0 (2 * Real.pi) ×ˢ Set.Ioo (κ / 2) (3 * κ / 2)
@@ -33,7 +35,12 @@ theorem hasDerivAt_Gfun_pos_of_necSuf {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfu
     (fun x _ => (continuous_gammaK_fixed x).continuousOn)
     ((continuousOn_dgammaK hr).mono uIcc_prod_Ioo_subset_rect_of_necSuf)
     (fun t _ x hx => hasDerivAt_gammaK t (ne_of_gt (lt_trans hr hx.1)))
-  exact h.const_mul (1 / (4 * Real.pi))
+  have hpos := h.const_mul (1 / (4 * Real.pi))
+  change HasDerivAt Gfun
+    ((1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ κ) κ at hpos
+  change HasDerivAt Gfun (deriv Gfun κ) κ
+  rw [hpos.deriv]
+  exact hpos
 
 /-- `hasDerivAt_Gfirst_pos` を、`NecSuf.hasDerivAt_integral_of_continuousOn` の `g = ∂γ/∂κ`, `g' = ∂²γ/∂κ²`,
 `[a,b] = [0,2π]`, `s = (κ/2, 3κ/2)` への特殊化から得る。 -/
@@ -45,6 +52,14 @@ theorem hasDerivAt_Gfirst_pos_of_necSuf {κ : ℝ} (hκ : 0 < κ) : HasDerivAt G
     (fun x hx => (continuous_dgammaK_fixed (ne_of_gt (lt_trans hr hx.1))).continuousOn)
     ((continuousOn_d2gammaK hr).mono uIcc_prod_Ioo_subset_rect_of_necSuf)
     (fun t _ x hx => hasDerivAt_dgammaK t (ne_of_gt (lt_trans hr hx.1)))
-  exact h.const_mul (1 / (4 * Real.pi))
+  have hpos := h.const_mul (1 / (4 * Real.pi))
+  have hnear : Gfirst =ᶠ[𝓝 κ]
+      (fun x => (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ x) := by
+    filter_upwards [eventually_gt_nhds hκ] with x hx
+    exact Gfirst_eq_integral_pos hx
+  have hpos' := hpos.congr_of_eventuallyEq hnear
+  change HasDerivAt Gfirst (deriv Gfirst κ) κ
+  rw [hpos'.deriv]
+  exact hpos'
 
 end Ising2D

@@ -2661,7 +2661,9 @@ targets=(
   Ising2D.Gfirst
   Ising2D.Gsecond
   Ising2D.hasDerivAt_Gfun_pos
+  Ising2D.Gfirst_eq_integral_pos
   Ising2D.hasDerivAt_Gfirst_pos
+  Ising2D.Gsecond_eq_integral_pos
   Ising2D.abs_Gfirst_le_pos
   Ising2D.abs_Gfirst_le
   Ising2D.Sfun_two_pi_sub
@@ -2686,8 +2688,6 @@ targets=(
   Ising2D.Sfun_neg
   Ising2D.gammaK_neg
   Ising2D.Gfun_neg
-  Ising2D.dgammaK_neg
-  Ising2D.d2gammaK_neg
   Ising2D.Gfirst_eq_neg_Gfirst_neg
   Ising2D.abs_Gfirst_neg
   Ising2D.Gsecond_eq_Gsecond_neg

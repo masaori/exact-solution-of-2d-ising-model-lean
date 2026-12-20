@@ -207,9 +207,9 @@
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.Gfun` / `Gfirst` / `Gsecond` | **`G(κ) := (1/4π)∫_0^{2π}γ dθ`** とその 1・2 階導関数の式 | 主張の設定 |
-| `Ising2D.hasDerivAt_Gfun_pos` | **Step 1**: `0 < κ` で `G' = (1/4π)∫∂γ/∂κ`（(R5) 1 回目。長方形 `[0,2π]×[κ/2, 3κ/2]`） | Step 1 |
-| `Ising2D.hasDerivAt_Gfirst_pos` | **Step 1**: `0 < κ` で `G'' = (1/4π)∫∂²γ/∂κ²`（(R5) 2 回目） | Step 1 |
+| `Ising2D.Gfun` / `Gfirst` / `Gsecond` | **`G(κ) := (1/4π)∫_0^{2π}γ dθ`** とその 1・2 階導関数 | 主張の設定 |
+| `Ising2D.hasDerivAt_Gfun_pos` / `Gfirst_eq_integral_pos` | **Step 1**: `0 < κ` で `G' = (1/4π)∫∂γ/∂κ`（(R5) 1 回目。長方形 `[0,2π]×[κ/2, 3κ/2]`） | Step 1 |
+| `Ising2D.hasDerivAt_Gfirst_pos` / `Gsecond_eq_integral_pos` | **Step 1**: `0 < κ` で `G'' = (1/4π)∫∂²γ/∂κ²`（(R5) 2 回目） | Step 1 |
 | `Ising2D.hasDerivAt_Gfun_pos_of_necSuf` / `hasDerivAt_Gfirst_pos_of_necSuf`（`TheoremSecondDerivativeLogDivergenceFromNecSuf.lean`） | `hasDerivAt_Gfun_pos`・`hasDerivAt_Gfirst_pos` を `NecSuf.hasDerivAt_integral_of_continuousOn` の `[a,b] = [0,2π]`, `s = (κ/2, 3κ/2)` への特殊化から得る | Step 1 |
 | `Ising2D.abs_Gfirst_le_pos` | `\|G'(κ)\| ≤ 1/2`（`0 < κ`。`\|∂γ/∂κ\| ≤ 1` から） | Step 1 の系 |
 | `Ising2D.Sfun_two_pi_sub` / `d2gammaK_two_pi_sub` / `integral_fold` | **Step 2**: `θ ↦ 2π-θ` の対称性で `[0,2π]` を `[0,π]` へ折り畳む（(R6)） | Step 2 |
@@ -222,7 +222,7 @@
 | `Ising2D.step6_bound` | **Step 6**: `\|cosh κ·log(π/sinh(κ/2)) - log(1/κ)\| ≤ 2.201` | Step 6 |
 | `Ising2D.second_derivative_log_divergence_pos` | **`\|G''(κ) - (1/2π)log(1/κ)\| ≤ 6/5`**（`0 < κ ≤ 1/2`） | 主張（`κ>0` の場合） |
 | `Ising2D.Sfun_neg` / `gammaK_neg` / `Gfun_neg` | `S(θ,−κ) = S(θ,κ)`、`γ(θ,−κ) = γ(θ,κ)` と **`G(−κ) = G(κ)`** | Step 0 の鎖（`sinh_is_odd`） |
-| `Ising2D.dgammaK_neg` / `d2gammaK_neg` / `Gfirst_eq_neg_Gfirst_neg` / `Gsecond_eq_Gsecond_neg` | Lean の積分の式 `Gfirst`・`Gsecond` が `κ` について奇・偶関数であること（人手の `G'`・`G''` は微分なので、`κ < 0` でも積分の式が微分に一致することを示す Lean だけの段） | Step 0 の補助 |
+| `Ising2D.Gfirst_eq_neg_Gfirst_neg` / `Gsecond_eq_Gsecond_neg` | `G(−κ) = G(κ)` を合成関数の微分へ当て、`G'` の奇性と `G''` の偶性を得る | Step 0 |
 | `Ising2D.hasDerivAt_Gfun` / `hasDerivAt_Gfirst` | **`G` は `κ ≠ 0` で 2 回微分可能**。`κ > 0` は Step 1、`κ < 0` は合成関数の微分で **`G'(κ) = −G'(−κ)`、`G''(κ) = G''(−κ)`** | 主張の「2 回微分可能」（Step 0 と Step 1） |
 | `Ising2D.abs_Gfirst_neg` / `Gsecond_neg` | **`\|G'(−κ)\| = \|G'(κ)\|`、`G''(−κ) = G''(κ)`** | Step 0（主張の `\|κ\|` への一般化） |
 | `Ising2D.abs_Gfirst_le` | `\|G'(κ)\| ≤ 1/2`（`κ ≠ 0`。`κ < 0` は Step 0 の `\|G'(−κ)\| = \|G'(κ)\|` で `abs_Gfirst_le_pos` から） | 主張の一つ目（Step 0 と Step 1） |

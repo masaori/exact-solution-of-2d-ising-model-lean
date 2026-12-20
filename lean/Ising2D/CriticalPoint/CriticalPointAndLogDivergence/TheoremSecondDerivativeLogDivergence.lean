@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 namespace Ising2D
 
 open Real MeasureTheory intervalIntegral
+open scoped Topology
 
 /-- 原文の `G(κ) := (1/4π)∫_0^{2π} γ(θ,κ) dθ`。 -/
 noncomputable def Gfun (κ : ℝ) : ℝ :=
@@ -53,13 +54,13 @@ theorem Gfun_eq_integral_gammaK (κ : ℝ) :
     Gfun κ = (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaK θ κ :=
   rfl
 
-/-- `G'(κ) = (1/4π)∫_0^{2π} ∂γ/∂κ dθ`。 -/
+/-- `G'` は `G` の導関数。正側の積分表示は Step 1 で示す。 -/
 noncomputable def Gfirst (κ : ℝ) : ℝ :=
-  (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ κ
+  deriv Gfun κ
 
-/-- `G''(κ) = (1/4π)∫_0^{2π} ∂²γ/∂κ² dθ`。 -/
+/-- `G''` は `G'` の導関数。正側の積分式は Step 1、負側の偶性は Step 0 で示す。 -/
 noncomputable def Gsecond (κ : ℝ) : ℝ :=
-  (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), d2gammaK θ κ
+  deriv Gfirst κ
 
 set_option maxHeartbeats 1000000 in
 /-- **人手証明 Step 1**（(R5) の 1 回目）: `0 < κ` で `G' = (1/4π)∫ ∂γ/∂κ`。
@@ -70,7 +71,9 @@ set_option maxHeartbeats 1000000 in
 `∂γ/∂κ` の上界 `C` を取り、mathlib の優関数の形
 `intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le` に定数 `C` を優関数として渡して受ける。
 `κ < 0` は人手の Step 0 のとおり `hasDerivAt_Gfun` で偶関数性から帰着する。 -/
-theorem hasDerivAt_Gfun_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfun (Gfirst κ) κ := by
+private theorem hasDerivAt_Gfun_integral_pos {κ : ℝ} (hκ : 0 < κ) :
+    HasDerivAt Gfun
+      ((1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ κ) κ := by
   have hr : 0 < κ / 2 := by linarith
   -- 人手 Step 1 の長方形の `κ` の側 `[κ₁,κ₂]`。人手は `0 < κ₁ ≤ κ ≤ κ₂` とだけ書き、値を定めない。
   -- Lean は `κ₁ := κ/2`、`κ₂ := 3κ/2` に取る（`κ` を中心とする半径 `κ/2` の閉区間）
@@ -105,12 +108,24 @@ theorem hasDerivAt_Gfun_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfun (Gfirst 
       hasDerivAt_gammaK θ (hne x (Metric.ball_subset_closedBall hx)))).2
   exact h.const_mul (1 / (4 * Real.pi))
 
+/-- Step 1 の正側で `G'` を被積分関数の導関数の積分として得る。 -/
+theorem Gfirst_eq_integral_pos {κ : ℝ} (hκ : 0 < κ) :
+    Gfirst κ = (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ κ := by
+  exact (hasDerivAt_Gfun_integral_pos hκ).deriv
+
+theorem hasDerivAt_Gfun_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfun (Gfirst κ) κ := by
+  have h := hasDerivAt_Gfun_integral_pos hκ
+  rw [Gfirst, h.deriv]
+  exact h
+
 set_option maxHeartbeats 1000000 in
 /-- **人手証明 Step 1**（(R5) の 2 回目）: `0 < κ` で `G'' = (1/4π)∫ ∂²γ/∂κ²`。
 
 人手の段は 1 回目と同じで、`gamma_derivatives_in_kappa` (4) の `∂γ/∂κ` と `∂²γ/∂κ²` の長方形上の連続性に
 (R5) を適用する。(R5) の受け方と長方形の取り方も 1 回目と同じ。 -/
-theorem hasDerivAt_Gfirst_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfirst (Gsecond κ) κ := by
+private theorem hasDerivAt_Gfirst_integral_pos {κ : ℝ} (hκ : 0 < κ) :
+    HasDerivAt Gfirst
+      ((1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), d2gammaK θ κ) κ := by
   have hr : 0 < κ / 2 := by linarith
   -- 人手 Step 1 の長方形の `κ` の側 `[κ₁,κ₂]`。Lean は 1 回目と同じく `κ₁ := κ/2`、`κ₂ := 3κ/2` に取る
   have hrect : Metric.closedBall κ (κ / 2) = Set.Icc (κ / 2) (3 * κ / 2) := by
@@ -143,7 +158,22 @@ theorem hasDerivAt_Gfirst_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfirst (Gse
     -- `gamma_derivatives_in_kappa` (2): `∂²γ/∂κ²` は `∂γ/∂κ` の `κ` についての導関数（人手 Step 1 は (4) だけを引く）
     (Filter.Eventually.of_forall fun θ _ x hx =>
       hasDerivAt_dgammaK θ (hne x (Metric.ball_subset_closedBall hx)))).2
-  exact h.const_mul (1 / (4 * Real.pi))
+  have hpos := h.const_mul (1 / (4 * Real.pi))
+  have heq : Gfirst =ᶠ[𝓝 κ]
+      (fun x => (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ x) := by
+    filter_upwards [eventually_gt_nhds hκ] with x hx
+    exact Gfirst_eq_integral_pos hx
+  exact hpos.congr_of_eventuallyEq heq
+
+theorem hasDerivAt_Gfirst_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfirst (Gsecond κ) κ := by
+  have h := hasDerivAt_Gfirst_integral_pos hκ
+  rw [Gsecond, h.deriv]
+  exact h
+
+/-- Step 1 の正側の積分式。 -/
+theorem Gsecond_eq_integral_pos {κ : ℝ} (hκ : 0 < κ) :
+    Gsecond κ = (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), d2gammaK θ κ := by
+  exact (hasDerivAt_Gfirst_integral_pos hκ).deriv
 
 /-- **人手証明 Step 1 の帰結**: `|G'(κ)| ≤ 1/2`（`0 < κ`。人手の Step 1 は Step 0 で `κ > 0` に帰着した後の段）。
 `κ < 0` へは Step 0 の `|G'(−κ)| = |G'(κ)|`（`abs_Gfirst_neg`）で広げる（`abs_Gfirst_le`）。 -/
@@ -165,7 +195,7 @@ theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := b
   have h1div4pi : 0 < 1 / (4 * Real.pi) := by
     simpa only [one_div] using hinv4pi
                                         -- `def_real_quotient`（`y → 1, z → 4π`）の表示
-  rw [Gfirst, real_abs_of_product, abs_of_nonneg h1div4pi.le]
+  rw [Gfirst_eq_integral_pos hκ, real_abs_of_product, abs_of_nonneg h1div4pi.le]
   rw [abs_of_nonneg (by linarith [pi_is_positive] : (0:ℝ) ≤ 2 * Real.pi - 0)] at hbound
   rw [div_mul_eq_mul_div, div_le_div_iff₀ h4pi (by norm_num)]
   nlinarith [hbound, hpi]
@@ -490,10 +520,10 @@ open Real MeasureTheory intervalIntegral
 
 /-! ## Step 6, 7: 総合 -/
 
-theorem two_pi_mul_Gsecond {κ : ℝ} (hκ : κ ≠ 0) :
+theorem two_pi_mul_Gsecond {κ : ℝ} (hκ : 0 < κ) :
     2 * Real.pi * Gsecond κ = Real.cosh κ / 2 * Jint κ - Tint κ := by
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
-  rw [Gsecond, integral_fold hκ, integral_d2gammaK_eq hκ]
+  rw [Gsecond_eq_integral_pos hκ, integral_fold (ne_of_gt hκ), integral_d2gammaK_eq (ne_of_gt hκ)]
   field_simp
   ring
 
@@ -819,7 +849,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
       _ ≤ 2 * 1.0315 ^ 2 / 0.5887 := by gcongr; exact hc0.1
       _ ≤ 3.615 := by norm_num
   -- Step 7: 総合
-  have hGs := two_pi_mul_Gsecond hκ0
+  have hGs := two_pi_mul_Gsecond h0
   have hstep6 := step6_bound h0 h1
   have hdecomp : 2 * Real.pi * Gsecond κ - Real.log (1 / κ)
       = (Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ))
@@ -898,34 +928,37 @@ theorem Gfun_neg (κ : ℝ) : Gfun (-κ) = Gfun κ :=
         simp only [gammaK_neg]
     _ = Gfun κ := rfl  -- G の定義
 
-/-- `∂γ/∂κ` の式は `κ` について奇関数（`sinh` の奇関数性と `gammaK_neg`）。`Gfirst_eq_neg_Gfirst_neg` のための Lean だけの段。 -/
-theorem dgammaK_neg (θ κ : ℝ) : dgammaK θ (-κ) = -dgammaK θ κ := by
-  simp only [dgammaK, gammaK_neg, sinh_is_odd, neg_div]
-
-/-- `∂²γ/∂κ²` の式は `κ` について偶関数（`sinh` の奇関数性・`cosh` の偶関数性と `gammaK_neg`）。
-`Gsecond_eq_Gsecond_neg` のための Lean だけの段。 -/
-theorem d2gammaK_neg (θ κ : ℝ) : d2gammaK θ (-κ) = d2gammaK θ κ := by
-  simp only [d2gammaK, gammaK_neg, sinh_is_odd, Real.cosh_neg, neg_sq]
-
-/-- Lean の `G'` の積分の式は奇関数: `Gfirst κ = −Gfirst (−κ)`。
-人手の `G'` は `G` の微分で、`κ < 0` での値は Step 0 の合成関数の微分が `−G'(−κ)` と定める。Lean の `Gfirst` は
-すべての `κ` で積分の式として定めるので、`κ < 0` でもそれが `G` の微分に一致することを、被積分関数の奇関数性
-（`dgammaK_neg`）と積分の線型性で示す。この段は人手 Step 0 には無い。 -/
+/-- Step 0: `G` の偶性を合成関数の微分へ当て、`G'` の奇性を得る。 -/
 theorem Gfirst_eq_neg_Gfirst_neg (κ : ℝ) : Gfirst κ = -Gfirst (-κ) := by
-  simp only [Gfirst, dgammaK_neg, intervalIntegral.integral_neg]
-  ring
+  have hfun : (fun x => Gfun (-x)) = Gfun := funext Gfun_neg
+  have h := congrArg (fun f : ℝ → ℝ => deriv f κ) hfun
+  rw [deriv_comp_neg] at h
+  exact h.symm
 
-/-- Lean の `G''` の積分の式は偶関数: `Gsecond κ = Gsecond (−κ)`。`Gfirst_eq_neg_Gfirst_neg` と同じく、
-`κ < 0` で人手 Step 0 の `G''(κ) = G''(−κ)` が Lean の積分の式に一致することを、被積分関数の偶関数性
-（`d2gammaK_neg`）で示す。この段は人手 Step 0 には無い。 -/
+/-- Step 0: `G'` の奇性を正側で微分すると `G''` は偶関数。 -/
+private theorem Gsecond_neg_of_pos {κ : ℝ} (hκ : 0 < κ) :
+    Gsecond (-κ) = Gsecond κ := by
+  have hpos : HasDerivAt Gfirst (Gsecond κ) (- -κ) := by
+    simpa only [neg_neg] using hasDerivAt_Gfirst_pos hκ
+  have hcomp := ((hpos.comp (-κ) (hasDerivAt_neg (-κ))).neg)
+  have hfun : -(Gfirst ∘ Neg.neg) = Gfirst :=
+    funext fun x => (Gfirst_eq_neg_Gfirst_neg x).symm
+  rw [hfun, mul_neg_one, neg_neg] at hcomp
+  exact hcomp.deriv
+
+/-- Step 0 の合成関数の微分から得る `G''` の偶性。 -/
 theorem Gsecond_eq_Gsecond_neg (κ : ℝ) : Gsecond κ = Gsecond (-κ) := by
-  simp only [Gsecond, d2gammaK_neg]
+  by_cases hzero : κ = 0
+  · subst κ; simp only [neg_zero]
+  rcases lt_or_gt_of_ne hzero with hneg | hpos
+  · simpa only [neg_neg] using Gsecond_neg_of_pos (neg_pos.mpr hneg)
+  · exact (Gsecond_neg_of_pos hpos).symm
 
-/-- **人手 `second_derivative_log_divergence` の主張の「`G` は 2 回微分可能」の 1 回目**（`κ ≠ 0`）: `G' = (1/4π)∫ ∂γ/∂κ`。
+/-- **人手 `second_derivative_log_divergence` の主張の「`G` は 2 回微分可能」の 1 回目**（`κ ≠ 0`）: `G' = Gfirst`。
 `κ > 0` は Step 1 の `hasDerivAt_Gfun_pos`。`κ < 0` は人手 Step 0 のとおり、`G(κ) = G(−κ)`（`Gfun_neg`）の右辺は
 `κ ↦ −κ` と `G` の合成なので、合成関数の微分より `G` は `κ` でも微分可能で `G'(κ) = −G'(−κ)`
-（`−κ > 0` での微分可能性は Step 1）。右辺 `−G'(−κ)` が Lean の積分の式 `Gfirst κ` に一致することは
-`Gfirst_eq_neg_Gfirst_neg`。 -/
+（`−κ > 0` での微分可能性は Step 1）。右辺 `−G'(−κ)` が Lean の導関数 `Gfirst κ` に一致することは
+`Gfirst_eq_neg_Gfirst_neg`。積分表示は正側で Step 1 から得る。 -/
 theorem hasDerivAt_Gfun {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfun (Gfirst κ) κ := by
   rcases lt_or_gt_of_ne hκ with hneg | hpos
   · -- 合成関数の微分（`HasDerivAt.comp`）: (κ ↦ G(−κ))' = G'(−κ)·(−1)。
@@ -938,10 +971,10 @@ theorem hasDerivAt_Gfun {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfun (Gfirst κ
     exact hcomp
   · exact hasDerivAt_Gfun_pos hpos
 
-/-- **人手 `second_derivative_log_divergence` の主張の「`G` は 2 回微分可能」の 2 回目**（`κ ≠ 0`）: `G'' = (1/4π)∫ ∂²γ/∂κ²`。
+/-- **人手 `second_derivative_log_divergence` の主張の「`G` は 2 回微分可能」の 2 回目**（`κ ≠ 0`）: `G'' = Gsecond`。
 `κ > 0` は Step 1 の `hasDerivAt_Gfirst_pos`。`κ < 0` は人手 Step 0 のとおり、`G'(κ) = −G'(−κ)` の右辺をもう一度 `κ` で
 微分すると、合成関数の微分より `−(−1)G''(−κ) = G''(−κ)`。左辺の `G'` が Lean の `Gfirst` に一致することは
-`Gfirst_eq_neg_Gfirst_neg`、`G''(−κ)` が `Gsecond κ` に一致することは `Gsecond_eq_Gsecond_neg`。 -/
+`Gfirst_eq_neg_Gfirst_neg`、`G''(−κ)` が `Gsecond κ` に一致することは `Gsecond_eq_Gsecond_neg`。積分表示は正側で Step 1 から得る。 -/
 theorem hasDerivAt_Gfirst {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfirst (Gsecond κ) κ := by
   rcases lt_or_gt_of_ne hκ with hneg | hpos
   · -- 合成関数の微分（`HasDerivAt.comp`）と符号を反転した関数の微分（`HasDerivAt.neg`、人手が根拠として書いていない段）:
@@ -970,7 +1003,7 @@ theorem abs_Gfirst_le {κ : ℝ} (hκ : κ ≠ 0) : |Gfirst κ| ≤ 1 / 2 := by
       _ ≤ 1 / 2 := abs_Gfirst_le_pos hpos'                     -- Step 1（`κ → −κ`）
   · exact abs_Gfirst_le_pos hpos
 
-/-- `G''(−κ) = G''(κ)`（人手 Step 0 の結論「`G''(−κ) = G''(κ)`」を、Lean の積分の式について `Gsecond_eq_Gsecond_neg` で）。 -/
+/-- `G''(−κ) = G''(κ)`（人手 Step 0 の合成関数の微分）。 -/
 theorem Gsecond_neg (κ : ℝ) : Gsecond (-κ) = Gsecond κ :=
   (Gsecond_eq_Gsecond_neg κ).symm
 
