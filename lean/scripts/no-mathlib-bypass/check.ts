@@ -355,8 +355,8 @@ for (const line of readFileSync(genericPath, "utf8").split("\n")) {
   const [, direct, label, projection, desired] = cols;
   const path = pathToConcreteSpecialization(direct, desired as "Complex" | "MatrixComplex");
   if (path) {
-    bypassDirect.add(`${direct}\t${projection}\t${desired}`);
-    violations.add(`${label}\t${projection}\t${direct}\t${desired}\t${path.join(" → ")}`);
+    // 型が決まっても、呼び出し側が渡したクラスの証明フィールドの出所は型だけでは決まらない。
+    genericUnresolved.add(`${projection}\t${direct}\t${path.join(" → ")}\t${label},${desired}`);
   } else {
     const unknown = textConcrete.has(direct) ? [direct] : uncertainTypedPathToConcrete(direct);
     if (unknown) genericUnresolved.add(`${projection}\t${direct}\t${unknown.join(" → ")}`);
