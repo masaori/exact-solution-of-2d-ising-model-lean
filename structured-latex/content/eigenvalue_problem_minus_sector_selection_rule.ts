@@ -5551,6 +5551,7 @@ x &= Ix
       ]),
     ],
     proof: [],
+    lean: ["Ising2D.hatOddSectorMaxWord"],
     conversion: { status: "added", notes: ["2026-12-13: 主張 max_odd_sector_eigenvalue_of_V_minus の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
   },
   {

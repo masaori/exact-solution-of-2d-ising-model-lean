@@ -49,14 +49,14 @@ namespace Ising2D
 
 open Matrix HatFermiSetup
 
-/-- 本文 `max_odd_sector_eigenvalue_of_V_minus` の前置きの `ε° ∈ {0,1}^{𝓜̂}`: `ε°_μ := 1`（`μ ∈ 𝓜̂°`）、`ε°_{M_col} := 0`
+/-- 本文 `def_epsilon_circ_odd_sector_max_word` の `ε° ∈ {0,1}^{𝓜̂}`: `ε°_μ := 1`（`μ ∈ 𝓜̂°`）、`ε°_{M_col} := 0`
 （`ε° = (1,…,1,0)`）。`𝓜̂ = 𝓜̂° ∪ {M_col}`（`def_hat_index_set`）なので、`ε°_μ = 1` となる `μ ∈ 𝓜̂` の集合は `μ ≠ M_col` の `μ` の全体である。 -/
-def hatOddSectorMaxWord (M : ℕ) : Finset (HatIdx M) :=
-  Finset.univ.filter (fun i => i.1 ≠ (M : ℤ))
+def hatOddSectorMaxWord (r : ℕ) : Finset (HatIdx (r + 2)) :=
+  Finset.univ.filter (fun i => i.1 ≠ ((r + 2 : ℕ) : ℤ))
 
 /-- `ε°_μ = 1` となる添字集合は `def_hat_Vprime` (3) の非零モードの添字集合である。 -/
 theorem hatOddSectorMaxWord_eq_nonzeroHatIdxFinset (r : ℕ) :
-    hatOddSectorMaxWord (r + 2) = HatFermiSetup.nonzeroHatIdxFinset (r := r + 1) := by
+    hatOddSectorMaxWord r = HatFermiSetup.nonzeroHatIdxFinset (r := r + 1) := by
   ext i
   rw [HatFermiSetup.mem_nonzeroHatIdxFinset]
   simp only [hatOddSectorMaxWord, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -104,13 +104,13 @@ theorem hatEpsilon_hatIdxOfFin_last (P : IsingParam) (r : ℕ) :
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の `ε°` の定義: `μ ∈ 𝓜̂°` で `ε°_μ = 1`。 -/
 theorem hatIdxOfFin_castSucc_mem_hatOddSectorMaxWord {r : ℕ} (j : Fin (r + 1)) :
-    hatIdxOfFin (Fin.castSucc j) ∈ hatOddSectorMaxWord (r + 2) := by
+    hatIdxOfFin (Fin.castSucc j) ∈ hatOddSectorMaxWord r := by
   rw [hatOddSectorMaxWord_eq_nonzeroHatIdxFinset, HatFermiSetup.mem_nonzeroHatIdxFinset]
   exact nonzeroIndex_hatIdxOfFin_castSucc j
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の `ε°` の定義: `ε°_{M_col} = 0`。 -/
 theorem hatIdxOfFin_last_notMem_hatOddSectorMaxWord (r : ℕ) :
-    hatIdxOfFin (Fin.last (r + 1)) ∉ hatOddSectorMaxWord (r + 2) := by
+    hatIdxOfFin (Fin.last (r + 1)) ∉ hatOddSectorMaxWord r := by
   rw [hatOddSectorMaxWord_eq_nonzeroHatIdxFinset]
   have hzero : (hatIdxOfFin (Fin.last (r + 1)) : HatIdx (r + 2)) =
       HatFermiSetup.zeroHatIdx := Subtype.ext (hatIdxOfFin_last_val_eq r)
@@ -119,7 +119,7 @@ theorem hatIdxOfFin_last_notMem_hatOddSectorMaxWord (r : ℕ) :
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の `ε°`: `ε°_μ = 1` の `μ` は `𝓜̂° = {1,…,M_col−1}` の元 `hatIdxOfFin (Fin.castSucc j)` の全体。 -/
 theorem hatOddSectorMaxWord_eq_image (r : ℕ) :
-    hatOddSectorMaxWord (r + 2) = Finset.univ.image (fun j : Fin (r + 1) => hatIdxOfFin (Fin.castSucc j)) := by
+    hatOddSectorMaxWord r = Finset.univ.image (fun j : Fin (r + 1) => hatIdxOfFin (Fin.castSucc j)) := by
   ext i
   simp only [Finset.mem_image, Finset.mem_univ, true_and]
   constructor
@@ -132,7 +132,7 @@ theorem hatOddSectorMaxWord_eq_image (r : ℕ) :
     exact hatIdxOfFin_castSucc_mem_hatOddSectorMaxWord j
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の準備: `ε°` の成分のうち `1` は `M_col − 1` 個なので `|ε°| = M_col − 1`。 -/
-theorem card_hatOddSectorMaxWord (r : ℕ) : (hatOddSectorMaxWord (r + 2)).card = r + 1 := by
+theorem card_hatOddSectorMaxWord (r : ℕ) : (hatOddSectorMaxWord r).card = r + 1 := by
   rw [hatOddSectorMaxWord_eq_image, Finset.card_image_of_injective _
     (fun a b h => Fin.castSucc_injective _ (hatIdxOfFin_injective h)), Finset.card_univ, Fintype.card_fin]
 
@@ -203,11 +203,11 @@ theorem sum_gamma_one_sub_bit_nonneg (T : Finset (HatIdx (r + 2))) :
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の (2) の Step 1: `ĝ(ε°) − ĝ(ε) = S° − e(0)ε_{M_col}`（11 行の鎖）。 -/
 theorem gval_hatOddSectorMaxWord_sub_gval (T : Finset (HatIdx (r + 2))) :
-    F.gval (hatOddSectorMaxWord (r + 2)) - F.gval T
+    F.gval (hatOddSectorMaxWord r) - F.gval T
       = (∑ j : Fin (r + 1), gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1)
           * (1 - (if hatIdxOfFin (Fin.castSucc j) ∈ T then (1 : ℝ) else 0)))
         - zeroModeEnergy F.P * (if hatIdxOfFin (Fin.last (r + 1)) ∈ T then (1 : ℝ) else 0) := by
-  set W := hatOddSectorMaxWord (r + 2)
+  set W := hatOddSectorMaxWord r
   set e : Fin (r + 2) → ℝ := fun j => hatEpsilon F.P (r + 2) (hatIdxOfFin j).1
   set b : Finset (HatIdx (r + 2)) → Fin (r + 2) → ℝ := fun S j => if hatIdxOfFin j ∈ S then (1 : ℝ) else 0
   calc F.gval W - F.gval T
@@ -246,13 +246,13 @@ theorem gval_hatOddSectorMaxWord_sub_gval (T : Finset (HatIdx (r + 2))) :
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の (2) の Step 2: `η̂_ε = −1` なら `ĝ(ε) ≤ ĝ(ε°)`。
 `D := ĝ(ε°) − ĝ(ε) ≥ 0` を `ε_{M_col} = 0`、`ε_{M_col} = 1` かつ `e(0) ≤ 0`、`ε_{M_col} = 1` かつ `e(0) > 0` の三つの場合に分けて示す。 -/
 theorem gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one {T : Finset (HatIdx (r + 2))} (heta : F.eta T = -1) :
-    F.gval T ≤ F.gval (hatOddSectorMaxWord (r + 2)) := by
+    F.gval T ≤ F.gval (hatOddSectorMaxWord r) := by
   set S := ∑ j : Fin (r + 1), gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1)
       * (1 - (if hatIdxOfFin (Fin.castSucc j) ∈ T then (1 : ℝ) else 0)) with hSdef
   have hS0 : 0 ≤ S := F.sum_gamma_one_sub_bit_nonneg T  -- 準備の `S° ≥ 0`
   have hD := F.gval_hatOddSectorMaxWord_sub_gval T      -- Step 1
   rw [← hSdef] at hD
-  suffices h : 0 ≤ F.gval (hatOddSectorMaxWord (r + 2)) - F.gval T by linarith
+  suffices h : 0 ≤ F.gval (hatOddSectorMaxWord r) - F.gval T by linarith
                                                         -- `D ≥ 0` の両辺に `ĝ(ε)` を加える
   by_cases hz : hatIdxOfFin (Fin.last (r + 1)) ∈ T
   · by_cases he : zeroModeEnergy F.P ≤ 0
@@ -268,7 +268,7 @@ theorem gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one {T : Finset (HatIdx (
                                                         -- `1` は ℝ の乗法の単位元（`set_and_algebra_notation`）を右辺から左辺へ
         _ = S - zeroModeEnergy F.P * (if hatIdxOfFin (Fin.last (r + 1)) ∈ T then (1 : ℝ) else 0) := by
               rw [if_pos hz]                            -- `ε_{M_col} = 1`
-        _ = F.gval (hatOddSectorMaxWord (r + 2)) - F.gval T := hD.symm
+        _ = F.gval (hatOddSectorMaxWord r) - F.gval T := hD.symm
                                                         -- Step 1
     · -- `ε_{M_col} = 1` かつ `e(0) > 0` の場合
       have hepos : 0 < zeroModeEnergy F.P := lt_of_not_ge he
@@ -317,7 +317,7 @@ theorem gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one {T : Finset (HatIdx (
                                                         -- `1` は ℝ の乗法の単位元を右辺から左辺へ
           _ = S - zeroModeEnergy F.P * (if hatIdxOfFin (Fin.last (r + 1)) ∈ T then (1 : ℝ) else 0) := by
                 rw [if_pos hz]                          -- `ε_{M_col} = 1`
-          _ = F.gval (hatOddSectorMaxWord (r + 2)) - F.gval T := hD.symm
+          _ = F.gval (hatOddSectorMaxWord r) - F.gval T := hD.symm
                                                         -- Step 1
   · -- `ε_{M_col} = 0` の場合
     calc 0 ≤ S := hS0                                   -- 準備の `S° ≥ 0`
@@ -326,14 +326,14 @@ theorem gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one {T : Finset (HatIdx (
                                                         -- `real_times_zero_is_zero`（`x → e(0)`）を右辺から左辺へ
       _ = S - zeroModeEnergy F.P * (if hatIdxOfFin (Fin.last (r + 1)) ∈ T then (1 : ℝ) else 0) := by
             rw [if_neg hz]                              -- `ε_{M_col} = 0`
-      _ = F.gval (hatOddSectorMaxWord (r + 2)) - F.gval T := hD.symm
+      _ = F.gval (hatOddSectorMaxWord r) - F.gval T := hD.symm
                                                         -- Step 1
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の (2) の Step 3: `η̂_ε = −1` なら `Λ̂_ε ≤ Λ̂_{ε°}`。
 `exp(ĝ(ε)) ≤ exp(ĝ(ε°))`（`real_exp_strictly_increasing` と等号の場合）と、準備の `Λ̂_δ = P exp(ĝ(δ))` の 3 行の鎖による。 -/
 theorem minusLambda_le_minusLambda_hatOddSectorMaxWord {T : Finset (HatIdx (r + 2))} (heta : F.eta T = -1) :
-    F.minusLambda F.P.K2 T ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) := by
-  have hexp : Real.exp (F.gval T) ≤ Real.exp (F.gval (hatOddSectorMaxWord (r + 2))) := by
+    F.minusLambda F.P.K2 T ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord r) := by
+  have hexp : Real.exp (F.gval T) ≤ Real.exp (F.gval (hatOddSectorMaxWord r)) := by
     rcases lt_or_eq_of_le (F.gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one heta) with hlt | heq
     · exact le_of_lt (real_exp_strictly_increasing _ _ hlt)
                                                         -- `real_exp_strictly_increasing`（`x → ĝ(ε), y → ĝ(ε°)`）
@@ -342,17 +342,17 @@ theorem minusLambda_le_minusLambda_hatOddSectorMaxWord {T : Finset (HatIdx (r + 
       = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) * Real.exp (F.gval T) :=
         F.minusLambda_eq_prefactor_mul_exp_gval F.P.K2 T
                                                         -- 準備の `Λ̂_δ = P exp(ĝ(δ))`（`δ → ε`）
-    _ ≤ (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) * Real.exp (F.gval (hatOddSectorMaxWord (r + 2))) :=
+    _ ≤ (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) * Real.exp (F.gval (hatOddSectorMaxWord r)) :=
         mul_le_mul_of_nonneg_left hexp (le_of_lt F.prefactor_minus_pos)
                                                         -- `exp(ĝ(ε)) ≤ exp(ĝ(ε°))` の両辺に `P > 0` を掛ける
-    _ = F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) :=
+    _ = F.minusLambda F.P.K2 (hatOddSectorMaxWord r) :=
         (F.minusLambda_eq_prefactor_mul_exp_gval F.P.K2 _).symm
                                                         -- 準備の `Λ̂_δ = P exp(ĝ(δ))`（`δ → ε°`）を右辺から左辺へ
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の (1) の 4 行の鎖: `|ε°| = M_col − 1` より `(−1)^{M_col−|ε°|} = −1`。 -/
 theorem neg_one_pow_sub_card_hatOddSectorMaxWord :
-    (-1 : ℂ) ^ ((r + 2) - (hatOddSectorMaxWord (r + 2)).card) = -1 :=
-  calc (-1 : ℂ) ^ ((r + 2) - (hatOddSectorMaxWord (r + 2)).card)
+    (-1 : ℂ) ^ ((r + 2) - (hatOddSectorMaxWord r).card) = -1 :=
+  calc (-1 : ℂ) ^ ((r + 2) - (hatOddSectorMaxWord r).card)
       = (-1 : ℂ) ^ 1 := by rw [card_hatOddSectorMaxWord, show r + 2 - (r + 1) = 1 by omega]
                                                         -- `|ε°| = M_col − 1`
     _ = (-1 : ℂ) ^ 0 * (-1) := pow_succ _ _             -- `def_power_of_complex_number` の帰納の段
@@ -362,24 +362,24 @@ theorem neg_one_pow_sub_card_hatOddSectorMaxWord :
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus` (1)**: `(Λ̂_{ε°})_ℂ ∈ 𝓔^{(−)}`。`e(0) ≠ 0` なら `odd_sector_eigenvalues_of_V_minus` (2)、
 `e(0) = 0` なら同 (3) による。 -/
 theorem hatLambda_hatOddSectorMaxWord_mem_oddSectorEigenvalues :
-    ((F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) : ℝ) : ℂ)
+    ((F.minusLambda F.P.K2 (hatOddSectorMaxWord r) : ℝ) : ℂ)
       ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 := by
   by_cases h0 : zeroModeEnergy F.P = 0
   · rw [(F.odd_sector_eigenvalues_of_V_minus).2.2 h0]  -- `odd_sector_eigenvalues_of_V_minus` (3)
-    exact ⟨hatOddSectorMaxWord (r + 2), rfl⟩
+    exact ⟨hatOddSectorMaxWord r, rfl⟩
   · rw [(F.odd_sector_eigenvalues_of_V_minus).2.1 h0]  -- `odd_sector_eigenvalues_of_V_minus` (2)
-    exact ⟨hatOddSectorMaxWord (r + 2), neg_one_pow_sub_card_hatOddSectorMaxWord (r := r), rfl⟩
+    exact ⟨hatOddSectorMaxWord r, neg_one_pow_sub_card_hatOddSectorMaxWord (r := r), rfl⟩
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`**（主の宣言）: `K_1, K_2 ∈ ℝ_{>0}`（`F.P`）、`M_col = r + 2 ≥ 2`、
 `ε° = (1,…,1,0)` について (1) `(Λ̂_{ε°})_ℂ ∈ 𝓔^{(−)}`、
 (2) `λ ∈ 𝓔^{(−)}` なら `η̂_ε = −1`、`λ = (Λ̂_ε)_ℂ`、`Λ̂_ε ≤ Λ̂_{ε°}` を満たす `ε ∈ {0,1}^{𝓜̂}` がある。
 臨界点 `e(0) = 0` を含む全ての `K_1, K_2 ∈ ℝ_{>0}` で成り立つ。 -/
 theorem max_odd_sector_eigenvalue_of_V_minus :
-    ((F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) : ℝ) : ℂ)
+    ((F.minusLambda F.P.K2 (hatOddSectorMaxWord r) : ℝ) : ℂ)
         ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 ∧
     ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
       ∃ T : Finset (HatIdx (r + 2)), F.eta T = -1 ∧ lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ) ∧
-        F.minusLambda F.P.K2 T ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) := by
+        F.minusLambda F.P.K2 T ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord r) := by
   refine ⟨F.hatLambda_hatOddSectorMaxWord_mem_oddSectorEigenvalues, ?_⟩
   intro lam hlam
   rw [(F.odd_sector_eigenvalues_of_V_minus).1] at hlam -- `odd_sector_eigenvalues_of_V_minus` (1)
@@ -390,10 +390,10 @@ theorem max_odd_sector_eigenvalue_of_V_minus :
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** を「`(Λ̂_{ε°})_ℂ` が `𝓔^{(−)}` の最大」とだけ読んだ形: `(Λ̂_{ε°})_ℂ ∈ 𝓔^{(−)}` で、
 `𝓔^{(−)}` のどの元も `Λ̂_{ε°}` 以下の実数の像である（`η̂_ε` を述べない）。 -/
 theorem max_odd_sector_eigenvalue_of_V_minus_is_max :
-    ((F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) : ℝ) : ℂ)
+    ((F.minusLambda F.P.K2 (hatOddSectorMaxWord r) : ℝ) : ℂ)
         ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 ∧
     ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
-      ∃ t : ℝ, lam = (t : ℂ) ∧ t ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) := by
+      ∃ t : ℝ, lam = (t : ℂ) ∧ t ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord r) := by
   refine ⟨F.max_odd_sector_eigenvalue_of_V_minus.1, fun lam hlam => ?_⟩
   obtain ⟨T, _, hT, hle⟩ := F.max_odd_sector_eigenvalue_of_V_minus.2 lam hlam
   exact ⟨F.minusLambda F.P.K2 T, hT, hle⟩

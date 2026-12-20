@@ -67,17 +67,17 @@ variable {r : ℕ} (F : HatFermiSetup (r + 2))
 /-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus`** の準備: `ĝ`（`eigenvalues_of_hat_Vprime`）と `Λ̂_δ`（`def_hat_Lambda_epsilon`）の定義より
 `Λ̂_{ε°} = P exp(ĝ(ε°))`（`P := (2 sinh 2K_2)^{M_col/2}`）。 -/
 theorem minusLambda_hatOddSectorMaxWord_eq_prefactor_mul_exp_gval :
-    F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
-      = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) * Real.exp (F.gval (hatOddSectorMaxWord (r + 2))) := by
+    F.minusLambda F.P.K2 (hatOddSectorMaxWord r)
+      = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) * Real.exp (F.gval (hatOddSectorMaxWord r)) := by
   rw [F.hatGval_eq_sum_fin _]                           -- `eigenvalues_of_hat_Vprime` の `ĝ` の定義（`ε → ε°`）
   rfl                                                     -- `def_hat_Lambda_epsilon` の `Λ̂_δ` の定義
 
 /-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus`** の Step 1: `ĝ(ε°) = ½S° − ½e(0)`（13 行の鎖）。 -/
 theorem gval_hatOddSectorMaxWord_eq :
-    F.gval (hatOddSectorMaxWord (r + 2))
+    F.gval (hatOddSectorMaxWord r)
       = 1 / 2 * (∑ j : Fin (r + 1), gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1))
         - 1 / 2 * zeroModeEnergy F.P := by
-  set W := hatOddSectorMaxWord (r + 2)
+  set W := hatOddSectorMaxWord r
   set e : Fin (r + 2) → ℝ := fun j => hatEpsilon F.P (r + 2) (hatIdxOfFin j).1
   set b : Fin (r + 2) → ℝ := fun j => if hatIdxOfFin j ∈ W then (1 : ℝ) else 0
   set γ : Fin (r + 1) → ℝ := fun j => gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1)
@@ -116,14 +116,14 @@ theorem gval_hatOddSectorMaxWord_eq :
 
 /-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus` (1)**: `Λ̂_{ε°} = Λ^{(0)}_{M_col} exp(−½(e(0) + |e(0)|))`（8 行の鎖）。 -/
 theorem hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_mul_exp :
-    F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
+    F.minusLambda F.P.K2 (hatOddSectorMaxWord r)
       = LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) := by
   set S := ∑ j : Fin (r + 1), gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1)
     with hSdef
   set P := (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
   set e0 := zeroModeEnergy F.P
-  calc F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
-      = P * Real.exp (F.gval (hatOddSectorMaxWord (r + 2))) :=
+  calc F.minusLambda F.P.K2 (hatOddSectorMaxWord r)
+      = P * Real.exp (F.gval (hatOddSectorMaxWord r)) :=
         F.minusLambda_hatOddSectorMaxWord_eq_prefactor_mul_exp_gval
                                                         -- 準備
     _ = P * Real.exp (1 / 2 * S - 1 / 2 * e0) := by rw [F.gval_hatOddSectorMaxWord_eq]
@@ -161,8 +161,8 @@ theorem zeroModeEnergy_add_abs_eq_zero_of_nonpos (P : IsingParam) (h : zeroModeE
 
 /-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus` (2)** の `e(0) ≤ 0` の場合: `Λ̂_{ε°} = Λ^{(0)}_{M_col}`（6 行の鎖）。 -/
 theorem hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_of_nonpos (h : zeroModeEnergy F.P ≤ 0) :
-    F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2) :=
-  calc F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
+    F.minusLambda F.P.K2 (hatOddSectorMaxWord r) = LambdaM F.P 0 (r + 2) :=
+  calc F.minusLambda F.P.K2 (hatOddSectorMaxWord r)
       = LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) :=
         F.hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_mul_exp
                                                         -- (1)
@@ -179,8 +179,8 @@ theorem hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_of_nonpos (h : zeroModeEne
 
 /-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus` (2)** の `e(0) ≥ 0` の場合: `Λ̂_{ε°} = Λ^{(0)}_{M_col} exp(−e(0))`（7 行の鎖）。 -/
 theorem hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_mul_exp_neg_of_nonneg (h : 0 ≤ zeroModeEnergy F.P) :
-    F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2) * Real.exp (-zeroModeEnergy F.P) :=
-  calc F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
+    F.minusLambda F.P.K2 (hatOddSectorMaxWord r) = LambdaM F.P 0 (r + 2) * Real.exp (-zeroModeEnergy F.P) :=
+  calc F.minusLambda F.P.K2 (hatOddSectorMaxWord r)
       = LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) :=
         F.hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_mul_exp
                                                         -- (1)
@@ -204,11 +204,11 @@ theorem hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_mul_exp_neg_of_nonneg (h :
 主張の最後の段落: `max_odd_sector_eigenvalue_of_V_minus` より、(1) の値が `𝓔^{(−)}`（`𝓕^{(−)}` に固有ベクトルを持つ `V^{(−)}` の固有値）の
 最大である（`𝓔^{(−)}` の元であり、`𝓔^{(−)}` のどの元も (1) の値以下の実数の像である）。 -/
 theorem value_of_max_odd_sector_eigenvalue_of_V_minus :
-    F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
+    F.minusLambda F.P.K2 (hatOddSectorMaxWord r)
         = LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) ∧
-    (zeroModeEnergy F.P ≤ 0 → F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2)) ∧
+    (zeroModeEnergy F.P ≤ 0 → F.minusLambda F.P.K2 (hatOddSectorMaxWord r) = LambdaM F.P 0 (r + 2)) ∧
     (0 ≤ zeroModeEnergy F.P →
-      F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2) * Real.exp (-zeroModeEnergy F.P)) ∧
+      F.minusLambda F.P.K2 (hatOddSectorMaxWord r) = LambdaM F.P 0 (r + 2) * Real.exp (-zeroModeEnergy F.P)) ∧
     (((LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) : ℝ) : ℂ)
         ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 ∧
       ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
