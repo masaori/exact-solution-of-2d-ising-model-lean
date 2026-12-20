@@ -56,7 +56,7 @@ try {
     "DECL\tIsing2D.genericHelper\tIsing2D.Test\ttheorem\t0\t\n" +
     "USES\tIsing2D.example\tIsing2D.genericHelper\n";
   const genericProjection =
-    "GENERIC\tIsing2D.genericHelper\tmat_mult_associative\tSemigroup.mul_assoc\tMatrixComplex\n";
+    "GENERIC\tIsing2D.genericHelper\tmat_mult_associative\tSemigroup.mul_assoc\tMatrixComplex\tAny\n";
   for (const [name, flow, exit, message] of [
     ["generic-projection-complex-matrix", "MatrixComplex", 1, "UNRESOLVED\\tSemigroup\\.mul_assoc"],
     ["generic-projection-real", "MatrixReal", 0, "OK: 本文の証明付き主張"],
@@ -71,15 +71,17 @@ try {
       generic: genericProjection,
     }, exit, message);
   }
-  for (const [name, desired, flow, exit, message] of [
-    ["generic-matrix-addition-complex", "MatrixComplex", "MatrixComplex", 1,
+  for (const [name, desired, shape, flow, exit, message] of [
+    ["generic-matrix-addition-complex", "MatrixComplex", "Any", "MatrixComplex", 1,
       "UNRESOLVED\\tAddCommMagma\\.add_comm"],
-    ["generic-matrix-addition-real", "MatrixComplex", "MatrixReal", 0,
+    ["generic-matrix-addition-real", "MatrixComplex", "Any", "MatrixReal", 0,
       "OK: 本文の証明付き主張"],
-    ["generic-coefficient-addition-complex", "Complex", "Complex", 1,
+    ["generic-coefficient-addition-complex", "Complex", "Matrix", "Complex", 1,
       "UNRESOLVED\\tAddCommMagma\\.add_comm"],
-    ["generic-coefficient-addition-real", "Complex", "Real", 0,
+    ["generic-coefficient-addition-real", "Complex", "Matrix", "Real", 0,
       "OK: 本文の証明付き主張"],
+    ["generic-alias-ignores-real-parameter", "Complex", "Unknown", "Real", 1,
+      "UNRESOLVED\\tAddCommMagma\\.add_comm"],
   ] as const) {
     runCase(name, {
       labels: ["matrix_sum_is_commutative"],
@@ -87,7 +89,7 @@ try {
       declarations: genericProjectionDeclarations,
       external: "",
       typeFlow: `FLOW\tIsing2D.example\tIsing2D.genericHelper\t${flow}\n`,
-      generic: `GENERIC\tIsing2D.genericHelper\tmatrix_sum_is_commutative\tAddCommMagma.add_comm\t${desired}\n`,
+      generic: `GENERIC\tIsing2D.genericHelper\tmatrix_sum_is_commutative\tAddCommMagma.add_comm\t${desired}\t${shape}\n`,
     }, exit, message);
   }
   const sqrtPairs = readFileSync(table, "utf8").split("\n").filter((line) =>

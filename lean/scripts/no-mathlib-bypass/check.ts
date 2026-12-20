@@ -348,11 +348,17 @@ const genericUnresolved = new Set<string>();
 for (const line of readFileSync(genericPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
-  if (cols.length !== 5 || cols[0] !== "GENERIC" || !decls.has(cols[1]) ||
-      !assessed.has(cols[2]) || !cols[3] || !["Complex", "MatrixComplex"].includes(cols[4])) {
+  if (cols.length !== 6 || cols[0] !== "GENERIC" || !decls.has(cols[1]) ||
+      !assessed.has(cols[2]) || !cols[3] || !["Complex", "MatrixComplex"].includes(cols[4]) ||
+      !["Any", "Matrix", "Unknown"].includes(cols[5])) {
     throw new Error(`多相のクラス射影の書き出しが不正: ${line}`);
   }
-  const [, direct, label, projection, desired] = cols;
+  const [, direct, label, projection, desired, shape] = cols;
+  if (shape === "Unknown") {
+    const path = pathToConcrete(direct);
+    if (path) genericUnresolved.add(`${projection}\t${direct}\t${path.join(" → ")}\t${label},型別名`);
+    continue;
+  }
   const path = pathToConcreteSpecialization(direct, desired as "Complex" | "MatrixComplex");
   if (path) {
     // 型が決まっても、呼び出し側が渡したクラスの証明フィールドの出所は型だけでは決まらない。

@@ -208,6 +208,27 @@ partial def complexFieldAxiomsAux (e : Expr) :
 def complexFieldAxioms (e : Expr) : MetaM (Std.HashSet (String × Name)) := do
   return (← (complexFieldAxiomsAux e).run ({}, {})).2.2
 
+partial def aliasBodyWithoutParameters (e : Expr) : Expr :=
+  match e with
+  | .lam _ _ body _ => aliasBodyWithoutParameters body
+  | .mdata _ body => aliasBodyWithoutParameters body
+  | other => other
+
+def fixedAliasBody? (name : Name) : MetaM (Option Expr) := do
+  let env ← getEnv
+  let some declaration := env.find? name | return none
+  let some value := declaration.value? (allowOpaque := true) | return none
+  let body := aliasBodyWithoutParameters value
+  return if body.hasLooseBVar 0 then none else some body
+
+partial def obviouslyRealType (e : Expr) : Bool :=
+  let head := e.getAppFn
+  if !head.isConst then false
+  else if head.constName! == ``Real then true
+  else if head.constName! == ``Matrix && e.getAppArgs.size == 3 then
+    obviouslyRealType e.getAppArgs[2]!
+  else false
+
 partial def genericProjectionType (e : Expr) (fuel : Nat := 12) : MetaM (Option String) := do
   if e.isBVar || e.isFVar || e.isMVar then return some "Any"
   let head := e.getAppFn
@@ -215,8 +236,11 @@ partial def genericProjectionType (e : Expr) (fuel : Nat := 12) : MetaM (Option 
   if head.constName! == ``Matrix then
     let args := e.getAppArgs
     if args.size != 3 then return none
-    return if (← genericProjectionType args[2]! (fuel - 1)).isSome then some "Matrix" else none
-  if e.hasLooseBVar 0 then return some "Unknown"
+    let some inner ← genericProjectionType args[2]! (fuel - 1) | return none
+    return if inner == "Any" then some "Matrix" else some "Unknown"
+  if e.hasLooseBVar 0 then
+    let some body ← fixedAliasBody? head.constName! | return some "Unknown"
+    return if obviouslyRealType body then none else some "Unknown"
   if fuel == 0 then return none
   if let some unfolded ← Lean.Meta.delta? e (fun n => n == head.constName!) then
     return ← genericProjectionType unfolded (fuel - 1)
@@ -379,6 +403,20 @@ theorem genericMatrixAddCommProjectionForNegativeTest {α : Type*} [AddCommMagma
     (A B : Matrix (Fin 2) (Fin 2) α) : A + B = B + A :=
   (inferInstance : AddCommMagma (Matrix (Fin 2) (Fin 2) α)).add_comm A B
 
+private abbrev IgnoringComplexAliasForNegativeTest (_α : Type*) : Type := ℂ
+
+private abbrev IgnoringRealAliasForPositiveTest (_α : Type*) : Type := ℝ
+
+theorem genericAliasProjectionForNegativeTest {α : Type*}
+    (A B : Matrix (Fin 2) (Fin 2) (IgnoringComplexAliasForNegativeTest α)) : A + B = B + A :=
+  (inferInstance : AddCommMagma
+    (Matrix (Fin 2) (Fin 2) (IgnoringComplexAliasForNegativeTest α))).add_comm A B
+
+theorem genericRealAliasProjectionForPositiveTest {α : Type*}
+    (A B : Matrix (Fin 2) (Fin 2) (IgnoringRealAliasForPositiveTest α)) : A + B = B + A :=
+  (inferInstance : AddCommMagma
+    (Matrix (Fin 2) (Fin 2) (IgnoringRealAliasForPositiveTest α))).add_comm A B
+
 def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
 
 #eval show MetaM Unit from do
@@ -478,6 +516,19 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
   unless (← genericFieldProjections genericMatrixAddCommValue).contains
       (``AddCommMagma.add_comm, "Matrix") do
     throwError "係数型を介した行列和の交換律の射影を検出できない"
+  let some genericAlias := env.find? ``genericAliasProjectionForNegativeTest |
+    throwError "型別名を介した負テストが無い"
+  let some genericAliasValue := genericAlias.value? (allowOpaque := true) |
+    throwError "型別名を介した負テストの証明が無い"
+  unless (← genericFieldProjections genericAliasValue).contains
+      (``AddCommMagma.add_comm, "Unknown") do
+    throwError "不要な型引数を持つ別名の複素行列を検出できない"
+  let some genericRealAlias := env.find? ``genericRealAliasProjectionForPositiveTest |
+    throwError "実数の型別名の正テストが無い"
+  let some genericRealAliasValue := genericRealAlias.value? (allowOpaque := true) |
+    throwError "実数の型別名の正テストの証明が無い"
+  unless (← genericFieldProjections genericRealAliasValue).isEmpty do
+    throwError "実数の型別名を複素数の演算律と誤判定した"
   let some good := env.find? ``ordinaryComplexOperationForPositiveTest | throwError "正テストが無い"
   let some goodValue := good.value? (allowOpaque := true) | throwError "正テストの証明が無い"
   unless (← complexFieldAxioms goodValue).isEmpty do
@@ -514,7 +565,7 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
         reached := reached.insert next
         queue := queue.push next
   let mut violations : Std.HashSet (String × Name × Name) := {}
-  let mut generic : Std.HashSet (Name × String × Name × String) := {}
+  let mut generic : Std.HashSet (Name × String × Name × String × String) := {}
   let moduleNames := env.header.moduleNames
   for (name, ci) in env.constants.toList do
     let some moduleIndex := env.getModuleIdxFor? name | continue
@@ -527,18 +578,19 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     for (projection, shape) in (← genericFieldProjections value).toList do
       if (shape == "Any" || shape == "Unknown") &&
           complexFieldAxiomProjections.contains projection then
-        generic := generic.insert (root, "complex_numbers_form_a_field", projection, "Complex")
+        generic := generic.insert (root, "complex_numbers_form_a_field", projection,
+          "Complex", shape)
       if let some label := complexMatrixLawLabel? projection then
         if shape == "Matrix" || shape == "Unknown" then
-          generic := generic.insert (root, label, projection, "Complex")
+          generic := generic.insert (root, label, projection, "Complex", shape)
         if shape == "Any" || shape == "Unknown" then
-          generic := generic.insert (root, label, projection, "MatrixComplex")
+          generic := generic.insert (root, label, projection, "MatrixComplex", shape)
   for (label, name, projection) in violations.toList do
     IO.eprintln s!"BYPASS\t{label}\t{name}\t{projection}"
   let genericOut ← IO.FS.Handle.mk
     (System.FilePath.mk ".lake/text-and-concrete-one-to-one/bypass-generic-projections.tsv") .write
-  for (name, label, projection, desired) in generic.toList do
-    genericOut.putStrLn s!"GENERIC\t{name}\t{label}\t{projection}\t{desired}"
+  for (name, label, projection, desired, shape) in generic.toList do
+    genericOut.putStrLn s!"GENERIC\t{name}\t{label}\t{projection}\t{desired}\t{shape}"
   unless violations.isEmpty do
     throwError "具体版が本文で証明する演算律を mathlib のインスタンスから直接取り出した"
   IO.println s!"OK: 具体版から到達する宣言 {inspected.size} 件は本文で証明する演算律を直接引用しない"
