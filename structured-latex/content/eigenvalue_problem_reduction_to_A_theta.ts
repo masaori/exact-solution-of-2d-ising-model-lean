@@ -56,7 +56,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/004_転送行列/008_claim_指数関数の和とクロネッカーのデルタの関係.typ", ordinal: 9 },
     title: null,
     labels: ["exp_sum"],
-    lean: ["Ising2D.expPhase_sum"],
+    lean: ["Ising2D.expPhasePositive_sum"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{N}_{\geq 1}`),
