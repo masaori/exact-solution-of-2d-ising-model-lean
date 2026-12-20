@@ -107,6 +107,27 @@ try {
       `FLOW\tIsing2D.complexProof\t${genericMatrix}\tComplex\n`,
   }, 1, "MatrixComplex.*Ising2D.complexProof", { bypass: 4, unresolved: 0 });
 
+  runCase("polymorphic-ring-specialized-to-complex-matrices", {
+    labels: ["matrix_sum_is_commutative", "complex_numbers_form_a_field"],
+    pairs: "matrix_sum_is_commutative\tadd_comm\t0:MatrixComplex\n" +
+      "complex_numbers_form_a_field\tadd_comm\t0:Complex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.acomm_comm\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.acomm_comm\n",
+    external: "USES\tIsing2D.acomm_comm\tadd_comm\tPARAM\n",
+    typeFlow: "FLOW\tIsing2D.example\tIsing2D.acomm_comm\tMatrixComplex\n",
+  }, 1, "BYPASS.*matrix_sum_is_commutative", { bypass: 1, unresolved: 0 });
+
+  runCase("polymorphic-ring-with-unknown-type-remains-unresolved", {
+    labels: ["matrix_sum_is_commutative"],
+    pairs: "matrix_sum_is_commutative\tadd_comm\t0:MatrixComplex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.acomm_comm\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.acomm_comm\n",
+    external: "USES\tIsing2D.acomm_comm\tadd_comm\tPARAM\n",
+    typeFlow: "FLOW\tIsing2D.example\tIsing2D.acomm_comm\tUNKNOWN\n",
+  }, 1, "UNRESOLVED.*Ising2D.acomm_comm", { bypass: 0, unresolved: 1 });
+
   runCase("arbitrary-generic-helper-specializes-through-its-callers", {
     labels: ["matrix_scalar_assoc_complex"],
     pairs: "matrix_scalar_assoc_complex\tMatrix.mul_assoc\t4:Complex\n",
