@@ -1425,7 +1425,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
-| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 進行中（本文の証明付き633主張と補題候補353組を査定した。有限和の添字型を呼出しごとに追い、迂回1574組・直接使用1302件・型未判定55件が残る。迂回検査は未通過） | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
+| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 進行中（本文の証明付き633主張と補題候補353組を査定した。有限和の添字型を呼出しごとに追い、迂回1574組・直接使用1302件・型未判定22件が残る。指数積公式の実数・複素数への適用を型検査した。迂回検査は未通過） | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
 | 一対一 | 数学的道具立てのクロネッカー積の積の規則を本文の根拠と対応させる | 未着手（一対一の台帳で `kronecker_product_rule` の引用差19行） | なし | `Representation.lean` の `siteProd_mul` と、数学的道具立てのクロネッカー積の章の証明を本文の (1) の六行へ合わせる。使用側の別章の行は各章の行で消す。 |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
