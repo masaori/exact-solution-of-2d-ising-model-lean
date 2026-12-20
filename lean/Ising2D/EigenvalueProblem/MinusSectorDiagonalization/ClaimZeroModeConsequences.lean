@@ -12,6 +12,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 
 namespace Ising2D
 
@@ -175,7 +176,7 @@ theorem AMat_integer_zero_mode_eq_identity_of_energy_zero
         Real.cosh 0 ^ 2 = 1 + Real.sinh 0 ^ 2 := cosh_sq_eq_one_add_sinh_sq 0
         _ = 1 + (0 : ℝ) ^ 2 := by rw [real_sinh_zero]
         _ = 1 + (0 : ℝ) := by
-          rw [pow_two, real_zero_times_is_zero]
+          rw [square_of_real_number_is_product, real_zero_times_is_zero]
         _ = 1 := by rw [add_zero]
     have hpositive : 0 < Real.cosh 0 := (cosh_sinh_basic_properties_1 0).2.2.1
     exact (positive_real_sq_eq_iff_eq_zero_mode (Real.cosh 0) 1 hpositive (by norm_num)).mp
