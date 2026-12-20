@@ -520,15 +520,23 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     throwError "型別名を介した負テストが無い"
   let some genericAliasValue := genericAlias.value? (allowOpaque := true) |
     throwError "型別名を介した負テストの証明が無い"
-  unless (← genericFieldProjections genericAliasValue).contains
-      (``AddCommMagma.add_comm, "Unknown") do
-    throwError "不要な型引数を持つ別名の複素行列を検出できない"
+  unless (← complexFieldAxioms genericAliasValue).contains
+      ("matrix_sum_is_commutative", ``AddCommMagma.add_comm) do
+    throwError "型別名を介した複素行列の交換律を検出できない"
+  let rawComplexAlias := mkApp
+    (mkConst ``IgnoringComplexAliasForNegativeTest [Level.zero]) (.bvar 0)
+  unless (← genericProjectionType rawComplexAlias) == some "Unknown" do
+    throwError "未簡約の複素数の型別名を型未判定として検出できない"
   let some genericRealAlias := env.find? ``genericRealAliasProjectionForPositiveTest |
     throwError "実数の型別名の正テストが無い"
   let some genericRealAliasValue := genericRealAlias.value? (allowOpaque := true) |
     throwError "実数の型別名の正テストの証明が無い"
   unless (← genericFieldProjections genericRealAliasValue).isEmpty do
     throwError "実数の型別名を複素数の演算律と誤判定した"
+  let rawRealAlias := mkApp
+    (mkConst ``IgnoringRealAliasForPositiveTest [Level.zero]) (.bvar 0)
+  unless (← genericProjectionType rawRealAlias).isNone do
+    throwError "未簡約の実数の型別名を複素数の演算律と誤判定した"
   let some good := env.find? ``ordinaryComplexOperationForPositiveTest | throwError "正テストが無い"
   let some goodValue := good.value? (allowOpaque := true) | throwError "正テストの証明が無い"
   unless (← complexFieldAxioms goodValue).isEmpty do
