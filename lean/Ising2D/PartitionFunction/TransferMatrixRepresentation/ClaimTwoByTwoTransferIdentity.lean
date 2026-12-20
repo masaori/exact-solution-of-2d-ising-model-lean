@@ -316,8 +316,17 @@ theorem exp_Kstar {K2 : ℝ} (h : 0 < K2) :
 （`t := tanh K_2`、`r := t^{1/2}`）。4 行の鎖と 1 対 1 である。 -/
 theorem cosh_Kstar_eq {K2 : ℝ} (h : 0 < K2) :
     Real.cosh (Kstar K2) = (1 + Real.tanh K2) / (2 * Real.sqrt (Real.tanh K2)) := by
-  have hr : 0 < Real.sqrt (Real.tanh K2) := Real.sqrt_pos.mpr (tanh_pos h)
-  have hr2 : Real.sqrt (Real.tanh K2) ^ 2 = Real.tanh K2 := Real.sq_sqrt (tanh_pos h).le
+  have ht : 0 < Real.tanh K2 := tanh_pos h
+  have hr0 : 0 ≤ Real.sqrt (Real.tanh K2) :=
+    (real_sqrt_nonneg_and_sq _ ht.le).1
+  have hr2 : Real.sqrt (Real.tanh K2) ^ 2 = Real.tanh K2 :=
+    (real_sqrt_nonneg_and_sq _ ht.le).2
+  have hr : 0 < Real.sqrt (Real.tanh K2) := by
+    by_contra hnot
+    have hz : Real.sqrt (Real.tanh K2) = 0 :=
+      le_antisymm (le_of_not_gt hnot) hr0
+    have ht0 : Real.tanh K2 = 0 := by rw [← hr2, hz]; norm_num
+    exact (ne_of_gt ht) ht0
   calc Real.cosh (Kstar K2)
       = (Real.exp (Kstar K2) + Real.exp (-(Kstar K2))) / 2 := Real.cosh_eq _
                                                     -- `def_cosh_sinh`
@@ -331,8 +340,17 @@ theorem cosh_Kstar_eq {K2 : ℝ} (h : 0 < K2) :
 /-- 同じ中間目標の `sinh K_2^* = (1 - t)/(2r)`。4 行の鎖と 1 対 1 である。 -/
 theorem sinh_Kstar_eq {K2 : ℝ} (h : 0 < K2) :
     Real.sinh (Kstar K2) = (1 - Real.tanh K2) / (2 * Real.sqrt (Real.tanh K2)) := by
-  have hr : 0 < Real.sqrt (Real.tanh K2) := Real.sqrt_pos.mpr (tanh_pos h)
-  have hr2 : Real.sqrt (Real.tanh K2) ^ 2 = Real.tanh K2 := Real.sq_sqrt (tanh_pos h).le
+  have ht : 0 < Real.tanh K2 := tanh_pos h
+  have hr0 : 0 ≤ Real.sqrt (Real.tanh K2) :=
+    (real_sqrt_nonneg_and_sq _ ht.le).1
+  have hr2 : Real.sqrt (Real.tanh K2) ^ 2 = Real.tanh K2 :=
+    (real_sqrt_nonneg_and_sq _ ht.le).2
+  have hr : 0 < Real.sqrt (Real.tanh K2) := by
+    by_contra hnot
+    have hz : Real.sqrt (Real.tanh K2) = 0 :=
+      le_antisymm (le_of_not_gt hnot) hr0
+    have ht0 : Real.tanh K2 = 0 := by rw [← hr2, hz]; norm_num
+    exact (ne_of_gt ht) ht0
   calc Real.sinh (Kstar K2)
       = (Real.exp (Kstar K2) - Real.exp (-(Kstar K2))) / 2 := Real.sinh_eq _
                                                     -- `def_cosh_sinh`
@@ -383,11 +401,28 @@ theorem sqrt_two_s2_div_two_sqrt_tanh {K2 : ℝ} (h : 0 < K2) :
   -- `indexed_hyperbolic_abbreviations_positive` より `s_2 > 0`
   have hs2 : 0 < Real.sinh (2 * K2) :=
     (indexedHyperbolicAbbreviations_pos h h hKs hKs).2.2.2.2.2.1
-  have hq : 0 < Real.sqrt (2 * Real.sinh (2 * K2)) := Real.sqrt_pos.mpr (by linarith)
-  have hq2 : Real.sqrt (2 * Real.sinh (2 * K2)) ^ 2 = 2 * Real.sinh (2 * K2) := Real.sq_sqrt (by linarith)
+  have htwoS2 : 0 < 2 * Real.sinh (2 * K2) := mul_pos two_pos hs2
+  have hq0 : 0 ≤ Real.sqrt (2 * Real.sinh (2 * K2)) :=
+    (real_sqrt_nonneg_and_sq _ htwoS2.le).1
+  have hq2 : Real.sqrt (2 * Real.sinh (2 * K2)) ^ 2 = 2 * Real.sinh (2 * K2) :=
+    (real_sqrt_nonneg_and_sq _ htwoS2.le).2
+  have hq : 0 < Real.sqrt (2 * Real.sinh (2 * K2)) := by
+    by_contra hnot
+    have hz : Real.sqrt (2 * Real.sinh (2 * K2)) = 0 :=
+      le_antisymm (le_of_not_gt hnot) hq0
+    have hzero : 2 * Real.sinh (2 * K2) = 0 := by rw [← hq2, hz]; norm_num
+    exact (ne_of_gt htwoS2) hzero
   have ht : 0 < Real.tanh K2 := tanh_pos h
-  have hr : 0 < Real.sqrt (Real.tanh K2) := Real.sqrt_pos.mpr ht
-  have hr2 : Real.sqrt (Real.tanh K2) ^ 2 = Real.tanh K2 := Real.sq_sqrt ht.le
+  have hr0 : 0 ≤ Real.sqrt (Real.tanh K2) :=
+    (real_sqrt_nonneg_and_sq _ ht.le).1
+  have hr2 : Real.sqrt (Real.tanh K2) ^ 2 = Real.tanh K2 :=
+    (real_sqrt_nonneg_and_sq _ ht.le).2
+  have hr : 0 < Real.sqrt (Real.tanh K2) := by
+    by_contra hnot
+    have hz : Real.sqrt (Real.tanh K2) = 0 :=
+      le_antisymm (le_of_not_gt hnot) hr0
+    have ht0 : Real.tanh K2 = 0 := by rw [← hr2, hz]; norm_num
+    exact (ne_of_gt ht) ht0
   have h3 := cosh_sinh_basic_properties_3 h
   have hs : Real.sinh K2 ≠ 0 := h3.2.ne'
   have hc : 0 < Real.cosh K2 := h3.2.trans h3.1

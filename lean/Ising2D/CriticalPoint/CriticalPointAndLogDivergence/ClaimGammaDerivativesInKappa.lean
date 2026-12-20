@@ -84,9 +84,6 @@ theorem Qfun_pos_of_ne_zero {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : 0 < Qfun θ
   have h := Sfun_pos_of_ne_zero θ hκ
   simp only [Qfun]; nlinarith
 
-theorem sqrt_Qfun_pos {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : 0 < Real.sqrt (Qfun θ κ) :=
-  Real.sqrt_pos.2 (Qfun_pos_of_ne_zero θ hκ)
-
 /-! ## 原文 (1): `sinh(γ/2) = √S` などの明示式 -/
 
 /-- 人手証明 (1): `sinh(γ/2) = √S`。人手の 3 行の鎖（`r := √S`）と 1 対 1。 -/
@@ -145,6 +142,35 @@ theorem sinh_gammaK (θ κ : ℝ) : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Qf
     _ = 2 * Real.sqrt (Sfun θ κ * (1 + Sfun θ κ)) := by
           rw [(real_sqrt_nonneg_and_sq _ h1S).2]
     _ = 2 * Real.sqrt (Qfun θ κ) := rfl
+
+/-- 人手証明 (2) の `r > 0`・`t ≥ 1`・`sinh γ = 2rt > 0` と、(1) の
+`sinh γ = 2√(S(1+S))` を合わせた正値性。 -/
+theorem sqrt_Qfun_pos {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
+    0 < Real.sqrt (Qfun θ κ) := by
+  have hS : 0 < Sfun θ κ := Sfun_pos_of_ne_zero θ hκ
+  have hr0 : 0 ≤ Real.sqrt (Sfun θ κ) :=
+    (real_sqrt_nonneg_and_sq _ hS.le).1
+  have hr2 : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ :=
+    (real_sqrt_nonneg_and_sq _ hS.le).2
+  have hrne : Real.sqrt (Sfun θ κ) ≠ 0 := by
+    intro hzero
+    have hS0 : Sfun θ κ = 0 := by simpa [hzero] using hr2.symm
+    exact (ne_of_gt hS) hS0
+  have hr : 0 < Real.sqrt (Sfun θ κ) := lt_of_le_of_ne hr0 (Ne.symm hrne)
+  have ht0 : 0 ≤ Real.sqrt (1 + Sfun θ κ) :=
+    (real_sqrt_nonneg_and_sq _ (by linarith)).1
+  have ht2 : Real.sqrt (1 + Sfun θ κ) ^ 2 = 1 + Sfun θ κ :=
+    (real_sqrt_nonneg_and_sq _ (by linarith)).2
+  have ht : 1 ≤ Real.sqrt (1 + Sfun θ κ) := by
+    by_contra h
+    have htlt : Real.sqrt (1 + Sfun θ κ) < 1 := lt_of_not_ge h
+    nlinarith
+  have hsinh : 0 < Real.sinh (gammaK θ κ) := by
+    rw [sinh_eq_two_sinh_half_mul_cosh_half (gammaK θ κ),
+      sinh_half_gammaK, cosh_half_gammaK]
+    exact mul_pos (mul_pos two_pos hr) (lt_of_lt_of_le zero_lt_one ht)
+  rw [sinh_gammaK] at hsinh
+  nlinarith
 
 /-- 人手証明 (1): `cosh γ = 1 + 2S`。 -/
 theorem cosh_gammaK (θ κ : ℝ) : Real.cosh (gammaK θ κ) = 1 + 2 * Sfun θ κ := by
