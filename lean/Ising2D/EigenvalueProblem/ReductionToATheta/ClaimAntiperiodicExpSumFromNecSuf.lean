@@ -83,7 +83,7 @@ theorem antiperiodic_exp_sum_delta_difference_of_necSuf (hM : M ≠ 0) (k : ℤ)
       checkPhase M (-k) (finIndexToZZ M μ) =
         (expPhase (2 * M) 1) ^ ((2 * ((μ : ℕ) : ℤ) + 1) * (-k)) := by
     intro μ
-    rw [checkPhase, expPhase_eq_zpow_one, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+    rw [checkPhase_eq_expPhase hM, expPhase_eq_zpow_one, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     congr 1
     ring
   rw [Finset.sum_congr rfl fun μ _ => hL μ,
@@ -102,7 +102,10 @@ theorem antiperiodic_complex_exp_sum_delta_difference_of_necSuf (hM : M ≠ 0) (
 theorem checkPhase_neg_eq_zpow_neg_root (M : ℕ) (k : ℤ) (μ : Fin M) :
     checkPhase M (-k) (finIndexToZZ M μ) =
       (expPhase (2 * M) (-1)) ^ ((2 * ((μ : ℕ) : ℤ) + 1) * k) := by
-  rw [checkPhase, ← expPhase_neg_eq_zpow_neg_one, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+  have hM : M ≠ 0 := by
+    have hμ : μ.val < M := μ.isLt
+    omega
+  rw [checkPhase_eq_expPhase hM, ← expPhase_neg_eq_zpow_neg_one, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
   congr 1
   ring
 
@@ -239,7 +242,7 @@ theorem antiperiodic_exp_sum_of_necSuf (hM : M ≠ 0) (k : ℤ) :
       checkPhase M (-k) (finIndexToZZ M μ)
         = (expPhase (2 * M) 1) ^ ((2 * ((μ : ℕ) : ℤ) + 1) * (-k)) := by
     intro μ
-    rw [checkPhase, expPhase_eq_zpow_one, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+    rw [checkPhase_eq_expPhase hM, expPhase_eq_zpow_one, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     congr 1
     ring
   have hdelta : (if (M : ℤ) ∣ (-k) then (1 : ℂ) else 0) = deltaMod M k 0 := by
@@ -253,7 +256,7 @@ theorem antiperiodic_exp_sum_of_necSuf (hM : M ≠ 0) (k : ℤ) :
 theorem checkPhase_M_of_necSuf (hM : M ≠ 0) (μ : ℤ) : checkPhase M (M : ℤ) μ = -1 := by
   have hξ : IsPrimitiveRoot (expPhase (2 * M) 1) (2 * M) :=
     isPrimitiveRoot_expPhase_one (by omega)
-  rw [checkPhase, expPhase_eq_zpow_one,
+  rw [checkPhase_eq_expPhase hM, expPhase_eq_zpow_one,
     show (M : ℤ) * (2 * μ - 1) = (2 * μ - 1) * (M : ℤ) by ring,
     NecSuf.zpow_mul_natCast hM hξ (2 * μ - 1)]
   rw [show 2 * μ - 1 = 2 * (μ - 1) + 1 by ring, zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0)]
@@ -270,7 +273,7 @@ theorem checkPhase_M_of_necSuf (hM : M ≠ 0) (μ : ℤ) : checkPhase M (M : ℤ
 渡すための形である。 -/
 theorem checkPhase_eq_weight_mul (hM : M ≠ 0) (b μ : ℤ) :
     checkPhase M b μ = expPhase (2 * M) (-b) * (expPhase M 1) ^ (b * μ) := by
-  rw [← expPhase_eq_zpow_one, checkPhase, ← expPhase_two_mul hM (b * μ), ← expPhase_add]
+  rw [← expPhase_eq_zpow_one, checkPhase_eq_expPhase hM, ← expPhase_two_mul hM (b * μ), ← expPhase_add]
   congr 1
   ring
 
