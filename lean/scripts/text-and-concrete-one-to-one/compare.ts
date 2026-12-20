@@ -6,6 +6,9 @@
 //   - 数えるブロックは定義・主張・定理（kind が definition・claim・theorem）である。ブロックの名前はラベルの最初のものとする。
 //   - ブロックが根拠として引くブロックは、証明（proof）と主張（statement）の中の参照（ref ノード）と、文字列の中の \blkref{…} の
 //     宛先である。主張の中の参照も数えるのは、主張が仮定や記号の範囲として引く主張も、具体版の証明が使うからである。
+//     主張で記号の出どころだけを引くときは、引用元の symbolOrigins と引用先の symbolUses が同じ記号・Lean 定数を宣言し、
+//     引用元の宣言文と引用先の「記号 は 参照」の並びにその記号が在り、引用先の主宣言の結論にその定数が在ることを確かめる。
+//     証明中の引用にはこの対応を使わない。
 //     比べるのは引かれたブロックのうち主張と定理だけで、定義は比べない（主張どうしの依存を比べる）。
 //   - runbook の「証明の後の注で触れるだけの参照は根拠に数えない」について: 本文の書式は証明と注を分ける構造を持たないので、
 //     証明の中の参照は全て数える（2026-11-21 の本文で、証明の後の「なお、…」の段落が引くのは定義だけで、結果に影響しない）。
@@ -24,6 +27,7 @@
 //     docstring がブロックを指すなら LEAN_FIELD_MISSING_DECLARATION の行に出す。どちらも台帳に載せず、出たら欄か docstring を直す。
 //   - 具体版の宣言の docstring が、ラベルの形なのに本文に無い語を指すなら UNKNOWN_LABEL_IN_DOCSTRING の行に出す。
 // Lean の側（lean.tsv）:
+//   - TYPE 行は宣言の仮定を除いた結論に現れる定数で、主張中の記号の出どころにだけ使う。
 //   - 一つのブロックの欄に宣言が二つ以上あるときは（Step ごとの宣言、特殊化した宣言）、全てから依存をたどった和で比べる。
 //   - 主張・定理のブロック B について、B の欄の宣言から証明の依存をたどる。たどった宣言が
 //       ・B 以外のブロックの欄にある宣言なら、そのブロックを Lean の証明が使うブロックに数え、その先はたどらない。
@@ -45,6 +49,8 @@
 //   LEAN_FIELD_DOCSTRING_CONFLICT  <宣言>  <docstring が指すブロック>  欄と docstring が別のブロックを指す（台帳に載せない）
 //   LEAN_FIELD_MISSING_DECLARATION  <ブロック>  <宣言>  docstring がこのブロックを指すのに、どの欄にも無い具体版の宣言（台帳に載せない）
 //   UNKNOWN_LABEL_IN_DOCSTRING  <具体版の宣言>  <語>  docstring の先頭の太字が、本文に無いラベルを指す具体版の宣言（たどり方は他の宣言と同じ）
+//   SYMBOL_ORIGIN_INVALID  <引用元>  <TeX 記号>  <Lean 定数>  引用元の主張が記号を定めていない、または対応が重複する
+//   SYMBOL_USE_INVALID  <ブロック>  <引用元>  <TeX 記号>  <Lean 定数>  引用・本文・結論の対応が欠ける、または対応が重複する
 //   CITED_ONLY_IN_TEXT       <ブロック>  <引くブロック>  本文の証明か主張が引くのに、具体版の証明が使わない主張・定理
 //   USED_ONLY_IN_LEAN        <ブロック>  <使うブロック>  具体版の証明が使うのに、本文の証明も主張も引かない主張・定理
 // 後の二つは、欄に具体版の宣言を持つ主張・定理のブロックについてだけ出す。
@@ -58,7 +64,14 @@ if (!leanTsv || !contentDir || !countsPath) {
   process.exit(2);
 }
 
-type TextBlock = { name: string; kind: string; file: string; labels: string[]; cites: Set<string>; lean?: string[] };
+type SymbolOrigin = { tex: string; lean: string };
+type SymbolUse = SymbolOrigin & { from: string };
+type TextBlock = {
+  name: string; kind: string; file: string; labels: string[];
+  cites: Set<string>; proofCites: Set<string>; statementCites: Set<string>;
+  statement: unknown; statementMath: string[]; declarationMath: string[];
+  symbolOrigins: SymbolOrigin[]; symbolUses: SymbolUse[]; lean?: string[];
+};
 
 const countedKinds = new Set(["definition", "claim", "theorem"]);
 const claimKinds = new Set(["claim", "theorem"]);
@@ -82,6 +95,41 @@ function collectRefs(node: unknown, out: Set<string>): void {
   }
 }
 
+function collectMath(node: unknown, out: string[]): void {
+  if (Array.isArray(node)) {
+    for (const x of node) collectMath(x, out);
+  } else if (node !== null && typeof node === "object") {
+    const o = node as Record<string, unknown>;
+    if ((o.type === "math" || o.type === "displayMath") && typeof o.tex === "string") out.push(o.tex);
+    for (const v of Object.values(o)) collectMath(v, out);
+  }
+}
+
+/** 「定義せずに用いる」に先立って列挙した記号だけを、その宣言の対象とする。 */
+function collectDeclaredMath(node: unknown, out: string[]): void {
+  if (Array.isArray(node)) {
+    for (const x of node) collectDeclaredMath(x, out);
+  } else if (node !== null && typeof node === "object") {
+    const o = node as Record<string, unknown>;
+    if (o.type === "paragraph" && Array.isArray(o.children)) {
+      const before: string[] = [];
+      for (const child of o.children as Array<Record<string, unknown>>) {
+        if (child?.type === "text" && typeof child.value === "string") {
+          const phrase = child.value.indexOf("定義せずに用いる");
+          const preceding = phrase < 0 ? child.value : child.value.slice(0, phrase);
+          if (/[。．.!?！？]/.test(preceding)) before.length = 0;
+          if (phrase >= 0) {
+            out.push(...before);
+            break;
+          }
+        }
+        if (child?.type === "math" && typeof child.tex === "string") before.push(child.tex);
+      }
+    }
+    for (const v of Object.values(o)) collectDeclaredMath(v, out);
+  }
+}
+
 const blocks: TextBlock[] = [];
 const blockOfLabel = new Map<string, TextBlock>();
 const seenIds = new Set<string>();
@@ -89,21 +137,33 @@ for (const f of readdirSync(contentDir).filter((f) => f.endsWith(".ts")).sort())
   const mod = await import(resolve(join(contentDir, f)));
   for (const v of Object.values(mod)) {
     if (!Array.isArray(v)) continue;
-    for (const b of v as Array<{ id?: string; labels?: string[]; kind?: string; proof?: unknown; lean?: string[] }>) {
+    for (const b of v as Array<{ id?: string; labels?: string[]; kind?: string; proof?: unknown; statement?: unknown; lean?: string[]; symbolOrigins?: SymbolOrigin[]; symbolUses?: SymbolUse[] }>) {
       if (!b || typeof b !== "object" || !Array.isArray(b.labels) || b.labels.length === 0) continue;
       if (!countedKinds.has(b.kind ?? "")) continue;
       // 同じブロックを二つ以上の書き出しの名前で持つモジュールがあっても、一度だけ数える。
       if (seenIds.has(b.id ?? "")) continue;
       seenIds.add(b.id ?? "");
-      const cites = new Set<string>();
-      collectRefs(b.proof ?? [], cites);
-      collectRefs((b as { statement?: unknown }).statement ?? [], cites);
+      const proofCites = new Set<string>();
+      const statementCites = new Set<string>();
+      const statementMath: string[] = [];
+      const declarationMath: string[] = [];
+      collectRefs(b.proof ?? [], proofCites);
+      collectRefs(b.statement ?? [], statementCites);
+      collectMath(b.statement ?? [], statementMath);
+      collectDeclaredMath(b.statement ?? [], declarationMath);
       const tb: TextBlock = {
         name: b.labels[0],
         kind: b.kind!,
         file: f,
         labels: [...b.labels],
-        cites,
+        cites: new Set([...proofCites, ...statementCites]),
+        proofCites,
+        statementCites,
+        statementMath,
+        statement: b.statement ?? [],
+        declarationMath,
+        symbolOrigins: b.symbolOrigins ? [...b.symbolOrigins] : [],
+        symbolUses: b.symbolUses ? [...b.symbolUses] : [],
         lean: b.lean ? [...b.lean] : undefined,
       };
       blocks.push(tb);
@@ -123,11 +183,13 @@ type Decl = {
   /** docstring の太字が指すブロック（検査にだけ使う）。 */
   docBlock?: TextBlock;
   uses: string[];
+  typeUses: string[];
 };
 const labelShaped = /^[A-Za-z][A-Za-z0-9]*(_[A-Za-z0-9]+){2,}$/;
 const unknownLabels: string[] = [];
 const decls = new Map<string, Decl>();
 const pendingUses: Array<[string, string]> = [];
+const pendingTypes: Array<[string, string]> = [];
 for (const line of readFileSync(leanTsv, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
@@ -156,15 +218,73 @@ for (const line of readFileSync(leanTsv, "utf8").split("\n")) {
       concrete: concrete === "1",
       docBlock,
       uses: [],
+      typeUses: [],
     });
   } else if (cols[0] === "USES") {
     pendingUses.push([cols[1], cols[2]]);
+  } else if (cols[0] === "TYPE") {
+    pendingTypes.push([cols[1], cols[2]]);
   } else {
     console.error(`NG: 読めない行: ${line}`);
     process.exit(2);
   }
 }
 for (const [a, b] of pendingUses) decls.get(a)?.uses.push(b);
+for (const [a, b] of pendingTypes) decls.get(a)?.typeUses.push(b);
+
+/** TeX 制御綴りの途中には一致させない（例えば `\\sin` と `\\sinh`）。 */
+function hasTexSymbol(math: string, tex: string): boolean {
+  let from = 0;
+  while (true) {
+    const at = math.indexOf(tex, from);
+    if (at < 0) return false;
+    const next = math[at + tex.length] ?? "";
+    if (!tex.startsWith("\\") || !/[A-Za-z]/.test(next)) return true;
+    from = at + tex.length;
+  }
+}
+
+/** 主張に置いた記号の出どころは、具体版の宣言型に同じ記号が在ることで確かめる。 */
+function validSymbolOrigin(c: TextBlock, { tex, lean }: SymbolOrigin): boolean {
+  const declared = c.declarationMath;
+  return c.kind === "theorem" && declared.some((m) => hasTexSymbol(m, tex)) &&
+    declared.length === c.symbolOrigins.length &&
+    declared.every((m) => c.symbolOrigins.some((origin) => hasTexSymbol(m, origin.tex))) &&
+    (fieldStarts.get(c) ?? []).some((d) => d.typeUses.includes(lean));
+}
+
+/** 主張の「記号 は 参照」の並びだけを、記号の出どころの引用とする。 */
+function hasLocalSymbolCitation(node: unknown, from: string, tex: string): boolean {
+  if (Array.isArray(node)) return node.some((x) => hasLocalSymbolCitation(x, from, tex));
+  if (node === null || typeof node !== "object") return false;
+  const o = node as Record<string, unknown>;
+  if (o.type === "paragraph" && Array.isArray(o.children)) {
+    const children = o.children as Array<Record<string, unknown>>;
+    for (let i = 2; i < children.length; i++) {
+      const symbol = children[i - 2];
+      const connector = children[i - 1];
+      const citation = children[i];
+      if (citation?.type === "ref" && citation.target === from &&
+          connector?.type === "text" && typeof connector.value === "string" &&
+          /^\s*は\s*$/.test(connector.value) &&
+          symbol?.type === "math" && symbol.tex === tex) return true;
+    }
+  }
+  return Object.values(o).some((v) => hasLocalSymbolCitation(v, from, tex));
+}
+
+function validSymbolUse(b: TextBlock, use: SymbolUse, starts: Decl[]): boolean {
+  const c = blockOfLabel.get(use.from);
+  return !!c && b.statementCites.has(use.from) && !b.proofCites.has(use.from) &&
+    c.symbolOrigins.some((origin) => origin.tex === use.tex && origin.lean === use.lean &&
+      validSymbolOrigin(c, origin)) &&
+    hasLocalSymbolCitation(b.statement, use.from, use.tex) &&
+    !!starts[0]?.typeUses.includes(use.lean);
+}
+
+function hasSymbolOriginInType(b: TextBlock, c: TextBlock, starts: Decl[]): boolean {
+  return b.symbolUses.some((use) => c.labels.includes(use.from) && validSymbolUse(b, use, starts));
+}
 
 const fieldRows: string[] = [];
 // 欄 `lean` から対応を決める。
@@ -224,6 +344,22 @@ function usedBlocks(b: TextBlock, starts: Decl[]): Set<TextBlock> {
 // --- 突き合わせ ---------------------------------------------------------------
 
 const rows: string[] = [...unknownLabels, ...fieldRows];
+for (const b of blocks) {
+  const declared = new Set<string>();
+  for (const origin of b.symbolOrigins) {
+    const key = `${origin.tex}\t${origin.lean}`;
+    if (declared.has(key) || !validSymbolOrigin(b, origin))
+      rows.push(`SYMBOL_ORIGIN_INVALID\t${b.name}\t${origin.tex}\t${origin.lean}`);
+    declared.add(key);
+  }
+  const used = new Set<string>();
+  for (const use of b.symbolUses) {
+    const key = `${use.from}\t${use.tex}\t${use.lean}`;
+    if (used.has(key) || !validSymbolUse(b, use, fieldStarts.get(b) ?? []))
+      rows.push(`SYMBOL_USE_INVALID\t${b.name}\t${key}`);
+    used.add(key);
+  }
+}
 let withConcrete = 0;
 let compared = 0;
 let matched = 0;
@@ -244,7 +380,13 @@ for (const b of blocks) {
   const used = new Set<string>();
   for (const c of usedBlocks(b, starts)) if (claimKinds.has(c.kind)) used.add(c.name);
   let same = true;
-  for (const c of cited) if (!used.has(c)) { rows.push(`CITED_ONLY_IN_TEXT\t${b.name}\t${c}`); same = false; }
+  for (const c of cited) {
+    const source = blockOfLabel.get(c);
+    if (!used.has(c) && !(source && hasSymbolOriginInType(b, source, starts))) {
+      rows.push(`CITED_ONLY_IN_TEXT\t${b.name}\t${c}`);
+      same = false;
+    }
+  }
   for (const c of used) if (!cited.has(c)) { rows.push(`USED_ONLY_IN_LEAN\t${b.name}\t${c}`); same = false; }
   if (same) matched++;
 }
