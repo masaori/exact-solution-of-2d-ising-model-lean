@@ -89,6 +89,20 @@ try {
     }, 1, `BYPASS\\tcosh_sinh_basic_properties\\t${lemma.replaceAll(".", "\\.")}`,
       { bypass: 1 });
   }
+  const realProductRows = readFileSync(table, "utf8").split("\n")
+    .filter((line) => line.endsWith("\tComplex.ofReal_prod\t-"));
+  assert.deepEqual(realProductRows,
+    ["real_inclusion_preserves_finite_product\tComplex.ofReal_prod\t-"]);
+  assert.match(readFileSync(join(dirname(table), "no-mathlib-equivalent.tsv"), "utf8"),
+    /^finite_product_of_real_inclusions_is_real\t.+$/m);
+  runCase("real-product-existence-distinct-from-product-equality", {
+    labels: ["finite_product_of_real_inclusions_is_real", "real_inclusion_preserves_finite_product"],
+    pairs: `${realProductRows[0]}\n`,
+    noEquivalent: "finite_product_of_real_inclusions_is_real\tno single equivalent lemma\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tComplex.ofReal_prod\t-\n",
+  }, 1, "BYPASS\\treal_inclusion_preserves_finite_product\\tComplex\\.ofReal_prod",
+    { bypass: 1 });
   runCase("matrix-sum-finite-index", {
     labels: ["finite_sum_of_matrices_entrywise", "sum_over_binary_words_entrywise"],
     pairs: "finite_sum_of_matrices_entrywise\tMatrix.sum_apply\t2:Complex,3:FinIndex\n" +

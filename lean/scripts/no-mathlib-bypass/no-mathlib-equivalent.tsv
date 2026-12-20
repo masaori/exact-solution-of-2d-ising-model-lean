@@ -1,4 +1,5 @@
 # 本文の証明付き主張のラベル<TAB>対応する mathlib 補題が無いと査定した根拠
+finite_product_of_real_inclusions_is_real	本文は各複素因子が何らかの実数の包含であるとき、複素数の有限積も実数の包含であるという存在結論を示す。Complex.ofReal_prod は先に与えた実数関数の有限積とその複素包含の等式だけを述べ、因子ごとの存在から積の存在を単独では与えない。
 indexed_hyperbolic_abbreviations_positive	本文は正の K₁,K₂,K₁*,K₂* から八つの添字つき略記 c₁,s₁,c₁*,s₁*,c₂,s₂,c₂*,s₂* の正値性を同時に示す。Real.cosh_pos・Real.sinh_pos_iff・Real.sinh_lt_cosh は個々の実数引数の性質だけを述べ、略記の定義と各引数の正値性を結ぶ結論を単独で与えない。
 sqrt_of_square_plus_one_is_positive	本文は y²+1≥0 と √(y²+1)>0 をともに証明する。Real.sqrt_pos は任意の正の実数の平方根が正であることだけを与え、y²+1>0 は示さないため、同じ内容を単独で与える mathlib 補題は無い。
 onsager_exact_solution	本文の結論は Ising 分配関数の二重極限を特定の γ 積分に等置する。mathlib の Ising・Onsager 定理の検索に該当がなく、一般の極限・積分定理の変数への代入だけでは分配関数の値を固定できない。
