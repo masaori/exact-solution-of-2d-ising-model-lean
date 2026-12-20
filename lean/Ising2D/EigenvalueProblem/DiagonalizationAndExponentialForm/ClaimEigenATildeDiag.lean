@@ -267,6 +267,33 @@ noncomputable def checkDmat (K : IsingConst) (M : ℕ) (μ : ℤ) : Matrix (Fin 
   !![((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ), 0;
     0, ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ)]
 
+/-- **`def_check_P_mu`**: `M_col ≥ 2` と `μ ∈ checkM` のもとで定める
+`P̌_μ`。分母の非零性は `checkU_ne_zero`・`checkD_ne_zero` で確認する。 -/
+noncomputable def checkPmatOfCheckIndex (P : IsingParam) {M : ℕ}
+    (_hM2 : 2 ≤ M) (μ : ℤ) (_hμ : CheckIndex M μ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![-((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) /
+        (2 * sqrtM M * gamma2 P.const (-thetaTilde M μ)),
+      ((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) /
+        (2 * sqrtM M * gamma2 P.const (-thetaTilde M μ));
+    1 / (2 * sqrtM M), 1 / (2 * sqrtM M)]
+
+/-- **`def_check_D_mu`**: `M_col ≥ 2` と `μ ∈ checkM` のもとで
+実固有値を複素成分へ含めた対角行列 `Ď_μ`。 -/
+noncomputable def checkDmatOfCheckIndex (P : IsingParam) {M : ℕ}
+    (_hM2 : 2 ≤ M) (μ : ℤ) (_hμ : CheckIndex M μ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ), 0;
+    0, ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ)]
+
+/-- `P̌_μ` の本文の定義と、後段で使う成分式が一致する。 -/
+theorem checkPmatOfCheckIndex_eq (P : IsingParam) {M : ℕ}
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) :
+    checkPmatOfCheckIndex P hM2 μ hμ = checkPmat P.const M μ := rfl
+
+/-- `Ď_μ` の本文の定義と、後段で使う成分式が一致する。 -/
+theorem checkDmatOfCheckIndex_eq (P : IsingParam) {M : ℕ}
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) :
+    checkDmatOfCheckIndex P hM2 μ hμ = checkDmat P.const M μ := rfl
+
 /-- 人手証明の任意定数の選択 `c := 1/(2√M b)`（`1_ℂ/d`、`d := u b`、`u := 2_ℂ s`、`s := (√M)_ℂ`）。 -/
 noncomputable def checkC (K : IsingConst) (M : ℕ) (μ : ℤ) : ℂ :=
   1 / (2 * sqrtM M * gamma2 K (-thetaTilde M μ))
@@ -451,6 +478,15 @@ theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
                                                 --   （`n, p → 2`、`D → Ď_μ`）を右辺から左辺へ
     _ = checkPmat P.const M μ * checkDmat P.const M μ := by
         rw [checkPmat_eq_cols P hM μ]           -- 6 行目: `P̌_μ = [v_{+,μ} v_{-,μ}]` を右辺から左辺へ
+
+/-- 本文の前提で定義した対角化行列を使う `A(θ̃_μ) P̌_μ = P̌_μ Ď_μ`。 -/
+theorem AMat_mul_checkPmatOfCheckIndex (P : IsingParam) {M : ℕ}
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) :
+    AMat P.const (thetaTilde M μ) * checkPmatOfCheckIndex P hM2 μ hμ =
+      checkPmatOfCheckIndex P hM2 μ hμ * checkDmatOfCheckIndex P hM2 μ hμ := by
+  have hM : M ≠ 0 := by omega
+  simpa only [checkPmatOfCheckIndex_eq, checkDmatOfCheckIndex_eq] using
+    AMat_mul_checkPmat P hM hM2 μ hμ
 
 /-- **人手証明 Step 3 の前置き (a)**: `s s = ℓ`（`s := (√M)_ℂ`、`ℓ := (ι_{ℤ→ℝ}(M))_ℂ`。5 行）。
 Lean の `ℓ` は `ℕ` からの直接のキャスト `(M : ℂ)` なので、5 行目は人手の「`ℓ` の定義」を、
@@ -663,7 +699,9 @@ theorem AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv
         (mat_mult_associative _ _ _).symm
           -- 3 行目: `mat_mult_associative`（`m, n, p, q → 2`、`A → A(θ~_μ)`、`B → P̌_μ`、`C → P̌_μ^{-1}`）を右辺から左辺へ
     _ = (checkPmat P.const M μ * checkDmat P.const M μ) * (checkPmat P.const M μ)⁻¹ := by
-        rw [AMat_mul_checkPmat P hM hM2 μ hμ]
+        have hPD := AMat_mul_checkPmatOfCheckIndex P hM2 μ hμ
+        rw [checkPmatOfCheckIndex_eq, checkDmatOfCheckIndex_eq] at hPD
+        rw [hPD]
           -- 4 行目: Step 2 の `A(θ~_μ) P̌_μ = P̌_μ Ď_μ`
 
 end Ising2D

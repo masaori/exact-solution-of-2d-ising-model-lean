@@ -3864,6 +3864,7 @@ A(\theta)(cv)
     kind: "definition",
     title: { tex: String.raw`\check{P}_\mu\ \text{(definition)}` },
     labels: ["def_check_P_mu"],
+    lean: ["Ising2D.checkPmatOfCheckIndex"],
     statement: [
       paragraph([
         "Let ",
@@ -3982,6 +3983,7 @@ A(\theta)(cv)
     kind: "definition",
     title: { tex: String.raw`\check{D}_\mu\ \text{(definition)}` },
     labels: ["def_check_D_mu"],
+    lean: ["Ising2D.checkDmatOfCheckIndex"],
     statement: [
       paragraph([
         "Let ",
