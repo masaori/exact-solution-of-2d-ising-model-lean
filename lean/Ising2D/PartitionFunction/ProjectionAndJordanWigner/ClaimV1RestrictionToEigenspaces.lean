@@ -66,16 +66,29 @@ theorem V1_restriction_epsilon_commute_YZ (a b : Fin M) :
 /-- 人手本文 Step 2: `ε` は各 `Y_mZ_{m+1}`、`εW` と可換なので、`G` の括弧の中の `Σ Y_mZ_{m+1} − εW`
 （Lean の `H1JordanWigner`）とも可換。 -/
 theorem V1_restriction_epsilon_commute_H1JordanWigner : Commute (epsilon M) (H1JordanWigner M) := by
-  rw [H1JordanWigner]
-  refine Commute.sum_right _ _ _ fun m _ => ?_
-  -- `ε(Y_aZ_b) = (Y_aZ_b)ε`（Step 1 を 2 回）
-  have hYZ : Commute (epsilon M) (Y m * Z (nextSite m)) :=
-    V1_restriction_epsilon_commute_YZ m (nextSite m)
-  split_ifs
-  · -- `ε(εW) = ε(Wε) = (εW)ε`
-    rw [mul_assoc]
-    exact ((Commute.refl (epsilon M)).mul_right hYZ).neg_right
-  · exact hYZ
+  cases M with
+  | zero => simp [H1JordanWigner]
+  | succ r =>
+    rw [H1JordanWigner]
+    exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) _ fun m => by
+      -- `ε(Y_aZ_b) = (Y_aZ_b)ε`（Step 1 を 2 回）
+      have hYZ : Commute (epsilon (r + 1)) (Y m * Z (nextSite m)) :=
+        V1_restriction_epsilon_commute_YZ m (nextSite m)
+      split_ifs
+      · -- `ε(εW) = ε(Wε) = (εW)ε`
+        rw [mat_mult_associative_tensorPow (epsilon (r + 1)) (Y m) (Z (nextSite m))]
+        calc
+          epsilon (r + 1) * (-(epsilon (r + 1) * (Y m * Z (nextSite m))))
+              = -(epsilon (r + 1) * (epsilon (r + 1) * (Y m * Z (nextSite m)))) :=
+                mul_neg_matrix_tensorPow _ _
+          _ = -(epsilon (r + 1) * ((Y m * Z (nextSite m)) * epsilon (r + 1))) := by
+                rw [hYZ.eq]
+          _ = -((epsilon (r + 1) * (Y m * Z (nextSite m))) * epsilon (r + 1)) := by
+                exact congrArg Neg.neg
+                  (mat_mult_associative_tensorPow _ _ _).symm
+          _ = (-(epsilon (r + 1) * (Y m * Z (nextSite m)))) * epsilon (r + 1) :=
+                (neg_mul_matrix_tensorPow _ _).symm
+      · exact hYZ.eq
 
 /-! ### `end` の性質の読み出し（`end_is_algebra_isomorphism`） -/
 
@@ -133,7 +146,8 @@ theorem V1JordanWigner_generator_mulVec_mem_sector {K1 η : ℂ} (_hM : 2 ≤ M)
       = η • endMap ((Complex.I * K1) • H1JordanWigner M) f :=
   -- Step 2 の `εG = Gε`（`ε` と可換な元のスカラー倍）
   mulVec_mem_sector_of_commute_epsilon
-    (V1_restriction_epsilon_commute_H1JordanWigner.smul_right (Complex.I * K1)) hf
+    (mul_smul_comm_of_commute_tensorPow (Complex.I * K1) _ _
+      V1_restriction_epsilon_commute_H1JordanWigner.eq) hf
 
 /-- 人手本文 Step 3 の `G^{(+)}`（境界符号を一般の `ηsign` にした形）: 境界符号を固定した生成子も
 `η`-固有空間を保つ。 -/
@@ -143,10 +157,15 @@ theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
       = η • endMap ((Complex.I * K1) • H1 M ηsign) f := by
   -- Step 2: `ε` は `G^{(+)}` の括弧の中（境界符号を一般の `ηsign` にした `Σ lastSign ηsign m • Y_mZ_{m+1}`）とも可換
   have hH1 : Commute (epsilon M) (H1 M ηsign) := by
-    rw [H1]
-    refine Commute.sum_right _ _ _ fun m _ => ?_
-    exact (V1_restriction_epsilon_commute_YZ m (nextSite m)).smul_right _
-  exact mulVec_mem_sector_of_commute_epsilon (hH1.smul_right (Complex.I * K1)) hf
+    cases M with
+    | zero => simp [H1]
+    | succ r =>
+      rw [H1]
+      exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) _ fun m =>
+        mul_smul_comm_of_commute_tensorPow _ _ _
+          (V1_restriction_epsilon_commute_YZ m (nextSite m)).eq
+  exact mulVec_mem_sector_of_commute_epsilon
+    (mul_smul_comm_of_commute_tensorPow (Complex.I * K1) _ _ hH1.eq) hf
 
 /-- 人手本文 Step 3 の主張そのもの: `\hat{W}`, `\hat{G}`, `\hat{G}^{(+)}`（境界符号を一般の `ηsign` にした形）の三つが
 そろって `η`-固有空間を保つ。`W` の段は `W` の各項 `Y_mZ_{m+1}` について述べる（境界項 `W = Y_{M}Z_1` はその `m = M` の場合）。
