@@ -15,6 +15,7 @@ function runCase(name: string, input: {
   declarations: string;
   external: string;
   typeFlow?: string;
+  generic?: string;
   lean?: string[];
 }, expectedExit: number, expectedText: string,
 expectedLines?: { bypass?: number; unresolved?: number }): void {
@@ -28,14 +29,16 @@ expectedLines?: { bypass?: number; unresolved?: number }): void {
   const declarations = join(directory, "lean.tsv");
   const external = join(directory, "external.tsv");
   const typeFlow = join(directory, "type-flow.tsv");
+  const generic = join(directory, "generic.tsv");
   writeFileSync(pairs, input.pairs);
   writeFileSync(noEquivalent, input.noEquivalent ?? "");
   writeFileSync(declarations, input.declarations);
   writeFileSync(external, input.external);
   writeFileSync(typeFlow, input.typeFlow ?? "");
+  writeFileSync(generic, input.generic ?? "");
 
   const result = spawnSync(process.execPath,
-    [checker, pairs, noEquivalent, declarations, external, content, typeFlow],
+    [checker, pairs, noEquivalent, declarations, external, content, typeFlow, generic],
     { encoding: "utf8" });
   assert.equal(result.status, expectedExit, `${name}: ${result.stderr}\n${result.stdout}`);
   assert.match(result.stderr + result.stdout, new RegExp(expectedText), name);
@@ -49,6 +52,25 @@ expectedLines?: { bypass?: number; unresolved?: number }): void {
 
 try {
   const declaration = "DECL\tIsing2D.example\tIsing2D.Test\ttheorem\t1\t\n";
+  const genericProjectionDeclarations = declaration +
+    "DECL\tIsing2D.genericHelper\tIsing2D.Test\ttheorem\t0\t\n" +
+    "USES\tIsing2D.example\tIsing2D.genericHelper\n";
+  const genericProjection =
+    "GENERIC\tIsing2D.genericHelper\tmat_mult_associative\tSemigroup.mul_assoc\tMatrixComplex\n";
+  for (const [name, flow, exit, message] of [
+    ["generic-projection-complex-matrix", "MatrixComplex", 1, "BYPASS\\tmat_mult_associative"],
+    ["generic-projection-real", "MatrixReal", 0, "OK: 本文の証明付き主張"],
+    ["generic-projection-unknown", "UNKNOWN", 1, "UNRESOLVED\\tSemigroup\\.mul_assoc"],
+  ] as const) {
+    runCase(name, {
+      labels: ["mat_mult_associative"],
+      pairs: "mat_mult_associative\tMatrix.mul_assoc\t4:Complex\n",
+      declarations: genericProjectionDeclarations,
+      external: "",
+      typeFlow: `FLOW\tIsing2D.example\tIsing2D.genericHelper\t${flow}\n`,
+      generic: genericProjection,
+    }, exit, message);
+  }
   const sqrtPairs = readFileSync(table, "utf8").split("\n").filter((line) =>
     line.endsWith("\tReal.sqrt_pos\t-") && !line.startsWith("#"));
   assert.deepEqual(sqrtPairs, ["sqrt_of_positive_real_is_positive\tReal.sqrt_pos\t-"]);

@@ -1,9 +1,9 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const [pairsPath, noEquivalentPath, declarationsPath, usesPath, contentDir, typeFlowPath] = process.argv.slice(2);
-if (!pairsPath || !noEquivalentPath || !declarationsPath || !usesPath || !contentDir || !typeFlowPath) {
-  console.error("使い方: node check.ts <主張と補題の表> <対応なしの査定> <lean.tsv> <external.tsv> <本文ディレクトリ> <type-flow.tsv>");
+const [pairsPath, noEquivalentPath, declarationsPath, usesPath, contentDir, typeFlowPath, genericPath] = process.argv.slice(2);
+if (!pairsPath || !noEquivalentPath || !declarationsPath || !usesPath || !contentDir || !typeFlowPath || !genericPath) {
+  console.error("使い方: node check.ts <主張と補題の表> <対応なしの査定> <lean.tsv> <external.tsv> <本文ディレクトリ> <type-flow.tsv> <generic.tsv>");
   process.exit(2);
 }
 
@@ -344,6 +344,24 @@ for (const line of unresolved) {
           !pathToConcreteSpecialization(source, "Complex")))) continue;
   resolvedIndexUses.add(line);
 }
+const genericUnresolved = new Set<string>();
+for (const line of readFileSync(genericPath, "utf8").split("\n")) {
+  if (!line) continue;
+  const cols = line.split("\t");
+  if (cols.length !== 5 || cols[0] !== "GENERIC" || !decls.has(cols[1]) ||
+      !assessed.has(cols[2]) || !cols[3] || !["Complex", "MatrixComplex"].includes(cols[4])) {
+    throw new Error(`多相のクラス射影の書き出しが不正: ${line}`);
+  }
+  const [, direct, label, projection, desired] = cols;
+  const path = pathToConcreteSpecialization(direct, desired as "Complex" | "MatrixComplex");
+  if (path) {
+    bypassDirect.add(`${direct}\t${projection}\t${desired}`);
+    violations.add(`${label}\t${projection}\t${direct}\t${desired}\t${path.join(" → ")}`);
+  } else {
+    const unknown = textConcrete.has(direct) ? [direct] : uncertainTypedPathToConcrete(direct);
+    if (unknown) genericUnresolved.add(`${projection}\t${direct}\t${unknown.join(" → ")}`);
+  }
+}
 for (const line of [...violations].sort()) console.error(`BYPASS\t${line}`);
 const reachableUnresolved = new Map<string, Set<string>>();
 const bareDecls = new Set<string>();
@@ -371,6 +389,7 @@ for (const line of unresolved) {
 for (const [key, reasons] of [...reachableUnresolved].sort(([a], [b]) => a.localeCompare(b))) {
   console.error(`UNRESOLVED\t${key}\t${[...reasons].sort().join(",")}`);
 }
-console.error(`査定済み ${assessed.size} 件、未査定 ${unassessed.length} 件、迂回 ${violations.size} 組（直接使用 ${bypassDirect.size} 件）、型未判定 ${reachableUnresolved.size} 件（直接使用 ${reachableUnresolved.size} 件）、裸の多相補題 ${bareDecls.size} 宣言（具体版から到達 ${reachableBareDecls.size} 宣言）`);
-if (unassessed.length || violations.size || reachableUnresolved.size) process.exit(1);
+for (const line of [...genericUnresolved].sort()) console.error(`UNRESOLVED\t${line}\t多相のクラス射影`);
+console.error(`査定済み ${assessed.size} 件、未査定 ${unassessed.length} 件、迂回 ${violations.size} 組（直接使用 ${bypassDirect.size} 件）、型未判定 ${reachableUnresolved.size + genericUnresolved.size} 件（直接使用 ${reachableUnresolved.size + genericUnresolved.size} 件）、裸の多相補題 ${bareDecls.size} 宣言（具体版から到達 ${reachableBareDecls.size} 宣言）`);
+if (unassessed.length || violations.size || reachableUnresolved.size || genericUnresolved.size) process.exit(1);
 console.log("OK: 本文の証明付き主張を全て査定し、具体版から mathlib への迂回が無い");
