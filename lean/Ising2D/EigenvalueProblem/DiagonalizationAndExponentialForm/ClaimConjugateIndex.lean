@@ -20,13 +20,13 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfITwoPiIntegerIsOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -172,7 +172,7 @@ theorem conj_index_int_neg_real_chain (k : ℤ) :
 /-- **(2)**: `e^{-ij θ~_{M+1-μ}} = e^{ij θ~_μ}`（`j ∈ ℤ`）。
 
 人手の整数 `j` は Lean の `k` である。右辺の `e^{ij θ~_μ}` は `e^{-i(-j) θ~_μ} = checkPhase M (-j) μ` である。
-本体の `calc` の 2 段目から 17 段目が人手の主張の左辺から始まる鎖の 16 行に 1 段ずつ対応する。
+本体の `calc` は人手の主張の左辺から始まる鎖を順にたどる。
 1 段目と最後の段は、`checkPhase` を人手の `exp(-i(j_ℝ θ~)_ℂ)` の形で読む書き換えで、人手の行ではない
 （`checkPhase_eq_exp` は `-(i · k_ℂ · θ~_ℂ)` の形で、人手の `(-i)(j_ℝ θ~)_ℂ` に `real_inclusion_mul` で直す）。
 
@@ -180,12 +180,10 @@ theorem conj_index_int_neg_real_chain (k : ℤ) :
   2 項の場合の具体版 `real_inclusion_add`（人手 `real_inclusion_preserves_sum`）を右辺から左辺へ当てる。
 - 人手の `(-i)(2πj_ℝ)_ℂ` を `-(i(2πj_ℝ)_ℂ)` へ読み替える行（`negative_i_times_complex_is_negation_of_i_times`）は具体版
   `neg_I_mul_eq_neg_of_I_mul`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimEulerFormulaCosSin.lean`）、
-  続く負の角の Euler の公式 `exp_of_negative_i_real_as_cos_minus_i_sin` の行は具体版 `exp_neg_I_mul_real_eq_cos_sub_I_mul_sin`
-  （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimExpOfNegativeIRealAsCosMinusISin.lean`）を当てる。
-- `cos(2πn_ℝ) = 1_ℝ` は実数の `Real.cos_int_mul_two_pi` である。`sin(2πn_ℝ) = 0_ℝ` は `2πj_ℝ = (2j)_ℝ π` と読み、
-  `sin(nπ) = 0`（`Real.sin_int_mul_pi`）を `2j` に当てる。
+  続く角の負号は `I_mul_real_neg_eq_neg_I_mul` と `real_times_negation_is_negation_of_product` で読み替える。
+- 整数 `0-j` の実数への像を準備の鎖で読み、`exp_of_i_two_pi_integer_is_one` を当てる。
 - 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
-- `(1_ℝ)_ℂ = (1_ℝ, 0_ℝ) = 1_ℂ`・`(0_ℝ)_ℂ = (0_ℝ, 0_ℝ) = 0_ℂ` は `inclusion_rr_to_cc` の `(r, 0)` そのもの（`rfl`）。 -/
+- 指数の積から単位元を消す段は `complex_numbers_form_a_field_one_mul` を使う。 -/
 theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
     checkPhase M k ((M : ℤ) + 1 - μ) = checkPhase M (-k) μ := by
   calc checkPhase M k ((M : ℤ) + 1 - μ)
@@ -230,37 +228,21 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
     _ = Complex.exp (-(Complex.I * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ)))
           * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
         rw [neg_I_mul_eq_neg_of_I_mul]
-      -- (∵ exp_of_negative_i_real_as_cos_minus_i_sin を θ = 2πj_ℝ で)
-    _ = (((Real.cos (2 * Real.pi * (k : ℝ)) : ℝ) : ℂ)
-            - Complex.I * ((Real.sin (2 * Real.pi * (k : ℝ)) : ℝ) : ℂ))
+      -- (∵ i_times_negated_real_is_negation_of_i_times を右辺から左辺へ)
+    _ = Complex.exp (Complex.I * ((-(2 * Real.pi * (k : ℝ)) : ℝ) : ℂ))
           * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [exp_neg_I_mul_real_eq_cos_sub_I_mul_sin]
-      -- (∵ j ∈ ℤ と全実数上の cos(2πn_ℝ) = 1_ℝ)
-    _ = (((1 : ℝ) : ℂ) - Complex.I * ((Real.sin (2 * Real.pi * (k : ℝ)) : ℝ) : ℂ))
+        rw [I_mul_real_neg_eq_neg_I_mul]
+      -- (∵ real_times_negation_is_negation_of_product を右辺から左辺へ)
+    _ = Complex.exp (Complex.I * (((2 * Real.pi * (-(k : ℝ))) : ℝ) : ℂ))
           * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [mul_comm (2 * Real.pi) (k : ℝ), Real.cos_int_mul_two_pi]
-      -- (∵ j ∈ ℤ と全実数上の sin(2πn_ℝ) = 0_ℝ)
-    _ = (((1 : ℝ) : ℂ) - Complex.I * ((0 : ℝ) : ℂ))
+        rw [real_times_negation_is_negation_of_product]
+      -- (∵ 準備の整数の像の鎖)
+    _ = Complex.exp (Complex.I * (((2 * Real.pi * (((0 : ℤ) - k : ℤ) : ℝ)) : ℝ) : ℂ))
           * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [show 2 * Real.pi * (k : ℝ) = ((2 * k : ℤ) : ℝ) * Real.pi by push_cast; ring,
-          Real.sin_int_mul_pi]
-      -- (∵ (1_ℝ)_ℂ = (1_ℝ, 0_ℝ) = 1_ℂ、(0_ℝ)_ℂ = (0_ℝ, 0_ℝ) = 0_ℂ。inclusion_rr_to_cc)
-    _ = (1 - Complex.I * 0) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := rfl
-      -- (∵ complex_times_zero_is_zero)
-    _ = (1 - 0) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [complex_times_zero_is_zero]
-      -- (∵ def_complex_difference)
-    _ = (1 + (-0)) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [sub_eq_add_neg]
-      -- (∵ multiply_by_minus_one)
-    _ = (1 + (-1) * 0) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [neg_one_mul]
-      -- (∵ complex_times_zero_is_zero)
-    _ = (1 + 0) * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [complex_times_zero_is_zero]
-      -- (∵ 0_ℂ は和の単位元)
+        rw [conj_index_int_neg_real_chain]
+      -- (∵ exp_of_i_two_pi_integer_is_one)
     _ = 1 * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-        rw [complex_numbers_form_a_field_add_zero]
+        rw [exp_of_i_two_pi_integer_is_one]
       -- (∵ 1_ℂ は積の単位元)
     _ = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := complex_numbers_form_a_field_one_mul _
       -- （読み）checkPhase は e^{-i(-k) θ~_μ} そのもの
