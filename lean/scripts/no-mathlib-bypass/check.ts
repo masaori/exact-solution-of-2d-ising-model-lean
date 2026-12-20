@@ -107,6 +107,7 @@ const rootTypes = new Map<string, Set<string>>([
   ["Ising2D.matrix_completeness_scalar", new Set<string>()],
   ["Ising2D.absolute_value_of_real_or_complex_basic_properties", new Set<string>()],
   ["Ising2D.matrix_completeness_abs_im_le_norm", new Set<string>()],
+  ["Ising2D.matrix_completeness_abs_re_le_norm", new Set<string>()],
   ["Ising2D.matrix_completeness_series", new Set<string>()],
 ]);
 for (const line of readFileSync(typeFlowPath, "utf8").split("\n")) {
