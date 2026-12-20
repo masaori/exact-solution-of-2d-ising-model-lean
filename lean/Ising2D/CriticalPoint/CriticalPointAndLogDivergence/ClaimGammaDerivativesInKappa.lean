@@ -143,11 +143,10 @@ theorem sinh_gammaK (θ κ : ℝ) : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Qf
           rw [(real_sqrt_nonneg_and_sq _ h1S).2]
     _ = 2 * Real.sqrt (Qfun θ κ) := rfl
 
-/-- 人手証明 (2) の `r > 0`・`t ≥ 1`・`sinh γ = 2rt > 0` と、(1) の
-`sinh γ = 2√(S(1+S))` を合わせた正値性。 -/
-theorem sqrt_Qfun_pos {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
-    0 < Real.sqrt (Qfun θ κ) := by
-  have hS : 0 < Sfun θ κ := Sfun_pos_of_ne_zero θ hκ
+/-- 本文 (2) の `S > 0` から `r² = S`・`r ≥ 0` により `r > 0`、
+`t² = 1+S`・`t ≥ 0` により `t ≥ 1`、ゆえに `sinh γ = 2rt > 0`。 -/
+private theorem sinh_gammaK_pos_of_Sfun_pos (θ κ : ℝ)
+    (hS : 0 < Sfun θ κ) : 0 < Real.sinh (gammaK θ κ) := by
   have hr0 : 0 ≤ Real.sqrt (Sfun θ κ) :=
     (real_sqrt_nonneg_and_sq _ hS.le).1
   have hr2 : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ :=
@@ -165,10 +164,15 @@ theorem sqrt_Qfun_pos {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
     by_contra h
     have htlt : Real.sqrt (1 + Sfun θ κ) < 1 := lt_of_not_ge h
     nlinarith
-  have hsinh : 0 < Real.sinh (gammaK θ κ) := by
-    rw [sinh_eq_two_sinh_half_mul_cosh_half (gammaK θ κ),
-      sinh_half_gammaK, cosh_half_gammaK]
-    exact mul_pos (mul_pos two_pos hr) (lt_of_lt_of_le zero_lt_one ht)
+  rw [sinh_eq_two_sinh_half_mul_cosh_half (gammaK θ κ),
+    sinh_half_gammaK, cosh_half_gammaK]
+  exact mul_pos (mul_pos two_pos hr) (lt_of_lt_of_le zero_lt_one ht)
+
+/-- 人手証明 (2) の `r > 0`・`t ≥ 1`・`sinh γ = 2rt > 0` と、(1) の
+`sinh γ = 2√(S(1+S))` を合わせた正値性。 -/
+theorem sqrt_Qfun_pos {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
+    0 < Real.sqrt (Qfun θ κ) := by
+  have hsinh := sinh_gammaK_pos_of_Sfun_pos θ κ (Sfun_pos_of_ne_zero θ hκ)
   rw [sinh_gammaK] at hsinh
   nlinarith
 
@@ -178,8 +182,8 @@ theorem cosh_gammaK (θ κ : ℝ) : Real.cosh (gammaK θ κ) = 1 + 2 * Sfun θ �
 
 /-! ## 原文 (2): 導関数
 
-`κ ≠ 0` での `sinh γ > 0` は、宣言を立てずに使う箇所ごとに本文 (2) の鎖
-`S > 0 ⇒ r > 0`、`t > 0`、`sinh γ = 2rt > 0` で示す。 -/
+`κ ≠ 0` での `sinh γ > 0` は、本文 (2) の鎖
+`S > 0 ⇒ r > 0`、`t ≥ 1`、`sinh γ = 2rt > 0` で示す。 -/
 
 /-- `κ ↦ S(θ,κ)` の導関数は `sinh κ / 2`。 -/
 theorem hasDerivAt_Sfun (θ κ : ℝ) :
@@ -202,7 +206,8 @@ theorem hasDerivAt_Sfun (θ κ : ℝ) :
 theorem hasDerivAt_gammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
     HasDerivAt (fun x => gammaK θ x) (dgammaK θ κ) κ := by
   have hS0 : 0 < Sfun θ κ := Sfun_pos_of_ne_zero θ hκ
-  have hsS : 0 < Real.sqrt (Sfun θ κ) := Real.sqrt_pos.2 hS0
+  have hsinh : 0 < Real.sinh (gammaK θ κ) :=
+    sinh_gammaK_pos_of_Sfun_pos θ κ hS0
   have hroot : HasDerivAt (fun x => Real.sqrt (Sfun θ x))
       (Real.sinh κ / 2 / (2 * Real.sqrt (Sfun θ κ))) κ :=
     (hasDerivAt_Sfun θ κ).sqrt (ne_of_gt hS0)
@@ -212,14 +217,21 @@ theorem hasDerivAt_gammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
   have hsq : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2
   have hs1 : Real.sqrt (Real.sqrt (Sfun θ κ) ^ 2 + 1) = Real.sqrt (1 + Sfun θ κ) := by
     rw [hsq, add_comm]
-  have h1S : 0 < Real.sqrt (1 + Sfun θ κ) := Real.sqrt_pos.2 (by linarith)
   have h2rt : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) := by
     -- 人手証明 (1) の証明の `sinh γ = 2rt`（`r := √S`、`t := √(1+S)`）
     rw [sinh_eq_two_sinh_half_mul_cosh_half (gammaK θ κ), sinh_half_gammaK, cosh_half_gammaK]
+  have hrne : Real.sqrt (Sfun θ κ) ≠ 0 := by
+    intro hr0
+    have hs0 : Real.sinh (gammaK θ κ) = 0 := by rw [h2rt, hr0]; ring
+    exact (ne_of_gt hsinh) hs0
+  have htne : Real.sqrt (1 + Sfun θ κ) ≠ 0 := by
+    intro ht0
+    have hs0 : Real.sinh (gammaK θ κ) = 0 := by rw [h2rt, ht0]; ring
+    exact (ne_of_gt hsinh) hs0
   have hval : 2 * (1 / Real.sqrt (Real.sqrt (Sfun θ κ) ^ 2 + 1)
       * (Real.sinh κ / 2 / (2 * Real.sqrt (Sfun θ κ)))) = dgammaK θ κ := by
     simp only [hs1, dgammaK, h2rt]
-    field_simp
+    field_simp [hrne, htne]
   rw [hval] at h
   simpa [gammaK] using h
 
@@ -227,7 +239,7 @@ theorem hasDerivAt_gammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
 `sinh κ / sinh γ` に商の微分の公式を当て、`sinh γ` の微分に合成の微分の公式を当てる）。 -/
 theorem hasDerivAt_dgammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
     HasDerivAt (fun x => dgammaK θ x) (d2gammaK θ κ) κ := by
-  have hpos := (show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_ne_zero θ hκ))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ])))
+  have hpos := sinh_gammaK_pos_of_Sfun_pos θ κ (Sfun_pos_of_ne_zero θ hκ)
   have hden : HasDerivAt (fun x => Real.sinh (gammaK θ x))
       (Real.cosh (gammaK θ κ) * dgammaK θ κ) κ :=
     -- 微分の公式の合成と `sinh_derivative`: `(sinh γ)' = sinh'(γ)·∂γ/∂κ = cosh γ·∂γ/∂κ`
@@ -246,7 +258,7 @@ theorem hasDerivAt_dgammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
 
 /-- **人手証明 `gamma_derivatives_in_kappa` (3)**: `|∂γ/∂κ| ≤ 1`（`κ ≠ 0`）。 -/
 theorem abs_dgammaK_le_one {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : |dgammaK θ κ| ≤ 1 := by
-  have hpos := (show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_ne_zero θ hκ))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ])))
+  have hpos := sinh_gammaK_pos_of_Sfun_pos θ κ (Sfun_pos_of_ne_zero θ hκ)
   -- 人手証明 (3) の `sinh²γ - sinh²κ = 4 sin²(θ/2)(1 + S + sinh²(κ/2)) ≥ 0`
   have hle : Real.sinh κ ^ 2 ≤ Real.sinh (gammaK θ κ) ^ 2 := by
     have hsq : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2
@@ -320,7 +332,8 @@ theorem continuousOn_dgammaK {κ₁ κ₂ : ℝ} (h₁ : 0 < κ₁) :
   · exact (Real.continuous_sinh.comp continuous_snd).continuousOn
   · exact (Real.continuous_sinh.comp continuous_gammaK).continuousOn
   · rintro ⟨θ, κ⟩ hp
-    exact ne_of_gt ((show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_mem_rect θ h₁ hp.2.1))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ]))))
+    exact ne_of_gt (sinh_gammaK_pos_of_Sfun_pos θ κ
+      (Sfun_pos_of_mem_rect θ h₁ hp.2.1))
 
 /-- **人手証明 `gamma_derivatives_in_kappa` (4)**（`∂²γ/∂κ²` の連続性）: `0 < κ₁` のとき長方形 `[0,2π]×[κ₁,κ₂]` 上で
 `∂²γ/∂κ²` は連続（分母 `sinh γ > 0` の連続関数の四則。`sinh γ > 0` は `continuousOn_dgammaK` と同じ段）。 -/
@@ -333,13 +346,15 @@ theorem continuousOn_d2gammaK {κ₁ κ₂ : ℝ} (h₁ : 0 < κ₁) :
     · exact (continuous_cosh_from_derivative.comp continuous_snd).continuousOn
     · exact (Real.continuous_sinh.comp continuous_gammaK).continuousOn
     · rintro ⟨θ, κ⟩ hp
-      exact ne_of_gt ((show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_mem_rect θ h₁ hp.2.1))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ]))))
+      exact ne_of_gt (sinh_gammaK_pos_of_Sfun_pos θ κ
+        (Sfun_pos_of_mem_rect θ h₁ hp.2.1))
   · apply ContinuousOn.div
     · exact (((Real.continuous_sinh.comp continuous_snd).pow 2).mul
         (continuous_cosh_from_derivative.comp continuous_gammaK)).continuousOn
     · exact ((Real.continuous_sinh.comp continuous_gammaK).pow 3).continuousOn
     · rintro ⟨θ, κ⟩ hp
-      have := (show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_mem_rect θ h₁ hp.2.1))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ])))
+      have := sinh_gammaK_pos_of_Sfun_pos θ κ
+        (Sfun_pos_of_mem_rect θ h₁ hp.2.1)
       simp only
       positivity
 
@@ -365,15 +380,14 @@ theorem continuous_dgammaK_fixed {κ : ℝ} (hκ : κ ≠ 0) :
     Continuous fun θ : ℝ => dgammaK θ κ := by
   unfold dgammaK
   exact continuous_const.div (Real.continuous_sinh.comp (continuous_gammaK_fixed κ))
-    (fun θ => ne_of_gt ((show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_ne_zero θ hκ))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ])))))
+    (fun θ => ne_of_gt (sinh_gammaK_pos_of_Sfun_pos θ κ
+      (Sfun_pos_of_ne_zero θ hκ)))
 
 /-- `κ ≠ 0` を固定したときの `θ ↦ ∂²γ/∂κ²` の連続性（`continuous_dgammaK_fixed` と同じく Lean だけの段）。 -/
 theorem continuous_d2gammaK_fixed {κ : ℝ} (hκ : κ ≠ 0) :
     Continuous fun θ : ℝ => d2gammaK θ κ := by
-  have hpos : ∀ θ : ℝ, 0 < Real.sinh (gammaK θ κ) := fun θ => by
-    rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]
-    exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_ne_zero θ hκ)))
-      (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ]))
+  have hpos : ∀ θ : ℝ, 0 < Real.sinh (gammaK θ κ) :=
+    fun θ => sinh_gammaK_pos_of_Sfun_pos θ κ (Sfun_pos_of_ne_zero θ hκ)
   unfold d2gammaK
   exact (continuous_const.div (Real.continuous_sinh.comp (continuous_gammaK_fixed κ))
       (fun θ => ne_of_gt (hpos θ))).sub

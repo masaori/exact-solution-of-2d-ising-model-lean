@@ -94,7 +94,7 @@ theorem hatPmat_inv_mul_hatPmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
     rw [hatPmat_of_nonzero P.const M hM hnonzero]
     have hgamma := gamma2_thetaInteger_ne_zero P M hM μ hnonzero
     have hM_int : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
-    have hdiag := diagonalization_P_D_general_theta P hM_int
+    have hdiag := diagonalization_P_D_general_theta_in_existing_coordinates P hM_int
       (thetaInteger M μ) hgamma
     have hdet : (aGeneralPmat P.const (M : ℤ) (thetaInteger M μ)).det ≠ 0 := by
       exact hdiag.2.1

@@ -31,7 +31,7 @@ theorem hatPmat_mul_inv (P : IsingParam) (hM : 2 ≤ M) (i : HatIdx M) :
       exact ⟨hi.1, by have := hi.2; omega⟩
     rw [hatPmat_of_nonzero P.const M hM hnonzero]
     have hgamma := gamma2_thetaInteger_ne_zero P M hM i.1 hnonzero
-    have hdiag := diagonalization_P_D_general_theta P
+    have hdiag := diagonalization_P_D_general_theta_in_existing_coordinates P
       (show (2 : ℤ) ≤ (M : ℤ) by exact_mod_cast hM) (thetaInteger M i.1) hgamma
     let B := aGeneralPmat P.const (M : ℤ) (thetaInteger M i.1)
     have hdet : B.det ≠ 0 := hdiag.2.1

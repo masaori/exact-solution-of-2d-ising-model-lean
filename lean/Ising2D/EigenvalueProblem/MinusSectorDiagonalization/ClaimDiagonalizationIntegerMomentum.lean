@@ -71,7 +71,7 @@ theorem diagonalization_of_A_integer_momentum
       rw [hdiag, inv_one]
       rw [mul_identity_matrix, mul_identity_matrix]
   · have hMint : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
-    have hdiag := diagonalization_P_D_general_theta P hMint
+    have hdiag := diagonalization_P_D_general_theta_in_existing_coordinates P hMint
       (thetaInteger M μ) hγ
     have hexp := lambda_eq_exp_gamma_general_theta P (thetaInteger M μ) hγ
     constructor

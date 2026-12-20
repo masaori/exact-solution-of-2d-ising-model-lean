@@ -76,7 +76,8 @@ theorem hatPmat_diagonalizes_of_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
   have hMZ : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
   refine ⟨hγ, ?_⟩
   rw [hatPmat_of_nonzero P.const M hM hμ]
-  exact (diagonalization_P_D_general_theta P hMZ (thetaInteger M μ) hγ).2.2
+  exact (diagonalization_P_D_general_theta_in_existing_coordinates P hMZ
+    (thetaInteger M μ) hγ).2.2
                                                       -- (∵ diagonalization_P_D_general_theta (θ → θ_μ))
 
 /-- 本文 `def_hat_P` の「この定義は意味をもつ」の零モードの側: `P_0` には仮定が無く、
@@ -101,8 +102,8 @@ theorem hatFermi_r_pos (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}
 /-- 本文 `def_hat_fermi` の「この定義は意味をもつ」: 分母 `2√M_col = 2_ℂ (√M_col)_ℂ ∈ ℂ^×`。 -/
 theorem hatFermi_two_sqrt_ne_zero {M : ℕ} (hM : 2 ≤ M) :
     (2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ) ≠ 0 := by
-  have hpos : (0 : ℝ) < (M : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : 0 < 2) hM)
-  exact mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.2 hpos).ne')
+  have hMZ : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
+  simpa [sqrtMInt] using (aGeneralU_ne_zero hMZ)
 
 /-- 本文 `def_hat_fermi` の「この定義は意味をもつ」: `μ ∈ 𝓜̂°` で分母 `2√M_col b ∈ ℂ^×`（`b = γ_2(-θ_μ)`）。 -/
 theorem hatFermi_two_sqrt_mul_b_ne_zero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}

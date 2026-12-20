@@ -6735,6 +6735,7 @@ A(\theta)(cv)
       ]),
     ],
     proof: [],
+    lean: ["Ising2D.pAGeneral", "Ising2D.pAGeneral_eq_aGeneralPmat"],
     conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_P_D_general_theta の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
   },
   {
@@ -6777,6 +6778,7 @@ A(\theta)(cv)
       ]),
     ],
     proof: [],
+    lean: ["Ising2D.dAGeneral", "Ising2D.dAGeneral_eq_aGeneralDmat"],
     conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_P_D_general_theta の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
   },
   {
@@ -6784,7 +6786,7 @@ A(\theta)(cv)
     kind: "claim",
     title: { tex: String.raw`A(\theta) \text{ の対角化 } (P_A(\theta),\, D_A(\theta))` },
     labels: ["diagonalization_P_D_general_theta"],
-    lean: ["Ising2D.diagonalization_P_D_general_theta"],
+    lean: ["Ising2D.diagonalization_P_D_general_theta", "Ising2D.diagonalization_P_D_general_theta_in_existing_coordinates"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

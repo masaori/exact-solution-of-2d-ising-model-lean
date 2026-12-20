@@ -143,8 +143,7 @@ theorem quad_le_rayleighSup_mul {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ}
   · have ha : 0 < vecNormSq x := vecNormSq_pos hx
     set a := vecNormSq x with hadef
     set c : ℝ := (Real.sqrt a)⁻¹ with hcdef
-    have hsq : Real.sqrt a ^ 2 = a := Real.sq_sqrt ha.le
-    have hsqrt_pos : 0 < Real.sqrt a := Real.sqrt_pos.mpr ha
+    have hsq : Real.sqrt a ^ 2 = a := (real_sqrt_nonneg_and_sq a ha.le).2
     have hc2 : c ^ 2 = a⁻¹ := by
       rw [hcdef, inv_pow, hsq]
     have hunitSq : vecNormSq (c • x) = 1 := by
