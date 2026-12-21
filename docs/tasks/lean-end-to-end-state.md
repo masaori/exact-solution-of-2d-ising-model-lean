@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-21: 負セクターの定数行列と値について、一対一台帳に残る食い違いが無いため、解消済みの行を次の一歩から除いた。
+
 2026-12-21: 熱力学極限の具体版で、複素行列の単位行列が基底ベクトルへ作用する段を本文に対応する具体定理へ接続した。零の実数有限和は、本文の順次加算と同じ帰納法で示した。論文と Lean 全体・八つの検査は通過し、四つの台帳は不変。
 
 2026-12-21: 部分空間の基底存在・次元・基底列行列の逆元を本文の前提と計算順へ揃え、熱力学極限の一次元射影像と負セクターの同時固有空間の利用側まで接続した。最大固有値の証明に使わなくなった二つの補助引用を台帳から除き、一対一の残りは114行。論文と Lean 全体・八つの検査、独立レビューを通過した。
@@ -1527,7 +1529,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの零モードの帰結を本文に合わせる | 進行中（10行を解消し、三角関数の引用1行が残る） | 三角関数と整数の実数包含の具体版（該当する2行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` の余弦の零角の値を本文の前提に合わせ、引用差11行を照合する |
 | 一対一 | 負セクターの零モードにおけるガンマ係数を本文に合わせる | 進行中（4行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` の整数運動量と零角の三角関数値を本文の鎖に合わせ、引用差5行を照合する |
 | 一対一 | 負セクターの一般角のガンマ係数を本文に合わせる | 進行中（23行を解消し、三角関数の引用1行が残る） | 三角関数の性質の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimRelationGamma2GeneralTheta.lean` の二つの主張と、下流の固有ベクトル・対角化・フェルミ演算子の射影を本文の現行結論に揃える |
-| 一対一 | 負セクターの定数行列と値の一対一 | 依存待ち（`S₁^{(-)}` の定義を接続済み。定数の値の非零積の引用一行が残る） | 実数の非零積の具体版を本文の証明へ接続する | `MinusSectorDiagonalization/ClaimConstantCOddSectorPreparations.lean` の残る引用を本文に合わせる |
 | 一対一 | 負セクターの一般角の行列式を本文に合わせる | 進行中（有限和の複素包含と積の逆元を本文の具体版へ接続し、一般角の行列式で Euler 公式を本文の無証明の前提から使用） | 使う三角関数の性質の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimDetAGeneralTheta.lean` と `ClaimDetAGeneralThetaPreparations.lean` の本文 `det_A_general_theta` との残る引用差 5 行を照合する |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 進行中（余弦の零角の値を本文の前提に合わせ、1 行が残る） | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 1 行 |
 
