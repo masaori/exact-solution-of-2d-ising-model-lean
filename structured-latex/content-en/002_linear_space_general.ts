@@ -7284,6 +7284,7 @@ I\neq K \text{ gives } i_k\neq k_k \text{ for some } k \text{, and that factor i
     kind: "definition",
     title: { text: "The family of Kronecker products made from four matrices of order 2" },
     labels: ["def_kronecker_family_of_four_matrices"],
+    lean: ["Ising2D.kroneckerFamilyOfFourMatrices"],
     statement: [
       paragraph([
         "Let ",
@@ -7330,7 +7331,10 @@ I\neq K \text{ gives } i_k\neq k_k \text{ for some } k \text{, and that factor i
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "The family of Kronecker products of a spanning family spans the whole space" },
     labels: ["kronecker_family_of_spanning_family_spans"],
-    lean: ["Ising2D.kronecker_family_of_spanning_family_spans"],
+    lean: [
+      "Ising2D.kronecker_family_of_spanning_family_spans",
+      "Ising2D.kronecker_family_of_spanning_family_spans_indexed_by_patterns",
+    ],
     statement: [
       paragraph([
         "Let ",

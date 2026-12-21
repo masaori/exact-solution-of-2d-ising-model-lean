@@ -773,13 +773,22 @@ theorem siteOp_pauliFamily_mem_adjoin (k : Fin M) (j : Fin 4) :
 theorem Z_Y_generate_algebra (M : ℕ) : ZYGenerated M = Set.univ := by
   apply Set.eq_univ_of_forall
   intro X
-  obtain ⟨d, hd⟩ := kronecker_family_of_spanning_family_spans pauliFamily pauliFamily_spans X
-                                                                        -- `Mat(2^M,ℂ) = span(𝓑^{⊠M})`
-  rw [hd]
   let A := ZYGenerated M
   have hA : ZYClosed M A := ZYGenerated_closed M
-  exact hA.toMatrixClosed.sum_mem Finset.univ _
-    (fun p _ => hA.closedSmul (d p)
-      (siteProd_mem A hA _ fun k => siteOp_pauliFamily_mem_adjoin k (p k)))
+  by_cases hM : 0 < M
+  · let π : Fin (4 ^ M) ≃ (Fin M → Fin 4) :=
+      (Fintype.equivFinOfCardEq (by simp : Fintype.card (Fin M → Fin 4) = 4 ^ M)).symm
+    obtain ⟨d, hd⟩ := kronecker_family_of_spanning_family_spans hM pauliFamily π pauliFamily_spans X
+    rw [hd]
+    change (∑ q, d q • siteProd M (fun k => pauliFamily ((π q) k))) ∈ A
+    exact hA.toMatrixClosed.sum_mem Finset.univ _
+      (fun q _ => hA.closedSmul (d q)
+        (siteProd_mem A hA _ fun k => siteOp_pauliFamily_mem_adjoin k ((π q) k)))
+  · obtain ⟨d, hd⟩ :=
+      kronecker_family_of_spanning_family_spans_indexed_by_patterns pauliFamily pauliFamily_spans X
+    rw [hd]
+    exact hA.toMatrixClosed.sum_mem Finset.univ _
+      (fun p _ => hA.closedSmul (d p)
+        (siteProd_mem A hA _ fun k => siteOp_pauliFamily_mem_adjoin k (p k)))
 
 end Ising2D

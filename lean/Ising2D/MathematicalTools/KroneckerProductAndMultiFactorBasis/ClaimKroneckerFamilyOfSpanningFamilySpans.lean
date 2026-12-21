@@ -5,20 +5,20 @@
 `structured-latex/content/002_linear_space_general.ts` の `kronecker_family_of_spanning_family_spans`
 
 人手の `b_1, …, b_4` は Lean の `b : Fin 4 → Mat(2, ℂ)`（添字は `0, …, 3`）、人手の `𝒫 = {1,2,3,4}^M` の元
-`π(q) = (a_1, …, a_M)` は Lean の `p : Fin M → Fin 4` である。人手は `def_finite_sum_of_matrices` の
-`1, …, N` の和に合わせるために `𝒫` を全単射 `π` で並べるが、Lean は `p` を添字とする有限和で書き、並べ替えは置かない。
+`π(q) = (a_1, …, a_M)` は Lean の `π : Fin (4 ^ M) ≃ (Fin M → Fin 4)` と `q : Fin (4 ^ M)` である。
+準備の帰納法は `p : Fin M → Fin 4` を添字に取り、結論で `π` により本文の `q` の有限和へ並べ替える。
 人手のサイト `k`（`1 ≤ k ≤ M`）は Lean の `k - 1`（0 始まり）である。
 
 ## 人手証明との対応
 
 | 人手 | Lean |
 | --- | --- |
-| `F_q := b_{π(q)_1} ⊠ ⋯ ⊠ b_{π(q)_M}` | `kroneckerFamily b p` |
+| `F_q := b_{π(q)_1} ⊠ ⋯ ⊠ b_{π(q)_M}` | `kroneckerFamilyOfFourMatrices hM b π q` |
 | `𝒮 := {Σ_q d_q F_q}` | `kroneckerFamilyCombinations b` |
 | Step 1（`𝒮` は ℂ-線型結合について閉じる。5 行の鎖） | `linComb_mem_kroneckerFamilyCombinations`（`calc` の 5 段） |
 | Step 2 の `kronecker_multilinear`（`j → s+1, r → 4, B_a → b_a`） | `siteProd_update_sum_smul`（`ClaimKroneckerMultilinear.lean` の具体版） |
 | Step 2（`C(s)` の帰納法。`s = 0` の 5 行の鎖と一段の 2 行の鎖） | `siteProd_mem_kroneckerFamilyCombinations` |
-| Step 3（`tensor_basis` (1) の展開、`C(M)`、Step 1 で結ぶ） | `kronecker_family_of_spanning_family_spans` |
+| Step 3（`tensor_basis` (1) の展開、`C(M)`、Step 1 で結ぶ） | `kronecker_family_of_spanning_family_spans_indexed_by_patterns` の後、`kronecker_family_of_spanning_family_spans` で `π` により再添字化 |
 
 Step 3 の `tensor_basis` (1) の展開 `X = Σ_t κ_t E_{I_t,J_t}` は、`tensor_basis` の具体版 `tensor_basis` の (1) の存在の側で引く。
 人手は全単射で `𝓘_M × 𝓘_M` の元を並べるが、Lean は組 `(I, J)` を添字とする和で書く。
@@ -77,6 +77,13 @@ private theorem sum_smul_one_tensorPow_fintype {ι : Type*} [Fintype ι]
 noncomputable def kroneckerFamily (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) (p : Fin M → Fin 4) :
     TensorPow M :=
   siteProd M (fun k => b (p k))
+
+/-- **人手 `def_kronecker_family_of_four_matrices`**: `M ≥ 1`、`π : {1,…,4^M} ≃ {1,2,3,4}^M` に対し
+`F_q = b_{π(q)_1} ⊠ ⋯ ⊠ b_{π(q)_M}`。Lean の添字 `Fin` は 0 始まりである。 -/
+noncomputable def kroneckerFamilyOfFourMatrices (_hM : 0 < M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4)) (q : Fin (4 ^ M)) : TensorPow M :=
+  siteProd M (fun k => b ((π q) k))
 
 /-- 人手の `𝒮 := {Σ_q d_q F_q : d_1, …, d_N ∈ ℂ}`。 -/
 def kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) : Set (TensorPow M) :=
@@ -156,12 +163,13 @@ theorem siteProd_mem_kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (
       have hne : (k : ℕ) ≠ s := fun h => hks (Fin.ext h)
       exact hx k (by omega)
 
-/-- **`<kronecker_family_of_spanning_family_spans>` の形式化**: `b_1, …, b_4` が `Mat(2, ℂ)` を張るならば、
+/-- `kronecker_family_of_spanning_family_spans` の添字列による準備: `b_1, …, b_4` が `Mat(2, ℂ)` を張るならば、
 任意の `X ∈ Mat(2^M, ℂ)` は `b_{a_1} ⊠ ⋯ ⊠ b_{a_M}` の ℂ-線型結合である。
 
 人手 Step 3: `tensor_basis` (1) の展開 `X = Σ_t κ_t E_{I_t,J_t}`、
 各 `E_{I,J}` が `C(M)`（条件は空）で `𝒮` に入ること、Step 1 で結ぶ。 -/
-theorem kronecker_family_of_spanning_family_spans (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+theorem kronecker_family_of_spanning_family_spans_indexed_by_patterns
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
     (hb : ∀ A : Matrix (Fin 2) (Fin 2) ℂ, ∃ c : Fin 4 → ℂ, A = ∑ a, c a • b a)
     (X : TensorPow M) :
     ∃ d : (Fin M → Fin 4) → ℂ, X = ∑ p, d p • siteProd M (fun k => b (p k)) := by
@@ -175,5 +183,24 @@ theorem kronecker_family_of_spanning_family_spans (b : Fin 4 → Matrix (Fin 2) 
                                                                           -- Step 1（`r → N, X_t → E_{I_t,J_t}`）
   rw [← hX] at h
   exact h
+
+/-- **`<kronecker_family_of_spanning_family_spans>` の形式化**: 本文と同じ `M ≥ 1`、
+`π : {1,…,4^M} ≃ {1,2,3,4}^M`、`F_q` を用いて全行列をその有限和で表す。 -/
+theorem kronecker_family_of_spanning_family_spans (hM : 0 < M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4))
+    (hb : ∀ A : Matrix (Fin 2) (Fin 2) ℂ, ∃ c : Fin 4 → ℂ, A = ∑ a, c a • b a)
+    (X : TensorPow M) :
+    ∃ d : Fin (4 ^ M) → ℂ,
+      X = ∑ q, d q • kroneckerFamilyOfFourMatrices hM b π q := by
+  obtain ⟨c, hc⟩ := kronecker_family_of_spanning_family_spans_indexed_by_patterns b hb X
+  refine ⟨fun q => c (π q), ?_⟩
+  calc
+    X = ∑ p, c p • kroneckerFamily b p := hc
+    _ = ∑ q, c (π q) • kroneckerFamily b (π q) := (Equiv.sum_comp π _).symm
+    _ = ∑ q, c (π q) • kroneckerFamilyOfFourMatrices hM b π q := by
+      apply Finset.sum_congr rfl
+      intro q _
+      rfl
 
 end Ising2D

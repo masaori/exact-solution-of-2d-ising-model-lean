@@ -51,7 +51,7 @@ theorem tensor_basis_kronecker_family_of_basis (b : Fin 4 → Matrix (Fin 2) (Fi
     (hind : ∀ c : Fin 4 → ℂ, ∑ a, c a • b a = 0 → ∀ a, c a = 0) :
     (∀ X : TensorPow M, ∃ d : (Fin M → Fin 4) → ℂ, X = ∑ p, d p • siteProd M (fun k => b (p k)))
       ∧ (∀ d : (Fin M → Fin 4) → ℂ, ∑ p, d p • siteProd M (fun k => b (p k)) = 0 → ∀ p, d p = 0) :=
-  ⟨fun X => kronecker_family_of_spanning_family_spans b hspan X,           -- `(F_q)` は張る
+  ⟨fun X => kronecker_family_of_spanning_family_spans_indexed_by_patterns b hspan X,
     fun d hd => kronecker_family_of_independent_family_is_independent b hind d hd⟩  -- `(F_q)` は線型独立
 
 end Ising2D

@@ -7121,6 +7121,7 @@ I\neq K \text{ ならば } i_k\neq k_k \text{ となる } k \text{ があって�
     kind: "definition",
     title: { text: "4 つの 2 次行列から作るクロネッカー積の族" },
     labels: ["def_kronecker_family_of_four_matrices"],
+    lean: ["Ising2D.kroneckerFamilyOfFourMatrices"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
@@ -7166,7 +7167,10 @@ I\neq K \text{ ならば } i_k\neq k_k \text{ となる } k \text{ があって�
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "張る族のクロネッカー積の族は全体を張る" },
     labels: ["kronecker_family_of_spanning_family_spans"],
-    lean: ["Ising2D.kronecker_family_of_spanning_family_spans"],
+    lean: [
+      "Ising2D.kronecker_family_of_spanning_family_spans",
+      "Ising2D.kronecker_family_of_spanning_family_spans_indexed_by_patterns",
+    ],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
