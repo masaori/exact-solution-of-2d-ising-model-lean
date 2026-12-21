@@ -351,7 +351,6 @@ abs_basic_properties	Complex.norm_eq_zero_iff	-
 abs_basic_properties	Complex.norm_mul	-
 abs_basic_properties	Complex.norm_add_le'	-
 abs_basic_properties	Complex.norm_real	-
-abs_basic_properties	Real.norm_eq_abs	-
 abs_basic_properties	norm_eq_zero	0:Complex
 abs_basic_properties	norm_mul	0:Complex
 abs_basic_properties	norm_add_le	0:Complex
