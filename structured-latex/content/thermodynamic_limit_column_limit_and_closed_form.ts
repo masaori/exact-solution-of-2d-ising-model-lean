@@ -4291,7 +4291,7 @@ t^{-1}
 &= R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\cdots R_1^{(\epsilon_1)}
 &&\left(\because\ \check n_\mu^*=\check n_\mu\text{ と直前の }(I-\check n_\mu)^*=I-\check n_\mu\text{ を各因子へ}\right)\\
 &= R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}
-&&\left(\because\ \text{因子の可換性。}\blkref{check_number_operators_commute}\text{ (2) の }\check n_\mu\check n_\nu=\check n_\nu\check n_\mu\text{ と、分配律による }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{ など}\right)\\
+&&\left(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\text{ の反復適用。各因子の可換性は }\blkref{check_number_operators_commute}\text{ (2) と、分配律による }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{ など}\right)\\
 &= \check{Q}_\epsilon
 &&\left(\because\ \blkref{def_check_Q_epsilon}\right)
 \end{aligned}`,

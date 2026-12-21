@@ -4351,7 +4351,7 @@ t^{-1}
 &= R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\cdots R_1^{(\epsilon_1)}
 &&\left(\because\ \check n_\mu^*=\check n_\mu\text{ and the preceding }(I-\check n_\mu)^*=I-\check n_\mu\text{ for each factor}\right)\\
 &= R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}
-&&\left(\because\ \text{commutativity of the factors: }\blkref{check_number_operators_commute}\text{ (2): }\check n_\mu\check n_\nu=\check n_\nu\check n_\mu\text{, and by distributivity }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{, etc.}\right)\\
+&&\left(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\text{ applied repeatedly; pairwise commutativity follows from }\blkref{check_number_operators_commute}\text{ (2) and, by distributivity, }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{, etc.}\right)\\
 &= \check{Q}_\epsilon
 &&\left(\because\ \blkref{def_check_Q_epsilon}\right)
 \end{aligned}`,
