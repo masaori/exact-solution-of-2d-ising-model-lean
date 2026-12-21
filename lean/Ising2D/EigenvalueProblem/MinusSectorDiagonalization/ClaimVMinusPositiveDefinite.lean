@@ -13,6 +13,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 
 namespace Ising2D
 
@@ -40,7 +41,7 @@ theorem pauliY_mul_pauliX_eq_minus : pauliY * pauliX = (-Complex.I) • pauliZ :
     _ = !![0 * 0 + (-Complex.I) * 1, 0 * 1 + (-Complex.I) * 0;
           Complex.I * 0 + 0 * 1, Complex.I * 1 + 0 * 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+      fin_cases i <;> fin_cases j <;> simp only [matrix_mul_apply_sum, Fin.sum_univ_two] <;> rfl
     _ = !![0 + (-Complex.I) * 1, 0 + (-Complex.I) * 0;
           Complex.I * 0 + 0, Complex.I * 1 + 0] := by
       simp only [complex_zero_times_is_zero]

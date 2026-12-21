@@ -61,7 +61,7 @@ private theorem add_mulVec_from_matrix_distrib {M : ℕ} (A B : TensorPow M)
       congrArg (fun C : TensorPow M => C i default)
         (add_mul_matrix_tensorPow A B (constantColumnsForEvenSector f))
     _ = (A *ᵥ f) i + (B *ᵥ f) i := by
-      rw [Matrix.add_apply, productColumnForEvenSector, productColumnForEvenSector]
+      rw [tensorPow_add_apply, productColumnForEvenSector, productColumnForEvenSector]
     _ = (A *ᵥ f + B *ᵥ f) i := rfl
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` Step 0 の前半**: `x ∈ 𝓕^{(+)}` なら `P^{(+)}x = x`。 -/
