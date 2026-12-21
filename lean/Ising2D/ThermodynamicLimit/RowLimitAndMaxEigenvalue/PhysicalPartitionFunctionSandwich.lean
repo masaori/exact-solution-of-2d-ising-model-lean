@@ -265,7 +265,9 @@ theorem K1D_transpose (K1 : ℝ) :
     ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))ᵀ
       = (K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m) := by
   cases M with
-  | zero => rw [Finset.univ_eq_empty, Finset.sum_empty, smul_zero, Matrix.transpose_zero]
+  | zero =>
+    rw [Finset.univ_eq_empty, Finset.sum_empty]
+    rfl
   | succ n => exact K1D_transpose_succ K1 n
 
 /-- **人手 Step 1 の `σ^z_k` の成分の実性**（`k ∈ {1, …, M_col}`、`M = n + 1`。`sigmaX_hasRealEntries` と同じ形）:
@@ -306,9 +308,12 @@ theorem K1D_hasRealEntries (K1 : ℝ) :
       ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
   cases M with
   | zero =>
-    intro I J
-    exact ⟨0, by rw [Finset.univ_eq_empty, Finset.sum_empty, smul_zero, tensorPow_zero_apply,
-      Complex.ofReal_zero]⟩                              -- `tensorPow_zero_apply` は `def_zero_matrix`
+    have hzero : MatrixHasRealEntries (card_conf_is_at_least_one 0)
+        (card_conf_is_at_least_one 0) (0 : TensorPow 0) := by
+      intro I J
+      exact ⟨0, by rw [tensorPow_zero_apply, Complex.ofReal_zero]⟩
+    simpa only [Finset.univ_eq_empty, Finset.sum_empty] using
+      (real_smul_hasRealEntries_tensorPow K1 (0 : TensorPow 0) hzero)
   | succ n => exact K1D_hasRealEntries_succ K1 n
 
 /-- 人手 Step 1 の結論: `K_1D` は実対称（`def_real_symmetric_complex_matrix`）。 -/
