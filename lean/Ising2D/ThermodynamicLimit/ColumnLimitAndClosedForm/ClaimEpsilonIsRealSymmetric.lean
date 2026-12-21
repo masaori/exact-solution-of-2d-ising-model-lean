@@ -49,6 +49,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKronec
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimPauliMatricesHaveRealEntries
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
 
 set_option linter.unusedSectionVars false
 
@@ -89,15 +90,23 @@ theorem epsilon_apply (l k : Conf M) :
   rw [epsilon_eq_siteProd, siteProd_apply]
   by_cases h : k = flipConf l
   · rw [if_pos h]
-    refine Finset.prod_eq_one fun m _ => ?_
-    rw [pauliX_apply_eq_ite, if_pos (by rw [h, flipConf_apply])]
+    by_cases hM : M = 0
+    · subst M
+      simp
+    · have hMpos : 1 ≤ M := Nat.one_le_iff_ne_zero.mpr hM
+      calc
+        ∏ m : Fin M, pauliX (l m) (k m) = ∏ _m : Fin M, (1 : ℂ) :=
+          Finset.prod_congr rfl fun m _ => by
+            rw [pauliX_apply_eq_ite, if_pos (by rw [h, flipConf_apply])]
+        _ = 1 := finite_product_of_complex_ones M hMpos
   · rw [if_neg h]
     have hm : ∃ m : Fin M, k m ≠ flipIdx (l m) := by
       by_contra hc
       exact h (funext fun m => by
         rw [flipConf_apply, not_ne_iff.mp (not_exists.mp hc m)])
     obtain ⟨m, hmne⟩ := hm
-    refine Finset.prod_eq_zero (Finset.mem_univ m) ?_
+    have hMpos : 1 ≤ M := by have := m.isLt; omega
+    apply finite_product_with_zero_factor_is_zero M hMpos _ m
     rw [pauliX_apply_eq_ite, if_neg hmne]
 
 /-- `ε` の成分はすべて実数（人手の範囲外の `M = 0` も含む全ての `M`）。成分表示 `epsilon_apply` の
