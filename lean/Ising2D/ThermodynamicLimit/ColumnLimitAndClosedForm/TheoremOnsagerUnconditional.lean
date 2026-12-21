@@ -60,6 +60,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -180,7 +181,8 @@ private theorem numberedVector_add {N n : ℕ} (σ : Fin n → Conf N)
 theorem binaryWordComplexSum_eq_sum :
     ∀ (r : ℕ) (z : (Fin (r + 1) → Fin 2) → ℂ), binaryWordComplexSum r z = ∑ ε, z ε
   | 0, z => by
-    rw [binaryWordComplexSum_zero, add_comm, ← Fin.sum_univ_two (fun e => z (fun _ => e))]
+    rw [binaryWordComplexSum_zero, complex_numbers_form_a_field_add_comm,
+      ← Fin.sum_univ_two (fun e => z (fun _ => e))]
     exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
   | r + 1, z => by
     rw [binaryWordComplexSum_succ, binaryWordComplexSum_eq_sum r]
@@ -188,7 +190,7 @@ theorem binaryWordComplexSum_eq_sum :
           (z (Fin.snoc (α := fun _ => Fin 2) ε' 1) + z (Fin.snoc (α := fun _ => Fin 2) ε' 0))
         = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, z (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
           refine Finset.sum_congr rfl (fun ε' _ => ?_)
-          rw [Fin.sum_univ_two, add_comm]
+          rw [Fin.sum_univ_two, complex_numbers_form_a_field_add_comm]
       _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, z (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
           (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
             z (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm
@@ -611,7 +613,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
   have hp : star (q + star q) = q + star q := by
     funext k
     show star (q k + star (q k)) = q k + star (q k)
-    rw [complex_conjugate_of_add, star_star, add_comm]
+    rw [complex_conjugate_of_add, star_star, complex_numbers_form_a_field_add_comm]
   have hp' : star (Complex.I • (q - star q)) = Complex.I • (q - star q) := by
     have hconjI : star Complex.I = -Complex.I := by
       calc star Complex.I = star (⟨0, 1⟩ : ℂ) := rfl

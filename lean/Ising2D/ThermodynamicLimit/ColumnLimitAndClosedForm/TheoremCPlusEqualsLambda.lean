@@ -18,6 +18,7 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvecto
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.DefinitionSectorRayleighSup
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealVectorInclusion
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
@@ -45,14 +46,14 @@ theorem cvec_mulVec {n : Type*} [Fintype n] (A : Matrix n n ℝ) (x : n → ℝ)
     (A.map (fun r : ℝ => (r : ℂ))) *ᵥ cvec x = cvec (A *ᵥ x) := by
   funext k
   simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, cvec]
-  rw [Complex.ofReal_sum]
-  exact Finset.sum_congr rfl fun j _ => (Complex.ofReal_mul _ _).symm
+  rw [← real_inclusion_of_finite_sum_fintype_or_empty]
+  exact Finset.sum_congr rfl fun j _ => real_inclusion_mul _ _
 
 theorem cvec_dotProduct {n : Type*} [Fintype n] (x y : n → ℝ) :
     cvec x ⬝ᵥ cvec y = ((x ⬝ᵥ y : ℝ) : ℂ) := by
   simp only [dotProduct, cvec]
-  rw [Complex.ofReal_sum]
-  exact Finset.sum_congr rfl fun j _ => (Complex.ofReal_mul _ _).symm
+  rw [← real_inclusion_of_finite_sum_fintype_or_empty]
+  exact Finset.sum_congr rfl fun j _ => real_inclusion_mul _ _
 
 /-- 人手 `c_plus_equals_Lambda_half_integer` の準備 4 の鎖: `∑_k \overline{u_k} u_k = (∑_k |u_k|²)_ℂ`（複素ベクトル）。 -/
 theorem star_dotProduct_self {n : Type*} [Fintype n] (v : n → ℂ) :

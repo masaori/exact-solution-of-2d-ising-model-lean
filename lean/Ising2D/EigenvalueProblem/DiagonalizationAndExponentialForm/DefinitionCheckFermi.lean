@@ -186,7 +186,7 @@ theorem sqrt_normSq_mk_eq_sqrt_sq_add_sq (x y : ℝ) :
     Real.sqrt (Complex.normSq ⟨x, y⟩) = Real.sqrt (x ^ 2 + y ^ 2) := by
   rw [Complex.normSq_mk, ← square_of_real_number_is_product x, ← square_of_real_number_is_product y]
 
-/-- 人手 `anticommutator_of_check_psi` の準備 5 の `r_ν` の鎖: `r_{M+1-μ} = r_μ`。
+/-- 人手 `check_r_conjugate_index` の `r_ν` の鎖: `r_{M+1-μ} = r_μ`。
 
 人手の 13 行の鎖と 1 対 1 の `calc` である（`a_μ = (x, y)`、`x := a_μ.re`、`y := a_μ.im`）。
 `|·|` は `√(normSq ·)` で表す（`checkR` の定義）ので、`abs_basic_properties` (1) の 2 行は

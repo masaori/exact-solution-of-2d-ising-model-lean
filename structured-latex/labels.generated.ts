@@ -109,6 +109,7 @@ export const ALL_LABELS = [
   "check_number_operator_idempotent",
   "check_number_operator_is_hermitian",
   "check_number_operators_commute",
+  "check_r_conjugate_index",
   "closed_form_log_integral",
   "column_matrix_times_diagonal_matrix_scales_columns",
   "commutation_V_minus_hat_psi",

@@ -6292,6 +6292,89 @@ g
     },
   },
   {
+    id: "evenfermi_claim_check_r_conjugate_index",
+    kind: "claim",
+    title: { tex: String.raw`r_{M_{\mathrm{col}}+1-\mu}=r_\mu` },
+    labels: ["check_r_conjugate_index"],
+    lean: ["Ising2D.checkR_conj"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1,K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        " とし、",
+        math(String.raw`\nu := M_{\mathrm{col}}+1-\mu \in \check{\mathcal{M}}`),
+        "（",
+        ref("def_check_index_set"),
+        " (2)）、",
+        math(String.raw`r_\lambda := |\gamma_2(\tilde\theta_\lambda)| \in \mathbb{R}_{\geq 0}`),
+        "（",
+        math(String.raw`\lambda \in \check{\mathcal{M}}`),
+        "）と置く。このとき ",
+        math(String.raw`r_\nu = r_\mu`),
+        " である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`a_\lambda := \gamma_2(\tilde\theta_\lambda)`),
+        "、",
+        math(String.raw`b_\mu := \gamma_2(-\tilde\theta_\mu)`),
+        " と置き、",
+        math(String.raw`a_\mu=(x,y) \in \mathbb{C}=\mathbb{R}^2`),
+        "（",
+        math(String.raw`x,y \in \mathbb{R}`),
+        "）と成分で書く。",
+        math(String.raw`(-x)^2,x^2,y^2`),
+        " は ",
+        ref("def_power_of_real_number"),
+        " の冪（",
+        math(String.raw`m=2`),
+        "）である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+a_\nu
+&= \gamma_2(\tilde\theta_{M_{\mathrm{col}}+1-\mu})
+&&(\because\ a_\nu := \gamma_2(\tilde\theta_\nu),\ \nu = M_{\mathrm{col}}+1-\mu)\\
+&= \gamma_2(-\tilde\theta_\mu)
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\bigr)\\
+&= b_\mu
+&&(\because\ b_\mu\text{ の定義}),\\[4pt]
+r_\nu
+&= |a_\nu|
+&&(\because\ r_\nu\text{ の定義})\\
+&= |b_\mu|
+&&(\because\ \text{上の }a_\nu = b_\mu)\\
+&= \left|-\overline{a_\mu}\right|
+&&\bigl(\because\ \blkref{relation_of_gamma_2_theta_tilde}\ (1)\bigr)\\
+&= \left|(-1_{\mathbb C})\,\overline{a_\mu}\right|
+&&\bigl(\because\ \blkref{multiply_by_minus_one}\bigr)\\
+&= \left|(-1_{\mathbb C})\,(x, -y)\right|
+&&\bigl(\because\ \blkref{def_complex_conjugate}\bigr)\\
+&= \left|(-1_{\mathbb R}, 0_{\mathbb R})\,(x, -y)\right|
+&&\bigl(\because\ -1_{\mathbb C} = (-1_{\mathbb R})_{\mathbb C} = (-1_{\mathbb R}, 0_{\mathbb R})\ (\blkref{inclusion_rr_to_cc})\bigr)\\
+&= \left|(-x,\ y)\right|
+&&\bigl(\because\ \blkref{definition_of_cc}\text{ の積：}\bigl((-1_{\mathbb R})x - 0_{\mathbb R}(-y),\ (-1_{\mathbb R})(-y) + 0_{\mathbb R}x\bigr) = (-x, y)\bigr)\\
+&= \sqrt{(-x)^2 + y^2}^{(\mathbb{R}_{\ge 0})}
+&&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
+&= \sqrt{(-x)(-x) + y^2}^{(\mathbb{R}_{\ge 0})}
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -x)\bigr)\\
+&= \sqrt{x\,x + y^2}^{(\mathbb{R}_{\ge 0})}
+&&\bigl(\because\ \mathbb{R}\ \text{の四則演算}\ (-a)(-b) = ab\ (a \to x,\ b \to x)\bigr)\\
+&= \sqrt{x^2 + y^2}^{(\mathbb{R}_{\ge 0})}
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to x)\bigr)\\
+&= |a_\mu|
+&&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
+&= r_\mu
+&&(\because\ r_\mu\text{ の定義})
+\end{aligned}`,
+      ),
+    ],
+  },
+  {
     id: "evenfermi_003_claim_anticommutator",
     kind: "claim",
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 5 },
@@ -6691,30 +6774,9 @@ h := 1_{\mathbb C}\,t^{-1}`,
         " に絞ったので合同式を解く必要がない（",
         ref("def_check_index_set"),
         " (5)）。",
-        math(String.raw`a_\mu = (x, y) \in \mathbb{C} = \mathbb{R}^2`),
-        "（",
-        math(String.raw`x, y \in \mathbb{R}`),
-        "）と成分で書く。",
-        math(String.raw`(-x)^2`),
-        "・",
-        math(String.raw`x^2`),
-        "・",
-        math(String.raw`y^2`),
-        " は ",
-        ref("def_power_of_real_number"),
-        " の冪（",
-        math(String.raw`m = 2`),
-        "）である。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-a_\nu
-&= \gamma_2(\tilde\theta_{M_{\mathrm{col}}+1-\mu})
-&&(\because\ a_\nu := \gamma_2(\tilde\theta_\nu),\ \nu = M_{\mathrm{col}}+1-\mu)\\
-&= \gamma_2(-\tilde\theta_\mu)
-&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\bigr)\\
-&= b_\mu
-&&(\because\ b_\mu\text{ の定義}),\\[4pt]
 b_\nu
 &= \gamma_2(-\tilde\theta_{M_{\mathrm{col}}+1-\mu})
 &&(\because\ b_\nu := \gamma_2(-\tilde\theta_\nu),\ \nu = M_{\mathrm{col}}+1-\mu)\\
@@ -6722,33 +6784,8 @@ b_\nu
 &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\bigr)\\
 &= a_\mu
 &&(\because\ a_\mu\text{ の定義}),\\[4pt]
-r_\nu
-&= |a_\nu|
-&&(\because\ r_\nu\text{ の定義})\\
-&= |b_\mu|
-&&(\because\ \text{上の }a_\nu = b_\mu)\\
-&= \left|-\overline{a_\mu}\right|
-&&\bigl(\because\ \blkref{relation_of_gamma_2_theta_tilde}\ (1)\bigr)\\
-&= \left|(-1_{\mathbb C})\,\overline{a_\mu}\right|
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\bigr)\\
-&= \left|(-1_{\mathbb C})\,(x, -y)\right|
-&&\bigl(\because\ \blkref{def_complex_conjugate}\bigr)\\
-&= \left|(-1_{\mathbb R}, 0_{\mathbb R})\,(x, -y)\right|
-&&\bigl(\because\ -1_{\mathbb C} = (-1_{\mathbb R})_{\mathbb C} = (-1_{\mathbb R}, 0_{\mathbb R})\ (\blkref{inclusion_rr_to_cc})\bigr)\\
-&= \left|(-x,\ y)\right|
-&&\bigl(\because\ \blkref{definition_of_cc}\text{ の積：}\bigl((-1_{\mathbb R})x - 0_{\mathbb R}(-y),\ (-1_{\mathbb R})(-y) + 0_{\mathbb R}x\bigr) = (-x, y)\bigr)\\
-&= \sqrt{(-x)^2 + y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
-&= \sqrt{(-x)(-x) + y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -x)\bigr)\\
-&= \sqrt{x\,x + y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \mathbb{R}\ \text{の四則演算}\ (-a)(-b) = ab\ (a \to x,\ b \to x)\bigr)\\
-&= \sqrt{x^2 + y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to x)\bigr)\\
-&= |a_\mu|
-&&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
-&= r_\mu
-&&(\because\ r_\mu\text{ の定義})
+r_\nu = r_\mu
+&&\bigl(\because\ \blkref{check_r_conjugate_index}\bigr)
 \end{aligned}`,
       ),
       paragraph([
