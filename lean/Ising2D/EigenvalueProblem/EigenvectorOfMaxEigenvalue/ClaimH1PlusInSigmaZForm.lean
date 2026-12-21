@@ -34,6 +34,8 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKronec
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimPauliXTimesPauliZAndPauliYTimesPauliX
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -73,17 +75,17 @@ theorem pauliX_mul_pauliZ_eq : pauliX * pauliZ = (-Complex.I) • pauliY := by
       ext i j
       fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
-    _ = !![0 + 1 * 0, 0 + 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by simp only [zero_mul]
+    _ = !![0 + 1 * 0, 0 + 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by simp only [complex_zero_times_is_zero]
     -- `complex_zero_plus_is_original`（`z → 1·0, 1·(-1)`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
     _ = !![1 * 0, 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by rw [zero_add, zero_add]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）
     _ = !![1 * 0, 1 * (-1); 1 * 1, 1 * 0] := by rw [add_zero, add_zero]
     -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
-    _ = !![0, 1 * (-1); 1 * 1, 0] := by rw [mul_zero (1 : ℂ)]
+    _ = !![0, 1 * (-1); 1 * 1, 0] := by rw [complex_times_zero_is_zero (1 : ℂ)]
     -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`。2 か所へ同時に適用）
     _ = !![0, -1; 1, 0] := by rw [one_mul (-1 : ℂ), one_mul (1 : ℂ)]
     -- `complex_times_zero_is_zero`（右辺の `(-i)·0` へ。2 か所へ同時に適用）
-    _ = !![(-Complex.I) * 0, -1; 1, (-Complex.I) * 0] := by rw [mul_zero (-Complex.I)]
+    _ = !![(-Complex.I) * 0, -1; 1, (-Complex.I) * 0] := by rw [complex_times_zero_is_zero (-Complex.I)]
     -- 準備の `(-i)·i = 1`
     _ = !![(-Complex.I) * 0, -1; (-Complex.I) * Complex.I, (-Complex.I) * 0] := by
       rw [negI_mul_I_eq_one]
