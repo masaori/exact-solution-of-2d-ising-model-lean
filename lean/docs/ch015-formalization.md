@@ -27,17 +27,13 @@
 | `Ising2D.absGamma2`（`ClaimRelationGamma2Tilde.lean`） | `|γ_2(θ)| := √(normSq γ_2(θ))` | `relation_of_gamma_2_theta_tilde` |
 | `Ising2D.gamma2_neg_thetaTilde_eq` | (1) `γ_2(-θ~) = -conj γ_2(θ~)` | 同 (1) |
 | `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
-| `Ising2D.sq_absGamma2` | (4) の最初の鎖 `-γ_2(θ~)γ_2(-θ~) = (|γ_2|^2)_ℂ`（(4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` が引く） | 同 (4) |
-| **`Ising2D.relation_of_gamma_2_theta_tilde`**（`ClaimRelationGamma2TildeAllParts.lean`） | **(1)〜(5) と `γ_2(-θ~) ≠ 0` を束ねた主の宣言** | **`relation_of_gamma_2_theta_tilde`** |
-| `Ising2D.arg_gamma2_mul_gamma2_neg`（同） | (3) `s_{[0,2π)}(pr_2(φ_polar(γ_2(θ)γ_2(-θ)))) = π`（`arg^{[0,2π)}` を `def_abs_arg` の定義で展開した形） | 同 (3) |
-| `Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg`（同） | (4) `√(-γ_2(θ)γ_2(-θ)) = |γ_2(θ)|`（`√` は `def_sqrt_cc` の `Ising2D.sqrtCC`） | 同 (4) |
-| `Ising2D.sqrtCC_gamma2_mul_gamma2_neg`（同） | (5) `√(γ_2(θ)γ_2(-θ)) = i|γ_2(θ)|` | 同 (5) |
-| `Ising2D.phiPolar_ofReal_neg_of_pos` / `phiPolar_ofReal_of_pos`（同） | `φ_polar((-r)_ℂ) = [(r,π)]_∼`・`φ_polar(r_ℂ) = [(r,0)]_∼`（`r > 0`） | 同 (3)(4) の準備の鎖 |
-| `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（人手の (2) の狭義部分の前置きの 3 段: `def_abs_arg`、`abs_basic_properties` (3)、ℝ の順序。導出は `Ising2D.absGamma2_pos_of_ne_zero_of_necSuf`（`NecSuf.absOf_pos` から）） | 同 (4) の `|γ_2| > 0` |
-| `Ising2D.absGamma2_thetaTilde_pos` | `|γ_2(θ~_μ)| > 0`（`absGamma2_pos_of_ne_zero` を `gamma_2_theta_tilde_nonzero` に当てたもの） | 同 (4) |
-| `Ising2D.absGamma2_thetaTilde_sq_pos` | `0 < |γ_2(θ~_μ)|^2`（人手の 3 行の鎖と 1 対 1 の `calc`） | 同 (2) の狭義部分 |
-| `Ising2D.neg_absGamma2_thetaTilde_sq_neg` | `-|γ_2(θ~_μ)|^2 < 0`（人手の 2 行の鎖と 1 対 1 の `calc`） | 同 (2) の狭義部分 |
-| `Ising2D.absGamma2_thetaTilde_sq_pos_of_necSuf` / `neg_absGamma2_thetaTilde_sq_neg_of_necSuf`（`ClaimRelationGamma2TildeFromNecSuf.lean`） | 上の 2 つを必要十分版 `NecSuf.sq_pos_of_pos_chain`・`neg_neg_of_pos_chain` の `R := ℝ` の特殊化として導出した版 | 同 (2) の狭義部分 |
+| **`Ising2D.relation_of_gamma_2_theta_tilde`**（`ClaimRelationGamma2TildeAllParts.lean`） | **(1) 共役、(2) 積、(3) 絶対値の正値性と負角の非零性を束ねた主の宣言** | **`relation_of_gamma_2_theta_tilde`** |
+| `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（人手の 3 段: `def_complex_absolute_value`、`abs_basic_properties` (2)、ℝ の順序） | 同 (3) の `|γ_2| > 0` |
+| `Ising2D.sq_absGamma2`・`Ising2D.arg_gamma2_mul_gamma2_neg`・`Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg`・`Ising2D.sqrtCC_gamma2_mul_gamma2_neg` | 本文から除かれた偏角・複素平方根とその準備 | 参照用ノート（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimRelationGamma2TildeUnusedPolarAndSquareRoot.lean`） |
+| `Ising2D.absGamma2_thetaTilde_pos` | `|γ_2(θ~_μ)| > 0`（`absGamma2_pos_of_ne_zero` を `gamma_2_theta_tilde_nonzero` に当てたもの） | 同 (3) |
+| `Ising2D.absGamma2_thetaTilde_sq_pos` | `0 < |γ_2(θ~_μ)|^2` | 参照用経路（`ClaimRelationGamma2TildeUnusedPolarAndSquareRoot.lean`） |
+| `Ising2D.neg_absGamma2_thetaTilde_sq_neg` | `-|γ_2(θ~_μ)|^2 < 0` | 参照用経路（`ClaimRelationGamma2TildeUnusedPolarAndSquareRoot.lean`） |
+| `Ising2D.absGamma2_thetaTilde_sq_pos_of_necSuf` / `neg_absGamma2_thetaTilde_sq_neg_of_necSuf`（`ClaimRelationGamma2TildeFromNecSuf.lean`） | 上の二つの不等式を必要十分版 `NecSuf.sq_pos_of_pos_chain`・`neg_neg_of_pos_chain` の `R := ℝ` の特殊化として導出したもの | 参照用経路の不等式 |
 | `Ising2D.lambdaPlusR` / `lambdaMinusR` | `λ_{±,μ} = γ_1(θ~_μ) ± |γ_2(θ~_μ)| ∈ ℝ` | `eigenvector_of_A_theta_tilde` |
 | `Ising2D.gamma2_mul_conj_eq_absGamma2_sq` | `a ā = r^2`。負セクターの固有ベクトル計算が使う | `ClaimEigenATildeDiag.lean` に残す |
 | `Ising2D.factor_identity_thetaTilde`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEigenATildeEigenvalues.lean`） | 準備の因数分解の恒等式 | 同 Step 1（参照用へ移動） |
