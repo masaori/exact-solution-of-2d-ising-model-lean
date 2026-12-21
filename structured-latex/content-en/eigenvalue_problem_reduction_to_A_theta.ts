@@ -4819,7 +4819,7 @@ C_0
 &= 1_{\mathbb{C}}\,\check{Z}_\mu
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Z}_\mu
-&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
+&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Z}_\mu
 &&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
@@ -4906,7 +4906,7 @@ D_0
 &= 1_{\mathbb{C}}\,\check{Y}_\mu
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Y}_\mu
-&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
+&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
@@ -4991,7 +4991,7 @@ E_0
 &= 1_{\mathbb{C}}\,\check{Z}_\mu
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Z}_\mu
-&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
+&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Z}_\mu
 &&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
@@ -5062,7 +5062,7 @@ F_0
 &= 1_{\mathbb{C}}\,\check{Y}_\mu
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Y}_\mu
-&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
+&&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),

@@ -218,8 +218,10 @@ theorem nesting_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ
         = checkZ M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_1)^0 = 1`
       _ = (1 : ℂ) • checkZ M μ := (one_smul_tensorPow (checkZ M μ)).symm  -- `scalar_multiple_by_one`
+      _ = ((1 : ℂ) * 1) • checkZ M μ := by
+          rw [complex_numbers_form_a_field_one_mul]  -- `complex_numbers_form_a_field` の積の単位元
       _ = ((-1 : ℂ) ^ 0 * (2 * K1) ^ (2 * 0)) • checkZ M μ := by
-          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition, mul_one]
+          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition]
   | succ k ih =>
     exact nesting_H1Plus_checkZ_step_odd_to_even hM K1 μ k
       (nesting_H1Plus_checkZ_step_even_to_odd hM K1 μ k ih)
@@ -355,8 +357,10 @@ theorem nesting_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ
         = checkY M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_1)^0 = 1`
       _ = (1 : ℂ) • checkY M μ := (one_smul_tensorPow (checkY M μ)).symm  -- `scalar_multiple_by_one`
+      _ = ((1 : ℂ) * 1) • checkY M μ := by
+          rw [complex_numbers_form_a_field_one_mul]  -- `complex_numbers_form_a_field` の積の単位元
       _ = ((-1 : ℂ) ^ 0 * (2 * K1) ^ (2 * 0)) • checkY M μ := by
-          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition, mul_one]
+          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition]
   | succ k ih =>
     exact nesting_H1Plus_checkY_step_odd_to_even hM K1 μ k
       (nesting_H1Plus_checkY_step_even_to_odd hM K1 μ k ih)
@@ -468,8 +472,10 @@ theorem nesting_H2_checkZ_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         = checkZ M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_2^*)^0 = 1`
       _ = (1 : ℂ) • checkZ M μ := (one_smul_tensorPow (checkZ M μ)).symm  -- `scalar_multiple_by_one`
+      _ = ((1 : ℂ) * 1) • checkZ M μ := by
+          rw [complex_numbers_form_a_field_one_mul]  -- `complex_numbers_form_a_field` の積の単位元
       _ = ((-1 : ℂ) ^ 0 * (2 * K2star) ^ (2 * 0)) • checkZ M μ := by
-          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition, mul_one]
+          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition]
   | succ k ih =>
     exact nesting_H2_checkZ_step_odd_to_even K2star μ k
       (nesting_H2_checkZ_step_even_to_odd K2star μ k ih)
@@ -582,8 +588,10 @@ theorem nesting_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         = checkY M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_2^*)^0 = 1`
       _ = (1 : ℂ) • checkY M μ := (one_smul_tensorPow (checkY M μ)).symm  -- `scalar_multiple_by_one`
+      _ = ((1 : ℂ) * 1) • checkY M μ := by
+          rw [complex_numbers_form_a_field_one_mul]  -- `complex_numbers_form_a_field` の積の単位元
       _ = ((-1 : ℂ) ^ 0 * (2 * K2star) ^ (2 * 0)) • checkY M μ := by
-          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition, mul_one]
+          rw [complex_power_zero_from_definition, Nat.mul_zero, complex_power_zero_from_definition]
   | succ k ih =>
     exact nesting_H2_checkY_step_odd_to_even K2star μ k
       (nesting_H2_checkY_step_even_to_odd K2star μ k ih)

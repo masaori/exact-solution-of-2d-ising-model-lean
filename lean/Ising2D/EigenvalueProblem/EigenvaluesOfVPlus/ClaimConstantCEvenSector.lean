@@ -43,9 +43,9 @@ Lean ではそれぞれ `F.trace_Vprime_pos g`・`trace_VPlus_pos` の存在の�
 `V^{(+)} = ((2s_2)^{M/2})_ℂ V̌'` を導く。
 
 このファイルの `constant_c_value_even_sector_of_trace_pos` は、準備・Step 1〜5 を `CheckFermiSetup` の一般の `V̌'` について書いたもので、
-`V^{(+)} = cV̌'` を仮定 `hVeq` に、準備の `r` を仮定 `hr` に取る。`constant_c_value_even_sector` は、補助の一般形 `VPlus`（`s2`, `K2star` は
-独立な引数）について `hr` を `trace_VPlus_pos` から渡したもので、章の一般の `V̌'` の定理（`TheoremEigenvaluesVPlus.lean`）が使う。`c ≠ 0` は証明の中で `V^{(+)}` の可逆性（`V_plus_is_invertible`。人手の証明も Step 1 で引く）から
-`c_ne_zero_of_VPlus_eq_smul` で出す（人手の行は無い。仮定が人手の `c ∈ ℂ^×` を持たないことの橋渡しである）。
+`V^{(+)} = cV̌'` を仮定 `hVeq` に、`c ≠ 0` を仮定 `hcne` に、準備の `r` を仮定 `hr` に取る。
+`constant_c_value_even_sector` は、補助の一般形 `VPlus`（`s2`, `K2star` は独立な引数）について `hr` を `trace_VPlus_pos` から渡したもので、章の一般の `V̌'` の定理（`TheoremEigenvaluesVPlus.lean`）が使う。一般形の `c ≠ 0` は `V^{(+)}` の可逆性（`V_plus_is_invertible`）から
+`c_ne_zero_of_VPlus_eq_smul` で出す。具体形の `c ≠ 0` は `V_plus_eq_c_check_Vprime` から取る。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusPositiveDefinite
@@ -420,10 +420,9 @@ theorem c_ne_zero_of_VPlus_eq_smul (F : CheckFermiSetup M) (g : CheckIdx M → �
 theorem constant_c_value_even_sector_of_trace_pos (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ} (hs2 : 0 < s2)
     (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    (hcne : c ≠ 0)
     (hr : ∃ r : ℝ, 0 < r ∧ (tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star)) = (r : ℂ)) :
     c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) := by
-  -- 準備: 人手の `c ∈ ℂ^×` の `c ≠ 0`。Lean は `V^{(+)} = cV̌'` と `V_plus_is_invertible` から出す（`c_ne_zero_of_VPlus_eq_smul`）
-  have hcne : c ≠ 0 := c_ne_zero_of_VPlus_eq_smul F g hs2 hVeq
   -- 準備: `a ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）、`t`（`trace_of_check_Vprime`）、`r`（`trace_V_plus_is_positive`）
   have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
   obtain ⟨t, htpos, ht⟩ := F.trace_Vprime_pos g
@@ -447,6 +446,7 @@ theorem constant_c_value_even_sector (F : CheckFermiSetup M) (g : CheckIdx M →
     (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
     c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) :=
   constant_c_value_even_sector_of_trace_pos F g hs2 hVeq
+    (c_ne_zero_of_VPlus_eq_smul F g hs2 hVeq)
     (trace_VPlus_pos hK1 hK2 hs2)                                     -- 準備の `r`（`trace_V_plus_is_positive`）
 
 end ConstantCEven

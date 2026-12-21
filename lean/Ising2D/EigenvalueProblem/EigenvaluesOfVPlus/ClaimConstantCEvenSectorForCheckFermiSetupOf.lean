@@ -77,7 +77,7 @@ theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam)
     have h := secondTransferPrefactor_base_pos P.K2_pos
     linarith
   -- 主張の `c`: `V_plus_eq_c_check_Vprime` の `V^{(+)} = cV̌'` を満たす `c ∈ ℂ^×`
-  obtain ⟨c, -, hc⟩ := VPlus_eq_smul_checkVprime_of_dual P hM hM2
+  obtain ⟨c, hcne, hc⟩ := VPlus_eq_smul_checkVprime_of_dual P hM hM2
   have hVeq : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = c • (checkFermiSetupOf P hM).Vprime (fun i => gammaTilde P M i.1) := by
     rw [hc, checkFermiSetupOf_Vprime]                   -- 運ぶ段（二つの `V̌'` は同じ行列）
@@ -92,8 +92,6 @@ theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam)
   have hR : R = VPlusInv M (P.K1 : ℂ) (Real.sinh (2 * P.K2)) (P.K2star : ℂ) := by
     rw [IsingParam.K2star]
     exact VPlusInvOfTransfer_eq_VPlusInv M hM2 P.K1 P.K2_pos
-  have hcne : c ≠ 0 := c_ne_zero_of_VPlus_eq_smul
-    (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1) hs2 hVeq
   have hapos : 0 < (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) :=
     Real.rpow_pos_of_pos (by linarith) _
   obtain ⟨t, htpos, ht⟩ :=
