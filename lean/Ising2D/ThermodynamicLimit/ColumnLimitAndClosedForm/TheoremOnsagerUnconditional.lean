@@ -692,7 +692,12 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     have hn : ∑ k, ‖cvec (c • v) k‖ ^ 2 = 1 := by
       rw [← hunit]
       exact cvec_normSq_eq_vecNormSq (c • v)
-    rw [hn, Complex.ofReal_one, mul_one]
+    rw [hn]
+    calc
+      ((L : ℝ) : ℂ) * 1 = ((L : ℝ) : ℂ) * ((1 : ℝ) : ℂ) :=
+        congrArg (((L : ℝ) : ℂ) * ·) complex_one_eq_ofReal_one
+      _ = ((L * 1 : ℝ) : ℂ) := real_inclusion_mul L 1
+      _ = ((L : ℝ) : ℂ) := congrArg (fun r : ℝ => (r : ℂ)) (mul_one L)
   exact_mod_cast hC
 
 /-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_between_Lambda_half_and_twice_Lambda_half` の Step 1 が引く）:

@@ -97,7 +97,8 @@ theorem vecMul_conjTranspose_star {n : Type*} [Fintype n] (A : Matrix n n ℂ) (
   funext m
   calc (star w ᵥ* Aᴴ) m
       = ∑ k, star (w k) * star (A m k) := rfl
-    _ = ∑ k, star (A m k) * star (w k) := Finset.sum_congr rfl fun k _ => mul_comm _ _
+    _ = ∑ k, star (A m k) * star (w k) :=
+        Finset.sum_congr rfl fun k _ => complex_numbers_form_a_field_mul_comm _ _
     _ = ∑ k, star (A m k * w k) :=
         Finset.sum_congr rfl fun k _ => (complex_conjugate_of_product_eq _ _).symm
     _ = star (∑ k, A m k * w k) := (star_finset_sum_of_complex _ _).symm

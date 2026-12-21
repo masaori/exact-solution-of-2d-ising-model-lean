@@ -101,11 +101,11 @@ theorem star_checkQ (hM : M ≠ 0) : star (checkQ M) = checkQ M :=
                                       -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → u`）
     _ = star 1 * star (2 * sqrtM M)⁻¹ := complex_conjugate_of_product_eq _ _
                                       -- 3 行目: `complex_conjugate_of_product`（`z → 1_ℂ`, `w → u^{-1}`）
-    _ = star ((1 : ℝ) : ℂ) * star (2 * sqrtM M)⁻¹ := by rw [Complex.ofReal_one]
+    _ = star ((1 : ℝ) : ℂ) * star (2 * sqrtM M)⁻¹ := by rw [← complex_one_eq_ofReal_one]
                                       -- `1_ℂ` は略記 `r_ℂ` の `r = 1`（`inclusion_rr_to_cc`）
     _ = ((1 : ℝ) : ℂ) * star (2 * sqrtM M)⁻¹ := by rw [complex_conjugate_of_real_inclusion 1]
                                       -- 4 行目: `complex_conjugate_of_real_inclusion`（`r → 1`）
-    _ = 1 * star (2 * sqrtM M)⁻¹ := by rw [Complex.ofReal_one]
+    _ = 1 * star (2 * sqrtM M)⁻¹ := by rw [← complex_one_eq_ofReal_one]
                                       -- 略記の読み替え
     _ = 1 * (star (2 * sqrtM M))⁻¹ := by
         rw [complex_conjugate_of_inverse (checkU_ne_zero_from_def_check_P_mu hM)]
@@ -118,23 +118,34 @@ theorem star_checkQ (hM : M ≠ 0) : star (checkQ M) = checkQ M :=
     _ = checkQ M := rfl
                                       -- 8 行目: 前置きの `β = 1_ℂ/u` を右辺から左辺へ
 
+/-- `inclusion_rr_to_cc` の略記 `-1_ℂ = (-1)_ℂ`。 -/
+private theorem check_hermitian_neg_one_eq_ofReal_neg_one :
+    (-1 : ℂ) = ((-1 : ℝ) : ℂ) :=
+  (complex_neg_eq_ofReal_neg_one_mul 1).trans (complex_numbers_form_a_field_mul_one _)
+
+/-- `multiply_by_minus_one` と `inclusion_rr_to_cc` の略記を合わせた式。 -/
+private theorem check_hermitian_neg_one_mul (z : ℂ) : (-1 : ℂ) * z = -z :=
+  (congrArg (· * z) check_hermitian_neg_one_eq_ofReal_neg_one).trans
+    (complex_neg_eq_ofReal_neg_one_mul z).symm
+
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (a): `r ∈ ℝ` について `\overline{-(r_ℂ)} = -(r_ℂ)`（人手の 5 行）。 -/
 theorem star_neg_real_inclusion (r : ℝ) : star (-(r : ℂ)) = -(r : ℂ) :=
   calc star (-(r : ℂ))
-      = star ((-1) * (r : ℂ)) := by rw [neg_one_mul]
+      = star ((-1) * (r : ℂ)) := by rw [check_hermitian_neg_one_mul]
                                       -- 1 行目: `multiply_by_minus_one`
     _ = star (-1) * star (r : ℂ) := complex_conjugate_of_product_eq _ _
                                       -- 2 行目: `complex_conjugate_of_product`（`z → -1_ℂ`, `w → r_ℂ`）
     _ = star ((-1 : ℝ) : ℂ) * star (r : ℂ) := by
-        rw [Complex.ofReal_neg, Complex.ofReal_one]
+        rw [← check_hermitian_neg_one_eq_ofReal_neg_one]
                                       -- `-1_ℂ` は略記 `r_ℂ` の `r = -1`（`inclusion_rr_to_cc`）
     _ = ((-1 : ℝ) : ℂ) * star (r : ℂ) := by rw [complex_conjugate_of_real_inclusion (-1)]
                                       -- 3 行目: `complex_conjugate_of_real_inclusion`（`r → -1`）
-    _ = (-1) * star (r : ℂ) := by rw [Complex.ofReal_neg, Complex.ofReal_one]
+    _ = (-1) * star (r : ℂ) := by rw [← check_hermitian_neg_one_eq_ofReal_neg_one]
                                       -- 略記の読み替え
     _ = (-1) * (r : ℂ) := by rw [complex_conjugate_of_real_inclusion r]
                                       -- 4 行目: `complex_conjugate_of_real_inclusion`（`r → r`）
-    _ = -(r : ℂ) := neg_one_mul _     -- 5 行目: `multiply_by_minus_one` を右辺から左辺へ
+    _ = -(r : ℂ) := check_hermitian_neg_one_mul _
+                                      -- 5 行目: `multiply_by_minus_one` を右辺から左辺へ
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (c) の前半: `\overline{b_μ} = (-1_ℂ)γ_2(θ̃_μ)`
 （`b_μ := γ_2(-θ̃_μ)`、`ν := M_col+1-μ`。人手の 8 行）。 -/
@@ -150,7 +161,7 @@ theorem star_gamma2_neg_thetaTilde (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
                                       -- 3 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = ((-1) * (-1)) * star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ))) := by
         rw [show ((-1 : ℂ) * (-1)) = 1 by
-          rw [(complex_neg_eq_ofReal_neg_one_mul 1).trans (mul_one _)]
+          rw [check_hermitian_neg_one_eq_ofReal_neg_one]
           exact complex_minus_one_mul_minus_one]
                                       -- Lean の `(-1 : ℂ)` は `-(1_ℂ)` で、`multiply_by_minus_one`（`z → 1_ℂ`）と積の単位元で `(-1)_ℂ` へ読み替える
                                       -- 4 行目: `minus_one_times_minus_one_is_one_in_cc` を右辺から左辺へ
@@ -158,7 +169,7 @@ theorem star_gamma2_neg_thetaTilde (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
       complex_numbers_form_a_field_mul_assoc _ _ _
                                       -- 5 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-1) * (-star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ)))) :=
-        congrArg ((-1) * ·) (neg_one_mul _)
+        congrArg ((-1) * ·) (check_hermitian_neg_one_mul _)
                                       -- 6 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = (-1) * gamma2 K (-thetaTilde M ((M : ℤ) + 1 - μ)) := by
         rw [gamma2_neg_thetaTilde_eq K M ((M : ℤ) + 1 - μ)]
@@ -202,7 +213,7 @@ theorem check_hermitian_prep_neg_one_ne_zero : (-1 : ℂ) ≠ 0 := by
     calc (-1 : ℝ)
         = ((-1 : ℝ) : ℂ).re := (congrArg Complex.re (complex_ofReal_eq_mk (-1))).symm
                                       -- `inclusion_rr_to_cc`: `-1_ℂ = (-1, 0)` の第 1 成分を右辺から左辺へ
-      _ = (-1 : ℂ).re := by rw [(complex_neg_eq_ofReal_neg_one_mul 1).trans (mul_one _)]
+      _ = (-1 : ℂ).re := by rw [check_hermitian_neg_one_eq_ofReal_neg_one]
                                       -- `-1_ℂ` は略記 `r_ℂ` の `r = -1`（Lean の `-1 : ℂ` との読み替え）
       _ = (0 : ℂ).re := hre           -- 仮定の第 1 成分
       _ = ((0 : ℝ) : ℂ).re := congrArg Complex.re complex_zero_eq_ofReal_zero
@@ -237,7 +248,7 @@ theorem check_hermitian_prep_neg_one_mul_inv {d : ℂ} (hd : d ≠ 0) :
                                       -- 6 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
     _ = 1 * (d * d⁻¹) := by
         rw [show ((-1 : ℂ) * (-1)) = 1 by
-          rw [(complex_neg_eq_ofReal_neg_one_mul 1).trans (mul_one _)]
+          rw [check_hermitian_neg_one_eq_ofReal_neg_one]
           exact complex_minus_one_mul_minus_one]
                                       -- Lean の `(-1 : ℂ)` は `-(1_ℂ)` で、`multiply_by_minus_one`（`z → 1_ℂ`）と積の単位元で `(-1)_ℂ` へ読み替える
                                       -- 7 行目: `minus_one_times_minus_one_is_one_in_cc`
@@ -323,7 +334,8 @@ theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
     _ = (-1) * checkP P.const M ((M : ℤ) + 1 - μ) := by
         rw [checkP, checkR_conj P.const hM μ]
                                       -- 12 行目: 前置きの `α_ν = (-(r_ℂ))/d_ν`（`r_ν = r` は `checkR_conj`）を右辺から左辺へ
-    _ = -checkP P.const M ((M : ℤ) + 1 - μ) := neg_one_mul _
+    _ = -checkP P.const M ((M : ℤ) + 1 - μ) :=
+      check_hermitian_neg_one_mul _
                                       -- 13 行目: `multiply_by_minus_one` を右辺から左辺へ
 
 /-! ## `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}` -/
@@ -383,9 +395,9 @@ theorem defFactor_conjTranspose (T : Finset (Fin M)) (ν : Fin M) : (F.defFactor
   · rw [F.defFactor_of_mem' h, F.nOp_conjTranspose]
   · rw [F.defFactor_of_notMem' h]
     have hstar1 : star (1 : ℂ) = 1 := by
-      simpa only [Complex.ofReal_one] using complex_conjugate_of_real_inclusion (1 : ℝ)
+      simpa only [← complex_one_eq_ofReal_one] using complex_conjugate_of_real_inclusion (1 : ℝ)
     have hstarNeg1 : star (-1 : ℂ) = -1 := by
-      simpa only [Complex.ofReal_one] using star_neg_real_inclusion (1 : ℝ)
+      simpa only [← complex_one_eq_ofReal_one] using star_neg_real_inclusion (1 : ℝ)
     calc
       ((1 : TensorPow M) - F.nOp ν)ᴴ
           = ((1 : TensorPow M) + (-F.nOp ν))ᴴ := by rw [sub_eq_add_neg_tensorPow]

@@ -106,8 +106,8 @@ theorem epsilon_hasRealEntries_allSizes (M : ℕ) :
     MatrixHasRealEntries (card_conf_is_at_least_one M) (card_conf_is_at_least_one M) (epsilon M) := by
   intro l k
   by_cases h : k = flipConf l
-  · exact ⟨1, by rw [epsilon_apply, if_pos h, Complex.ofReal_one]⟩
-  · exact ⟨0, by rw [epsilon_apply, if_neg h, Complex.ofReal_zero]⟩
+  · exact ⟨1, by rw [epsilon_apply, if_pos h, ← complex_one_eq_ofReal_one]⟩
+  · exact ⟨0, by rw [epsilon_apply, if_neg h, ← complex_zero_eq_ofReal_zero]⟩
 
 /-! ## 実行列としての `ε` -/
 
@@ -129,9 +129,9 @@ theorem epsilonR_apply (l k : Conf M) :
     epsilonR M l k = if k = flipConf l then 1 else 0 := by
   by_cases h : k = flipConf l
   · rw [if_pos h]
-    exact realMatrixOfRealEntries_apply_eq _ _ (by rw [epsilon_apply, if_pos h, Complex.ofReal_one])
+    exact realMatrixOfRealEntries_apply_eq _ _ (by rw [epsilon_apply, if_pos h, ← complex_one_eq_ofReal_one])
   · rw [if_neg h]
-    exact realMatrixOfRealEntries_apply_eq _ _ (by rw [epsilon_apply, if_neg h, Complex.ofReal_zero])
+    exact realMatrixOfRealEntries_apply_eq _ _ (by rw [epsilon_apply, if_neg h, ← complex_zero_eq_ofReal_zero])
 
 /-- **人手証明 (3) `(εx)_k = x_{π(k)}`**（和のうち `l = π(k)` の項だけが残る）。 -/
 theorem epsilonR_mulVec_apply (x : Conf M → ℝ) (k : Conf M) :

@@ -56,7 +56,7 @@ private theorem conjTranspose_smul_from_linear (α : ℂ) (A : TensorPow M) :
 private theorem conjTranspose_add_from_linear (A B : TensorPow M) :
     (A + B)ᴴ = Aᴴ + Bᴴ := by
   have hone : star (1 : ℂ) = 1 := by
-    simpa only [Complex.ofReal_one] using complex_conjugate_of_real_inclusion (1 : ℝ)
+    simpa only [← complex_one_eq_ofReal_one] using complex_conjugate_of_real_inclusion (1 : ℝ)
   calc
     (A + B)ᴴ = ((1 : ℂ) • A + (1 : ℂ) • B)ᴴ := by
       rw [one_smul_tensorPow, one_smul_tensorPow]
