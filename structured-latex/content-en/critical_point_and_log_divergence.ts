@@ -1679,8 +1679,14 @@ h(b) - h(a)
 \left|\left(\kappa'^2\right)'(K)\right|
 &=\left|2\kappa'(K)\kappa''(K)\right|
 &&(\because\ \text{the rule for derivatives for products (by (1) and (3), }\kappa'\text{ is differentiable)}) \\
+&=\left|2\kappa'(K)\right|\left|\kappa''(K)\right|
+&&(\because\ \blkref{real_abs_of_product}) \\
+&=|2|\left|\kappa'(K)\right|\left|\kappa''(K)\right|
+&&(\because\ \blkref{real_abs_of_product}) \\
+&=2\left|\kappa'(K)\right|\left|\kappa''(K)\right|
+&&(\because\ \blkref{def_real_absolute_value}\text{ and }2>0) \\
 &=2\,\kappa'(K)\left|\kappa''(K)\right|
-&&(\because\ \text{the absolute value of a product, and }\kappa'(K) > 0) \\
+&&(\because\ \blkref{def_real_absolute_value}\text{ and }\kappa'(K)>0) \\
 &\leq2\cdot4.72\cdot9.19
 &&(\because\ \text{the above upper bounds on }\kappa'(K)\text{ and }|\kappa''(K)|\text{}) \\
 &\leq87
@@ -1711,7 +1717,11 @@ h(b) - h(a)
         math(String.raw`\kappa`),
         " is monotonically increasing, so ",
         math(String.raw`\kappa(b) - \kappa(a) = |\kappa(K) - \kappa(K_c)|`),
-        ".",
+        " (",
+        ref("real_absolute_value_of_nonpositive"),
+        " and ",
+        ref("def_real_absolute_value"),
+        ").",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -1803,7 +1813,7 @@ h(b) - h(a)
 &\leq 87\cdot\frac{|\kappa(K)|}{3.53}
 &&(\because\ \text{the above }3.53|K-K_c|\leq|\kappa(K)|) \\
 &\leq 24.7\,|\kappa(K)|
-&&(\because\ \mathbb Q\text{: arithmetic operations and comparison}).
+&&(\because\ \mathbb Q\text{: arithmetic operations and comparison; }\blkref{def_real_absolute_value}\text{ gives }|\kappa(K)|\geq0).
 \end{aligned}`,
       ),
     ],

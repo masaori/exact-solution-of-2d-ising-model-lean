@@ -59,6 +59,7 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimSumOverBinaryWordsEntrywise
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -419,7 +420,29 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
       = vecNormSq x := by
     have hC : ((∑ T : Finset (Fin (r + 1)), (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ)
         = ((vecNormSq x : ℝ) : ℂ) := by
-      rw [Complex.ofReal_sum]
+      have hsumcast :
+          (∑ T : Finset (Fin (r + 1)),
+            ((∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2 : ℝ) : ℂ)) =
+          ((∑ T : Finset (Fin (r + 1)),
+            (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ) := by
+        let f : Finset (Fin (r + 1)) → ℝ := fun T =>
+          ∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2
+        change (∑ T, (f T : ℂ)) = ((∑ T, f T : ℝ) : ℂ)
+        calc
+          (∑ T, (f T : ℂ))
+              = ∑ ε : Fin (r + 1) → Fin 2, (f (CheckFermi.wordFinset ε) : ℂ) := by
+                  symm
+                  exact Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
+          _ = binaryWordComplexSum r (fun ε => (f (CheckFermi.wordFinset ε) : ℂ)) :=
+                (binaryWordComplexSum_eq_sum r _).symm
+          _ = ((binaryWordRealSum r (fun ε => f (CheckFermi.wordFinset ε)) : ℝ) : ℂ) :=
+                binaryWordComplexSum_ofReal r _
+          _ = ((∑ ε : Fin (r + 1) → Fin 2, f (CheckFermi.wordFinset ε) : ℝ) : ℂ) := by
+                rw [binaryWordRealSum_eq_sum_univ]
+          _ = ((∑ T, f T : ℝ) : ℂ) := by
+                congr 1
+                exact Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
+      rw [← hsumcast]
       calc ∑ T : Finset (Fin (r + 1)), ((∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2 : ℝ) : ℂ)
           = ∑ T : Finset (Fin (r + 1)), star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) :=
             Finset.sum_congr rfl fun T _ => ((checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x)).symm
@@ -483,7 +506,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
                                       -- `check_number_operator_is_hermitian` の (4) に続く式
         _ = ∑ T : Finset (Fin (r + 1)),
               ((L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ) :=
-            Finset.sum_congr rfl fun T _ => (Complex.ofReal_mul _ _).symm
+            Finset.sum_congr rfl fun T _ => real_inclusion_mul _ _
                                       -- `real_inclusion_preserves_product`
         _ = ((∑ T : Finset (Fin (r + 1)),
               L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ) :=

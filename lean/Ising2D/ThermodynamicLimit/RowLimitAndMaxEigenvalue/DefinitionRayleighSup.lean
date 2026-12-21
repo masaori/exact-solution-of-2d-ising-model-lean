@@ -80,7 +80,8 @@ theorem abs_component_le_one_of_unit (x : n → ℝ) (hx : vecNorm x = 1) (i : n
           simp only [square_of_real_absolute_value]                         -- `square_of_real_absolute_value` は人手の行ではない。Lean の `vecNormSq`（`x⬝x = Σ x_k^2`）と
                                                                             -- `def_matrix_norm`（`Σ|w_k|^2`）の書き方の差を埋める段
       _ = 1 ^ 2 := by rw [hx]                                               -- 4 行目: `‖x‖ = 1`
-  exact nonnegative_real_order_from_squares (abs_nonneg _) zero_le_one hsq  -- `nonnegative_real_order_from_squares`（`u → |x_i|`、`v → 1`）
+  exact nonnegative_real_order_from_squares (real_abs_of_nonneg_and_of_neg _).2.2 zero_le_one hsq
+                                                                            -- `def_real_absolute_value` の非負性、`nonnegative_real_order_from_squares`（`u → |x_i|`、`v → 1`）
 
 /-- 人手証明の `𝓡 = {xᵀWx | ‖x‖ = 1}`。 -/
 def rayleighSet (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) : Set ℝ :=
@@ -92,13 +93,16 @@ noncomputable def rayleighSup (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) :
 /-- 人手 `def_rayleigh_sup` の項ごとの 6 行: すべての `k` で `|x_k| ≤ 1` なら `|x_iW_ijx_j| ≤ |W_ij|`。 -/
 theorem abs_bilinear_term_le_abs_entry (W : Matrix n n ℝ) (x : n → ℝ) (hx : ∀ k, |x k| ≤ 1) (i j : n) :
     |x i * W i j * x j| ≤ |W i j| := by
-  have hnn : 0 ≤ |x i| * |W i j| := mul_nonneg (abs_nonneg _) (abs_nonneg _) -- 非負の実数の積
+  have hnn : 0 ≤ |x i| * |W i j| :=
+    mul_nonneg (real_abs_of_nonneg_and_of_neg _).2.2 (real_abs_of_nonneg_and_of_neg _).2.2
+                                                                            -- `def_real_absolute_value` の非負性から、非負の実数の積
   calc |x i * W i j * x j|
       = |x i * W i j| * |x j| := real_abs_of_product _ _                     -- `real_abs_of_product`（`a → x_iW_ij`、`b → x_j`）
     _ = |x i| * |W i j| * |x j| := by rw [real_abs_of_product (x i) (W i j)] -- `real_abs_of_product`（`a → x_i`、`b → W_ij`）
     _ ≤ |x i| * |W i j| * 1 := mul_le_mul_of_nonneg_left (hx j) hnn          -- `|x_j| ≤ 1` の両辺に非負の実数 `|x_i||W_ij|` を左から掛ける
     _ = |x i| * |W i j| := mul_one _                                          -- 1 は ℝ の積の単位元
-    _ ≤ 1 * |W i j| := mul_le_mul_of_nonneg_right (hx i) (abs_nonneg _)       -- `|x_i| ≤ 1` の両辺に非負の実数 `|W_ij|` を右から掛ける
+    _ ≤ 1 * |W i j| := mul_le_mul_of_nonneg_right (hx i) (real_abs_of_nonneg_and_of_neg _).2.2
+                                                                            -- `|x_i| ≤ 1` の両辺に非負の実数 `|W_ij|` を右から掛ける
     _ = |W i j| := one_mul _                                                  -- 1 は ℝ の積の単位元
 
 /-- 人手 `def_rayleigh_sup` の各 `i` の 2 行: `|Σ_j x_iW_ijx_j| ≤ Σ_j|x_iW_ijx_j| ≤ Σ_j|W_ij|`。 -/

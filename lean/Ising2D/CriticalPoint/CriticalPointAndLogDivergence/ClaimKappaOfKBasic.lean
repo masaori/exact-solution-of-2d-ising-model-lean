@@ -28,6 +28,8 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
 
 namespace Ising2D
 
@@ -556,12 +558,12 @@ theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
     · have ha' : a = K := min_eq_left h
       have hb' : b = Kc := max_eq_right h
       rw [ha', hb'] at hmono ⊢
-      rw [abs_of_nonpos (by linarith)]
+      rw [real_absolute_value_of_nonpositive (by linarith)]
       ring
     · have ha' : a = Kc := min_eq_right h
       have hb' : b = K := max_eq_left h
       rw [ha', hb'] at hmono ⊢
-      rw [abs_of_nonneg (by linarith)]
+      rw [(real_abs_of_nonneg_and_of_neg _).1 (by linarith)]
   -- 人手の鎖の 1〜6 行目
   have hlow : (3.53 : ℝ) * |K - Kc| ≤ |kappaK K| :=
     calc (3.53 : ℝ) * |K - Kc|
@@ -641,9 +643,17 @@ theorem abs_deriv_kappaDerivSq_le {K : ℝ} (hK : K ∈ Dnbhd) :
   obtain ⟨h1, h2⟩ := kappaDeriv_bounds hK
   have h3 := abs_kappaSecond_le hK
   have hpos : (0:ℝ) ≤ kappaDeriv K := by linarith
-  rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ (2:ℝ)),
-    abs_of_nonneg hpos]
-  nlinarith [h2, h3, abs_nonneg (kappaSecond K)]
+  have habs : |2 * kappaDeriv K * kappaSecond K| =
+      2 * kappaDeriv K * |kappaSecond K| := by
+    calc |2 * kappaDeriv K * kappaSecond K|
+        = |2 * kappaDeriv K| * |kappaSecond K| := real_abs_of_product _ _
+      _ = (|2| * |kappaDeriv K|) * |kappaSecond K| := by rw [real_abs_of_product]
+      _ = (2 * |kappaDeriv K|) * |kappaSecond K| := by
+        rw [(real_abs_of_nonneg_and_of_neg _).1 (by norm_num : (0:ℝ) ≤ (2:ℝ))]
+      _ = 2 * kappaDeriv K * |kappaSecond K| := by
+        rw [(real_abs_of_nonneg_and_of_neg _).1 hpos]
+  rw [habs]
+  nlinarith [h2, h3, (real_abs_of_nonneg_and_of_neg (kappaSecond K)).2.2]
 
 /-- **人手証明 `kappa_of_K_basic` (5) の第 2 式**: `|κ'(K)² - 16| ≤ 24.7 |κ(K)|`。
 人手の準備（`a`・`b` は第 1 式と同じ、`G := κ'²` の `G' = 2κ'κ''` とその連続、`κ'(K_c) = 4` の 3 行の鎖、
@@ -760,6 +770,7 @@ theorem abs_kappaDerivSq_sub_le {K : ℝ} (hK : K ∈ Dnbhd) :
         -- `ℚ` の四則と大小
         have heq : (87 : ℝ) * (|kappaK K| / 3.53) = (87 / 3.53) * |kappaK K| := by ring
         rw [heq]
-        exact mul_le_mul_of_nonneg_right (by norm_num) (abs_nonneg _)
+        exact mul_le_mul_of_nonneg_right (by norm_num)
+          (real_abs_of_nonneg_and_of_neg (kappaK K)).2.2
 
 end Ising2D

@@ -121,7 +121,10 @@ for K in [dec('0.3407'), dec('0.36'), dec('0.4'), dec('0.44'), dec('0.4407'), de
           [kpp.abs(), 4 * ch2 / sh2^2, 4 * hK, 4 * hm, 4 * cosh_m / sinh_m^2, 4 * dec('1.2413') / sinh_m^2,
            RB(4 * dec('1.2413') / dec('0.7353')^2), RB(dec('9.19'))], f"(4) |κ''| の鎖 {t}")
     dG = 2 * kp * kpp
-    chain(['=', '<=', '<='], [dG.abs(), 2 * kp * kpp.abs(), RB(2 * dec('4.72') * dec('9.19')), RB(87)], f"(4) |(κ'^2)'| の鎖 {t}")
+    chain(['=', '=', '=', '=', '<=', '<='],
+          [dG.abs(), (2 * kp).abs() * kpp.abs(), RB(2).abs() * kp.abs() * kpp.abs(),
+           2 * kp.abs() * kpp.abs(), 2 * kp * kpp.abs(),
+           RB(2 * dec('4.72') * dec('9.19')), RB(87)], f"(4) |(κ'^2)'| の鎖 {t}")
     # (5): a, b は K と K_c の小さい方と大きい方。積分は Arb で、端点の K_c はボールの中心を使い、K_c のボールの半径ぶんの誤差を足す
     # 端点に QQ の中心 kc_mid を使い、|kc_mid − K_c| ≤ kc_err。被積分関数は区間上で絶対値 87 以下なので、積分の誤差は 87·kc_err 以下
     kc_mid = KcB.mid().exact_rational(); kc_err = 2 * KcB.rad().exact_rational()

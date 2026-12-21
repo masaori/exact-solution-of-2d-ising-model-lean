@@ -5714,14 +5714,27 @@ c(M_{\mathrm{col}})
         ", and the positivity of ",
         math(String.raw`\exp`),
         "; the other two follow from the preceding two-sided estimate). By the monotonicity of the real logarithm and division by the positive integer ",
-        math(String.raw`M_{\mathrm{col}}`), ",",
+        math(String.raw`M_{\mathrm{col}}`), ". The upper bound follows in two steps:",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\log c(M_{\mathrm{col}})
+&\leq \log\bigl(2\Lambda^{(1/2)}_{M_{\mathrm{col}}}\bigr)
+&&\bigl(\because\ \text{monotonicity of the real logarithm and the two-sided estimate above}\bigr)\\
+\log\bigl(2\Lambda^{(1/2)}_{M_{\mathrm{col}}}\bigr)
+&=\log 2+\log\Lambda^{(1/2)}_{M_{\mathrm{col}}}
+&&\bigl(\because\ \blkref{real_log_of_product}\bigr).
+\end{aligned}`,
+      ),
+      paragraph([
+        "Therefore,",
       ]),
       displayMath(
         String.raw`\frac{1}{M_{\mathrm{col}}}\log\Lambda^{(1/2)}_{M_{\mathrm{col}}}
 \leq\frac{1}{M_{\mathrm{col}}}\log c(M_{\mathrm{col}})
 \leq\frac{1}{M_{\mathrm{col}}}\log\Lambda^{(1/2)}_{M_{\mathrm{col}}}
 +\frac{\log 2}{M_{\mathrm{col}}}
-\qquad\bigl(\because\ \text{monotonicity of the real logarithm and the product formula, }M_{\mathrm{col}}>0\bigr)`,
+\qquad\bigl(\because\ \text{the two steps above, monotonicity of the real logarithm, and }M_{\mathrm{col}}>0\bigr)`,
       ),
       paragraph([
         "Here ", math(String.raw`(\log 2)/M_{\mathrm{col}}\to0`),

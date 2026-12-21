@@ -1659,8 +1659,14 @@ h(b) - h(a)
 \left|\left(\kappa'^2\right)'(K)\right|
 &=\left|2\kappa'(K)\kappa''(K)\right|
 &&(\because\ \text{微分の公式の積（(1)・(3) より }\kappa'\text{ は微分可能）}) \\
+&=\left|2\kappa'(K)\right|\left|\kappa''(K)\right|
+&&(\because\ \blkref{real_abs_of_product}) \\
+&=|2|\left|\kappa'(K)\right|\left|\kappa''(K)\right|
+&&(\because\ \blkref{real_abs_of_product}) \\
+&=2\left|\kappa'(K)\right|\left|\kappa''(K)\right|
+&&(\because\ \blkref{def_real_absolute_value}\text{ と }2>0) \\
 &=2\,\kappa'(K)\left|\kappa''(K)\right|
-&&(\because\ \text{積の絶対値と }\kappa'(K) > 0) \\
+&&(\because\ \blkref{def_real_absolute_value}\text{ と }\kappa'(K)>0) \\
 &\leq2\cdot4.72\cdot9.19
 &&(\because\ \text{上の }\kappa'(K)\text{ と }|\kappa''(K)|\text{ の上界}) \\
 &\leq87
@@ -1691,7 +1697,11 @@ h(b) - h(a)
         math(String.raw`\kappa`),
         " は単調増加なので ",
         math(String.raw`\kappa(b) - \kappa(a) = |\kappa(K) - \kappa(K_c)|`),
-        " である。",
+        " である（",
+        ref("real_absolute_value_of_nonpositive"),
+        " と ",
+        ref("def_real_absolute_value"),
+        "）。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -1783,7 +1793,7 @@ h(b) - h(a)
 &\leq 87\cdot\frac{|\kappa(K)|}{3.53}
 &&(\because\ \text{上の }3.53|K-K_c|\leq|\kappa(K)|) \\
 &\leq 24.7\,|\kappa(K)|
-&&(\because\ \mathbb Q\text{ の四則と大小}).
+&&(\because\ \mathbb Q\text{ の四則と大小、}\blkref{def_real_absolute_value}\text{ の }|\kappa(K)|\geq0).
 \end{aligned}`,
       ),
     ],
