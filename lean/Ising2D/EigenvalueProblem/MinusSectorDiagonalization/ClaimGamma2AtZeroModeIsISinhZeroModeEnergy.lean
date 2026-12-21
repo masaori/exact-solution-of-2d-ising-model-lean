@@ -24,6 +24,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 namespace Ising2D
 
@@ -36,8 +37,8 @@ theorem cos_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
         rw [integerMomentum_theta_zero_mode M hM]  -- `integer_momentum_special_values` (1)
     _ = Real.cos (0 + 2 * Real.pi * ((1 : ℤ) : ℝ)) := by
         rw [inclusion_zz_to_rr_of_one_intCast, mul_one, zero_add]
-    _ = Real.cos 0 := real_cos_add_two_pi_mul_int 0 1
-    _ = 1 := Real.cos_zero
+    _ = Real.cos 0 := imported_real_cos_period 0 1
+    _ = 1 := imported_real_cos_zero
 
 /-- 本文 `gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy` の準備: `sin θ_{M_col} = 0`。 -/
 theorem sin_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
@@ -47,21 +48,21 @@ theorem sin_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
         rw [integerMomentum_theta_zero_mode M hM]  -- `integer_momentum_special_values` (1)
     _ = Real.sin (0 + 2 * Real.pi * ((1 : ℤ) : ℝ)) := by
         rw [inclusion_zz_to_rr_of_one_intCast, mul_one, zero_add]
-    _ = Real.sin 0 := real_sin_add_two_pi_mul_int 0 1
-    _ = 0 := Real.sin_zero
+    _ = Real.sin 0 := imported_real_sin_period 0 1
+    _ = 0 := imported_real_sin_zero
 
 /-- 本文の準備の第三の鎖: `cos(-θ_{M_col}) = 1`。 -/
 theorem cos_neg_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
     Real.cos (-thetaInteger M (inclusionNNtoZZ M)) = 1 :=
   calc Real.cos (-thetaInteger M (inclusionNNtoZZ M))
-      = Real.cos (thetaInteger M (inclusionNNtoZZ M)) := Real.cos_neg _
+      = Real.cos (thetaInteger M (inclusionNNtoZZ M)) := imported_real_cos_neg _
     _ = 1 := cos_thetaInteger_zero_mode M hM
 
 /-- 本文の準備の第四の鎖: `sin(-θ_{M_col}) = 0`。 -/
 theorem sin_neg_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
     Real.sin (-thetaInteger M (inclusionNNtoZZ M)) = 0 :=
   calc Real.sin (-thetaInteger M (inclusionNNtoZZ M))
-      = -Real.sin (thetaInteger M (inclusionNNtoZZ M)) := Real.sin_neg _
+      = -Real.sin (thetaInteger M (inclusionNNtoZZ M)) := imported_real_sin_neg _
     _ = -(0 : ℝ) := by rw [sin_thetaInteger_zero_mode M hM]
     _ = 0 := real_negation_of_zero_is_zero
 

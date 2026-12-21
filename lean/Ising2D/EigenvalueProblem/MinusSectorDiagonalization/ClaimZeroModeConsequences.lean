@@ -12,6 +12,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 
@@ -31,7 +32,7 @@ theorem gamma1R_integer_zero_mode (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
             rw [inclusion_zz_to_rr_of_one_intCast, mul_one,
               (real_field_axioms.2.2.1 (2 * Real.pi)).2]
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star *
-          Real.cos 0 := by rw [real_cos_add_two_pi_mul_int]
+          Real.cos 0 := by rw [imported_real_cos_period]
     _ = gamma1R P.const 0 := rfl
 
 /-- 本文 `gamma_at_zero_mode`: 零モードの `γ₁` と `γ` は零位相での値。 -/
