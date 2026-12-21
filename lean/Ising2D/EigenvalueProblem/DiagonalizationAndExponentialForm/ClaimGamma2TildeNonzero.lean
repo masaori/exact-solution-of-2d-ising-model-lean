@@ -224,7 +224,7 @@ theorem gamma2_step1_a_mul_b (θ : ℝ) :
     _ = 1 * 1 * ((1 : ℝ) : ℂ) := by
         rw [mul_inv_cancel₀ hs]                          -- `s_2^*(s_2^*)^{-1} = 1`
     _ = 1 * 1 * 1 := by
-        rw [Complex.ofReal_one]                          -- `inclusion_rr_to_cc` の略記 `1_ℂ = (1)_ℂ`
+        rw [← complex_one_eq_ofReal_one]                -- `inclusion_rr_to_cc` の略記 `1_ℂ = (1)_ℂ`
     _ = 1 := by
         rw [mul_one, mul_one]                            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
 
@@ -347,7 +347,7 @@ theorem gamma2_neg_thetaTilde_ne_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
       _ = star (-(0 : ℂ)) := by rw [hzero]
       _ = star ((-1 : ℂ) * 0) := by rw [neg_one_mul]
       _ = star (0 : ℂ) := by rw [complex_times_zero_is_zero]
-      _ = 0 := by simpa only [Complex.ofReal_zero] using
+      _ = 0 := by simpa only [complex_zero_eq_ofReal_zero] using
           (complex_conjugate_of_real_inclusion (0 : ℝ))
   exact gamma2_thetaTilde_ne_zero P hM μ hchain
 

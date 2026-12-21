@@ -48,6 +48,7 @@ import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndCon
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionV1PlusSquareRoot
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV2InZY
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
@@ -138,7 +139,7 @@ theorem V2_mul_V2Inv_text (hM : 0 < M) {K2 : ℝ} (hK2 : 0 < K2) :
     _ = ((1 : ℝ) : ℂ) • (matExp Y * matExp (-Y)) := by
         rw [mul_inv_cancel₀ hane]                          -- ℝ で `aa^{-1} = 1`
     _ = (1 : ℂ) • (matExp Y * matExp (-Y)) := by
-        rw [Complex.ofReal_one]                            -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
+        rw [← complex_one_eq_ofReal_one]                   -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
     _ = matExp Y * matExp (-Y) := one_smul_tensorPow _     -- `scalar_multiple_by_one`
     _ = matExp (-(-Y)) * matExp (-Y) := by
         rw [neg_neg_tensorPow]                             -- `matrix_double_negation`（`A → Y`）
@@ -170,7 +171,7 @@ theorem V2Inv_mul_V2_text (hM : 0 < M) {K2 : ℝ} (hK2 : 0 < K2) :
     _ = ((1 : ℝ) : ℂ) • (matExp (-Y) * matExp Y) := by
         rw [inv_mul_cancel₀ hane]                          -- ℝ で `a^{-1}a = 1`
     _ = (1 : ℂ) • (matExp (-Y) * matExp Y) := by
-        rw [Complex.ofReal_one]                            -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
+        rw [← complex_one_eq_ofReal_one]                   -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
     _ = matExp (-Y) * matExp Y := one_smul_tensorPow _     -- `scalar_multiple_by_one`
     _ = 1 := matExp_neg_mul_matExp_tensorPow _             -- `exp_of_negative_is_left_inverse`（`A → Y`）
 
@@ -195,7 +196,7 @@ private theorem V2_mul_V2Inv_general {K2 : ℝ} (hK2 : 0 < K2) :
     _ = ((1 : ℝ) : ℂ) • (matExp Y * matExp (-Y)) := by
         rw [mul_inv_cancel₀ hane]                          -- ℝ で `aa^{-1} = 1`
     _ = (1 : ℂ) • (matExp Y * matExp (-Y)) := by
-        rw [Complex.ofReal_one]                            -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
+        rw [← complex_one_eq_ofReal_one]                   -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
     _ = matExp Y * matExp (-Y) := one_smul_tensorPow _     -- `scalar_multiple_by_one`
     _ = matExp (-(-Y)) * matExp (-Y) := by
         rw [neg_neg_tensorPow]                             -- `matrix_double_negation`（`A → Y`）
@@ -223,7 +224,7 @@ private theorem V2Inv_mul_V2_general {K2 : ℝ} (hK2 : 0 < K2) :
     _ = ((1 : ℝ) : ℂ) • (matExp (-Y) * matExp Y) := by
         rw [inv_mul_cancel₀ hane]                          -- ℝ で `a^{-1}a = 1`
     _ = (1 : ℂ) • (matExp (-Y) * matExp Y) := by
-        rw [Complex.ofReal_one]                            -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
+        rw [← complex_one_eq_ofReal_one]                   -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
     _ = matExp (-Y) * matExp Y := one_smul_tensorPow _     -- `scalar_multiple_by_one`
     _ = 1 := matExp_neg_mul_matExp_tensorPow _             -- `exp_of_negative_is_left_inverse`（`A → Y`）
 

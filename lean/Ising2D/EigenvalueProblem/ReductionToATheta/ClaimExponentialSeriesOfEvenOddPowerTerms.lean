@@ -85,6 +85,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
@@ -183,7 +184,7 @@ theorem evenOddTerm_of_even (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c : �
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (c * 0) • B := by
         rw [complex_times_zero_is_zero]                       -- 人手 8: `complex_times_zero_is_zero`
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (c * ((0 : ℝ) : ℂ)) • B := by
-        rw [Complex.ofReal_zero]                              -- 人手 9: `inclusion_rr_to_cc` の略記 `0_ℂ = ι_{ℝ→ℂ}(0)`
+        rw [← complex_zero_eq_ofReal_zero]                    -- 人手 9: `inclusion_rr_to_cc` の略記 `0_ℂ = ι_{ℝ→ℂ}(0)`
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (c * ((evenOddCoeffB x n : ℝ) : ℂ)) • B := by
         rw [evenOddCoeffB_of_even x hn]                       -- 人手 10: 準備の `n` 偶数の `b_n = 0`
 
@@ -215,7 +216,7 @@ theorem evenOddTerm_of_odd (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c : ℂ
     _ = (0 : ℂ) • A + (c * ((evenOddCoeffB x n : ℝ) : ℂ)) • B := by
         rw [matrix_zero_smul]                                 -- 人手 10: `zero_scalar_multiple_is_zero_matrix`
     _ = ((0 : ℝ) : ℂ) • A + (c * ((evenOddCoeffB x n : ℝ) : ℂ)) • B := by
-        rw [Complex.ofReal_zero]                              -- 人手 11: `inclusion_rr_to_cc` の略記 `0_ℂ = ι_{ℝ→ℂ}(0)`
+        rw [← complex_zero_eq_ofReal_zero]                    -- 人手 11: `inclusion_rr_to_cc` の略記 `0_ℂ = ι_{ℝ→ℂ}(0)`
     _ = ((evenOddCoeffA x n : ℝ) : ℂ) • A + (c * ((evenOddCoeffB x n : ℝ) : ℂ)) • B := by
         rw [evenOddCoeffA_of_odd x hn]                        -- 人手 12: 準備の `n` 奇数の `a_n = 0`
 
