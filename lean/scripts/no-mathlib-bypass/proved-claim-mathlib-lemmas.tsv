@@ -139,6 +139,7 @@ trace_basic_properties	Matrix.trace_mul_comm	2:Complex
 trace_of_scalar_multiple	Matrix.trace_smul	1:Complex,2:Complex
 trace_basic_properties	Matrix.trace_one	1:Complex
 scalar_multiple_by_one	one_smul	1:MatrixComplex
+scalar_multiple_by_one	MulAction.one_smul	0:Complex,1:MatrixComplex
 real_zero_less_than_two	zero_lt_two	0:Real
 real_negation_of_sum_is_sum_of_negations	neg_add	0:Real
 real_sum_of_two_equal_terms_is_twice	two_mul	0:Real
@@ -187,7 +188,9 @@ finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex,3:FiniteTypeParam
 mat_mult_distributes_over_sum_in_right_factor	Matrix.mul_add	3:Complex
 mat_mult_distributes_over_sum_in_left_factor	Matrix.add_mul	3:Complex
 zero_matrix_is_left_zero_of_mat_mult	Matrix.zero_mul	3:Complex
+zero_matrix_is_left_zero_of_mat_mult	MulZeroClass.zero_mul	0:MatrixComplex
 zero_matrix_is_right_zero_of_mat_mult	Matrix.mul_zero	3:Complex
+zero_matrix_is_right_zero_of_mat_mult	MulZeroClass.mul_zero	0:MatrixComplex
 identity_matrix_is_left_unit_of_mat_mult	Matrix.one_mul	2:Complex
 identity_matrix_is_right_unit_of_mat_mult	Matrix.mul_one	2:Complex
 finite_sum_of_negated_real_numbers	Finset.sum_neg_distrib	1:Real
@@ -302,6 +305,7 @@ zero_matrix_plus_matrix	zero_add	0:MatrixComplex
 matrix_minus_zero_matrix	sub_zero	0:MatrixComplex
 scalar_multiple_of_zero_matrix	smul_zero	1:MatrixComplex
 zero_scalar_multiple_is_zero_matrix	zero_smul	1:MatrixComplex
+zero_scalar_multiple_is_zero_matrix	SMulWithZero.zero_smul	0:Complex,1:MatrixComplex
 matrix_sum_is_commutative	add_comm	0:MatrixComplex
 scalar_multiple_factors_out_of_left_factor	Matrix.smul_mul	4:Complex
 scalar_multiple_factors_out_of_right_factor	Matrix.mul_smul	4:Complex
