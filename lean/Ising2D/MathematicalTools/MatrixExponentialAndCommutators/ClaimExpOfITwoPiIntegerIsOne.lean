@@ -68,8 +68,11 @@ theorem exp_of_i_two_pi_integer_is_one (n : ℤ) :
         simp only [k, Int.natCast_add, Int.natCast_one]
         omega
       have hcast : (((Int.negSucc m : ℤ) : ℝ)) = -((k : ℤ) : ℝ) := by
-        rw [hneg]
-        exact inclusion_zz_to_rr_neg k (by simp [k])
+        calc
+          ((Int.negSucc m : ℤ) : ℝ) = inclusionZZtoRR (Int.negSucc m) :=
+            (inclusionZZtoRR_eq_intCast _).symm
+          _ = -inclusionZZtoRR k := rfl
+          _ = -((k : ℤ) : ℝ) := by rw [inclusionZZtoRR_eq_intCast]
       have hsum : phase (Int.negSucc m) + phase k = 0 := by
         calc
           phase (Int.negSucc m) + phase k
