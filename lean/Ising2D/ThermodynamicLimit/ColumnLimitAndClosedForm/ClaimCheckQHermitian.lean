@@ -24,12 +24,46 @@
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 
 namespace Ising2D
 
 open Matrix
 
 variable {M : ℕ}
+
+/-- `star_preserves_norm_and_limits` (1) の線型性で一項を扱う。 -/
+private theorem conjTranspose_smul_from_linear (α : ℂ) (A : TensorPow M) :
+    (α • A)ᴴ = star α • Aᴴ := by
+  have hzero : star (0 : ℂ) = 0 := by
+    simpa only [Complex.ofReal_zero] using complex_conjugate_of_real_inclusion (0 : ℝ)
+  simpa only [zero_smul, add_zero, hzero] using
+    conjTranspose_add_smul_tensorPow α 0 A 0
+
+/-- `star_preserves_norm_and_limits` (1) の線型性で二項の和を扱う。 -/
+private theorem conjTranspose_add_from_linear (A B : TensorPow M) :
+    (A + B)ᴴ = Aᴴ + Bᴴ := by
+  have hone : star (1 : ℂ) = 1 := by
+    simpa only [Complex.ofReal_one] using complex_conjugate_of_real_inclusion (1 : ℝ)
+  simpa only [one_smul, hone] using
+    conjTranspose_add_smul_tensorPow 1 1 A B
+
+/-- `star_preserves_norm_and_limits` (1) の線型性を有限和へ反復適用する。 -/
+private theorem conjTranspose_finite_sum {ι : Type*} (s : Finset ι) (f : ι → TensorPow M) :
+    (∑ i ∈ s, f i)ᴴ = ∑ i ∈ s, (f i)ᴴ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp only [Finset.sum_empty]
+      ext k l
+      simpa only [matrix_conf_conjTranspose_apply, Matrix.zero_apply,
+        Complex.ofReal_zero] using complex_conjugate_of_real_inclusion (0 : ℝ)
+  | @insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha]
+      calc
+        (f a + ∑ i ∈ s, f i)ᴴ = (f a)ᴴ + (∑ i ∈ s, f i)ᴴ :=
+          conjTranspose_add_from_linear _ _
+        _ = (f a)ᴴ + ∑ i ∈ s, (f i)ᴴ := by rw [ih]
 
 /-- 位相因子の複素共役: `\overline{e^{-2πik/M}} = e^{2πik/M}`。 -/
 theorem expPhase_conj (M : ℕ) (k : ℤ) :
@@ -92,15 +126,25 @@ theorem checkPhase_conj_star (hM : M ≠ 0) (k μ : ℤ) :
 /-- **人手証明 (2)**: `Ž_μ^* = Ž_{M+1-μ}`。 -/
 theorem checkZ_conjTranspose (hM : M ≠ 0) (μ : ℤ) :
     (checkZ M μ)ᴴ = checkZ M ((M : ℤ) + 1 - μ) := by
-  rw [checkZ, checkZ, Matrix.conjTranspose_sum]
+  rw [checkZ, checkZ, conjTranspose_finite_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Matrix.conjTranspose_smul, Z_conjTranspose, checkPhase_conj_star hM]
+  calc
+    (checkPhase M (finIndexToZZ M j) μ • Z j)ᴴ
+        = star (checkPhase M (finIndexToZZ M j) μ) • (Z j)ᴴ :=
+          conjTranspose_smul_from_linear _ _
+    _ = checkPhase M (finIndexToZZ M j) ((M : ℤ) + 1 - μ) • Z j := by
+      rw [Z_conjTranspose, checkPhase_conj_star hM]
 
 /-- **人手証明 (2)**: `Y̌_μ^* = Y̌_{M+1-μ}`。 -/
 theorem checkY_conjTranspose (hM : M ≠ 0) (μ : ℤ) :
     (checkY M μ)ᴴ = checkY M ((M : ℤ) + 1 - μ) := by
-  rw [checkY, checkY, Matrix.conjTranspose_sum]
+  rw [checkY, checkY, conjTranspose_finite_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Matrix.conjTranspose_smul, Y_conjTranspose, checkPhase_conj_star hM]
+  calc
+    (checkPhase M (finIndexToZZ M j) μ • Y j)ᴴ
+        = star (checkPhase M (finIndexToZZ M j) μ) • (Y j)ᴴ :=
+          conjTranspose_smul_from_linear _ _
+    _ = checkPhase M (finIndexToZZ M j) ((M : ℤ) + 1 - μ) • Y j := by
+      rw [Y_conjTranspose, checkPhase_conj_star hM]
 
 end Ising2D
