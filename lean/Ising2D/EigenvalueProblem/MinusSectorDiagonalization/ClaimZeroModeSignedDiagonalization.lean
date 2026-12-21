@@ -9,6 +9,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
@@ -20,6 +22,42 @@ open Matrix
 
 private noncomputable def zeroModeSigma (M : ℕ) : ℂ := ((Real.sqrt (M : ℝ) : ℝ) : ℂ)
 private noncomputable def zeroModeH (M : ℕ) : ℂ := ((2 : ℂ) * zeroModeSigma M)⁻¹
+
+private theorem complex_swap_middle (a b c d : ℂ) :
+    (a * b) * (c * d) = (a * c) * (b * d) := by
+  calc
+    (a * b) * (c * d) = a * (b * (c * d)) := complex_numbers_form_a_field_mul_assoc _ _ _
+    _ = a * ((b * c) * d) :=
+      congrArg (fun z : ℂ => a * z) (complex_numbers_form_a_field_mul_assoc b c d).symm
+    _ = a * ((c * b) * d) := by rw [complex_numbers_form_a_field_mul_comm b c]
+    _ = a * (c * (b * d)) := by rw [complex_numbers_form_a_field_mul_assoc]
+    _ = (a * c) * (b * d) := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+
+private theorem complex_move_first (a b c : ℂ) : a * (b * c) = b * (a * c) := by
+  calc
+    a * (b * c) = (a * b) * c := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+    _ = (b * a) * c := by rw [complex_numbers_form_a_field_mul_comm a b]
+    _ = b * (a * c) := complex_numbers_form_a_field_mul_assoc _ _ _
+
+private theorem complex_swap_last (a b c : ℂ) : (a * b) * c = (a * c) * b := by
+  calc
+    (a * b) * c = a * (b * c) := complex_numbers_form_a_field_mul_assoc _ _ _
+    _ = a * (c * b) :=
+      congrArg (fun z : ℂ => a * z) (complex_numbers_form_a_field_mul_comm b c)
+    _ = (a * c) * b := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+
+private theorem complex_one_add_one_from_components : (1 : ℂ) + 1 = 2 := by
+  calc
+    (1 : ℂ) + 1 = (⟨1, 0⟩ : ℂ) + ⟨1, 0⟩ := rfl
+    _ = (⟨(1 : ℝ) + 1, (0 : ℝ) + 0⟩ : ℂ) := complex_mk_add_mk 1 0 1 0
+    _ = (⟨(2 : ℝ), 0⟩ : ℂ) := by norm_num
+    _ = 2 := complex_two_eq_ofReal_two.symm
+
+private theorem complex_twice (z : ℂ) : 1 * z + 1 * z = 2 * z := by
+  calc
+    1 * z + 1 * z = (1 + 1 : ℂ) * z :=
+      (complex_numbers_form_a_field_add_mul 1 1 z).symm
+    _ = 2 * z := by rw [complex_one_add_one_from_components]
 
 /-- 本文の `P₀`: 符号によらない二列。 -/
 noncomputable def zeroModeSignedP (M : ℕ) (_hM : 2 ≤ M) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -53,7 +91,9 @@ private theorem zeroModeH_sigma (M : ℕ) (hM : 2 ≤ M) :
     exact (multiplicative_group_of_cc_chain_inverse a b hz).1
   calc
     (2 : ℂ) * (zeroModeH M * zeroModeSigma M)
-        = ((2 : ℂ) * zeroModeSigma M) * zeroModeH M := by ring
+        = ((2 : ℂ) * zeroModeSigma M) * zeroModeH M := by
+            rw [complex_numbers_form_a_field_mul_comm (zeroModeH M) (zeroModeSigma M)]
+            exact (complex_numbers_form_a_field_mul_assoc _ _ _).symm
     _ = 1 := by simpa only [zeroModeH] using hmul _ ht
 
 private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
@@ -74,7 +114,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
     _ = 1 := hneg
   have f3 : (-i) * (-i) = -1 := by calc
     (-i) * (-i) = -(i * (-i)) := neg_mul_eq_neg_mul_complex _ _
-    _ = -1 := by rw [f1]
+    _ = -1 := congrArg Neg.neg f1
   have f4 : i + -i = 0 ∧ -i + i = 0 ∧ (-1 : ℂ) + 1 = 0 := by
     constructor
     · calc i + -i = -i + i := complex_numbers_form_a_field_add_comm _ _
@@ -91,38 +131,50 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 0 0
             = (i * h) * ((-i) * σ) + ((-i) * h) * (i * σ) := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
-        _ = (i * -i) * (h * σ) + (-i * i) * (h * σ) := by ring
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = (i * -i) * (h * σ) + (-i * i) * (h * σ) := by
+              rw [complex_swap_middle i h (-i) σ, complex_swap_middle (-i) h i σ]
         _ = 1 * (h * σ) + 1 * (h * σ) := by rw [f1, f2]
-        _ = (1 + 1 : ℂ) * (h * σ) := by ring
-        _ = 2 * (h * σ) := by norm_num
+        _ = (1 + 1 : ℂ) * (h * σ) :=
+              (complex_numbers_form_a_field_add_mul _ _ _).symm
+        _ = 2 * (h * σ) := by rw [complex_one_add_one_from_components]
         _ = 1 := f6
     · change (zeroModeSignedP M hM * zeroModeSignedR M hM) 0 1 = (0 : ℂ)
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 0 1
             = (i * h) * σ + ((-i) * h) * σ := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
-        _ = i * (h * σ) + (-i) * (h * σ) := by ring
-        _ = (i + -i) * (h * σ) := by ring
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = i * (h * σ) + (-i) * (h * σ) := by
+              rw [complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_assoc]
+        _ = (i + -i) * (h * σ) :=
+              (complex_numbers_form_a_field_add_mul _ _ _).symm
         _ = 0 * (h * σ) := by rw [f4.1]
         _ = 0 := complex_zero_times_is_zero _
     · change (zeroModeSignedP M hM * zeroModeSignedR M hM) 1 0 = (0 : ℂ)
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 1 0
             = h * ((-i) * σ) + h * (i * σ) := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
-        _ = (-i) * (h * σ) + i * (h * σ) := by ring
-        _ = (-i + i) * (h * σ) := by ring
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = (-i) * (h * σ) + i * (h * σ) := by
+              rw [complex_move_first h (-i) σ, complex_move_first h i σ]
+        _ = (-i + i) * (h * σ) :=
+              (complex_numbers_form_a_field_add_mul _ _ _).symm
         _ = 0 * (h * σ) := by rw [f4.2.1]
         _ = 0 := complex_zero_times_is_zero _
     · change (zeroModeSignedP M hM * zeroModeSignedR M hM) 1 1 = (1 : ℂ)
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 1 1
             = h * σ + h * σ := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, h, σ]
-        _ = 1 * (h * σ) + 1 * (h * σ) := by ring
-        _ = (1 + 1 : ℂ) * (h * σ) := by ring
-        _ = 2 * (h * σ) := by norm_num
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = 1 * (h * σ) + 1 * (h * σ) := by
+              rw [complex_numbers_form_a_field_one_mul]
+        _ = (1 + 1 : ℂ) * (h * σ) :=
+              (complex_numbers_form_a_field_add_mul _ _ _).symm
+        _ = 2 * (h * σ) := by rw [complex_one_add_one_from_components]
         _ = 1 := f6
   · ext i j
     fin_cases i <;> fin_cases j
@@ -130,41 +182,66 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 0 0
             = ((-i) * σ) * (i * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
-        _ = ((-i) * i) * (h * σ) + h * σ := by ring
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = ((-i) * i) * (h * σ) + h * σ := by
+              rw [complex_swap_middle (-i) σ i h,
+                complex_numbers_form_a_field_mul_comm σ h]
         _ = 1 * (h * σ) + h * σ := by rw [f2]
-        _ = 1 * (h * σ) + 1 * (h * σ) := by ring
-        _ = 2 * (h * σ) := by ring
+        _ = 1 * (h * σ) + 1 * (h * σ) := by
+              rw [complex_numbers_form_a_field_one_mul]
+        _ = 2 * (h * σ) := complex_twice _
         _ = 1 := f6
     · change (zeroModeSignedR M hM * zeroModeSignedP M hM) 0 1 = (0 : ℂ)
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 0 1
             = ((-i) * σ) * ((-i) * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
-        _ = ((-i) * (-i)) * (h * σ) + h * σ := by ring
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = ((-i) * (-i)) * (h * σ) + h * σ := by
+              rw [complex_swap_middle (-i) σ (-i) h,
+                complex_numbers_form_a_field_mul_comm σ h]
         _ = (-1) * (h * σ) + h * σ := by rw [f3]
-        _ = (-1) * (h * σ) + 1 * (h * σ) := by ring
-        _ = ((-1 : ℂ) + 1) * (h * σ) := by ring
+        _ = (-1) * (h * σ) + 1 * (h * σ) := by
+              rw [complex_numbers_form_a_field_one_mul]
+        _ = ((-1 : ℂ) + 1) * (h * σ) :=
+              (complex_numbers_form_a_field_add_mul _ _ _).symm
         _ = 0 * (h * σ) := by rw [f4.2.2]
         _ = 0 := complex_zero_times_is_zero _
     · change (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 0 = (0 : ℂ)
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 0
             = (i * σ) * (i * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
-        _ = (i * i) * (h * σ) + h * σ := by ring
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = (i * i) * (h * σ) + h * σ := by
+              rw [complex_swap_middle i σ i h,
+                complex_numbers_form_a_field_mul_comm σ h]
         _ = (-1) * (h * σ) + h * σ := by rw [hi]
-        _ = ((-1 : ℂ) + 1) * (h * σ) := by ring
+        _ = ((-1 : ℂ) + 1) * (h * σ) := by
+              calc
+                (-1 : ℂ) * (h * σ) + h * σ
+                    = (-1 : ℂ) * (h * σ) + 1 * (h * σ) := by
+                        rw [complex_numbers_form_a_field_one_mul]
+                _ = ((-1 : ℂ) + 1) * (h * σ) :=
+                  (complex_numbers_form_a_field_add_mul _ _ _).symm
         _ = 0 * (h * σ) := by rw [f4.2.2]
         _ = 0 := complex_zero_times_is_zero _
     · change (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 1 = (1 : ℂ)
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 1
             = (i * σ) * ((-i) * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
-        _ = (i * (-i)) * (h * σ) + h * σ := by ring
+                simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+                rfl
+        _ = (i * (-i)) * (h * σ) + h * σ := by
+              rw [complex_swap_middle i σ (-i) h,
+                complex_numbers_form_a_field_mul_comm σ h]
         _ = 1 * (h * σ) + h * σ := by rw [f1]
-        _ = 2 * (h * σ) := by ring
+        _ = 2 * (h * σ) := by
+              calc
+                1 * (h * σ) + h * σ = 1 * (h * σ) + 1 * (h * σ) := by
+                  rw [complex_numbers_form_a_field_one_mul]
+                _ = 2 * (h * σ) := complex_twice _
         _ = 1 := f6
 
 /-- 本文の逆元の一意性: `P₀⁻¹=R₀`。 -/
@@ -211,7 +288,7 @@ private theorem zeroModeSigned_AP_eq_PD (P : IsingParam) (M : ℕ) (hM : 2 ≤ M
   let i := Complex.I
   have f7 : C + S = Epos := hplus
   have f8 : C + -S = Eneg := by
-    calc C + -S = C - S := by ring
+    calc C + -S = C - S := (complex_sub_eq_add_neg C S).symm
       _ = Eneg := hminus
   have hii : i * i = (-1 : ℂ) := by dsimp [i]; rw [complex_I_mul_I]; norm_num
   ext i j
@@ -220,72 +297,99 @@ private theorem zeroModeSigned_AP_eq_PD (P : IsingParam) (M : ℕ) (hM : 2 ≤ M
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 0 0
           = C * (i * h) + (i * S) * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [-Complex.ofReal_exp, zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
-      _ = (i * h) * C + (i * h) * S := by ring
-      _ = (i * h) * (C + S) := by ring
+              simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+              rfl
+      _ = (i * h) * C + (i * h) * S := by
+            rw [complex_numbers_form_a_field_mul_comm C (i * h), complex_swap_last i S h]
+      _ = (i * h) * (C + S) :=
+            (complex_numbers_form_a_field_mul_add _ _ _).symm
       _ = (i * h) * Epos := by rw [f7]
-      _ = (i * h) * Epos + 0 := by ring
+      _ = (i * h) * Epos + 0 := (complex_numbers_form_a_field_add_zero _).symm
       _ = (i * h) * Epos + ((-i) * h) * 0 := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 0 0 := by
-            simp [-Complex.ofReal_exp, zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
-              Epos, e, i, h]
+            simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+            rfl
   · calc
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 0 1
           = C * ((-i) * h) + (i * S) * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [-Complex.ofReal_exp, zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
-      _ = ((-i) * h) * C + (i * h) * S := by ring
-      _ = ((-i) * h) * C + ((-(-i)) * h) * S := by ring
-      _ = ((-i) * h) * C + (-((-i) * h)) * S := by ring
-      _ = ((-i) * h) * C + (-(((-i) * h) * S)) := by ring
-      _ = ((-i) * h) * C + ((-i) * h) * (-S) := by ring
-      _ = ((-i) * h) * (C + -S) := by ring
+              simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+              rfl
+      _ = ((-i) * h) * C + (i * h) * S := by
+            rw [complex_numbers_form_a_field_mul_comm C ((-i) * h), complex_swap_last i S h]
+      _ = ((-i) * h) * C + ((-(-i)) * h) * S := by
+            rw [complex_double_negation i]
+      _ = ((-i) * h) * C + (-((-i) * h)) * S := by
+            exact congrArg (fun z : ℂ => ((-i) * h) * C + z * S)
+              (neg_mul_eq_neg_mul_complex (-i) h)
+      _ = ((-i) * h) * C + (-(((-i) * h) * S)) := by
+            exact congrArg (fun z : ℂ => ((-i) * h) * C + z)
+              (neg_mul_eq_neg_mul_complex ((-i) * h) S)
+      _ = ((-i) * h) * C + ((-i) * h) * (-S) := by
+            rw [mul_neg_eq_neg_mul_complex]
+      _ = ((-i) * h) * (C + -S) :=
+            (complex_numbers_form_a_field_mul_add _ _ _).symm
       _ = ((-i) * h) * Eneg := by rw [f8]
-      _ = 0 + ((-i) * h) * Eneg := by ring
+      _ = 0 + ((-i) * h) * Eneg := by
+            rw [complex_numbers_form_a_field_add_comm]
+            exact (complex_numbers_form_a_field_add_zero _).symm
       _ = (i * h) * 0 + ((-i) * h) * Eneg := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 0 1 := by
-            simp [-Complex.ofReal_exp, zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
-              Eneg, e, i, h]
+            simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+            rfl
   · calc
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 1 0
           = (-(i * S)) * (i * h) + C * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [-Complex.ofReal_exp, zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
+              simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+              rfl
       _ = -((i * S) * (i * h)) + C * h := by rw [neg_mul_eq_neg_mul_complex]
-      _ = -((i * i) * (S * h)) + C * h := by ring
+      _ = -((i * i) * (S * h)) + C * h := by
+            rw [complex_swap_middle i S i h]
       _ = -((-1 : ℂ) * (S * h)) + C * h := by rw [hii]
-      _ = -(-(S * h)) + C * h := by ring
-      _ = S * h + C * h := by ring
-      _ = C * h + S * h := by ring
-      _ = h * C + h * S := by ring
-      _ = h * (C + S) := by ring
+      _ = -(-(S * h)) + C * h := by
+            rw [show (-1 : ℂ) * (S * h) = -(S * h) from by
+              simpa only [Complex.ofReal_neg, Complex.ofReal_one] using
+                (complex_neg_eq_ofReal_neg_one_mul (S * h)).symm]
+      _ = S * h + C * h := by rw [complex_double_negation]
+      _ = C * h + S * h := complex_numbers_form_a_field_add_comm _ _
+      _ = h * C + h * S := by
+            rw [complex_numbers_form_a_field_mul_comm C h,
+              complex_numbers_form_a_field_mul_comm S h]
+      _ = h * (C + S) := (complex_numbers_form_a_field_mul_add _ _ _).symm
       _ = h * Epos := by rw [f7]
-      _ = h * Epos + 0 := by ring
+      _ = h * Epos + 0 := (complex_numbers_form_a_field_add_zero _).symm
       _ = h * Epos + h * 0 := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 1 0 := by
-            simp [-Complex.ofReal_exp, zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
-              Epos, e, h]
+            simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+            rfl
   · calc
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 1 1
           = (-(i * S)) * ((-i) * h) + C * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [-Complex.ofReal_exp, zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
+              simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+              rfl
       _ = -((i * S) * ((-i) * h)) + C * h := by rw [neg_mul_eq_neg_mul_complex]
-      _ = -((i * (-i)) * (S * h)) + C * h := by ring
+      _ = -((i * (-i)) * (S * h)) + C * h := by
+            rw [complex_swap_middle i S (-i) h]
       _ = -((1 : ℂ) * (S * h)) + C * h := by
             have hf : i * -i = (1 : ℂ) := by rw [mul_neg_eq_neg_mul_complex, hii, complex_double_negation]
             rw [hf]
-      _ = -(S * h) + C * h := by ring
-      _ = C * h + -(S * h) := by ring
-      _ = h * C + -(h * S) := by ring
-      _ = h * C + h * (-S) := by ring
-      _ = h * (C + -S) := by ring
+      _ = -(S * h) + C * h := by rw [complex_numbers_form_a_field_one_mul]
+      _ = C * h + -(S * h) := complex_numbers_form_a_field_add_comm _ _
+      _ = h * C + -(h * S) := by
+            rw [complex_numbers_form_a_field_mul_comm C h,
+              complex_numbers_form_a_field_mul_comm S h]
+      _ = h * C + h * (-S) := by rw [mul_neg_eq_neg_mul_complex]
+      _ = h * (C + -S) := (complex_numbers_form_a_field_mul_add _ _ _).symm
       _ = h * Eneg := by rw [f8]
-      _ = 0 + h * Eneg := by ring
+      _ = 0 + h * Eneg := by
+            rw [complex_numbers_form_a_field_add_comm]
+            exact (complex_numbers_form_a_field_add_zero _).symm
       _ = h * 0 + h * Eneg := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 1 1 := by
-            simp [-Complex.ofReal_exp, zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
-              Eneg, e, h]
+            simp only [matrix_mul_apply_sum, Fin.sum_univ_two]
+            rfl
 
 /-- 零モードの `P₀R₀=R₀P₀=I₂` と `A(θ_M)=P₀D₀P₀⁻¹`。 -/
 theorem diagonalization_A_zero_mode_signed (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :

@@ -65,8 +65,12 @@ theorem exp_gval_step2_product {r : ℕ} (F : HatFermiSetup (r + 1))
           ((if hatIdxOfFin j ∈ finsetOfBinWord ε then (1 : ℝ) else 0) - 1 / 2) := by
     intro j
     have hmem := hatIdxOfFin_mem_finsetOfBinWord ε j
-    generalize ε j = e at hmem ⊢
-    fin_cases e <;> simp_all
+    have heq : (((ε j : ℕ) : ℝ)) =
+        (if hatIdxOfFin j ∈ finsetOfBinWord ε then (1 : ℝ) else 0) := by
+      generalize ε j = e at hmem ⊢
+      fin_cases e <;> simp_all
+    exact congrArg (fun a : ℝ =>
+      hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * (a - 1 / 2)) heq
   calc Real.exp (F.gval (finsetOfBinWord ε))
       = Real.exp (∑ i : HatIdx (r + 1), hatEpsilon F.P (r + 1) i.1 *
           ((if i ∈ finsetOfBinWord ε then (1 : ℝ) else 0) - 1 / 2)) := by rw [gval]
@@ -91,7 +95,7 @@ theorem sum_exp_gval_step2_expansion {r : ℕ} (F : HatFermiSetup (r + 1)) :
     _ = ∏ j : Fin (r + 1),
           (Real.exp (hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * ((1 : ℝ) - 1 / 2)) +
            Real.exp (hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * ((0 : ℝ) - 1 / 2))) :=
-          by simpa using (expansion_of_finite_product_of_two_term_sums_of_real r
+          by simpa only [Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero] using (expansion_of_finite_product_of_two_term_sums_of_real r
             (fun j e => Real.exp (hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * (((e : ℕ) : ℝ) - 1 / 2)))).symm
 
 /-- 本文 Step 2 の積の各因子を `2 cosh(ε̂_μ/2)` にする鎖。 -/
@@ -229,8 +233,12 @@ theorem exp_neg_gval_step3_product {r : ℕ} (F : HatFermiSetup (r + 1))
         ((if hatIdxOfFin j ∈ finsetOfBinWord ε then (1 : ℝ) else 0) - 1 / 2) := by
     intro j
     have hmem := hatIdxOfFin_mem_finsetOfBinWord ε j
-    generalize ε j = e at hmem ⊢
-    fin_cases e <;> simp_all
+    have heq : (((ε j : ℕ) : ℝ)) =
+        (if hatIdxOfFin j ∈ finsetOfBinWord ε then (1 : ℝ) else 0) := by
+      generalize ε j = e at hmem ⊢
+      fin_cases e <;> simp_all
+    exact congrArg (fun a : ℝ =>
+      hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * (a - 1 / 2)) heq
   calc Real.exp (-(F.gval (finsetOfBinWord ε)))
       = Real.exp (-(∑ i : HatIdx (r + 1), hatEpsilon F.P (r + 1) i.1 *
           ((if i ∈ finsetOfBinWord ε then (1 : ℝ) else 0) - 1 / 2))) := by rw [gval]
@@ -261,7 +269,7 @@ theorem sum_exp_neg_gval_step3_expansion {r : ℕ} (F : HatFermiSetup (r + 1)) :
     _ = ∏ j : Fin (r + 1),
         (Real.exp ((-hatEpsilon F.P (r + 1) (hatIdxOfFin j).1) * ((1 : ℝ) - 1 / 2)) +
          Real.exp ((-hatEpsilon F.P (r + 1) (hatIdxOfFin j).1) * ((0 : ℝ) - 1 / 2))) := by
-          simpa using (expansion_of_finite_product_of_two_term_sums_of_real r
+          simpa only [Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero] using (expansion_of_finite_product_of_two_term_sums_of_real r
             (fun j e => Real.exp ((-hatEpsilon F.P (r + 1) (hatIdxOfFin j).1) *
               (((e : ℕ) : ℝ) - 1 / 2)))).symm
 

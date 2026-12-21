@@ -124,14 +124,15 @@ theorem hatPmat_entries_of_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ
             / (((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) * gamma2 P.const (-thetaInteger M μ))
       ∧ hatPmat P.const M hM μ 1 0 = 1 / ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ))
       ∧ hatPmat P.const M hM μ 1 1 = 1 / ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) := by
-  have hb : gamma2 P.const (-thetaInteger M μ) ≠ 0 :=
-    right_ne_zero_of_mul (hatFermi_two_sqrt_mul_b_ne_zero P hM hμ)
+  have hγ : gamma2 P.const (thetaInteger M μ) ≠ 0 :=
+    (hatPmat_diagonalizes_of_nonzero P hM hμ).1
+  have hMZ : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
   have hsq : sqrtMInt (M : ℤ) = ((Real.sqrt (M : ℝ) : ℝ) : ℂ) := by
     simp [sqrtMInt]
-  rw [hatPmat_of_nonzero P.const M hM hμ]
-  simp only [aGeneralPmat, aGeneralCols, aGeneralC, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.smul_cons, smul_eq_mul, Matrix.smul_empty, hsq]
-  refine ⟨by ring, by ring, ?_, ?_⟩ <;> field_simp
+  rw [hatPmat_of_nonzero P.const M hM hμ,
+    ← pAGeneral_eq_aGeneralPmat P hMZ (thetaInteger M μ) hγ]
+  simp only [pAGeneral, hsq]
+  exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- 本文 `def_hat_fermi` の `μ ∈ 𝓜̂°` の式:
 `ψ̂_μ^† = (-r)/(2√M_col b) Ẑ_μ + 1/(2√M_col) Ŷ_μ`。 -/
@@ -164,7 +165,7 @@ theorem hatPsiDag_zero_mode (K : IsingConst) (M : ℕ) (hM : 2 ≤ M) :
       = (Complex.I / ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ))) • integerHatZ M (M : ℤ)
         + (1 / ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ))) • integerHatY M (M : ℤ) := by
   rw [hatPsiDag, hatPmat_zero_mode, hatPmat_zero_mode_entries, div_eq_mul_inv, one_div]
-  simp
+  rfl
 
 /-- 本文 `def_hat_fermi` の零モードの式:
 `ψ̂_{M_col} = (-i)/(2√M_col) Ẑ_{M_col} + 1/(2√M_col) Ŷ_{M_col}`。 -/
@@ -173,6 +174,6 @@ theorem hatPsi_zero_mode (K : IsingConst) (M : ℕ) (hM : 2 ≤ M) :
       = (-Complex.I / ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ))) • integerHatZ M (M : ℤ)
         + (1 / ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ))) • integerHatY M (M : ℤ) := by
   rw [hatPsi, hatPmat_zero_mode, hatPmat_zero_mode_entries, div_eq_mul_inv, one_div]
-  simp
+  rfl
 
 end Ising2D
