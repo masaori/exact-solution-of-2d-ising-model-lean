@@ -4,6 +4,7 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDetAGeneralThet
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 
 namespace Ising2D
 
@@ -73,7 +74,7 @@ theorem gamma_positive_general_theta (P : IsingParam) (θ : ℝ)
       calc gamma1R P.const θ
           = Real.cosh (gammaFn P θ) := hcosh.symm
         _ = Real.cosh 0 := by rw [hzero]
-        _ = (Real.exp 0 + Real.exp (-0)) / 2 := Real.cosh_eq 0
+        _ = (Real.exp 0 + Real.exp (-0)) / 2 := (real_cosh_sinh_eq 0).1
         _ = (Real.exp 0 + Real.exp 0) / 2 := by rw [real_negation_of_zero_is_zero]
         _ = (1 + 1) / 2 := by rw [real_scalar_exp_zero]
         _ = 1 := by norm_num
