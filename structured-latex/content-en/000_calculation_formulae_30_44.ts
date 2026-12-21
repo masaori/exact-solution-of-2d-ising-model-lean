@@ -1634,7 +1634,7 @@ i\,i
     title: { tex: String.raw`\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\bigr)=1_{\mathbb C}` },
     labels: ["exp_of_i_two_pi_integer_is_one"],
     lean: ["Ising2D.exp_of_i_two_pi_integer_is_one"],
-    symbolUses: [{ from: "real_cos_sin_and_pi_used_without_proof", tex: String.raw`\\pi`, lean: "Real.pi" }],
+    symbolUses: [{ from: "real_cos_sin_and_pi_used_without_proof", tex: String.raw`\pi`, lean: "Real.pi" }],
     statement: [
       paragraph([
         "Let ",
