@@ -318,8 +318,14 @@ private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
       (fun ε => constantColumnsForWordSum (v ε)) =
       constantColumnsForWordSum (∑ ε, v ε) := by
     ext i j
-    simp only [binaryWordMatrixSum_tensorPow_eq_sum, binaryWordTensorPow_sum_apply r,
-      constantColumnsForWordSum, Finset.sum_apply]
+    calc
+      (binaryWordMatrixSum_tensorPow r
+          (fun ε => constantColumnsForWordSum (v ε))) i j
+          = ∑ ε, v ε i := by
+              rw [binaryWordMatrixSum_tensorPow_eq_sum, binaryWordTensorPow_sum_apply r]
+              rfl
+      _ = (∑ ε, v ε) i := (sum_binaryWords_vector_apply v i).symm
+      _ = constantColumnsForWordSum (∑ ε, v ε) i j := rfl
   have h := mul_binaryWordMatrixSum_tensorPow r A
     (fun ε => constantColumnsForWordSum (v ε))
   funext i
