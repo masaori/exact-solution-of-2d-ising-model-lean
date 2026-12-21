@@ -667,7 +667,9 @@ theorem boundaryYXY_transpose (r : ℕ) :
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → -1_ℂ`）
     _ = (1 : ℂ) • siteProd (r + 2) (F pauliY pauliY) := by
       have h : (-1 : ℂ) * (-1 : ℂ) = 1 := by
-        simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
+        have hneg : (-1 : ℂ) = ((-1 : ℝ) : ℂ) := by
+          apply Complex.ext <;> norm_num
+        simpa only [hneg] using complex_minus_one_mul_minus_one
       rw [h]                                             -- `minus_one_times_minus_one_is_one_in_cc`
     _ = siteProd (r + 2) (F pauliY pauliY) :=
       one_smul_tensorPow _                              -- `scalar_multiple_by_one`（`TensorPow M` の具体版 `one_smul_tensorPow`）

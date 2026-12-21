@@ -664,7 +664,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
         rw [show ((-1) + 1 : ℝ) = 0 by norm_num]
                           -- 52 行目: ℝ の四則 `(-1) + 1 = 0`
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 + 0 := by
-        rw [Complex.ofReal_zero, complex_zero_times_is_zero (s₂' ^ 2 * u ^ 2)]
+        rw [← complex_zero_eq_ofReal_zero, complex_zero_times_is_zero (s₂' ^ 2 * u ^ 2)]
                           -- 53 行目: `complex_zero_times_is_zero`（`0_ℂ` は略記 `(0)_ℂ`）
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 := by
         rw [complex_numbers_form_a_field_add_zero]
@@ -728,7 +728,7 @@ theorem gamma1R_sq_thetaTilde (M : ℕ) (μ : ℤ) :
                           -- 第 4 行: `square_of_complex_number_is_product` の `z^2 = zz` を右辺から左辺へ
       _ = (g : ℂ) ^ 2 + 0 := (complex_numbers_form_a_field_add_zero _).symm
                           -- 第 5 行: `complex_numbers_form_a_field` の零元を右辺から左辺へ
-      _ = (g : ℂ) ^ 2 + ((0 : ℝ) : ℂ) := by rw [Complex.ofReal_zero]
+      _ = (g : ℂ) ^ 2 + ((0 : ℝ) : ℂ) := by rw [← complex_zero_eq_ofReal_zero]
                           -- 第 6 行: `inclusion_rr_to_cc` の略記 `0_ℂ = (0)_ℂ`
       _ = (g : ℂ) ^ 2 + ((-(r ^ 2) + r ^ 2 : ℝ) : ℂ) := by rw [neg_add_cancel]
                           -- 第 7 行: ℝ の加法逆元 `-a + a = 0`（`a → r^2`）を右辺から左辺へ
