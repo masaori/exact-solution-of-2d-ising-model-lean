@@ -69,7 +69,7 @@ theorem exp_of_i_two_pi_integer_is_one (n : ℤ) :
         omega
       have hcast : (((Int.negSucc m : ℤ) : ℝ)) = -((k : ℤ) : ℝ) := by
         rw [hneg]
-        exact inclusion_zz_to_rr_preserves_negation k
+        exact inclusion_zz_to_rr_neg k (by simp [k])
       have hsum : phase (Int.negSucc m) + phase k = 0 := by
         calc
           phase (Int.negSucc m) + phase k

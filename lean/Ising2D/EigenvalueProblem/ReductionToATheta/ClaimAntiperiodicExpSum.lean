@@ -97,13 +97,6 @@ variable {M : ℕ}
 
 /-! ## 位相因子の補助（`expPhase` を `2M` で使う） -/
 
-/-- `expPhase N (l a) = (expPhase N a)^l`（`l : ℤ`）。 -/
-theorem expPhase_zpow (N : ℕ) (l a : ℤ) : expPhase N (l * a) = (expPhase N a) ^ l := by
-  rw [expPhase, expPhase, ← Complex.exp_int_mul]
-  congr 1
-  push_cast
-  ring
-
 /-- `2M` 乗根の偶数周波数は `M` 乗根そのもの: `expPhase (2M) (2n) = expPhase M n`。 -/
 theorem expPhase_two_mul (hM : M ≠ 0) (n : ℤ) : expPhase (2 * M) (2 * n) = expPhase M n := by
   -- 人手証明の「正の自然数 `N` について `((1_ℕ)_ℤ)_ℝ ≤ N_ℝ`、`((1_ℕ)_ℤ)_ℝ = 1_ℝ` なので `N_ℝ ≥ 1_ℝ > 0_ℝ`、`N_ℝ ≠ 0_ℝ`」（`N → M`）。

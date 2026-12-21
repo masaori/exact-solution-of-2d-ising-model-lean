@@ -34,6 +34,7 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimExpPhaseAuxiliary
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionHatZHatY
 
