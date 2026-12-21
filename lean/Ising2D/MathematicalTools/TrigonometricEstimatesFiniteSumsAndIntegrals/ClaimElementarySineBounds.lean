@@ -14,11 +14,7 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealStrictOrder
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -81,14 +77,12 @@ theorem elementary_sine_bounds_linear {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ R
   have hh : (0:ℝ) ≤ θ / 2 := by linarith
   have hhπ : θ / 2 ≤ Real.pi / 2 := by linarith
   -- 準備: `0 < π/2`
-  have h2ne : (2:ℝ) ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 2).1 real_zero_less_than_two).2 h.symm
-                                        -- `real_zero_less_than_two` と `def_real_strict_order` の `≠` の側（`x → 0, y → 2`）
-  have hinv2 : 0 < (2:ℝ)⁻¹ := real_inverse_of_positive_is_positive 2 real_zero_less_than_two
-                                        -- `real_inverse_of_positive_is_positive`（`a → 2`）
+  have h2ne : (2:ℝ) ≠ 0 := by norm_num
+  have hinv2 : 0 < (2:ℝ)⁻¹ := by norm_num
   have hπhalf : 0 < Real.pi / 2 := by
     have h : 0 < Real.pi * (2:ℝ)⁻¹ :=
-      real_product_of_positives_is_positive _ _ pi_is_positive hinv2
-                                        -- `pi_is_positive` と `real_product_of_positives_is_positive`（`a → π, b → 2^{-1}`）
+      mul_pos pi_is_positive hinv2
+                                        -- `pi_is_positive` と ℝ の順序体の積の正値性
     rwa [← real_div_eq_mul_inv Real.pi 2 h2ne] at h
                                         -- `def_real_quotient`（`y → π, z → 2`）を右辺から左辺へ
   have hsq : (θ / 2) ^ 2 ≤ Real.pi ^ 2 / 4 :=
