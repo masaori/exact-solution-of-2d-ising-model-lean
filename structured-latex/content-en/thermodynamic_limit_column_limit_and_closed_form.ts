@@ -4844,7 +4844,7 @@ x^\top W_{\mathbb{R}}x
 &= \sum_{\epsilon}\check\Lambda_\epsilon\,\|w_\epsilon\|^2
  &&\left(\because\ \text{the preceding equality in}\ \mathbb{R}\ \text{}\right)\\
 &\leq \sum_{\epsilon}\check\Lambda_{\max}\,\|w_\epsilon\|^2
- &&\left(\because\ \text{adding up the inequalities for the terms by the sum of}\ \blkref{def_sum_over_binary_words_of_real_numbers}\ \text{}\right)\\
+ &&\left(\because\ \blkref{finite_sum_of_real_numbers_is_monotone}\ \text{applied to the sum of}\ \blkref{def_sum_over_binary_words_of_real_numbers}\ \text{; the preceding argument establishes the inequality for each term}\right)\\
 &= \check\Lambda_{\max}\sum_{\epsilon}\|w_\epsilon\|^2
  &&\left(\because\ \mathbb{R}\ \text{: distributivity, applied to the sum at each stage of}\ \blkref{def_sum_over_binary_words_of_real_numbers}\ \text{}\right)\\
 &= \check\Lambda_{\max}\,\|x\|^2

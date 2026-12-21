@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfPositiveIsNegative
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
 
 namespace Ising2D
@@ -163,7 +164,7 @@ theorem abs_logTerm_second_le {K : ℝ} (hK : K ∈ Dnbhd) :
   have hinv : 1 / (Real.sinh (2 * K) ^ 2) ≤ 1 / ((0.7353:ℝ) ^ 2) :=
     one_div_le_one_div_of_le (by norm_num) hsq
   have hneg : -(2 / Real.sinh (2 * K) ^ 2) < 0 :=
-    neg_lt_zero.mpr (div_pos (by norm_num) (pow_pos hs _))
+    real_negation_of_positive_is_negative _ (div_pos (by norm_num) (pow_pos hs _))
   rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg, neg_neg]
   calc 2 / Real.sinh (2 * K) ^ 2
       = 2 * (1 / Real.sinh (2 * K) ^ 2) := by ring
@@ -399,7 +400,7 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
       · rw [heq]
       · exact (real_log_strictly_increasing (by linarith) (by norm_num) hlt).le
     exact le_trans hlogle log_472_le
-  have hneg : -(Real.log (|kappaK K| / |K - Kc|)) < 0 := neg_lt_zero.mpr hlb
+  have hneg : -(Real.log (|kappaK K| / |K - Kc|)) < 0 := real_negation_of_positive_is_negative _ hlb
   rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg]
   rw [neg_neg]
   exact hub

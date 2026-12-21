@@ -538,7 +538,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
         L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2)
       ≤ ∑ T : Finset (Fin (r + 1)),
           Lmax * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) :=
-        Finset.sum_le_sum fun T _ => by
+        finite_sum_of_real_numbers_is_monotone_fintype _ _ fun T => by
           have hb := ((eigenvalues_of_V_plus_concrete (M := r + 1) P hM2).2.2.1
             (T.map (finCheckIdxEquiv (r + 1)).toEmbedding)).2
           have hb' : L T ≤ Lmax := by

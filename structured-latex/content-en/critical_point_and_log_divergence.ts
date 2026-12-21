@@ -2030,7 +2030,7 @@ t < 1
 &= 2\sqrt{(rt)^2}^{(\mathbb{R}_{\ge 0})}
    &&(\because\ rt \geq 0,\ \blkref{sqrt_nonnegative_existence_uniqueness}\text{: uniqueness}) \\
 &= 2\sqrt{r^2t^2}^{(\mathbb{R}_{\ge 0})}
-   &&(\because\ \mathbb R\text{: commutativity and associativity of multiplication}) \\
+   &&(\because\ \blkref{product_of_real_powers_is_power_of_product}\ (m \to 2,\ a \to r,\ b \to t)\ \text{from right to left}) \\
 &= 2\sqrt{S\,t^2}^{(\mathbb{R}_{\ge 0})}
    &&(\because\ r^2 = S) \\
 &= 2\sqrt{S(1+S)}^{(\mathbb{R}_{\ge 0})}
@@ -3706,6 +3706,8 @@ G''(\kappa)
 \qquad (\because\ \blkref{nonnegative_real_square_is_monotone}\ \text{applied to}\ 0\leq0.7353\leq\sinh 2K\ \text{})`),
       displayMath(String.raw`\frac{1}{\sinh^2 2K}\leq\frac{1}{0.7353^2}
 \qquad (\because\ \text{the preceding inequality, }\ 0<0.7353^2\ \text{and the order of reciprocals of positive numbers (}\mathbb R\ \text{is an ordered field,}\ \blkref{set_and_algebra_notation}\text{)})`),
+      displayMath(String.raw`-\frac{2}{\sinh^2 2K}<0
+\qquad (\because\ \frac{2}{\sinh^2 2K}>0\ \text{and}\ \blkref{real_negation_of_positive_is_negative})`),
       paragraph(["Using this,"]),
       displayMath(
         String.raw`\begin{aligned}
@@ -3713,7 +3715,7 @@ G''(\kappa)
 &=\left|-\frac{2}{\sinh^2 2K}\right|
    \quad (\because \text{the preceding equality for the second derivative}) \\
 &=\frac{2}{\sinh^2 2K}
-   \quad (\because \sinh 2K>0) \\
+   \quad (\because \blkref{def_real_absolute_value}\ \text{and the preceding negativity bound}) \\
 &=2\cdot\frac{1}{\sinh^2 2K}
    \quad (\because \mathbb R\text{: arithmetic operations}) \\
 &\leq2\cdot\frac{1}{0.7353^2}
@@ -3977,6 +3979,8 @@ G''(\kappa)
         math(String.raw`\log\rho > 0`),
         ".",
       ]),
+      displayMath(String.raw`-\log\rho<0
+\qquad (\because\ \log\rho>0\ \text{and}\ \blkref{real_negation_of_positive_is_negative})`),
       displayMath(
         String.raw`\begin{aligned}
 \left|\log\frac{1}{|\kappa|} - \log\frac{1}{|K-K_c|}\right|
@@ -3985,7 +3989,7 @@ G''(\kappa)
 &= \left|-\log\rho\right|
 &&\bigl(\because\ \mathbb R\text{: arithmetic operations}\bigr)\\
 &= \log\rho
-&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{and}\ \log\rho>0\bigr)\\
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{and the preceding negativity bound}\bigr)\\
 &\leq \log 4.72
 &&\bigl(\because\ \rho\leq4.72\ \text{and}\ \blkref{real_log_strictly_increasing}\text{ (if they are equal, both sides are equal)}\bigr)\\
 &\leq \log\left(1.474^4\right)

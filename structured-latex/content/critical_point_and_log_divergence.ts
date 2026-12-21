@@ -2007,7 +2007,7 @@ t < 1
 &= 2\sqrt{(rt)^2}^{(\mathbb{R}_{\ge 0})}
    &&(\because\ rt \geq 0,\ \blkref{sqrt_nonnegative_existence_uniqueness}\text{ の一意性}) \\
 &= 2\sqrt{r^2t^2}^{(\mathbb{R}_{\ge 0})}
-   &&(\because\ \mathbb R\text{ の乗法の交換律と結合律}) \\
+   &&(\because\ \blkref{product_of_real_powers_is_power_of_product}\ (m \to 2,\ a \to r,\ b \to t)\ \text{を右辺から左辺へ}) \\
 &= 2\sqrt{S\,t^2}^{(\mathbb{R}_{\ge 0})}
    &&(\because\ r^2 = S) \\
 &= 2\sqrt{S(1+S)}^{(\mathbb{R}_{\ge 0})}
@@ -3672,6 +3672,8 @@ G''(\kappa)
 \qquad (\because\ \blkref{nonnegative_real_square_is_monotone}\ \text{を}\ 0\leq0.7353\leq\sinh 2K\ \text{に})`),
       displayMath(String.raw`\frac{1}{\sinh^2 2K}\leq\frac{1}{0.7353^2}
 \qquad (\because\ \text{直前の不等式、}\ 0<0.7353^2\ \text{と正の数の逆数の順序（}\mathbb R\ \text{は順序体}\ \blkref{set_and_algebra_notation}\text{）})`),
+      displayMath(String.raw`-\frac{2}{\sinh^2 2K}<0
+\qquad (\because\ \frac{2}{\sinh^2 2K}>0\ \text{と}\ \blkref{real_negation_of_positive_is_negative})`),
       paragraph(["これを使うと"]),
       displayMath(
         String.raw`\begin{aligned}
@@ -3679,7 +3681,7 @@ G''(\kappa)
 &=\left|-\frac{2}{\sinh^2 2K}\right|
    \quad (\because \text{直前の二階微分の等式}) \\
 &=\frac{2}{\sinh^2 2K}
-   \quad (\because \sinh 2K>0) \\
+   \quad (\because \blkref{def_real_absolute_value}\ \text{と直前の負値の評価}) \\
 &=2\cdot\frac{1}{\sinh^2 2K}
    \quad (\because \mathbb R\text{ の四則}) \\
 &\leq2\cdot\frac{1}{0.7353^2}
@@ -3943,6 +3945,8 @@ G''(\kappa)
         math(String.raw`\log\rho > 0`),
         " である。",
       ]),
+      displayMath(String.raw`-\log\rho<0
+\qquad (\because\ \log\rho>0\ \text{と}\ \blkref{real_negation_of_positive_is_negative})`),
       displayMath(
         String.raw`\begin{aligned}
 \left|\log\frac{1}{|\kappa|} - \log\frac{1}{|K-K_c|}\right|
@@ -3951,7 +3955,7 @@ G''(\kappa)
 &= \left|-\log\rho\right|
 &&\bigl(\because\ \mathbb R\text{ の四則}\bigr)\\
 &= \log\rho
-&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ \log\rho>0\bigr)\\
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と直前の負値の評価}\bigr)\\
 &\leq \log 4.72
 &&\bigl(\because\ \rho\leq4.72\ \text{と}\ \blkref{real_log_strictly_increasing}\text{（等しいときは両辺が等しい）}\bigr)\\
 &\leq \log\left(1.474^4\right)

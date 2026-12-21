@@ -38,6 +38,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
 
 namespace Ising2D
 
@@ -137,7 +138,8 @@ theorem sinh_gammaK (θ κ : ℝ) : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Qf
             _ = 2 * Real.sqrt ((Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)) ^ 2) :=
               congrArg (fun x : ℝ => 2 * x) hrt_root
     _ = 2 * Real.sqrt (Real.sqrt (Sfun θ κ) ^ 2 * Real.sqrt (1 + Sfun θ κ) ^ 2) := by
-          rw [mul_pow]
+          rw [product_of_real_powers_is_power_of_product 2
+            (Real.sqrt (Sfun θ κ)) (Real.sqrt (1 + Sfun θ κ))]
     _ = 2 * Real.sqrt (Sfun θ κ * Real.sqrt (1 + Sfun θ κ) ^ 2) := by
           rw [(real_sqrt_nonneg_and_sq _ hS).2]
     _ = 2 * Real.sqrt (Sfun θ κ * (1 + Sfun θ κ)) := by

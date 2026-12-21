@@ -4766,7 +4766,7 @@ x^\top W_{\mathbb{R}}x
 &= \sum_{\epsilon}\check\Lambda_\epsilon\,\|w_\epsilon\|^2
  &&\left(\because\ \text{直前の}\ \mathbb{R}\ \text{の等式}\right)\\
 &\leq \sum_{\epsilon}\check\Lambda_{\max}\,\|w_\epsilon\|^2
- &&\left(\because\ \text{各項の不等式を}\ \blkref{def_sum_over_binary_words_of_real_numbers}\ \text{の和で足し合わせる}\right)\\
+ &&\left(\because\ \blkref{finite_sum_of_real_numbers_is_monotone}\ \text{を}\ \blkref{def_sum_over_binary_words_of_real_numbers}\ \text{の和に当てる。各項の大小は直前に示した}\right)\\
 &= \check\Lambda_{\max}\sum_{\epsilon}\|w_\epsilon\|^2
  &&\left(\because\ \mathbb{R}\ \text{の分配律を}\ \blkref{def_sum_over_binary_words_of_real_numbers}\ \text{の各段の和へ}\right)\\
 &= \check\Lambda_{\max}\,\|x\|^2
