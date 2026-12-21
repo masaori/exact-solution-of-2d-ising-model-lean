@@ -2122,7 +2122,11 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         math(String.raw`\check{Z}_{\mu_{\mathbb Z}} = \sum_{k=1}^{N} e_{k,\mu}Z_{k_{\mathbb Z}}`),
         "、",
         math(String.raw`\check{Y}_{\mu_{\mathbb Z}} = \sum_{k=1}^{N} e_{k,\mu}Y_{k_{\mathbb Z}}`),
-        " である。",
+        " である。係数の指数をこの形で読むときは ",
+        math(String.raw`(k_{\mathbb R}\tilde\theta_{\mu_{\mathbb Z}})_{\mathbb C}=(k_{\mathbb R})_{\mathbb C}(\tilde\theta_{\mu_{\mathbb Z}})_{\mathbb C}`),
+        "（",
+        ref("real_inclusion_preserves_product"),
+        "）を使う。",
       ]),
       paragraph([
         "準備 1（",

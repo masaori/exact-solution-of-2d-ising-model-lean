@@ -2137,7 +2137,11 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         math(String.raw`\check{Z}_{\mu_{\mathbb Z}} = \sum_{k=1}^{N} e_{k,\mu}Z_{k_{\mathbb Z}}`),
         " and ",
         math(String.raw`\check{Y}_{\mu_{\mathbb Z}} = \sum_{k=1}^{N} e_{k,\mu}Y_{k_{\mathbb Z}}`),
-        ".",
+        ". Reading the coefficient exponent in this form uses ",
+        math(String.raw`(k_{\mathbb R}\tilde\theta_{\mu_{\mathbb Z}})_{\mathbb C}=(k_{\mathbb R})_{\mathbb C}(\tilde\theta_{\mu_{\mathbb Z}})_{\mathbb C}`),
+        " (",
+        ref("real_inclusion_preserves_product"),
+        ").",
       ]),
       paragraph([
         "Preparation 1 (the terms with ",
