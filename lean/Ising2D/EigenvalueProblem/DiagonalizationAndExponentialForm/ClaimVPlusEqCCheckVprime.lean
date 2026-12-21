@@ -19,6 +19,8 @@
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimTVPlusEqTCheckVprime
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.LemmaCentralizerIsScalar
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
 
 namespace Ising2D
@@ -97,13 +99,13 @@ theorem exists_smul_of_TConj_eq (u v : (TensorPow M)ˣ)
     intro hzero
     have : (1 : TensorPow M) = 0 := by
       have := W.mul_inv
-      rw [hzero, zero_mul] at this
+      rw [hzero, zero_matrix_mul_tensorPow] at this
       exact this.symm
     exact one_ne_zero this
   have hc0 : c ≠ 0 := by
     intro hc0
     apply hWne
-    rw [hc, hc0, zero_smul]
+    rw [hc, hc0, zero_smul_tensorPow]
   refine ⟨c, hc0, ?_⟩
   have huv : (u : TensorPow M) = (v : TensorPow M) * (W : TensorPow M) := by
     rw [hWdef, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
