@@ -4223,6 +4223,51 @@ t^{-1}
 \end{aligned}`,
       ),
       paragraph([
+        "次に ",
+        math(String.raw`R_\mu^{(0)} = I - \check n_\mu`),
+        " の転置共役を求める。",
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より 1 以上であるため、後で単位行列の正定値性を使える。",
+        math(String.raw`\overline{1_{\mathbb C}}=1_{\mathbb C}`),
+        " は ",
+        ref("complex_conjugate_of_real_inclusion"),
+        "（実数の ",
+        math(String.raw`1_{\mathbb R}`),
+        "）より、",
+        math(String.raw`\overline{-1_{\mathbb C}}=-1_{\mathbb C}`),
+        " は準備 (a)（",
+        math(String.raw`r\to1_{\mathbb R}`),
+        "）より従う。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(I-\check n_\mu)^*
+&= (I+(-\check n_\mu))^*
+&&\bigl(\because\ \blkref{matrix_difference_is_sum_with_negation}\bigr)\\
+&= (1_{\mathbb C}I+(-\check n_\mu))^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\text{ を右辺から左辺へ}\bigr)\\
+&= (1_{\mathbb C}I+(-1_{\mathbb C})\check n_\mu)^*
+&&\bigl(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\bigr)\\
+&= \overline{1_{\mathbb C}}I^*+\overline{-1_{\mathbb C}}\check n_\mu^*
+&&\bigl(\because\ \blkref{star_preserves_norm_and_limits}\text{ (1) の線型性}\bigr)\\
+&= 1_{\mathbb C}I^*+\overline{-1_{\mathbb C}}\check n_\mu^*
+&&\bigl(\because\ \blkref{complex_conjugate_of_real_inclusion}\ (r\to1_{\mathbb R})\bigr)\\
+&= 1_{\mathbb C}I^*+(-1_{\mathbb C})\check n_\mu^*
+&&\bigl(\because\ \text{準備 (a)}\ (r\to1_{\mathbb R})\bigr)\\
+&= I^*+(-1_{\mathbb C})\check n_\mu^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
+&= I^*+(-\check n_\mu^*)
+&&\bigl(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\text{ を右辺から左辺へ}\bigr)\\
+&= I^*-\check n_\mu^*
+&&\bigl(\because\ \blkref{matrix_difference_is_sum_with_negation}\text{ を右辺から左辺へ}\bigr)\\
+&= I-\check n_\mu^*
+&&\bigl(\because\ \blkref{identity_matrix_is_positive_definite}\text{ の単位行列のエルミート性 }I^*=I\bigr)\\
+&= I-\check n_\mu
+&&\bigl(\because\ \text{上で示した}\ \check n_\mu^*=\check n_\mu\bigr)
+\end{aligned}`),
+      paragraph([
         ref("def_check_Q_epsilon"),
         " の ",
         math(String.raw`\check{Q}_\epsilon = \prod_{\mu=1}^{M_{\mathrm{col}}}R_\mu^{(\epsilon_\mu)}`),
@@ -4244,7 +4289,7 @@ t^{-1}
 &= \left(R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\right)^*\cdots\left(R_1^{(\epsilon_1)}\right)^*
 &&\left(\because\ \blkref{star_preserves_norm_and_limits}\text{ (1) の }(XW)^*=W^*X^*\text{ の反復適用}\right)\\
 &= R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\cdots R_1^{(\epsilon_1)}
-&&\left(\because\ \check n_\mu^*=\check n_\mu\text{、}I^*=I\text{ と、}\blkref{star_preserves_norm_and_limits}\text{ (1) の線型性による }(I-\check n_\mu)^*=I^*-\check n_\mu^*\right)\\
+&&\left(\because\ \check n_\mu^*=\check n_\mu\text{ と直前の }(I-\check n_\mu)^*=I-\check n_\mu\text{ を各因子へ}\right)\\
 &= R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}
 &&\left(\because\ \text{因子の可換性。}\blkref{check_number_operators_commute}\text{ (2) の }\check n_\mu\check n_\nu=\check n_\nu\check n_\mu\text{ と、分配律による }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{ など}\right)\\
 &= \check{Q}_\epsilon

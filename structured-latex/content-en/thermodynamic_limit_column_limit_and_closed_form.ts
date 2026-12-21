@@ -4282,6 +4282,51 @@ t^{-1}
 \end{aligned}`,
       ),
       paragraph([
+        "Next, compute the conjugate transpose of ",
+        math(String.raw`R_\mu^{(0)} = I - \check n_\mu`),
+        ". Here ",
+        "the matrix dimension ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " is at least one by ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        ", so the positive definiteness of the identity matrix applies below. Also, ",
+        math(String.raw`\overline{1_{\mathbb C}}=1_{\mathbb C}`),
+        " follows from ",
+        ref("complex_conjugate_of_real_inclusion"),
+        " with real ",
+        math(String.raw`1_{\mathbb R}`),
+        ", and ",
+        math(String.raw`\overline{-1_{\mathbb C}}=-1_{\mathbb C}`),
+        " follows from Preparation (a) with ",
+        math(String.raw`r\to1_{\mathbb R}`),
+        ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(I-\check n_\mu)^*
+&= (I+(-\check n_\mu))^*
+&&\bigl(\because\ \blkref{matrix_difference_is_sum_with_negation}\bigr)\\
+&= (1_{\mathbb C}I+(-\check n_\mu))^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\text{ from right to left}\bigr)\\
+&= (1_{\mathbb C}I+(-1_{\mathbb C})\check n_\mu)^*
+&&\bigl(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\bigr)\\
+&= \overline{1_{\mathbb C}}I^*+\overline{-1_{\mathbb C}}\check n_\mu^*
+&&\bigl(\because\ \blkref{star_preserves_norm_and_limits}\text{ (1), linearity}\bigr)\\
+&= 1_{\mathbb C}I^*+\overline{-1_{\mathbb C}}\check n_\mu^*
+&&\bigl(\because\ \blkref{complex_conjugate_of_real_inclusion}\ (r\to1_{\mathbb R})\bigr)\\
+&= 1_{\mathbb C}I^*+(-1_{\mathbb C})\check n_\mu^*
+&&\bigl(\because\ \text{Preparation (a)}\ (r\to1_{\mathbb R})\bigr)\\
+&= I^*+(-1_{\mathbb C})\check n_\mu^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
+&= I^*+(-\check n_\mu^*)
+&&\bigl(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\text{ from right to left}\bigr)\\
+&= I^*-\check n_\mu^*
+&&\bigl(\because\ \blkref{matrix_difference_is_sum_with_negation}\text{ from right to left}\bigr)\\
+&= I-\check n_\mu^*
+&&\bigl(\because\ \blkref{identity_matrix_is_positive_definite}\text{ gives the identity's Hermitian property }I^*=I\bigr)\\
+&= I-\check n_\mu
+&&\bigl(\because\ \text{established above}\ \check n_\mu^*=\check n_\mu\bigr)
+\end{aligned}`),
+      paragraph([
         "For ",
         math(String.raw`\check{Q}_\epsilon = \prod_{\mu=1}^{M_{\mathrm{col}}}R_\mu^{(\epsilon_\mu)}`),
         " of ",
@@ -4304,7 +4349,7 @@ t^{-1}
 &= \left(R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\right)^*\cdots\left(R_1^{(\epsilon_1)}\right)^*
 &&\left(\because\ \blkref{star_preserves_norm_and_limits}\text{ (1): }(XW)^*=W^*X^*\text{ applied repeatedly}\right)\\
 &= R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\cdots R_1^{(\epsilon_1)}
-&&\left(\because\ \check n_\mu^*=\check n_\mu\text{, }I^*=I\text{, and }\blkref{star_preserves_norm_and_limits}\text{ (1): by linearity, }(I-\check n_\mu)^*=I^*-\check n_\mu^*\right)\\
+&&\left(\because\ \check n_\mu^*=\check n_\mu\text{ and the preceding }(I-\check n_\mu)^*=I-\check n_\mu\text{ for each factor}\right)\\
 &= R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}
 &&\left(\because\ \text{commutativity of the factors: }\blkref{check_number_operators_commute}\text{ (2): }\check n_\mu\check n_\nu=\check n_\nu\check n_\mu\text{, and by distributivity }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{, etc.}\right)\\
 &= \check{Q}_\epsilon

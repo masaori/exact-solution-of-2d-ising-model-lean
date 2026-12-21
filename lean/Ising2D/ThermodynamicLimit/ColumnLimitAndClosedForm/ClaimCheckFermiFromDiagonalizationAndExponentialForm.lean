@@ -29,6 +29,11 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfHermitianIsHermitian
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimIdentityMatrixIsPositiveDefinite
 
 namespace Ising2D
 
@@ -345,9 +350,26 @@ theorem defFactor_conjTranspose (T : Finset (Fin M)) (ν : Fin M) : (F.defFactor
   by_cases h : ν ∈ T
   · rw [F.defFactor_of_mem' h, F.nOp_conjTranspose]
   · rw [F.defFactor_of_notMem' h]
-    have hlin := conjTranspose_add_smul_tensorPow (1 : ℂ) (-1 : ℂ) (1 : TensorPow M) (F.nOp ν)
-    simpa only [one_smul, neg_one_smul, star_one, star_neg, sub_eq_add_neg,
-      Matrix.conjTranspose_one, F.nOp_conjTranspose] using hlin
+    have hstar1 : star (1 : ℂ) = 1 := by
+      simpa only [Complex.ofReal_one] using complex_conjugate_of_real_inclusion (1 : ℝ)
+    have hstarNeg1 : star (-1 : ℂ) = -1 := by
+      simpa only [Complex.ofReal_one] using star_neg_real_inclusion (1 : ℝ)
+    calc
+      ((1 : TensorPow M) - F.nOp ν)ᴴ
+          = ((1 : TensorPow M) + (-F.nOp ν))ᴴ := by rw [sub_eq_add_neg_tensorPow]
+      _ = ((1 : ℂ) • (1 : TensorPow M) + (-F.nOp ν))ᴴ := by rw [one_smul_tensorPow]
+      _ = ((1 : ℂ) • (1 : TensorPow M) + (-1 : ℂ) • F.nOp ν)ᴴ := by
+        rw [neg_eq_neg_one_smul_tensorPow]
+      _ = star (1 : ℂ) • (1 : TensorPow M)ᴴ + star (-1 : ℂ) • (F.nOp ν)ᴴ :=
+        conjTranspose_add_smul_tensorPow _ _ _ _
+      _ = (1 : ℂ) • (1 : TensorPow M)ᴴ + star (-1 : ℂ) • (F.nOp ν)ᴴ := by rw [hstar1]
+      _ = (1 : ℂ) • (1 : TensorPow M)ᴴ + (-1 : ℂ) • (F.nOp ν)ᴴ := by rw [hstarNeg1]
+      _ = (1 : TensorPow M)ᴴ + (-1 : ℂ) • (F.nOp ν)ᴴ := by rw [one_smul_tensorPow]
+      _ = (1 : TensorPow M)ᴴ + (-(F.nOp ν)ᴴ) := by rw [← neg_eq_neg_one_smul_tensorPow]
+      _ = (1 : TensorPow M)ᴴ - (F.nOp ν)ᴴ := by rw [sub_eq_add_neg_tensorPow]
+      _ = (1 : TensorPow M) - (F.nOp ν)ᴴ := by
+        rw [(identity_matrix_is_positive_definite_tensorPow (card_conf_is_at_least_one M)).1]
+      _ = (1 : TensorPow M) - F.nOp ν := by rw [F.nOp_conjTranspose]
 
 /-- **原文 (4) 後半**: `Q̌_ε^* = Q̌_ε`（`Q̌_ε` の定義（冒頭）の積を開き、積の順の反転・各因子のエルミート性・因子の可換性を当てる）。 -/
 theorem Qproj_conjTranspose : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), (F.Qproj T)ᴴ = F.Qproj T
