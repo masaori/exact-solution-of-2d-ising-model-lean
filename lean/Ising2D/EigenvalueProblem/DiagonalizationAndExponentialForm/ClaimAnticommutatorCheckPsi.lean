@@ -44,6 +44,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
@@ -180,9 +181,12 @@ private theorem checkPsi_gamma2_product (K : IsingConst) (M : ℕ) (μ : ℤ) :
     _ = ((-((checkR K M μ : ℝ) * checkR K M μ) : ℝ) : ℂ) := by
           rw [square_of_real_number_is_product]
     _ = (-1 : ℂ) * (((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ) := by
-          apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+          rw [show (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) by
+            apply Complex.ext <;> norm_num]
+          simp only [complex_ofReal_eq_mk, complex_mk_mul_mk,
+            mul_zero, zero_mul, sub_zero, neg_one_mul, add_zero]
     _ = -((((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ)) := by
-          simpa only [Complex.ofReal_neg, Complex.ofReal_one] using
+          simpa only [Complex.ofReal_neg, complex_one_eq_ofReal_one.symm] using
             (complex_neg_eq_ofReal_neg_one_mul
               ((((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ))).symm
     _ = -(((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) := by
