@@ -102,17 +102,16 @@ theorem V1_restriction_endMap_smul_apply (c : ℂ) (A : TensorPow M) (f : Conf M
     endMap (c • A) f = c • endMap A f :=
   congrFun ((end_is_algebra_isomorphism M).1.2.1 c A) f
 
-/-- 人手本文の「`A ↦ \hat{A}` は `ℂ`-線型」（`end_is_algebra_isomorphism` (1)）の和を、有限和へ繰り返したもの。 -/
-theorem V1_restriction_endMap_sum_apply {ι : Type*} (s : Finset ι) (A : ι → TensorPow M)
-    (f : Conf M → ℂ) : endMap (∑ i ∈ s, A i) f = ∑ i ∈ s, endMap (A i) f := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-      -- `\hat{0} = \widehat{0·0} = 0·\hat{0} = 0`
-      rw [Finset.sum_empty, Finset.sum_empty, ← zero_smul ℂ (0 : TensorPow M),
-        V1_restriction_endMap_smul_apply, zero_smul]
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha,
+/-- 人手本文の「`A ↦ \hat{A}` は `ℂ`-線型」（`end_is_algebra_isomorphism` (1)）の和を、有限和へ繰り返したもの。
+本文の和は `m=1,…,M`（`M ≥ 2`）で空にならないので、空でない有限和について一点の和から帰納する。 -/
+theorem V1_restriction_endMap_sum_apply {ι : Type*} (s : Finset ι) (hs : s.Nonempty)
+    (A : ι → TensorPow M) (f : Conf M → ℂ) :
+    endMap (∑ i ∈ s, A i) f = ∑ i ∈ s, endMap (A i) f := by
+  induction hs using Finset.Nonempty.cons_induction with
+  | singleton a =>
+      rw [Finset.sum_singleton, Finset.sum_singleton]
+  | cons a s ha _ ih =>
+      rw [Finset.sum_cons, Finset.sum_cons,
         congrFun ((end_is_algebra_isomorphism M).1.1 _ _) f, Pi.add_apply, ih]
 
 /-- 人手本文 Step 3: `εA=Aε` なら、`\hat{A}` は `η`-固有空間を保つ。
@@ -184,10 +183,14 @@ theorem V1_restriction_sector_invariance {K1 ηsign η : ℂ} (hM : 2 ≤ M)
 
 /-- 人手本文 Step 4: 固有ベクトル上では Jordan--Wigner 生成子の境界行列 `ε` を
 固有値 `η` へ置き換えられる（`\widehat{εW} = \hat{ε}∘\hat{W}`、Step 3 の `\hat{W}f ∈ 𝓕^{(η)}`、`end` の線型性）。 -/
-theorem H1JordanWigner_mulVec_eq_H1 {ηsign η : ℂ} (hηsign : ηsign = -η)
+theorem H1JordanWigner_mulVec_eq_H1 {ηsign η : ℂ} (hM : 2 ≤ M) (hηsign : ηsign = -η)
     {f : Conf M → ℂ} (hf : endMap (epsilon M) f = η • f) :
     endMap (H1JordanWigner M) f = endMap (H1 M ηsign) f := by
-  rw [H1JordanWigner, H1, V1_restriction_endMap_sum_apply, V1_restriction_endMap_sum_apply]
+  have hne : (Finset.univ : Finset (Fin M)).Nonempty :=
+    ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+  rw [H1JordanWigner, H1,
+    V1_restriction_endMap_sum_apply _ hne,
+    V1_restriction_endMap_sum_apply _ hne]
   refine Finset.sum_congr rfl fun m _ => ?_
   by_cases hm : (m : ℕ) + 1 = M
   · rw [if_pos hm, lastSign_of_last hm, hηsign]
@@ -205,12 +208,12 @@ theorem H1JordanWigner_mulVec_eq_H1 {ηsign η : ℂ} (hηsign : ηsign = -η)
   · rw [if_neg hm, lastSign_of_not_last hm, one_smul]
 
 /-- 人手本文 Step 4: 二つの指数生成子は `η`-固有ベクトルへの作用が一致する（`\hat{G}f = \hat{G}^{(+)}f`）。 -/
-theorem V1_generators_mulVec_eq {K1 ηsign η : ℂ} (hηsign : ηsign = -η)
+theorem V1_generators_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M) (hηsign : ηsign = -η)
     {f : Conf M → ℂ} (hf : endMap (epsilon M) f = η • f) :
     endMap ((Complex.I * K1) • H1JordanWigner M) f
       = endMap ((Complex.I * K1) • H1 M ηsign) f := by
   rw [V1_restriction_endMap_smul_apply, V1_restriction_endMap_smul_apply,
-    H1JordanWigner_mulVec_eq_H1 hηsign hf]
+    H1JordanWigner_mulVec_eq_H1 hM hηsign hf]
 
 /-- 人手本文 Step 5: 固有空間の不変性（Step 3）と Step 4 を使い、`\hat{G}^n f = (\hat{G}^{(+)})^n f` を `n` の帰納法で示す。
 写像の冪は `\hat{G}^0 := id`、`\hat{G}^{n+1} := \hat{G}^n ∘ \hat{G}`（Lean の `(endMap A)^[n]`、`Function.iterate_succ_apply`）。 -/
@@ -227,7 +230,7 @@ theorem V1_generators_pow_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
   | succ n ih =>
       have hAf : endMap (epsilon M) (endMap A f) = η • endMap A f :=
         (V1_restriction_sector_invariance (K1 := K1) (ηsign := ηsign) hM hf).2.1  -- Step 3: `g := \hat{G}f ∈ 𝓕^{(η)}`
-      have hABf : endMap A f = endMap B f := V1_generators_mulVec_eq hηsign hf   -- Step 4
+      have hABf : endMap A f = endMap B f := V1_generators_mulVec_eq hM hηsign hf   -- Step 4
       calc (endMap A)^[n + 1] f
           = (endMap A)^[n] (endMap A f) := Function.iterate_succ_apply _ _ _  -- 写像の冪の定義
         _ = (endMap B)^[n] (endMap A f) := ih hAf                    -- 帰納法の仮定を `g ∈ 𝓕^{(η)}` に適用
