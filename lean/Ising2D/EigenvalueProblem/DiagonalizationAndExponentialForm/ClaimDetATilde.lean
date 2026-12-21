@@ -54,6 +54,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 
 namespace Ising2D
 
@@ -764,7 +765,7 @@ theorem gamma1_gt_1_prep_absGamma2_sq_pos {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
       < absGamma2 P.const (thetaTilde M μ) * absGamma2 P.const (thetaTilde M μ) :=
     mul_lt_mul_of_pos_right hr hr                             -- `r > 0` の両辺に `0 < r` を掛ける
   have h2 : 0 < absGamma2 P.const (thetaTilde M μ) * absGamma2 P.const (thetaTilde M μ) := by
-    rw [zero_mul] at h1; exact h1                             -- `0·r = 0`
+    rw [real_zero_times_is_zero] at h1; exact h1              -- `real_zero_times_is_zero`（`x → r`）
   rw [square_of_real_number_is_product]; exact h2
                           -- `square_of_real_number_is_product`（`r → |γ_2(θ)|`）を右辺から左辺へ
 

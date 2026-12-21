@@ -5425,7 +5425,7 @@ c_2s_2^*
 &\Longrightarrow\ r \cdot r > 0 \cdot r
 &&(\because\ r > 0\ \text{with both sides multiplied by}\ 0 < r\ \text{})\\
 &\Longrightarrow\ r \cdot r > 0
-&&(\because\ 0 \cdot r = 0)\\
+&&(\because\ \blkref{real_zero_times_is_zero}\ (x \to r))\\
 &\Longrightarrow\ r^2 > 0
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \left|\gamma_2(\theta)\right|)\ \text{from the right-hand side to the left-hand side}\bigr)
 \end{aligned}`,

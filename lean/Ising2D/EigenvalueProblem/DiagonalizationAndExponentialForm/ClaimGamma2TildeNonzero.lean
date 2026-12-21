@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
@@ -259,17 +260,40 @@ theorem gamma2_step1_zero (θ : ℝ) (h : gamma2 P.const θ = 0) :
       _ = b * 0 := by rw [haw]                         -- 仮定 `a(θ)w(θ) = 0_ℂ`
       _ = 0 * b := mul_comm _ _                        -- 積の可換律（`complex_numbers_form_a_field`）
       _ = 0 := complex_zero_times_is_zero _            -- `complex_zero_times_is_zero`
+  -- 本文の `w(θ)` の成分を求める 4 行の鎖。零との積などは各成分の初等計算である。
+  have hw_components : w =
+      (⟨P.const.c1 * Real.cos θ - P.const.s1 * P.const.c2, -Real.sin θ⟩ : ℂ) := by
+    calc w
+        = (⟨P.const.c1, 0⟩ : ℂ) * ⟨Real.cos θ, 0⟩ +
+            (⟨-1, 0⟩ : ℂ) * ((⟨0, 1⟩ : ℂ) * ⟨Real.sin θ, 0⟩) +
+            (⟨-1, 0⟩ : ℂ) * (⟨P.const.s1, 0⟩ * ⟨P.const.c2, 0⟩) := by
+          simp only [hw, complex_sub_eq_add_neg, complex_neg_eq_ofReal_neg_one_mul,
+            complex_ofReal_eq_mk]
+          rfl
+          -- 1 行目: `w`、複素数の差・符号反転、実数の包含、虚数単位の定義
+      _ = (⟨P.const.c1 * Real.cos θ, 0⟩ : ℂ) +
+            (⟨-1, 0⟩ : ℂ) * ⟨0, Real.sin θ⟩ +
+            (⟨-1, 0⟩ : ℂ) * ⟨P.const.s1 * P.const.c2, 0⟩ := by
+          rw [complex_mk_mul_mk, complex_mk_mul_mk, complex_mk_mul_mk]
+          simp only [zero_mul, mul_zero, sub_zero, zero_add, add_zero, one_mul,
+            complex_mk_mul_mk]
+          -- 2 行目: `definition_of_cc` の積を三か所に適用
+      _ = (⟨P.const.c1 * Real.cos θ, 0⟩ : ℂ) +
+            ⟨0, -Real.sin θ⟩ + ⟨-(P.const.s1 * P.const.c2), 0⟩ := by
+          rw [complex_mk_mul_mk, complex_mk_mul_mk]
+          simp only [zero_mul, mul_zero, sub_zero, add_zero, neg_one_mul]
+          -- 3 行目: `definition_of_cc` の積を二か所に適用
+      _ = ⟨P.const.c1 * Real.cos θ - P.const.s1 * P.const.c2, -Real.sin θ⟩ := by
+          rw [complex_mk_add_mk, complex_mk_add_mk]
+          simp only [zero_add, add_zero, sub_eq_add_neg]
+          -- 4 行目: `definition_of_cc` の和
   -- 3 段目と 4 段目: `w(θ)` の成分 `(c_1cos θ − s_1c_2, −sin θ)` が `(0, 0)` に等しく、成分ごとに等しい
   have hre : P.const.c1 * Real.cos θ - P.const.s1 * P.const.c2 = 0 := by
-    have := congrArg Complex.re hw0
-    simp only [hw, Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
-      Complex.I_im, Complex.zero_re, mul_zero, zero_mul, sub_zero] at this
-    linarith
+    have := congrArg Complex.re (hw_components.symm.trans hw0)
+    exact this
   have him : -Real.sin θ = 0 := by
-    have := congrArg Complex.im hw0
-    simp only [hw, Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
-      Complex.I_im, Complex.zero_im, mul_zero, zero_mul, one_mul, add_zero, zero_add, sub_zero] at this
-    linarith
+    have := congrArg Complex.im (hw_components.symm.trans hw0)
+    exact this
   -- 5 段目: 第 1 式を `c_1cos θ = s_1c_2` へ（`gamma2_step1_first_equation_iff` の前者から後者への向き）
   refine ⟨(gamma2_step1_first_equation_iff P θ).1 hre, ?_⟩
   -- 6 段目: 第 2 式を `sin θ = 0` へ（人手の 3 行）

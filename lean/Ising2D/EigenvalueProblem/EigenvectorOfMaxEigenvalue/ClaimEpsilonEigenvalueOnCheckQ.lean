@@ -57,6 +57,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
 
 namespace Ising2D
 
@@ -75,13 +76,22 @@ private theorem matrix_sub_zero_tensorPow_from_concrete (A : TensorPow M) : A - 
       C (finFunctionFinEquiv i) (finFunctionFinEquiv j)) h
   simpa only [B, Matrix.sub_apply, Matrix.zero_apply, Equiv.symm_apply_apply] using hij
 
+private theorem zero_mulVec_tensorPow_from_concrete (v : Conf M → ℂ) :
+    (0 : TensorPow M) *ᵥ v = 0 := by
+  let B : TensorPow M := fun i _ => v i
+  have h := zero_matrix_mul_tensorPow B
+  funext i
+  have hi := congrArg (fun C : TensorPow M => C i (fun _ => 0)) h
+  simpa only [Matrix.mul_apply, Matrix.mulVec, dotProduct, B, Matrix.zero_apply,
+    Pi.zero_apply] using hi
+
 private theorem mulVec_zero_from_concrete (A : TensorPow M) (v : Conf M → ℂ) :
     A *ᵥ (0 : Conf M → ℂ) = 0 :=
   calc A *ᵥ (0 : Conf M → ℂ)
-      = A *ᵥ ((0 : TensorPow M) *ᵥ v) := by rw [Matrix.zero_mulVec]
+      = A *ᵥ ((0 : TensorPow M) *ᵥ v) := by rw [zero_mulVec_tensorPow_from_concrete]
     _ = (A * (0 : TensorPow M)) *ᵥ v := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
     _ = (0 : TensorPow M) *ᵥ v := by rw [zero_matrix_is_right_zero_tensorPow]
-    _ = 0 := Matrix.zero_mulVec v
+    _ = 0 := zero_mulVec_tensorPow_from_concrete v
 
 private theorem neg_eq_neg_one_smul_confVec_from_concrete (v : Conf M → ℂ) :
     -v = (-1 : ℂ) • v :=
@@ -408,8 +418,9 @@ theorem eta_unique {T : Finset (Fin M)} {η : ℂ} (h : epsilon M * F.Qproj T = 
 /-! 人手の (2) は `im Q̌_ε` の `0` でない元 `q`（`Q̌_ε q = q`、`εq = η_ε q`。下の `eta_insert` の冒頭で取る）の上で計算する。
 以下の 4 つは人手の Step 1 の 3 本の鎖と Step 3 の前半の鎖で、calc の各行が人手の各行に当たる。
 数ベクトルの上の行のうち、`mat_mult_associative` は数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` で受け、`Matrix.mulVec_smul`
-（`scalar_multiple_factors_out_of_right_factor`）は mathlib の定理で受け、`Oq = 0`・`A0 = 0`・`(−A)q = −(Aq)`・
-`v − 0 = v`・`−v = (−1)v` も数ベクトルの版が本文の具体版に無いので mathlib の `Matrix.zero_mulVec`・`Matrix.mulVec_zero`・
+（`scalar_multiple_factors_out_of_right_factor`）は mathlib の定理で受ける。
+`Oq = 0` は `zero_matrix_mul_tensorPow` を数ベクトルの列に適用して受け、`A0 = 0`・`(−A)q = −(Aq)`・
+`v − 0 = v`・`−v = (−1)v` は数ベクトルの版が本文の具体版に無いので mathlib の `Matrix.mulVec_zero`・
 `Matrix.neg_mulVec`・`sub_zero`・`neg_one_smul` で受ける。必要十分版は `Ising2D/NecSuf/SignReversalOnGeneratorVector.lean` で、
 同じ行の calc である。 -/
 
@@ -422,7 +433,7 @@ theorem nOp_mulVec_generator_eq_zero {T : Finset (Fin M)} {μ : Fin M} (hμ : μ
                                                         -- `mat_mult_associative`
     _ = (0 : TensorPow M) *ᵥ q := by rw [F.nOp_mul_Qproj_of_notMem hμ]
                                                         -- `check_joint_eigenspace_decomposition` (3) の `ε(ν) = 0` の場合の `ň_νQ̌_ε = O`（`ν → μ`）
-    _ = 0 := Matrix.zero_mulVec q                       -- `zero_matrix_is_left_zero_of_mat_mult`（右の因子が数ベクトル）
+    _ = 0 := zero_mulVec_tensorPow_from_concrete q      -- `zero_matrix_is_left_zero_of_mat_mult`（右の因子が数ベクトル）
 
 /-- **原文 (2) Step 1** の `ψ̌_{M_col+1−μ}(ψ̌_μ^† q) = q` の 6 行の鎖（Lean の `ann μ` が人手の `ψ̌_{M_col+1−μ}`）。 -/
 theorem ann_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} (hn : F.nOp μ *ᵥ q = 0) :
