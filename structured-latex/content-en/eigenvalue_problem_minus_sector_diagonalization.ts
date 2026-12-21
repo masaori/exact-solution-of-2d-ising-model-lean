@@ -8711,8 +8711,10 @@ s_1c_2
 &&(\because\ \text{assumption}\ e(0) = 0)\\
 &= \left(\cosh 0\right)^2 - 0
 &&(\because\ \mathbb{R}\ \text{:}\ a - 0 = a\ (a \to (\cosh 0)^2)\ \text{, from the right-hand side to the left-hand side; }\blkref{set_and_algebra_notation})\\
-&= \left(\cosh 0\right)^2 - 0^2
+&= \left(\cosh 0\right)^2 - 0\cdot 0
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&= \left(\cosh 0\right)^2 - 0^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \left(\cosh 0\right)^2 - \left(\sinh 0\right)^2
 &&\bigl(\because\ \blkref{sinh_zero}\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= 1
@@ -8741,6 +8743,8 @@ s_1c_2
 &&\bigl(\because\ \blkref{abs_basic_properties}\ (2)\ (z \to \gamma_2(\theta_{M_{\mathrm{col}}}))\bigr)\\
 &\Longrightarrow\ g^2 = 1 + 0^2
 &&\bigl(\because\ \text{the Preparation:}\ g^2 = 1 + r^2\ (\blkref{det_A_general_theta})\bigr)\\
+&\Longrightarrow\ g^2 = 1 + 0\cdot 0
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0)\bigr)\\
 &\Longrightarrow\ g^2 = 1 + 0
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
 &\Longrightarrow\ g^2 = 1
@@ -8869,6 +8873,8 @@ e(0)
 &&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (2)\ (x \to 0)\bigr)\\
 &= 1 + 0^2
 &&\bigl(\because\ \blkref{sinh_zero}\bigr)\\
+&= 1 + 0\cdot 0
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0)\bigr)\\
 &= 1 + 0
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
 &= 1

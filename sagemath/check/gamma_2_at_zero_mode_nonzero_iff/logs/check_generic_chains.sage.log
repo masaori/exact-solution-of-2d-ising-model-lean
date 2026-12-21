@@ -4,13 +4,15 @@ PASS (⇐) 第 2 行 = 第 3 行（gamma_at_zero_mode の関係のイデアル�
 PASS (⇐) 第 3 行 = 第 4 行（仮定 e(0) = 0 の関係のイデアルで一致し、関係なしでは異なる）
 PASS (⇐) 第 4 行 = 第 5 行（a - 0 = a を右辺から左辺へ。多項式として等しい）
 PASS (⇐) 第 5 行 = 第 6 行（real_zero_times_is_zero を右辺から左辺へ。多項式として等しい）
-PASS (⇐) 第 6 行 = 第 7 行（sinh_zero を右辺から左辺へ の関係のイデアルで一致し、関係なしでは異なる）
-PASS (⇐) 第 7 行 = 第 8 行（cosh_sinh_basic_properties (2)（x → 0） の関係のイデアルで一致し、関係なしでは異なる）
+PASS (⇐) 第 6 行 = 第 7 行（square_of_real_number_is_product を右辺から左辺へ。多項式として等しい）
+PASS (⇐) 第 7 行 = 第 8 行（sinh_zero を右辺から左辺へ の関係のイデアルで一致し、関係なしでは異なる）
+PASS (⇐) 第 8 行 = 第 9 行（cosh_sinh_basic_properties (2)（x → 0） の関係のイデアルで一致し、関係なしでは異なる）
 PASS cosh^2 u - sinh^2 u = 1（exp u = E の QQ(E)。cosh_sinh_basic_properties (2) の中身）
 PASS cosh 0 = 1、sinh 0 = 0（exp 0 = 1。sinh_zero）
 PASS (⇐) 含意 第 2 行: 1 + r^2 = 1 の両辺から 1 を引くと r^2 = 0
 PASS (⇐) 含意 第 3 行: r·r = 0 の解は r = 0 だけ（根基 (r)。零因子が無い）
-PASS (⇒) 含意 第 4 行: 0^2 = 0·0 = 0（real_zero_times_is_zero）
+PASS (⇒) 含意: 0^2 = 0·0（square_of_real_number_is_product）
+PASS (⇒) 含意: 0·0 = 0（real_zero_times_is_zero）
 PASS (⇒) 含意 第 5・6 行: 1 + 0 = 1（加法の単位元）、1 = 1·1 = 1^2（乗法の単位元）
 PASS (⇒) 含意 第 7 行: g^2 - 1^2 = (g - 1)(g + 1)（cosh_sinh_basic_properties (4) の中身）
 PASS (⇒) 含意 第 7 行: g^2 = 1^2 の正の根は g = 1 だけ
@@ -20,5 +22,5 @@ PASS e(0) < 0 の場合の鎖の第 4 行: -0 = 0（real_negation_of_zero_is_zer
 PASS 零モードの c_1 - s_1 c_2 = -(Y(Z-1) - (Z+1))(Y(Z-1) + (Z+1))/(4YZ)（QQ(Y, Z)）
 PASS Y(Z-1) - (Z+1) = (Z - 1)(Y - X)。Y, Z > 1 で第 2 因子 Y(Z-1) + (Z+1) > 0 なので、c_1 - s_1 c_2 = 0 ⟺ Y = X ⟺ e(0) = 0
 PASS s_2^* = 2Z/(Z^2 - 1) は Z > 1 で 0 でない。よって γ_2(θ_M) = i s_2^*(c_1 - s_1c_2) = 0 ⟺ e(0) = 0
--- gamma_2_at_zero_mode_nonzero_iff: 一般の点の鎖: 21/21 PASS
+-- gamma_2_at_zero_mode_nonzero_iff: 一般の点の鎖: 23/23 PASS
 RESULT: PASS

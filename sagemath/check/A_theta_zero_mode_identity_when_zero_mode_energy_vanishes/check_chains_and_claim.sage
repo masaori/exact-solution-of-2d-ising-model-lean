@@ -51,11 +51,12 @@ chain_c = [
     ((cc0**2 - ss0**2) + ss0**2, None),        # ℝ で a = (a - b) + b
     (1 + ss0**2, cc0**2 - ss0**2 - 1),         # cosh_sinh_basic_properties (2)（x → 0）
     (1 + Pc(0)**2, ss0),                       # sinh_zero
+    (1 + Pc(0)*Pc(0), None),                   # square_of_real_number_is_product（0^2 = 0·0）
     (1 + Pc(0), None),                         # real_zero_times_is_zero（0·0 = 0）
     (Pc(1), None),                             # 0 は加法の単位元
     (Pc(1)**2, None),                          # 1·1 = 1 を右辺から左辺へ
 ]
-names_c = ["a = (a - b) + b", "cosh_sinh_basic_properties (2)", "sinh_zero", "real_zero_times_is_zero",
+names_c = ["a = (a - b) + b", "cosh_sinh_basic_properties (2)", "sinh_zero", "square_of_real_number_is_product", "real_zero_times_is_zero",
            "加法の単位元", "乗法の単位元を右辺から左辺へ"]
 for j in range(1, len(chain_c)):
     prev, cur = chain_c[j-1][0], chain_c[j][0]

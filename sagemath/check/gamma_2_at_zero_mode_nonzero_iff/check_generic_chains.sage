@@ -1,5 +1,5 @@
 # 対象ラベル: gamma_2_at_zero_mode_nonzero_iff
-# (⇐) の鎖 8 行と含意の鎖、(⇒) の含意の鎖と e(0) の場合分けの鎖を、値を不定元に置いた多項式で写し、各行の根拠の関係だけが生成するイデアルを法として
+# (⇐) の鎖と含意の鎖、(⇒) の含意の鎖と e(0) の場合分けの鎖を、値を不定元に置いた多項式で写し、各行の根拠の関係だけが生成するイデアルを法として
 # 隣の行と一致し、関係なしでは異なること（対照）を確かめる。浮動小数点なし。
 #   不定元: g = γ_1(θ_M)、rr = r = |γ_2(θ_M)|、ce = cosh e(0)、c0 = cosh 0、s0 = sinh 0。
 # 関係の中身（cosh 0 = 1、sinh 0 = 0、cosh^2 - sinh^2 = 1）は、def_cosh_sinh の式で exp を不定元 E に置いた QQ(E) で別に確かめる。
@@ -10,19 +10,21 @@ rep = Report("gamma_2_at_zero_mode_nonzero_iff: 一般の点の鎖")
 
 P = PolynomialRing(QQ, 'g,rr,ce,c0,s0')
 g, rr, ce, c0, s0 = P.gens()
-# (⇐) の鎖 8 行。関係が None の行は環の恒等式（a - 0 = a、0^2 = 0）で、多項式として等しいことを確かめる。
+# (⇐) の鎖。関係が None の行は環の恒等式で、多項式として等しいことを確かめる。
 rows = [
     (1 + rr**2, None),
     (g**2, g**2 - (1 + rr**2)),        # det_A_general_theta を右辺から左辺へ（g^2 = 1 + r^2）
     (ce**2, g - ce),                    # gamma_at_zero_mode（g = cosh e(0)）
     (c0**2, ce - c0),                   # 仮定 e(0) = 0
     (c0**2 - 0, None),                  # ℝ で a - 0 = a を右辺から左辺へ
-    (c0**2 - P(0)**2, None),            # real_zero_times_is_zero（0·0 = 0）を右辺から左辺へ
+    (c0**2 - P(0)*P(0), None),          # real_zero_times_is_zero（0·0 = 0）を右辺から左辺へ
+    (c0**2 - P(0)**2, None),            # square_of_real_number_is_product（0^2 = 0·0）を右辺から左辺へ
     (c0**2 - s0**2, s0),                # sinh_zero を右辺から左辺へ
     (P(1), c0**2 - s0**2 - 1),          # cosh_sinh_basic_properties (2)（x → 0）
 ]
 names = ["det_A_general_theta を右辺から左辺へ", "gamma_at_zero_mode", "仮定 e(0) = 0", "a - 0 = a を右辺から左辺へ",
-         "real_zero_times_is_zero を右辺から左辺へ", "sinh_zero を右辺から左辺へ", "cosh_sinh_basic_properties (2)（x → 0）"]
+         "real_zero_times_is_zero を右辺から左辺へ", "square_of_real_number_is_product を右辺から左辺へ",
+         "sinh_zero を右辺から左辺へ", "cosh_sinh_basic_properties (2)（x → 0）"]
 for j in range(1, len(rows)):
     prev, cur = rows[j-1][0], rows[j][0]
     rel = rows[j][1]
@@ -42,7 +44,8 @@ rep.check((1 + rq**2) - 1 == rq**2, "(⇐) 含意 第 2 行: 1 + r^2 = 1 の両�
 rep.check(Q.ideal([rq**2]).radical() == Q.ideal([rq]), "(⇐) 含意 第 3 行: r·r = 0 の解は r = 0 だけ（根基 (r)。零因子が無い）")
 # (⇒) の含意の鎖: r = 0 ⇒ g^2 = 1 + 0^2 ⇒ g^2 = 1 + 0 ⇒ g^2 = 1 ⇒ g^2 = 1^2 ⇒ g = 1
 G = PolynomialRing(QQ, 'gg'); gg = G.gen()
-rep.check(QQ(0)**2 == QQ(0)*QQ(0) == 0, "(⇒) 含意 第 4 行: 0^2 = 0·0 = 0（real_zero_times_is_zero）")
+rep.check(QQ(0)**2 == QQ(0)*QQ(0), "(⇒) 含意: 0^2 = 0·0（square_of_real_number_is_product）")
+rep.check(QQ(0)*QQ(0) == 0, "(⇒) 含意: 0·0 = 0（real_zero_times_is_zero）")
 rep.check(1 + QQ(0) == 1 and QQ(1)**2 == 1, "(⇒) 含意 第 5・6 行: 1 + 0 = 1（加法の単位元）、1 = 1·1 = 1^2（乗法の単位元）")
 rep.check(gg**2 - 1 == (gg - 1)*(gg + 1), "(⇒) 含意 第 7 行: g^2 - 1^2 = (g - 1)(g + 1)（cosh_sinh_basic_properties (4) の中身）")
 rep.check([rt for rt, _ in (gg**2 - 1).roots(QQ) if rt > 0] == [1], "(⇒) 含意 第 7 行: g^2 = 1^2 の正の根は g = 1 だけ")
