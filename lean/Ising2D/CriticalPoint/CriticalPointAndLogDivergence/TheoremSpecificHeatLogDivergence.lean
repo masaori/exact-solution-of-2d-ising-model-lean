@@ -36,6 +36,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimLogOnePlusAtMostArgument
@@ -161,7 +162,9 @@ theorem abs_logTerm_second_le {K : ℝ} (hK : K ∈ Dnbhd) :
     nonnegative_real_square_is_monotone (by norm_num) hs.le hl
   have hinv : 1 / (Real.sinh (2 * K) ^ 2) ≤ 1 / ((0.7353:ℝ) ^ 2) :=
     one_div_le_one_div_of_le (by norm_num) hsq
-  rw [abs_neg, abs_of_nonneg (by positivity)]
+  have hneg : -(2 / Real.sinh (2 * K) ^ 2) < 0 :=
+    neg_lt_zero.mpr (div_pos (by norm_num) (pow_pos hs _))
+  rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg, neg_neg]
   calc 2 / Real.sinh (2 * K) ^ 2
       = 2 * (1 / Real.sinh (2 * K) ^ 2) := by ring
     _ ≤ 2 * (1 / ((0.7353:ℝ) ^ 2)) :=
@@ -174,7 +177,8 @@ theorem abs_Gfirst_mul_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : kappaK
   rw [real_abs_of_product]
   have h1 := abs_Gfirst_le hκ
   have h2 := abs_kappaSecond_le hK
-  nlinarith [abs_nonneg (Gfirst (kappaK K)), abs_nonneg (kappaSecond K), h1, h2]
+  nlinarith [(real_abs_of_nonneg_and_of_neg (Gfirst (kappaK K))).2.2,
+    (real_abs_of_nonneg_and_of_neg (kappaSecond K)).2.2, h1, h2]
 
 /-- `|G''(κ)| ≤ (1/2π)log(1/|κ|) + 6/5`（`second_derivative_log_divergence` の系）。 -/
 theorem abs_Gsecond_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
@@ -200,7 +204,8 @@ theorem abs_Gsecond_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
           + |(1 / (2 * Real.pi)) * Real.log (1 / |κ|)| :=
         real_abs_triangle_inequality _ _
     _ = |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)|
-          + (1 / (2 * Real.pi)) * Real.log (1 / |κ|) := by rw [abs_of_nonneg hterm]
+          + (1 / (2 * Real.pi)) * Real.log (1 / |κ|) := by
+            rw [(real_abs_of_nonneg_and_of_neg _).1 hterm]
     _ ≤ (1 / (2 * Real.pi)) * Real.log (1 / |κ|) + 6 / 5 := by linarith
 
 /-- **人手証明 Step 4**: `|(κ'² - 16)G''(κ)| ≤ 15.96`。
@@ -252,7 +257,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
       = |kappaDeriv K ^ 2 - 16| * |Gsecond (kappaK K)| := real_abs_of_product _ _
     -- (∵ kappa_of_K_basic (5) と second_derivative_log_divergence)
     _ ≤ (24.7 * |kappaK K|) * ((1 / (2 * Real.pi)) * L + 6/5) :=
-        mul_le_mul hq hGa (abs_nonneg _) (by positivity)
+        mul_le_mul hq hGa (real_abs_of_nonneg_and_of_neg _).2.2 (by positivity)
     -- (∵ ℝ の分配律)
     _ = 24.7 * ((1 / (2 * Real.pi)) * (|kappaK K| * L) + 6/5 * |kappaK K|) := by ring
     -- (∵ |κ| ≤ 0.472 と |κ| log(1/|κ|) ≤ 1/2)
@@ -273,7 +278,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
 /-- **人手証明 Step 5**: `|16 G''(κ) - (8/π)log(1/|κ|)| ≤ 19.2`。 -/
 theorem abs_sixteen_Gsecond_sub_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     |16 * (Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|))| ≤ 19.2 := by
-  rw [real_abs_of_product, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 16)]
+  rw [real_abs_of_product, (real_abs_of_nonneg_and_of_neg _).1 (by norm_num : (0:ℝ) ≤ 16)]
   have h := second_derivative_log_divergence.2 h0 h1
   linarith [h]
 
@@ -377,24 +382,26 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
     have hprod := (real_log_of_product (one_div_pos.2 hkpos) (div_pos hkpos ht)).2
     rw [hfactor] at hprod
     linarith
-  rw [hratio, abs_neg]
+  rw [hratio]
   have hq1 : (3.53:ℝ) ≤ |kappaK K| / |K - Kc| := by rw [le_div_iff₀ ht]; linarith
   have hq2 : |kappaK K| / |K - Kc| ≤ 4.72 := by rw [div_le_iff₀ ht]; linarith
-  have hlb : (0:ℝ) ≤ Real.log (|kappaK K| / |K - Kc|) := by
+  have hlb : (0:ℝ) < Real.log (|kappaK K| / |K - Kc|) := by
     have hgt : (1:ℝ) < |kappaK K| / |K - Kc| := by linarith
     have hlog1 : Real.log 1 = 0 := by
       rw [← real_scalar_exp_zero, Real.log_exp]
     have hlogpos : Real.log 1 < Real.log (|kappaK K| / |K - Kc|) :=
       real_log_strictly_increasing (by norm_num) (by linarith) hgt
     rw [hlog1] at hlogpos
-    exact hlogpos.le
+    exact hlogpos
   have hub : Real.log (|kappaK K| / |K - Kc|) ≤ 1.896 := by
     have hlogle : Real.log (|kappaK K| / |K - Kc|) ≤ Real.log 4.72 := by
       rcases eq_or_lt_of_le hq2 with heq | hlt
       · rw [heq]
       · exact (real_log_strictly_increasing (by linarith) (by norm_num) hlt).le
     exact le_trans hlogle log_472_le
-  rw [abs_of_nonneg hlb]
+  have hneg : -(Real.log (|kappaK K| / |K - Kc|)) < 0 := neg_lt_zero.mpr hlb
+  rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg]
+  rw [neg_neg]
   exact hub
 
 /-- **人手証明 Step 7**: `|d²f/dK²(K) - (8/π)log(1/|K-K_c|)| ≤ 49`。 -/
@@ -415,7 +422,7 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
     rw [show (8 / Real.pi) * Real.log (1 / |kappaK K|)
         - (8 / Real.pi) * Real.log (1 / |K - Kc|)
         = (8 / Real.pi) * (Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)) by ring,
-      real_abs_of_product, abs_of_nonneg hcoefnn]
+      real_abs_of_product, (real_abs_of_nonneg_and_of_neg _).1 hcoefnn]
   calc |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |K - Kc|)|
       ≤ |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|)|
         + |(8 / Real.pi) * Real.log (1 / |kappaK K|)

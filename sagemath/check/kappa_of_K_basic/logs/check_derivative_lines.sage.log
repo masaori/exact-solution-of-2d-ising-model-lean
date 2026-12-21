@@ -29,12 +29,16 @@ PASS κ'' の鎖のまとめ 1→2
 PASS κ'' の鎖のまとめ 2→3
 PASS κ'' 対照: 合成の 2 を落とすと一致しない
 PASS h の準備: sinh²t = sinh(t) sinh(t)（square_of_real_number_is_product）
+PASS h の準備: (sinh(t) sinh(t))² = (sinh²t)²（square_of_real_number_is_product）
+PASS h の準備: (sinh²t)² = sinh⁴t（指数法則）
 PASS h' の鎖 1 行目の左辺 Dv(cosh/sinh^2) を商の形と独立に作った（Dv は QQ(v) の導分）
 PASS h' の鎖 0→1 行目
 PASS h' の鎖 1→2 行目
 PASS h' の鎖 2→3 行目
 PASS h' の鎖 3→4 行目
 PASS h' の鎖 4→5 行目
+PASS h' の鎖 5→6 行目
+PASS h' の鎖 6→7 行目
 PASS |κ''(K)| = 4h(2K): 4cosh 2K/sinh^2 2K が h の t = 2K（v ↦ v^2）での値の 4 倍
 PASS (κ'^2)' = 2κ'κ''（積の微分）
 PASS 対照: (κ'^2)' ≠ κ'κ''

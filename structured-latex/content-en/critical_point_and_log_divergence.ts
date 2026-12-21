@@ -1581,6 +1581,13 @@ K_2^*
         " (3)). The square is the product ",
       ]),
       displayMath(String.raw`\sinh^2 t = (\sinh t)(\sinh t)\qquad (\because\ \blkref{square_of_real_number_is_product}\ (r \to \sinh t))`),
+      displayMath(String.raw`\begin{aligned}
+((\sinh t)(\sinh t))^2
+&= (\sinh^2 t)^2
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r \to \sinh t)) \\
+&= \sinh^4 t
+&&(\because\ \mathbb R\text{: exponent law}).
+\end{aligned}`),
       paragraph([
         math(String.raw`h`),
         " is differentiable, and for ",
@@ -1592,8 +1599,12 @@ K_2^*
 h'(t)
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\,(\sinh\cdot\sinh)'(t)}{\sinh^4 t}
 &&(\because\ \text{the rule for derivatives for quotients}) \\
+&= \frac{\cosh'(t)\sinh^2 t - \cosh t\bigl(\sinh'(t)\sinh t+\sinh t\,\sinh'(t)\bigr)}{\sinh^4 t}
+&&(\because\ \text{the rule for derivatives for products}) \\
+&= \frac{\cosh'(t)\sinh^2 t - \cosh t\bigl(\sinh t\,\sinh'(t)+\sinh t\,\sinh'(t)\bigr)}{\sinh^4 t}
+&&(\because\ \mathbb{R}\text{: commutativity of multiplication}) \\
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\cdot 2\sinh t\,\sinh'(t)}{\sinh^4 t}
-&&(\because\ \text{the rule for derivatives for products, and }\mathbb{R}\text{: commutativity of multiplication}) \\
+&&(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a\to\sinh t\,\sinh'(t))) \\
 &= \frac{\sinh t\cdot\sinh^2 t - \cosh t\cdot 2\sinh t\cosh t}{\sinh^4 t}
 &&(\because\ \blkref{cosh_derivative}\text{ and }\blkref{sinh_derivative}) \\
 &= \frac{\sinh^2 t - 2\cosh^2 t}{\sinh^3 t}

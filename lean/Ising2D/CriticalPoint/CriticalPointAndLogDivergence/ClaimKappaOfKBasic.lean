@@ -27,6 +27,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhStrictlyIncreasing
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
 
 namespace Ising2D
 
@@ -331,7 +332,8 @@ noncomputable def hCoshOverSinhSq (t : ℝ) : ℝ := Real.cosh t / Real.sinh t ^
 人手の鎖の 1 行目（微分の公式の商）が `HasDerivAt.div`、2 行目（微分の公式の積）が `HasDerivAt.mul`、
 3 行目（`cosh_derivative`・`sinh_derivative`）が具体版 `cosh_derivative`・`sinh_derivative` で、
 Lean ではこの 3 行が導関数の値を作る段に入り、下の `calc` は値の側の残りの行
-（`ℝ` の乗法の交換律、`ℝ` の四則（`sinh t ≠ 0`）、`cosh_sinh_basic_properties` (2) の `sinh² t = cosh² t − 1`）を 1 行ずつ追う。 -/
+（`square_of_real_number_is_product`、`ℝ` の乗法の交換律、`real_sum_of_two_equal_terms_is_twice`、
+`ℝ` の指数法則、`ℝ` の四則（`sinh t ≠ 0`）、`cosh_sinh_basic_properties` (2)）を 1 行ずつ追う。 -/
 theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
     HasDerivAt hCoshOverSinhSq ((-1 - Real.cosh t ^ 2) / Real.sinh t ^ 3) t := by
   have hs : Real.sinh t > 0 := real_sinh_pos_of_pos ht
@@ -342,6 +344,22 @@ theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
   have hquot := (cosh_derivative t).div hprod hss
   have hfun : hCoshOverSinhSq = fun x => Real.cosh x / (Real.sinh x * Real.sinh x) := by
     funext x; simp only [hCoshOverSinhSq, square_of_real_number_is_product]
+  have hnum (s c : ℝ) :
+      s * (s * s) - c * (c * s + s * c) = s * s ^ 2 - c * (2 * s * c) := by
+    calc
+      s * (s * s) - c * (c * s + s * c)
+          = s * s ^ 2 - c * (c * s + s * c) := by
+            rw [square_of_real_number_is_product]
+      _ = s * s ^ 2 - c * (s * c + s * c) := by
+            rw [mul_comm c s]
+      _ = s * s ^ 2 - c * (2 * (s * c)) := by
+            rw [← real_sum_of_two_equal_terms_is_twice (s * c)]
+      _ = s * s ^ 2 - c * (2 * s * c) := by
+            rw [mul_assoc]
+  have hden (s : ℝ) : (s * s) ^ 2 = s ^ 4 := by
+    calc
+      (s * s) ^ 2 = (s ^ 2) ^ 2 := by rw [← square_of_real_number_is_product s]
+      _ = s ^ 4 := (pow_mul s 2 2).symm
   have hv :
       (Real.sinh t * (Real.sinh t * Real.sinh t)
           - Real.cosh t * (Real.cosh t * Real.sinh t + Real.sinh t * Real.cosh t))
@@ -352,8 +370,8 @@ theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
           / (Real.sinh t * Real.sinh t) ^ 2
         = (Real.sinh t * Real.sinh t ^ 2 - Real.cosh t * (2 * Real.sinh t * Real.cosh t))
             / Real.sinh t ^ 4 := by
-          -- `ℝ` の乗法の交換律（人手の 2 行目の `2 sinh t sinh'(t)` と `sinh^4 t`）
-          ring
+          -- 本文の積・交換律・同じ二項の和と、分母の平方を四乗に直す二段
+          rw [hnum, hden]
       _ = (Real.sinh t ^ 2 - 2 * Real.cosh t ^ 2) / Real.sinh t ^ 3 := by
           -- `ℝ` の四則（`sinh t ≠ 0`）
           field_simp

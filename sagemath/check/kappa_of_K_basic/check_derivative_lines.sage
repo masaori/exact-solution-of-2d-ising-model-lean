@@ -83,15 +83,19 @@ check("κ'' 対照: 合成の 2 を落とすと一致しない", -2 * ch2 / sh2^
 
 # (4) h(t) = cosh t/sinh^2 t の h' の鎖（ここでは v = exp(t)）
 check("h の準備: sinh²t = sinh(t) sinh(t)（square_of_real_number_is_product）", sh^2 == sh * sh)
+check("h の準備: (sinh(t) sinh(t))² = (sinh²t)²（square_of_real_number_is_product）", (sh * sh)^2 == (sh^2)^2)
+check("h の準備: (sinh²t)² = sinh⁴t（指数法則）", (sh^2)^2 == sh^4)
 h = ch / sh^2
 H = [Dv(h),
      (Dv(ch) * sh^2 - ch * Dv(sh * sh)) / sh^4,       # 商
-     (Dv(ch) * sh^2 - ch * 2 * sh * Dv(sh)) / sh^4,   # 積と交換律
+     (Dv(ch) * sh^2 - ch * (Dv(sh) * sh + sh * Dv(sh))) / sh^4,  # 積
+     (Dv(ch) * sh^2 - ch * (sh * Dv(sh) + sh * Dv(sh))) / sh^4,  # 交換律
+     (Dv(ch) * sh^2 - ch * 2 * sh * Dv(sh)) / sh^4,   # 同じ二項の和
      (sh * sh^2 - ch * 2 * sh * ch) / sh^4,            # cosh' = sinh、sinh' = cosh
      (sh^2 - 2 * ch^2) / sh^3,                         # 四則
      (-1 - ch^2) / sh^3]                               # sinh^2 = cosh^2 − 1
 check("h' の鎖 1 行目の左辺 Dv(cosh/sinh^2) を商の形と独立に作った（Dv は QQ(v) の導分）", Dv(h) == Dv(ch / sh^2))
-for j in range(5):
+for j in range(len(H) - 1):
     check(f"h' の鎖 {j}→{j+1} 行目", H[j] == H[j + 1])
 check("|κ''(K)| = 4h(2K): 4cosh 2K/sinh^2 2K が h の t = 2K（v ↦ v^2）での値の 4 倍",
       4 * ch2 / sh2^2 == 4 * h.subs(v=v^2))

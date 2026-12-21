@@ -35,6 +35,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerUnconditional
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
@@ -195,8 +196,10 @@ theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := b
   have h1div4pi : 0 < 1 / (4 * Real.pi) := by
     simpa only [one_div] using hinv4pi
                                         -- `def_real_quotient`（`y → 1, z → 4π`）の表示
-  rw [Gfirst_eq_integral_pos hκ, real_abs_of_product, abs_of_nonneg h1div4pi.le]
-  rw [abs_of_nonneg (by linarith [pi_is_positive] : (0:ℝ) ≤ 2 * Real.pi - 0)] at hbound
+  rw [Gfirst_eq_integral_pos hκ, real_abs_of_product,
+    (real_abs_of_nonneg_and_of_neg _).1 h1div4pi.le]
+  rw [(real_abs_of_nonneg_and_of_neg _).1
+    (by linarith [pi_is_positive] : (0:ℝ) ≤ 2 * Real.pi - 0)] at hbound
   rw [div_mul_eq_mul_div, div_le_div_iff₀ h4pi (by norm_num)]
   nlinarith [hbound, hpi]
 
@@ -733,10 +736,10 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
   have hterm2 : |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)| ≤ 2.108 :=
     calc |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)|
         ≤ Real.cosh κ * (|Real.log (2 * Real.pi)| + |ρ|) := by
-          rw [real_abs_of_product, abs_of_pos hcoshκpos]
+          rw [real_abs_of_product, (real_abs_of_nonneg_and_of_neg _).1 hcoshκpos.le]
           exact mul_le_mul_of_nonneg_left (real_abs_triangle_inequality _ _) hcoshκpos.le
       _ ≤ 1.1277 * (1.8380 + 0.0310) := by
-          rw [abs_of_nonneg hlog2pi_nn]
+          rw [(real_abs_of_nonneg_and_of_neg _).1 hlog2pi_nn]
           apply mul_le_mul (by linarith) (by linarith) (by positivity) (by norm_num)
       _ ≤ 2.108 := by norm_num
   calc |Real.cosh κ * Real.log (Real.pi / δ) - Real.log (1 / κ)|
@@ -744,7 +747,9 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
         rw [hdecomp]
     _ ≤ |(Real.cosh κ - 1) * Real.log (1 / κ)| + |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)| :=
         real_abs_triangle_inequality _ _
-    _ ≤ 0.093 + 2.108 := by rw [abs_of_nonneg hterm1.1]; linarith [hterm1.2]
+    _ ≤ 0.093 + 2.108 := by
+      rw [(real_abs_of_nonneg_and_of_neg _).1 hterm1.1]
+      linarith [hterm1.2]
     _ = 2.201 := by norm_num
 
 set_option maxHeartbeats 1000000 in
@@ -858,7 +863,8 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     rw [hGs]; ring
   have hmid : |Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))|
       ≤ 0.915 := by
-    rw [real_abs_of_product, abs_of_nonneg (by positivity : (0:ℝ) ≤ Real.cosh κ / 2)]
+    rw [real_abs_of_product,
+      (real_abs_of_nonneg_and_of_neg _).1 (by positivity : (0:ℝ) ≤ Real.cosh κ / 2)]
     calc Real.cosh κ / 2 * |Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2))|
         ≤ 1.1277 / 2 * 1.621 := by gcongr
       _ ≤ 0.915 := by norm_num
@@ -903,7 +909,8 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     field_simp [h2pine]
   calc |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / κ)|
       = 1 / (2 * Real.pi) * |2 * Real.pi * Gsecond κ - Real.log (1 / κ)| := by
-        rw [hscale, real_abs_of_product, abs_of_pos h1div2pi]
+        rw [hscale, real_abs_of_product,
+          (real_abs_of_nonneg_and_of_neg _).1 h1div2pi.le]
     _ ≤ 1 / (2 * Real.pi) * 6.731 := mul_le_mul_of_nonneg_left htot h1div2pi.le
     _ = 6.731 / (2 * Real.pi) := by ring
     _ ≤ 6.731 / 6.2831 := by gcongr
@@ -1012,10 +1019,10 @@ theorem second_derivative_log_divergence_abs {κ : ℝ} (h0 : κ ≠ 0) (h1 : |�
     |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| ≤ 6/5 := by
   rcases lt_or_gt_of_ne h0 with hneg | hpos
   · have hpos' : 0 < -κ := by linarith
-    have habs : |κ| = -κ := abs_of_neg hneg
+    have habs : |κ| = -κ := (real_abs_of_nonneg_and_of_neg _).2.1 hneg
     rw [habs, ← Gsecond_neg κ]
     exact second_derivative_log_divergence_pos hpos' (by rw [← habs]; exact h1)
-  · have habs : |κ| = κ := abs_of_pos hpos
+  · have habs : |κ| = κ := (real_abs_of_nonneg_and_of_neg _).1 hpos.le
     rw [habs]
     exact second_derivative_log_divergence_pos hpos (by rw [← habs]; exact h1)
 
