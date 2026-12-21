@@ -7049,6 +7049,7 @@ I_{st}
     kind: "definition",
     title: { text: "Kronecker products of matrix units" },
     labels: ["def_kronecker_matrix_units"],
+    lean: ["Ising2D.kroneckerMatrixUnits"],
     statement: [
       paragraph([
         "Let ",

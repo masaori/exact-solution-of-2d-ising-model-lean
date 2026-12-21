@@ -6888,6 +6888,7 @@ I_{st}
     kind: "definition",
     title: { text: "行列単位のクロネッカー積" },
     labels: ["def_kronecker_matrix_units"],
+    lean: ["Ising2D.kroneckerMatrixUnits"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
