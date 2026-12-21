@@ -13,6 +13,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 
@@ -169,7 +171,9 @@ theorem epsProjMinus_mulVec_eq_self {f : Conf M → ℂ}
     _ = (1 / 2 : ℂ) • (f + -(-f)) := by rw [sub_eq_add_neg]
     _ = (1 / 2 : ℂ) • (f + f) := by rw [neg_neg]
     _ = (1 / 2 : ℂ) • ((2 : ℂ) • f) := by rw [two_smul]
-    _ = ((1 / 2 : ℂ) * 2) • f := by rw [smul_smul]
+    _ = ((1 / 2 : ℂ) * 2) • f := scalar_multiple_is_associative_confVec _ _ _
+    _ = ((((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ))) • f := by norm_num
+    _ = (((1 / 2 : ℝ) * 2 : ℝ) : ℂ) • f := by rw [real_inclusion_mul]
     _ = (1 : ℂ) • f := by norm_num
     _ = f := projectorVecOneSmul f
 
