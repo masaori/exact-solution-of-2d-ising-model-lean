@@ -332,7 +332,7 @@ partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) (twoSensitive : Bool
     if !twoSensitive then return "FinIndex"
     let dimension := e.getAppArgs[0]!
     if dimension == mkNatLit 2 then return "FinTwoIndex"
-    if dimension.isNatLit then return "OtherIndex"
+    if let .lit (.natVal _) := dimension then return "OtherIndex"
     return "UNRESOLVED_TYPE"
   match e with
   | .forallE _ domain body _ =>
@@ -507,17 +507,17 @@ def sourceTypeArgument (declarationType : Expr) (arguments : Array Expr) : Optio
       throwError "呼出側で確定した添字型 {expected} を見失った"
 
 #eval show CoreM Unit from do
-  for lemma in [``Matrix.conjTranspose_one, ``Matrix.transpose_one] do
+  for lemmaName in [``Matrix.conjTranspose_one, ``Matrix.transpose_one] do
     let guards : Std.HashMap Name (Option (Array Nat)) :=
-      ({} : Std.HashMap Name (Option (Array Nat))).insert lemma (some #[0, 1])
+      ({} : Std.HashMap Name (Option (Array Nat))).insert lemmaName (some #[0, 1])
     for (index, expected) in #[(mkApp (mkConst ``Fin) (mkNatLit 2), "FinTwoIndex,Complex"),
         (mkApp (mkConst ``Fin) (mkNatLit 3), "OtherIndex,Complex"),
         (mkApp (mkConst ``Ising2D.Conf) (mkNatLit 3), "BinaryWordIndex,Complex"),
         (mkApp (mkConst ``Fin) (.bvar 0), "UNRESOLVED_TYPE")] do
-      let application := mkAppN (mkConst lemma) #[index, mkConst ``Complex]
+      let application := mkAppN (mkConst lemmaName) #[index, mkConst ``Complex]
       let found ← typedExternalUses guards application
-      unless found.contains (lemma, expected) do
-        throwError "恒等行列の転置補題 {lemma} の添字型 {expected} を見失った"
+      unless found.contains (lemmaName, expected) do
+        throwError "恒等行列の転置補題 {lemmaName} の添字型 {expected} を見失った"
 
 #eval show CoreM Unit from do
   let guards : Std.HashMap Name (Option (Array Nat)) :=
