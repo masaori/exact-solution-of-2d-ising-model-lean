@@ -50,6 +50,28 @@ for trial in range(60):
     inner = [fsum([(x[i]*W[i,j])*x[j] for j in range(d)]) for i in range(d)]
     bound = fsum([fsum([rabs(W[i,j]) for j in range(d)]) for i in range(d)])
     assert qv <= rabs(qv) and rabs(qv) == rabs(q) and rabs(q) <= fsum([rabs(r) for r in inner]) and fsum([rabs(r) for r in inner]) <= bound
+    for t in PTS:
+        scaled_terms = [fsum([((t*x[i])*W[i,j])*(t*x[j]) for j in range(d)]) for i in range(d)]
+        factored_terms = [fsum([t^2*((x[i]*W[i,j])*x[j]) for j in range(d)]) for i in range(d)]
+        factored_rows = [t^2*fsum([(x[i]*W[i,j])*x[j] for j in range(d)]) for i in range(d)]
+        assert fsum(scaled_terms) == fsum(factored_terms) == fsum(factored_rows) == t^2*q
+    z = [QQ(3)/2*xi for xi in x]
+    a = fsum([zi^2 for zi in z])
+    assert a > 0 and a != 1
+    norm = AA(a).sqrt()
+    assert norm > 0 and norm^2 == a and AA(norm^2).sqrt() == norm
+    assert a == fsum([rabs(zi)^2 for zi in z]) == norm^2
+    t = norm^(-1)
+    y = [t*zi for zi in z]
+    assert t^2 == a^(-1)
+    assert fsum([yi^2 for yi in y]) == 1
+    assert AA(fsum([yi^2 for yi in y])).sqrt() == 1
+    zq = fsum([fsum([(z[i]*W[i,j])*z[j] for j in range(d)]) for i in range(d)])
+    yq = fsum([fsum([(y[i]*W[i,j])*y[j] for j in range(d)]) for i in range(d)])
+    assert yq == a^(-1)*zq
+    assert zq == a*(a^(-1)*zq) == a*yq
+    C = yq + 1
+    assert yq <= C and a*yq <= a*C
     n += 1
-print(f"{n} 組の (W, x) で項ごとの 6 行・各 i の 2 行・外側の 4 行を確かめた")
+print(f"{n} 組の (W, x) で項ごとの 6 行・各 i の 2 行・外側の 4 行と二次形式のスカラー倍を確かめた")
 print("RESULT: PASS")

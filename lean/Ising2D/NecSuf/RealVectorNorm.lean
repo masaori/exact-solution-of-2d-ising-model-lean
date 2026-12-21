@@ -2,7 +2,8 @@
 # 実ベクトルのノルム `‖x‖ = √(xᵀx)`（**必要十分版**の側の定義）
 
 具体版の同じ定義と性質は `Ising2D/MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`
-の `Ising2D.vecNorm`・`vecNormSq_nonneg`・`vecNormSq_eq_zero_iff`・`vecNormSq_pos`・`vecNormSq_smul`・`vecNorm_sq`・`vecNorm_eq_one_of_vecNormSq_eq_one`・`vecNormSq_eq_one_of_vecNorm_eq_one` である
+の `Ising2D.vecNorm`・`vecNormSq_nonneg`・`vecNormSq_smul`・`vecNorm_sq`・`vecNorm_eq_one_of_vecNormSq_eq_one`・`vecNormSq_eq_one_of_vecNorm_eq_one` と、
+`Ising2D/RoutesNotAdopted/RealVectorNormPositivity.lean` の `vecNormSq_eq_zero_iff`・`vecNormSq_pos` である
 （対応する人手の項目は無い補助の定義。人手の `def_matrix_norm` の `K = ℝ` の数ベクトルのノルムを Lean で書いたもの）。
 具体版の `vecNorm` とこのファイルの `vecNorm'` が同じ値であることは、具体版と同じフォルダの
 `RealMatrixBilinearFormAndNormFromNecSuf.lean` が述べる。

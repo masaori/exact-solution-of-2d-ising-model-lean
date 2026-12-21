@@ -553,6 +553,27 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
             (Finset.sum_nonneg fun k _ => sq_nonneg _)
     _ = Lmax := by rw [← Finset.mul_sum, hsum, hn, mul_one]
 
+private theorem scalar_multiple_stays_in_matrix_image {M : ℕ} (A : TensorPow M)
+    (c : ℂ) {w : Conf M → ℂ} (hw : ∃ z, w = A *ᵥ z) :
+    ∃ z, c • w = A *ᵥ z := by
+  let wcol : Matrix (Conf M) (Fin 1) ℂ := Matrix.of fun i _ => w i
+  let U : Set (Matrix (Conf M) (Fin 1) ℂ) :=
+    {y | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = A * x}
+  have hwcol : wcol ∈ U := by
+    obtain ⟨z, hz⟩ := hw
+    refine ⟨Matrix.of (fun i _ => z i), ?_⟩
+    ext i j
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst j
+    simpa only [wcol, Matrix.of_apply, Matrix.mul_apply, Matrix.mulVec_apply_eq_sum]
+      using congrFun hz i
+  obtain ⟨zcol, hzcol⟩ := (image_of_matrix_is_subspace A).smul_mem c hwcol
+  refine ⟨fun i => zcol i 0, ?_⟩
+  funext i
+  have hi := congrArg (fun X : Matrix (Conf M) (Fin 1) ℂ => X i 0) hzcol
+  simpa only [wcol, Matrix.of_apply, Matrix.smul_apply, Pi.smul_apply,
+    Matrix.mul_apply, Matrix.mulVec_apply_eq_sum] using hi
+
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 2 と Step 3**: `ε_ℝx_0 = x_0`、`‖x_0‖ = 1`、
 `x_0^⊤W_ℝx_0 = Λ̌_max` を満たす実ベクトル `x_0` がある（`x_0^⊤W_ℝx_0` は `def_real_bilinear_value` の具体版 `realBilinearValue`。
 前提は人手の準備 1 の `card_conf_is_at_least_one`）。 -/
@@ -609,7 +630,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
   have hqbar : star q = zc • q := by rw [hy1, hzc]
   -- `p = q + \bar q`、`p' = i(q − \bar q)` はどちらも共役で変わらず `im Q̌_{(1,…,1)}` にあり、どちらかは `0` でない
   have hmemIm : ∀ c : ℂ, ∃ z, c • q = F.Qproj Finset.univ *ᵥ z :=
-    fun c => ⟨c • x1, by rw [Matrix.mulVec_smul, hx1]⟩
+    fun c => scalar_multiple_stays_in_matrix_image _ c hqIm
   have hp : star (q + star q) = q + star q := by
     funext k
     show star (q k + star (q k)) = q k + star (q k)
@@ -676,7 +697,15 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     rw [vecNormSq_smul, hcdef, inv_pow, hsq, inv_mul_cancel₀ (ne_of_gt ha)]
   have hx0Im : ∃ z, cvec (c • v) = F.Qproj Finset.univ *ᵥ z := by
     obtain ⟨z, hz⟩ := hwIm
-    exact ⟨(c : ℂ) • z, by rw [cvec_smul, hv, hz, Matrix.mulVec_smul]⟩
+    obtain ⟨d, hd⟩ := hspan z
+    have hwq : w = d • q := hz.trans hd
+    have hcq : cvec (c • v) = ((c : ℂ) * d) • q :=
+      calc cvec (c • v) = (c : ℂ) • cvec v := cvec_smul c v
+        _ = (c : ℂ) • w := by rw [hv]
+        _ = (c : ℂ) • (d • q) := by rw [hwq]
+        _ = ((c : ℂ) * d) • q := scalar_multiple_is_associative_confVec _ _ _
+    rw [hcq]
+    exact hmemIm _
   -- `ι(x_0) ∈ 𝓕^{(+)}` なので `ε_ℝx_0 = x_0`（準備 1）
   have hx0ε : epsilon (r + 1) *ᵥ cvec (c • v) = cvec (c • v) := by
     obtain ⟨z, hz⟩ := hx0Im

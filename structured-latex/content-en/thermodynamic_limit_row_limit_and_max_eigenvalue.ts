@@ -1190,7 +1190,7 @@ u^\top W_{\mathbb{R}} u
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 8 },
     title: { tex: String.raw`c(M_{\mathrm{col}}) := \sup_{\|x\|=1} x^\top W_{\mathbb{R}} x` },
     labels: ["def_rayleigh_sup"],
-    lean: ["Ising2D.rayleighSup", "Ising2D.physicalRayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.vecNorm_single", "Ising2D.rayleighSet_nonempty", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos"],
+    lean: ["Ising2D.rayleighSup", "Ising2D.physicalRayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.vecNorm_single", "Ising2D.rayleighSet_nonempty", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos", "Ising2D.quad_smul", "Ising2D.quad_le_rayleighSup_mul"],
     statement: [
       paragraph([
         "We write ",
@@ -1428,23 +1428,101 @@ c(M_{\mathrm{col}})
 &> 0
   &&\bigl(\because\ e_1^\top W_{\mathbb{R}} e_1 \in \mathcal{R} \subseteq \mathbb{R}_{>0}\bigr)
 \end{aligned}`),
+      paragraph(["For any ", math(String.raw`t \in \mathbb{R}`), " and ", math(String.raw`x \in \mathbb{R}^{d}`), ","]),
+      displayMath(String.raw`\begin{aligned}
+(tx)^\top W_{\mathbb{R}}(tx)
+&= \sum_{i=1}^{d}\sum_{j=1}^{d}(tx_i)(W_{\mathbb{R}})_{ij}(tx_j)
+  &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
+&= \sum_{i=1}^{d}\sum_{j=1}^{d}t^2\bigl(x_i(W_{\mathbb{R}})_{ij}x_j\bigr)
+  &&\bigl(\because\ \mathbb{R}\ \text{has commutative and associative multiplication}\bigr)\\
+&= t^2\sum_{i=1}^{d}\sum_{j=1}^{d}x_i(W_{\mathbb{R}})_{ij}x_j
+  &&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ \text{applied to the inner and outer sums}\bigr)\\
+&= t^2 x^\top W_{\mathbb{R}}x
+  &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)
+\end{aligned}`),
       paragraph([
-        "By the definition,",
+        "Let ",
+        math(String.raw`x \in \mathbb{R}^{d}`),
+        " be nonzero, and set ",
+        math(String.raw`a:=\sum_{i=1}^{d}x_i^2`),
+        ". For each ", math(String.raw`i`), ", ", math(String.raw`|x_i|^2\geq0`), "; hence ",
+        ref("finite_sum_of_nonnegative_reals_is_at_least_each_term"),
+        " gives ", math(String.raw`\sum_i|x_i|^2\geq0`), "; the square root is therefore defined. Then",
       ]),
+      displayMath(String.raw`\begin{aligned}
+a
+&= \sum_{i=1}^{d}|x_i|^2
+  &&\bigl(\because\ \blkref{square_of_real_absolute_value}\ \text{applied to each term}\bigr)\\
+&= \left(\sqrt{\sum_{i=1}^{d}|x_i|^2}\right)^2
+  &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{gives the square of the square root}\bigr)\\
+&= \|x\|^2
+  &&\bigl(\because\ \blkref{def_matrix_norm}\ (K=\mathbb{R})\bigr)
+\end{aligned}`),
+      paragraph([
+        "The claim ",
+        ref("norm_of_normalized_real_vector_is_one"),
+        " gives ",
+        math(String.raw`\|x\|>0`),
+        "; by ",
+        ref("square_of_real_number_is_product"),
+        " and positivity of a product of positive reals, ",
+        math(String.raw`a=\|x\|^2>0`),
+        ". Since ",
+        math(String.raw`\|x\|>0`),
+        " and ",
+        math(String.raw`\|x\|^2=a`),
+        ", uniqueness of the square root in ",
+        ref("definition_of_sqrt_r_positive"),
+        " gives ",
+        math(String.raw`\sqrt a=\|x\|`),
+        ". Set ",
+        math(String.raw`t := (\sqrt{a})^{-1} = \|x\|^{-1}`),
+        ", and ",
+        math(String.raw`y := tx`),
+        ". Since ",
+        math(String.raw`y_i=x_i/\|x\|`),
+        ", ",
+        ref("norm_of_normalized_real_vector_is_one"),
+        " gives ",
+        math(String.raw`\|y\|=1`),
+        ". The definition of the square root gives ",
+        math(String.raw`(\sqrt a)^2=a`),
+        ", so",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+t^2
+&= ((\sqrt a)^{-1})^2
+  &&\bigl(\because\ t\ \text{is defined this way}\bigr)\\
+&= ((\sqrt a)^2)^{-1}
+  &&\bigl(\because\ \mathbb{R}\ \text{has inverse and product laws}\bigr)\\
+&= a^{-1}
+  &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{gives}\ (\sqrt a)^2=a\bigr)
+\end{aligned}`),
+      paragraph([
+        ". Since ",
+        math(String.raw`\|y\|=1`),
+        " we have ",
+        math(String.raw`y^\top W_{\mathbb{R}}y \in \mathcal{R}`),
+        ", and the definition of the supremum gives ",
+        math(String.raw`y^\top W_{\mathbb{R}}y \leq c(M_{\mathrm{col}})`),
+        ". Thus",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+x^\top W_{\mathbb{R}}x
+&= a\bigl(a^{-1}x^\top W_{\mathbb{R}}x\bigr)
+  &&\bigl(\because\ a>0\ \text{implies}\ aa^{-1}=1\bigr)\\
+&= a\bigl(y^\top W_{\mathbb{R}}y\bigr)
+  &&\bigl(\because\ y=tx,\ (tx)^\top W_{\mathbb{R}}(tx)=t^2x^\top W_{\mathbb{R}}x,\ t^2=a^{-1}\bigr)\\
+&\leq a\,c(M_{\mathrm{col}})
+  &&\bigl(\because\ y^\top W_{\mathbb{R}}y\leq c(M_{\mathrm{col}})\ \text{and multiplying by}\ a>0\ \text{preserves the inequality}\bigr)\\
+&= c(M_{\mathrm{col}})\,\|x\|^2
+  &&\bigl(\because\ a=\|x\|^2\ \text{and}\ \mathbb{R}\ \text{has commutative multiplication}\bigr)
+\end{aligned}`),
+      paragraph([". If ", math(String.raw`x=0`), ", both sides are zero. Therefore, for every ", math(String.raw`x \in \mathbb{R}^{d}`), ","]),
       displayMath(
         String.raw`x^\top W_{\mathbb{R}} x \leq c(M_{\mathrm{col}})\,\|x\|^2 \qquad (\forall x \in \mathbb{R}^{d})`,
       ),
-      paragraph([
-        "holds (if ",
-        math(String.raw`x \neq 0`),
-        ", apply it to ",
-        math(String.raw`x/\|x\|`),
-        "; if ",
-        math(String.raw`x = 0`),
-        ", both sides are ",
-        math(String.raw`0`),
-        ").",
-      ]),
+      paragraph(["holds."]),
       paragraph([
         "**We do not claim here that the supremum is attained (the existence of a largest eigenvalue).** ",
         "The estimates below need only ",

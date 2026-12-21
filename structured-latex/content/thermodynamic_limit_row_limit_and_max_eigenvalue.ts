@@ -1175,7 +1175,7 @@ u^\top W_{\mathbb{R}} u
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 8 },
     title: { tex: String.raw`c(M_{\mathrm{col}}) := \sup_{\|x\|=1} x^\top W_{\mathbb{R}} x` },
     labels: ["def_rayleigh_sup"],
-    lean: ["Ising2D.rayleighSup", "Ising2D.physicalRayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.vecNorm_single", "Ising2D.rayleighSet_nonempty", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos"],
+    lean: ["Ising2D.rayleighSup", "Ising2D.physicalRayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.vecNorm_single", "Ising2D.rayleighSet_nonempty", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos", "Ising2D.quad_smul", "Ising2D.quad_le_rayleighSup_mul"],
     statement: [
       paragraph([
         math(String.raw`d := 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
@@ -1410,23 +1410,101 @@ c(M_{\mathrm{col}})
 &> 0
   &&\bigl(\because\ e_1^\top W_{\mathbb{R}} e_1 \in \mathcal{R} \subseteq \mathbb{R}_{>0}\bigr)
 \end{aligned}`),
+      paragraph(["である。任意の ", math(String.raw`t \in \mathbb{R}`), " と ", math(String.raw`x \in \mathbb{R}^{d}`), " について、"]),
+      displayMath(String.raw`\begin{aligned}
+(tx)^\top W_{\mathbb{R}}(tx)
+&= \sum_{i=1}^{d}\sum_{j=1}^{d}(tx_i)(W_{\mathbb{R}})_{ij}(tx_j)
+  &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
+&= \sum_{i=1}^{d}\sum_{j=1}^{d}t^2\bigl(x_i(W_{\mathbb{R}})_{ij}x_j\bigr)
+  &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律と結合律}\bigr)\\
+&= t^2\sum_{i=1}^{d}\sum_{j=1}^{d}x_i(W_{\mathbb{R}})_{ij}x_j
+  &&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ \text{を内側と外側の和へ適用}\bigr)\\
+&= t^2 x^\top W_{\mathbb{R}}x
+  &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)
+\end{aligned}`),
       paragraph([
-        "である。定義から",
+        "である。",
+        math(String.raw`x \in \mathbb{R}^{d}`),
+        " が零でないとする。",
+        math(String.raw`a:=\sum_{i=1}^{d}x_i^2`),
+        " と置く。",
+        "各 ", math(String.raw`i`), " について ", math(String.raw`|x_i|^2\geq0`),
+        " なので、", ref("finite_sum_of_nonnegative_reals_is_at_least_each_term"),
+        " から ", math(String.raw`\sum_i|x_i|^2\geq0`), " であり、平方根を取れる。",
       ]),
+      displayMath(String.raw`\begin{aligned}
+a
+&= \sum_{i=1}^{d}|x_i|^2
+  &&\bigl(\because\ \blkref{square_of_real_absolute_value}\ \text{を各項に適用}\bigr)\\
+&= \left(\sqrt{\sum_{i=1}^{d}|x_i|^2}\right)^2
+  &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{の平方根の二乗}\bigr)\\
+&= \|x\|^2
+  &&\bigl(\because\ \blkref{def_matrix_norm}\ (K=\mathbb{R})\bigr)
+\end{aligned}`),
+      paragraph([
+        ref("norm_of_normalized_real_vector_is_one"),
+        " の主張から ",
+        math(String.raw`\|x\|>0`),
+        " であり、",
+        ref("square_of_real_number_is_product"),
+        " と正の実数どうしの積の正値性から ",
+        math(String.raw`a=\|x\|^2>0`),
+        " である。",
+        math(String.raw`\|x\|>0`),
+        " かつ ",
+        math(String.raw`\|x\|^2=a`),
+        " だから ",
+        ref("definition_of_sqrt_r_positive"),
+        " の平方根の一意性により ",
+        math(String.raw`\sqrt a=\|x\|`),
+        " である。",
+        math(String.raw`t := (\sqrt{a})^{-1} = \|x\|^{-1}`),
+        "、",
+        math(String.raw`y := tx`),
+        " と置く。",
+        math(String.raw`y_i=x_i/\|x\|`),
+        " だから ",
+        ref("norm_of_normalized_real_vector_is_one"),
+        " により ",
+        math(String.raw`\|y\|=1`),
+        " である。平方根の定義から ",
+        math(String.raw`(\sqrt a)^2=a`),
+        " なので、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+t^2
+&= ((\sqrt a)^{-1})^2
+  &&\bigl(\because\ t\ \text{の定義}\bigr)\\
+&= ((\sqrt a)^2)^{-1}
+  &&\bigl(\because\ \mathbb{R}\ \text{の逆元と積の法則}\bigr)\\
+&= a^{-1}
+  &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ (\sqrt a)^2=a\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\|y\|=1`),
+        " なので ",
+        math(String.raw`y^\top W_{\mathbb{R}}y \in \mathcal{R}`),
+        " であり、上限の定義から ",
+        math(String.raw`y^\top W_{\mathbb{R}}y \leq c(M_{\mathrm{col}})`),
+        " である。よって",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+x^\top W_{\mathbb{R}}x
+&= a\bigl(a^{-1}x^\top W_{\mathbb{R}}x\bigr)
+  &&\bigl(\because\ a>0\ \text{なので}\ aa^{-1}=1\bigr)\\
+&= a\bigl(y^\top W_{\mathbb{R}}y\bigr)
+  &&\bigl(\because\ y=tx,\ (tx)^\top W_{\mathbb{R}}(tx)=t^2x^\top W_{\mathbb{R}}x,\ t^2=a^{-1}\bigr)\\
+&\leq a\,c(M_{\mathrm{col}})
+  &&\bigl(\because\ y^\top W_{\mathbb{R}}y\leq c(M_{\mathrm{col}})\ \text{の両辺に}\ a>0\ \text{を掛ける}\bigr)\\
+&= c(M_{\mathrm{col}})\,\|x\|^2
+  &&\bigl(\because\ a=\|x\|^2\ \text{と}\ \mathbb{R}\ \text{の積の交換律}\bigr)
+\end{aligned}`),
+      paragraph(["である。", math(String.raw`x=0`), " なら両辺は零である。したがって、任意の ", math(String.raw`x \in \mathbb{R}^{d}`), " について"]),
       displayMath(
         String.raw`x^\top W_{\mathbb{R}} x \leq c(M_{\mathrm{col}})\,\|x\|^2 \qquad (\forall x \in \mathbb{R}^{d})`,
       ),
-      paragraph([
-        "が成り立つ（",
-        math(String.raw`x \neq 0`),
-        " なら ",
-        math(String.raw`x/\|x\|`),
-        " に適用し、",
-        math(String.raw`x = 0`),
-        " なら両辺 ",
-        math(String.raw`0`),
-        "）。",
-      ]),
+      paragraph(["が成り立つ。"]),
       paragraph([
         "**上限が達成されること（最大固有値の存在）はここでは主張しない。**",
         "以下の評価は上限としての ",

@@ -101,20 +101,6 @@ theorem vecNormSq_nonneg (x : n → ℝ) : 0 ≤ vecNormSq x := by
   rw [vecNormSq_eq_sum]
   exact Finset.sum_nonneg fun i _ => sq_nonneg _
 
-theorem vecNormSq_eq_zero_iff {x : n → ℝ} : vecNormSq x = 0 ↔ x = 0 := by
-  rw [vecNormSq_eq_sum]
-  constructor
-  · intro h
-    funext i
-    have := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (x j))).mp h i
-      (Finset.mem_univ i)
-    simpa using pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this
-  · rintro rfl
-    simp
-
-theorem vecNormSq_pos {x : n → ℝ} (hx : x ≠ 0) : 0 < vecNormSq x :=
-  lt_of_le_of_ne (vecNormSq_nonneg x) (fun h => hx (vecNormSq_eq_zero_iff.mp h.symm))
-
 theorem vecNormSq_smul (c : ℝ) (x : n → ℝ) :
     vecNormSq (c • x) = c ^ 2 * vecNormSq x := by
   simp [vecNormSq_eq_sum, Finset.mul_sum, mul_pow]

@@ -14,6 +14,7 @@
 具体版のファイルは使わない（対応する人手の項目は無い）。
 -/
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm
+import Ising2D.RoutesNotAdopted.RealVectorNormPositivity
 import Ising2D.NecSuf.RealVectorSquaredNorm
 import Ising2D.NecSuf.RealVectorNorm
 import Ising2D.NecSuf.RayleighSupAndSectorRayleighSup

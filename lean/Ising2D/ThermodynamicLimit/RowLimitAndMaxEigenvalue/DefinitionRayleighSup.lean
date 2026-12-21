@@ -31,6 +31,7 @@
 | `𝓡 ⊆ ℝ_{>0}` の段の「`‖x‖ = 1` なら `x ≠ 0`」（人手 `unit_norm_vector_is_nonzero` を引く） | `ne_zero_of_unit_norm`（`ClaimUnitNormVectorIsNonzero.lean`） |
 | `\|(e_1)_i\|^2` の 3 行の鎖 2 本と `‖e_1‖ = √(1 + 0 + ⋯ + 0) = √1 = 1` の 4 行 | `vecNorm_single` |
 | `c(M_col) = sup 𝓡 ≥ e_1^⊤W_ℝe_1 > 0` の 3 行 | `rayleighSup_pos` |
+| `(tx)^⊤W_ℝ(tx) = t² x^⊤W_ℝx` の成分表示・乗法則・有限和の定数倍 | `quad_smul` |
 
 人手の `x^⊤W_ℝx` は `def_real_bilinear_value` の `Σ_kΣ_l (x_kW_kl)x_l` で、Lean では前提つきの `realBilinearValue hd x W x`
 （値は mathlib の `x ⬝ᵥ W *ᵥ x`）である。本文の定義の前提 `n ∈ ℤ_{≥1}`（ここでは `d ∈ ℤ_{≥1}`）は、添字の型の元の個数が 1 以上であることの
@@ -47,6 +48,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimUnitNormVectorIsNonzero
+import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 set_option linter.unusedSectionVars false
@@ -60,9 +62,24 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- スカラー倍に対する 2 次形式の振る舞い `(cx)ᵀA(cx) = c²(xᵀAx)`。 -/
 theorem quad_smul (hd : 1 ≤ Fintype.card n) (A : Matrix n n ℝ) (c : ℝ) (x : n → ℝ) :
     realBilinearValue hd (c • x) A (c • x) = c ^ 2 * realBilinearValue hd x A x := by
-  unfold realBilinearValue
-  rw [Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
-  ring
+  calc
+    realBilinearValue hd (c • x) A (c • x)
+        = ∑ i, ∑ j, (c * x i) * A i j * (c * x j) := by
+            rw [realBilinearValue_apply]
+            simp only [Pi.smul_apply, smul_eq_mul]
+    _ = ∑ i, ∑ j, c ^ 2 * (x i * A i j * x j) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          apply Finset.sum_congr rfl
+          intro j _
+          ring
+    _ = ∑ i, c ^ 2 * (∑ j, x i * A i j * x j) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          exact finite_sum_of_real_scalar_multiples_fintype _ _
+    _ = c ^ 2 * (∑ i, ∑ j, x i * A i j * x j) :=
+          finite_sum_of_real_scalar_multiples_fintype _ _
+    _ = c ^ 2 * realBilinearValue hd x A x := by rw [realBilinearValue_apply]
 
 /-- 人手 `def_rayleigh_sup` の、上に有界であることを示す段の前半: `‖x‖ = 1` なら各 `i` について `|x_i| ≤ 1`。 -/
 theorem abs_component_le_one_of_unit (x : n → ℝ) (hx : vecNorm x = 1) (i : n) : |x i| ≤ 1 := by
@@ -144,20 +161,24 @@ theorem quad_le_rayleighSup_mul {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ}
     realBilinearValue hd x W x ≤ rayleighSup hd W * vecNormSq x := by
   rcases eq_or_ne x 0 with rfl | hx
   · simp [vecNormSq, realBilinearValue]
-  · have ha : 0 < vecNormSq x := vecNormSq_pos hx
+  · have ha : 0 < vecNormSq x := by
+      rw [← vecNorm_sq, square_of_real_number_is_product]
+      exact mul_pos (vecNorm_pos_of_ne_zero hx) (vecNorm_pos_of_ne_zero hx)
     set a := vecNormSq x with hadef
     set c : ℝ := (Real.sqrt a)⁻¹ with hcdef
     have hsq : Real.sqrt a ^ 2 = a := (real_sqrt_nonneg_and_sq a ha.le).2
     have hc2 : c ^ 2 = a⁻¹ := by
       rw [hcdef, inv_pow, hsq]
-    have hunitSq : vecNormSq (c • x) = 1 := by
-      rw [vecNormSq_smul, ← hadef, hc2, inv_mul_cancel₀ (ne_of_gt ha)]
     have hunit : vecNorm (c • x) = 1 :=
-      vecNorm_eq_one_of_vecNormSq_eq_one hunitSq                            -- `‖x/‖x‖‖^2 = 1` から `‖x/‖x‖‖ = √1 = 1`
+      norm_of_normalized_real_vector_is_one x (c • x) hx (by
+        intro k
+        simp [hcdef, hadef, vecNorm, div_eq_mul_inv, mul_comm])
     have hle := le_rayleighSup (hd := hd) (W := W) hunit
-    rw [quad_smul, hc2] at hle
+    have hscaled : realBilinearValue hd (c • x) W (c • x) =
+        a⁻¹ * realBilinearValue hd x W x := by rw [quad_smul, hc2]
     calc realBilinearValue hd x W x = a * (a⁻¹ * realBilinearValue hd x W x) := by
           field_simp
+      _ = a * realBilinearValue hd (c • x) W (c • x) := by rw [hscaled]
       _ ≤ a * rayleighSup hd W := by
           exact mul_le_mul_of_nonneg_left hle ha.le
       _ = rayleighSup hd W * a := by ring

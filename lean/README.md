@@ -1109,6 +1109,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | 正セクターの重みの値の補助定理（参照用） | `Ising2D.count_of_plus_sector_weights_values` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimPlusSectorWeightValuesUnused.lean`（本文は `plus_sector_weight_by_value_of_eta` を使う） |
 | 偶セクターの反交換関係に使わない平方の補助等式（参照用） | `Ising2D.checkR_sq`・`Ising2D.sqrtM_sq` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckFermiSquareIdentities.lean`（本文は `relation_of_gamma_2_theta_tilde` の実数の平方と平方根の定義を直接使う） |
 | ℕ から ℂ への合成による包含写像（参照用） | `Ising2D.inclusionNNtoCC`・`Ising2D.inclusionNNtoCC_eq_natCast` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/DefinitionInclusionOfNaturalNumbersIntoComplexNumbers.lean`（本文はこの写像を定義しない） |
+| ノルムの二乗の零判定と正値性（参照用） | `Ising2D.vecNormSq_eq_zero_iff`・`Ising2D.vecNormSq_pos` | `Ising2D/RoutesNotAdopted/RealVectorNormPositivity.lean`（本文は零でないベクトルのノルムの正値性を `norm_of_normalized_real_vector_is_one` から使う） |
 
 ### 下流で `V_2` をどう扱っているか
 

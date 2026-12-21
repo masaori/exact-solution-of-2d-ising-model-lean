@@ -33,6 +33,7 @@
 -/
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.DefinitionSectorRayleighSup
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimOperatorBound
+import Ising2D.RoutesNotAdopted.RealVectorNormPositivity
 
 set_option linter.unusedSectionVars false
 
