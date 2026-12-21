@@ -263,6 +263,7 @@ cd lean
   | `000_calculation_formulae_10_19.ts` の `<def_arcsin>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionArcsin.lean`（補題 `real_arcsin_of_negative`。第二の式だけを述べ、弧の長さで定める第一の式は弧の長さが Lean に無いので述べない。定義なので必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<arcsin_is_bijection>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArcsinIsBijection.lean`（主の宣言 `arcsin_is_bijection`。外部の書物に委ねる二点は `arcsin_on_unit_interval_saito_facts`。必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<arcsin_of_one_is_half_pi>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArcsinOfOneIsHalfPi.lean`（必要十分版は無い） |
+  | `000_calculation_formulae_10_19.ts` の `<real_cos_sin_and_pi_used_without_proof>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/TheoremRealCosSinAndPiUsedWithoutProof.lean`（本文が証明せずに用いる三角関数と円周率の性質） |
   | `000_calculation_formulae_10_19.ts` の `<pi_is_positive>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimPiIsPositive.lean`（必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<def_sin>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionSin.lean`（補題 `real_sin_mem_and_arcsin_sin`。定義なので必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<def_cos>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionCos.lean`（補題 `real_cos_eq_sqrt_one_sub_sin_sq`。定義なので必要十分版は無い） |
