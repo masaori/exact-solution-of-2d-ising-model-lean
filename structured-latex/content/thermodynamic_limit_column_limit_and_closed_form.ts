@@ -3645,6 +3645,22 @@ v^\top W_{\mathbb{R}}v
         ref("distinct_site_pauli_matrices_commute"),
         "）から",
       ]),
+      paragraph([
+        math(String.raw`j=1`),
+        " では ",
+        math(String.raw`Z_1=\sigma_1^z`),
+        "（",
+        ref("def_jordan_wigner_Z_matrices"),
+        "）である。任意の ",
+        math(String.raw`A\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
+        " に対して ",
+        math(String.raw`A I=A=I A`),
+        "（",
+        ref("identity_matrix_is_right_unit_of_mat_mult"),
+        "・",
+        ref("identity_matrix_is_left_unit_of_mat_mult"),
+        "）なので、次の積の並べ替えも成り立つ。",
+      ]),
       displayMath(
         String.raw`\begin{aligned}
 Z_j^*
@@ -3919,7 +3935,9 @@ Z_j^*
         math(String.raw`\mu`),
         " と ",
         math(String.raw`\nu \in \check{\mathcal{M}}`),
-        "（(2) で見た）に当てると、その定義で ",
+        "（(2) で見た）に当てると、その定義と ",
+        ref("diagonalization_check_P_D"),
+        " の主張で ",
         math(String.raw`\mathbb{C}^{\times}`),
         " に属することが示された分母 ",
         math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),

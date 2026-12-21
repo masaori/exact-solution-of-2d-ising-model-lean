@@ -4110,7 +4110,7 @@ A(\theta)(cv)
         math(String.raw`1_{\mathbb{C}}`),
         ". That the denominators belong to ",
         math(String.raw`\mathbb{C}^{\times}`),
-        " is shown in Step 1 of the proof. Then",
+        " follows. Then",
       ]),
       displayMath(
         String.raw`\det\check{P}_\mu

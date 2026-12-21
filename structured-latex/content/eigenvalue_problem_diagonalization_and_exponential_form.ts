@@ -4077,7 +4077,7 @@ A(\theta)(cv)
         math(String.raw`1_{\mathbb{C}}`),
         " である。分母が ",
         math(String.raw`\mathbb{C}^{\times}`),
-        " に属することは証明の Step 1 で示す。このとき",
+        " に属する。このとき",
       ]),
       displayMath(
         String.raw`\det\check{P}_\mu
