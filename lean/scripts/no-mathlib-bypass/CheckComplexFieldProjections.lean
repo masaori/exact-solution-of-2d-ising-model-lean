@@ -102,6 +102,10 @@ def complexMatrixLawLabel? (name : Name) : Option String :=
     some "identity_matrix_is_left_unit_of_mat_mult"
   else if [``MulOneClass.mul_one, ``Monoid.mul_one].contains name then
     some "identity_matrix_is_right_unit_of_mat_mult"
+  else if name == ``MulZeroClass.zero_mul then some "zero_matrix_is_left_zero_of_mat_mult"
+  else if name == ``MulZeroClass.mul_zero then some "zero_matrix_is_right_zero_of_mat_mult"
+  else if name == ``SMulWithZero.zero_smul then some "zero_scalar_multiple_is_zero_matrix"
+  else if name == ``MulAction.one_smul then some "scalar_multiple_by_one"
   else none
 
 /-- 構造体のフィールドに Lean が作る補助証明を展開し、具体補題に至るかを確かめる。 -/
@@ -151,7 +155,12 @@ def directComplexMatrixLaw? (e : Expr) : MetaM (Option (String × Name)) := do
   unless info.fromClass do return none
   let args := e.getAppArgs
   unless info.numParams < args.size && !args.isEmpty do return none
-  if ← isComplexMatrixType args[0]! then
+  let matrixLaw ← isComplexMatrixType args[0]!
+  let scalarMatrixLaw ← if [``SMulWithZero.zero_smul, ``MulAction.one_smul].contains name &&
+      args.size > 1 then
+    pure ((← isComplexScalarType args[0]!) && (← isComplexMatrixType args[1]!))
+    else pure false
+  if matrixLaw || scalarMatrixLaw then
     if ← projectionFieldIsConcreteProof e info then return none
     return some (label, name)
   return none
@@ -364,6 +373,22 @@ theorem matrixMonoidRightUnitProjectionForNegativeTest (A : Ising2D.TensorPow 1)
     A * 1 = A :=
   (inferInstance : Monoid (Ising2D.TensorPow 1)).mul_one A
 
+theorem matrixZeroMulProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    (0 : Ising2D.TensorPow 1) * A = 0 :=
+  (inferInstance : MulZeroClass (Ising2D.TensorPow 1)).zero_mul A
+
+theorem matrixMulZeroProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    A * (0 : Ising2D.TensorPow 1) = 0 :=
+  (inferInstance : MulZeroClass (Ising2D.TensorPow 1)).mul_zero A
+
+theorem matrixZeroSMulProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    (0 : ℂ) • A = 0 :=
+  (inferInstance : SMulWithZero ℂ (Ising2D.TensorPow 1)).zero_smul A
+
+theorem matrixOneSMulProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    (1 : ℂ) • A = A :=
+  (inferInstance : MulAction ℂ (Ising2D.TensorPow 1)).one_smul A
+
 private def concreteUnitInstanceForPositiveTest : MulOneClass (Ising2D.TensorPow 1) :=
   { (inferInstance : MulOneClass (Ising2D.TensorPow 1)) with
     one_mul := Ising2D.identity_matrix_mul_tensorPow
@@ -483,6 +508,17 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     let some value := declaration.value? (allowOpaque := true) | throwError "単位行列の負テストの証明が無い: {testName}"
     unless (← complexFieldAxioms value).contains (label, projection) do
       throwError "単位行列の直接射影を検出できない: {testName}"
+  let zeroTests : Array (Name × String × Name) := #[
+    (``matrixZeroMulProjectionForNegativeTest, "zero_matrix_is_left_zero_of_mat_mult", ``MulZeroClass.zero_mul),
+    (``matrixMulZeroProjectionForNegativeTest, "zero_matrix_is_right_zero_of_mat_mult", ``MulZeroClass.mul_zero),
+    (``matrixZeroSMulProjectionForNegativeTest, "zero_scalar_multiple_is_zero_matrix", ``SMulWithZero.zero_smul),
+    (``matrixOneSMulProjectionForNegativeTest, "scalar_multiple_by_one", ``MulAction.one_smul)]
+  for (testName, label, projection) in zeroTests do
+    let some declaration := env.find? testName | throwError "零行列とスカラー倍の負テストが無い: {testName}"
+    let some value := declaration.value? (allowOpaque := true) |
+      throwError "零行列とスカラー倍の負テストの証明が無い: {testName}"
+    unless (← complexFieldAxioms value).contains (label, projection) do
+      throwError "零行列とスカラー倍の直接射影を検出できない: {testName}"
   for testName in [``concreteUnitInstanceForPositiveTest_left,
       ``concreteUnitInstanceForPositiveTest_right,
       ``concreteLocalUnitInstanceForPositiveTest,
