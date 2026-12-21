@@ -46,7 +46,7 @@ theorem sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero (n : ℕ
     calc v k₀
         = u k₀ + (epsilonReal n *ᵥ u) k₀ := hv k₀                     -- `v` の定義（`k → k_0`）
       _ ≥ u k₀ + 0 := add_le_add (le_refl (u k₀)) heps               -- `(ε_ℝu)_{k_0} ≥ 0` と ℝ の順序と加法の両立
-      _ = u k₀ := add_zero _                                          -- `0` は ℝ の加法の単位元
+      _ = u k₀ := (real_field_axioms.2.2.1 (u k₀)).1                 -- `set_and_algebra_notation` の ℝ の加法の単位元
       _ > 0 := hpos                                                   -- `u_{k_0} > 0`
   intro hv0                                                           -- 結び: `v = 0` なら `v_{k_0} = 0` で `v_{k_0} > 0` と矛盾
   exact (ne_of_gt hvk) (congrFun hv0 k₀)

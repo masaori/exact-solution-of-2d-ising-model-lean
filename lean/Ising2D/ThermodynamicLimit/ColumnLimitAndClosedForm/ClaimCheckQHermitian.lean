@@ -25,6 +25,9 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 
 namespace Ising2D
 
@@ -37,16 +40,30 @@ private theorem conjTranspose_smul_from_linear (α : ℂ) (A : TensorPow M) :
     (α • A)ᴴ = star α • Aᴴ := by
   have hzero : star (0 : ℂ) = 0 := by
     simpa only [Complex.ofReal_zero] using complex_conjugate_of_real_inclusion (0 : ℝ)
-  simpa only [zero_smul, add_zero, hzero] using
-    conjTranspose_add_smul_tensorPow α 0 A 0
+  calc
+    (α • A)ᴴ = (α • A + 0)ᴴ :=
+      congrArg (fun X : TensorPow M => Xᴴ)
+        (matrix_add_zero_matrix_tensorPow (α • A)).symm
+    _ = (α • A + (0 : ℂ) • (0 : TensorPow M))ᴴ := by
+      rw [zero_smul_tensorPow]
+    _ = star α • Aᴴ + star (0 : ℂ) • (0 : TensorPow M)ᴴ :=
+      conjTranspose_add_smul_tensorPow α 0 A 0
+    _ = star α • Aᴴ + (0 : ℂ) • (0 : TensorPow M)ᴴ := by rw [hzero]
+    _ = star α • Aᴴ + 0 := by rw [zero_smul_tensorPow]
+    _ = star α • Aᴴ := matrix_add_zero_matrix_tensorPow _
 
 /-- `star_preserves_norm_and_limits` (1) の線型性で二項の和を扱う。 -/
 private theorem conjTranspose_add_from_linear (A B : TensorPow M) :
     (A + B)ᴴ = Aᴴ + Bᴴ := by
   have hone : star (1 : ℂ) = 1 := by
     simpa only [Complex.ofReal_one] using complex_conjugate_of_real_inclusion (1 : ℝ)
-  simpa only [one_smul, hone] using
-    conjTranspose_add_smul_tensorPow 1 1 A B
+  calc
+    (A + B)ᴴ = ((1 : ℂ) • A + (1 : ℂ) • B)ᴴ := by
+      rw [one_smul_tensorPow, one_smul_tensorPow]
+    _ = star (1 : ℂ) • Aᴴ + star (1 : ℂ) • Bᴴ :=
+      conjTranspose_add_smul_tensorPow 1 1 A B
+    _ = (1 : ℂ) • Aᴴ + (1 : ℂ) • Bᴴ := by rw [hone]
+    _ = Aᴴ + Bᴴ := by rw [one_smul_tensorPow, one_smul_tensorPow]
 
 /-- `star_preserves_norm_and_limits` (1) の線型性を有限和へ反復適用する。 -/
 private theorem conjTranspose_finite_sum {ι : Type*} (s : Finset ι) (f : ι → TensorPow M) :

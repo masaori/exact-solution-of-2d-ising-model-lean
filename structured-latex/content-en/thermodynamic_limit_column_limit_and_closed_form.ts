@@ -3802,8 +3802,43 @@ Z_j^*
       paragraph([
         "that is, ",
         math(String.raw`\overline{\exp(-ij\tilde\theta_\mu)} = \exp(ij\tilde\theta_\mu)`),
-        ", and",
+        ". To apply linearity to the finite sum, let ",
+        math(String.raw`A,B\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
+        ", ",
+        math(String.raw`\alpha\in\mathbb C`),
+        ", and let ",
+        math(String.raw`O\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
+        " be the zero matrix (",
+        ref("def_zero_matrix"),
+        "). Then",
       ]),
+      displayMath(String.raw`\begin{aligned}
+(\alpha A)^*
+&=(\alpha A+O)^*
+&&\bigl(\because\ \blkref{matrix_plus_zero_matrix}\ \text{from right to left}\bigr)\\
+&=(\alpha A+0_{\mathbb C}O)^*
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ \text{from right to left}\bigr)\\
+&=\overline\alpha A^*+\overline{0_{\mathbb C}}O^*
+&&\bigl(\because\ \blkref{star_preserves_norm_and_limits}\ (1)\bigr)\\
+&=\overline\alpha A^*+0_{\mathbb C}O^*
+&&\bigl(\because\ \blkref{complex_conjugate_of_real_inclusion}\ (r\to0)\bigr)\\
+&=\overline\alpha A^*+O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\bigr)\\
+&=\overline\alpha A^*
+&&\bigl(\because\ \blkref{matrix_plus_zero_matrix}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+(A+B)^*
+&=(1_{\mathbb C}A+1_{\mathbb C}B)^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{from right to left at two places}\bigr)\\
+&=\overline{1_{\mathbb C}}A^*+\overline{1_{\mathbb C}}B^*
+&&\bigl(\because\ \blkref{star_preserves_norm_and_limits}\ (1)\bigr)\\
+&=1_{\mathbb C}A^*+1_{\mathbb C}B^*
+&&\bigl(\because\ \blkref{complex_conjugate_of_real_inclusion}\ (r\to1)\ \text{at two places}\bigr)\\
+&=A^*+B^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{at two places}\bigr)
+\end{aligned}`),
+      paragraph(["Applying these two equalities repeatedly to the finite sum gives"]),
       displayMath(
         String.raw`\begin{aligned}
 \check{Z}_\mu^*

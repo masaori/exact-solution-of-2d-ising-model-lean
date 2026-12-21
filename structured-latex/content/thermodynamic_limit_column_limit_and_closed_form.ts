@@ -3747,8 +3747,43 @@ Z_j^*
       paragraph([
         "すなわち ",
         math(String.raw`\overline{\exp(-ij\tilde\theta_\mu)} = \exp(ij\tilde\theta_\mu)`),
-        " であり、",
+        " である。有限和に線型性を適用する準備として、",
+        math(String.raw`A,B\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
+        "、",
+        math(String.raw`\alpha\in\mathbb C`),
+        "、零行列 ",
+        math(String.raw`O\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
+        "（",
+        ref("def_zero_matrix"),
+        "）について次を示す。",
       ]),
+      displayMath(String.raw`\begin{aligned}
+(\alpha A)^*
+&=(\alpha A+O)^*
+&&\bigl(\because\ \blkref{matrix_plus_zero_matrix}\ \text{を右辺から左辺へ}\bigr)\\
+&=(\alpha A+0_{\mathbb C}O)^*
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ \text{を右辺から左辺へ}\bigr)\\
+&=\overline\alpha A^*+\overline{0_{\mathbb C}}O^*
+&&\bigl(\because\ \blkref{star_preserves_norm_and_limits}\ (1)\bigr)\\
+&=\overline\alpha A^*+0_{\mathbb C}O^*
+&&\bigl(\because\ \blkref{complex_conjugate_of_real_inclusion}\ (r\to0)\bigr)\\
+&=\overline\alpha A^*+O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\bigr)\\
+&=\overline\alpha A^*
+&&\bigl(\because\ \blkref{matrix_plus_zero_matrix}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+(A+B)^*
+&=(1_{\mathbb C}A+1_{\mathbb C}B)^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{を二箇所へ右辺から左辺へ}\bigr)\\
+&=\overline{1_{\mathbb C}}A^*+\overline{1_{\mathbb C}}B^*
+&&\bigl(\because\ \blkref{star_preserves_norm_and_limits}\ (1)\bigr)\\
+&=1_{\mathbb C}A^*+1_{\mathbb C}B^*
+&&\bigl(\because\ \blkref{complex_conjugate_of_real_inclusion}\ (r\to1)\ \text{を二箇所へ}\bigr)\\
+&=A^*+B^*
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{を二箇所へ}\bigr)
+\end{aligned}`),
+      paragraph(["この二つの式を有限和へ反復適用すると、"]),
       displayMath(
         String.raw`\begin{aligned}
 \check{Z}_\mu^*
