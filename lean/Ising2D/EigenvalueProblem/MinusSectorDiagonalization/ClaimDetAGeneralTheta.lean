@@ -8,6 +8,16 @@ namespace Ising2D
 
 open DetAGeneralTheta
 
+/-- `inclusion_rr_to_cc` の略記 `-1_ℂ = (-1_ℝ)_ℂ`。 -/
+private theorem det_main_neg_one_eq_ofReal_neg_one :
+    (-1 : ℂ) = ((-1 : ℝ) : ℂ) :=
+  (complex_neg_eq_ofReal_neg_one_mul 1).trans (complex_numbers_form_a_field_mul_one _)
+
+/-- `multiply_by_minus_one` を Lean の `(-1 : ℂ)` で読む。 -/
+private theorem det_main_neg_one_mul (z : ℂ) : (-1 : ℂ) * z = -z :=
+  (congrArg (· * z) det_main_neg_one_eq_ofReal_neg_one).trans
+    (complex_neg_eq_ofReal_neg_one_mul z).symm
+
 private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K : IsingConst) (θ : ℝ)
     (hdual : K.c2 * K.s2star = K.c2star) (a₀ : ℂ)
     (ha : a₀ = (K.c1 : ℂ) * (Real.cos θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) :
@@ -84,7 +94,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (s₂' ^ 2 * (c₁ ^ 2 * u ^ 2 + (-1) * (2 * c₁ * s₁ * c₂ * u) + s₁ ^ 2 * c₂ ^ 2 + 1
               + (-1) * u ^ 2)) := by
-        simp only [neg_one_mul]
+        simp only [det_main_neg_one_mul]
                           -- 15 行目: `multiply_by_minus_one` を 3 箇所へ（右辺の 3 つの `(-1)z` を `-z` に戻して一致させる）
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + ((-1) * (s₂' ^ 2 * (c₁ ^ 2 * u ^ 2)) + (-1) * (s₂' ^ 2 * ((-1) * (2 * c₁ * s₁ * c₂ * u)))
@@ -114,13 +124,13 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + (((-1) * (-1) : ℝ) : ℂ) * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
           + (-1) * (s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2) + (-1) * s₂' ^ 2
           + (((-1) * (-1) : ℝ) : ℂ) * (s₂' ^ 2 * u ^ 2) := by
-        rw [← real_inclusion_mul (-1) (-1), Complex.ofReal_neg, Complex.ofReal_one]
+        rw [← real_inclusion_mul (-1) (-1), ← det_main_neg_one_eq_ofReal_neg_one]
                           -- 20 行目: `real_inclusion_preserves_product` を 2 箇所へ（`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 1 * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
           + (-1) * (s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2) + (-1) * s₂' ^ 2
           + 1 * (s₂' ^ 2 * u ^ 2) := by
-        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, Complex.ofReal_one]
+        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, ← complex_one_eq_ofReal_one]
                           -- 21 行目: ℝ の四則を 2 箇所へ（`1_ℂ` は略記 `(1)_ℂ`）
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u
@@ -131,7 +141,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + -(c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u
           + -(s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2) + -s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        simp only [neg_one_mul]
+        simp only [det_main_neg_one_mul]
                           -- 23 行目: `multiply_by_minus_one` を 3 箇所へ右辺から左辺へ
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           - c₁ ^ 2 * s₂' ^ 2 * u ^ 2 + 2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u
@@ -180,7 +190,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 30 行目: `def_complex_difference` を 4 箇所へ
     _ = c₁ ^ 2 * c₂' ^ 2 + (-1) * (2 * c₁ * c₂' * s₁ * s₂' * u) + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + (2 * c₁ * c₂' * s₁ * s₂' * u)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        simp only [neg_one_mul]
+        simp only [det_main_neg_one_mul]
                           -- 31 行目: `multiply_by_minus_one` を 4 箇所へ（右辺の 4 つの `(-1)z` を `-z` に戻して一致させる）
     _ = c₁ ^ 2 * c₂' ^ 2 + ((-1) * (2 * c₁ * c₂' * s₁ * s₂' * u) + (2 * c₁ * c₂' * s₁ * s₂' * u)) + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
@@ -188,7 +198,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 32 行目: `complex_numbers_form_a_field` の和の結合律・可換律
     _ = c₁ ^ 2 * c₂' ^ 2 + (-(2 * c₁ * c₂' * s₁ * s₂' * u) + (2 * c₁ * c₂' * s₁ * s₂' * u)) + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        rw [neg_one_mul (2 * c₁ * c₂' * s₁ * s₂' * u)]
+        rw [det_main_neg_one_mul (2 * c₁ * c₂' * s₁ * s₂' * u)]
                           -- 33 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = c₁ ^ 2 * c₂' ^ 2 + 0 + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
@@ -228,11 +238,11 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 42 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + (((-1) * (-1) : ℝ) : ℂ) * s₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, Complex.ofReal_one]
+        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, ← complex_one_eq_ofReal_one]
                           -- 43 行目: ℝ の四則 `1 = (-1)(-1)`（`1_ℂ` は略記 `(1)_ℂ`）
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + ((-1) * (-1)) * s₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [← real_inclusion_mul (-1) (-1), Complex.ofReal_neg, Complex.ofReal_one]
+        rw [← real_inclusion_mul (-1) (-1), ← det_main_neg_one_eq_ofReal_neg_one]
                           -- 44 行目: `real_inclusion_preserves_product` を右辺から左辺へ（`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + (-1) * ((-1) * s₁ ^ 2) + 1) * (s₂' ^ 2 * u ^ 2) := by
@@ -244,7 +254,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 46 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = (c₁ ^ 2 + -s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * (c₁ ^ 2 + -s₁ ^ 2) + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [neg_one_mul (s₁ ^ 2)]
+        rw [det_main_neg_one_mul (s₁ ^ 2)]
                           -- 47 行目: `multiply_by_minus_one` を 2 箇所へ右辺から左辺へ
     _ = (c₁ ^ 2 - s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * (c₁ ^ 2 - s₁ ^ 2) + 1) * (s₂' ^ 2 * u ^ 2) := by
@@ -257,19 +267,20 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
         rw [complex_numbers_form_a_field_one_mul (c₂' ^ 2), complex_numbers_form_a_field_mul_one (-1 : ℂ)]
                           -- 50 行目: `complex_numbers_form_a_field` の積の単位元を 2 箇所へ
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 + (((-1) + 1 : ℝ) : ℂ) * (s₂' ^ 2 * u ^ 2) := by
-        rw [← real_inclusion_add (-1) 1, Complex.ofReal_neg, Complex.ofReal_one]
+        rw [← real_inclusion_add (-1) 1, ← det_main_neg_one_eq_ofReal_neg_one,
+          ← complex_one_eq_ofReal_one]
                           -- 51 行目: `real_inclusion_preserves_sum`（`a → -1, b → 1`）
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 + ((0 : ℝ) : ℂ) * (s₂' ^ 2 * u ^ 2) := by
         rw [show ((-1) + 1 : ℝ) = 0 by norm_num]
                           -- 52 行目: ℝ の四則 `(-1) + 1 = 0`
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 + 0 := by
-        rw [Complex.ofReal_zero, complex_zero_times_is_zero (s₂' ^ 2 * u ^ 2)]
+        rw [← complex_zero_eq_ofReal_zero, complex_zero_times_is_zero (s₂' ^ 2 * u ^ 2)]
                           -- 53 行目: `complex_zero_times_is_zero`（`0_ℂ` は略記 `(0)_ℂ`）
     _ = c₂' ^ 2 + (-1) * s₂' ^ 2 := by
         rw [complex_numbers_form_a_field_add_zero]
                           -- 54 行目: `complex_numbers_form_a_field` の零元
     _ = c₂' ^ 2 + -s₂' ^ 2 := by
-        rw [neg_one_mul (s₂' ^ 2)]
+        rw [det_main_neg_one_mul (s₂' ^ 2)]
                           -- 55 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = c₂' ^ 2 - s₂' ^ 2 := by
         rw [← complex_sub_eq_add_neg]
@@ -314,7 +325,7 @@ theorem det_A_general_theta (P : IsingParam) (θ : ℝ) :
       _ = (g : ℂ) * (g : ℂ) := (real_inclusion_mul g g).symm
       _ = (g : ℂ) ^ 2 := (square_of_complex_number_is_product (g : ℂ)).symm
       _ = (g : ℂ) ^ 2 + 0 := (complex_numbers_form_a_field_add_zero _).symm
-      _ = (g : ℂ) ^ 2 + ((0 : ℝ) : ℂ) := by rw [Complex.ofReal_zero]
+      _ = (g : ℂ) ^ 2 + ((0 : ℝ) : ℂ) := by rw [complex_zero_eq_ofReal_zero]
       _ = (g : ℂ) ^ 2 + ((-(r ^ 2) + r ^ 2 : ℝ) : ℂ) := by rw [neg_add_cancel]
       _ = (g : ℂ) ^ 2 + (((-(r ^ 2) : ℝ) : ℂ) + ((r ^ 2 : ℝ) : ℂ)) := by
           rw [real_inclusion_add]
@@ -324,6 +335,6 @@ theorem det_A_general_theta (P : IsingParam) (θ : ℝ) :
           (complex_numbers_form_a_field_add_assoc _ _ _).symm
       _ = 1 + ((r ^ 2 : ℝ) : ℂ) := by rw [hsecond]
       _ = ((1 + r ^ 2 : ℝ) : ℂ) := real_inclusion_add 1 (r ^ 2)
-  exact ⟨hfirst, Complex.ofReal_injective hC⟩
+  exact ⟨hfirst, congrArg Complex.re hC⟩
 
 end Ising2D

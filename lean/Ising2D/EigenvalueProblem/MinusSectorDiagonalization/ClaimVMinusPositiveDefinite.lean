@@ -364,6 +364,8 @@ theorem boundaryYXY_eq_neg_one_smul_real_minus (r : ℕ) :
     by_cases hl : i = Fin.last (r + 1)
     · rw [hl, Function.update_self]; simp only [F, if_neg h0l.symm, ↓reduceIte]
     · rw [Function.update_of_ne hl]; simp only [F, if_neg hl]
+  have hneg : (-1 : ℂ) = ((-1 : ℝ) : ℂ) :=
+    (complex_neg_eq_ofReal_neg_one_mul 1).trans (complex_numbers_form_a_field_mul_one _)
   calc
     siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))
         = siteProd (r + 2) (F pauliY pauliY) := by
@@ -384,9 +386,18 @@ theorem boundaryYXY_eq_neg_one_smul_real_minus (r : ℕ) :
     _ = (Complex.I * Complex.I) • siteProd (r + 2) (F pauliYReal pauliYReal) :=
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → i`）
     _ = (-1 : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
-      rw [Complex.I_mul_I]                              -- ℂ で `i·i = -1`（`definition_of_cc` の積）
+      have hii : Complex.I * Complex.I = (-1 : ℂ) := by
+        calc
+          Complex.I * Complex.I = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := by
+            rw [complex_I_eq_mk]                       -- `def_imaginary_unit` の `i = (0,1)`
+          _ = (⟨0 * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) :=
+            complex_mk_mul_mk 0 1 0 1                  -- `definition_of_cc` の積
+          _ = (⟨-1, 0⟩ : ℂ) := by congr 1 <;> norm_num
+          _ = ((-1 : ℝ) : ℂ) := (complex_ofReal_eq_mk (-1)).symm
+          _ = (-1 : ℂ) := hneg.symm
+      rw [hii]
     _ = ((-1 : ℝ) : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
-      rw [Complex.ofReal_neg, Complex.ofReal_one]       -- `inclusion_rr_to_cc` の略記 `-1_ℂ = ι(-1)`
+      rw [hneg]                                        -- `inclusion_rr_to_cc` の略記
 
 
 theorem sigmaZ_castSucc_mul_sigmaZ_succ_transpose_minus {r : ℕ} (m : Fin (r + 1)) :
