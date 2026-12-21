@@ -159,11 +159,19 @@ theorem physicalSymTransferC_mulVec_eq_VPlus_mulVec (P : IsingParam) (hM2 : 2 �
 def numberedVector {N n : ℕ} (σ : Fin n → Conf N) (v : Conf N → ℂ) : Matrix (Fin n) (Fin 1) ℂ :=
   Matrix.of fun i _ => v (σ i)
 
-/-- 本文にブロックの無い補助（運ぶ段）: 語の上の和を番号で読むと、番号で読んだ 1 列の行列の語の上の和である。 -/
-theorem numberedVector_sum {N n r : ℕ} (σ : Fin n → Conf N) (v : (Fin (r + 1) → Fin 2) → Conf N → ℂ) :
-    numberedVector σ (∑ ε, v ε) = ∑ ε, numberedVector σ (v ε) :=
+private theorem numberedVector_zero {N n : ℕ} (σ : Fin n → Conf N) :
+    numberedVector σ (0 : Conf N → ℂ) = 0 :=
+  Matrix.ext fun _ _ => rfl
+
+private theorem numberedVector_add {N n : ℕ} (σ : Fin n → Conf N)
+    (v w : Conf N → ℂ) :
+    numberedVector σ (v + w) = numberedVector σ v + numberedVector σ w :=
   Matrix.ext fun i k => by
-    simp only [numberedVector, Matrix.of_apply, Matrix.sum_apply, Finset.sum_apply]
+    calc
+      numberedVector σ (v + w) i k = v (σ i) + w (σ i) := rfl
+      _ = numberedVector σ v i k + numberedVector σ w i k := rfl
+      _ = (numberedVector σ v + numberedVector σ w) i k :=
+        (matrix_sum_apply _ _ i k).symm
 
 /-- `{0,1}^{r+1}` の上の複素数の和 `binaryWordComplexSum` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。人手の証明の行ではない。
 `binaryWordMatrixSum_eq_sum` の複素数の版）。 -/
@@ -184,6 +192,24 @@ theorem binaryWordComplexSum_eq_sum :
             z (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm
       _ = ∑ ε : Fin (r + 2) → Fin 2, z ε :=
           Fintype.sum_equiv ((Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => Fin 2))) _ _ (fun _ => rfl)
+
+/-- 本文にブロックの無い補助（運ぶ段）: 語の上の数ベクトルの和を番号で読むと、一列行列の二進語の和になる。 -/
+theorem numberedVector_sum {N n r : ℕ} (σ : Fin n → Conf N)
+    (v : (Fin (r + 1) → Fin 2) → Conf N → ℂ) :
+    numberedVector σ (∑ ε, v ε) =
+      binaryWordMatrixSum r (fun ε => numberedVector σ (v ε)) := by
+  have hsum (s : Finset (Fin (r + 1) → Fin 2)) :
+      numberedVector σ (s.sum v) = s.sum (fun ε => numberedVector σ (v ε)) := by
+    induction s using Finset.induction_on with
+    | empty =>
+        simpa only [Finset.sum_empty] using numberedVector_zero σ
+    | @insert ε s hε ih =>
+        simp only [Finset.sum_insert hε, numberedVector_add, ih]
+  calc
+    numberedVector σ (∑ ε, v ε)
+        = ∑ ε, numberedVector σ (v ε) := hsum Finset.univ
+    _ = binaryWordMatrixSum r (fun ε => numberedVector σ (v ε)) :=
+        (binaryWordMatrixSum_eq_sum r _).symm
 
 /-- 人手 `c_plus_equals_Lambda_half_integer` Step 1 の「`sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、
 `(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`」の段: 語 `ε ∈ {0,1}^{M̌}` で添字付けた数ベクトルの和の第 `I` 成分は、成分の和である。
@@ -257,7 +283,8 @@ private theorem binaryWordMatrixSum_mulVec_for_cplus {M : ℕ} (r : ℕ)
       rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
     _ = ∑ ε, (X ε *ᵥ v) i :=
       Finset.sum_congr rfl fun ε _ => productColumnForWordSum (X ε) v i
-    _ = (∑ ε, X ε *ᵥ v) i := (Finset.sum_apply ..).symm
+    _ = (∑ ε, X ε *ᵥ v) i :=
+      (sum_binaryWords_vector_apply (fun ε => X ε *ᵥ v) i).symm
 
 /-- 二進語で添字付けた数ベクトルを全列が同じ行列へ写し、任意の一列に右因子への分配律を当てる。 -/
 private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
@@ -285,7 +312,8 @@ private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
       rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
     _ = ∑ ε, (A *ᵥ v ε) i :=
       Finset.sum_congr rfl fun ε _ => productColumnForWordSum A (v ε) i
-    _ = (∑ ε, A *ᵥ v ε) i := (Finset.sum_apply ..).symm
+    _ = (∑ ε, A *ᵥ v ε) i :=
+      (sum_binaryWords_vector_apply (fun ε => A *ᵥ v ε) i).symm
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 1**: `x ∈ ℝ^{2^{M_col}}`, `ε_ℝx = x`, `‖x‖ = 1` なら
 `x^⊤W_ℝx ≤ Λ̌_max`（`x^⊤W_ℝx` は `def_real_bilinear_value` の具体版 `realBilinearValue`。前提は人手の準備 1 の `card_conf_is_at_least_one`）。 -/
