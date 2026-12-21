@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-21: 有限指数和の具体版を、本文の正の虚指数と正の添字の和に揃えた。複素指数の周期式から公比の冪が1になることを示し、有限等比和・複素数の商と逆元の具体補題を本文の段に沿って使った。候補内で一対一の引用差16行を除き、該当モジュールの Lean ビルドと証明の照合を通過した。上流の複素指数の周期式との統合と全体検査は未了。
+
 2026-12-20: 正セクターの半整数角の対角化行列と固有値対角行列を、本文の M≥2 と半整数添字の前提で定義し、A(θ̃) の対角化証明へ接続した。本文の二定義と具体版の未対応を二行削除した。
 
 2026-12-20: 正セクターの半整数角における固有ベクトルの定義を、本文どおり M≥2 と半整数添字の前提を持つ具体版へ改めた。対角化から最終定理まで前提を通し、本文の定義と具体版の未対応を一行削除した。
@@ -1460,7 +1462,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 数学的道具立ての部分空間の基底存在証明を本文に合わせる | 進行中（基底存在・基底長一意性・次元の本文と具体版の接続案を作成。別章の引用差が残る） | トレース・熱力学極限・正負セクターの射影の本文引用 | `MathematicalTools/SubspacesBasesAndDimension/SubspacesBasesAndDimension.lean` の基底存在証明と次元の定義を本文の段に合わせ、これを使う正セクターの主張の引用差を解消できる形にする |
 | 一対一 | 数学的道具立ての章の残りの一対一（計算公式・線型空間の一般論・行列の指数関数など） | 進行中（指数級数、クロネッカー積、複素指数、零でない複素数の集合、行列ノルム、列行列、中心化子、逆元の共役、指数関数の零、零行列の積、トレース、基底と次元、双曲線関数の評価、対数積分、正の実数の有限積、指数の部分和、複素共役の有限和・有限積を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` のうち、上の繋がりの行と部分空間の基底存在証明の行で扱うファイルを除く残りのフォルダ |
-| 一対一 | 固有値問題の有限指数和の引用を本文と合わせる | 未着手（一対一の台帳で `exp_sum` の引用差16行） | 複素指数の周期式と有限等比和の具体版 | `EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean`。本文の `exp_sum` が引く16主張を証明の段に対応させる |
+| 一対一 | 固有値問題の有限指数和の引用を本文と合わせる | 具体版と本文の引用を修正済み。上流の複素指数の周期式との統合と全体検査は未了 | 複素指数の周期式と有限等比和の具体版 | `EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean`。本文の `exp_sum` が引く16主張を証明の段に対応させる |
 | 一対一 | 固有値問題の (+) セクターの章の残りの一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル） | 進行中（共役・逆元・最大固有値・固有ベクトル・反交換関係、重ねた交換子の単位律、平方根の係数、双曲線正弦の倍角、虚数単位の成分積、反周期指数和の包含写像を本文へ接続） | 使う三角関数の性質の具体版と、部分空間の基底存在証明（行全体の完了は待たない） | 上の個別行と繋がりの行で扱うファイルを除く `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue` のファイル。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（有限和の複素包含と非負性、スカラー倍の結合則、単位行列・行列和の作用、単位係数、二進語の行列和の分配律、虚数単位の共役、ノルムの平方の正値性を本文へ接続） | 同時固有空間の一次元性で使う線型空間の証明経路 | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（本文の数値境界と誤差49の評価を具体版へ接続し、最終定理が使わない極限と発散を参照用へ移した。定義と等方ガンマの対応を修正し、三角関数の引用差 1 行が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
