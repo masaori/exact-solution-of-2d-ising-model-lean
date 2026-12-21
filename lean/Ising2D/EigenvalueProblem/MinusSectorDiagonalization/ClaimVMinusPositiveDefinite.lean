@@ -596,7 +596,7 @@ theorem S1minus_eq_K1_smul_add (K1 : ℂ) (r : ℕ) :
     _ = ((Complex.I * (-Complex.I)) * K1) • (D + G) := by
           rw [← complex_numbers_form_a_field_mul_assoc Complex.I (-Complex.I) K1]
     _ = (1 * K1) • (D + G) := by rw [I_mul_neg_I]
-    _ = K1 • (D + G) := by rw [one_mul]
+    _ = K1 • (D + G) := by rw [complex_numbers_form_a_field_one_mul]
     _ = K1 • D + K1 • G := smul_add_tensorPow _ _ _
 
 /-- 本文 `iH_minus_is_real_symmetric` の転置の鎖。 -/
