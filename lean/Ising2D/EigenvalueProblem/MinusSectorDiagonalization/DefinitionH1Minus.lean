@@ -3,6 +3,7 @@
 `def_H1_minus`。境界の項の符号が正である。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 
 namespace Ising2D
 
@@ -24,10 +25,10 @@ theorem H1minus_eq_add (r : ℕ) :
       omega
     have hnext : nextSite (Fin.castSucc m) = Fin.succ m :=
       Fin.ext (by rw [nextSite_val_of_lt hlt]; simp)
-    rw [lastSign_of_not_last (Nat.ne_of_lt hlt), one_smul, hnext]
+    rw [lastSign_of_not_last (Nat.ne_of_lt hlt), one_smul_tensorPow, hnext]
   · have hlast : ((Fin.last (r + 1) : Fin (r + 2)) : ℕ) + 1 = r + 2 := by simp
     have hnext : nextSite (Fin.last (r + 1)) = 0 :=
       Fin.ext (by rw [nextSite_val_of_last hlast]; rfl)
-    rw [lastSign_of_last hlast, hnext, one_smul]
+    rw [lastSign_of_last hlast, hnext, one_smul_tensorPow]
 
 end Ising2D

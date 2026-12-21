@@ -72,7 +72,15 @@ theorem cvec_normSq_eq_vecNormSq {n : Type*} [Fintype n] [DecidableEq n] (x : n 
     (∑ k, Complex.normSq (cvec x k)) = vecNormSq x := by
   calc
     (∑ k, Complex.normSq (cvec x k)) = ∑ k, ‖(x k : ℂ)‖ ^ 2 := by
-      simp only [Complex.normSq_eq_norm_sq, cvec]
+      apply Finset.sum_congr rfl
+      intro k _
+      calc
+        Complex.normSq (cvec x k) = (x k) ^ 2 := by
+          simp only [cvec, Complex.normSq_apply, Complex.ofReal_re, Complex.ofReal_im]
+          ring
+        _ = ‖(x k : ℂ)‖ ^ 2 := by
+          simpa only [complex_ofReal_eq_mk, sq, mul_zero, add_zero] using
+            (abs_basic_properties_sq (x k) 0).symm
     _ = ∑ k, |x k| ^ 2 := Finset.sum_congr rfl fun k _ => by
       rw [abs_basic_properties_ofReal]
     _ = ∑ k, x k ^ 2 := Finset.sum_congr rfl fun k _ => by
