@@ -468,7 +468,8 @@ theorem sum_hatT_eq_hatTraceFactor {r : ℕ} (F : HatFermiSetup (r + 2)) :
     _ = (∏ j, 2 * Real.sinh (hatEpsilon F.P (r + 2) (hatIdxOfFin j).1 / 2))
           * (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) := by
         congr 1; refine Finset.prod_congr rfl fun j _ => ?_
-        rw [← Real.sinh_eq]                             -- `def_cosh_sinh` の `sinh`（`x → ε̂_μ/2`）を各因子へ同時に、右辺から左辺へ
+        rw [← (real_cosh_sinh_eq
+          (hatEpsilon F.P (r + 2) (hatIdxOfFin j).1 / 2)).2] -- `def_cosh_sinh` の `sinh`（`x → ε̂_μ/2`）を各因子へ同時に、右辺から左辺へ
     _ = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
           * ∏ j, 2 * Real.sinh (hatEpsilon F.P (r + 2) (hatIdxOfFin j).1 / 2) :=
         mul_comm _ _                                    -- ℝ の乗法の交換律

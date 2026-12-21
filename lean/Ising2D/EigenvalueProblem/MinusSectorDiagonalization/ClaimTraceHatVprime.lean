@@ -19,6 +19,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshIsEven
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
@@ -115,7 +116,7 @@ theorem prod_step2_cosh_general {r : ℕ} (g : Fin (r + 1) → ℝ) :
           rw [real_twice_quotient_by_two_is_original]
     _ = ∏ j : Fin (r + 1), 2 * Real.cosh (g j / 2) := by
           refine Finset.prod_congr rfl fun j _ => ?_
-          rw [← Real.cosh_eq]
+          rw [← (real_cosh_sinh_eq (g j / 2)).1]
 
 theorem prod_step2_cosh {r : ℕ} (F : HatFermiSetup (r + 1)) :
     (∏ j : Fin (r + 1),
