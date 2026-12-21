@@ -53,7 +53,7 @@ Lean 側の `factorization_of_A_theta_general` は `K_2^*` を任意の実数と
 
 | 人手の鎖 | Lean |
 | --- | --- |
-| `e_+e_-` の 3 行 | `factorization_prep_exp_mul_exp_neg` |
+| `e_+e_-` の 5 行 | `factorization_prep_exp_mul_exp_neg` |
 | `e_+ + e_-` の 4 行（2 行目の定義の展開は段を置かない） | `factorization_prep_exp_add_exp_neg` |
 | `e_+` の 4 行（2 行目の定義の展開は段を置かない） | `factorization_prep_exp_eq_cos_add_sin` |
 | `e_-` の 3 行（1 行目の定義の展開は段を置かない） | `factorization_prep_exp_neg_eq_cos_sub_sin` |
@@ -116,6 +116,8 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -190,15 +192,19 @@ theorem factorization_prep_sq_sub_sq (K1 : ℝ) :
 /-! ## 準備の `e_±` の鎖 -/
 
 /-- **人手 `factorization_of_A_theta_general` の準備の 4 本目**:
-`e_+ e_- = 1_ℂ`（`e_+ := exp(i(θ)_ℂ)`、`e_- := exp((-i)(θ)_ℂ)`）。人手の 3 行と calc の 3 段が 1 対 1 である。
+`e_+ e_- = 1_ℂ`（`e_+ := exp(i(θ)_ℂ)`、`e_- := exp((-i)(θ)_ℂ)`）。人手の 5 行と calc の 5 段が 1 対 1 である。
 `scalar_exp_product`・`scalar_exp_zero`（`K = ℂ`）は、具体版 `complex_scalar_exp_product`・`complex_scalar_exp_zero` で引く。 -/
 theorem factorization_prep_exp_mul_exp_neg (θ : ℝ) :
     Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp ((-Complex.I) * (θ : ℂ)) = 1 :=
   calc Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp ((-Complex.I) * (θ : ℂ))
       = Complex.exp (Complex.I * (θ : ℂ) + (-Complex.I) * (θ : ℂ)) :=
         complex_scalar_exp_product _ _                             -- `e_±` の定義と `scalar_exp_product`（`K = ℂ`）
+    _ = Complex.exp ((Complex.I + (-Complex.I)) * (θ : ℂ)) := by
+        rw [← complex_numbers_form_a_field_add_mul]               -- ℂ の分配律
+    _ = Complex.exp (0 * (θ : ℂ)) := by
+        rw [complex_numbers_form_a_field_add_neg]                 -- ℂ の加法逆元
     _ = Complex.exp 0 := by
-        rw [← add_mul, add_neg_cancel, zero_mul]                   -- ℂ の分配律と `i + (-i) = 0_ℂ`（と `0_ℂ(θ)_ℂ = 0_ℂ`）
+        rw [complex_zero_times_is_zero]                            -- `complex_zero_times_is_zero`
     _ = 1 := complex_scalar_exp_zero                              -- `scalar_exp_zero`（`K = ℂ`）
 
 /-- **人手 `factorization_of_A_theta_general` の準備の 5 本目**:

@@ -1108,9 +1108,7 @@ G
 &= (i\cdot i)\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
    \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ a \to i,\ b \to i,\ A \to R^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes R^{y})\right) \\
 &= (-1_{\mathbb{C}})\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
-   \quad (\because \mathbb{C}\ \text{で}\ i\cdot i=-1\text{。}\blkref{def_imaginary_unit}\ \text{の}\ i=(0,1)\ \text{と}\ \blkref{definition_of_cc}\ \text{の積}) \\
-&= (-1)_{\mathbb{C}}\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
-   \quad (\because \blkref{inclusion_rr_to_cc} \text{ の略記 } -1_{\mathbb{C}} = \iota_{\mathbb{R}\to\mathbb{C}}(-1))
+   \quad (\because \blkref{i_times_i_is_minus_one_in_cc},\quad -1_{\mathbb{C}}=\iota_{\mathbb{R}\to\mathbb{C}}(-1)\quad (\blkref{inclusion_rr_to_cc}))
 \end{aligned}`,
       ),
       paragraph([

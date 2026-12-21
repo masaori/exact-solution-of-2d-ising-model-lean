@@ -29,7 +29,7 @@ Step 3 の `S_2`・`S_1^{(+)}` の転置の鎖（`S2_transpose_by_pauli_form`・
 | Step 3 の `G^⊤ = G` の 11 行（Step 2 の準備の `G` の表示 → `kronecker_transpose` → `transpose_of_pauli_x` → `transpose_of_pauli_y` → `negation_is_scalar_multiple_by_minus_one` → `kronecker_multilinear` 2 回 → `scalar_multiple_is_associative` → `(-1)(-1) = 1` → `scalar_multiple_by_one` → 準備の表示） | `boundaryYXY_transpose` の `calc` の 11 段（準備の `G` の表示の `ite` の形は `boundaryYXYFamily_eq_ite`） |
 | Step 3 の `σ^x_m` の成分の実性（`def_site_pauli_matrices` の表示 → `identity_matrix_of_order_two_has_real_entries`・`pauli_x_has_real_entries` → `kronecker_of_real_entry_matrices_has_real_entries`） | `sigmaX_hasRealEntries`（`M = n + 1`） |
 | Step 3 の `σ^z_mσ^z_{m+1}` の成分の実性（Step 2 の準備の表示 → `identity_matrix_of_order_two_has_real_entries`・`pauli_z_has_real_entries` → `kronecker_of_real_entry_matrices_has_real_entries`） | `sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries` |
-| Step 3 の `G = (-1)_ℂ(R^y⊠σ^x⊠⋯⊠σ^x⊠R^y)` の 7 行（Step 2 の準備の `G` の表示 → `pauli_y_is_i_times_real_factor` → `kronecker_multilinear` 2 回 → `scalar_multiple_is_associative` → ℂ で `i·i = -1` → `inclusion_rr_to_cc` の略記） | `boundaryYXY_eq_neg_one_smul_real` の `calc` の 7 段 |
+| Step 3 の `G = (-1)_ℂ(R^y⊠σ^x⊠⋯⊠σ^x⊠R^y)` の 6 行（Step 2 の準備の `G` の表示 → `pauli_y_is_i_times_real_factor` → `kronecker_multilinear` 2 回 → `scalar_multiple_is_associative` → `i_times_i_is_minus_one_in_cc`） | `boundaryYXY_eq_neg_one_smul_real` の `calc` の 6 段 |
 | Step 3 の `G` の成分の実性（`real_factor_of_pauli_y_has_real_entries`・`pauli_x_has_real_entries` → `kronecker_of_real_entry_matrices_has_real_entries` → `real_scalar_multiple_of_real_entry_matrix_has_real_entries` と上の鎖） | `boundaryYXY_hasRealEntries` |
 | Step 2 の `S_1^{(+)}` の鎖の 13 行 | `S1plus_eq_K1_smul_sub` の `calc` の 12 段（先頭の「`S_1^{(+)}` の定義」の行は Lean では主張の左辺そのもの） |
 | Step 3 の `(S_2)^⊤ = S_2` の 5 行（Step 1 の `S_2` の表示 → `transpose_of_matrix_scalar_multiple` → `transpose_of_finite_sum_of_matrices` → `(σ^x_m)^⊤ = σ^x_m` を各項へ → Step 1 の表示） | `S2_transpose_by_pauli_form` の `calc` の 5 段 |
@@ -74,6 +74,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimHermitianAndTransposeInvariantMatrixIsRealSymmetric
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 import Ising2D.Representation
 
 namespace Ising2D
@@ -667,7 +668,7 @@ theorem boundaryYXY_transpose (r : ℕ) :
     _ = siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)) := by
       rw [boundaryYXYFamily_eq_ite]                     -- Step 2 の準備の `G` の表示
 
-/-- **人手 `iH_is_real_symmetric` Step 3 の `G` の成分の実性の 7 行の鎖**（`M_col = r + 2 ≥ 2`）:
+/-- **人手 `iH_is_real_symmetric` Step 3 の `G` の成分の実性の 6 行の鎖**（`M_col = r + 2 ≥ 2`）:
 `G = σ^y⊠σ^x⊠⋯⊠σ^x⊠σ^y = (iR^y)⊠σ^x⊠⋯⊠σ^x⊠(iR^y) = ⋯ = (-1)_ℂ(R^y⊠σ^x⊠⋯⊠σ^x⊠R^y)`。
 人手の第 `1` 因子は Lean の `i = 0`（像 `finIndexToZZ (r + 2) 0 = 1_ℤ`）、第 `M_col` 因子は `i = Fin.last (r + 1)`（像 `ι_{ℕ→ℤ}(M_col)`）、
 第 `2` から第 `M_col-1` 因子はそれ以外である（`def_index_set_from_one_to_n`）。 -/
@@ -720,10 +721,8 @@ theorem boundaryYXY_eq_neg_one_smul_real (r : ℕ) :
                                                         -- `kronecker_multilinear` の `r = 1` の場合（`j → M_col`, `c → i`, `A_1 → R^y`, `A_k → σ^x`, `A_{M_col} → R^y`）。同上
     _ = (Complex.I * Complex.I) • siteProd (r + 2) (F pauliYReal pauliYReal) :=
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → i`）
-    _ = (-1 : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
-      rw [Complex.I_mul_I]                              -- ℂ で `i·i = -1`（`definition_of_cc` の積）
     _ = ((-1 : ℝ) : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
-      rw [Complex.ofReal_neg, Complex.ofReal_one]       -- `inclusion_rr_to_cc` の略記 `-1_ℂ = ι(-1)`
+      rw [complex_I_mul_I]                             -- `i_times_i_is_minus_one_in_cc`。右辺は `inclusion_rr_to_cc` の `-1_ℂ`
 
 /-- **人手 `iH_is_real_symmetric` Step 3 の `G` の成分の実性**（`M_col = r + 2 ≥ 2`）:
 因子 `R^y`・`σ^x` の成分はすべて実数なので `kronecker_of_real_entry_matrices_has_real_entries` より `R^y⊠σ^x⊠⋯⊠σ^x⊠R^y` の成分はすべて実数、

@@ -1,7 +1,7 @@
 # 対象ラベル: iH_is_real_symmetric
-# Step 3 の G の成分の実性の 7 行の鎖
+# Step 3 の G の成分の実性の 6 行の鎖
 #   G = σ^y⊠σ^x⊠⋯⊠σ^x⊠σ^y = (iR^y)⊠σ^x⊠⋯⊠σ^x⊠(iR^y) = i(R^y⊠⋯⊠(iR^y)) = i(i(R^y⊠⋯⊠R^y))
-#     = (i·i)(R^y⊠⋯⊠R^y) = (-1_C)(R^y⊠⋯⊠R^y) = (-1)_C(R^y⊠⋯⊠R^y)
+#     = (i·i)(R^y⊠⋯⊠R^y) = (-1)_C(R^y⊠⋯⊠R^y)
 # と、続く段落（R^y・σ^x の成分が ι(r) → kronecker_of_real_entry_matrices_has_real_entries → real_scalar_multiple_of_real_entry_matrix_has_real_entries）を、
 # M_col = 2..7 について QQ[i] の厳密計算で確かめる。G は主張の定義どおり σ_1^y σ_2^x ⋯ σ_{M_col-1}^x σ_{M_col}^y を左から掛けて組み、
 # 1 行目の Step 2 の準備の表示（クロネッカー積）と一致することも確かめる。浮動小数点は使わない。
@@ -36,8 +36,7 @@ for Mc in range(2, 8):
         i * kron([RY] + mid + [i * RY]),                     # kronecker_multilinear（j → 1, c → i）
         i * (i * kron([RY] + mid + [RY])),                   # kronecker_multilinear（j → M_col, c → i）
         (i * i) * kron([RY] + mid + [RY]),                   # scalar_multiple_is_associative
-        K(-1) * kron([RY] + mid + [RY]),                     # ℂ で i·i = -1
-        iota_scalar(-1) * kron([RY] + mid + [RY]),           # inclusion_rr_to_cc の略記 -1_C = ι(-1)
+        iota_scalar(-1) * kron([RY] + mid + [RY]),           # i_times_i_is_minus_one_in_cc: -1_C = ι(-1)
     ]
     for k, (a, b) in enumerate(zip(lines, lines[1:]), start=1):
         assert a == b, f"M_col = {Mc}: 第 {k} 行と第 {k+1} 行が一致しない"
@@ -51,6 +50,6 @@ for Mc in range(2, 8):
     # 否定コントロール: σ^y を第 1 因子だけに置いた並びは虚部 0 でない成分を持つ
     assert not has_real_entries(kron([SY] + mid + [SX]))
     negatives += 1
-print(f"  {count} 段（M_col = 2..7 の 7 行の鎖）と、G・R^y⊠σ^x⊠⋯⊠σ^x⊠R^y の全成分の虚部 0（QQ[i] の厳密計算）")
+print(f"  {count} 段（M_col = 2..7 の 6 行の鎖）と、G・R^y⊠σ^x⊠⋯⊠σ^x⊠R^y の全成分の虚部 0（QQ[i] の厳密計算）")
 print(f"  否定コントロール {negatives} 件: σ^y を 1 個だけ含む並びは虚部 0 でない成分を持つ")
 print("RESULT: PASS")

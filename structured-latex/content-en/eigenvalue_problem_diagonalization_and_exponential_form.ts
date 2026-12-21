@@ -2600,7 +2600,7 @@ A(\theta)_{2,1}
 s_1s_2^* &> 0\cdot s_2^*
 &&(\because\ s_1>0\ \text{with both sides multiplied by}\ s_2^*>0\ \text{})\\
 &= 0
-&&(\because\ \mathbb{R}\ \text{: the product with}\ 0\ \text{is}\ 0)
+&&(\because\ \blkref{real_zero_times_is_zero}\ (x\to s_2^*))
 \end{aligned}`,
       ),
       paragraph([

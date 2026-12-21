@@ -2580,7 +2580,7 @@ A(\theta)_{2,1}
 s_1s_2^* &> 0\cdot s_2^*
 &&(\because\ s_1>0\ \text{の両辺に}\ s_2^*>0\ \text{を掛ける})\\
 &= 0
-&&(\because\ \mathbb{R}\ \text{では}\ 0\ \text{との積は}\ 0)
+&&(\because\ \blkref{real_zero_times_is_zero}\ (x\to s_2^*))
 \end{aligned}`,
       ),
       paragraph([

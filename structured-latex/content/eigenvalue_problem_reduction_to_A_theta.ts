@@ -7279,8 +7279,12 @@ a^2 - b^2
 e_+ e_-
 &= \exp\bigl(i(\theta)_{\mathbb{C}} + (-i)(\theta)_{\mathbb{C}}\bigr)
 &&(\because\ e_\pm\ \text{の定義と}\ \blkref{scalar_exp_product}\ (K = \mathbb{C}))\\
+&= \exp\bigl((i + (-i))(\theta)_{\mathbb{C}}\bigr)
+&&(\because\ \mathbb{C}\ \text{の分配律。}\blkref{complex_numbers_form_a_field})\\
+&= \exp\bigl(0_{\mathbb{C}}(\theta)_{\mathbb{C}}\bigr)
+&&(\because\ \mathbb{C}\ \text{の加法逆元。}\blkref{complex_numbers_form_a_field})\\
 &= \exp(0_{\mathbb{C}})
-&&(\because\ \mathbb{C}\ \text{の分配律と}\ i + (-i) = 0_{\mathbb{C}})\\
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to (\theta)_{\mathbb{C}}))\\
 &= 1_{\mathbb{C}}
 &&(\because\ \blkref{scalar_exp_zero}\ (K = \mathbb{C}))
 \end{aligned}`),

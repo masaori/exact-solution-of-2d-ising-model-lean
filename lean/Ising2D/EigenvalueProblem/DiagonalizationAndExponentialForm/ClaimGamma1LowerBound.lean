@@ -40,6 +40,7 @@ import Mathlib.Analysis.SpecialFunctions.Arcosh
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
@@ -104,7 +105,7 @@ theorem gamma1R_ge_cosh_sub (P : IsingParam) (θ : ℝ) :
     calc P.const.s1 * P.const.s2star
         > 0 * P.const.s2star := mul_lt_mul_of_pos_right P.s1_pos P.s2star_pos
           -- `s_1 > 0` の両辺に `s_2^* > 0` を掛ける
-      _ = 0 := zero_mul P.const.s2star
+      _ = 0 := real_zero_times_is_zero P.const.s2star
           -- ℝ では `0` との積は `0`
   -- 準備: `cos θ ≤ 1 ⟹ s_1s_2^* cos θ ≤ s_1s_2^*·1 ⟹ −s_1s_2^*·1 ≤ −s_1s_2^* cos θ`
   have hcos : Real.cos θ ≤ 1 := Real.cos_le_one θ
