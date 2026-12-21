@@ -688,10 +688,10 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     exact not_ne_iff.mp (not_exists.mp h j)
   have ha : 0 < vecNormSq v := by
     calc vecNormSq v
-        = ∑ j, v j ^ 2 := vecNormSq_eq_sum v
+        = vecNorm v ^ 2 := (vecNorm_sq v).symm
+      _ = (Real.sqrt (∑ j, |v j| ^ 2)) ^ 2 := by rw [vecNorm_eq_sqrt_sum_abs_sq]
       _ = ∑ j, |v j| ^ 2 :=
-          Finset.sum_congr rfl fun j _ => by
-            simpa [abs_basic_properties_ofReal] using (abs_basic_properties_sq (v j) 0).symm
+          (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun j _ => sq_nonneg |v j|)).2
       _ ≥ |v k| ^ 2 :=
           finite_sum_of_nonnegative_reals_ge_term_fintype (fun j => |v j| ^ 2)
             (fun j => sq_nonneg _) k
