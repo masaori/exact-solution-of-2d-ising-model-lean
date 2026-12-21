@@ -14,10 +14,18 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+private theorem finite_sum_smul_tensorPow_nonempty {n : ℕ} (hn : 0 < n) (c : ℂ)
+    (X : Fin n → TensorPow M) :
+    (∑ j, c • X j) = c • ∑ j, X j := by
+  cases n with
+  | zero => omega
+  | succ r => exact finite_sum_smul_tensorPow c r X
 
 private theorem zero_matrix_sum_fin (M n : ℕ) :
     ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
@@ -454,7 +462,7 @@ theorem commutator_H1minus_Y_site (hM : 2 ≤ M) (j : Fin M) :
           _ = (-2 : ℂ) • Z (nextSite j) := by rw [← hnext k, hcast]
 
 /-- 本文 (C): サイトごとの第一式を Fourier 和へ代入する。 -/
-theorem commutator_H2_integerHatZ (μ : ℤ) :
+theorem commutator_H2_integerHatZ (hM : 2 ≤ M) (μ : ℤ) :
     ⁅H2 M, integerHatZ M μ⁆ = (-2 : ℂ) • integerHatY M μ := by
   calc
     ⁅H2 M, integerHatZ M μ⁆
@@ -472,12 +480,12 @@ theorem commutator_H2_integerHatZ (μ : ℤ) :
     _ = (-2 : ℂ) • ∑ j : Fin M,
           Complex.exp ((-Complex.I) *
             ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) • Y j := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     _ = (-2 : ℂ) • integerHatY M μ := rfl
 
 /-- 本文 (D): サイトごとの第二式を Fourier 和へ代入する。 -/
-theorem commutator_H2_integerHatY (μ : ℤ) :
+theorem commutator_H2_integerHatY (hM : 2 ≤ M) (μ : ℤ) :
     ⁅H2 M, integerHatY M μ⁆ = (2 : ℂ) • integerHatZ M μ := by
   calc
     ⁅H2 M, integerHatY M μ⁆
@@ -495,7 +503,7 @@ theorem commutator_H2_integerHatY (μ : ℤ) :
     _ = (2 : ℂ) • ∑ j : Fin M,
           Complex.exp ((-Complex.I) *
             ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) • Z j := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     _ = (2 : ℂ) • integerHatZ M μ := rfl
 
@@ -559,7 +567,7 @@ private theorem integer_sum_previous (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
           rw [integerPhaseAt_succ]
     _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) •
           ∑ l : Fin M, integerPhaseAt M μ (l : ℕ) • Y (previousSite M hM l) := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
           apply Finset.sum_congr rfl
           intro l _
           rw [mul_smul]
@@ -592,7 +600,7 @@ private theorem integer_sum_next (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
           rw [integerPhaseAt_succ_two]
     _ = Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) •
           ∑ l : Fin M, integerPhaseAt M μ ((l : ℕ) + 2) • Z (nextSite l) := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
           apply Finset.sum_congr rfl
           intro l _
           rw [mul_smul]
@@ -622,7 +630,7 @@ theorem commutator_H1minus_integerHatZ (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
           simp only [commutator_H1minus_Z_site hM]
     _ = (2 : ℂ) • ∑ j : Fin M,
           integerPhase M μ j • Y (previousSite M hM j) := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     _ = (2 : ℂ) •
           (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) •
@@ -643,7 +651,7 @@ theorem commutator_H1minus_integerHatY (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
     _ = ∑ j : Fin M, integerPhase M μ j • ((-2 : ℂ) • Z (nextSite j)) := by
           simp only [commutator_H1minus_Y_site hM]
     _ = (-2 : ℂ) • ∑ j : Fin M, integerPhase M μ j • Z (nextSite j) := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     _ = (-2 : ℂ) •
           (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) •

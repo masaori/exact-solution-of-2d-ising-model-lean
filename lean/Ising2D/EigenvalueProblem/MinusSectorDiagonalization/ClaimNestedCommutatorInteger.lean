@@ -263,7 +263,7 @@ theorem nesting_H2_hatZMinus_step_even_to_odd_integer (hM : 2 ≤ M) (K2star : �
         comm_smul_smul _ _ _ _
     -- (C)
     _ = (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) • ((-2 : ℂ) • integerHatY M μ) := by
-        rw [commutator_H2_integerHatZ μ]
+        rw [commutator_H2_integerHatZ hM μ]
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) * (-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • integerHatY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
@@ -300,7 +300,7 @@ theorem nesting_H2_hatZMinus_step_odd_to_even_integer (hM : 2 ≤ M) (K2star : �
         comm_smul_smul _ _ _ _
     -- (D)
     _ = (K2star * ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1))) • ((2 : ℂ) • integerHatZ M μ) := by
-        rw [commutator_H2_integerHatY μ]
+        rw [commutator_H2_integerHatY hM μ]
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性。
     -- `(2K_2^*)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * (k + 1))) • integerHatZ M μ := by
@@ -357,7 +357,7 @@ theorem nesting_H2_hatY_step_even_to_odd_integer (hM : 2 ≤ M) (K2star : ℂ) (
         comm_smul_smul _ _ _ _
     -- (D)
     _ = (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k))) • ((2 : ℂ) • integerHatZ M μ) := by
-        rw [commutator_H2_integerHatY μ]
+        rw [commutator_H2_integerHatY hM μ]
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性。
     -- 続く `((n+1)-1)/2 = n/2` は `n = 2k` で両辺とも `k`
     _ = ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • integerHatZ M μ := by
@@ -387,7 +387,7 @@ theorem nesting_H2_hatY_step_odd_to_even_integer (hM : 2 ≤ M) (K2star : ℂ) (
         comm_smul_smul _ _ _ _
     -- (C)
     _ = (K2star * ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1))) • ((-2 : ℂ) • integerHatY M μ) := by
-        rw [commutator_H2_integerHatZ μ]
+        rw [commutator_H2_integerHatZ hM μ]
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) * (-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1 + 1)) • integerHatY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]

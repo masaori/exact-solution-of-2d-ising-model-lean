@@ -3024,7 +3024,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)\left(-2Y_j\right)
    &&(\because \text{Step 1 の第 1 式}) \\
 &= -2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)Y_j
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\,\hat{Y}_\mu
    &&(\because \blkref{def_integer_momentum_hatY})
 \end{aligned}`,
@@ -3042,7 +3042,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)\cdot 2Z_j
    &&(\because \text{Step 1 の第 2 式}) \\
 &= 2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)Z_j
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\,\hat{Z}_\mu
    &&(\because \blkref{def_integer_momentum_hatZ})
 \end{aligned}`,
@@ -3085,13 +3085,13 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)\cdot 2\,Y_{j-1}^{\sharp}
    &&(\because \text{Step 1 の第 3 式}) \\
 &= 2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)\,Y_{j-1}^{\sharp}
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i(l+1)\theta_\mu)\,Y_l^{\sharp}
    &&(\because \text{有限和の添字の付け替え } l=j-1) \\
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i\theta_\mu)\exp(-il\theta_\mu)\,Y_l^{\sharp}
    &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
 &= 2\,\exp(-i\theta_\mu)\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-il\theta_\mu)\,Y_l^{\sharp}
-   &&(\because \text{分配律}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\,\exp(-i\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\theta_\mu)\,Y_l^{\sharp}
    &&(\because \text{直前の displayMath による } l=0 \text{ の項と } l=M_{\mathrm{col}} \text{ の項の入れ替え}) \\
 &= 2\,\exp(-i\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\theta_\mu)\,Y_l
@@ -3137,13 +3137,13 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)\left(-2\,Z_{j+1}^{\sharp}\right)
    &&(\because \text{Step 1 の第 4 式}) \\
 &= -2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\theta_\mu)\,Z_{j+1}^{\sharp}
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-i(l-1)\theta_\mu)\,Z_{l}^{\sharp}
    &&(\because \text{有限和の添字の付け替え } l = j+1) \\
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(i\theta_\mu)\exp(-il\theta_\mu)\,Z_{l}^{\sharp}
    &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
 &= -2\,\exp(i\theta_\mu)\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-il\theta_\mu)\,Z_l^{\sharp}
-   &&(\because \text{分配律}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\,\exp(i\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\theta_\mu)\,Z_l^{\sharp}
    &&(\because \text{直前の displayMath による } l=M_{\mathrm{col}}+1 \text{ の項と } l=1 \text{ の項の入れ替え}) \\
 &= -2\,\exp(i\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\theta_\mu)\,Z_l
@@ -16465,11 +16465,15 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
    \quad \left(\because\ \blkref{hat_joint_eigenspace_decomposition}\ (3)\ \text{の}\ \hat{n}_\nu\hat{Q}_\epsilon = \epsilon_\nu\hat{Q}_\epsilon\ (\nu \to \mu)\ \text{を各項へ}\right) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\left(\epsilon_\mu - \tfrac12\right)\hat{Q}_\epsilon\right)
    \quad \left(\because\ \blkref{difference_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \epsilon_\mu,\ b \to \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
-&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
-   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \hat\varepsilon_\mu,\ b \to \epsilon_\mu - \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
-&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
-   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\hat\varepsilon_1(\epsilon_1 - \tfrac12),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \hat{Q}_\epsilon)\right) \\
-&= \hat{g}(\epsilon)\,\hat{Q}_\epsilon
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} (\hat\varepsilon_\mu)_{\mathbb C}\left(\epsilon_\mu - \tfrac12\right)_{\mathbb C}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to (\hat\varepsilon_\mu)_{\mathbb C},\ b \to (\epsilon_\mu - \tfrac12)_{\mathbb C},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)_{\mathbb C}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{real_inclusion_preserves_product}\ (a \to \hat\varepsilon_\mu,\ b \to \epsilon_\mu - \tfrac12)\ \text{を各項へ}\right) \\
+&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)_{\mathbb C}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\left(\hat\varepsilon_1(\epsilon_1 - \tfrac12)\right)_{\mathbb C},\dots,\left(\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)\right)_{\mathbb C}),\ A \to \hat{Q}_\epsilon)\right) \\
+&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)_{\mathbb C}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{real_inclusion_preserves_finite_sum}\ (m \to M_{\mathrm{col}})\right) \\
+&= (\hat{g}(\epsilon))_{\mathbb C}\,\hat{Q}_\epsilon
    \quad (\because \blkref{def_hat_g_epsilon})
 \end{aligned}`,
       ),
@@ -16507,11 +16511,15 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
    \quad \left(\because\ \blkref{hat_joint_eigenspace_decomposition}\ (3)\ \text{の}\ \hat{Q}_\epsilon\hat{n}_\nu = \epsilon_\nu\hat{Q}_\epsilon\ (\nu \to \mu)\ \text{を各項へ}\right) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\left(\epsilon_\mu - \tfrac12\right)\hat{Q}_\epsilon\right)
    \quad \left(\because\ \blkref{difference_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \epsilon_\mu,\ b \to \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
-&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
-   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \hat\varepsilon_\mu,\ b \to \epsilon_\mu - \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
-&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
-   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\hat\varepsilon_1(\epsilon_1 - \tfrac12),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \hat{Q}_\epsilon)\right) \\
-&= \hat{g}(\epsilon)\,\hat{Q}_\epsilon
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} (\hat\varepsilon_\mu)_{\mathbb C}\left(\epsilon_\mu - \tfrac12\right)_{\mathbb C}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to (\hat\varepsilon_\mu)_{\mathbb C},\ b \to (\epsilon_\mu - \tfrac12)_{\mathbb C},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)_{\mathbb C}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{real_inclusion_preserves_product}\ (a \to \hat\varepsilon_\mu,\ b \to \epsilon_\mu - \tfrac12)\ \text{を各項へ}\right) \\
+&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)_{\mathbb C}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\left(\hat\varepsilon_1(\epsilon_1 - \tfrac12)\right)_{\mathbb C},\dots,\left(\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)\right)_{\mathbb C}),\ A \to \hat{Q}_\epsilon)\right) \\
+&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)_{\mathbb C}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{real_inclusion_preserves_finite_sum}\ (m \to M_{\mathrm{col}})\right) \\
+&= (\hat{g}(\epsilon))_{\mathbb C}\,\hat{Q}_\epsilon
    \quad (\because \blkref{def_hat_g_epsilon})
 \end{aligned}`,
       ),

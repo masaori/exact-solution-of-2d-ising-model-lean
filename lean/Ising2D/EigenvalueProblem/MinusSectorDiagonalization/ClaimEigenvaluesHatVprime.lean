@@ -15,6 +15,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
@@ -166,15 +168,15 @@ theorem Xop_mul_Qproj (T : Finset (HatIdx M)) :
               intro i _
               rw [smul_mul_matrix_tensorPow, F.nOp_sub_half_mul_Qproj,
                 scalar_multiple_is_associative_tensorPow]
-              push_cast
-              rfl
+              rw [real_inclusion_mul]
     _ = (∑ i : HatIdx M,
           (((hatEpsilon F.P M i.1 *
             ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ))) • F.Qproj T :=
           hat_sum_smul _ _ F.hM
     _ = ((∑ i : HatIdx M, hatEpsilon F.P M i.1 *
           ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ) • F.Qproj T := by
-          rw [Complex.ofReal_sum]
+          congr 1
+          exact real_inclusion_of_finite_sum_fintype_or_empty _
 
 /-- 本文 Step 1 の右の各項: `Q̂_ε(n̂_μ − ½I) = (ε_μ − ½)Q̂_ε`。 -/
 theorem Qproj_mul_nOp_sub_half (i : HatIdx M) (T : Finset (HatIdx M)) :
@@ -218,15 +220,15 @@ theorem Qproj_mul_Xop (T : Finset (HatIdx M)) :
               intro i _
               rw [mul_smul_matrix_tensorPow, F.Qproj_mul_nOp_sub_half,
                 scalar_multiple_is_associative_tensorPow]
-              push_cast
-              rfl
+              rw [real_inclusion_mul]
     _ = (∑ i : HatIdx M,
           (((hatEpsilon F.P M i.1 *
             ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ))) • F.Qproj T :=
           hat_sum_smul _ _ F.hM
     _ = ((∑ i : HatIdx M, hatEpsilon F.P M i.1 *
           ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ) • F.Qproj T := by
-          rw [Complex.ofReal_sum]
+          congr 1
+          exact real_inclusion_of_finite_sum_fintype_or_empty _
 
 /-- 本文 Step 2 の左の鎖: `X̂^k Q̂_ε = ĝ(ε)^k Q̂_ε`。 -/
 theorem Xop_pow_mul_Qproj (T : Finset (HatIdx M)) (k : ℕ) :
