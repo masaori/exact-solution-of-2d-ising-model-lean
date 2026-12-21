@@ -116,11 +116,11 @@ theorem epsProjMinus_mulVec_mem (x : Conf M → ℂ) :
       _ = y := rfl
   let J : TensorPow M := 1 + -epsilon M
   have hJ : (1 : TensorPow M) - epsilon M = J := by
-    simp only [J, sub_eq_add_neg]
+    exact sub_eq_add_neg_tensorPow _ _
   calc epsilon M *ᵥ y
       = epsilon M *ᵥ (epsProjMinus M *ᵥ y) := by rw [hPy]
     _ = epsilon M *ᵥ (((1 / 2 : ℂ) • J) *ᵥ y) := by rw [epsProjMinus, hJ]
-    _ = epsilon M *ᵥ ((1 / 2 : ℂ) • (J *ᵥ y)) := by rw [Matrix.smul_mulVec]
+    _ = epsilon M *ᵥ ((1 / 2 : ℂ) • (J *ᵥ y)) := by rw [smul_mulVec_tensorPow]
     _ = (1 / 2 : ℂ) • (epsilon M *ᵥ (J *ᵥ y)) := by rw [Matrix.mulVec_smul]
     _ = (1 / 2 : ℂ) • ((epsilon M * J) *ᵥ y) := by
           rw [mat_mult_associative_mulVec_tensorPow]
@@ -142,7 +142,7 @@ theorem epsProjMinus_mulVec_mem (x : Conf M → ℂ) :
           rw [show J = (1 : TensorPow M) + -epsilon M from rfl,
             Matrix.neg_mulVec]
     _ = -((1 / 2 : ℂ) • (J *ᵥ y)) := projectorVecSmulNeg _ _
-    _ = -(((1 / 2 : ℂ) • J) *ᵥ y) := by rw [Matrix.smul_mulVec]
+    _ = -(((1 / 2 : ℂ) • J) *ᵥ y) := by rw [smul_mulVec_tensorPow]
     _ = -(epsProjMinus M *ᵥ y) := by rw [epsProjMinus, hJ]
     _ = -y := by rw [hPy]
 
@@ -152,10 +152,10 @@ theorem epsProjMinus_mulVec_eq_self {f : Conf M → ℂ}
     (hf : epsilon M *ᵥ f = -f) : epsProjMinus M *ᵥ f = f := by
   calc epsProjMinus M *ᵥ f
       = ((1 / 2 : ℂ) • (1 - epsilon M)) *ᵥ f := rfl
-    _ = (1 / 2 : ℂ) • ((1 - epsilon M) *ᵥ f) := by rw [Matrix.smul_mulVec]
+    _ = (1 / 2 : ℂ) • ((1 - epsilon M) *ᵥ f) := by rw [smul_mulVec_tensorPow]
     _ = (1 / 2 : ℂ) • ((1 : TensorPow M) *ᵥ f - epsilon M *ᵥ f) := by
           rw [sub_mulVec_tensorPow]
-    _ = (1 / 2 : ℂ) • (f - epsilon M *ᵥ f) := by rw [Matrix.one_mulVec]
+    _ = (1 / 2 : ℂ) • (f - epsilon M *ᵥ f) := by rw [identity_matrix_mulVec_tensorPow]
     _ = (1 / 2 : ℂ) • (f - -f) := by rw [hf]
     _ = (1 / 2 : ℂ) • (f + -(-f)) := by rw [sub_eq_add_neg]
     _ = (1 / 2 : ℂ) • (f + f) := by rw [neg_neg]

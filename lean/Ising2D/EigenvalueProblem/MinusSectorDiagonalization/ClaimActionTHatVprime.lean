@@ -85,7 +85,7 @@ private theorem mul_sub_right (A B C : TensorPow M) :
 private theorem sub_sub_cancel_right (A B C : TensorPow M) :
     (A - B) - (C - B) = A - C := by
   ext k l
-  simp only [Matrix.sub_apply]
+  simp only [tensorPow_sub_apply]
   calc
     (A k l - B k l) - (C k l - B k l)
         = (A k l - B k l) + -(C k l - B k l) := sub_eq_add_neg _ _

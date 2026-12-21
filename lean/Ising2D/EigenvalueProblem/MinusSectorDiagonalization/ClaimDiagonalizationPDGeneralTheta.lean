@@ -1,5 +1,6 @@
 /- 本文 `diagonalization_P_D_general_theta` の具体版。 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEigenvectorAGeneralTheta
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionEigenvectorEigenvalueDetTwoByTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
@@ -228,7 +229,9 @@ private theorem aGeneralPmat_det_formula (P : IsingParam) {M : ℤ} (hM : 2 ≤ 
   set q : ℂ := 2 * (M : ℂ) * gamma2 P.const (-θ) with hq
   calc (aGeneralPmat P.const M θ).det
       = (-ρ / d) * (1 / u) - (ρ / d) * (1 / u) :=
-        by rw [aGeneralPmat_entries P hM θ hγ, Matrix.det_fin_two_of]
+        by
+          rw [det_two_by_two_def, aGeneralPmat_entries P hM θ hγ]
+          rfl
                                         -- 1 行目: `def_det_two_by_two`（`B → P̌_μ`）
     _ = ((-ρ) * d⁻¹) * (1 * u⁻¹) - (ρ * d⁻¹) * (1 * u⁻¹) := by
         rw [complex_div_eq_mul_inv (-ρ) d hd0, complex_div_eq_mul_inv ρ d hd0,

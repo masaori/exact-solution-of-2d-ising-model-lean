@@ -29,18 +29,18 @@ theorem epsilon_projectors_sum_to_identity (M : ℕ) :
       _ = a + a := by rw [complex_numbers_form_a_field_add_zero]
   calc
     (epsProjPlus M + epsProjMinus M) i j
-        = (epsProjPlus M) i j + (epsProjMinus M) i j := by rw [Matrix.add_apply]
+        = (epsProjPlus M) i j + (epsProjMinus M) i j := tensorPow_add_apply _ _ _ _
     _ = ((1 / 2 : ℂ) • (1 + epsilon M)) i j
           + ((1 / 2 : ℂ) • (1 - epsilon M)) i j := by
             rw [epsProjPlus, epsProjMinus]
     _ = (1 / 2 : ℂ) * (1 + epsilon M) i j
           + (1 / 2 : ℂ) * (1 - epsilon M) i j := by
-            rw [Matrix.smul_apply, Matrix.smul_apply, smul_eq_mul, smul_eq_mul]
+            rw [tensorPow_smul_apply, tensorPow_smul_apply]
     _ = (1 / 2 : ℂ) * ((1 : TensorPow M) i j + (epsilon M) i j)
-          + (1 / 2 : ℂ) * (1 - epsilon M) i j := by rw [Matrix.add_apply]
+          + (1 / 2 : ℂ) * (1 - epsilon M) i j := by rw [tensorPow_add_apply]
     _ = (1 / 2 : ℂ) * ((1 : TensorPow M) i j + (epsilon M) i j)
           + (1 / 2 : ℂ) * ((1 : TensorPow M) i j - (epsilon M) i j) := by
-            rw [Matrix.sub_apply]
+            rw [tensorPow_sub_apply]
     _ = h * ((a + b) + (a - b)) := by
           exact (complex_numbers_form_a_field_mul_add h (a + b) (a - b)).symm
     _ = h * (a + a) := by rw [hsum]
