@@ -80,6 +80,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfInversesIsInverseOfProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
@@ -321,7 +322,8 @@ theorem vecNorm_evenUnit : vecNorm (evenUnit M) = 1 := by
   cases M with
   | zero =>
     rw [vecNorm, vecNormSq_eq_sum]
-    simp [evenUnit_apply]
+    have hsum : (∑ k : Conf 0, (1 : ℝ) ^ 2) = 1 := by simp
+    simp only [evenUnit_apply, pow_zero, hsum, sqrt_of_real_one_is_one]
   | succ n => exact vecNorm_evenUnit_succ n
 
 /-- **人手 `def_sector_rayleigh_sup` の「`𝓡_+ ≠ ∅`」**: `(x^{(+)})ᵀW_ℝx^{(+)} ∈ 𝓡_+`。 -/
