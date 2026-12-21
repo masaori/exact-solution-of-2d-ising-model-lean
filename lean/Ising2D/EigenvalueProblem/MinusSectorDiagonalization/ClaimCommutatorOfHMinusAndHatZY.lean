@@ -254,7 +254,7 @@ private theorem integerPhase_next_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
           Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) :=
             complex_exp_add_of_exp_product _ _
     _ = 1 * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) := by rw [hperiod]
-    _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) := one_mul _
+    _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) := complex_numbers_form_a_field_one_mul _
     _ = integerPhase M μ (⟨0, by omega⟩ : Fin M) := by
           simp [integerPhase, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
 
