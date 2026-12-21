@@ -39,6 +39,11 @@ private theorem vector_two_scalar_multiple_is_associative (a b : ℂ) (v : Fin 2
     (Matrix.of fun j (_ : Fin 1) => v j) i 0
   simpa using h
 
+private theorem two_by_two_mulVec_smul (A : Matrix (Fin 2) (Fin 2) ℂ)
+    (c : ℂ) (v : Fin 2 → ℂ) : A *ᵥ (c • v) = c • (A *ᵥ v) := by
+  funext i
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+
 private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ : ℝ) :
     AMat P.const (θ) *ᵥ ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]
       = ((lambdaPlusR P.const (θ) : ℝ) : ℂ) • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)] := by
@@ -139,7 +144,7 @@ private theorem AMat_mulVec_smul_eigen_pos_minus_general_theta (P : IsingParam) 
       = ((lambdaPlusR P.const (θ) : ℝ) : ℂ) • (c • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
   calc AMat P.const (θ) *ᵥ (c • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)])
       = c • (AMat P.const (θ) *ᵥ ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
-        Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
+        two_by_two_mulVec_smul _ _ _                   -- 各成分の二項和の分配律
     _ = c • (((lambdaPlusR P.const (θ) : ℝ) : ℂ) • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
         rw [AMat_mulVec_eigen_pos_minus_general_theta P θ]                     -- `A(θ)v = λv` の代入
     _ = ((lambdaPlusR P.const (θ) : ℝ) : ℂ) • (c • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
@@ -157,7 +162,7 @@ private theorem AMat_mulVec_smul_eigen_neg_minus_general_theta (P : IsingParam) 
       = ((lambdaMinusR P.const (θ) : ℝ) : ℂ) • (c • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
   calc AMat P.const (θ) *ᵥ (c • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)])
       = c • (AMat P.const (θ) *ᵥ ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
-        Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
+        two_by_two_mulVec_smul _ _ _                   -- 各成分の二項和の分配律
     _ = c • (((lambdaMinusR P.const (θ) : ℝ) : ℂ) • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
         rw [AMat_mulVec_eigen_neg_minus_general_theta P θ]                     -- `A(θ)v = λv` の代入
     _ = ((lambdaMinusR P.const (θ) : ℝ) : ℂ) • (c • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by

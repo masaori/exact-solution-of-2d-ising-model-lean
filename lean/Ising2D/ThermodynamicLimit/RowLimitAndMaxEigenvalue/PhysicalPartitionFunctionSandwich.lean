@@ -134,6 +134,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimProduc
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfRealSymmetricIsRealSymmetric
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionVPlus
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower
@@ -329,10 +330,11 @@ theorem halfK1D_isHermitian (K1 : ℝ) :
 theorem halfK1D_eq_half_smul_K1D (K1 : ℝ) :
     ((K1 / 2 : ℝ) : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)
       = ((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
-  rw [smul_smul]
+  rw [scalar_multiple_is_associative_tensorPow]
   congr 1
-  push_cast
-  ring
+  calc
+    ((K1 / 2 : ℝ) : ℂ) = (((1 / 2 : ℝ) * K1 : ℝ) : ℂ) := by congr 1; ring
+    _ = ((1 / 2 : ℝ) : ℂ) * (K1 : ℂ) := (real_inclusion_mul (1 / 2) K1).symm
 
 /-- 人手 `def_transfer_matrix_square_root` の `B = V_1^{1/2} = exp(½K_1D)` を、`½K_1D` の形で書いたもの。 -/
 theorem physicalV1halfC_eq_matExp_half (K1 : ℝ) :
