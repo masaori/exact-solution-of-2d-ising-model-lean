@@ -125,7 +125,8 @@ theorem AMat_eq_hatPmat_hatDmat_mul_inv (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
     rw [hatPmat_of_nonzero P.const M hM hnonzero]
     have hgamma := gamma2_thetaInteger_ne_zero P M hM μ hnonzero
     have hdiag := diagonalization_of_A_integer_momentum P M hM μ hμ
-    simpa [integerDiagonalP, hgamma, hatDmat, hatEpsilon_of_nonzero P hnonzero]
+    simpa only [integerDiagonalP, hgamma, if_false, hatDmat,
+      hatEpsilon_of_nonzero P hnonzero]
       using hdiag.2.2
 
 /-- 本文の準備 4 の対角化から、最初の置換と逆元の消去を述べる。 -/
