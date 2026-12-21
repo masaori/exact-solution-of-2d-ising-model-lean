@@ -155,7 +155,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
         _ = (-1) * (h * σ) + h * σ := by rw [hi]
         _ = ((-1 : ℂ) + 1) * (h * σ) := by ring
         _ = 0 * (h * σ) := by rw [f4.2.2]
-        _ = 0 := zero_mul _
+        _ = 0 := complex_zero_times_is_zero _
     · change (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 1 = (1 : ℂ)
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 1
