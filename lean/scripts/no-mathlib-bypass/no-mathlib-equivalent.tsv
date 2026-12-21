@@ -1,4 +1,7 @@
 # 本文の証明付き主張のラベル<TAB>対応する mathlib 補題が無いと査定した根拠
+subspace_has_basis	本文は有限次元の複素行列部分空間に基底が存在し、その要素数が行列空間の次元以下であることまで示す。mathlib の Module.finBasis は部分空間の基底を構成するが、要素数の上界には Submodule.finrank_le と行列空間の次元計算を別に要するため、全文の結論を単独では与えない。
+bases_of_direct_sum_form_basis	本文は二つの行列部分空間の直和分解から、それぞれの基底を連結した族が元の行列空間の基底であると示す。mathlib の Basis.prod は積空間の基底を与えるだけであり、部分空間の直和分解を元の空間の基底へ移すには補空間の同値写像と基底の写像を組み合わせる必要がある。
+check_r_conjugate_index	本文は半整数運動量の共役添字について γ₂(θ̃_{M+1−μ}) と γ₂(θ̃_μ) の絶対値の等式を示す。mathlib の共役・負号に対するノルムの一般補題だけでは、添字付きの二値の関係を与えず、本文の周期性と γ₂ の関係式による計算が要る。
 finite_product_of_real_inclusions_is_real	本文は各複素因子が何らかの実数の包含であるとき、複素数の有限積も実数の包含であるという存在結論を示す。Complex.ofReal_prod は先に与えた実数関数の有限積とその複素包含の等式だけを述べ、因子ごとの存在から積の存在を単独では与えない。
 indexed_hyperbolic_abbreviations_positive	本文は正の K₁,K₂,K₁*,K₂* から八つの添字つき略記 c₁,s₁,c₁*,s₁*,c₂,s₂,c₂*,s₂* の正値性を同時に示す。Real.cosh_pos・Real.sinh_pos_iff・Real.sinh_lt_cosh は個々の実数引数の性質だけを述べ、略記の定義と各引数の正値性を結ぶ結論を単独で与えない。
 sqrt_of_square_plus_one_is_positive	本文は y²+1≥0 と √(y²+1)>0 をともに証明する。Real.sqrt_pos は任意の正の実数の平方根が正であることだけを与え、y²+1>0 は示さないため、同じ内容を単独で与える mathlib 補題は無い。
