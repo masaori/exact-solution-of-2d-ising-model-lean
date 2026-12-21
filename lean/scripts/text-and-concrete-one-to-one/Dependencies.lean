@@ -332,7 +332,10 @@ partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) (twoSensitive : Bool
     if !twoSensitive then return "FinIndex"
     let dimension := e.getAppArgs[0]!
     if dimension == mkNatLit 2 then return "FinTwoIndex"
-    if let .lit (.natVal _) := dimension then return "OtherIndex"
+    if dimension.isRawNatLit then return "OtherIndex"
+    if dimension.isAppOfArity ``OfNat.ofNat 3 &&
+        dimension.getAppArgs[0]! == mkConst ``Nat &&
+        dimension.getAppArgs[1]!.isRawNatLit then return "OtherIndex"
     return "UNRESOLVED_TYPE"
   match e with
   | .forallE _ domain body _ =>
