@@ -27,7 +27,7 @@
 | (4) sinh 2K の下界・上界の鎖（各 6 行） | `check_bounds_with_balls.sage` | ボールの行は大小、最後の行は QQ で厳密。対照（上界 1.3047） | **PASS** | ボール・厳密 |
 | (4) K > 0 と 2K_c − 1/5 > 0 | `check_bounds_with_balls.sage` | exp(2K_c − 1/5) > 1 | **PASS** | ボール |
 | (4) κ' の上下界の 6 行 | `check_bounds_with_balls.sage` | QQ の格子点 9 点で各行をボールで、最後の行を QQ で | **PASS** | ボール・厳密 |
-| (4) h' の 6 行 | `check_derivative_lines.sage` | QQ(v) で各行、4cosh 2K/sinh² 2K = 4h(2K) | **PASS** | 厳密 |
+| (4) 平方を積に直す準備と h' の 6 行 | `check_derivative_lines.sage` | QQ(v) で `sinh²t = sinh t·sinh t` と導関数の各行、4cosh 2K/sinh² 2K = 4h(2K) | **PASS** | 厳密 |
 | (4) h の単調減少の 3 行（(R4)・(R3)） | `check_bounds_with_balls.sage` | ∫_a^b h' = h(b) − h(a) < 0 を三つの区間で | **PASS** | ボール |
 | (4) cosh(2K_c − 1/5) の 6 行 | `check_bounds_with_balls.sage` | 1・2 行目は定義から作った値と重なり、以降は大小、最後の行は QQ | **PASS** | ボール・厳密 |
 | (4) |κ''| の 8 行・|(κ'²)'| の 4 行 | `check_derivative_lines.sage`・`check_bounds_with_balls.sage` | (κ'²)' = 2κ'κ'' と 4cosh 2K/sinh² 2K = 4h(2K) を QQ(v) で。QQ の格子点 9 点で各行をボールで、最後の行を QQ で | **PASS** | 厳密・ボール |

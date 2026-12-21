@@ -26,6 +26,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhStrictlyIncreasing
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 
 namespace Ising2D
 
@@ -326,6 +327,7 @@ theorem kappaDeriv_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
 noncomputable def hCoshOverSinhSq (t : ℝ) : ℝ := Real.cosh t / Real.sinh t ^ 2
 
 /-- 人手 (4) の証明の `h'(t) = (−1 − cosh² t)/sinh³ t`（`t > 0`）。
+微分前の `sinh² t = (sinh t)(sinh t)` は `hfun` で具体版 `square_of_real_number_is_product` に対応する。
 人手の鎖の 1 行目（微分の公式の商）が `HasDerivAt.div`、2 行目（微分の公式の積）が `HasDerivAt.mul`、
 3 行目（`cosh_derivative`・`sinh_derivative`）が具体版 `cosh_derivative`・`sinh_derivative` で、
 Lean ではこの 3 行が導関数の値を作る段に入り、下の `calc` は値の側の残りの行
@@ -339,7 +341,7 @@ theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
   -- 微分の公式の商
   have hquot := (cosh_derivative t).div hprod hss
   have hfun : hCoshOverSinhSq = fun x => Real.cosh x / (Real.sinh x * Real.sinh x) := by
-    funext x; simp only [hCoshOverSinhSq, pow_two]
+    funext x; simp only [hCoshOverSinhSq, square_of_real_number_is_product]
   have hv :
       (Real.sinh t * (Real.sinh t * Real.sinh t)
           - Real.cosh t * (Real.cosh t * Real.sinh t + Real.sinh t * Real.cosh t))

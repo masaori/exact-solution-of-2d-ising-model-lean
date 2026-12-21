@@ -82,6 +82,7 @@ for j in range(3):
 check("κ'' 対照: 合成の 2 を落とすと一致しない", -2 * ch2 / sh2^2 != kpp)
 
 # (4) h(t) = cosh t/sinh^2 t の h' の鎖（ここでは v = exp(t)）
+check("h の準備: sinh²t = sinh(t) sinh(t)（square_of_real_number_is_product）", sh^2 == sh * sh)
 h = ch / sh^2
 H = [Dv(h),
      (Dv(ch) * sh^2 - ch * Dv(sh * sh)) / sh^4,       # 商

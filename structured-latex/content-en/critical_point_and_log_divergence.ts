@@ -1578,7 +1578,10 @@ K_2^*
         math(String.raw`\sinh t > 0`),
         "; ",
         ref("cosh_sinh_basic_properties"),
-        " (3)). ",
+        " (3)). The square is the product ",
+      ]),
+      displayMath(String.raw`\sinh^2 t = (\sinh t)(\sinh t)\qquad (\because\ \blkref{square_of_real_number_is_product}\ (r \to \sinh t))`),
+      paragraph([
         math(String.raw`h`),
         " is differentiable, and for ",
         math(String.raw`t \in \mathbb{R}_{>0}`),
