@@ -23,6 +23,16 @@ namespace Ising2D.DetAGeneralTheta
 
 variable (P : IsingParam)
 
+/-- `inclusion_rr_to_cc` の略記 `-1_ℂ = (-1_ℝ)_ℂ`。 -/
+private theorem det_neg_one_eq_ofReal_neg_one :
+    (-1 : ℂ) = ((-1 : ℝ) : ℂ) :=
+  (complex_neg_eq_ofReal_neg_one_mul 1).trans (complex_numbers_form_a_field_mul_one _)
+
+/-- `multiply_by_minus_one` を Lean の `(-1 : ℂ)` で読む。 -/
+private theorem det_neg_one_mul (z : ℂ) : (-1 : ℂ) * z = -z :=
+  (congrArg (· * z) det_neg_one_eq_ofReal_neg_one).trans
+    (complex_neg_eq_ofReal_neg_one_mul z).symm
+
 /-- (i) `c_1^2 - s_1^2 = 1`（`cosh^2 - sinh^2 = 1`）。 -/
 theorem c1_sq_sub_s1_sq_minus : P.const.c1 ^ 2 - P.const.s1 ^ 2 = 1 := by
   simpa only [IsingParam.const] using cosh_sinh_basic_properties_2 (2 * P.K1)
@@ -50,7 +60,7 @@ theorem c1_sq_sub_s1_sq_inclusion_minus :
     _ = ((P.const.c1 ^ 2 - P.const.s1 ^ 2 : ℝ) : ℂ) :=
         real_inclusion_sub _ _                                  -- 準備の像の読み方の差: `real_inclusion_preserves_difference`
     _ = ((1 : ℝ) : ℂ) := by rw [c1_sq_sub_s1_sq_minus P]             -- `c_1^2 - s_1^2 = 1`（`cosh_sinh_basic_properties` (2)）
-    _ = 1 := Complex.ofReal_one                                 -- `inclusion_rr_to_cc` の `1_ℂ = (1, 0)`
+    _ = 1 := complex_one_eq_ofReal_one.symm                -- `inclusion_rr_to_cc` の `1_ℂ = (1, 0)`
 
 /-- `(c_2^*)^2 - (s_2^*)^2 = 1` を `ℂ` の式として読んだもの: `(c_2^*)_ℂ^2 - (s_2^*)_ℂ^2 = 1_ℂ`（`c_1^2 - s_1^2 = 1` と同じ読み方）。 -/
 theorem c2star_sq_sub_s2star_sq_inclusion_minus :
@@ -61,7 +71,7 @@ theorem c2star_sq_sub_s2star_sq_inclusion_minus :
     _ = ((P.const.c2star ^ 2 - P.const.s2star ^ 2 : ℝ) : ℂ) :=
         real_inclusion_sub _ _                                  -- 準備の像の読み方の差: `real_inclusion_preserves_difference`
     _ = ((1 : ℝ) : ℂ) := by rw [c2star_sq_sub_s2star_sq_minus P]     -- `(c_2^*)^2 - (s_2^*)^2 = 1`（`cosh_sinh_basic_properties` (2)）
-    _ = 1 := Complex.ofReal_one                                 -- `inclusion_rr_to_cc` の `1_ℂ = (1, 0)`
+    _ = 1 := complex_one_eq_ofReal_one.symm                -- `inclusion_rr_to_cc` の `1_ℂ = (1, 0)`
 
 /-- `c_2s_2^* = c_2^*` を `ℂ` の式として読んだもの: `(c_2)_ℂ (s_2^*)_ℂ = (c_2^*)_ℂ`（`real_inclusion_preserves_product` と `duality_c2_star_eq_s2_star_c2`）。 -/
 theorem c2_mul_s2star_inclusion (K : IsingConst) (hdual : K.c2 * K.s2star = K.c2star) :
@@ -104,15 +114,15 @@ theorem exp_I_mul_exp_neg_I_mul (θ : ℝ) :
 theorem complex_neg_neg_chain (z : ℂ) : -(-z) = z :=
   calc -(-z)
       = (-1 : ℂ) * ((-1 : ℂ) * z) := by
-        rw [neg_one_mul z, neg_one_mul (-z)]
-                          -- 1 行目: `multiply_by_minus_one` を 2 箇所へ（mathlib の `neg_one_mul` を右辺から左辺へ当てる）
+        rw [det_neg_one_mul z, det_neg_one_mul (-z)]
+                          -- 1 行目: `multiply_by_minus_one` を 2 箇所へ（右辺から左辺へ当てる）
     _ = ((-1 : ℂ) * (-1 : ℂ)) * z := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                           -- 2 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (((-1) * (-1) : ℝ) : ℂ) * z := by
-        rw [← real_inclusion_mul, Complex.ofReal_neg, Complex.ofReal_one]
+        rw [← real_inclusion_mul, ← det_neg_one_eq_ofReal_neg_one]
                           -- 3 行目: `real_inclusion_preserves_product`（`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = 1 * z := by
-        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, Complex.ofReal_one]
+        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, ← complex_one_eq_ofReal_one]
                           -- 4 行目: ℝ の四則 `(-1)(-1) = 1`（`1_ℂ` は略記 `1_ℂ = (1)_ℂ`）
     _ = z := complex_numbers_form_a_field_one_mul z
                           -- 5 行目: `complex_numbers_form_a_field` の積の単位元
@@ -126,7 +136,7 @@ theorem complex_I_mul_I_chain : Complex.I * Complex.I = -1 :=
                           -- 2 行目: `definition_of_cc` の積
     _ = (⟨-1, 0⟩ : ℂ) := by norm_num
                           -- 3 行目: ℝ の四則（成分ごと）
-    _ = -1 := by rw [show (⟨-1, 0⟩ : ℂ) = ((-1 : ℝ) : ℂ) from rfl, Complex.ofReal_neg, Complex.ofReal_one]
+    _ = -1 := by rw [show (⟨-1, 0⟩ : ℂ) = ((-1 : ℝ) : ℂ) from rfl, ← det_neg_one_eq_ofReal_neg_one]
                           -- 4 行目: `inclusion_rr_to_cc` を右辺から左辺へ（`-1_ℂ` は略記 `(-1)_ℂ`）
 
 /-- **人手証明 `det_A_general_theta` の第一の準備の `(x - iy)(x + iy) = x^2 + y^2`**（`x, y ∈ ℂ`、人手の 15 行）。 -/
@@ -135,7 +145,7 @@ theorem complex_sub_I_mul_mul_add_I_mul (x y : ℂ) :
   calc (x - Complex.I * y) * (x + Complex.I * y)
       = (x + (-(Complex.I * y))) * (x + Complex.I * y) := by rw [sub_eq_add_neg]
                           -- 1 行目: `def_complex_difference`
-    _ = (x + (-1) * (Complex.I * y)) * (x + Complex.I * y) := by rw [neg_one_mul]
+    _ = (x + (-1) * (Complex.I * y)) * (x + Complex.I * y) := by rw [det_neg_one_mul]
                           -- 2 行目: `multiply_by_minus_one`
     _ = x * (x + Complex.I * y) + ((-1) * (Complex.I * y)) * (x + Complex.I * y) := by
         rw [complex_numbers_form_a_field_add_mul]
@@ -159,7 +169,7 @@ theorem complex_sub_I_mul_mul_add_I_mul (x y : ℂ) :
                           -- 7 行目: `complex_numbers_form_a_field` の和の結合律
     _ = x * x + ((Complex.I * y) * x + (-((Complex.I * y) * x)))
           + (-1) * ((Complex.I * y) * (Complex.I * y)) := by
-        rw [neg_one_mul ((Complex.I * y) * x)]
+        rw [det_neg_one_mul ((Complex.I * y) * x)]
                           -- 8 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = x * x + 0 + (-1) * ((Complex.I * y) * (Complex.I * y)) := by rw [complex_numbers_form_a_field_add_neg]
                           -- 9 行目: `complex_numbers_form_a_field` の加法の逆元
@@ -170,7 +180,7 @@ theorem complex_sub_I_mul_mul_add_I_mul (x y : ℂ) :
                           -- 11 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = x * x + (-1) * ((-1) * (y * y)) := by rw [complex_I_mul_I_chain]
                           -- 12 行目: 上の `ii = -1_ℂ`（`complex_I_mul_I_chain`）
-    _ = x * x + (-(-(y * y))) := by rw [neg_one_mul (y * y), neg_one_mul (-(y * y))]
+    _ = x * x + (-(-(y * y))) := by rw [det_neg_one_mul (y * y), det_neg_one_mul (-(y * y))]
                           -- 13 行目: `multiply_by_minus_one` を 2 箇所へ右辺から左辺へ
     _ = x * x + y * y := by rw [complex_neg_neg_chain]
                           -- 14 行目: 上の `-(-z) = z`（`complex_neg_neg_chain`）
@@ -185,7 +195,7 @@ theorem complex_sub_sq_chain (x y : ℂ) :
                           -- 1 行目: `square_of_complex_number_is_product` の `z^2 = zz`
     _ = (x + (-y)) * (x + (-y)) := by rw [sub_eq_add_neg]
                           -- 2 行目: `def_complex_difference` を 2 箇所へ
-    _ = (x + (-1) * y) * (x + (-1) * y) := by rw [neg_one_mul]
+    _ = (x + (-1) * y) * (x + (-1) * y) := by rw [det_neg_one_mul]
                           -- 3 行目: `multiply_by_minus_one` を 2 箇所へ
     _ = x * (x + (-1) * y) + ((-1) * y) * (x + (-1) * y) := by
         rw [complex_numbers_form_a_field_add_mul]
@@ -208,25 +218,25 @@ theorem complex_sub_sq_chain (x y : ℂ) :
                           -- 9 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = x * x + (((-1) + (-1) : ℝ) : ℂ) * (x * y) + ((-1) * (-1)) * (y * y) := by
         have hsum : ((-1 : ℂ) + (-1 : ℂ)) = (((-1) + (-1) : ℝ) : ℂ) := by
-          simpa only [Fin.sum_univ_two, Complex.ofReal_neg, Complex.ofReal_one] using
+          simpa only [Fin.sum_univ_two, ← det_neg_one_eq_ofReal_neg_one] using
             real_inclusion_of_finite_sum 2 (fun _ : Fin 2 => (-1 : ℝ))
         rw [← hsum]
                           -- 10 行目: `real_inclusion_preserves_finite_sum` を `m = 2` で（2 項の場合の `real_inclusion_preserves_sum`。`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = x * x + (((-1) + (-1) : ℝ) : ℂ) * (x * y) + (((-1) * (-1) : ℝ) : ℂ) * (y * y) := by
-        rw [← real_inclusion_mul (-1) (-1), Complex.ofReal_neg, Complex.ofReal_one]
+        rw [← real_inclusion_mul (-1) (-1), ← det_neg_one_eq_ofReal_neg_one]
                           -- 11 行目: `real_inclusion_preserves_product`
     _ = x * x + (((-1) * 2 : ℝ) : ℂ) * (x * y) + 1 * (y * y) := by
         rw [show ((-1) + (-1) : ℝ) = (-1) * 2 by norm_num, show ((-1) * (-1) : ℝ) = 1 by norm_num,
-          Complex.ofReal_one]
+          ← complex_one_eq_ofReal_one]
                           -- 12 行目: ℝ の四則を 2 箇所へ（`1_ℂ` は略記 `(1)_ℂ`）
     _ = x * x + ((-1) * 2) * (x * y) + 1 * (y * y) := by
-        rw [← real_inclusion_mul (-1) 2, Complex.ofReal_neg, Complex.ofReal_one, ← complex_two_eq_ofReal_two]
+        rw [← real_inclusion_mul (-1) 2, ← det_neg_one_eq_ofReal_neg_one, ← complex_two_eq_ofReal_two]
                           -- 13 行目: `real_inclusion_preserves_product` を右辺から左辺へ（`2_ℂ` は略記 `(2)_ℂ`）
     _ = x * x + (-1) * (2 * (x * y)) + 1 * (y * y) := by rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) 2 (x * y)]
                           -- 14 行目: `complex_numbers_form_a_field` の積の結合律
     _ = x * x + (-1) * (2 * (x * y)) + y * y := by rw [complex_numbers_form_a_field_one_mul (y * y)]
                           -- 15 行目: `complex_numbers_form_a_field` の積の単位元
-    _ = x * x + (-(2 * (x * y))) + y * y := by rw [neg_one_mul (2 * (x * y))]
+    _ = x * x + (-(2 * (x * y))) + y * y := by rw [det_neg_one_mul (2 * (x * y))]
                           -- 16 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = x * x - 2 * (x * y) + y * y := by rw [← sub_eq_add_neg]
                           -- 17 行目: `def_complex_difference` を右辺から左辺へ
@@ -360,7 +370,7 @@ theorem gamma2_mul_gamma2_neg_sin_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
                           -- 8 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-1) * (s ^ 2 * (a₀ ^ 2 + v ^ 2)) := by rw [← square_of_complex_number_is_product s]
                           -- 9 行目: `square_of_complex_number_is_product` の `z^2 = zz` を右辺から左辺へ
-    _ = -(s ^ 2 * (a₀ ^ 2 + v ^ 2)) := neg_one_mul _
+    _ = -(s ^ 2 * (a₀ ^ 2 + v ^ 2)) := det_neg_one_mul _
                           -- 10 行目: `multiply_by_minus_one`
 
 end Ising2D.DetAGeneralTheta

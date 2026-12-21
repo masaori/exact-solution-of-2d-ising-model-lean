@@ -38,6 +38,7 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGammaIntegerMom
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionHatEpsilon
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
@@ -71,6 +72,11 @@ namespace Ising2D
 
 open Matrix
 
+/-- `inclusion_rr_to_cc` の略記 `-1_ℂ = (-1)_ℂ`。 -/
+private theorem minus_sector_neg_one_eq_ofReal_neg_one :
+    (-1 : ℂ) = ((-1 : ℝ) : ℂ) :=
+  (complex_neg_eq_ofReal_neg_one_mul 1).trans (complex_numbers_form_a_field_mul_one _)
+
 /-! ## Step 2: 符号の冪を実数の積の包含で表す
 
 人手の語 `ε` は Lean の `ε : Fin (n + 1) → Fin 2`、人手の `k` は Lean の `n + 1` である。帰納法の仮定は先頭の `k` 成分の語
@@ -99,7 +105,7 @@ theorem hatU_prod_eq_neg_one_pow :
                                                         -- `def_finite_product_of_real_numbers`
         _ = ((hatU 1 : ℝ) : ℂ) := by rw [he]            -- `ε_1 = 1`
         _ = ((1 : ℝ) : ℂ) := by rw [hatU_one]           -- `û^{(1)} := 1`
-        _ = 1 := Complex.ofReal_one                     -- `inclusion_rr_to_cc` の略記
+        _ = 1 := complex_one_eq_ofReal_one.symm         -- `inclusion_rr_to_cc` の略記
         _ = (-1 : ℂ) ^ 0 := (complex_pow_zero_and_succ _).1.symm
                                                         -- `def_power_of_complex_number` の `z^0 := 1_ℂ` を右辺から左辺へ
         _ = (-1 : ℂ) ^ ((0 + 1) - (CheckFermi.finsetOfWord ε).card) := by rw [hc]
@@ -111,7 +117,7 @@ theorem hatU_prod_eq_neg_one_pow :
                                                         -- `def_finite_product_of_real_numbers`
         _ = ((hatU 0 : ℝ) : ℂ) := by rw [he]            -- `ε_1 = 0`
         _ = ((-1 : ℝ) : ℂ) := by rw [hatU_zero]         -- `û^{(0)} := −1`
-        _ = -1 := by rw [Complex.ofReal_neg, Complex.ofReal_one]
+        _ = -1 := minus_sector_neg_one_eq_ofReal_neg_one.symm
                                                         -- `inclusion_rr_to_cc` の略記
         _ = 1 * (-1 : ℂ) := (complex_numbers_form_a_field_one_mul _).symm
                                                         -- `1_ℂ` は乗法の単位元（`complex_numbers_form_a_field`）
@@ -145,7 +151,7 @@ theorem hatU_prod_eq_neg_one_pow :
         _ = (-1 : ℂ) ^ ((n + 1) - (CheckFermi.finsetOfWord (fun μ : Fin (n + 1) => ε (Fin.castSucc μ))).card)
               * ((1 : ℝ) : ℂ) := by rw [hatU_one]       -- `û^{(1)} := 1`
         _ = (-1 : ℂ) ^ ((n + 1) - (CheckFermi.finsetOfWord (fun μ : Fin (n + 1) => ε (Fin.castSucc μ))).card)
-              * 1 := by rw [Complex.ofReal_one]         -- `inclusion_rr_to_cc` の略記
+              * 1 := by rw [← complex_one_eq_ofReal_one] -- `inclusion_rr_to_cc` の略記
         _ = (-1 : ℂ) ^ ((n + 1) - (CheckFermi.finsetOfWord (fun μ : Fin (n + 1) => ε (Fin.castSucc μ))).card) :=
             complex_numbers_form_a_field_mul_one _      -- `1_ℂ` は乗法の単位元（`complex_numbers_form_a_field`）
         _ = (-1 : ℂ) ^ ((n + 1 + 1) - (CheckFermi.finsetOfWord ε).card) := by rw [hk]
@@ -167,7 +173,7 @@ theorem hatU_prod_eq_neg_one_pow :
         _ = (-1 : ℂ) ^ ((n + 1) - (CheckFermi.finsetOfWord (fun μ : Fin (n + 1) => ε (Fin.castSucc μ))).card)
               * ((-1 : ℝ) : ℂ) := by rw [hatU_zero]     -- `û^{(0)} := −1`
         _ = (-1 : ℂ) ^ ((n + 1) - (CheckFermi.finsetOfWord (fun μ : Fin (n + 1) => ε (Fin.castSucc μ))).card)
-              * (-1 : ℂ) := by rw [Complex.ofReal_neg, Complex.ofReal_one]
+              * (-1 : ℂ) := by rw [← minus_sector_neg_one_eq_ofReal_neg_one]
                                                         -- `inclusion_rr_to_cc` の略記
         _ = (-1 : ℂ) ^ (((n + 1) - (CheckFermi.finsetOfWord (fun μ : Fin (n + 1) => ε (Fin.castSucc μ))).card) + 1) :=
             ((complex_pow_zero_and_succ _).2 _).symm    -- `def_power_of_complex_number` の `z^{m+1} := z^m z`
@@ -290,9 +296,9 @@ theorem hatH_mem (F : HatFermiSetup M) : F.hatH = 1 ∨ F.hatH = -1 := by
 theorem hatH_ofReal (F : HatFermiSetup M) : ((F.hatH : ℝ) : ℂ) = F.eta Finset.univ := by
   unfold hatH
   rcases F.eta_mem Finset.univ with h | h               -- `epsilon_eigenvalue_on_hat_Q` (1) の `η̂_{(1,…,1)} ∈ {±1}`
-  · rw [if_pos h, Complex.ofReal_one, h]
+  · rw [if_pos h, ← complex_one_eq_ofReal_one, h]
   · have hne : F.eta Finset.univ ≠ 1 := by rw [h]; norm_num
-    rw [if_neg hne, Complex.ofReal_neg, Complex.ofReal_one, h]
+    rw [if_neg hne, ← minus_sector_neg_one_eq_ofReal_neg_one, h]
 
 /-- Step 3 の `t̂_ε := (Π_{μ=1}^{M_col} û^{(ε_μ)}) Λ̂_ε ∈ ℝ`（人手の `M_col` が Lean の `r + 2`）。 -/
 noncomputable def hatT {r : ℕ} (F : HatFermiSetup (r + 2)) (ε : Fin (r + 2) → Fin 2) : ℝ :=
