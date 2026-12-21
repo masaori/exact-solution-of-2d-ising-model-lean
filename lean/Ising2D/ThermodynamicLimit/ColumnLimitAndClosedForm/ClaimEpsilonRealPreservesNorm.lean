@@ -20,9 +20,8 @@
   （`ClaimEpsilonRealPermutesEntriesBySpinFlip.lean` 冒頭と同じ扱い）。番号から添字へは `exists_index_with_kronecker_number`、
   添字から番号へは `ν` である。人手の `M_col` は `n + 1`、`ε_ℝ` は `epsilonReal n`、
   `-s` は `negSpinConf s`、人手の `negated_row_configuration_is_involutive` は `negSpinConf_negSpinConf` である。
-- 人手の `def_matrix_norm`（`K = ℝ`）の `‖w‖ = √(Σ|w_k|^2)` は、Lean の `vecNorm w = √(w ⬝ᵥ w)` を `vecNormSq_eq_sum` で `√(Σ w_k^2)` に開き、
-  `sq_abs` で `√(Σ|w_k|^2)` に書いたものである（`sq_abs` は人手の行ではなく、二つの書き方の差を埋める段。
-  `DefinitionRayleighSup.lean` の `abs_component_le_one_of_unit` と同じ）。
+- 人手の `def_matrix_norm`（`K = ℝ`）の `‖w‖ = √(Σ|w_k|^2)` は、
+  `vecNorm_eq_sqrt_sum_abs_sq` で Lean の `vecNorm w = √(w ⬝ᵥ w)` と結ぶ。
 - 人手は付け替えの写像を `χ` と書く（`π` は同じ章で円周率、`κ` は論文の別の章で定数と添字に使うため）。引く主張 `finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing` の `π` に `χ` を代入する。
 - 人手の和の添字は `{1, …, d}` で、Lean の和の添字は `Conf (n + 1)`（本文の `𝓘_{M_col}`）である。付け替えの段は、
   `finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing` を `𝓘_M` の上の和へ当てた
@@ -104,9 +103,8 @@ theorem epsilon_real_mulVec_eq_spinFlipIndex (n : ℕ) (u : Conf (n + 1) → ℝ
 theorem epsilon_real_preserves_norm (n : ℕ) (u : Conf (n + 1) → ℝ) :
     vecNorm (epsilonReal n *ᵥ u) = vecNorm u := by
   calc vecNorm (epsilonReal n *ᵥ u)
-      = Real.sqrt (∑ k, |(epsilonReal n *ᵥ u) k| ^ 2) := by
-        rw [vecNorm, vecNormSq_eq_sum]
-        simp only [sq_abs]                                          -- `def_matrix_norm`（`w → ε_ℝu`）。`sq_abs` は書き方の差を埋める段
+      = Real.sqrt (∑ k, |(epsilonReal n *ᵥ u) k| ^ 2) :=
+        vecNorm_eq_sqrt_sum_abs_sq _                                -- `def_matrix_norm`（`w → ε_ℝu`）
     _ = Real.sqrt (∑ k, |u (spinFlipIndex n k)| ^ 2) := by
         simp only [epsilon_real_mulVec_eq_spinFlipIndex]            -- `(ε_ℝu)_k = u_{χ(k)}` を `d` 個の項へ同時に
     _ = Real.sqrt (∑ k, |u k| ^ 2) := by
@@ -114,8 +112,7 @@ theorem epsilon_real_preserves_norm (n : ℕ) (u : Conf (n + 1) → ℝ) :
           (fun k => |u k| ^ 2) (spinFlipIndex n)
           (spinFlipIndex_bijective n).1 (spinFlipIndex_bijective n).2]
                                                                     -- `finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing`（`a_j → |u_j|^2`）
-    _ = vecNorm u := by
-        rw [vecNorm, vecNormSq_eq_sum]
-        simp only [sq_abs]                                          -- `def_matrix_norm`（`w → u`）を右辺から左辺へ
+    _ = vecNorm u :=
+        (vecNorm_eq_sqrt_sum_abs_sq _).symm                         -- `def_matrix_norm`（`w → u`）を右辺から左辺へ
 
 end Ising2D
