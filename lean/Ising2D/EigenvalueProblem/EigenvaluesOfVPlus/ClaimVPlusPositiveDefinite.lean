@@ -367,7 +367,7 @@ theorem VPlus_mul_VPlusInv {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
         rw [mul_inv_cancel₀ hane]
     _ = (1 : ℂ) • ((Ep * Ap * Ep) * (Em * Am * Em)) := by
         -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
-        rw [Complex.ofReal_one]
+        rw [← complex_one_eq_ofReal_one]
     _ = (Ep * Ap * Ep) * (Em * Am * Em) := by
         -- `scalar_multiple_by_one`（具体版 `matrix_one_smul` の `TensorPow M` の系）
         rw [one_smul_tensorPow]
@@ -426,7 +426,7 @@ theorem VPlusInv_mul_VPlus {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
         rw [inv_mul_cancel₀ hane]
     _ = (1 : ℂ) • ((Em * Am * Em) * (Ep * Ap * Ep)) := by
         -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
-        rw [Complex.ofReal_one]
+        rw [← complex_one_eq_ofReal_one]
     _ = (Em * Am * Em) * (Ep * Ap * Ep) := by
         -- `scalar_multiple_by_one`（具体版 `matrix_one_smul` の `TensorPow M` の系）
         rw [one_smul_tensorPow]

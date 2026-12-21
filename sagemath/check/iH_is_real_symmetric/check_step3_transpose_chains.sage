@@ -30,7 +30,7 @@ def check_chain(name, rows):
 # 引く 2×2 の主張（transpose_of_* は sagemath/check/transpose_of_* で一行ずつ確かめた鎖の両端）
 assert T(I2) == I2 and T(SX) == SX and T(SZ) == SZ and T(SY) == -SY
 assert -SY == m1 * SY                   # negation_is_scalar_multiple_by_minus_one
-assert m1 * m1 == 1
+assert m1 * m1 == 1                      # minus_one_times_minus_one_is_one_in_cc
 negatives = 0
 for Mc in range(2, 8):
     mid = Mc - 2

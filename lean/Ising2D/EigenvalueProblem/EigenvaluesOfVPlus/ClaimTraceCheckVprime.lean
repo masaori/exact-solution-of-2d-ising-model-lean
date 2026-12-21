@@ -56,6 +56,7 @@ Step 1 の鎖 `trace_Vprime_step1` を右辺から左辺へ）は、`trace_Vprim
 半整数運動量では `m = M` なので**前因子 `2^{M-m}` が消える**
 （`tr(Q̌_ε) = 1` になったことの直接の帰結）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
@@ -120,8 +121,9 @@ theorem Vprime_inv_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) 
         rw [one_smul_tensorPow]                         -- `scalar_multiple_by_one`（`A → Q̌_ε`）を右辺から左辺へ
     _ = (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
           * (((Real.exp 0 : ℝ) : ℂ) • F.Qproj T) := by
-        rw [real_scalar_exp_zero, Complex.ofReal_one]   -- `scalar_exp_zero`（`K → ℝ`）を右辺から左辺へ
-                                                        -- （`1_ℂ = (1)_ℂ` は `inclusion_rr_to_cc` の略記。Lean では `Complex.ofReal_one`）
+        rw [real_scalar_exp_zero, complex_one_eq_ofReal_one]
+                                                        -- `scalar_exp_zero`（`K → ℝ`）を右辺から左辺へ。
+                                                        -- `1_ℂ = (1)_ℂ` は `inclusion_rr_to_cc` の略記。
     _ = (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
           * (((Real.exp (-(F.gval g T) + F.gval g T) : ℝ) : ℂ) • F.Qproj T) := by
         rw [neg_add_cancel]                             -- ℝ で `−a + a = 0`（`a → ǧ(ε)`）を右辺から左辺へ

@@ -369,7 +369,7 @@ S_2 &= (K_2^*)_{\mathbb{C}}\left(\sigma_1^x + \sigma_2^x + \cdots + \sigma_{M_{\
 &= (-1)\cdot(-1)
    \quad (\because \mathbb{C}\ \text{で}\ i\cdot i=-1\text{。}\blkref{def_imaginary_unit}\ \text{の}\ i=(0,1)\ \text{と}\ \blkref{definition_of_cc}\ \text{の積}) \\
 &= 1
-   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積})
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc})
 \end{aligned}`,
       ),
       displayMath(
@@ -660,8 +660,10 @@ S_2
    \quad \left(\because\ \mathbb{C}\ \text{の積の交換律 }\blkref{complex_numbers_form_a_field}\right) \\
 &= \bigl((i(-i))(K_2^*)_{\mathbb{C}}\bigr)\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x
    \quad \left(\because\ \mathbb{C}\ \text{の積の結合律 }\blkref{complex_numbers_form_a_field}\right) \\
+&= \bigl(((-i)i)(K_2^*)_{\mathbb{C}}\bigr)\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x
+   \quad (\because \mathbb{C}\ \text{の積の交換律 }\blkref{complex_numbers_form_a_field}) \\
 &= (1_{\mathbb{C}}(K_2^*)_{\mathbb{C}})\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x
-   \quad (\because i\cdot(-i) = 1_{\mathbb{C}}) \\
+   \quad (\because \blkref{negative_i_times_i_is_one_in_cc}) \\
 &= (K_2^*)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x
    \quad \left(\because\ \mathbb{C}\ \text{の乗法の単位元 }\blkref{complex_numbers_form_a_field}\right)
 \end{aligned}`,
@@ -893,8 +895,10 @@ S_1^{(+)}
    \quad \left(\because\ \mathbb{C}\ \text{の積の交換律 }\blkref{complex_numbers_form_a_field}\right) \\
 &= \bigl((i(-i))(K_1)_{\mathbb{C}}\bigr)\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z - G\right)
    \quad \left(\because\ \mathbb{C}\ \text{の積の結合律 }\blkref{complex_numbers_form_a_field}\right) \\
+&= \bigl(((-i)i)(K_1)_{\mathbb{C}}\bigr)\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z - G\right)
+   \quad (\because \mathbb{C}\ \text{の積の交換律 }\blkref{complex_numbers_form_a_field}) \\
 &= (1_{\mathbb{C}}(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z - G\right)
-   \quad (\because i\cdot(-i) = 1_{\mathbb{C}}) \\
+   \quad (\because \blkref{negative_i_times_i_is_one_in_cc}) \\
 &= (K_1)_{\mathbb{C}}\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z - G\right)
    \quad \left(\because\ \mathbb{C}\ \text{の乗法の単位元 }\blkref{complex_numbers_form_a_field}\right) \\
 &= (K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z - (K_1)_{\mathbb{C}}G
@@ -983,7 +987,7 @@ G^\top
 &= \bigl((-1_{\mathbb{C}})\cdot(-1_{\mathbb{C}})\bigr)\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
    \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ a \to -1_{\mathbb{C}},\ b \to -1_{\mathbb{C}},\ A \to \sigma^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes\sigma^{y})\right) \\
 &= 1_{\mathbb{C}}\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
-   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積}) \\
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= \sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}
    \quad \left(\because\ \blkref{scalar_multiple_by_one}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ A \to \sigma^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes\sigma^{y})\right) \\
 &= G

@@ -20,18 +20,18 @@ Step 3 の `S_2`・`S_1^{(+)}` の転置の鎖（`S2_transpose_by_pauli_form`・
 | Step 0 の `σ^xσ^z = (-i)σ^y`（12 行） | `pauliX_mul_pauliZ_eq`（`EigenvectorOfMaxEigenvalue/ClaimH1PlusInSigmaZForm.lean`） |
 | Step 1 の準備（`Z_m`・`Y_m` のクロネッカー積表示）と `Z_mY_m = (-i)σ^x_m` の 8 行（準備の `Z_m`・`Y_m` の表示 → `kronecker_product_rule` (1) → `σ^xσ^x = I` → `identity_matrix_is_left_unit_of_mat_mult` → Step 0 の `σ^zσ^y = (-i)σ^x` → `kronecker_multilinear` → `def_site_pauli_matrices`） | `Z_mul_Y_same_by_kronecker_form` の `calc` の 3 段（1・2 段が準備の `Z_m`・`Y_m` の表示で、`Z_prefix_kronecker_form`・`Y_prefix_kronecker_form`（`PartitionFunction/ProjectionAndJordanWigner/ClaimSitePauliPrefixProductKroneckerForm.lean`）が人手の各 4 行（定義の有限積 → (k) → `site_pauli_prefix_product_kronecker_form` → `a_j^{(z)}`・`a_j^{(y)}` の定義）と 1 対 1。3 段目が `Z_mul_Y_same`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean`）の `calc` の 3〜8 段） |
 | Step 1 の `H_2` の鎖の 3 行（`def_H2` → 上で得た `Z_mY_m` → `finite_sum_of_scalar_multiples`） | `H2_eq_neg_I_smul_sum_sigmaX` の `calc` の 3 段 |
-| Step 1 の `S_2` の鎖の 8 行（`S_2` の定義 → `H_2` の表示 → `scalar_multiple_is_associative` → ℂ の積の結合律 → 交換律 → 結合律 → `i(-i) = 1` → 乗法の単位元） | `S2_eq_K2star_smul_sum_sigmaX` の `calc` の 7 段（先頭の「`S_2` の定義」の行は Lean では主張の左辺そのもの） |
+| Step 1 の `S_2` の鎖の 9 行（`S_2` の定義 → `H_2` の表示 → `scalar_multiple_is_associative` → ℂ の積の結合律 → 交換律 → 結合律 → 積の交換律 → `(-i)i = 1` → 乗法の単位元） | `S2_eq_K2star_smul_sum_sigmaX` の `calc` の 8 段（先頭の「`S_2` の定義」の行は Lean では主張の左辺そのもの） |
 | Step 2 の準備（`Y_m`・`Z_{m+1}` のクロネッカー積表示と、`σ^z_mσ^z_{m+1}` の 6 行（`def_site_pauli_matrices` 2 回 → `kronecker_product_rule` (1) → `identity_matrix_is_right_unit_of_mat_mult` → `identity_matrix_is_left_unit_of_mat_mult` 2 回）） | `Y_prefix_kronecker_form`・`Z_prefix_kronecker_form`（Step 1 の準備の表示を `m → m`・`m+1` で引く）と `sigmaZ_castSucc_mul_sigmaZ_succ_kronecker` の `calc` の 6 段 |
 | Step 2 の `Y_mZ_{m+1} = (-i)σ^z_mσ^z_{m+1}` の 9 行（`1 ≤ m ≤ M_col-1`。準備の `Y_m`・`Z_{m+1}` の表示 → `kronecker_product_rule` (1) → `σ^xσ^x = I` → `identity_matrix_is_left_unit_of_mat_mult`（`A → σ^z`・`A → I`） → Step 0 の `σ^yσ^x = (-i)σ^z` → `kronecker_multilinear` → 準備の `σ^z_mσ^z_{m+1}` の表示） | `Y_castSucc_mul_Z_succ` の `calc` の 9 段（人手の差の形の添字 `Fin.castSucc m`・`Fin.succ m` で） |
 | Step 2 の境界項の準備（`Y_{M_col}`・`Z_1`・`G`（`G = ∏_{j=1}^{M_col}F_j^{(G)}`）のクロネッカー積表示）と `Y_{M_col}Z_1 = (-i)G` の 8 行（準備の `Y_{M_col}`・`Z_1` の表示 → `kronecker_product_rule` (1) → `identity_matrix_is_right_unit_of_mat_mult`（`A → σ^x`・`A → σ^y`） → Step 0 の `σ^xσ^z = (-i)σ^y` → `kronecker_multilinear` → 準備の `G` の表示） | `Y_last_mul_Z_zero` の `calc` の 9 段（人手の差の形の添字 `Fin.last (r + 1)`・`0` で。準備の `Y_{M_col}`・`Z_1` の表示は `Y_prefix_kronecker_form`・`Z_prefix_kronecker_form`（第 1・最後の因子を分けて書く人手の行は Lean の段が無い）、8 段は `ite` と `boundaryYXYFamily` の書き方の違いを揃える段、9 段は `boundaryG_kronecker_form` で主張の有限積の `G` に着く段（人手の最後の行「準備の `G` の表示」が 8・9 段）。準備の `G` の表示の 4 行（主張の `G` の有限積 → (kG) → `site_pauli_prefix_product_kronecker_form` → `a_j^{(G)}` の定義）は `boundaryG_kronecker_form`（因子 `boundaryGFactor`、文字 `boundaryGLetter`）） |
 | Step 3 の `(σ^x_m)^⊤ = σ^x_m` の 5 行（`def_site_pauli_matrices` → `kronecker_transpose` → `transpose_of_identity_matrix_of_order_two` → `transpose_of_pauli_x` → `def_site_pauli_matrices`） | `sigmaX_transpose` の `calc` の 5 段（`kronecker_transpose` は `siteProd_transpose`、`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimKroneckerTranspose.lean`） |
 | Step 3 の `(σ^z_mσ^z_{m+1})^⊤ = σ^z_mσ^z_{m+1}` の 5 行（Step 2 の準備の表示 → `kronecker_transpose` → `transpose_of_identity_matrix_of_order_two` → `transpose_of_pauli_z` → 準備の表示） | `sigmaZ_castSucc_mul_sigmaZ_succ_transpose` の `calc` の 5 段 |
-| Step 3 の `G^⊤ = G` の 11 行（Step 2 の準備の `G` の表示 → `kronecker_transpose` → `transpose_of_pauli_x` → `transpose_of_pauli_y` → `negation_is_scalar_multiple_by_minus_one` → `kronecker_multilinear` 2 回 → `scalar_multiple_is_associative` → `(-1)(-1) = 1` → `scalar_multiple_by_one` → 準備の表示） | `boundaryYXY_transpose` の `calc` の 11 段（準備の `G` の表示の `ite` の形は `boundaryYXYFamily_eq_ite`） |
+| Step 3 の `G^⊤ = G` の 11 行（Step 2 の準備の `G` の表示 → `kronecker_transpose` → `transpose_of_pauli_x` → `transpose_of_pauli_y` → `negation_is_scalar_multiple_by_minus_one` → `kronecker_multilinear` 2 回 → `scalar_multiple_is_associative` → `minus_one_times_minus_one_is_one_in_cc` → `scalar_multiple_by_one` → 準備の表示） | `boundaryYXY_transpose` の `calc` の 11 段（準備の `G` の表示の `ite` の形は `boundaryYXYFamily_eq_ite`） |
 | Step 3 の `σ^x_m` の成分の実性（`def_site_pauli_matrices` の表示 → `identity_matrix_of_order_two_has_real_entries`・`pauli_x_has_real_entries` → `kronecker_of_real_entry_matrices_has_real_entries`） | `sigmaX_hasRealEntries`（`M = n + 1`） |
 | Step 3 の `σ^z_mσ^z_{m+1}` の成分の実性（Step 2 の準備の表示 → `identity_matrix_of_order_two_has_real_entries`・`pauli_z_has_real_entries` → `kronecker_of_real_entry_matrices_has_real_entries`） | `sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries` |
 | Step 3 の `G = (-1)_ℂ(R^y⊠σ^x⊠⋯⊠σ^x⊠R^y)` の 6 行（Step 2 の準備の `G` の表示 → `pauli_y_is_i_times_real_factor` → `kronecker_multilinear` 2 回 → `scalar_multiple_is_associative` → `i_times_i_is_minus_one_in_cc`） | `boundaryYXY_eq_neg_one_smul_real` の `calc` の 6 段 |
 | Step 3 の `G` の成分の実性（`real_factor_of_pauli_y_has_real_entries`・`pauli_x_has_real_entries` → `kronecker_of_real_entry_matrices_has_real_entries` → `real_scalar_multiple_of_real_entry_matrix_has_real_entries` と上の鎖） | `boundaryYXY_hasRealEntries` |
-| Step 2 の `S_1^{(+)}` の鎖の 13 行 | `S1plus_eq_K1_smul_sub` の `calc` の 12 段（先頭の「`S_1^{(+)}` の定義」の行は Lean では主張の左辺そのもの） |
+| Step 2 の `S_1^{(+)}` の鎖の 14 行 | `S1plus_eq_K1_smul_sub` の `calc` の 13 段（先頭の「`S_1^{(+)}` の定義」の行は Lean では主張の左辺そのもの） |
 | Step 3 の `(S_2)^⊤ = S_2` の 5 行（Step 1 の `S_2` の表示 → `transpose_of_matrix_scalar_multiple` → `transpose_of_finite_sum_of_matrices` → `(σ^x_m)^⊤ = σ^x_m` を各項へ → Step 1 の表示） | `S2_transpose_by_pauli_form` の `calc` の 5 段 |
 | Step 3 の `(S_1^{(+)})^⊤ = S_1^{(+)}` の 7 行（Step 2 の `S_1^{(+)}` の表示 → `transpose_of_matrix_difference` → `transpose_of_matrix_scalar_multiple` を 2 箇所 → `transpose_of_finite_sum_of_matrices` → `(σ^z_mσ^z_{m+1})^⊤` を各項へ → `G^⊤ = G` → Step 2 の表示） | `S1plus_transpose_by_pauli_form` の `calc` の 7 段 |
 | Step 3 の `S_2` の成分の実性（`σ^x_m` の成分の実性 → `finite_sum_of_real_entry_matrices_has_real_entries`（`r → M_col`） → Step 1 の表示 → `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_2^*`）） | `S2_hasRealEntries` |
@@ -53,8 +53,8 @@ Step 3 の `S_2`・`S_1^{(+)}` の転置の鎖（`S2_transpose_by_pauli_form`・
   （`EigenvectorOfMaxEigenvalue/ClaimH1PlusInSigmaZForm.lean`）。両者が等しいことは、人手の準備の `G` の表示の 4 行と 1 対 1 の `boundaryG_kronecker_form` が示す。`Y_last_mul_Z_zero` の右辺は人手どおり有限積の `G` で、
 `S_1^{(+)}` の鎖と Step 3 の鎖は、Lean の `G`（`siteProd`）で述べる（`S1plus_eq_K1_smul_sub` の「上で得た `Y_{M_col}Z_1 = (-i)G`」の段で `boundaryG_kronecker_form` により読み替える）。同じ文字の `boundaryG`（`σ^z_{M_col}σ^z_1`）とは別のものである。
 - `scalar_multiple_is_associative` は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` を使う。
-  ℂ の積の結合律・交換律・単位元（`complex_numbers_form_a_field`）は `mul_assoc`・`mul_comm`・`one_mul`、`i·(-i) = 1_ℂ` は `I_mul_neg_I`
-  （`PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean`）。
+  ℂ の積の結合律・交換律・単位元（`complex_numbers_form_a_field`）は `mul_assoc`・`mul_comm`・`one_mul`、`i·(-i) = 1_ℂ` は積の交換律と `complex_neg_I_mul_I`
+  （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimITimesIAndNegativeITimesIInCC.lean`）。
 
 具体的な複素行列の等式であり、主張に固有なのは各段で引いた主張（それぞれ必要十分版を持つ）だけなので、必要十分版は置かない。
 -/
@@ -163,8 +163,10 @@ theorem S2_eq_K2star_smul_sum_sigmaX (K2star : ℂ) (r : ℕ) :
         rw [mul_comm K2star (-Complex.I)]                                    -- ℂ の積の交換律
     _ = ((Complex.I * (-Complex.I)) * K2star) • ∑ m : Fin (r + 1), sigmaX m := by
         rw [← mul_assoc]                                                     -- ℂ の積の結合律
+    _ = (((-Complex.I) * Complex.I) * K2star) • ∑ m : Fin (r + 1), sigmaX m := by
+        rw [mul_comm Complex.I (-Complex.I)]                                 -- ℂ の積の交換律
     _ = (1 * K2star) • ∑ m : Fin (r + 1), sigmaX m := by
-        rw [I_mul_neg_I]                                                     -- `i·(-i) = 1_ℂ`
+        rw [complex_neg_I_mul_I]                                             -- `negative_i_times_i_is_one_in_cc`
     _ = K2star • ∑ m : Fin (r + 1), sigmaX m := by
         rw [one_mul]                                                         -- ℂ の乗法の単位元
 
@@ -414,7 +416,7 @@ theorem Y_last_mul_Z_zero (r : ℕ) :
       rw [boundaryG_kronecker_form]                     -- 準備の `G` の表示（主張の `G` の有限積から因子の並びまでの 4 行。`boundaryG_kronecker_form` を右辺から左辺へ）
 
 /-- **人手 `iH_is_real_symmetric` Step 2 の `S_1^{(+)}` の鎖**:
-`S_1^{(+)} = (iK_1)H_1^{(+)} = K_1Σ_{m=1}^{M_col-1} σ^z_mσ^z_{m+1} - K_1G`（`M = r + 2`）。人手の 13 行のうち先頭の「`S_1^{(+)}` の定義」の行は主張の左辺そのもので、残る 12 行が `calc` の 12 段と 1 対 1。 -/
+`S_1^{(+)} = (iK_1)H_1^{(+)} = K_1Σ_{m=1}^{M_col-1} σ^z_mσ^z_{m+1} - K_1G`（`M = r + 2`）。人手の 14 行のうち先頭の「`S_1^{(+)}` の定義」の行は主張の左辺そのもので、残る 13 行が `calc` の 13 段と 1 対 1。 -/
 theorem S1plus_eq_K1_smul_sub (K1 : ℂ) (r : ℕ) :
     (Complex.I * K1) • H1plus (r + 2)
       = K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))
@@ -443,8 +445,10 @@ theorem S1plus_eq_K1_smul_sub (K1 : ℂ) (r : ℕ) :
         rw [mul_comm K1 (-Complex.I)]                                        -- ℂ の積の交換律
     _ = ((Complex.I * (-Complex.I)) * K1) • (D - G) := by
         rw [← mul_assoc]                                                     -- ℂ の積の結合律
+    _ = (((-Complex.I) * Complex.I) * K1) • (D - G) := by
+        rw [mul_comm Complex.I (-Complex.I)]                                 -- ℂ の積の交換律
     _ = (1 * K1) • (D - G) := by
-        rw [I_mul_neg_I]                                                     -- `i·(-i) = 1_ℂ`
+        rw [complex_neg_I_mul_I]                                             -- `negative_i_times_i_is_one_in_cc`
     _ = K1 • (D - G) := by
         rw [one_mul]                                                         -- ℂ の乗法の単位元
     _ = K1 • D - K1 • G :=
@@ -662,7 +666,9 @@ theorem boundaryYXY_transpose (r : ℕ) :
     _ = ((-1 : ℂ) * (-1)) • siteProd (r + 2) (F pauliY pauliY) :=
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → -1_ℂ`）
     _ = (1 : ℂ) • siteProd (r + 2) (F pauliY pauliY) := by
-      rw [mul_neg_one, neg_neg]                         -- ℂ で `(-1)·(-1) = 1`（`definition_of_cc` の積）
+      have h : (-1 : ℂ) * (-1 : ℂ) = 1 := by
+        simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
+      rw [h]                                             -- `minus_one_times_minus_one_is_one_in_cc`
     _ = siteProd (r + 2) (F pauliY pauliY) :=
       one_smul_tensorPow _                              -- `scalar_multiple_by_one`（`TensorPow M` の具体版 `one_smul_tensorPow`）
     _ = siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)) := by

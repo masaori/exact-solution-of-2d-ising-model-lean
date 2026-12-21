@@ -2,7 +2,7 @@
 # Step 1 の H_2・S_2 の鎖と Step 2 の S_1^{(+)} の鎖を一行ずつ厳密に確かめる（M = 2, 3, 4, 5）。
 #   H_2 = Σ_m Z_mY_m = Σ_m ((-i)σ_m^x) = (-i)Σ_m σ_m^x
 #   S_2 = (iK_2^*)H_2 = (iK_2^*)((-i)Σσ^x) = ((iK_2^*)(-i))Σσ^x = (i(K_2^*(-i)))Σσ^x = (i((-i)K_2^*))Σσ^x
-#       = ((i(-i))K_2^*)Σσ^x = (1·K_2^*)Σσ^x = K_2^*Σσ^x
+#       = ((i(-i))K_2^*)Σσ^x = (((-i)i)K_2^*)Σσ^x = (1·K_2^*)Σσ^x = K_2^*Σσ^x
 #   S_1^{(+)} = (iK_1)H_1^{(+)} = (iK_1)(ΣY_mZ_{m+1} - Y_MZ_1) = (iK_1)(Σ((-i)σ^zσ^z) - Y_MZ_1) = (iK_1)(Σ((-i)σ^zσ^z) - (-i)G) = (iK_1)((-i)Σσ^zσ^z - (-i)G)
 #       = (iK_1)((-i)(Σσ^zσ^z - G)) = ((iK_1)(-i))(Σσ^zσ^z - G) = … = (1·K_1)(Σσ^zσ^z - G) = K_1(Σσ^zσ^z - G) = K_1Σσ^zσ^z - K_1G
 # スカラー倍・和・差・有限和は本文の定義どおり成分から組み、主張の両端は Sage の行列演算（独立な経路）とも比べる。
@@ -78,6 +78,7 @@ for M in range(2, 6):
           fsum([scal(mi, site(sx, m)) for m in range(1, M + 1)]),   # 上で得た Z_mY_m
           scal(mi, Sx)]                                             # finite_sum_of_scalar_multiples
     check_chain(h2, ("H2", M))
+    assert mi * iu == P(1)                 # negative_i_times_i_is_one_in_cc
     # Step 1 の S_2 の鎖
     s2 = [scal(iu * K2s, H2),                     # S_2 の定義
           scal(iu * K2s, scal(mi, Sx)),           # 上で得た H_2 の表示
@@ -85,7 +86,8 @@ for M in range(2, 6):
           scal(iu * (K2s * mi), Sx),              # 積の結合律
           scal(iu * (mi * K2s), Sx),              # 積の交換律
           scal((iu * mi) * K2s, Sx),              # 積の結合律
-          scal(P(1) * K2s, Sx),                   # i(-i) = 1
+          scal((mi * iu) * K2s, Sx),              # ℂ の積の交換律
+          scal(P(1) * K2s, Sx),                   # negative_i_times_i_is_one_in_cc
           scal(K2s, Sx)]                          # 乗法の単位元
     check_chain(s2, ("S2", M))
     assert (iu * K2s) * H2 == K2s * sum(site(sx, m) for m in range(1, M + 1)) == s2[0]
@@ -101,7 +103,8 @@ for M in range(2, 6):
           scal(iu * (K1 * mi), D),                                                              # 積の結合律
           scal(iu * (mi * K1), D),                                                              # 積の交換律
           scal((iu * mi) * K1, D),                                                              # 積の結合律
-          scal(P(1) * K1, D),                                                                   # i(-i) = 1
+          scal((mi * iu) * K1, D),                                                              # ℂ の積の交換律
+          scal(P(1) * K1, D),                                                                   # negative_i_times_i_is_one_in_cc
           scal(K1, D),                                                                          # 乗法の単位元
           mdiff(scal(K1, Szz), scal(K1, G))]                                                    # scalar_multiple_distributes_over_matrix_difference
     check_chain(s1, ("S1plus", M))

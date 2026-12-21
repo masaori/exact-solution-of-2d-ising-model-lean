@@ -23,6 +23,7 @@
 
 人手証明の帰納法は、相異なる添字の全ての列について、最後の因子を分けて示す。積の順序の入れ替えは使わない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
@@ -92,7 +93,7 @@ theorem trace_identity_base_case : tensorPowTrace (card_conf_is_at_least_one M) 
   calc tensorPowTrace (card_conf_is_at_least_one M) (1 : TensorPow M)
       = ∑ _l : Conf M, (1 : ℂ) := tensorPow_trace_identity_eq_sum_one M (card_conf_is_at_least_one M)  -- `trace_basic_properties` (3)（`n → 2_ℤ^{M_col}`、添字 `k → l`）
     _ = ∑ _l : Conf M, ((1 : ℝ) : ℂ) :=
-        Finset.sum_congr rfl fun _ _ => Complex.ofReal_one.symm      -- `1_ℂ` は `(1_ℝ)_ℂ` の略記を `2_ℤ^{M_col}` 個の項へ同時に
+        Finset.sum_congr rfl fun _ _ => complex_one_eq_ofReal_one      -- `1_ℂ` は `(1_ℝ)_ℂ` の略記を `2_ℤ^{M_col}` 個の項へ同時に
     _ = ((∑ _l : Conf M, (1 : ℝ) : ℝ) : ℂ) := real_inclusion_of_finite_sum_over_multi_indices _
                                                                      -- `real_inclusion_preserves_finite_sum`（`m → 2_ℤ^{M_col}`、添字 `j → l`、`r_j → 1_ℝ`）
     _ = (((((n : ℤ)) : ℝ) * 1 : ℝ) : ℂ) := by
