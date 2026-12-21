@@ -90,13 +90,16 @@ private theorem commutator_add_left (A B C : TensorPow M) :
     _ = ⁅A, C⁆ + ⁅B, C⁆ := by rw [Ring.lie_def, Ring.lie_def]
 
 private theorem commutator_sum_left {ι : Type*} [DecidableEq ι]
-    (s : Finset ι) (f : ι → TensorPow M) (C : TensorPow M) :
+    (s : Finset ι) (f : ι → TensorPow M) (C : TensorPow M) (hs : s.Nonempty) :
     ⁅s.sum f, C⁆ = s.sum (fun i => ⁅f i, C⁆) := by
   induction s using Finset.induction_on with
-  | empty =>
-      simp only [Finset.sum_empty, Ring.lie_def, zero_mul, mul_zero, sub_self]
+  | empty => exact (Finset.not_nonempty_empty hs).elim
   | @insert i s hi ih =>
-      simp only [Finset.sum_insert hi, commutator_add_left, ih]
+      by_cases hsempty : s = ∅
+      · subst s
+        simp only [Finset.insert_empty, Finset.sum_singleton]
+      · simp only [Finset.sum_insert hi, commutator_add_left,
+          ih (Finset.nonempty_iff_ne_empty.mpr hsempty)]
 
 /-- `Fin M` による本文の周期的な `j-1`。 -/
 def previousSite (M : ℕ) (hM : 2 ≤ M) (j : Fin M) : Fin M :=
@@ -286,7 +289,8 @@ theorem commutator_H1minus_Z_site (hM : 2 ≤ M) (j : Fin M) :
               = ⁅(∑ k : Fin (r + 1), Y (Fin.castSucc k) * Z (Fin.succ k)) +
                     Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by rw [H1minus_eq_add r]
           _ = (∑ k : Fin (r + 1), ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z 0⁆) +
-                ⁅Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by rw [commutator_add_left, commutator_sum_left]
+                ⁅Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by
+                  rw [commutator_add_left, commutator_sum_left _ _ _ ⟨0, Finset.mem_univ 0⟩]
           _ = (∑ _k : Fin (r + 1), (0 : TensorPow (r + 2))) +
                 ⁅Y (Fin.last (r + 1)) * Z 0, Z 0⁆ := by
                 congr 1
@@ -335,7 +339,8 @@ theorem commutator_H1minus_Z_site (hM : 2 ≤ M) (j : Fin M) :
               = ⁅(∑ t : Fin (r + 1), Y (Fin.castSucc t) * Z (Fin.succ t)) +
                     Y (Fin.last (r + 1)) * Z 0, Z j⁆ := by rw [H1minus_eq_add r]
           _ = (∑ t : Fin (r + 1), ⁅Y (Fin.castSucc t) * Z (Fin.succ t), Z j⁆) +
-                ⁅Y (Fin.last (r + 1)) * Z 0, Z j⁆ := by rw [commutator_add_left, commutator_sum_left]
+                ⁅Y (Fin.last (r + 1)) * Z 0, Z j⁆ := by
+                  rw [commutator_add_left, commutator_sum_left _ _ _ ⟨0, Finset.mem_univ 0⟩]
           _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z j⁆ + 0 := by
                 rw [hsingle, hboundary_zero]
           _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Z j⁆ := matrix_add_zero_matrix_tensorPow _
@@ -353,7 +358,7 @@ theorem commutator_H2_integer_Z_site (j : Fin M) :
   calc
     ⁅H2 M, Z j⁆ = ⁅∑ a : Fin M, Z a * Y a, Z j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Z j⁆ :=
-      commutator_sum_left Finset.univ (fun a => Z a * Y a) (Z j)
+      commutator_sum_left Finset.univ (fun a => Z a * Y a) (Z j) ⟨j, Finset.mem_univ j⟩
     _ = ⁅Z j * Y j, Z j⁆ := by
       exact sum_eq_single_with_right_zero _ j (fun a ha => lie_ZY_Z_of_ne ha)
     _ = (-2 : ℂ) • Y j := lie_ZY_Z_self j
@@ -364,7 +369,7 @@ theorem commutator_H2_integer_Y_site (j : Fin M) :
   calc
     ⁅H2 M, Y j⁆ = ⁅∑ a : Fin M, Z a * Y a, Y j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Y j⁆ :=
-      commutator_sum_left Finset.univ (fun a => Z a * Y a) (Y j)
+      commutator_sum_left Finset.univ (fun a => Z a * Y a) (Y j) ⟨j, Finset.mem_univ j⟩
     _ = ⁅Z j * Y j, Y j⁆ := by
       exact sum_eq_single_with_right_zero _ j (fun a ha => lie_ZY_Y_of_ne ha)
     _ = (2 : ℂ) • Z j := lie_ZY_Y_self j
@@ -397,7 +402,8 @@ theorem commutator_H1minus_Y_site (hM : 2 ≤ M) (j : Fin M) :
               = ⁅(∑ k : Fin (r + 1), Y (Fin.castSucc k) * Z (Fin.succ k)) +
                     Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by rw [H1minus_eq_add r]
           _ = (∑ k : Fin (r + 1), ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y (Fin.last (r + 1))⁆) +
-                ⁅Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by rw [commutator_add_left, commutator_sum_left]
+                ⁅Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by
+                  rw [commutator_add_left, commutator_sum_left _ _ _ ⟨0, Finset.mem_univ 0⟩]
           _ = (∑ _k : Fin (r + 1), (0 : TensorPow (r + 2))) +
                 ⁅Y (Fin.last (r + 1)) * Z 0, Y (Fin.last (r + 1))⁆ := by
                 congr 1
@@ -435,7 +441,8 @@ theorem commutator_H1minus_Y_site (hM : 2 ≤ M) (j : Fin M) :
               = ⁅(∑ t : Fin (r + 1), Y (Fin.castSucc t) * Z (Fin.succ t)) +
                     Y (Fin.last (r + 1)) * Z 0, Y j⁆ := by rw [H1minus_eq_add r]
           _ = (∑ t : Fin (r + 1), ⁅Y (Fin.castSucc t) * Z (Fin.succ t), Y j⁆) +
-                ⁅Y (Fin.last (r + 1)) * Z 0, Y j⁆ := by rw [commutator_add_left, commutator_sum_left]
+                ⁅Y (Fin.last (r + 1)) * Z 0, Y j⁆ := by
+                  rw [commutator_add_left, commutator_sum_left _ _ _ ⟨0, Finset.mem_univ 0⟩]
           _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y j⁆ + 0 := by
                 rw [hsingle, hboundary_zero]
           _ = ⁅Y (Fin.castSucc k) * Z (Fin.succ k), Y j⁆ := matrix_add_zero_matrix_tensorPow _

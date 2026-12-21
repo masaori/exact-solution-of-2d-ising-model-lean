@@ -394,12 +394,12 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
       rw [hV]
       exact sum_finsets_vector_apply _ k
   -- `u^*Q̌_εu = ‖Q̌_εu‖²`（`check_number_operator_is_hermitian`）と `∑_ε ‖Q̌_εu‖² = ‖u‖² = ‖x‖²`（準備 4）
-  have hsum : ∑ T : Finset (Fin (r + 1)), (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k))
+  have hsum : ∑ T : Finset (Fin (r + 1)), (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2)
       = vecNormSq x := by
-    have hC : ((∑ T : Finset (Fin (r + 1)), (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ)
+    have hC : ((∑ T : Finset (Fin (r + 1)), (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ)
         = ((vecNormSq x : ℝ) : ℂ) := by
       rw [Complex.ofReal_sum]
-      calc ∑ T : Finset (Fin (r + 1)), ((∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) : ℝ) : ℂ)
+      calc ∑ T : Finset (Fin (r + 1)), ((∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2 : ℝ) : ℂ)
           = ∑ T : Finset (Fin (r + 1)), star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) :=
             Finset.sum_congr rfl fun T _ => ((checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x)).symm
         _ = ∑ T : Finset (Fin (r + 1)), ∑ k, star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k := rfl
@@ -412,7 +412,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
         _ = ∑ k, star (cvec x) k * cvec x k := Finset.sum_congr rfl fun k _ => by rw [← huk k]
                                       -- `u_k = Σ_ε (w_ε)_k`
         _ = star (cvec x) ⬝ᵥ cvec x := rfl
-        _ = ((∑ k, Complex.normSq (cvec x k) : ℝ) : ℂ) := star_dotProduct_self _
+        _ = ((∑ k, ‖cvec x k‖ ^ 2 : ℝ) : ℂ) := star_dotProduct_self _
                                       -- 準備 4 の `∑_k \overline{u_k}u_k = (‖u‖²)_ℂ`
         _ = ((vecNormSq x : ℝ) : ℂ) :=
             congrArg (fun t : ℝ => (t : ℂ)) (cvec_normSq_eq_vecNormSq x)
@@ -421,10 +421,10 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
   -- `(x^⊤W_ℝx)_ℂ = u^*Wu = u^*V^{(+)}u = ∑_ε Λ̌_ε ‖Q̌_εu‖²`（準備 2 と実数の埋め込みの単射性）
   have hquad : x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x
       = ∑ T : Finset (Fin (r + 1)),
-          L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) := by
+          L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) := by
     have hC : ((x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x : ℝ) : ℂ)
         = ((∑ T : Finset (Fin (r + 1)),
-            L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) := by
+            L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ) := by
       calc ((x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x : ℝ) : ℂ)
           = star (cvec x) ⬝ᵥ (physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x) := ofReal_quad_physicalSymTransferR P x
                                       -- 準備 2
@@ -456,19 +456,19 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
               ((L T : ℝ) : ℂ) * (star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x)) := rfl
                                       -- 準備 3（`A → Q̌_ε`）
         _ = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) *
-              ((∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) : ℝ) : ℂ) :=
+              ((∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2 : ℝ) : ℂ) :=
             Finset.sum_congr rfl fun T _ => by
               rw [(checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x)]
                                       -- `check_number_operator_is_hermitian` の (4) に続く式
         _ = ∑ T : Finset (Fin (r + 1)),
-              ((L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
+              ((L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ) :=
             Finset.sum_congr rfl fun T _ => (Complex.ofReal_mul _ _).symm
                                       -- `real_inclusion_preserves_product`
         _ = ((∑ T : Finset (Fin (r + 1)),
-              L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
+              L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) : ℝ) : ℂ) :=
             by
               let f : Finset (Fin (r + 1)) → ℝ := fun T =>
-                L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k))
+                L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2)
               change (∑ T, (f T : ℂ)) = ((∑ T, f T : ℝ) : ℂ)
               calc
                 (∑ T, (f T : ℂ))
@@ -489,11 +489,11 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
   rw [hquad]
   -- `Λ̌_ε ≤ Λ̌_max`（`eigenvalues_of_V_plus` (2)）
   calc ∑ T : Finset (Fin (r + 1)),
-        L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k))
+        L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2)
       ≤ ∑ T : Finset (Fin (r + 1)),
-          Lmax * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) :=
+          Lmax * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) :=
         Finset.sum_le_sum fun T _ => mul_le_mul_of_nonneg_right ((checkBigLambda_le_checkBigLambda_univ_of_K2_pos Fs P _ (fun _ => rfl) _))
-          (Finset.sum_nonneg fun k _ => Complex.normSq_nonneg _)
+          (Finset.sum_nonneg fun k _ => sq_nonneg _)
     _ = Lmax := by rw [← Finset.mul_sum, hsum, hn, mul_one]
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 2 と Step 3**: `ε_ℝx_0 = x_0`、`‖x_0‖ = 1`、
@@ -632,7 +632,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
       = ((L : ℝ) : ℂ) := by
     rw [ofReal_quad_physicalSymTransferR P (c • v), physicalSymTransferC_mulVec_eq_VPlus_mulVec P hM2 hx0ε,
       hEig _ hx0Im, dotProduct_smul, smul_eq_mul, star_dotProduct_self]
-    have hn : ∑ k, Complex.normSq (cvec (c • v) k) = 1 := by
+    have hn : ∑ k, ‖cvec (c • v) k‖ ^ 2 = 1 := by
       rw [← hunit]
       exact cvec_normSq_eq_vecNormSq (c • v)
     rw [hn, Complex.ofReal_one, mul_one]

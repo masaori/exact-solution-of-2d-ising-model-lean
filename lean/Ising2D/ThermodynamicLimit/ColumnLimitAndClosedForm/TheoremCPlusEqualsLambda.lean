@@ -56,7 +56,7 @@ theorem cvec_dotProduct {n : Type*} [Fintype n] (x y : n → ℝ) :
 
 /-- 人手 `c_plus_equals_Lambda_half_integer` の準備 4 の鎖: `∑_k \overline{u_k} u_k = (∑_k |u_k|²)_ℂ`（複素ベクトル）。 -/
 theorem star_dotProduct_self {n : Type*} [Fintype n] (v : n → ℂ) :
-    star v ⬝ᵥ v = ((∑ k, Complex.normSq (v k) : ℝ) : ℂ) :=
+    star v ⬝ᵥ v = ((∑ k, ‖v k‖ ^ 2 : ℝ) : ℂ) :=
   calc star v ⬝ᵥ v
       = ∑ k, star (v k) * v k := rfl
     _ = ∑ k, ((‖v k‖ ^ 2 : ℝ) : ℂ) :=
@@ -64,24 +64,13 @@ theorem star_dotProduct_self {n : Type*} [Fintype n] (v : n → ℂ) :
                                       -- 1 行目: `complex_conjugate_times_self` を各項へ
     _ = ((∑ k, ‖v k‖ ^ 2 : ℝ) : ℂ) := real_inclusion_of_finite_sum_fintype_or_empty _
                                       -- 2 行目: `real_inclusion_preserves_finite_sum`
-    _ = ((∑ k, Complex.normSq (v k) : ℝ) : ℂ) := by simp only [Complex.normSq_eq_norm_sq]
-                                      -- `|u_k|²` の Lean の二つの書き方の読み替え
 
 /-- 人手 `c_plus_equals_Lambda_half_integer` の準備 4: 実ベクトルの包含は各成分の絶対値を保つ。 -/
 theorem cvec_normSq_eq_vecNormSq {n : Type*} [Fintype n] [DecidableEq n] (x : n → ℝ) :
-    (∑ k, Complex.normSq (cvec x k)) = vecNormSq x := by
+    (∑ k, ‖cvec x k‖ ^ 2) = vecNormSq x := by
   calc
-    (∑ k, Complex.normSq (cvec x k)) = ∑ k, ‖(x k : ℂ)‖ ^ 2 := by
-      apply Finset.sum_congr rfl
-      intro k _
-      calc
-        Complex.normSq (cvec x k) = (x k) ^ 2 := by
-          simp only [cvec, Complex.normSq_apply, Complex.ofReal_re, Complex.ofReal_im]
-          ring
-        _ = ‖(x k : ℂ)‖ ^ 2 := by
-          simpa only [complex_ofReal_eq_mk, sq, mul_zero, add_zero] using
-            (abs_basic_properties_sq (x k) 0).symm
-    _ = ∑ k, |x k| ^ 2 := Finset.sum_congr rfl fun k _ => by
+    (∑ k, ‖cvec x k‖ ^ 2) = ∑ k, |x k| ^ 2 := Finset.sum_congr rfl fun k _ => by
+      change ‖(x k : ℂ)‖ ^ 2 = |x k| ^ 2
       rw [abs_basic_properties_ofReal]
     _ = ∑ k, x k ^ 2 := Finset.sum_congr rfl fun k _ => by
       calc |x k| ^ 2 = ‖((x k : ℝ) : ℂ)‖ ^ 2 :=
@@ -116,7 +105,7 @@ theorem vecMul_conjTranspose_star {n : Type*} [Fintype n] (A : Matrix n n ℂ) (
 /-- **人手 `check_number_operator_is_hermitian` の主張の最後の式**: `x^* Q̌_ε x = ‖Q̌_ε x‖²`（`x ∈ ℂ^{2^{M_col}}`）。
 人手の `ε ∈ {0,1}^{M̌}` は Lean では `T := {μ ∈ M̌ ∣ ε(μ) = 1} : Finset (Fin M)` で表す。 -/
 theorem CheckFermi.star_dotProduct_Qproj_mulVec (F : CheckFermi M) (T : Finset (Fin M)) (v : Conf M → ℂ) :
-    star v ⬝ᵥ (F.Qproj T *ᵥ v) = ((∑ k, Complex.normSq ((F.Qproj T *ᵥ v) k) : ℝ) : ℂ) :=
+    star v ⬝ᵥ (F.Qproj T *ᵥ v) = ((∑ k, ‖(F.Qproj T *ᵥ v) k‖ ^ 2 : ℝ) : ℂ) :=
   calc star v ⬝ᵥ (F.Qproj T *ᵥ v)
       = star v ⬝ᵥ ((F.Qproj T * F.Qproj T) *ᵥ v) := by rw [F.Qproj_mul_self]
                                       -- 1 行目: `check_joint_eigenspace_decomposition` (1) の `Q̌_ε = Q̌_ε^2`
