@@ -250,6 +250,26 @@ private theorem productColumnForWordSum {M : ℕ} (A : TensorPow M) (v : Conf M 
     (A * constantColumnsForWordSum v) i default = (A *ᵥ v) i := by
   simp [Matrix.mul_apply, Matrix.mulVec, constantColumnsForWordSum, dotProduct]
 
+private theorem binaryWordTensorPow_sum_apply {M : ℕ} (r : ℕ)
+    (X : (Fin (r + 1) → Fin 2) → TensorPow M) (i j : Conf M) :
+    (∑ ε, X ε) i j = ∑ ε, X ε i j := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  obtain ⟨p, hp⟩ := hord i
+  obtain ⟨q, hq⟩ := hord j
+  have hσi : σ p = i := kronecker_numbering_injective _ _ (by rw [hσ, hp])
+  have hσj : σ q = j := kronecker_numbering_injective _ _ (by rw [hσ, hq])
+  rw [← hσi, ← hσj]
+  calc
+    (∑ ε, X ε) (σ p) (σ q)
+        = binaryWordMatrixSum_tensorPow r X (σ p) (σ q) := by
+          rw [binaryWordMatrixSum_tensorPow_eq_sum]
+    _ = numberedMatrix σ (binaryWordMatrixSum_tensorPow r X) p q := rfl
+    _ = binaryWordMatrixSum r (fun ε => numberedMatrix σ (X ε)) p q := by
+          rw [numberedMatrix_binaryWordMatrixSum]
+    _ = binaryWordComplexSum r (fun ε => numberedMatrix σ (X ε) p q) :=
+          binaryWordMatrixSum_apply r _ p q
+    _ = ∑ ε, X ε (σ p) (σ q) := binaryWordComplexSum_eq_sum r _
+
 /-- 二進語の行列和を、本文の左因子への分配律で右から掛ける。 -/
 private theorem binaryWordMatrixSum_mul_tensorPow_for_cplus {M : ℕ} (r : ℕ)
     (X : (Fin (r + 1) → Fin 2) → TensorPow M) (C : TensorPow M) :
@@ -281,7 +301,7 @@ private theorem binaryWordMatrixSum_mulVec_for_cplus {M : ℕ} (r : ℕ)
           (fun ε => X ε * constantColumnsForWordSum v)) i default :=
       congrArg (fun A : TensorPow M => A i default) h
     _ = ∑ ε, (X ε * constantColumnsForWordSum v) i default := by
-      rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
+      rw [binaryWordMatrixSum_tensorPow_eq_sum, binaryWordTensorPow_sum_apply r]
     _ = ∑ ε, (X ε *ᵥ v) i :=
       Finset.sum_congr rfl fun ε _ => productColumnForWordSum (X ε) v i
     _ = (∑ ε, X ε *ᵥ v) i :=
@@ -295,7 +315,7 @@ private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
       (fun ε => constantColumnsForWordSum (v ε)) =
       constantColumnsForWordSum (∑ ε, v ε) := by
     ext i j
-    simp only [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply,
+    simp only [binaryWordMatrixSum_tensorPow_eq_sum, binaryWordTensorPow_sum_apply r,
       constantColumnsForWordSum, Finset.sum_apply]
   have h := mul_binaryWordMatrixSum_tensorPow r A
     (fun ε => constantColumnsForWordSum (v ε))
@@ -310,7 +330,7 @@ private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
           (fun ε => A * constantColumnsForWordSum (v ε))) i default :=
       congrArg (fun B : TensorPow M => B i default) h
     _ = ∑ ε, (A * constantColumnsForWordSum (v ε)) i default := by
-      rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
+      rw [binaryWordMatrixSum_tensorPow_eq_sum, binaryWordTensorPow_sum_apply r]
     _ = ∑ ε, (A *ᵥ v ε) i :=
       Finset.sum_congr rfl fun ε _ => productColumnForWordSum A (v ε) i
     _ = (∑ ε, A *ᵥ v ε) i :=

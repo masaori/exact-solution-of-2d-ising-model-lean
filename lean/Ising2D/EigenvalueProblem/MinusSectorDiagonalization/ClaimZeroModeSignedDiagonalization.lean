@@ -9,6 +9,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -90,7 +91,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 0 0
             = (i * h) * ((-i) * σ) + ((-i) * h) * (i * σ) := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, i, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
         _ = (i * -i) * (h * σ) + (-i * i) * (h * σ) := by ring
         _ = 1 * (h * σ) + 1 * (h * σ) := by rw [f1, f2]
         _ = (1 + 1 : ℂ) * (h * σ) := by ring
@@ -100,7 +101,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 0 1
             = (i * h) * σ + ((-i) * h) * σ := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, i, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
         _ = i * (h * σ) + (-i) * (h * σ) := by ring
         _ = (i + -i) * (h * σ) := by ring
         _ = 0 * (h * σ) := by rw [f4.1]
@@ -109,7 +110,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 1 0
             = h * ((-i) * σ) + h * (i * σ) := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, i, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
         _ = (-i) * (h * σ) + i * (h * σ) := by ring
         _ = (-i + i) * (h * σ) := by ring
         _ = 0 * (h * σ) := by rw [f4.2.1]
@@ -118,7 +119,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedP M hM * zeroModeSignedR M hM) 1 1
             = h * σ + h * σ := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, h, σ]
         _ = 1 * (h * σ) + 1 * (h * σ) := by ring
         _ = (1 + 1 : ℂ) * (h * σ) := by ring
         _ = 2 * (h * σ) := by norm_num
@@ -129,7 +130,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 0 0
             = ((-i) * σ) * (i * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, i, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
         _ = ((-i) * i) * (h * σ) + h * σ := by ring
         _ = 1 * (h * σ) + h * σ := by rw [f2]
         _ = 1 * (h * σ) + 1 * (h * σ) := by ring
@@ -139,7 +140,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 0 1
             = ((-i) * σ) * ((-i) * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, i, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
         _ = ((-i) * (-i)) * (h * σ) + h * σ := by ring
         _ = (-1) * (h * σ) + h * σ := by rw [f3]
         _ = (-1) * (h * σ) + 1 * (h * σ) := by ring
@@ -150,7 +151,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 0
             = (i * σ) * (i * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, i, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
         _ = (i * i) * (h * σ) + h * σ := by ring
         _ = (-1) * (h * σ) + h * σ := by rw [hi]
         _ = ((-1 : ℂ) + 1) * (h * σ) := by ring
@@ -160,7 +161,7 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
       calc
         (zeroModeSignedR M hM * zeroModeSignedP M hM) 1 1
             = (i * σ) * ((-i) * h) + σ * h := by
-                simp [zeroModeSignedP, zeroModeSignedR, Matrix.mul_apply, Fin.sum_univ_two, i, h, σ]
+                simp [zeroModeSignedP, zeroModeSignedR, matrix_mul_apply_sum, Fin.sum_univ_two, i, h, σ]
         _ = (i * (-i)) * (h * σ) + h * σ := by ring
         _ = 1 * (h * σ) + h * σ := by rw [f1]
         _ = 2 * (h * σ) := by ring
@@ -219,20 +220,20 @@ private theorem zeroModeSigned_AP_eq_PD (P : IsingParam) (M : ℕ) (hM : 2 ≤ M
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 0 0
           = C * (i * h) + (i * S) * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [zeroModeSignedP, Matrix.mul_apply, Fin.sum_univ_two, C, S, e, i, h]
+              simp [zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
       _ = (i * h) * C + (i * h) * S := by ring
       _ = (i * h) * (C + S) := by ring
       _ = (i * h) * Epos := by rw [f7]
       _ = (i * h) * Epos + 0 := by ring
       _ = (i * h) * Epos + ((-i) * h) * 0 := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 0 0 := by
-            simp [zeroModeSignedP, zeroModeSignedD, Matrix.mul_apply, Fin.sum_univ_two,
+            simp [zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
               Epos, e, i, h]
   · calc
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 0 1
           = C * ((-i) * h) + (i * S) * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [zeroModeSignedP, Matrix.mul_apply, Fin.sum_univ_two, C, S, e, i, h]
+              simp [zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
       _ = ((-i) * h) * C + (i * h) * S := by ring
       _ = ((-i) * h) * C + ((-(-i)) * h) * S := by ring
       _ = ((-i) * h) * C + (-((-i) * h)) * S := by ring
@@ -243,13 +244,13 @@ private theorem zeroModeSigned_AP_eq_PD (P : IsingParam) (M : ℕ) (hM : 2 ≤ M
       _ = 0 + ((-i) * h) * Eneg := by ring
       _ = (i * h) * 0 + ((-i) * h) * Eneg := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 0 1 := by
-            simp [zeroModeSignedP, zeroModeSignedD, Matrix.mul_apply, Fin.sum_univ_two,
+            simp [zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
               Eneg, e, i, h]
   · calc
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 1 0
           = (-(i * S)) * (i * h) + C * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [zeroModeSignedP, Matrix.mul_apply, Fin.sum_univ_two, C, S, e, i, h]
+              simp [zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
       _ = -((i * S) * (i * h)) + C * h := by rw [neg_mul_eq_neg_mul_complex]
       _ = -((i * i) * (S * h)) + C * h := by ring
       _ = -((-1 : ℂ) * (S * h)) + C * h := by rw [hii]
@@ -262,13 +263,13 @@ private theorem zeroModeSigned_AP_eq_PD (P : IsingParam) (M : ℕ) (hM : 2 ≤ M
       _ = h * Epos + 0 := by ring
       _ = h * Epos + h * 0 := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 1 0 := by
-            simp [zeroModeSignedP, zeroModeSignedD, Matrix.mul_apply, Fin.sum_univ_two,
+            simp [zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
               Epos, e, h]
   · calc
       (AMat P.const (thetaInteger M (inclusionNNtoZZ M)) * zeroModeSignedP M hM) 1 1
           = (-(i * S)) * ((-i) * h) + C * h := by
               rw [zeroModeSigned_A_form P M hM]
-              simp [zeroModeSignedP, Matrix.mul_apply, Fin.sum_univ_two, C, S, e, i, h]
+              simp [zeroModeSignedP, matrix_mul_apply_sum, Fin.sum_univ_two, C, S, e, i, h]
       _ = -((i * S) * ((-i) * h)) + C * h := by rw [neg_mul_eq_neg_mul_complex]
       _ = -((i * (-i)) * (S * h)) + C * h := by ring
       _ = -((1 : ℂ) * (S * h)) + C * h := by
@@ -283,7 +284,7 @@ private theorem zeroModeSigned_AP_eq_PD (P : IsingParam) (M : ℕ) (hM : 2 ≤ M
       _ = 0 + h * Eneg := by ring
       _ = h * 0 + h * Eneg := by rw [complex_times_zero_is_zero]
       _ = (zeroModeSignedP M hM * zeroModeSignedD P M hM) 1 1 := by
-            simp [zeroModeSignedP, zeroModeSignedD, Matrix.mul_apply, Fin.sum_univ_two,
+            simp [zeroModeSignedP, zeroModeSignedD, matrix_mul_apply_sum, Fin.sum_univ_two,
               Eneg, e, h]
 
 /-- 零モードの `P₀R₀=R₀P₀=I₂` と `A(θ_M)=P₀D₀P₀⁻¹`。 -/

@@ -13,6 +13,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 
 namespace Ising2D
 
@@ -87,7 +88,7 @@ theorem hatZY_component_eq_inv_sum (P : IsingParam) (hM : 2 ≤ M)
     _ = ∑ i : Fin 2, (Q * q) i l • X i := by
       rw [show Q * q = 1 from hatPmat_mul_inv P hM j]
     _ = ∑ i : Fin 2, (∑ k : Fin 2, Q i k * q k l) • X i := by
-      simp only [Matrix.mul_apply]
+      simp only [matrix_mul_apply_sum]
     _ = ∑ i : Fin 2, (∑ k : Fin 2, q k l * Q i k) • X i := by
       apply Finset.sum_congr rfl
       intro i _

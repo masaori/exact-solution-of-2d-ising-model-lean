@@ -92,12 +92,12 @@ theorem squareRootV1DiagonalEntry_pos (K1 : ℝ) (μ : SpinConf M) :
 
 /-- **人手 Step 1 の `X_{pq}` の鎖**（`p ≠ q`）: `X_{pq} = 0_ℂ`。
 
-`def_matrix_scalar_multiple` は具体版が無く `Matrix.smul_apply`。 -/
+`def_matrix_scalar_multiple` は `tensorPow_smul_apply` で読む。 -/
 theorem halfK1SmulD_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
     halfK1SmulD M K1 p q = 0 :=
   calc halfK1SmulD M K1 p q
       = ((K1 / 2 : ℝ) : ℂ) * (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q := by
-        rw [halfK1SmulD, Matrix.smul_apply, smul_eq_mul]      -- `def_matrix_scalar_multiple`
+        rw [halfK1SmulD, tensorPow_smul_apply]                 -- `def_matrix_scalar_multiple`
     _ = ((K1 / 2 : ℝ) : ℂ) * 0 := by
         rw [sum_sigmaZ_sigmaZ_apply_of_ne hpq]                -- 上の `D_{pq} = 0_ℂ`
     _ = 0 := complex_times_zero_is_zero _                     -- `complex_times_zero_is_zero`
@@ -125,7 +125,7 @@ theorem physicalV1halfC_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
 
 /-- **人手 Step 1 の `B_{kk}` の鎖**（`k := ν(ι(μ))`）: `B_{kk} = b(μ)_ℂ`。
 
-`def_matrix_scalar_multiple` は具体版が無く `Matrix.smul_apply`。 -/
+`def_matrix_scalar_multiple` は `tensorPow_smul_apply` で読む。 -/
 theorem physicalV1halfC_apply_configBasisIso_self (K1 : ℝ) (μ : SpinConf M) :
     physicalV1halfC M K1 (configBasisIso M μ) (configBasisIso M μ)
       = ((squareRootV1DiagonalEntry K1 μ : ℝ) : ℂ) :=
@@ -137,7 +137,7 @@ theorem physicalV1halfC_apply_configBasisIso_self (K1 : ℝ) (μ : SpinConf M) :
                                                               -- `exp_of_diagonal_matrix` を対角行列 `X` へ
     _ = Complex.exp (((K1 / 2 : ℝ) : ℂ)
           * (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) (configBasisIso M μ) (configBasisIso M μ)) := by
-        rw [halfK1SmulD, Matrix.smul_apply, smul_eq_mul]      -- `def_matrix_scalar_multiple`
+        rw [halfK1SmulD, tensorPow_smul_apply]                 -- `def_matrix_scalar_multiple`
     _ = Complex.exp (((K1 / 2 : ℝ) : ℂ) * ((adjacentSpinProductSum μ : ℝ) : ℂ)) := by
         rw [sum_sigmaZ_sigmaZ_apply_configBasisIso_self]      -- 上の `D_{kk} = d(μ)_ℂ`
     _ = Complex.exp (((K1 / 2 * adjacentSpinProductSum μ : ℝ) : ℂ)) := by
