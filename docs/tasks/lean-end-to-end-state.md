@@ -1503,7 +1503,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの一般角のガンマ係数を本文に合わせる | 進行中（23行を解消し、三角関数の引用1行が残る） | 三角関数の性質の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimRelationGamma2GeneralTheta.lean` の二つの主張と、下流の固有ベクトル・対角化・フェルミ演算子の射影を本文の現行結論に揃える |
 | 一対一 | 負セクターの定数行列と値の一対一 | 依存待ち（`S₁^{(-)}` の定義を接続済み。定数の値の非零積の引用一行が残る） | 実数の非零積の具体版を本文の証明へ接続する | `MinusSectorDiagonalization/ClaimConstantCOddSectorPreparations.lean` の残る引用を本文に合わせる |
 | 一対一 | 負セクターの一般角の行列式を本文に合わせる | 進行中（有限和の複素包含と積の逆元を本文の具体版へ接続し、一般角の行列式で Euler 公式を本文の無証明の前提から使用） | 使う三角関数の性質の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimDetAGeneralTheta.lean` と `ClaimDetAGeneralThetaPreparations.lean` の本文 `det_A_general_theta` との残る引用差 5 行を照合する |
-| 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（「1 の個数」の定義を接続し、引用差 4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 進行中（余弦の零角の値を本文の前提に合わせ、1 行が残る） | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 1 行 |
 
 
