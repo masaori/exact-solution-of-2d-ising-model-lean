@@ -31,6 +31,22 @@ export default defineBlocks([
     kind: "theorem",
     title: { text: "本文で証明せずに持ち込む実数の余弦・正弦・円周率の性質" },
     labels: ["real_cos_sin_and_pi_used_without_proof"],
+    symbolOrigins: [
+      { tex: String.raw`\cos`, lean: "Real.cos" },
+      { tex: String.raw`\sin`, lean: "Real.sin" },
+      { tex: String.raw`\pi`, lean: "Real.pi" },
+    ],
+    lean: [
+      "Ising2D.imported_real_euler",
+      "Ising2D.imported_real_cos_neg",
+      "Ising2D.imported_real_sin_neg",
+      "Ising2D.imported_real_cos_period",
+      "Ising2D.imported_real_sin_period",
+      "Ising2D.imported_real_cos_zero",
+      "Ising2D.imported_real_sin_zero",
+      "Ising2D.imported_real_sin_near_zero",
+      "Ising2D.imported_real_pi_bounds",
+    ],
     statement: [
       paragraph([
         "実数の余弦 ",
