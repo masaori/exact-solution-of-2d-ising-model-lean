@@ -4060,6 +4060,7 @@ h\left(V_1^{(+)}\right)^{1/2}
     kind: "definition",
     title: { tex: String.raw`V_2 \text{ の係数の略記 } a` },
     labels: ["def_second_transfer_matrix_prefactor_abbreviation"],
+    lean: ["Ising2D.secondTransferPrefactorAbbreviation"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
@@ -4088,6 +4089,7 @@ h\left(V_1^{(+)}\right)^{1/2}
     kind: "definition",
     title: { tex: String.raw`V_2 \text{ の指数の肩 } Y` },
     labels: ["def_exponent_of_second_transfer_matrix"],
+    lean: ["Ising2D.secondTransferExponent"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
@@ -4137,7 +4139,7 @@ h\left(V_1^{(+)}\right)^{1/2}
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 3 },
     title: { tex: String.raw`V_2 \text{ の可逆性と逆元}` },
     labels: ["V2_invertible"],
-    lean: ["Ising2D.isUnit_V2", "Ising2D.V2_mul_V2Inv", "Ising2D.V2Inv_mul_V2", "Ising2D.V2Units_inv_val"],
+    lean: ["Ising2D.isUnit_V2", "Ising2D.V2_mul_V2Inv_text", "Ising2D.V2Inv_mul_V2_text", "Ising2D.V2_mul_V2Inv", "Ising2D.V2Inv_mul_V2", "Ising2D.V2Units_inv_val"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),

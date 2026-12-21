@@ -257,6 +257,12 @@ theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
   have : (0 : ℝ) < 2 * s2 := by linarith
   exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus hK1 hK2 (Real.rpow_pos_of_pos this _)
 
+/-- **人手 `def_inverse_of_second_transfer_matrix_prefactor`**:
+正の前係数 `a` の実数の逆数 `(2s_2)^{-M_col/2} := a^{-1}`。 -/
+noncomputable def inverseSecondTransferPrefactor (M : ℕ) (hM : 0 < M)
+    {K2 : ℝ} (hK2 : 0 < K2) : ℝ :=
+  (secondTransferPrefactorAbbreviation M hM hK2)⁻¹
+
 /-- **原文 `def_R_plus` の `R^{(+)}`**:
 `R^{(+)} := ((2s_2)^{-M/2})_ℂ exp(-½S_1^{(+)}) exp(-S_2) exp(-½S_1^{(+)})`。
 人手の主張は `(2s_2)^{-M/2} := ((2s_2)^{M/2})^{-1} ∈ ℝ`（`ℝ` の逆数）と置くので、係数を同じ式で書く。 -/
@@ -265,6 +271,22 @@ noncomputable def VPlusInv (M : ℕ) (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) : Tens
     (matExp (-((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)))
       * matExp (-((Complex.I * K2star) • H2 M))
       * matExp (-((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))))
+
+/-- **人手 `def_R_plus`**: 実際の結合定数と二以上の列数で定めた逆元候補。 -/
+noncomputable def VPlusInvOfTransfer (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ)
+    {K2 : ℝ} (hK2 : 0 < K2) : TensorPow M :=
+  (((inverseSecondTransferPrefactor M (by omega) hK2 : ℝ) : ℂ)) •
+    (matExp (-((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M)))
+      * matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))
+      * matExp (-((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M))))
+
+/-- 本文の `R^{(+)}` は、独立な係数を引数に持つ補助の一般形を実際の結合定数に取った値に等しい。 -/
+theorem VPlusInvOfTransfer_eq_VPlusInv (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ)
+    {K2 : ℝ} (hK2 : 0 < K2) :
+    VPlusInvOfTransfer M hM K1 hK2 =
+      VPlusInv M (K1 : ℂ) (Real.sinh (2 * K2)) ((Kstar K2 : ℝ) : ℂ) := by
+  rw [VPlusInvOfTransfer, VPlusInv, inverseSecondTransferPrefactor,
+    secondTransferPrefactorAbbreviation, secondTransferPrefactor_eq_rpow hK2]
 
 /-- `a := (2s_2)^{M/2} ∈ ℝ_{>0}` は `0` でない（人手 Step 2 の `a ∈ ℝ_{>0}`）。 -/
 theorem real_rpow_two_s2_ne_zero {s2 : ℝ} (hs2 : 0 < s2) :

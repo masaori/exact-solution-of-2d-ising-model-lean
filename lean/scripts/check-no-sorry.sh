@@ -92,7 +92,9 @@ targets=(
   Ising2D.V2Units
   Ising2D.V2Units_eq_V2H2FormUnits
   Ising2D.V2_prefactor_pos
+  Ising2D.V2_mul_V2Inv_text
   Ising2D.V2_mul_V2Inv
+  Ising2D.V2Inv_mul_V2_text
   Ising2D.V2Inv_mul_V2
   Ising2D.V2Units_inv_val
   Ising2D.isUnit_V2
@@ -3255,6 +3257,7 @@ targets=(
   Ising2D.expNegHalfS1plus_mul_expHalfS1plus
   Ising2D.expS2_mul_expNegS2
   Ising2D.expNegS2_mul_expS2
+  Ising2D.VPlusInvOfTransfer_eq_VPlusInv
   Ising2D.VPlus_mul_VPlusInv
   Ising2D.VPlusInv_mul_VPlus
   Ising2D.real_rpow_two_s2_ne_zero

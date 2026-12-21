@@ -5214,6 +5214,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`(2s_2)^{-M_{\mathrm{col}}/2}\ \text{の定義}` },
     labels: ["def_inverse_of_second_transfer_matrix_prefactor"],
+    lean: ["Ising2D.inverseSecondTransferPrefactor"],
     statement: [
       paragraph([
         ref("def_second_transfer_matrix_prefactor"),
@@ -5241,7 +5242,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`R^{(+)}\ \text{の定義}` },
     labels: ["def_R_plus"],
-    lean: ["Ising2D.VPlusInv"],
+    lean: ["Ising2D.VPlusInvOfTransfer", "Ising2D.VPlusInv"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),

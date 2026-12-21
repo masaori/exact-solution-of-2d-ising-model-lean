@@ -88,9 +88,32 @@ theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam)
     rw [IsingParam.K2star, ← VPlusOfTransfer_eq_VPlus P.K2_pos]
     exact trace_VPlusOfTransfer_pos P.K1 P.K2_pos
   -- 準備・Step 1〜5: `c = ((2s_2)^{M/2})_ℂ`
+  let R := VPlusInvOfTransfer M hM2 P.K1 P.K2_pos
+  have hR : R = VPlusInv M (P.K1 : ℂ) (Real.sinh (2 * P.K2)) (P.K2star : ℂ) := by
+    rw [IsingParam.K2star]
+    exact VPlusInvOfTransfer_eq_VPlusInv M hM2 P.K1 P.K2_pos
+  have hcne : c ≠ 0 := c_ne_zero_of_VPlus_eq_smul
+    (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1) hs2 hVeq
+  have hapos : 0 < (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) :=
+    Real.rpow_pos_of_pos (by linarith) _
+  obtain ⟨t, htpos, ht⟩ :=
+    (checkFermiSetupOf P hM).trace_Vprime_pos (fun i => gammaTilde P M i.1)
+  obtain ⟨r, hrpos, hr⟩ := hr
+  have hT' : tensorPowTrace (card_conf_is_at_least_one M) R =
+      (((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ)) *
+        tauPlusPrime M (P.K1 : ℂ) (P.K2star : ℂ) := by
+    rw [hR]
+    exact trace_VPlusInv_eq_tauPlusPrime (P.K1 : ℂ) (Real.sinh (2 * P.K2)) (P.K2star : ℂ)
+  have hT'c : tensorPowTrace (card_conf_is_at_least_one M) R = c⁻¹ * (t : ℂ) := by
+    rw [hR]
+    exact trace_VPlusInv_eq_cinv_mul (checkFermiSetupOf P hM)
+      (fun i => gammaTilde P M i.1) hs2 hcne hVeq ht
   have hca : c = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) :=
-    constant_c_value_even_sector_of_trace_pos (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
-      hs2 hVeq hr
+    constant_c_steps_four_five hcne
+      (trace_VPlus_eq_tauPlus (P.K1 : ℂ) (Real.sinh (2 * P.K2)) (P.K2star : ℂ))
+      hT' (tauPlusPrime_eq_tauPlus (P.K1 : ℂ) (P.K2star : ℂ))
+      (trace_VPlus_eq_c_mul (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1) hVeq ht)
+      hT'c hr hapos hrpos htpos
   calc VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = c • (checkFermiSetupOf P hM).Vprime (fun i => gammaTilde P M i.1) := hVeq
                                                         -- `V_plus_eq_c_check_Vprime`

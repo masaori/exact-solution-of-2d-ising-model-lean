@@ -82,6 +82,18 @@ theorem isUnit_V1plusHalf (K1 : ℂ) : IsUnit (V1plusHalf M K1) := by
 
 /-! ## 人手の `V_2`（`def_transfer_matrix`）で書いた形 -/
 
+/-- **人手 `def_second_transfer_matrix_prefactor_abbreviation`**: 正の列数と結合定数のもとで
+`a := (2s_2)^{M_col/2}`。`s_2 = sinh(2K_2)` であり、右辺は前係数の定義を使う。 -/
+noncomputable def secondTransferPrefactorAbbreviation (M : ℕ) (_hM : 0 < M)
+    {K2 : ℝ} (_hK2 : 0 < K2) : ℝ :=
+  secondTransferPrefactor M K2
+
+/-- **人手 `def_exponent_of_second_transfer_matrix`**: `Y := i(K_2^*)_ℂ H_2`。
+列数と結合定数の前提は本文の定義と同じ。 -/
+noncomputable def secondTransferExponent (M : ℕ) (_hM : 0 < M)
+    {K2 : ℝ} (_hK2 : 0 < K2) : TensorPow M :=
+  (Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M
+
 /-! ### 人手 `V2_invertible`: `V_2 ∈ R^×` と `V_2^{-1} = (a^{-1})_ℂ exp(-Y)`
 
 人手の `a := (2s_2)^{M_col/2}`（`s_2 = sinh 2K_2`）は Lean の `(2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2)`、
@@ -102,7 +114,67 @@ theorem V2_prefactor_pos {K2 : ℝ} (hK2 : 0 < K2) (M : ℕ) :
 
 /-- **人手 `V2_invertible` の 1 本目の鎖**: `V_2h = I`（`h := (a^{-1})_ℂ exp(-Y)`）。人手の 13 行と 1 対 1
 （1 行目（`h` の置き方）は主張が `h` を展開した式なので段を持たず、2〜4 行目は 1 段）。 -/
-theorem V2_mul_V2Inv {K2 : ℝ} (hK2 : 0 < K2) :
+theorem V2_mul_V2Inv_text (hM : 0 < M) {K2 : ℝ} (hK2 : 0 < K2) :
+    V2 M K2 * ((((secondTransferPrefactorAbbreviation M hM hK2)⁻¹ : ℝ) : ℂ) •
+        matExp (-(secondTransferExponent M hM hK2))) = 1 := by
+  let a : ℝ := secondTransferPrefactorAbbreviation M hM hK2
+  let Y : TensorPow M := secondTransferExponent M hM hK2
+  have ha : a = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) := by
+    simp only [a, secondTransferPrefactorAbbreviation, secondTransferPrefactor_eq_rpow hK2]
+  have hY : Y = (Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M := rfl
+  have hane : a ≠ 0 := ha ▸ (ne_of_gt (V2_prefactor_pos hK2 M))
+  calc V2 M K2 * (((a⁻¹ : ℝ) : ℂ) • matExp (-Y))
+      = ((a : ℂ) • matExp Y) * (((a⁻¹ : ℝ) : ℂ) • matExp (-Y)) := by
+        rw [V2_exponential_representation hK2, ha, hY]; rfl
+        -- `V2_exponential_representation`、`a`・`Y` の置き方（`K_2^*`・`a` は `inclusion_rr_to_cc` の像）
+    _ = (a : ℂ) • (matExp Y * (((a⁻¹ : ℝ) : ℂ) • matExp (-Y))) :=
+        smul_mul_matrix_tensorPow _ _ _                    -- `scalar_multiple_factors_out_of_left_factor`
+    _ = (a : ℂ) • (((a⁻¹ : ℝ) : ℂ) • (matExp Y * matExp (-Y))) := by
+        rw [mul_smul_matrix_tensorPow]                     -- `scalar_multiple_factors_out_of_right_factor`
+    _ = ((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) • (matExp Y * matExp (-Y)) :=
+        scalar_multiple_is_associative_tensorPow _ _ _     -- `scalar_multiple_is_associative`
+    _ = ((a * a⁻¹ : ℝ) : ℂ) • (matExp Y * matExp (-Y)) := by
+        rw [real_inclusion_mul]                            -- `real_inclusion_preserves_product`（`a → a`, `b → a^{-1}`）
+    _ = ((1 : ℝ) : ℂ) • (matExp Y * matExp (-Y)) := by
+        rw [mul_inv_cancel₀ hane]                          -- ℝ で `aa^{-1} = 1`
+    _ = (1 : ℂ) • (matExp Y * matExp (-Y)) := by
+        rw [Complex.ofReal_one]                            -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
+    _ = matExp Y * matExp (-Y) := one_smul_tensorPow _     -- `scalar_multiple_by_one`
+    _ = matExp (-(-Y)) * matExp (-Y) := by
+        rw [neg_neg_tensorPow]                             -- `matrix_double_negation`（`A → Y`）
+    _ = 1 := matExp_neg_mul_matExp_tensorPow _             -- `exp_of_negative_is_left_inverse`（`A → -Y`）
+
+/-- **人手 `V2_invertible` の 2 本目の鎖**: `hV_2 = I`。人手の 12 行と 1 対 1
+（1 行目（`h` の置き方）は主張が `h` を展開した式なので段を持たず、2〜4 行目は 1 段）。 -/
+theorem V2Inv_mul_V2_text (hM : 0 < M) {K2 : ℝ} (hK2 : 0 < K2) :
+    ((((secondTransferPrefactorAbbreviation M hM hK2)⁻¹ : ℝ) : ℂ) •
+        matExp (-(secondTransferExponent M hM hK2))) * V2 M K2 = 1 := by
+  let a : ℝ := secondTransferPrefactorAbbreviation M hM hK2
+  let Y : TensorPow M := secondTransferExponent M hM hK2
+  have ha : a = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) := by
+    simp only [a, secondTransferPrefactorAbbreviation, secondTransferPrefactor_eq_rpow hK2]
+  have hY : Y = (Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M := rfl
+  have hane : a ≠ 0 := ha ▸ (ne_of_gt (V2_prefactor_pos hK2 M))
+  calc (((a⁻¹ : ℝ) : ℂ) • matExp (-Y)) * V2 M K2
+      = (((a⁻¹ : ℝ) : ℂ) • matExp (-Y)) * ((a : ℂ) • matExp Y) := by
+        rw [V2_exponential_representation hK2, ha, hY]; rfl
+        -- `V2_exponential_representation`、`a`・`Y` の置き方（`K_2^*`・`a` は `inclusion_rr_to_cc` の像）
+    _ = ((a⁻¹ : ℝ) : ℂ) • (matExp (-Y) * ((a : ℂ) • matExp Y)) :=
+        smul_mul_matrix_tensorPow _ _ _                    -- `scalar_multiple_factors_out_of_left_factor`
+    _ = ((a⁻¹ : ℝ) : ℂ) • ((a : ℂ) • (matExp (-Y) * matExp Y)) := by
+        rw [mul_smul_matrix_tensorPow]                     -- `scalar_multiple_factors_out_of_right_factor`
+    _ = (((a⁻¹ : ℝ) : ℂ) * (a : ℂ)) • (matExp (-Y) * matExp Y) :=
+        scalar_multiple_is_associative_tensorPow _ _ _     -- `scalar_multiple_is_associative`
+    _ = ((a⁻¹ * a : ℝ) : ℂ) • (matExp (-Y) * matExp Y) := by
+        rw [real_inclusion_mul]                            -- `real_inclusion_preserves_product`（`a → a^{-1}`, `b → a`）
+    _ = ((1 : ℝ) : ℂ) • (matExp (-Y) * matExp Y) := by
+        rw [inv_mul_cancel₀ hane]                          -- ℝ で `a^{-1}a = 1`
+    _ = (1 : ℂ) • (matExp (-Y) * matExp Y) := by
+        rw [Complex.ofReal_one]                            -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
+    _ = matExp (-Y) * matExp Y := one_smul_tensorPow _     -- `scalar_multiple_by_one`
+    _ = 1 := matExp_neg_mul_matExp_tensorPow _             -- `exp_of_negative_is_left_inverse`（`A → Y`）
+
+private theorem V2_mul_V2Inv_general {K2 : ℝ} (hK2 : 0 < K2) :
     V2 M K2 * (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) •
         matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))) = 1 := by
   set a : ℝ := (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) with ha
@@ -129,9 +201,8 @@ theorem V2_mul_V2Inv {K2 : ℝ} (hK2 : 0 < K2) :
         rw [neg_neg_tensorPow]                             -- `matrix_double_negation`（`A → Y`）
     _ = 1 := matExp_neg_mul_matExp_tensorPow _             -- `exp_of_negative_is_left_inverse`（`A → -Y`）
 
-/-- **人手 `V2_invertible` の 2 本目の鎖**: `hV_2 = I`。人手の 12 行と 1 対 1
-（1 行目（`h` の置き方）は主張が `h` を展開した式なので段を持たず、2〜4 行目は 1 段）。 -/
-theorem V2Inv_mul_V2 {K2 : ℝ} (hK2 : 0 < K2) :
+/-- 正の列数を仮定しない補助等式。零列数で `V2Inv_mul_V2` を示すために使う。 -/
+private theorem V2Inv_mul_V2_general {K2 : ℝ} (hK2 : 0 < K2) :
     (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) •
         matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))) * V2 M K2 = 1 := by
   set a : ℝ := (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) with ha
@@ -155,6 +226,24 @@ theorem V2Inv_mul_V2 {K2 : ℝ} (hK2 : 0 < K2) :
         rw [Complex.ofReal_one]                            -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `r_ℂ` の `r = 1`
     _ = matExp (-Y) * matExp Y := one_smul_tensorPow _     -- `scalar_multiple_by_one`
     _ = 1 := matExp_neg_mul_matExp_tensorPow _             -- `exp_of_negative_is_left_inverse`（`A → Y`）
+
+/-- 正の列数では本文の係数と指数の定義を用い、零列数では同じ行列等式を使う。 -/
+theorem V2_mul_V2Inv {K2 : ℝ} (hK2 : 0 < K2) :
+    V2 M K2 * (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) •
+        matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))) = 1 := by
+  by_cases hM : 0 < M
+  · simpa only [secondTransferPrefactorAbbreviation, secondTransferPrefactor_eq_rpow hK2,
+      secondTransferExponent] using V2_mul_V2Inv_text hM hK2
+  · exact V2_mul_V2Inv_general hK2
+
+/-- 正の列数では本文の係数と指数の定義を用い、零列数では同じ行列等式を使う。 -/
+theorem V2Inv_mul_V2 {K2 : ℝ} (hK2 : 0 < K2) :
+    (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) •
+        matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))) * V2 M K2 = 1 := by
+  by_cases hM : 0 < M
+  · simpa only [secondTransferPrefactorAbbreviation, secondTransferPrefactor_eq_rpow hK2,
+      secondTransferExponent] using V2Inv_mul_V2_text hM hK2
+  · exact V2Inv_mul_V2_general hK2
 
 /-- 人手の `V_2`（`def_transfer_matrix`、`K_2 > 0`）を単元として。人手 `V2_invertible` の最後の 2 行のとおり、
 上の二つの積から `def_invertible_elements_of_R` の可逆の定義（`g → V_2`, `h → (a^{-1})_ℂ exp(-Y)`）で作る。
