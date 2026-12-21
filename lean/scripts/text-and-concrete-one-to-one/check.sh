@@ -78,4 +78,7 @@ if [ -n "$stale" ]; then
   status=1
 fi
 [ "$status" -eq 0 ] && echo "OK: 本文と具体版の食い違いは台帳と一致する"
+if ! bash "$here/../no-mathlib-bypass/check.sh"; then
+  status=1
+fi
 exit "$status"
