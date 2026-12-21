@@ -13,7 +13,7 @@
   - `TV1_hatZ_hatY_041_claim_gamma2_periodicity`（本文にあったときのラベル `gamma2_theta_M_periodicity`）
 - `eigenvalue_problem_diagonalization_and_exponential_form.ts`
   - `def_gamma1_gamma2_of_theta` の主張と `(2,1)` 成分の 2 本の鎖（`AMat_eq`・`AMat_two_one_eq_neg_gamma2_neg`・`gamma2_neg`）
-  - `relation_of_gamma_2_theta_tilde` の証明の「第一に」の `exp(iθ)` の鎖、「第二に」「第三に」「第四に」と (1) の鎖
+  - `relation_of_gamma_2_theta_tilde` の証明の共役・負角の表示と (1) の鎖
     （`gamma2_neg`・`gamma2_neg_eq_neg_conj` とその準備の補題。各段に人手の行を書いた。準備の第一から移した
     `i(-θ)`・`-i(-θ)`・`cos(-θ)`・`sin(-θ)` の 4 主張の具体版は `MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimCosSinAndITimesAtNegatedReal.lean`）
 
@@ -227,7 +227,7 @@ theorem AMat_eq : AMat K θ = !![gamma1 K θ, gamma2 K θ; -gamma2 K (-θ), gamm
 本文の対応は `relation_of_gamma_2_theta_tilde`。本文にあったときのラベル `relation_of_gamma_2` の項目（`θ_μ` について述べた形）は
 参照用ノート `integer_momentum_route_not_adopted.ts` の id の末尾が `TV1_hatZ_hatY_023_claim_relation_of_gamma2` の項目に退避してある。 -/
 
-/-! ### 人手 `relation_of_gamma_2_theta_tilde` の「第一に」の `exp(iθ)` の表示と「第二に」「第四に」「(1)」
+/-! ### 人手 `relation_of_gamma_2_theta_tilde` の共役・負角の表示と (1)
 
 人手の複素共役 `def_complex_conjugate` は Lean の `ℂ` の `star` である。`def_complex_conjugate` を当てる段は具体版 `complex_star_mk` で受ける。
 人手 `complex_conjugate_of_sum`（`m = 2`）・`complex_conjugate_of_product`・`complex_conjugate_of_difference` は具体版
@@ -236,70 +236,6 @@ theorem AMat_eq : AMat K θ = !![gamma1 K θ, gamma2 K θ; -gamma2 K (-θ), gamm
 人手 `exp_of_negative_i_real_as_cos_minus_i_sin` の具体版は同じフォルダの `ClaimExpOfNegativeIRealAsCosMinusISin.lean` の
 `exp_neg_I_mul_real_eq_cos_sub_I_mul_sin` である。
 人手 `multiply_by_minus_one`（`-z := (-1)z`）も具体版が Lean に無く、mathlib の `neg_one_mul` で受ける（このファイルのほかの段と同じ）。 -/
-
-/-- 人手 `relation_of_gamma_2_theta_tilde` の「第一に」の最後の鎖: `cos θ + i sin θ = exp(iθ)`（人手の 22 行）。
-人手 `periodicity_of_check_fermi` の準備の第一の鎖（`θ` を `x` と書いた同じ 22 行）もこの補題で受ける。
-分母の `2`・`2i` は `2_ℂ`・`2_ℂi`（Lean の `(2 : ℂ)`・`(2 : ℂ) * Complex.I`）、`1_ℂ` は `inclusion_rr_to_cc` の像 `(1)_ℂ` の略記で、
-行き来は略記の読み替えの段で行う。人手 `def_complex_quotient`（`z/w := zw^{-1}`）は具体版 `complex_div_eq_mul_inv`（分母が 0 でない根拠を渡す）、
-`multiplicative_group_of_cc` の逆元（`ww^{-1} = 1_ℂ`）は `def_complex_inverse` の具体版 `complex_mul_inv_cancel` で受け、
-`euler_formula_cos_sin` の主張の `2_ℂ ∈ ℂ^×`（成分の比較）は `complex_two_ne_zero_by_re` である。
-6 行目の人手 `i_times_inverse_of_two_i_is_inverse_of_two_in_cc`（`i(2_ℂi)^{-1} = 2_ℂ^{-1}`）は `complex_I_mul_inv_two_mul_I`
-（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimITimesInverseOfTwoIIsInverseOfTwoInCC.lean`）である。 -/
-theorem real_inclusion_cos_add_I_mul_sin (θ : ℝ) :
-    ((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ) = Complex.exp (Complex.I * (θ : ℂ)) := by
-  set eP : ℂ := Complex.exp (Complex.I * (θ : ℂ)) with heP
-  set eM : ℂ := Complex.exp (-(Complex.I * (θ : ℂ))) with heM
-  have h2 : (2 : ℂ) ≠ 0 := complex_two_ne_zero_by_re
-  calc ((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ)
-      = (eP + eM) / 2 + Complex.I * ((eP - eM) / (2 * Complex.I)) := by
-        rw [euler_cos_real_inclusion θ, euler_sin_real_inclusion θ]  -- 1 行目: `euler_formula_cos_sin`
-    _ = (eP + eM) * (2 : ℂ)⁻¹ + Complex.I * ((eP - eM) * ((2 : ℂ) * Complex.I)⁻¹) := by
-        rw [complex_div_eq_mul_inv _ 2 h2, complex_div_eq_mul_inv _ (2 * Complex.I) complex_two_mul_I_ne_zero]
-                                                  -- 2 行目: `def_complex_quotient` を 2 箇所へ（`w → 2_ℂ`・`w → 2_ℂi`）
-    _ = (eP + eM) * (2 : ℂ)⁻¹ + (Complex.I * (eP - eM)) * ((2 : ℂ) * Complex.I)⁻¹ := by
-        rw [← mul_assoc Complex.I (eP - eM)]      -- 3 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
-    _ = (eP + eM) * (2 : ℂ)⁻¹ + ((eP - eM) * Complex.I) * ((2 : ℂ) * Complex.I)⁻¹ := by
-        rw [mul_comm Complex.I (eP - eM)]         -- 4 行目: `complex_numbers_form_a_field` の積の可換律
-    _ = (eP + eM) * (2 : ℂ)⁻¹ + (eP - eM) * (Complex.I * ((2 : ℂ) * Complex.I)⁻¹) := by
-        rw [mul_assoc (eP - eM) Complex.I]        -- 5 行目: `complex_numbers_form_a_field` の積の結合律
-    _ = (eP + eM) * (2 : ℂ)⁻¹ + (eP - eM) * (2 : ℂ)⁻¹ := by
-        rw [complex_I_mul_inv_two_mul_I]          -- 6 行目: `i_times_inverse_of_two_i_is_inverse_of_two_in_cc`
-    _ = ((eP + eM) + (eP - eM)) * (2 : ℂ)⁻¹ := by
-        rw [← add_mul]                            -- 7 行目: `complex_numbers_form_a_field` の右からの分配律を右辺から左辺へ
-    _ = ((eP + eM) + (eP + -eM)) * (2 : ℂ)⁻¹ := by
-        rw [sub_eq_add_neg]                       -- 8 行目: `def_complex_difference`
-    _ = (eP + (eM + (eP + -eM))) * (2 : ℂ)⁻¹ := by
-        rw [add_assoc eP eM]                      -- 9 行目: `complex_numbers_form_a_field` の和の結合律
-    _ = (eP + ((eM + eP) + -eM)) * (2 : ℂ)⁻¹ := by
-        rw [← add_assoc eM eP]                    -- 10 行目: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
-    _ = (eP + ((eP + eM) + -eM)) * (2 : ℂ)⁻¹ := by
-        rw [add_comm eM eP]                       -- 11 行目: `complex_numbers_form_a_field` の和の可換律
-    _ = (eP + (eP + (eM + -eM))) * (2 : ℂ)⁻¹ := by
-        rw [add_assoc eP eM]                      -- 12 行目: `complex_numbers_form_a_field` の和の結合律
-    _ = (eP + (eP + 0)) * (2 : ℂ)⁻¹ := by
-        rw [add_neg_cancel]                       -- 13 行目: `complex_numbers_form_a_field` の加法の逆元
-    _ = (eP + eP) * (2 : ℂ)⁻¹ := by
-        rw [add_zero]                             -- 14 行目: `complex_numbers_form_a_field` の零元
-    _ = (1 * eP + 1 * eP) * (2 : ℂ)⁻¹ := by
-        rw [one_mul]                              -- 15 行目: `complex_numbers_form_a_field` の積の単位元を 2 箇所へ右辺から左辺へ
-    _ = ((1 + 1) * eP) * (2 : ℂ)⁻¹ := by
-        rw [add_mul (1 : ℂ) 1 eP]                 -- 16 行目: `complex_numbers_form_a_field` の右からの分配律を右辺から左辺へ
-    _ = ((((1 : ℝ) : ℂ) + ((1 : ℝ) : ℂ)) * eP) * (2 : ℂ)⁻¹ := by
-        rw [Complex.ofReal_one]                   -- `1_ℂ` を `(1)_ℂ` と読む（`inclusion_rr_to_cc` の略記）
-    _ = ((((1 + 1 : ℝ)) : ℂ) * eP) * (2 : ℂ)⁻¹ := by
-        rw [real_inclusion_add]                   -- 17 行目: `real_inclusion_preserves_sum`（`a → 1`, `b → 1`）
-    _ = ((((2 : ℝ)) : ℂ) * eP) * (2 : ℂ)⁻¹ := by
-        rw [← real_two_eq_one_add_one]                   -- 18 行目: `def_real_two` を右辺から左辺へ
-    _ = ((2 : ℂ) * eP) * (2 : ℂ)⁻¹ := by
-        rw [← complex_two_eq_ofReal_two]                 -- `(2)_ℂ` を `2_ℂ` と書く（`inclusion_rr_to_cc` の略記）
-    _ = (eP * (2 : ℂ)) * (2 : ℂ)⁻¹ := by
-        rw [mul_comm (2 : ℂ) eP]                  -- 19 行目: `complex_numbers_form_a_field` の積の可換律
-    _ = eP * ((2 : ℂ) * (2 : ℂ)⁻¹) := by
-        rw [mul_assoc eP]                         -- 20 行目: `complex_numbers_form_a_field` の積の結合律
-    _ = eP * 1 := by
-        rw [complex_mul_inv_cancel 2 h2]          -- 21 行目: `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`）
-    _ = eP := by
-        rw [mul_one]                              -- 22 行目: `complex_numbers_form_a_field` の積の単位元
 
 /-- 準備の「`c_1cos θ`・`s_1c_2` も実数の像である」を通した `complex_conjugate_of_real_inclusion`:
 `\overline{a_ℂ b_ℂ} = a_ℂ b_ℂ`。1・3 段目は `real_inclusion_preserves_product` による読み替えで、人手は像の記号を省くので行を持たない。 -/

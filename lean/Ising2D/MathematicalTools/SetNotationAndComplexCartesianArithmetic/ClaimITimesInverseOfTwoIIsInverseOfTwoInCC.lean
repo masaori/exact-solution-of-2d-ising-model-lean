@@ -15,9 +15,7 @@
 - 証明の鎖の 6 行は `complex_I_mul_inv_two_mul_I` の `calc` の 6 段と 1 段ずつ対応する。`complex_numbers_form_a_field` の積の公理は
   主張から取り出した `complex_numbers_form_a_field_one_mul`・`_mul_one`・`_mul_assoc` を 1 段に 1 つずつ当て、`multiplicative_group_of_cc` の逆元（`w^{-1}w = 1_ℂ`・`ww^{-1} = 1_ℂ`）は
   それを定める `def_complex_inverse` の具体版 `complex_inv_mul_cancel`・`complex_mul_inv_cancel`（`DefinitionComplexInverse.lean`）で受ける。
-- この主張を引くのは `exp_neg_I_mul_real_eq_cos_sub_I_mul_sin` の 17 段目（`ClaimExpOfNegativeIRealAsCosMinusISin.lean`）と、
-  `real_inclusion_cos_add_I_mul_sin` の 6 段目（`EigenvalueProblem/ReductionToATheta/DefinitionThetaGamma.lean`。人手
-  `relation_of_gamma_2_theta_tilde`・`periodicity_of_check_fermi` の準備の第一の鎖）である。
+- この主張を引くのは `exp_neg_I_mul_real_eq_cos_sub_I_mul_sin` の 17 段目（`ClaimExpOfNegativeIRealAsCosMinusISin.lean`）である。
 
 必要十分版は置かない。2 つの具体的な数についての等式で、使う構造は積の結合律・単位元と、`2_ℂ`・`2_ℂi` の逆元だけであり、
 取り払える構造をこの説明以上に示す計算が無い（`complex_one_add_one` と同じ扱い）。
