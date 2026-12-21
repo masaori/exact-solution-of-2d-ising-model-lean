@@ -5,6 +5,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 
 namespace Ising2D
@@ -34,7 +35,7 @@ theorem finite_geometric_sum_in_cc (r : ℂ) (hr : r ≠ 1) (n : ℕ) :
           simpa only [Fin.val_zero, zero_add] using h
         _ = r := by rw [(complex_pow_zero_and_succ r).2 0, (complex_pow_zero_and_succ r).1, complex_numbers_form_a_field_one_mul]
         _ = r * 1 := (complex_numbers_form_a_field_mul_one _).symm
-        _ = r * ((1 - r) * (1 - r)⁻¹) := by rw [complex_mul_inv_cancel _ hden]
+        _ = r * ((1 - r) * (1 - r)⁻¹) := by rw [multiplicative_group_of_cc_mul_inv_cancel _ hden]
         _ = (r * (1 - r)) * (1 - r)⁻¹ :=
           (complex_numbers_form_a_field_mul_assoc _ _ _).symm
         _ = (r * (1 - r ^ 1)) * (1 - r)⁻¹ := by rw [(complex_pow_zero_and_succ r).2 0, (complex_pow_zero_and_succ r).1, complex_numbers_form_a_field_one_mul]
@@ -98,7 +99,7 @@ theorem finite_geometric_sum_in_cc (r : ℂ) (hr : r ≠ 1) (n : ℕ) :
                 calc
                   r ^ (n + 2) = r ^ (n + 2) * 1 :=
                     (complex_numbers_form_a_field_mul_one _).symm
-                  _ = r ^ (n + 2) * ((1 - r) * (1 - r)⁻¹) := by rw [complex_mul_inv_cancel _ hden]
+                  _ = r ^ (n + 2) * ((1 - r) * (1 - r)⁻¹) := by rw [multiplicative_group_of_cc_mul_inv_cancel _ hden]
                   _ = (r ^ (n + 2) * (1 - r)) * (1 - r)⁻¹ :=
                     (complex_numbers_form_a_field_mul_assoc _ _ _).symm
         _ = (r * (1 - r ^ (n + 1)) + r ^ (n + 2) * (1 - r)) * (1 - r)⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm

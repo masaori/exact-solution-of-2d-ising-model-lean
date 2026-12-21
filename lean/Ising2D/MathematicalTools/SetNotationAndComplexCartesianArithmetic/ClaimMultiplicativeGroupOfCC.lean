@@ -181,6 +181,13 @@ theorem multiplicative_group_of_cc_chain_inv_eq (a b : ℝ) (hz : (⟨a, b⟩ : 
     ⟨complex_mul_inv_cancel _ hz, complex_inv_mul_cancel _ hz⟩
     ⟨(multiplicative_group_of_cc_chain_inverse a b hz).1, (multiplicative_group_of_cc_chain_inverse a b hz).2.1⟩
 
+/-- **人手 `multiplicative_group_of_cc`** の逆元を、複素数の任意の表示で使う。 -/
+theorem multiplicative_group_of_cc_mul_inv_cancel (z : ℂ) (hz : z ≠ 0) :
+    z * z⁻¹ = 1 := by
+  obtain ⟨a, b⟩ := z
+  rw [multiplicative_group_of_cc_chain_inv_eq a b hz]
+  exact (multiplicative_group_of_cc_chain_inverse a b hz).1
+
 /-- **`multiplicative_group_of_cc`** の証明の「`1/z = z^{-1}`」の 2 行。 -/
 theorem multiplicative_group_of_cc_chain_one_div (z : ℂ) (hz : z ≠ 0) : z⁻¹ = 1 / z :=
   (calc 1 / z

@@ -153,7 +153,7 @@ theorem gamma2_neg_thetaTilde_conj (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
 
 /-- 人手 `periodicity_of_check_fermi` の準備の第二: 前提の余弦の偶性 `cos(-x) = cos x`。 -/
 theorem periodicity_prep_cos_neg (x : ℝ) : Real.cos (-x) = Real.cos x :=
-  Real.cos_neg x
+  imported_real_cos_neg x
 
 /-- 人手 `periodicity_of_check_fermi` (2): `γ_1(θ̃_{M+1-μ}) = γ_1(θ̃_μ)`（人手の 5 行）。
 人手の `γ_1` は ℝ の値なので、ℝ の `gamma1R` の上で書く。 -/
