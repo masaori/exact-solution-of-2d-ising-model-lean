@@ -61,6 +61,9 @@ def complexFieldAxiomProjections : List Name :=
     ``DivisionRing.mul_inv_cancel, ``Field.mul_inv_cancel,
     ``GroupWithZero.mul_inv_cancel]
 
+def bypassChoicePredicateFns : List Name :=
+  [``Classical.choose, ``Classical.choose_spec, ``Exists.choose, ``Exists.choose_spec]
+
 partial def isComplexScalarType (e : Expr) (fuel : Nat := 12) : MetaM Bool := do
   let head := e.getAppFn
   unless head.isConst do return false
@@ -193,7 +196,10 @@ partial def complexFieldAxiomsAux (e : Expr) :
         return
     let fn := e.getAppFn
     if fn.isConst then
-      for arg in e.getAppArgs do complexFieldAxiomsAux arg
+      let args := e.getAppArgs
+      for i in [0:args.size] do
+        if !bypassChoicePredicateFns.contains fn.constName! || i != 1 then
+          complexFieldAxiomsAux args[i]!
     else
       complexFieldAxiomsAux f
       complexFieldAxiomsAux a
@@ -277,7 +283,10 @@ partial def genericFieldProjectionsAux (e : Expr) :
         return
     let fn := e.getAppFn
     if fn.isConst then
-      for arg in e.getAppArgs do genericFieldProjectionsAux arg
+      let args := e.getAppArgs
+      for i in [0:args.size] do
+        if !bypassChoicePredicateFns.contains fn.constName! || i != 1 then
+          genericFieldProjectionsAux args[i]!
     else
       genericFieldProjectionsAux f
       genericFieldProjectionsAux a
@@ -425,6 +434,15 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
   let some badValue := bad.value? (allowOpaque := true) | throwError "負テストの証明が無い"
   unless (← complexFieldAxioms badValue).contains ("complex_numbers_form_a_field", ``AddSemigroup.add_assoc) do
     throwError "体公理の直接射影を検出できない"
+  let predicateOnly := mkAppN (mkConst ``Classical.choose [Level.zero])
+    #[mkConst ``Complex, badValue, mkConst ``True.intro]
+  unless (← complexFieldAxioms predicateOnly).isEmpty do
+    throwError "存在選択の述語型を体公理の使用と誤判定した"
+  let proofArgument := mkAppN (mkConst ``Classical.choose [Level.zero])
+    #[mkConst ``Complex, mkConst ``True, badValue]
+  unless (← complexFieldAxioms proofArgument).contains
+      ("complex_numbers_form_a_field", ``AddSemigroup.add_assoc) do
+    throwError "存在選択の証明にある体公理の使用を見落とした"
   let some inverse := env.find? ``inverseFieldAxiomForNegativeTest | throwError "逆元の負テストが無い"
   let some inverseValue := inverse.value? (allowOpaque := true) | throwError "逆元の負テストの証明が無い"
   unless (← complexFieldAxioms inverseValue).contains ("complex_numbers_form_a_field", ``Field.mul_inv_cancel) do
@@ -503,6 +521,15 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     throwError "多相の負テストの証明が無い"
   unless (← genericFieldProjections genericAssocValue).contains (``Semigroup.mul_assoc, "Any") do
     throwError "型変数を介した結合律の射影を検出できない"
+  let genericPredicateOnly := mkAppN (mkConst ``Classical.choose [Level.zero])
+    #[mkConst ``Complex, genericAssocValue, mkConst ``True.intro]
+  unless (← genericFieldProjections genericPredicateOnly).isEmpty do
+    throwError "存在選択の述語型を多相射影の使用と誤判定した"
+  let genericProofArgument := mkAppN (mkConst ``Classical.choose [Level.zero])
+    #[mkConst ``Complex, mkConst ``True, genericAssocValue]
+  unless (← genericFieldProjections genericProofArgument).contains
+      (``Semigroup.mul_assoc, "Any") do
+    throwError "存在選択の証明にある多相射影の使用を見落とした"
   let some genericAddComm := env.find? ``genericAddCommProjectionForNegativeTest |
     throwError "多相の行列和の負テストが無い"
   let some genericAddCommValue := genericAddComm.value? (allowOpaque := true) |
