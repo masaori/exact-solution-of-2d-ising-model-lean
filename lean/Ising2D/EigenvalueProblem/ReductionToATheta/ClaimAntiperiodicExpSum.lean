@@ -60,7 +60,7 @@
   人手の証明の `N_ℝ ≥ ((1_ℕ)_ℤ)_ℝ = 1_ℝ > 0_ℝ` の段は、`expPhase_two_mul` の `M_ℂ ≠ 0`（`hMR`。`N → M`）で `inclusion_nn_to_zz_preserves_order`・
   `inclusion_nn_to_zz_image_is_nonnegative`・`inclusion_zz_to_rr_is_monotone_on_nonnegatives` を引いて示す。ほかの補題の `M_ℂ ≠ 0` は `Nat.cast_ne_zero` のままである。
   人手の前置きの `(M_col)_ℝ ≥ 2_ℝ` の段は、Lean が `M ≠ 0` だけを使うので持たない。
-  残りの `push_cast`（`k` の像、`expPhase_zpow`・`expPhase_two_mul_half` の周波数、`2_ℝ` による約分の前の整理）は、
+  残りの `push_cast`（`k` の像、`expPhase_zpow` の周波数、`2_ℝ` による約分の前の整理）は、
   `expPhase` で書くための Lean 側の橋の計算である。
   ただし整除の補題（`antiperiodic_exp_sum_dvd` の 2 本の `hdelta2`、`antiperiodic_exp_sum_not_dvd` の `hk2`）の
   `push_cast`・`ring` は、人手の整除の行（`2M ∣ lM ⟺ 2 ∣ l`・`M ≠ 0` による約分・`2M ∣ k` なら `M ∣ k` の対偶）と未対応である。
@@ -83,6 +83,13 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfITwoPiIntegerIsOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfSumIsSumOfNegations
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 
 namespace Ising2D
 
@@ -163,21 +170,6 @@ theorem expPhase_two_mul (hM : M ≠ 0) (n : ℤ) : expPhase (2 * M) (2 * n) = e
   push_cast
   field_simp
 
-/-- **反周期性の正体**: `expPhase (2M) M = -1`（`= e^{-iπ}`）。 -/
-theorem expPhase_two_mul_half (hM : M ≠ 0) : expPhase (2 * M) (M : ℤ) = -1 := by
-  have hMC : ((M : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  have harg : -(2 * (Real.pi : ℂ) * Complex.I * (((M : ℤ) : ℂ))) / ((2 * M : ℕ) : ℂ)
-      = -((Real.pi : ℂ) * Complex.I) := by
-    push_cast
-    field_simp
-  rw [expPhase, harg, Complex.exp_neg, Complex.exp_pi_mul_I]
-  norm_num
-
-/-- `expPhase (2M) (-M) = -1`。 -/
-theorem expPhase_two_mul_neg_half (hM : M ≠ 0) : expPhase (2 * M) (-(M : ℤ)) = -1 := by
-  rw [show (-(M : ℤ)) = (-1 : ℤ) * (M : ℤ) by ring, expPhase_zpow, expPhase_two_mul_half hM]
-  norm_num
-
 /-! ## 半整数運動量 `θ~_μ` と位相因子 `check` -/
 
 /-- **原文の `θ~_μ := 2π(μ_ℝ - 1/2)/(M_col)_ℝ ∈ ℝ`**。
@@ -217,19 +209,60 @@ theorem checkPhase_add_left (M : ℕ) (k l μ : ℤ) :
 /-- **原文 `half_integer_phase_antiperiodicity`（反周期性）**: `e^{-iM θ~_μ} = -1`。
 
 人手の `M_col ∈ ℤ` は名前を付けた写像の像 `ι_{ℕ→ℤ}(M)`（`inclusionNNtoZZ`、`inclusion_nn_to_zz`）。
-`M(2μ-1) = 2M·μ - M` と分けて、前半は `2M` 乗根の周期（`= 1`）、
-後半が `expPhase (2M) (-M) = -1` になる。 -/
+本文の実数の角度・符号反転の鎖の後、複素指数の積の法則、整数周期式、`exp(iπ) = -1` を順に使う。 -/
 theorem checkPhase_M (hM : M ≠ 0) (μ : ℤ) : checkPhase M (inclusionNNtoZZ M) μ = -1 := by
-  -- Lean だけの段: 像 `ι_{ℕ→ℤ}(M)` を、以下の計算が使う Lean の `Nat.cast` の `(M : ℤ)` へ移す
-  rw [inclusionNNtoZZ_eq_natCast]
-  have hsplit : ((M : ℤ) * (2 * μ - 1)) = (μ * (2 * (M : ℤ))) + (-(M : ℤ)) := by ring
-  have hfull : expPhase (2 * M) (μ * (2 * (M : ℤ))) = 1 := by
-    rw [expPhase_zpow]
-    have : expPhase (2 * M) (2 * (M : ℤ)) = 1 := by
-      have h2M : ((2 * M : ℕ) : ℤ) = 2 * (M : ℤ) := by push_cast; ring
-      exact (expPhase_eq_one_iff (by omega) _).2 (by rw [h2M])
-    rw [this, one_zpow]
-  rw [checkPhase, hsplit, expPhase_add, hfull, one_mul, expPhase_two_mul_neg_half hM]
+  have hMR : (M : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hM
+  have hangle : (M : ℝ) * thetaTilde M μ = 2 * Real.pi * (μ : ℝ) - Real.pi := by
+    calc
+      (M : ℝ) * thetaTilde M μ
+          = (M : ℝ) * (2 * Real.pi * ((μ : ℝ) - 1 / 2) / (M : ℝ)) := by
+              rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast]
+      _ = 2 * Real.pi * ((μ : ℝ) - 1 / 2) := by field_simp
+      _ = 2 * Real.pi * (μ : ℝ) - 2 * Real.pi * (1 / 2) := by rw [mul_sub]
+      _ = 2 * Real.pi * (μ : ℝ) - (Real.pi * 2) * (1 / 2) := by
+            rw [mul_comm (2 : ℝ) Real.pi]
+      _ = 2 * Real.pi * (μ : ℝ) - Real.pi * (2 * (1 / 2)) := by
+            rw [mul_assoc Real.pi (2 : ℝ) (1 / 2 : ℝ)]
+      _ = 2 * Real.pi * (μ : ℝ) - Real.pi := by norm_num
+  have hneg : -((M : ℝ) * thetaTilde M μ) =
+      2 * Real.pi * (((0 : ℤ) - μ : ℤ) : ℝ) + Real.pi :=
+    calc
+      -((M : ℝ) * thetaTilde M μ) = -(2 * Real.pi * (μ : ℝ) - Real.pi) := by rw [hangle]
+      _ = -(2 * Real.pi * (μ : ℝ) + -Real.pi) := by rw [sub_eq_add_neg]
+      _ = -(2 * Real.pi * (μ : ℝ)) + -(-Real.pi) :=
+        real_negation_of_sum_is_sum_of_negations _ _
+      _ = -(2 * Real.pi * (μ : ℝ)) + Real.pi := by rw [real_double_negation]
+      _ = 2 * Real.pi * (-(μ : ℝ)) + Real.pi := by
+        rw [real_times_negation_is_negation_of_product]
+      _ = 2 * Real.pi * (0 + -(μ : ℝ)) + Real.pi := by rw [zero_add]
+      _ = 2 * Real.pi * (0 - (μ : ℝ)) + Real.pi := by rw [sub_eq_add_neg]
+      _ = 2 * Real.pi * (((0 : ℤ) : ℝ) - (μ : ℝ)) + Real.pi := by rw [Int.cast_zero]
+      _ = 2 * Real.pi * (((0 : ℤ) - μ : ℤ) : ℝ) + Real.pi := by
+        rw [inclusion_zz_to_rr_preserves_difference]
+  calc
+    checkPhase M (inclusionNNtoZZ M) μ
+        = Complex.exp ((-Complex.I) * (((M : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
+          rw [inclusionNNtoZZ_eq_natCast, checkPhase_eq_exp hM]
+          congr 1
+          push_cast
+          ring
+    _ = Complex.exp (-(Complex.I * (((M : ℝ) * thetaTilde M μ : ℝ) : ℂ))) := by
+          rw [neg_I_mul_eq_neg_of_I_mul]
+    _ = Complex.exp (Complex.I * ((-((M : ℝ) * thetaTilde M μ) : ℝ) : ℂ)) := by
+          rw [I_mul_real_neg_eq_neg_I_mul]
+    _ = Complex.exp (Complex.I * ((2 * Real.pi * (((0 : ℤ) - μ : ℤ) : ℝ) + Real.pi : ℝ) : ℂ)) := by
+          rw [hneg]
+    _ = Complex.exp (Complex.I * (((2 * Real.pi * (((0 : ℤ) - μ : ℤ) : ℝ) : ℝ) : ℂ) +
+          (Real.pi : ℂ))) := by rw [← real_inclusion_add]
+    _ = Complex.exp (Complex.I * ((2 * Real.pi * (((0 : ℤ) - μ : ℤ) : ℝ) : ℝ) : ℂ) +
+          Complex.I * (Real.pi : ℂ)) := by rw [complex_numbers_form_a_field_mul_add]
+    _ = Complex.exp (Complex.I * ((2 * Real.pi * (((0 : ℤ) - μ : ℤ) : ℝ) : ℝ) : ℂ)) *
+          Complex.exp (Complex.I * (Real.pi : ℂ)) :=
+            (complex_scalar_exp_product _ _).symm
+    _ = (1 : ℂ) * Complex.exp (Complex.I * (Real.pi : ℂ)) := by
+          rw [exp_of_i_two_pi_integer_is_one]
+    _ = (1 : ℂ) * (-1 : ℂ) := by rw [exp_of_i_pi_is_minus_one]
+    _ = -1 := complex_numbers_form_a_field_one_mul _
 
 /-- 長さ `2M` の有限和を、偶数番目と奇数番目へ分ける。人手証明の有限和の奇偶分割に対応する。 -/
 private theorem sum_range_even_odd {A : Type*} [AddCommMonoid A] (f : ℕ → A) (M : ℕ) :
