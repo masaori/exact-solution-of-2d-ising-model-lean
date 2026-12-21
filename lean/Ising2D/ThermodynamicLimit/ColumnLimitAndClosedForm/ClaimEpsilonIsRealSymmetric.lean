@@ -46,6 +46,7 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerOfRealEntryMatricesHasRealEntries
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimPauliMatricesHaveRealEntries
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 
@@ -177,7 +178,7 @@ def flipBelow (k : ℕ) (I : Conf M) : Conf M := fun m => if (m : ℕ) < k then 
 theorem sigmaXPrefixProduct_mulVec_basisVec :
     ∀ (k : ℕ), k ≤ M → ∀ I : Conf M, sigmaXPrefixProduct M k *ᵥ basisVec I = basisVec (flipBelow k I)
   | 0, _, I => by
-    rw [sigmaXPrefixProduct, Matrix.one_mulVec]
+    rw [sigmaXPrefixProduct, identity_matrix_mulVec_tensorPow]
     exact congrArg basisVec (funext fun m => by simp [flipBelow])
   | k + 1, hk, I => by
     have hkM : k < M := by omega

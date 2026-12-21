@@ -45,7 +45,14 @@ theorem ne_zero_of_unit_norm {x : n → ℝ} (hx : vecNorm x = 1) : x ≠ 0 := b
       _ = Real.sqrt (∑ _j : n, (0 : ℝ) ^ 2) := by
           rw [(real_abs_of_nonneg_and_of_neg _).1 (le_refl (0 : ℝ))]        -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0` を各項へ
       _ = Real.sqrt (∑ _j : n, (0 : ℝ)) := by rw [zero_pow two_ne_zero]      -- `ℝ` で `0^2 = 0` を各項へ
-      _ = Real.sqrt 0 := by rw [Finset.sum_const_zero]                      -- `def_finite_sum_of_real_numbers` の和と `0 + 0 = 0`（具体版が無いので mathlib）
+      _ = Real.sqrt 0 := by
+          congr 1
+          suffices h : ∀ s : Finset n, (∑ _j ∈ s, (0 : ℝ)) = 0 by
+            exact h Finset.univ
+          intro s
+          induction s using Finset.induction_on with
+          | empty => simp only [Finset.sum_empty]
+          | @insert a s ha ih => rw [Finset.sum_insert ha, ih, zero_add]
       _ = 0 := sqrt_of_real_zero_is_zero                                    -- `sqrt_of_real_zero_is_zero`
   exact zero_ne_one (h0.symm.trans hx)                                      -- `ℝ` で `0 ≠ 1` なので `‖x‖ = 1` と矛盾
 

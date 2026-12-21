@@ -173,7 +173,13 @@ theorem standard_basis_real_bilinear_value (P : Matrix (Conf M) (Conf M) ℝ) (g
     calc ∑ j, eg i * P i j * eh j
         = ∑ _j : Conf M, (0 : ℝ) :=
           Finset.sum_congr rfl fun j _ => hterm i hig j                    -- 上の `i ≠ g` の項が `0` を各項へ
-      _ = 0 := by simp only [Finset.sum_const_zero]                        -- `def_finite_sum_of_real_numbers` の和と `0 + 0 = 0`（具体版が無いので mathlib）
+      _ = 0 := by
+        suffices h : ∀ s : Finset (Conf M), (∑ _j ∈ s, (0 : ℝ)) = 0 by
+          exact h Finset.univ
+        intro s
+        induction s using Finset.induction_on with
+        | empty => simp only [Finset.sum_empty]
+        | @insert a s ha ih => rw [Finset.sum_insert ha, ih, zero_add]
   -- 準備: `j ≠ h` の項（2 行）
   have hcol : ∀ j, j ≠ h → P g j * eh j = 0 := fun j hjh =>
     calc P g j * eh j
@@ -245,7 +251,20 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
         _ = ∑ _i : Conf M, ∑ _j : Conf M, (0 : ℝ) :=
             Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
               Ising2D.real_zero_times_is_zero 0                             -- 4 行目: `real_zero_times_is_zero`（`x → 0`）を各項へ
-        _ = 0 := by simp only [Finset.sum_const_zero]                       -- 5 行目: `def_finite_sum_of_real_numbers` の和と `0 + 0 = 0`（具体版が無いので mathlib）
+        _ = 0 := by
+          suffices h : ∀ s : Finset (Conf M), (∑ _i ∈ s, ∑ _j : Conf M, (0 : ℝ)) = 0 by
+            exact h Finset.univ
+          have hinner : (∑ _j : Conf M, (0 : ℝ)) = 0 := by
+            suffices h : ∀ s : Finset (Conf M), (∑ _j ∈ s, (0 : ℝ)) = 0 by
+              exact h Finset.univ
+            intro s
+            induction s using Finset.induction_on with
+            | empty => simp only [Finset.sum_empty]
+            | @insert a s ha ih => rw [Finset.sum_insert ha, ih, zero_add]
+          intro s
+          induction s using Finset.induction_on with
+          | empty => simp only [Finset.sum_empty]
+          | @insert a s ha ih => rw [Finset.sum_insert ha, ih, hinner, zero_add]
     exact h0.ge
   · -- `z ≠ 0` の場合: `z_{j_0} ≠ 0` となる `j_0`
     obtain ⟨j0, hj0⟩ := Function.ne_iff.mp hz
