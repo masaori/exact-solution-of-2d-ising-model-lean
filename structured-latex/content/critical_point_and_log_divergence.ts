@@ -2617,6 +2617,13 @@ G(-\kappa)
 &=G(\kappa)
 && (\because\ \blkref{def_integral_of_gamma_G}\ \text{の}\ G\text{ の定義}).
 \end{aligned}`),
+      paragraph([math(String.raw`\kappa<0`), " の場合、符号の計算は次の二式による。"]),
+      displayMath(String.raw`\begin{aligned}
+-(-\kappa)&=\kappa
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to\kappa)\bigr)\\
+-(-G''(-\kappa))&=G''(-\kappa)
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to G''(-\kappa))\bigr).
+\end{aligned}`),
       paragraph([
         "ここから ",
         math(String.raw`\kappa < 0`),
@@ -3379,8 +3386,10 @@ T
 &&\bigl(\because\ \text{(R4) を }F\text{ で}\bigr)\\
 &\leq F\!\left(\tfrac12\right)-\int_\kappa^{1/2}0\,ds
 &&\bigl(\because\ F'\geq0\text{ と積分の単調性 (R3)}\bigr)\\
-&=F\!\left(\tfrac12\right)
+&=F\!\left(\tfrac12\right)-0
 &&\bigl(\because\ \text{(R4) を定数関数 }0\text{ で}\bigr)\\
+&=F\!\left(\tfrac12\right)
+&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a\to F(\tfrac12))\bigr)\\
 &=\tfrac14\log2
 &&\bigl(\because\ F\text{ の定義と }-\log\tfrac12=\log2\bigr)\\
 &\leq0.1733

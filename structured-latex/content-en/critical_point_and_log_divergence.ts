@@ -2642,6 +2642,13 @@ G(-\kappa)
 &=G(\kappa)
 && (\because\ \blkref{def_integral_of_gamma_G}\ \text{:}\ G\text{ by definition}).
 \end{aligned}`),
+      paragraph(["For ", math(String.raw`\kappa<0`), ", the sign calculations use these two identities."]),
+      displayMath(String.raw`\begin{aligned}
+-(-\kappa)&=\kappa
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to\kappa)\bigr)\\
+-(-G''(-\kappa))&=G''(-\kappa)
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to G''(-\kappa))\bigr).
+\end{aligned}`),
       paragraph([
         "From this, we make explicit, by the chain rule, that the case ",
         math(String.raw`\kappa < 0`),
@@ -3409,8 +3416,10 @@ T
 &&\bigl(\because\ \text{(R4) applied to }F\text{}\bigr)\\
 &\leq F\!\left(\tfrac12\right)-\int_\kappa^{1/2}0\,ds
 &&\bigl(\because\ F'\geq0\text{, and monotonicity of the integral (R3)}\bigr)\\
-&=F\!\left(\tfrac12\right)
+&=F\!\left(\tfrac12\right)-0
 &&\bigl(\because\ \text{(R4) applied to the constant function }0\text{}\bigr)\\
+&=F\!\left(\tfrac12\right)
+&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a\to F(\tfrac12))\bigr)\\
 &=\tfrac14\log2
 &&\bigl(\because\ F\text{: definition, and }-\log\tfrac12=\log2\bigr)\\
 &\leq0.1733

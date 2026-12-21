@@ -87,7 +87,7 @@ private theorem hasDerivAt_Gfun_integral_pos {κ : ℝ} (hκ : 0 < κ) :
   -- `gamma_derivatives_in_kappa` (4): `∂γ/∂κ` は長方形 `[0,2π]×[κ₁,κ₂]` 上連続
   have hcont : ContinuousOn (fun p : ℝ × ℝ => dgammaK p.1 p.2)
       (Set.uIcc 0 (2 * Real.pi) ×ˢ Metric.closedBall κ (κ / 2)) := by
-    rw [Set.uIcc_of_le (by positivity), hrect]
+    rw [Set.uIcc_of_le (mul_pos real_zero_less_than_two pi_is_positive).le, hrect]
     exact continuousOn_dgammaK hr
   -- (R5) を mathlib の優関数の形で受けるための段: コンパクトな長方形上の連続関数は有界
   obtain ⟨C, hC⟩ :=
@@ -138,7 +138,7 @@ private theorem hasDerivAt_Gfirst_integral_pos {κ : ℝ} (hκ : 0 < κ) :
   -- `gamma_derivatives_in_kappa` (4): `∂²γ/∂κ²` は長方形 `[0,2π]×[κ₁,κ₂]` 上連続
   have hcont : ContinuousOn (fun p : ℝ × ℝ => d2gammaK p.1 p.2)
       (Set.uIcc 0 (2 * Real.pi) ×ˢ Metric.closedBall κ (κ / 2)) := by
-    rw [Set.uIcc_of_le (by positivity), hrect]
+    rw [Set.uIcc_of_le (mul_pos real_zero_less_than_two pi_is_positive).le, hrect]
     exact continuousOn_d2gammaK hr
   -- (R5) を mathlib の優関数の形で受けるための段: コンパクトな長方形上の連続関数は有界
   obtain ⟨C, hC⟩ :=
@@ -305,7 +305,7 @@ theorem integral_d2gammaK_eq {κ : ℝ} (hκ : κ ≠ 0) :
       rw [hx, hsq]
     rw [d2gammaK, sinh_gammaK, cosh_gammaK, h3]
     congr 1
-    field_simp
+    field_simp [ne_of_gt (cosh_pos_of_two_cosh_pos κ)]
   rw [hfun]
   rw [intervalIntegral.integral_sub
     (((continuous_Jintegrand hκ).const_mul _).intervalIntegrable _ _)
@@ -383,7 +383,7 @@ theorem abs_Jint_sub_Iint {κ : ℝ} (hκ : κ ≠ 0) :
       intro θ _
       exact (inv_sqrt_diff_S_Q hκ).2
     rw [intervalIntegral.integral_const] at hle
-    simp only [smul_eq_mul, sub_zero] at hle
+    simp only [smul_eq_mul, real_minus_zero_is_self] at hle
     linarith [hle]
 
 end Ising2D
@@ -505,7 +505,7 @@ theorem Tint_le {κ : ℝ} (hκ : 0 < κ) :
     have hfin : Real.sinh κ ^ 2 / 4 * (2 / (c0 * Real.sinh (κ / 2) ^ 2))
         = 2 * Real.cosh (κ / 2) ^ 2 / c0 := by
       rw [hsinhsq]
-      field_simp
+      field_simp [ne_of_gt (cosh_pos_of_two_cosh_pos (κ / 2))]
     have hnn : (0:ℝ) ≤ Real.sinh κ ^ 2 / 4 := by positivity
     calc Tint κ ≤ _ := hmono
       _ = Real.sinh κ ^ 2 / 4 * ∫ θ in (0:ℝ)..Real.pi,
@@ -527,7 +527,7 @@ theorem two_pi_mul_Gsecond {κ : ℝ} (hκ : 0 < κ) :
     2 * Real.pi * Gsecond κ = Real.cosh κ / 2 * Jint κ - Tint κ := by
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
   rw [Gsecond_eq_integral_pos hκ, integral_fold (ne_of_gt hκ), integral_d2gammaK_eq (ne_of_gt hκ)]
-  field_simp
+  field_simp [ne_of_gt hpi]
   ring
 
 set_option maxHeartbeats 1000000 in
@@ -598,7 +598,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     have h2 : Real.exp 1.8380 = Real.exp 0.919 * Real.exp 0.919 := by
       rw [real_scalar_exp_product]; norm_num
     have : 2 * Real.pi ≤ Real.exp 1.8380 := by rw [h2]; nlinarith
-    calc Real.log (2 * Real.pi) ≤ Real.log (Real.exp 1.8380) := hlogle _ _ (by positivity) this
+    calc Real.log (2 * Real.pi) ≤ Real.log (Real.exp 1.8380) := hlogle _ _ (mul_pos real_zero_less_than_two hpi) this
       _ = 1.8380 := Real.log_exp _
   -- 準備: δ := sinh(κ/2) と κ/2 ≤ δ ≤ (κ/2) cosh(κ/2)
   set δ : ℝ := Real.sinh (κ / 2) with hδdef
@@ -711,7 +711,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       _ ≤ F (1/2) - ∫ _s in κ..(1/2), (0:ℝ) := by
           have := intervalIntegral.integral_mono_on h1 intervalIntegrable_const hint hF'nn
           linarith                                                   -- (R3) の単調性
-      _ = F (1/2) := by rw [intervalIntegral.integral_zero, sub_zero]  -- (R4) を定数関数 0 で
+      _ = F (1/2) := by rw [intervalIntegral.integral_zero, real_minus_zero_is_self]  -- (R4) を定数関数 0 で
       _ = 1/4 * Real.log 2 := by simp only [hFdef]; rw [hlog_half]; ring
       _ ≤ 0.1733 := by linarith
   have hlogκ_pos : 0 < Real.log (1 / κ) := by
@@ -864,7 +864,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
   have hmid : |Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))|
       ≤ 0.915 := by
     rw [real_abs_of_product,
-      (real_abs_of_nonneg_and_of_neg _).1 (by positivity : (0:ℝ) ≤ Real.cosh κ / 2)]
+      (real_abs_of_nonneg_and_of_neg _).1 (div_nonneg (cosh_pos_of_two_cosh_pos κ).le (by norm_num) : (0:ℝ) ≤ Real.cosh κ / 2)]
     calc Real.cosh κ / 2 * |Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2))|
         ≤ 1.1277 / 2 * 1.621 := by gcongr
       _ ≤ 0.915 := by norm_num
@@ -946,19 +946,17 @@ theorem Gfirst_eq_neg_Gfirst_neg (κ : ℝ) : Gfirst κ = -Gfirst (-κ) := by
 private theorem Gsecond_neg_of_pos {κ : ℝ} (hκ : 0 < κ) :
     Gsecond (-κ) = Gsecond κ := by
   have hpos : HasDerivAt Gfirst (Gsecond κ) (- -κ) := by
-    simpa only [neg_neg] using hasDerivAt_Gfirst_pos hκ
+    simpa only [real_double_negation] using hasDerivAt_Gfirst_pos hκ
   have hcomp := ((hpos.comp (-κ) (hasDerivAt_neg (-κ))).neg)
   have hfun : -(Gfirst ∘ Neg.neg) = Gfirst :=
     funext fun x => (Gfirst_eq_neg_Gfirst_neg x).symm
-  rw [hfun, mul_neg_one, neg_neg] at hcomp
+  rw [hfun, mul_neg_one, real_double_negation] at hcomp
   exact hcomp.deriv
 
 /-- Step 0 の合成関数の微分から得る `G''` の偶性。 -/
-theorem Gsecond_eq_Gsecond_neg (κ : ℝ) : Gsecond κ = Gsecond (-κ) := by
-  by_cases hzero : κ = 0
-  · subst κ; simp only [neg_zero]
-  rcases lt_or_gt_of_ne hzero with hneg | hpos
-  · simpa only [neg_neg] using Gsecond_neg_of_pos (neg_pos.mpr hneg)
+theorem Gsecond_eq_Gsecond_neg (κ : ℝ) (hκ : κ ≠ 0) : Gsecond κ = Gsecond (-κ) := by
+  rcases lt_or_gt_of_ne hκ with hneg | hpos
+  · simpa only [real_double_negation] using Gsecond_neg_of_pos (neg_pos.mpr hneg)
   · exact (Gsecond_neg_of_pos hpos).symm
 
 /-- **人手 `second_derivative_log_divergence` の主張の「`G` は 2 回微分可能」の 1 回目**（`κ ≠ 0`）: `G' = Gfirst`。
@@ -990,7 +988,7 @@ theorem hasDerivAt_Gfirst {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfirst (Gseco
       ((hasDerivAt_Gfirst_pos (neg_pos.mpr hneg)).comp κ (hasDerivAt_neg κ)).neg
     have hfun : (fun x => -(Gfirst ∘ Neg.neg) x) = Gfirst :=
       funext fun x => (Gfirst_eq_neg_Gfirst_neg x).symm
-    rw [hfun, mul_neg_one, neg_neg, ← Gsecond_eq_Gsecond_neg] at hcomp
+    rw [hfun, mul_neg_one, real_double_negation, ← Gsecond_eq_Gsecond_neg _ hκ] at hcomp
     exact hcomp
   · exact hasDerivAt_Gfirst_pos hpos
 
@@ -1011,8 +1009,8 @@ theorem abs_Gfirst_le {κ : ℝ} (hκ : κ ≠ 0) : |Gfirst κ| ≤ 1 / 2 := by
   · exact abs_Gfirst_le_pos hpos
 
 /-- `G''(−κ) = G''(κ)`（人手 Step 0 の合成関数の微分）。 -/
-theorem Gsecond_neg (κ : ℝ) : Gsecond (-κ) = Gsecond κ :=
-  (Gsecond_eq_Gsecond_neg κ).symm
+theorem Gsecond_neg (κ : ℝ) (hκ : κ ≠ 0) : Gsecond (-κ) = Gsecond κ :=
+  (Gsecond_eq_Gsecond_neg κ hκ).symm
 
 /-- 主張の評価 `0 < |κ| ≤ 1/2` で `|G''(κ) - (1/2π)log(1/|κ|)| ≤ 6/5`（`κ` の符号で `second_derivative_log_divergence_pos` に帰着）。 -/
 theorem second_derivative_log_divergence_abs {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
@@ -1020,7 +1018,7 @@ theorem second_derivative_log_divergence_abs {κ : ℝ} (h0 : κ ≠ 0) (h1 : |�
   rcases lt_or_gt_of_ne h0 with hneg | hpos
   · have hpos' : 0 < -κ := by linarith
     have habs : |κ| = -κ := (real_abs_of_nonneg_and_of_neg _).2.1 hneg
-    rw [habs, ← Gsecond_neg κ]
+    rw [habs, ← Gsecond_neg κ h0]
     exact second_derivative_log_divergence_pos hpos' (by rw [← habs]; exact h1)
   · have habs : |κ| = κ := (real_abs_of_nonneg_and_of_neg _).1 hpos.le
     rw [habs]
@@ -1067,7 +1065,7 @@ theorem Gsecond_diverges_to_infinity :
   let a : ℝ := 2 * Real.pi * (M + 6 / 5)
   let η : ℝ := min (1 / 2) (Real.exp (-a))
   have hpi : 0 < Real.pi := pi_is_positive
-  have h2pi : 0 < 2 * Real.pi := by positivity
+  have h2pi : 0 < 2 * Real.pi := mul_pos real_zero_less_than_two hpi
   have hη : 0 < η := lt_min (by norm_num) (real_exp_positive (-a))
   refine ⟨η, hη, ?_⟩
   intro κ hκ hκη
@@ -1095,8 +1093,10 @@ theorem Gsecond_diverges_to_infinity :
     linarith [(abs_le.1 h).1]
   have hscale : (1 / (2 * Real.pi)) * a = M + 6 / 5 := by
     dsimp [a]
-    field_simp
-  have hcoef : 0 ≤ (1 / (2 * Real.pi) : ℝ) := by positivity
+    field_simp [ne_of_gt h2pi]
+  have hcoef : 0 ≤ (1 / (2 * Real.pi) : ℝ) := by
+    rw [one_div]
+    exact (real_inverse_of_positive_is_positive _ h2pi).le
   have hlogscaled := mul_le_mul_of_nonneg_left hlog hcoef
   linarith
 

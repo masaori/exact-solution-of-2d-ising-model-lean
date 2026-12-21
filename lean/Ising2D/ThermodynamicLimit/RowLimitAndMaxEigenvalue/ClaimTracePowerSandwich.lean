@@ -45,6 +45,7 @@
   `def_rayleigh_sup` の上限と同じものである）。
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerSandwichUnitVectorBound
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
 
 set_option linter.unusedSectionVars false
@@ -145,15 +146,17 @@ theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup hd (realMatri
   have hcn1 : 0 < c ^ (n - 1) := pow_pred_pos_of_pos hc hn                  -- `c^{n-1} > 0`
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have hncn : 0 < (n : ℝ) * c ^ (n - 1) := mul_pos hn0 hcn1                 -- `n c^{n-1} > 0`
+  have hinvpos : 0 < ((n : ℝ) * c ^ (n - 1))⁻¹ :=
+    real_inverse_of_positive_is_positive _ hncn
   set δ : ℝ := (c ^ n - T) * ((n : ℝ) * c ^ (n - 1))⁻¹ with hδ
   set r : ℝ := c - δ with hr
-  have hδpos : 0 < δ := mul_pos (sub_pos.mpr hgt) (inv_pos.mpr hncn)        -- `δ ∈ ℝ_{>0}`
+  have hδpos : 0 < δ := mul_pos (sub_pos.mpr hgt) hinvpos        -- `δ ∈ ℝ_{>0}`
   have hrc : r < c := by rw [hr]; linarith                                  -- `r < c`
   have hδc : δ < c :=
     calc δ
         = (c ^ n - T) * ((n : ℝ) * c ^ (n - 1))⁻¹ := hδ                     -- `δ` の定義
       _ < c ^ n * ((n : ℝ) * c ^ (n - 1))⁻¹ :=
-          mul_lt_mul_of_pos_right (by linarith) (inv_pos.mpr hncn)          -- `T > 0` と、正の `(n c^{n-1})^{-1}` を掛けても順序を保つ
+          mul_lt_mul_of_pos_right (by linarith) hinvpos          -- `T > 0` と、正の `(n c^{n-1})^{-1}` を掛けても順序を保つ
       _ = c ^ (n - 1) * c * ((n : ℝ) * c ^ (n - 1))⁻¹ := by
           rw [← (real_pow_zero_and_succ _).2, Nat.sub_add_cancel hn]                            -- `def_power_of_real_number` で `c^{(n−1)+1} = c^{n−1}c` と `ℤ` で `n = (n−1)+1`
       _ = c ^ (n - 1) * c * ((n : ℝ)⁻¹ * (c ^ (n - 1))⁻¹) := by

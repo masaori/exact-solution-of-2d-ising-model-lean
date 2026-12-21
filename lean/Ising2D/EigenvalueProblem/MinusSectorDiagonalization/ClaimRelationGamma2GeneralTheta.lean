@@ -8,6 +8,58 @@ namespace Ising2D
 
 open Real
 
+private theorem complex_zero_mul_from_field (z : ℂ) : (0 : ℂ) * z = 0 := by
+  have h : (0 : ℂ) * z + 0 * z = 0 * z + 0 := by
+    calc
+      (0 : ℂ) * z + 0 * z = (0 + 0) * z :=
+        (complex_numbers_form_a_field_add_mul 0 0 z).symm
+      _ = 0 * z := by rw [complex_numbers_form_a_field_add_zero]
+      _ = 0 * z + 0 := (complex_numbers_form_a_field_add_zero _).symm
+  exact add_left_cancel h
+
+private theorem complex_neg_mul_from_field (x y : ℂ) : (-x) * y = -(x * y) := by
+  have h₁ : x * y + (-x) * y = 0 := by
+    calc
+      x * y + (-x) * y = (x + -x) * y :=
+        (complex_numbers_form_a_field_add_mul x (-x) y).symm
+      _ = 0 * y := by rw [complex_numbers_form_a_field_add_neg]
+      _ = 0 := complex_zero_mul_from_field y
+  have h₂ : x * y + -(x * y) = 0 := complex_numbers_form_a_field_add_neg (x * y)
+  exact add_left_cancel (h₁.trans h₂.symm)
+
+private theorem complex_double_neg_from_field (z : ℂ) : -(-z) = z := by
+  have h₁ : -z + -(-z) = 0 := complex_numbers_form_a_field_add_neg (-z)
+  have h₂ : -z + z = 0 := by
+    rw [complex_numbers_form_a_field_add_comm]
+    exact complex_numbers_form_a_field_add_neg z
+  exact add_left_cancel (h₁.trans h₂.symm)
+
+private theorem real_zero_mul_from_field (a : ℝ) : (0 : ℝ) * a = 0 := by
+  have h : (0 : ℝ) * a + 0 * a = 0 * a + 0 := by
+    calc
+      (0 : ℝ) * a + 0 * a = (0 + 0) * a := (add_mul 0 0 a).symm
+      _ = 0 * a := by rw [add_zero]
+      _ = 0 * a + 0 := (add_zero _).symm
+  exact add_left_cancel h
+
+private theorem real_minus_one_mul_from_field (a : ℝ) : (-1) * a = -a := by
+  calc
+    (-1) * a = (-1) * a + 0 := (add_zero _).symm
+    _ = (-1) * a + (a + -a) := by rw [add_neg_cancel]
+    _ = ((-1) * a + a) + -a := (add_assoc _ _ _).symm
+    _ = ((-1) * a + 1 * a) + -a := by rw [one_mul]
+    _ = ((-1) + 1) * a + -a := by rw [add_mul]
+    _ = (1 + -1) * a + -a := by rw [add_comm (-1 : ℝ) 1]
+    _ = 0 * a + -a := by rw [add_neg_cancel]
+    _ = 0 + -a := by rw [real_zero_mul_from_field]
+    _ = -a + 0 := add_comm _ _
+    _ = -a := add_zero _
+
+private theorem real_double_neg_from_field (a : ℝ) : -(-a) = a := by
+  have h₁ : -a + -(-a) = 0 := add_neg_cancel (-a)
+  have h₂ : -a + a = 0 := by rw [add_comm]; exact add_neg_cancel a
+  exact add_left_cancel (h₁.trans h₂.symm)
+
 private theorem gamma2_neg_minus_general_theta (P : IsingParam) (θ : ℝ) :
     gamma2 P.const (-θ) = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
       ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) -
@@ -27,10 +79,12 @@ private theorem gamma2_neg_minus_general_theta (P : IsingParam) (θ : ℝ) :
         rw [Real.sin_neg, Complex.ofReal_neg] -- 4 行目: `real_cos_sin_and_pi_used_without_proof` の正弦の奇性
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [mul_neg]                              -- 5 行目: ℂ で `x(-y) = -(xy)`（`x → i`, `y → sin θ`）
+        rw [← Complex.ofReal_neg, I_mul_real_neg_eq_neg_I_mul] -- 5 行目: `i_times_negated_real_is_negation_of_i_times`
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [sub_neg_eq_add]                       -- 6 行目: ℂ で `a - (-b) = a + b`（`a → c_1cos θ`, `b → i sin θ`）
+        congr 1
+        change (_ + -(-(Complex.I * (Real.sin θ : ℂ)))) - _ = (_ + Complex.I * (Real.sin θ : ℂ)) - _
+        rw [complex_double_neg_from_field]       -- 6 行目: ℂ の体の演算律
 
 
 private theorem conj_I_eq_neg_I_minus_general_theta : star Complex.I = -Complex.I :=
@@ -76,7 +130,7 @@ private theorem conj_exp_I_mul_real_minus_general_theta (θ : ℝ) :
     _ = ((Real.cos θ : ℝ) : ℂ) + (-Complex.I) * ((Real.sin θ : ℝ) : ℂ) := by
         rw [conj_I_eq_neg_I_minus_general_theta]                      -- 5 行目: 上の `\bar i = -i`
     _ = ((Real.cos θ : ℝ) : ℂ) + -(Complex.I * ((Real.sin θ : ℝ) : ℂ)) := by
-        rw [neg_mul]                              -- 6 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → sin θ`）
+        rw [complex_neg_mul_from_field]          -- 6 行目: ℂ の体の演算律
     _ = ((Real.cos θ : ℝ) : ℂ) - Complex.I * ((Real.sin θ : ℝ) : ℂ) := by
         rw [← sub_eq_add_neg]                     -- 7 行目: `def_complex_difference` を右辺から左辺へ
     _ = Complex.exp (-(Complex.I * (θ : ℂ))) :=
@@ -142,21 +196,23 @@ private theorem conj_gamma2_minus_general_theta (P : IsingParam) (θ : ℝ) :
         rw [conj_I_eq_neg_I_minus_general_theta]                      -- 12 行目: 上の `\bar i = -i`
     _ = (-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [neg_mul Complex.I (Real.sin θ : ℂ)]   -- 13 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → sin θ`）
+        rw [complex_neg_mul_from_field Complex.I (Real.sin θ : ℂ)]   -- 13 行目: ℂ の体の演算律
     _ = (-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [sub_neg_eq_add]                       -- 14 行目: ℂ で `a - (-b) = a + b`（`a → c_1cos θ`, `b → i sin θ`）
+        congr 1
+        change (_ + -(-(Complex.I * (Real.sin θ : ℂ)))) - _ = (_ + Complex.I * (Real.sin θ : ℂ)) - _
+        rw [complex_double_neg_from_field]       -- 14 行目: ℂ の体の演算律
     _ = (-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [neg_mul Complex.I (Complex.exp (-(Complex.I * (θ : ℂ))))]
+        rw [complex_neg_mul_from_field Complex.I (Complex.exp (-(Complex.I * (θ : ℂ))))]
                                                   -- 15 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → exp(-iθ)`）
     _ = (-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ))) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [neg_mul (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (P.const.s2star : ℂ)]
+        rw [complex_neg_mul_from_field (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (P.const.s2star : ℂ)]
                                                   -- 16 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ)`, `y → s_2^*`）
     _ = -(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ))) := by
-        rw [neg_mul]                              -- 17 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ) s_2^*`）
+        rw [complex_neg_mul_from_field]          -- 17 行目: ℂ の体の演算律
     _ = -gamma2 P.const (-θ) := by
         rw [gamma2_neg_minus_general_theta P θ]                           -- 18 行目: 上の `γ_2(-θ)` の表示（「第三に」）
 
@@ -168,7 +224,7 @@ theorem relation_of_gamma_2_general_theta (P : IsingParam) (θ : ℝ) :
       ((-(absGamma2 P.const θ ^ 2) : ℝ) : ℂ) := by
   have hfirst : gamma2 P.const (-θ) = -star (gamma2 P.const θ) := by
     calc
-      gamma2 P.const (-θ) = -(-gamma2 P.const (-θ)) := (neg_neg _).symm
+      gamma2 P.const (-θ) = -(-gamma2 P.const (-θ)) := (complex_double_neg_from_field _).symm
       _ = -star (gamma2 P.const θ) := by
         rw [conj_gamma2_minus_general_theta P θ]
   constructor
@@ -192,14 +248,7 @@ theorem relation_of_gamma_2_general_theta (P : IsingParam) (θ : ℝ) :
             rfl
       _ = (((-1) * absGamma2 P.const θ ^ 2 : ℝ) : ℂ) :=
             real_inclusion_mul (-1) (absGamma2 P.const θ ^ 2)
-      _ = ((-(absGamma2 P.const θ ^ 2) : ℝ) : ℂ) := by rw [neg_one_mul]
-
-private theorem complex_neg_neg_minus_general_theta (z : ℂ) : -(-z) = z := by
-  have h₁ : -z + -(-z) = 0 := complex_numbers_form_a_field_add_neg (-z)
-  have h₂ : -z + z = 0 := by
-    rw [complex_numbers_form_a_field_add_comm]
-    exact complex_numbers_form_a_field_add_neg z
-  exact add_left_cancel (h₁.trans h₂.symm)
+      _ = ((-(absGamma2 P.const θ ^ 2) : ℝ) : ℂ) := by rw [real_minus_one_mul_from_field]
 
 /-- 本文 `relation_of_gamma_2_nonzero_general_theta` の絶対値の正値性と非零性。 -/
 theorem relation_of_gamma_2_nonzero_general_theta (P : IsingParam) (θ : ℝ)
@@ -223,7 +272,7 @@ theorem relation_of_gamma_2_nonzero_general_theta (P : IsingParam) (θ : ℝ)
       apply Complex.ext <;> rfl
     calc gamma2 P.const θ
         = (⟨x, y⟩ : ℂ) := hxy
-      _ = (⟨x, -(-y)⟩ : ℂ) := by rw [neg_neg]
+      _ = (⟨x, -(-y)⟩ : ℂ) := by rw [real_double_neg_from_field]
       _ = star (⟨x, -y⟩ : ℂ) := by rw [complex_star_mk]
       _ = star (star (⟨x, y⟩ : ℂ)) := by rw [complex_star_mk]; simp
       _ = star (star (gamma2 P.const θ)) := by rw [hxy]
@@ -232,7 +281,7 @@ theorem relation_of_gamma_2_nonzero_general_theta (P : IsingParam) (θ : ℝ)
             calc
               -gamma2 P.const (-θ) = -(-star (gamma2 P.const θ)) :=
                 congrArg Neg.neg (relation_of_gamma_2_general_theta P θ).1
-              _ = star (gamma2 P.const θ) := complex_neg_neg_minus_general_theta _
+              _ = star (gamma2 P.const θ) := complex_double_neg_from_field _
           rw [hstar]
       _ = star (-(0 : ℂ)) := by rw [hzero]
       _ = star (((-1 : ℝ) : ℂ) * (0 : ℂ)) := by
