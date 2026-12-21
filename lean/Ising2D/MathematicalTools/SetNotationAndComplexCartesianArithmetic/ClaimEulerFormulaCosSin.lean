@@ -13,7 +13,7 @@
 主の宣言 `euler_formula_cos_sin` は人手の二つの等式を束ね、人手の証明（第 1・第 2 の等式の 8 行・9 行）を `calc` で 1 行ずつ写す。
 使う側は二つの等式を取り出した `euler_cos_real_inclusion`・`euler_sin_real_inclusion` を引く。
 - 人手の `cos`・`sin` は Lean の `Real.cos`・`Real.sin` である。本文が証明せずに持ち込む Euler の公式は
-  `Complex.exp_mul_I`・`Complex.ofReal_cos`・`Complex.ofReal_sin`（局所の補題 `heuler`）で受ける。
+  `imported_real_euler` で受ける。
 - 人手 `exp_of_negative_i_real_as_cos_minus_i_sin` は具体版 `exp_neg_I_mul_real_eq_cos_sub_I_mul_sin` を、
   `sum_plus_difference_is_twice_first_in_cc`・`sum_minus_difference_is_twice_second_in_cc` は `complex_sum_add_difference`・`complex_sum_sub_difference` を、
   `multiplicative_group_of_cc` の逆元は `multiplicative_group_of_cc_chain_inv_eq` と `multiplicative_group_of_cc_chain_inverse` に `2_ℂ ∈ ℂ^×`（`complex_two_ne_zero_by_re`）・`2_ℂ i ∈ ℂ^×`（`complex_two_mul_I_ne_zero`）を渡して、
@@ -36,6 +36,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 namespace Ising2D
@@ -51,7 +52,7 @@ theorem euler_formula_cos_sin (θ : ℝ) :
   have heuler : ∀ φ : ℝ, Complex.exp (Complex.I * (φ : ℂ))
       = ((Real.cos φ : ℝ) : ℂ) + Complex.I * ((Real.sin φ : ℝ) : ℂ) := by
     intro φ
-    rw [mul_comm Complex.I, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, mul_comm _ Complex.I]
+    exact imported_real_euler φ
   set c : ℂ := ((Real.cos θ : ℝ) : ℂ) with hc
   set s : ℂ := ((Real.sin θ : ℝ) : ℂ) with hs
   -- `exp_of_negative_i_real_as_cos_minus_i_sin`
