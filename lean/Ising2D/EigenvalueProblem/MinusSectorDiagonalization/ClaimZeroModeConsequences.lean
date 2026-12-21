@@ -12,6 +12,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
 
 namespace Ising2D
 
@@ -26,7 +27,8 @@ theorem gamma1R_integer_zero_mode (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
           Real.cos (2 * Real.pi) := rfl
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star *
           Real.cos (0 + 2 * Real.pi * ((1 : ℤ) : ℝ)) := by
-            rw [inclusion_zz_to_rr_of_one_intCast, mul_one, zero_add]
+            rw [inclusion_zz_to_rr_of_one_intCast, mul_one,
+              (real_field_axioms.2.2.1 (2 * Real.pi)).2]
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star *
           Real.cos 0 := by rw [real_cos_add_two_pi_mul_int]
     _ = gamma1R P.const 0 := rfl
@@ -118,7 +120,7 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
         g ^ 2 = 1 + r ^ 2 := hdet
         _ = 1 + (0 : ℝ) ^ 2 := by rw [hr0]
         _ = 1 + (0 : ℝ) := by rw [hzero_sq]
-        _ = 1 := by rw [add_zero]
+        _ = 1 := (real_field_axioms.2.2.1 (1 : ℝ)).1
     have hg_lower : 1 ≤ g := one_le_gamma1R P θ
     have hone_pos : (0 : ℝ) < 1 := by norm_num
     have hg_pos : 0 < g := lt_of_lt_of_le hone_pos hg_lower
@@ -176,7 +178,7 @@ theorem AMat_integer_zero_mode_eq_identity_of_energy_zero
         _ = 1 + (0 : ℝ) ^ 2 := by rw [real_sinh_zero]
         _ = 1 + (0 : ℝ) := by
           rw [pow_two, real_zero_times_is_zero]
-        _ = 1 := by rw [add_zero]
+        _ = 1 := (real_field_axioms.2.2.1 (1 : ℝ)).1
     have hpositive : 0 < Real.cosh 0 := (cosh_sinh_basic_properties_1 0).2.2.1
     exact (positive_real_sq_eq_iff_eq_zero_mode (Real.cosh 0) 1 hpositive (by norm_num)).mp
       (by simpa only [one_pow] using hsquare)

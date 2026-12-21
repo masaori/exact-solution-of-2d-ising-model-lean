@@ -118,6 +118,7 @@
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimPartitionFunctionViaTransferMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV2InZY
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimIHPauliForm
@@ -705,7 +706,15 @@ theorem W_real_is_positive_semidefinite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (u 
         _ = ∑ _k : Conf M, ∑ _l : Conf M, (0 : ℝ) :=
             Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
               Ising2D.real_zero_times_is_zero 0                               -- 4 行目: `real_zero_times_is_zero`（`x → 0`）を各項へ
-        _ = 0 := by simp only [Finset.sum_const_zero]                         -- 5 行目: `def_finite_sum_of_real_numbers` の和と `0 + 0 = 0`（具体版が無いので mathlib）
+        _ = 0 := by
+          suffices h : ∀ s : Finset (Conf M), (∑ _l ∈ s, (0 : ℝ)) = 0 by
+            simp only [h Finset.univ]
+          intro s
+          induction s using Finset.induction_on with
+          | empty => simp only [Finset.sum_empty]
+          | @insert a s ha ih =>
+              rw [Finset.sum_insert ha, ih, (real_field_axioms.2.2.1 (0 : ℝ)).2]
+                                      -- 5 行目: `def_finite_sum_of_real_numbers` の和を左から足し、`0 + 0 = 0`
     exact h0.ge
   · exact (physicalSymTransferR_posDef K1 hK2 u hu).le                         -- `u ≠ 0`: `W_real_is_positive_definite`（`x → u`）
 

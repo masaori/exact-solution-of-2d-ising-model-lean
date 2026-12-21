@@ -56,6 +56,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
@@ -132,7 +133,15 @@ theorem diagonal_entry_via_standard_basis (p : ℕ) (k : Conf M) :
     calc ∑ j, e i * P i j * e j
         = ∑ _j : Conf M, (0 : ℝ) :=
           Finset.sum_congr rfl fun j _ => hterm i hik j                    -- 上の `i ≠ k` の項が `0` を各項へ
-      _ = 0 := by simp only [Finset.sum_const_zero]                        -- `def_finite_sum_of_real_numbers` の和と `0 + 0 = 0`（具体版が無いので mathlib）
+      _ = 0 := by
+        suffices h : ∀ s : Finset (Conf M), (∑ _j ∈ s, (0 : ℝ)) = 0 by
+          exact h Finset.univ
+        intro s
+        induction s using Finset.induction_on with
+        | empty => simp only [Finset.sum_empty]
+        | @insert a s ha ih =>
+            rw [Finset.sum_insert ha, ih, (real_field_axioms.2.2.1 (0 : ℝ)).2]
+                                      -- `def_finite_sum_of_real_numbers` の和を左から足し、`0 + 0 = 0`
   -- 準備: `j ≠ k` の項（2 行）
   have hcol : ∀ j, j ≠ k → P k j * e j = 0 := fun j hjk =>
     calc P k j * e j
