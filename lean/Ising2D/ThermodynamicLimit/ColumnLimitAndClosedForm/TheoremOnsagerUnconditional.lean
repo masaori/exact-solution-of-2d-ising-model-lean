@@ -691,7 +691,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
         = ∑ j, v j ^ 2 := vecNormSq_eq_sum v
       _ = ∑ j, |v j| ^ 2 :=
           Finset.sum_congr rfl fun j _ => by
-            simpa [abs_basic_properties_ofReal] using (abs_basic_properties_sq (v j) 0).symm
+            exact (square_of_real_absolute_value (v j)).symm
       _ ≥ |v k| ^ 2 :=
           finite_sum_of_nonnegative_reals_ge_term_fintype (fun j => |v j| ^ 2)
             (fun j => sq_nonneg _) k
