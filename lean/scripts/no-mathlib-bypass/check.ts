@@ -8,7 +8,7 @@ if (!pairsPath || !noEquivalentPath || !declarationsPath || !usesPath || !conten
 }
 
 const pairs = new Set<string>();
-const guardPattern = /^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam))*$/;
+const guardPattern = /^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|FinTwoIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|FinTwoIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam))*$/;
 function validGuard(guard: string): boolean {
   if (guard === "-") return true;
   if (!guardPattern.test(guard)) return false;
@@ -150,7 +150,7 @@ for (const line of readFileSync(usesPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
   if (cols.length !== 4 || cols[0] !== "USES" || !decls.has(cols[1]) ||
-      !(cols[3] === "-" || /^(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam|Other|PARAM|MATRIX_PARAM)(,(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam|Other|PARAM|MATRIX_PARAM))*$/.test(cols[3]) || unresolvedTags.has(cols[3]))) {
+      !(cols[3] === "-" || /^(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|FinTwoIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam|Other|PARAM|MATRIX_PARAM)(,(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|FinTwoIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam|Other|PARAM|MATRIX_PARAM))*$/.test(cols[3]) || unresolvedTags.has(cols[3]))) {
     throw new Error(`mathlib の使用の書き出しが不正: ${line}`);
   }
   const guards = labelsByLemma.get(cols[2]);

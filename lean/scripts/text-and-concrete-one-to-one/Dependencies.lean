@@ -326,9 +326,14 @@ def bypassSourceTypeShape (e : Expr) (sourceType : Option Nat) : String := Id.ru
   return "UNRESOLVED_TYPE"
 
 /-- 補題の最大の適用から型引数を読む。部分適用を重ねて記録しない。 -/
-partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
+partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) (twoSensitive : Bool := false) : CoreM String := do
   if e.isBVar || e.isFVar || e.isMVar then return "UNRESOLVED_TYPE"
-  if e.isAppOf ``Fin then return "FinIndex"
+  if e.isAppOf ``Fin then
+    if !twoSensitive then return "FinIndex"
+    let dimension := e.getAppArgs[0]!
+    if dimension == mkNatLit 2 then return "FinTwoIndex"
+    if dimension.isNatLit then return "OtherIndex"
+    return "UNRESOLVED_TYPE"
   match e with
   | .forallE _ domain body _ =>
     if body.hasLooseBVar 0 then return "UNRESOLVED"
@@ -338,10 +343,10 @@ partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
   | _ => pure ()
   if fuel == 0 then return "UNRESOLVED"
   let reduced := e.headBeta
-  if reduced != e then return ← matrixSumIndexTag reduced (fuel - 1)
+  if reduced != e then return ← matrixSumIndexTag reduced (fuel - 1) twoSensitive
   if e.getAppFn.isConst then
     if let some unfolded ← Lean.Meta.delta? e (fun n => n == e.getAppFn.constName!) then
-      return ← matrixSumIndexTag unfolded (fuel - 1)
+      return ← matrixSumIndexTag unfolded (fuel - 1) twoSensitive
     return "OtherIndex"
   return "UNRESOLVED_TYPE"
 
@@ -349,6 +354,10 @@ partial def matrixSumIndexTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
   let fin := mkApp (mkConst ``Fin) (mkNatLit 3)
   let binaryWord ← mkArrow fin (mkApp (mkConst ``Fin) (mkNatLit 2))
   unless (← matrixSumIndexTag fin) == "FinIndex" &&
+      (← matrixSumIndexTag (mkApp (mkConst ``Fin) (mkNatLit 2)) 12 true) == "FinTwoIndex" &&
+      (← matrixSumIndexTag fin 12 true) == "OtherIndex" &&
+      (← matrixSumIndexTag (mkApp (mkConst ``Fin) (.bvar 0)) 12 true) == "UNRESOLVED_TYPE" &&
+      (← matrixSumIndexTag binaryWord 12 true) == "BinaryWordIndex" &&
       (← matrixSumIndexTag binaryWord) == "BinaryWordIndex" &&
       (← matrixSumIndexTag (mkApp (mkConst ``Ising2D.Conf) (mkNatLit 3))) == "BinaryWordIndex" &&
       (← matrixSumIndexTag (mkConst ``Nat)) == "OtherIndex" &&
@@ -393,6 +402,8 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat))
                     if let .bvar i := args[index]! then
                       pure (if finiteTypes.contains i then "FiniteTypeParam" else "UNRESOLVED_TYPE")
                     else matrixSumIndexTag args[index]!
+                  else if (name == ``Matrix.conjTranspose_one || name == ``Matrix.transpose_one) && index == 0 then
+                    matrixSumIndexTag args[index]! 12 true
                   else bypassTypeTag args[index]!
                 let classified := if classified == "UNRESOLVED" then
                     bypassSourceTypeShape args[index]! sourceType else classified
@@ -494,6 +505,19 @@ def sourceTypeArgument (declarationType : Expr) (arguments : Array Expr) : Optio
     let actual ← typedExternalUses guards ((mkApp generic index).headBeta)
     unless actual.contains (``Matrix.sum_apply, expected) do
       throwError "呼出側で確定した添字型 {expected} を見失った"
+
+#eval show CoreM Unit from do
+  for lemma in [``Matrix.conjTranspose_one, ``Matrix.transpose_one] do
+    let guards : Std.HashMap Name (Option (Array Nat)) :=
+      ({} : Std.HashMap Name (Option (Array Nat))).insert lemma (some #[0, 1])
+    for (index, expected) in #[(mkApp (mkConst ``Fin) (mkNatLit 2), "FinTwoIndex,Complex"),
+        (mkApp (mkConst ``Fin) (mkNatLit 3), "OtherIndex,Complex"),
+        (mkApp (mkConst ``Ising2D.Conf) (mkNatLit 3), "BinaryWordIndex,Complex"),
+        (mkApp (mkConst ``Fin) (.bvar 0), "UNRESOLVED_TYPE")] do
+      let application := mkAppN (mkConst lemma) #[index, mkConst ``Complex]
+      let found ← typedExternalUses guards application
+      unless found.contains (lemma, expected) do
+        throwError "恒等行列の転置補題 {lemma} の添字型 {expected} を見失った"
 
 #eval show CoreM Unit from do
   let guards : Std.HashMap Name (Option (Array Nat)) :=

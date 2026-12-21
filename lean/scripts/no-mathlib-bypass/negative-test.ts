@@ -52,6 +52,24 @@ expectedLines?: { bypass?: number; unresolved?: number }): void {
 
 try {
   const declaration = "DECL\tIsing2D.example\tIsing2D.Test\ttheorem\t1\t\n";
+  for (const [label, lemma] of [
+    ["conjugate_transpose_of_identity_matrix_of_order_two", "Matrix.conjTranspose_one"],
+    ["transpose_of_identity_matrix_of_order_two", "Matrix.transpose_one"],
+  ] as const) {
+    const pairs = `${label}\t${lemma}\t0:FinTwoIndex,1:Complex\n`;
+    for (const [index, expectedExit, expectedText] of [
+      ["FinTwoIndex", 1, `BYPASS\\t${label}\\t${lemma.replaceAll(".", "\\.")}`],
+      ["BinaryWordIndex", 0, "査定済み"],
+      ["OtherIndex", 0, "査定済み"],
+      ["UNRESOLVED_TYPE", 1, `UNRESOLVED.*${lemma.replaceAll(".", "\\.")}`],
+    ] as const) {
+      runCase(`${lemma}-${index}`, {
+        labels: [label], pairs, declarations: declaration,
+        external: `USES\tIsing2D.example\t${lemma}\t${index === "UNRESOLVED_TYPE" ? index : `${index},Complex`}\n`,
+      }, expectedExit, expectedText,
+      { bypass: index === "FinTwoIndex" ? 1 : 0, unresolved: index === "UNRESOLVED_TYPE" ? 1 : 0 });
+    }
+  }
   const genericProjectionDeclarations = declaration +
     "DECL\tIsing2D.genericHelper\tIsing2D.Test\ttheorem\t0\t\n" +
     "USES\tIsing2D.example\tIsing2D.genericHelper\n";

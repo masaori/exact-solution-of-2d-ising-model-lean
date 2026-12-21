@@ -21,7 +21,7 @@ const seen = new Set<string>();
 const assessed = new Set<string>();
 function validGuard(guard: string): boolean {
   if (guard === "-") return true;
-  if (!/^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam))*$/.test(guard)) return false;
+  if (!/^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|FinTwoIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex|FinIndex|FinTwoIndex|BinaryWordIndex|OtherIndex|FiniteTypeParam))*$/.test(guard)) return false;
   const positions = guard.split(",").map((part) => Number(part.split(":")[0]));
   return positions.every((position, index) => index === 0 || positions[index - 1] < position);
 }

@@ -98,7 +98,7 @@ finite_product_of_identity_matrices	List.prod_eq_one	0:MatrixComplex
 cosh_addition_formula	Real.cosh_add	-
 cosh_addition_formula	Real.cosh_sub	-
 log_one_plus_at_most_argument	Real.log_le_sub_one_of_pos	-
-conjugate_transpose_of_identity_matrix_of_order_two	Matrix.conjTranspose_one	1:Complex
+conjugate_transpose_of_identity_matrix_of_order_two	Matrix.conjTranspose_one	0:FinTwoIndex,1:Complex
 exp_of_hermitian_is_hermitian	Matrix.IsHermitian.exp	1:Complex
 exp_of_symmetric_is_symmetric	Matrix.IsSymm.exp	1:Complex
 exp_of_negative_is_left_inverse	Matrix.exp_neg	1:Complex
@@ -137,7 +137,7 @@ scalar_multiple_by_one	one_smul	1:MatrixComplex
 real_zero_less_than_two	zero_lt_two	0:Real
 real_negation_of_sum_is_sum_of_negations	neg_add	0:Real
 real_sum_of_two_equal_terms_is_twice	two_mul	0:Real
-transpose_of_identity_matrix_of_order_two	Matrix.transpose_one	1:Complex
+transpose_of_identity_matrix_of_order_two	Matrix.transpose_one	0:FinTwoIndex,1:Complex
 sinh_addition_formula	Real.sinh_add	-
 sinh_addition_formula	Real.sinh_sub	-
 real_log_of_product	Real.log_mul	-
