@@ -329,12 +329,46 @@ export default defineBlocks([
   },
 
   {
+    id: "eigenvalues_of_V_claim_image_and_kernel_are_subspaces",
+    kind: "claim",
+    title: { text: "The image and kernel of a matrix are subspaces" },
+    labels: ["image_and_kernel_are_subspaces"],
+    lean: ["Ising2D.image_of_matrix_is_subspace", "Ising2D.kernel_of_matrix_is_subspace"],
+    statement: [paragraph([
+      "Let ", math(String.raw`n\in\mathbb Z_{\geq1}`), " and ", math(String.raw`Q\in\mathrm{Mat}(n,\mathbb C)`),
+      ". The image ", math(String.raw`\mathrm{im}\,Q`), " of ", ref("def_matrix_image"),
+      " and ", math(String.raw`\{x\in\mathbb C^n\mid Qx=0\}`),
+      " are subspaces of ", math(String.raw`\mathbb C^n`), " in the sense of ", ref("def_subspace"), ".",
+    ])],
+    proof: [
+      paragraph(["The zero vector lies in the image by taking ", math(String.raw`x=0`), " and using ", math(String.raw`Q0=0`), " (", ref("zero_matrix_is_right_zero_of_mat_mult"), "). For any ", math(String.raw`a\in\mathbb C`), " and ", math(String.raw`u=Qx`), ", ", math(String.raw`v=Qy`), ","]),
+      displayMath(String.raw`\begin{aligned}
+u+v&=Qx+Qy&& (\because\ u=Qx,\ v=Qy)\\
+&=Q(x+y)&& (\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor})\\
+a u&=a(Qx)&& (\because\ u=Qx)\\
+&=Q(ax)&& (\because\ \blkref{scalar_multiple_factors_out_of_right_factor})
+\end{aligned}`),
+      paragraph(["so the image is closed under sums and scalar multiples. The kernel contains zero by ", ref("zero_matrix_is_right_zero_of_mat_mult"), ". If ", math(String.raw`Qx=Qy=0`), " then"]),
+      displayMath(String.raw`\begin{aligned}
+Q(x+y)&=Qx+Qy&& (\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor})\\
+&=0+0&& (\because\ Qx=Qy=0)\\
+&=0&& (\because\ \blkref{matrix_plus_zero_matrix})\\
+Q(ax)&=a(Qx)&& (\because\ \blkref{scalar_multiple_factors_out_of_right_factor})\\
+&=a0&& (\because\ Qx=0)\\
+&=0&& (\because\ \blkref{scalar_multiple_of_zero_matrix})
+\end{aligned}`),
+      paragraph(["so the kernel is closed under sums and scalar multiples as well. The three conditions of ", ref("def_subspace"), " follow."]),
+    ],
+    conversion: { status: "added", notes: ["像と核の基底を取る前に要る部分空間の三条件を示した。"] },
+  },
+
+  {
     id: "eigenvalues_of_V_003_claim_trace_of_idempotent",
     kind: "claim",
     origin: { path: SRC, ordinal: 5 },
     title: { text: "The trace of an idempotent matrix is the dimension of its image" },
     labels: ["trace_of_idempotent"],
-    lean: ["Ising2D.trace_of_idempotent", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
+    lean: ["Ising2D.trace_of_idempotent", "Ising2D.idempotentAdaptedBasis_length", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
     statement: [
       paragraph([
         "The trace is that of ", ref("def_trace"), ", the matrix product is that of ", ref("mat_mult"), ", the matrix power ",
@@ -364,7 +398,7 @@ export default defineBlocks([
         math(String.raw`\ker Q := \{x \in \mathbb{C}^n \mid Qx = 0\}`),
         ". The natural number ",
         math(String.raw`\dim_{\mathbb{C}} \mathrm{im}\,Q`),
-        " on the right-hand side is read as the element of ",
+        " on the right-hand side is the dimension from ", ref("def_dimension"), ", read as the element of ",
         math(String.raw`\mathbb{C}`),
         " obtained by adding that many copies of ",
         math(String.raw`1_{\mathbb{C}}`),
@@ -495,15 +529,22 @@ y
         math(String.raw`v_1,\dots,v_r`),
         " of ",
         math(String.raw`\mathrm{im}\,Q`),
-        " and a basis ",
-        math(String.raw`v_{r+1},\dots,v_n`),
+        " and put ", math(String.raw`s:=\dim_{\mathbb C}\ker Q`), ". Take a basis ",
+        math(String.raw`v_{r+1},\dots,v_{r+s}`),
         " of ",
         math(String.raw`\ker Q`),
-        " (by the direct sum decomposition of Step 1, ",
-        math(String.raw`v_1,\dots,v_n`),
+        " (the image and kernel are subspaces by ", ref("image_and_kernel_are_subspaces"), ", and bases exist by ", ref("def_dimension"), "; basis in the sense of ", ref("def_basis"), "; by the direct sum decomposition of Step 1, ",
+        math(String.raw`v_1,\dots,v_{r+s}`),
         " is a basis of ",
         math(String.raw`\mathbb{C}^n`),
-        "). For ",
+        " (", ref("bases_of_direct_sum_form_basis"), ")). The matrix units of ",
+        math(String.raw`\mathbb C^n=\mathrm{Mat}(n,1,\mathbb C)`), " give a basis of ",
+        math(String.raw`n`), " vectors by ", ref("matrix_units_form_basis"), ". By ",
+        ref("bases_of_subspace_have_same_number_of_elements"), " the basis lengths agree, so ",
+        math(String.raw`r+s=n`), ". We henceforth write ", math(String.raw`v_1,\dots,v_n`),
+        ". We identify the basis index with the component index by this equality and read ",
+        math(String.raw`P,P',D`), " as ", math(String.raw`n\times n`),
+        " matrices below. Relabeling the indices does not change any component. For ",
         math(String.raw`j \in \{1,\dots,r\}`),
         ", we can take ",
         math(String.raw`x_j \in \mathbb{C}^n`),
@@ -597,7 +638,7 @@ Qv_j
         math(String.raw`P' \in \mathrm{Mat}(n,\mathbb{C})`),
         " satisfying ",
         math(String.raw`P'P = PP' = I`),
-        ".",
+        " (", ref("matrix_of_basis_columns_has_inverse"), ").",
       ]),
       displayMath(String.raw`\begin{aligned}
 \mathrm{tr}(Q)

@@ -16240,6 +16240,12 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         ref("power_of_two_in_integers_is_at_least_one"),
         " より 1 以上である。",
       ]),
+      paragraph([
+        ref("image_and_kernel_are_subspaces"),
+        " により ",
+        math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon`),
+        " は部分空間である。",
+      ]),
       displayMath(
         String.raw`\begin{aligned}
 \dim_{\mathbb{C}}\mathrm{im}\,\hat{Q}_\epsilon

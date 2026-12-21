@@ -117,7 +117,7 @@ private theorem mulVec_smul_from_matrix (a : ℂ) (A : TensorPow M) (q : Conf M 
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (1)** の冒頭: `hat_joint_eigenspace_decomposition` (4) の `dim_ℂ im Q̂_ε = 1` なので `im Q̂_ε = ℂq` なる `q ≠ 0` が取れ、
 `q ∈ im Q̂_ε` なので `q = Q̂_ε x` なる `x` が取れる。三つ目の成分が「`im Q̂_ε = ℂq`」の `⊆` である。
-`dim = 1` から `matDim_spec` で 1 元の基底を取り、線型独立性からその元が非零であること、張る性質から像の各元がそのスカラー倍であることを示す。 -/
+`dim = 1` から `subspace_has_basis` と `def_dimension` で 1 元の基底を取り、線型独立性からその元が非零であること、張る性質から像の各元がそのスカラー倍であることを示す。 -/
 theorem exists_Qproj_spanning_vector (T : Finset (HatIdx M)) :
     ∃ q : Conf M → ℂ, q ≠ 0 ∧ (∃ x : Conf M → ℂ, F.Qproj T *ᵥ x = q) ∧
       ∀ y : Conf M → ℂ, ∃ z : ℂ, F.Qproj T *ᵥ y = z • q := by
@@ -126,9 +126,9 @@ theorem exists_Qproj_spanning_vector (T : Finset (HatIdx M)) :
   have hU : IsSubspaceMat U := image_of_matrix_is_subspace (F.Qproj T)
   have hdim : matDim U hU = 1 := (F.hat_joint_eigenspace_decomposition.2.2.2 T).2
                                                         -- `hat_joint_eigenspace_decomposition` (4)
-  have hspec := matDim_spec U hU
-  rw [hdim] at hspec
-  obtain ⟨b, hb⟩ := hspec
+  obtain ⟨p, _, b, hb⟩ := subspace_has_basis U hU
+  have hp : p = 1 := (matDim_eq_of_isBasis hU hb).symm.trans hdim
+  subst p
   let q : Conf M → ℂ := fun i => b 0 i 0
   have hq0 : q ≠ 0 := by
     intro hq

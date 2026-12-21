@@ -153,7 +153,7 @@ theorem finrank_range_Qproj (T : Finset (Fin M)) :
 
 /-- **原文 (1) の冒頭**: `dim_ℂ im Q̌_ε = 1` なので `im Q̌_ε = ℂq` なる `q ≠ 0` が取れ、`q ∈ im Q̌_ε` なので `q = Q̌_ε x` なる
 `x` が取れる。三つ目の成分が「`im Q̌_ε = ℂq`」の `⊆`（`Q̌_ε y = zq` なる `z ∈ ℂ` が取れること）である。
-`dim = 1` から `matDim_spec` で 1 元の基底を取り、線型独立性からその元が非零であること、
+`dim = 1` から `subspace_has_basis` と `def_dimension` で 1 元の基底を取り、線型独立性からその元が非零であること、
 張る性質から像の各元がそのスカラー倍であることを示す。 -/
 theorem exists_Qproj_spanning_vector (T : Finset (Fin M)) :
     ∃ q : Conf M → ℂ, q ≠ 0 ∧ (∃ x : Conf M → ℂ, F.Qproj T *ᵥ x = q) ∧
@@ -162,9 +162,9 @@ theorem exists_Qproj_spanning_vector (T : Finset (Fin M)) :
     {y | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
   have hU : IsSubspaceMat U := image_of_matrix_is_subspace (F.Qproj T)
   have hdim : matDim U hU = 1 := F.finrank_range_Qproj T
-  have hspec := matDim_spec U hU
-  rw [hdim] at hspec
-  obtain ⟨b, hb⟩ := hspec
+  obtain ⟨p, _, b, hb⟩ := subspace_has_basis U hU
+  have hp : p = 1 := (matDim_eq_of_isBasis hU hb).symm.trans hdim
+  subst p
   let q : Conf M → ℂ := fun i => b 0 i 0
   have hq0 : q ≠ 0 := by
     intro hq

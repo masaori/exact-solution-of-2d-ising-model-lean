@@ -4014,6 +4014,13 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`\check{Q}_\epsilon`),
         " is idempotent by Step 1,",
       ]),
+      paragraph([
+        "By ",
+        ref("image_and_kernel_are_subspaces"),
+        ", ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " is a subspace.",
+      ]),
       displayMath(
         String.raw`\begin{aligned}
 \dim_{\mathbb{C}}\mathrm{im}\,\check{Q}_\epsilon

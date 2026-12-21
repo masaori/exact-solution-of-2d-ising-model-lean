@@ -1,5 +1,9 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-21: 部分空間の基底存在・次元・基底列行列の逆元を本文の前提と計算順へ揃え、熱力学極限の一次元射影像と負セクターの同時固有空間の利用側まで接続した。最大固有値の証明に使わなくなった二つの補助引用を台帳から除き、一対一の残りは114行。論文と Lean 全体・八つの検査、独立レビューを通過した。
+
+2026-12-21: 熱力学極限の最大固有値の証明で、射影像が一次元であることから非零の生成元を取る段に、像の部分空間性と基底の存在・非零性・張る性質を本文と英訳で明記した。負セクターの利用側の引用差が残るため、全体検査と反映は未了。
+
 2026-12-21: クロネッカー行列単位の本文定義を、列数一以上の前提を持つ具体版へ対応させた。基底定理の成分計算でその定義を使い、一対一台帳の未対応を一行削除した。
 
 2026-12-21: 正セクターの `ǧ` を本文と同じ有限実数和として具体化し、`V^(+)` の固有値の最大・最小比較をその有限和から証明した。最大比較は熱力学極限の最終定理で使う証明段まで接続し、不要になった旧補題を除いた。一対一台帳の一行を削除し、残りは122行。論文と Lean 全体・八つの検査、独立レビューを通過した。
@@ -13,6 +17,11 @@
 2026-12-21: 熱力学極限の半整数モードの転置共役で、有限和への共役転置を本文が引く線型性の具体補題から帰納して示した。二つの主張と四つの台帳は不変。
 
 2026-12-21: 負セクターの交換関係で、境界係数の複素数の単位元を本文が述べる具体補題へ接続した。定理の主張と四つの台帳は不変。
+2026-12-20: 負セクターの同時固有空間と射影の ε 固有値で、像の部分空間性と基底から非零生成元を得る根拠を本文へ明示し、具体版を直接の基底存在と次元の一意性へ揃えた。不要になった一対一台帳の一行を削除した。対象モジュールのビルドと本文・英訳・検算の単独検査、独立レビューは通過した。全体検査は未実施である。
+
+2026-12-20: 基底列行列の逆元で列ごとの積の具体補題を主証明から直接使い、対象モジュールのビルドを通した。英訳の数式とメタデータを日本語本文へ同期し、929 ブロックの対応検査を通した。全体の直前の一対一検査では、熱力学極限と負セクターに新しい引用差七行と不要になった台帳の一行が残った。
+
+2026-12-20: 直和基底と基底列行列の逆元の具体版で、本文が引く行列の演算則を各段から直接使った。正セクターの射影像は、本文に部分空間性の根拠を補い、具体版で基底存在と次元の定義を直接使った。対象モジュールのビルドと本文変更の判定、独立レビューは通過した。
 
 2026-12-20: 本文から参照用ノートへ移った三角関数の四主張の具体版を参照用へ移した。正弦の初等評価から旧経路の推移的依存が消えたため、一対一台帳の不要な十六行を削除した。正弦積分では本文が引く円周率の正値性の具体版を使った。
 
@@ -23,6 +32,7 @@
 2026-12-20: 正弦の初等評価と半角評価を、本文が前提とする原点近くの正弦評価から導いた。参照用へ移した補題を経由する証明段を除き、引用差を二行解消した。
 
 2026-12-20: 正弦積分の零角の場合を、本文が前提とする `sin 0 = 0` から示した。旧補題を経由して生じていた引用差を四行解消した。
+2026-12-20: 基底と冪等行列のトレースの本文に、線型結合の分割、直和基底、基底列の逆行列、像と核の部分空間性を証明として補った。直和基底の長さが行列の次元に等しいことを行列単位基底と基底長一意性から示し、トレースの具体版も正方行列の基底変換へ揃えた。対応する SageMath 検算と対象モジュールのビルドは通過した。全体の一対一検査では、別章に残る引用差との照合が必要である。
 
 2026-12-20: 正セクターの半整数角の対角化行列と固有値対角行列を、本文の M≥2 と半整数添字の前提で定義し、A(θ̃) の対角化証明へ接続した。本文の二定義と具体版の未対応を二行削除した。
 
@@ -1497,6 +1507,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 2026-12-21: 正セクターの復元公式では、係数の指数を実数の積の複素包含として読む根拠を本文と英語版に明記し、一対一の引用差一行を解消した。論文と Lean 全体、最終定理、一対一・繋がり・分離・一般論の検査を通過した。
 
 2026-12-21: 正弦の半角評価で、本文が有理数の比較として扱う `0 < 1/2` と分母 `2` の非零性を、具体版でも数値比較で示した。実数の正値性を示す三補題への余分な依存を除き、一対一の台帳を3行減らした。
+2026-12-21: 正セクターの同時固有空間の次元を述べる前に、射影の像が部分空間である根拠を本文と英語版へ明記した。基底存在の候補に残る新しい引用差は熱力学極限の三件である。論文の検査と対象モジュールのビルドは通過した。
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
@@ -1504,15 +1515,12 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算と零積、一般角の指数、奇セクターの零行列、転送行列の零スカラー倍、係数変換の冪の再帰と V̂′ の固有値で同時固有空間の左右の作用を具体版へ接続。一般角の対角化行列 P_A(θ)・D_A(θ)、固有値 λ_±(θ) と固有ベクトル v_±(θ) を本文の定義へ揃え、フェルミ演算子の周期性で余弦の偶性を本文の前提から用い、一般角の対角化の逆行列の一致を五段の計算で本文に明記した） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `DefinitionHatVprime.lean`・`ClaimGamma2IntegerMomentumNonzero.lean`・`DefinitionIntegerMomentumIndexSet.lean`・`ClaimDetAGeneralTheta.lean`・`ClaimDetAGeneralThetaPreparations.lean`・`ClaimEveryEigenvalueVMinus.lean`・`ClaimConstantCOddSectorPreparations.lean`・`ClaimEigenvaluesVMinusPreparations.lean`・`ClaimVMinusEqCHatVprime.lean`・`ClaimCommutationVMinusHatPsi.lean`・`ClaimEigenvaluesHatVprime.lean`・`ClaimV1RestrictionToOddEigenspace.lean`・`ClaimAnticommutatorOfHatZY.lean`・`ClaimCommutatorOfHMinusAndHatZY.lean` を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
-| 一対一 | 数学的道具立ての部分空間の基底存在証明を本文に合わせる | 進行中（基底存在・基底長一意性・次元の本文と具体版の接続案を作成。別章の引用差が残る） | トレース・熱力学極限・正負セクターの射影の本文引用 | `MathematicalTools/SubspacesBasesAndDimension/SubspacesBasesAndDimension.lean` の基底存在証明と次元の定義を本文の段に合わせ、`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/DefinitionTrace.lean` と同じ組で非空の添字型の前提を伝える。これを使う正セクターの主張の引用差を解消できる形にする |
-| 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（有限和の複素包含と非負性、スカラー倍の結合則、単位行列・行列和の作用、単位係数、二進語の行列和の分配律と成分公式、虚数単位の共役、ノルムの平方の正値性を本文へ接続） | 部分空間の基底存在証明と同じ単位で接続 | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 数学的道具立ての章の残りの一対一（計算公式・線型空間の一般論・行列の指数関数など） | 進行中（指数級数、クロネッカー積、複素指数、零でない複素数の集合、行列ノルム、列行列、中心化子、逆元の共役、指数関数の零、零行列の積、トレース、基底と次元、双曲線関数の評価、対数積分、正の実数の有限積、指数の部分和、複素共役の有限和・有限積を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` のうち、上の繋がりの行、部分空間の基底存在証明の行、`TraceConjugateTransposeAndPositiveDefiniteness/DefinitionTrace.lean` で扱うファイルを除く残りのフォルダ |
 | 一対一 | 固有値問題の有限指数和の引用を本文と合わせる | 未着手（一対一の台帳で `exp_sum` の引用差16行） | 複素指数の周期式と有限等比和の具体版 | `EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean`。本文の `exp_sum` が引く16主張を証明の段に対応させる |
 | 一対一 | 固有値問題の (+) セクターの章の残りの一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル） | 進行中（共役・逆元・最大固有値・固有ベクトル・反交換関係、重ねた交換子の単位律、平方根の係数、双曲線正弦の倍角、虚数単位の成分積、反周期指数和の包含写像を本文へ接続） | 使う三角関数の性質の具体版と、部分空間の基底存在証明（行全体の完了は待たない） | 上の個別行と繋がりの行で扱うファイルを除く `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue` のファイル。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（本文の数値境界と誤差49の評価を具体版へ接続し、最終定理が使わない極限と発散を参照用へ移した。定義と等方ガンマの対応を修正し、三角関数の引用差 1 行が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
 | 一対一 | 二階導関数の対数発散の一対一 | 進行中（本文どおり二階導関数の発散を最終結論へ加え、絶対値・有限和・指数関数の具体補題へ接続。正の積と逆数の根拠、および導関数の偶奇性を合成関数の微分へ揃えた。残る三角関数の引用 1 行は上流の対応） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
 | 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 進行中（ε の複素数体、W の非零項、偶セクターの行列和、Rayleigh 上限の定義、トレース上界、ガンマ係数の微分に使う双曲線余弦の導関数と平方根、臨界点の恒等式に使う平方根の一意性・正値性、積分 G の定義、零ベクトルのノルムの絶対値を具体版へ接続。ガンマ係数の正値性と Rayleigh 上限の平方根も本文の証明経路へ揃え、自由エネルギーの係数変形に円周率の正値性を接続した） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
-| 一対一 | 負セクターの同時固有空間の具体版を本文に合わせる | 進行中（乗法の単位元を具体版へ接続し、1 行が残る） | 次元と部分空間の基底の上流の対応 | `MinusSectorDiagonalization/ClaimHatJointEigenspace.lean` の残る引用差は、Lean の次元の定義から部分空間の基底を経由する間接依存。本文に対応する定義があるかを数学的道具立ての章で照合する |
 | 一対一 | 負セクターの零モードのエネルギーを本文に合わせる | 進行中（9行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeEnergy.lean` の余弦の零角の値を本文の前提に合わせ、引用差10行を照合する |
 | 一対一 | 負セクターの零モードの帰結を本文に合わせる | 進行中（10行を解消し、三角関数の引用1行が残る） | 三角関数と整数の実数包含の具体版（該当する2行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` の余弦の零角の値を本文の前提に合わせ、引用差11行を照合する |
 | 一対一 | 負セクターの零モードにおけるガンマ係数を本文に合わせる | 進行中（4行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` の整数運動量と零角の三角関数値を本文の鎖に合わせ、引用差5行を照合する |

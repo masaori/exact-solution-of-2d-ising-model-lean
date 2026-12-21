@@ -3979,6 +3979,12 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`\check{Q}_\epsilon`),
         " は Step 1 より冪等なので、",
       ]),
+      paragraph([
+        ref("image_and_kernel_are_subspaces"),
+        " により ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " は部分空間である。",
+      ]),
       displayMath(
         String.raw`\begin{aligned}
 \dim_{\mathbb{C}}\mathrm{im}\,\check{Q}_\epsilon
