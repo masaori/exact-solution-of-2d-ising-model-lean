@@ -1167,7 +1167,7 @@ w
       paragraph([
         math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}\}`),
         " を取る（",
-        math(String.raw`s(m) \in \{-1,1\} \subset \mathbb{Z}`),
+        math(String.raw`s(m) \in \{-1,1\} \subset \mathbb{R}`),
         "）。",
       ]),
       displayMath(String.raw`\begin{aligned}
@@ -1177,7 +1177,7 @@ w
 &= -\bigl(-s(m)\bigr)
   &&\bigl(\because\ \blkref{def_negated_row_configuration}\ (s \to s)\bigr)\\
 &= s(m)
-  &&\bigl(\because\ \mathbb{Z}\ \text{の符号反転を 2 回行うと元に戻る}\bigr)
+  &&\bigl(\because\ \blkref{real_double_negation}\ (a \to s(m))\bigr)
 \end{aligned}`),
       paragraph([
         "である。",

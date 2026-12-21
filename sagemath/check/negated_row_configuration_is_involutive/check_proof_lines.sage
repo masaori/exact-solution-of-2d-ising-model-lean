@@ -1,11 +1,12 @@
 # 対象ラベル: negated_row_configuration_is_involutive
 # 証明の 3 行の鎖 (-(-s))(m) = -((-s)(m)) = -(-s(m)) = s(m) と主張 -(-s) = s を、
-# M_col = 1, …, 5 の全ての s ∈ 𝔐 と全ての m で整数のまま確かめる。
+# M_col = 1, …, 5 の全ての s ∈ 𝔐 と全ての m で有理数として厳密に確かめる。
 load("../epsilon_entries_in_row_configuration_numbering/_epsilon_exact.sage")
 
 count = 0
 for M in range(1, 6):
-    for s in configurations(M):
+    for config in configurations(M):
+        s = tuple(QQ(a) for a in config)
         ns = neg(s)                                              # def_negated_row_configuration
         nns = neg(ns)
         for m in range(M):
