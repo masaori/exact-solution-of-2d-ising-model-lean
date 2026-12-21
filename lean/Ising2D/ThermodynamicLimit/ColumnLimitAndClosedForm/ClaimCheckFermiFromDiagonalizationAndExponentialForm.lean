@@ -18,9 +18,9 @@
 `Ising2D.checkZ_conjTranspose` / `checkY_conjTranspose`
 （`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCheckQHermitian.lean`）と、係数の共役 `star_checkP` から
 本ファイルで証明する（`checkPsiDag_conjTranspose`）。`star_checkP` は人手 `check_number_operator_is_hermitian` (3) の
-`\overline{α_μ} = -α_ν` の主鎖 13 行と準備 (a)〜(d) に 1 段ずつ対応し、`complex_conjugate_of_inverse`・`checkU_ne_zero`・`gamma2_thetaTilde_ne_zero`・
+`\overline{α_μ} = -α_ν` の主鎖 13 行と準備 (a)〜(d) に 1 段ずつ対応し、`complex_conjugate_of_inverse`・`checkU_ne_zero_from_def_check_P_mu`・`gamma2_thetaTilde_ne_zero`・
 `gamma2_neg_thetaTilde_eq`・`gamma2_thetaTilde_conj`・`gamma2_neg_thetaTilde_conj` を使う。これが**噛み合わせのための橋渡し補題**である。
-`star_checkQ` は同じ (3) の準備 (f)（`\overline{β} = β`、`β = 1_ℂ/u`）の 8 行に 1 段ずつ対応し（`1_ℂ` を略記 `r_ℂ` の `r = 1` と読み替える 2 段を挟む）、`complex_conjugate_of_inverse`・`checkU_ne_zero`・準備 (b) の `star_two_mul_sqrtM` を使う。
+`star_checkQ` は同じ (3) の準備 (f)（`\overline{β} = β`、`β = 1_ℂ/u`）の 8 行に 1 段ずつ対応し（`1_ℂ` を略記 `r_ℂ` の `r = 1` と読み替える 2 段を挟む）、`complex_conjugate_of_inverse`・`checkU_ne_zero_from_def_check_P_mu`・準備 (b) の `star_two_mul_sqrtM` を使う。
 -/
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimCheckQHermitian
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiResultsUnconditional
@@ -41,6 +41,37 @@ open Matrix
 
 variable {M : ℕ}
 
+/-- `def_check_P_mu` で確かめた分母 `2_ℂ (√M)_ℂ ∈ ℂˣ`。 -/
+theorem checkU_ne_zero_from_def_check_P_mu {M : ℕ} (hM : M ≠ 0) :
+    (2 : ℂ) * sqrtM M ≠ 0 := by
+  have hM1 : 1 ≤ M := Nat.one_le_iff_ne_zero.2 hM
+  have hMpos : (0 : ℝ) < M :=
+    lt_of_lt_of_le one_pos (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
+  have hpos : 0 < Real.sqrt M := sqrt_of_positive_real_is_positive M hMpos
+  have hsqrt : sqrtM M ≠ 0 := by
+    intro h
+    have hre : (sqrtM M).re = (0 : ℂ).re := congrArg Complex.re h
+    have h0 : Real.sqrt M = 0 :=
+      calc Real.sqrt M
+          = (⟨Real.sqrt M, 0⟩ : ℂ).re := (complex_re_mk _ _).symm
+        _ = ((Real.sqrt M : ℝ) : ℂ).re := by rw [complex_ofReal_eq_mk]
+        _ = (sqrtM M).re := rfl
+        _ = (0 : ℂ).re := hre
+        _ = ((0 : ℝ) : ℂ).re := by rw [complex_zero_eq_ofReal_zero]
+        _ = (⟨0, 0⟩ : ℂ).re := by rw [complex_ofReal_eq_mk]
+        _ = 0 := complex_re_mk 0 0
+    exact hpos.ne' h0
+  exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ complex_two_ne_zero_by_re hsqrt
+
+/-- `def_check_P_mu` で確かめた分母 `2_ℂ (√M)_ℂ γ₂(-θ̃_ν) ∈ ℂˣ`。 -/
+theorem checkD_ne_zero_from_def_check_P_mu (P : IsingParam) {M : ℕ}
+    (hM : M ≠ 0) (ν : ℤ) :
+    (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M ν) ≠ 0 := by
+  apply multiplicative_group_of_cc.1 _ _
+    (checkU_ne_zero_from_def_check_P_mu hM)
+  rw [gamma2_neg_thetaTilde_eq]
+  exact neg_ne_zero.mpr (complex_conjugate_ne_zero (gamma2_thetaTilde_ne_zero P hM ν))
+
 /-! ## 係数の複素共役 -/
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (b): `\overline{u} = u`（`u := 2_ℂ s`、`s := (√M_col)_ℂ`。人手の 5 行）。 -/
@@ -59,14 +90,14 @@ theorem star_two_mul_sqrtM (M : ℕ) : star (2 * sqrtM M) = 2 * sqrtM M :=
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (f): `\overline{β} = β`
 （前置きの `β = 1_ℂ/u`、`u := 2_ℂ s`。`def_check_fermi` の `Y̌_μ` の係数の読みで、Lean の `checkQ` の定義。人手の 8 行に、略記の読み替えの 2 段を挟む）。
-引数 `hM` は `u ∈ ℂ^×`（`def_check_P_mu` の分母、`checkU_ne_zero`）に要り、
+引数 `hM` は `u ∈ ℂ^×`（`def_check_P_mu` の分母、`checkU_ne_zero_from_def_check_P_mu`）に要り、
 `complex_conjugate_of_inverse`（`w → u`）がそれを仮定に取るからである。 -/
 theorem star_checkQ (hM : M ≠ 0) : star (checkQ M) = checkQ M :=
   calc star (checkQ M)
       = star (1 / (2 * sqrtM M)) := rfl
                                       -- 1 行目: 前置きの `β = 1_ℂ/u`（Lean の `checkQ` の定義）
     _ = star (1 * (2 * sqrtM M)⁻¹) := by
-        rw [complex_div_eq_mul_inv 1 _ (checkU_ne_zero hM)]
+        rw [complex_div_eq_mul_inv 1 _ (checkU_ne_zero_from_def_check_P_mu hM)]
                                       -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → u`）
     _ = star 1 * star (2 * sqrtM M)⁻¹ := complex_conjugate_of_product_eq _ _
                                       -- 3 行目: `complex_conjugate_of_product`（`z → 1_ℂ`, `w → u^{-1}`）
@@ -77,12 +108,12 @@ theorem star_checkQ (hM : M ≠ 0) : star (checkQ M) = checkQ M :=
     _ = 1 * star (2 * sqrtM M)⁻¹ := by rw [Complex.ofReal_one]
                                       -- 略記の読み替え
     _ = 1 * (star (2 * sqrtM M))⁻¹ := by
-        rw [complex_conjugate_of_inverse (checkU_ne_zero hM)]
+        rw [complex_conjugate_of_inverse (checkU_ne_zero_from_def_check_P_mu hM)]
                                       -- 5 行目: `complex_conjugate_of_inverse`（`w → u`）
     _ = 1 * (2 * sqrtM M)⁻¹ := by rw [star_two_mul_sqrtM]
                                       -- 6 行目: 準備 (b)
     _ = 1 / (2 * sqrtM M) :=
-      (complex_div_eq_mul_inv 1 _ (checkU_ne_zero hM)).symm
+      (complex_div_eq_mul_inv 1 _ (checkU_ne_zero_from_def_check_P_mu hM)).symm
                                       -- 7 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → u`）を右辺から左辺へ
     _ = checkQ M := rfl
                                       -- 8 行目: 前置きの `β = 1_ℂ/u` を右辺から左辺へ
@@ -244,7 +275,7 @@ theorem check_hermitian_prep_inv_neg_one_mul {d : ℂ} (hd : d ≠ 0) :
 /-- **人手 `check_number_operator_is_hermitian` (3) の `\overline{α_μ} = -α_ν`**（人手の主鎖 13 行）。
 `α_μ` は Lean の `checkP K M μ = -(r_ℂ)/(2 √M γ_2(-θ̃_μ))`（`def_check_fermi` の読みの `(-(r_ℂ))/d_μ`）、
 `-α_ν` の `α_ν` は `checkP K M ν`（`ν := M+1-μ`）で、分子の `r_ν` は `checkR_conj` で `r_μ` に等しい。
-引数が `IsingParam`（結合定数が正）なのは、`d_μ, d_ν ∈ ℂ^×`（人手の `def_check_P_mu` の分母。`u ≠ 0` は `checkU_ne_zero`、
+引数が `IsingParam`（結合定数が正）なのは、`d_μ, d_ν ∈ ℂ^×`（人手の `def_check_P_mu` の分母。`checkD_ne_zero_from_def_check_P_mu`、
 `γ_2(-θ̃) = -\overline{γ_2(θ̃)} ≠ 0` は `gamma2_neg_thetaTilde_eq` と `gamma2_thetaTilde_ne_zero`）に `γ_2(θ̃) ≠ 0` が要り、
 それが結合定数の正値性を使うからである。 -/
 theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
@@ -254,13 +285,14 @@ theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
   set dν : ℂ := 2 * sqrtM M * gamma2 P.const (-thetaTilde M ((M : ℤ) + 1 - μ)) with hdν
   -- `d = u b ∈ ℂ^×`（`def_check_P_mu` の分母。`u ≠ 0` と、`b = γ_2(-θ̃) = -\overline{γ_2(θ̃)}`
   -- （`relation_of_gamma_2_theta_tilde` (1)）が `γ_2(θ̃) ≠ 0`（`gamma_2_theta_tilde_nonzero`）から `0` でないこと）
-  have hd0 : ∀ ν : ℤ, (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M ν) ≠ 0 := fun ν =>
-    multiplicative_group_of_cc.1 _ _ (checkU_ne_zero hM) (by
-      rw [gamma2_neg_thetaTilde_eq]
-      exact neg_ne_zero.mpr (star_ne_zero.mpr (gamma2_thetaTilde_ne_zero P hM ν)))
-  have hdμ0 : dμ ≠ 0 := hd0 μ
+  have hdμ0 : dμ ≠ 0 := by
+    apply multiplicative_group_of_cc.1 _ _ (checkU_ne_zero_from_def_check_P_mu hM)
+    rw [gamma2_neg_thetaTilde_eq]
+    exact neg_ne_zero.mpr
+      (complex_conjugate_ne_zero (gamma2_thetaTilde_ne_zero P hM μ))
                                       -- `d_μ ∈ ℂ^×`（`μ` に）
-  have hdν0 : dν ≠ 0 := hd0 ((M : ℤ) + 1 - μ)
+  have hdν0 : dν ≠ 0 :=
+    checkD_ne_zero_from_def_check_P_mu P hM ((M : ℤ) + 1 - μ)
                                       -- `d_ν ∈ ℂ^×`（`ν` に）
   calc star (checkP P.const M μ)
       = star ((-r) / dμ) := rfl

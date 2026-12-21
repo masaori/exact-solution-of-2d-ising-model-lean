@@ -3839,7 +3839,7 @@ A(\theta)(cv)
     kind: "definition",
     title: { tex: String.raw`\check{P}_\mu\ \text{の定義}` },
     labels: ["def_check_P_mu"],
-    lean: ["Ising2D.checkPmatOfCheckIndex"],
+    lean: ["Ising2D.checkPmatOfCheckIndex", "Ising2D.checkU_ne_zero_from_def_check_P_mu", "Ising2D.checkD_ne_zero_from_def_check_P_mu"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3924,6 +3924,9 @@ A(\theta)(cv)
         ref("gamma_2_theta_tilde_nonzero"),
         " と ",
         ref("relation_of_gamma_2_theta_tilde"),
+        " と ",
+        ref("complex_conjugate_of_inverse"),
+        " の複素共役の非零性",
         " より ",
         math(String.raw`\gamma_2(-\tilde\theta_\mu) \neq 0_{\mathbb{C}}`),
         "、",
