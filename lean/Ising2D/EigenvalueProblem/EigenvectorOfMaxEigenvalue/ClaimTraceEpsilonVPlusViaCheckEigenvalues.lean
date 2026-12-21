@@ -158,7 +158,7 @@ theorem V_mul_Qproj (T : Finset (Fin M)) :
             (T.map (finCheckIdxEquiv M).toEmbedding) : ℝ) : ℂ)
           • D.Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) := by
         rw [D.hFs]
-        exact (VPlus_mul_Qproj_checkFermiSetupOf D.P D.hM D.hM2 _).1
+        exact (VPlus_mul_Qproj_checkFermiSetupOf_checkBigLambda D.P D.hM D.hM2 _).1
                                                         -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂQ̌_ε`
     _ = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T := by
         rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T] -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）

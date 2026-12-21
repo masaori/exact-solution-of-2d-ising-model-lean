@@ -218,8 +218,8 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf
       = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
           x = (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj Finset.univ *ᵥ z} := by
   -- `eigenvalues_of_V_plus` (1) の右から・左から掛ける形
-  have hR := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) hM2 T).1
-  have hL := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) hM2 T).2
+  have hR := fun T => (VPlus_mul_Qproj_checkFermiSetupOf_checkBigLambda P (Nat.succ_ne_zero r) hM2 T).1
+  have hL := fun T => (VPlus_mul_Qproj_checkFermiSetupOf_checkBigLambda P (Nat.succ_ne_zero r) hM2 T).2
   -- `max_eigenvalue_of_V_plus_simple` (3) の集合の等号
   exact (max_eigenvalue_of_V_plus_simple (checkFermiSetupOf P (Nat.succ_ne_zero r)) P
     (fun i => gammaTilde P (r + 1) i.1) (fun _ => rfl) hR hL).2.2.1

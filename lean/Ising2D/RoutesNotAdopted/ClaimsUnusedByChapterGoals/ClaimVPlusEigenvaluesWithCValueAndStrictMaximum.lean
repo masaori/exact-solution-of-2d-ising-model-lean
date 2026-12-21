@@ -161,7 +161,7 @@ theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam)
                                                         -- `constant_c_value_even_sector`
   · -- (2)
     intro T
-    exact (VPlus_mul_Qproj_checkFermiSetupOf P hM hM2 T).1  -- `eigenvalues_of_V_plus` (1)
+    exact (VPlus_mul_Qproj_checkFermiSetupOf_checkBigLambda P hM hM2 T).1  -- `eigenvalues_of_V_plus` (1)
   · -- (3) 前の鎖
     calc LambdaM P (1 / 2) M
         = checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ :=

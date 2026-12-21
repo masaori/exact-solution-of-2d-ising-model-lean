@@ -30,6 +30,8 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckG
+
 namespace Ising2D
 
 open Matrix
@@ -95,20 +97,13 @@ theorem Qproj_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
         rw [real_inclusion_mul]                                       -- `real_inclusion_preserves_product`
     _ = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T := rfl         -- 人手の 6・7・9 行目（`checkBigLambda` の定義。8 行目は `s2` が引数なので無い）
 
-/-- `def_check_index_set` の `𝓜̌ = {1,…,M_col}` に沿って、`CheckIdx M` 上の実数和を
-`checkIdxOfFin j`（`finIndexToZZ M j` の像）で添字付け直す。 -/
-theorem sum_checkIdx_eq_sum_fin_real (f : CheckIdx M → ℝ) :
-    ∑ i : CheckIdx M, f i = ∑ j : Fin M, f (CheckFermiSetup.checkIdxOfFin j) :=
-  (Fintype.sum_bijective CheckFermiSetup.checkIdxOfFin
-    ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩ _ _ (fun _ => rfl)).symm
+/-- `def_check_Lambda_epsilon` で使う指数の中身を本文の `def_check_g` に戻す。 -/
+theorem checkBigLambda_eq_checkG (F : CheckFermiSetup M) (P : IsingParam)
+    (hM2 : 2 ≤ M) (s2 : ℝ) (T : Finset (CheckIdx M)) :
+    checkBigLambda F (fun i => gammaTilde P M i.1) s2 T =
+      (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (checkG P M hM2 T) := by
+  rw [checkBigLambda, checkG_eq_gval]
 
-open CheckFermiSetup in
-/-- `eigenvalues_of_check_Vprime` の `ǧ(ε)` の実数和を、`def_check_index_set` の
-`𝓜̌ = {1,…,M_col}` に沿って `checkIdxOfFin j`（`finIndexToZZ M j` の像）で添字付け直す。 -/
-theorem gval_eq_sum_fin_real (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
-    F.gval g T = ∑ j : Fin M, g (checkIdxOfFin j) * halfSign (binOfMem T (checkIdxOfFin j)) := by
-  rw [CheckFermiSetup.gval]
-  exact sum_checkIdx_eq_sum_fin_real _
 
 /-- 人手の `h(1) - h(0) = ½ - h(0) = ½ - (−(½)) = 1` の 3 行（`def_half_sign_of_binary_value` を 2 回と ℝ の計算）。 -/
 theorem halfSign_one_sub_halfSign_zero : halfSign 1 - halfSign 0 = 1 :=
@@ -223,6 +218,79 @@ theorem gval_empty_le_gval (F : CheckFermiSetup M) (P : IsingParam) (g : CheckId
                                                         -- `finite_sum_of_nonnegative_reals_is_at_least_each_term`（`m → M_col`、`k → 1`）
       _ ≥ 0 := hw j₀
                                                         -- `w_1 ≥ 0`
+  exact sub_nonneg.1 hchain
+
+/-- 本文 `eigenvalues_of_V_plus` (2) の第一の有限和の鎖。 -/
+theorem checkG_le_checkG_univ (P : IsingParam) (hM2 : 2 ≤ M)
+    (T : Finset (CheckIdx M)) : checkG P M hM2 T ≤ checkG P M hM2 Finset.univ := by
+  let γ : Fin M → ℝ := fun j => gammaTilde P M (CheckFermiSetup.checkIdxOfFin j).1
+  let ε : Fin M → ℝ := fun j => ((binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val : ℝ)
+  let r : Fin M → ℝ := fun j => γ j * (1 - ε j)
+  have hγ : ∀ j, 0 ≤ γ j := fun j => le_of_lt (by
+    change 0 < gammaFn P (thetaTilde M (CheckFermiSetup.checkIdxOfFin j).1)
+    exact gammaFn_thetaTilde_pos P (by omega) (CheckIdx.prop' _))
+  have hε : ∀ j, 0 ≤ 1 - ε j := by
+    intro j
+    have hval : (binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val ≤ 1 := by
+      have hlt := (binOfMem T (CheckFermiSetup.checkIdxOfFin j)).isLt
+      omega
+    change 0 ≤ 1 - ((binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val : ℝ)
+    exact sub_nonneg.mpr (by exact_mod_cast hval)
+  have hr : ∀ j, 0 ≤ r j := fun j => mul_nonneg (hγ j) (hε j)
+  let j₀ : Fin M := ⟨0, by omega⟩
+  have hchain : 0 ≤ checkG P M hM2 Finset.univ - checkG P M hM2 T :=
+    calc
+      checkG P M hM2 Finset.univ - checkG P M hM2 T
+          = (∑ j : Fin M, γ j * (1 - 1 / 2)) -
+              ∑ j : Fin M, γ j * (ε j - 1 / 2) := by
+                simp [checkG, γ, ε, binOfMem]
+      _ = ∑ j : Fin M, (γ j * (1 - 1 / 2) - γ j * (ε j - 1 / 2)) :=
+        (finite_sum_of_real_differences M _ _).symm
+      _ = ∑ j : Fin M, γ j * ((1 - 1 / 2) - (ε j - 1 / 2)) :=
+        Finset.sum_congr rfl (fun j _ => (mul_sub _ _ _).symm)
+      _ = ∑ j : Fin M, γ j * (1 - ε j) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        congr 1
+        ring
+      _ = ∑ j : Fin M, r j := rfl
+      _ ≥ r j₀ := finite_sum_of_nonnegative_reals_ge_term M r hr j₀
+      _ ≥ 0 := hr j₀
+  exact sub_nonneg.1 hchain
+
+/-- 本文 `eigenvalues_of_V_plus` (2) の第二の有限和の鎖。 -/
+theorem checkG_empty_le_checkG (P : IsingParam) (hM2 : 2 ≤ M)
+    (T : Finset (CheckIdx M)) : checkG P M hM2 ∅ ≤ checkG P M hM2 T := by
+  let γ : Fin M → ℝ := fun j => gammaTilde P M (CheckFermiSetup.checkIdxOfFin j).1
+  let ε : Fin M → ℝ := fun j => ((binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val : ℝ)
+  let w : Fin M → ℝ := fun j => γ j * ε j
+  have hγ : ∀ j, 0 ≤ γ j := fun j => le_of_lt (by
+    change 0 < gammaFn P (thetaTilde M (CheckFermiSetup.checkIdxOfFin j).1)
+    exact gammaFn_thetaTilde_pos P (by omega) (CheckIdx.prop' _))
+  have hε : ∀ j, 0 ≤ ε j := by
+    intro j
+    change 0 ≤ ((binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val : ℝ)
+    exact_mod_cast Nat.zero_le _
+  have hw : ∀ j, 0 ≤ w j := fun j => mul_nonneg (hγ j) (hε j)
+  let j₀ : Fin M := ⟨0, by omega⟩
+  have hchain : 0 ≤ checkG P M hM2 T - checkG P M hM2 ∅ :=
+    calc
+      checkG P M hM2 T - checkG P M hM2 ∅
+          = (∑ j : Fin M, γ j * (ε j - 1 / 2)) -
+              ∑ j : Fin M, γ j * (0 - 1 / 2) := by
+                simp [checkG, γ, ε, binOfMem]
+      _ = ∑ j : Fin M, (γ j * (ε j - 1 / 2) - γ j * (0 - 1 / 2)) :=
+        (finite_sum_of_real_differences M _ _).symm
+      _ = ∑ j : Fin M, γ j * ((ε j - 1 / 2) - (0 - 1 / 2)) :=
+        Finset.sum_congr rfl (fun j _ => (mul_sub _ _ _).symm)
+      _ = ∑ j : Fin M, γ j * ε j := by
+        apply Finset.sum_congr rfl
+        intro j _
+        congr 1
+        ring
+      _ = ∑ j : Fin M, w j := rfl
+      _ ≥ w j₀ := finite_sum_of_nonnegative_reals_ge_term M w hw j₀
+      _ ≥ 0 := hw j₀
   exact sub_nonneg.1 hchain
 
 /-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の「`x ≤ y` なら `exp(x) ≤ exp(y)`」**: 人手と同じく `x < y` と `x = y` に分け、

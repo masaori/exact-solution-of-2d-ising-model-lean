@@ -4048,6 +4048,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     kind: "definition",
     title: { tex: String.raw`\check{g}(\epsilon)\ \text{(definition)}` },
     labels: ["def_check_g"],
+    lean: ["Ising2D.checkG", "Ising2D.checkG_eq_gval"],
     statement: [
       paragraph([
         "Let ",
@@ -4087,7 +4088,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 8 },
     title: { tex: String.raw`\check{V}' \text{: eigenvalues}` },
     labels: ["eigenvalues_of_check_Vprime"],
-    lean: ["Ising2D.CheckFermiSetup.eigenvalues_of_check_Vprime", "Ising2D.CheckFermiSetup.Vprime_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Vprime", "Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.CheckFermiSetup.Xop_mul_Qproj", "Ising2D.CheckFermiSetup.Xop_mul_Qproj_step1", "Ising2D.CheckFermiSetup.Qproj_mul_Xop", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1", "Ising2D.CheckFermiSetup.Xop_pow_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_pow", "Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_partialExpSum", "Ising2D.CheckFermiSetup.partialExpSum_tendsto", "Ising2D.CheckFermiSetup.Qproj_mulVec_Qproj_mulVec"],
+    lean: ["Ising2D.eigenvalues_of_check_Vprime_checkG", "Ising2D.CheckFermiSetup.eigenvalues_of_check_Vprime", "Ising2D.CheckFermiSetup.Vprime_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Vprime", "Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.CheckFermiSetup.Xop_mul_Qproj", "Ising2D.CheckFermiSetup.Xop_mul_Qproj_step1", "Ising2D.CheckFermiSetup.Qproj_mul_Xop", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1", "Ising2D.CheckFermiSetup.Xop_pow_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_pow", "Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_partialExpSum", "Ising2D.CheckFermiSetup.partialExpSum_tendsto", "Ising2D.CheckFermiSetup.Qproj_mulVec_Qproj_mulVec"],
     statement: [
       paragraph([
         "For ",
@@ -6585,7 +6586,7 @@ V^{(+)}
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 12 },
     title: { tex: String.raw`V^{(+)} \text{: eigenvalues}` },
     labels: ["eigenvalues_of_V_plus"],
-    lean: ["Ising2D.eigenvalues_of_V_plus", "Ising2D.VPlus_mul_Qproj_checkFermiSetupOf", "Ising2D.checkBigLambda_le_checkBigLambda_univ_of_K2_pos", "Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
+    lean: ["Ising2D.eigenvalues_of_V_plus_concrete", "Ising2D.eigenvalues_of_V_plus", "Ising2D.checkG_le_checkG_univ", "Ising2D.checkG_empty_le_checkG", "Ising2D.checkBigLambda_le_checkBigLambda_univ_concrete", "Ising2D.checkBigLambda_empty_le_checkBigLambda_concrete", "Ising2D.checkBigLambda_bounds_concrete", "Ising2D.VPlus_mul_Qproj_checkFermiSetupOf", "Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
     statement: [
       paragraph([
         "For ",

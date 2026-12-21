@@ -6,7 +6,7 @@
 
 挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` を仮定に取らずに示すため、本ファイルは、`Ising2D.CheckFermi`（章 016）を
 `Ising2D.checkFermiOf`（`ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean`）で構成し、`V^{(+)}` の固有値は
-`eigenvalues_of_V_plus` の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf`・`Ising2D.checkBigLambda_le_checkBigLambda_univ_of_K2_pos` から引いて、具体的な `W` について
+`eigenvalues_of_V_plus` の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf`・`Ising2D.checkBigLambda_le_checkBigLambda_univ_concrete` から引いて、具体的な `W` について
 `c_+(M) = Λ^{(1/2)}_M`（`c_plus_eq_LambdaM_half_physical`。人手 `c_plus_equals_Lambda_half_integer` の準備・Step 0〜3 を
 補題ごとに述べる）と挟み撃ち（`rayleighSup_sandwich_LambdaM_physical`）を示して、仮定を一つも取らない版
 （`Ising2D.onsager_exact_solution_unconditional`）を立てる。
@@ -16,7 +16,7 @@
 | もとの仮定 | 何で埋めたか |
 | --- | --- |
 | `F : CheckFermi M`（`ψ̌` と `Q̌_ε`） | `Ising2D.checkFermiOf`（場は `def_check_fermi` の `ψ̌`） |
-| `D.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`）と `Λ̌_ε ≤ Λ̌_max` | `eigenvalues_of_V_plus` (1)(2) の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf`・`Ising2D.checkBigLambda_le_checkBigLambda_univ_of_K2_pos`（`Q̌_ε` は `checkFermiOf_Qproj_eq` で運ぶ） |
+| `D.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`）と `Λ̌_ε ≤ Λ̌_max` | `eigenvalues_of_V_plus` (1)(2) の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf`・`Ising2D.checkBigLambda_le_checkBigLambda_univ_concrete`（`Q̌_ε` は `checkFermiOf_Qproj_eq` で運ぶ） |
 | `Λ̌_max = Λ^{(1/2)}_M` | `checkBigLambda_univ_eq_LambdaM` で、章 017 の最大固有値の表示を章 012 の代表点の和へ直す |
 | `hdual`（双対関係 `c_2 s_2^* = c_2^*`） | `IsingParam.K2star := Kstar K2`（人手 `def_second_dual_coupling_constant`）とし、`IsingParam.c2_mul_s2star_eq_c2star`（人手 `duality_c2_star_eq_s2_star_c2`、`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）で証明 |
 | `htr`（`tr(εV^{(+)}) > 0`）と `hM`（`M ≠ 0`） | `max_eigenvector_in_even_sector` (4) の具体版 `Ising2D.max_eigenvector_in_even_sector`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/TheoremMaxEigenvectorInEvenSector.lean`）を、本文の `c_plus_equals_Lambda_half_integer` Step 2 が引く形で `exists_even_unit_real_max_eigenvector` が引く。`M ≠ 0` は `2 ≤ M` から出す |
@@ -45,6 +45,7 @@ import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunc
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimPhysicalWHasPositiveEntries
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonCommutesWithW
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvaluesOfVPlus
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlusConcrete
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusClosedForm
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerExactSolution
@@ -380,7 +381,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
           Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
       _ = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) • (F.Qproj T *ᵥ cvec x) := by
           exact Finset.sum_congr rfl fun T _ => by
-            rw [checkFermiOf_Qproj_eq P T, (VPlus_mul_Qproj_checkFermiSetupOf P _ hM2 _).1,
+            rw [checkFermiOf_Qproj_eq P T, (VPlus_mul_Qproj_checkFermiSetupOf_checkBigLambda P _ hM2 _).1,
               smul_mulVec_tensorPow]
   -- `sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、`(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`
   -- （後者は `def_matrix_scalar_multiple` も使う。`((c) • w)_k = c w_k` は定義上の等号）
@@ -492,8 +493,19 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
         L T * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2)
       ≤ ∑ T : Finset (Fin (r + 1)),
           Lmax * (∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2) :=
-        Finset.sum_le_sum fun T _ => mul_le_mul_of_nonneg_right ((checkBigLambda_le_checkBigLambda_univ_of_K2_pos Fs P _ (fun _ => rfl) _))
-          (Finset.sum_nonneg fun k _ => sq_nonneg _)
+        Finset.sum_le_sum fun T _ => by
+          have hb := ((eigenvalues_of_V_plus_concrete (M := r + 1) P hM2).2.2.1
+            (T.map (finCheckIdxEquiv (r + 1)).toEmbedding)).2
+          have hb' : L T ≤ Lmax := by
+            change checkBigLambda Fs (fun i => gammaTilde P (r + 1) i.1)
+                (Real.sinh (2 * P.K2)) (T.map (finCheckIdxEquiv (r + 1)).toEmbedding) ≤
+              checkBigLambda Fs (fun i => gammaTilde P (r + 1) i.1)
+                (Real.sinh (2 * P.K2)) Finset.univ
+            rw [checkBigLambda_eq_checkG Fs P hM2 _ _,
+              checkBigLambda_eq_checkG Fs P hM2 _ _]
+            exact hb
+          exact mul_le_mul_of_nonneg_right hb'
+            (Finset.sum_nonneg fun k _ => sq_nonneg _)
     _ = Lmax := by rw [← Finset.mul_sum, hsum, hn, mul_one]
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 2 と Step 3**: `ε_ℝx_0 = x_0`、`‖x_0‖ = 1`、

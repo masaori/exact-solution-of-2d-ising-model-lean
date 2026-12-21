@@ -48,15 +48,56 @@ theorem eigenvalues_of_V_plus (F : CheckFermiSetup M) (P : IsingParam) (g : Chec
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
   exact exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hlam
 
-/-- **原文 `eigenvalues_of_V_plus` (2) の `Λ̌_ε ≤ Λ̌_{(1,…,1)}` を、本文の設定 `s_2 = sinh 2K_2`（`K_2 > 0`）で述べたもの**。
-本文の主張は `def_transfer_matrix_symbols` の設定のもとで述べられ、`s_2 > 0` はその設定（`def_second_transfer_matrix_prefactor` の
-`2s_2 > 0`）から出る。本文でこの比較を引く証明（`c_plus_equals_Lambda_half_integer` など）の具体版は、この形を使う。 -/
-theorem checkBigLambda_le_checkBigLambda_univ_of_K2_pos (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
-    (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) (T : Finset (CheckIdx M)) :
-    checkBigLambda F g (Real.sinh (2 * P.K2)) T ≤ checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ := by
+/-- 本文 `eigenvalues_of_V_plus` (2) の最大比較。`ǧ` は具体的な `checkG` の有限和である。 -/
+theorem checkBigLambda_le_checkBigLambda_univ_concrete (F : CheckFermiSetup M)
+    (P : IsingParam) (hM2 : 2 ≤ M) (T : Finset (CheckIdx M)) :
+    checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) T ≤
+      checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) Finset.univ := by
   have hs2 : 0 < Real.sinh (2 * P.K2) := by
-    have h := secondTransferPrefactor_base_pos P.K2_pos  -- `def_second_transfer_matrix_prefactor` の `2s_2 > 0`
-    linarith                                              -- 両辺を `2` で割る
-  exact checkBigLambda_le_checkBigLambda_univ F P g hg hs2 T
+    have h := secondTransferPrefactor_base_pos P.K2_pos
+    linarith
+  have ha : 0 ≤ (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) :=
+    le_of_lt (Real.rpow_pos_of_pos (by linarith) _)
+  calc
+    checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) T
+        = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) *
+            Real.exp (checkG P M hM2 T) := checkBigLambda_eq_checkG F P hM2 _ T
+    _ ≤ (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) *
+          Real.exp (checkG P M hM2 Finset.univ) :=
+      mul_le_mul_of_nonneg_left
+        (real_exp_le_exp_of_le (checkG_le_checkG_univ P hM2 T)) ha
+    _ = checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) Finset.univ :=
+      (checkBigLambda_eq_checkG F P hM2 _ Finset.univ).symm
+
+/-- 本文 `eigenvalues_of_V_plus` (2) の最小比較。`ǧ` は具体的な `checkG` の有限和である。 -/
+theorem checkBigLambda_empty_le_checkBigLambda_concrete (F : CheckFermiSetup M)
+    (P : IsingParam) (hM2 : 2 ≤ M) (T : Finset (CheckIdx M)) :
+    checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) ∅ ≤
+      checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) T := by
+  have hs2 : 0 < Real.sinh (2 * P.K2) := by
+    have h := secondTransferPrefactor_base_pos P.K2_pos
+    linarith
+  have ha : 0 ≤ (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) :=
+    le_of_lt (Real.rpow_pos_of_pos (by linarith) _)
+  calc
+    checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) ∅
+        = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) *
+            Real.exp (checkG P M hM2 ∅) := checkBigLambda_eq_checkG F P hM2 _ ∅
+    _ ≤ (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) *
+          Real.exp (checkG P M hM2 T) :=
+      mul_le_mul_of_nonneg_left
+        (real_exp_le_exp_of_le (checkG_empty_le_checkG P hM2 T)) ha
+    _ = checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) T :=
+      (checkBigLambda_eq_checkG F P hM2 _ T).symm
+
+/-- 本文 `eigenvalues_of_V_plus` (2) の最大・最小比較を合わせた具体形。 -/
+theorem checkBigLambda_bounds_concrete (F : CheckFermiSetup M) (P : IsingParam)
+    (hM2 : 2 ≤ M) (T : Finset (CheckIdx M)) :
+    checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) ∅ ≤
+      checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) T ∧
+    checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) T ≤
+      checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) Finset.univ :=
+  ⟨checkBigLambda_empty_le_checkBigLambda_concrete F P hM2 T,
+    checkBigLambda_le_checkBigLambda_univ_concrete F P hM2 T⟩
 
 end Ising2D
