@@ -99,19 +99,18 @@ theorem epsilon_anticomm_integerHatY_succ (r : ℕ) (μ : ℤ) :
                                                         -- `Ŷ_μ` の定義（`def_integer_momentum_hatY`）
 
 /-- **本文 `epsilon_anticommutes_with_hat_Z_Y` (2)**: `ε Ẑ_μ = -Ẑ_μ ε`。
-人手の主張は `M_col ≥ 2` で、それは `M = r + 1` の場合 `epsilon_anticomm_integerHatZ_succ` である。
-`M = 0` は人手の主張の外で、`Ẑ_μ` が空の和 `0` なので両辺とも `0` になる。 -/
-theorem epsilon_anticomm_integerHatZ (M : ℕ) (μ : ℤ) :
+人手の前提 `M_col ≥ 2` の下で `epsilon_anticomm_integerHatZ_succ` を用いる。 -/
+theorem epsilon_anticomm_integerHatZ (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
     epsilon M * integerHatZ M μ = -(integerHatZ M μ * epsilon M) := by
   cases M with
-  | zero => simp [integerHatZ]
+  | zero => omega
   | succ r => exact epsilon_anticomm_integerHatZ_succ r μ
 
-/-- **本文 `epsilon_anticommutes_with_hat_Z_Y` (2)**: `ε Ŷ_μ = -Ŷ_μ ε`（場合の分け方は `epsilon_anticomm_integerHatZ` と同じ）。 -/
-theorem epsilon_anticomm_integerHatY (M : ℕ) (μ : ℤ) :
+/-- **本文 `epsilon_anticommutes_with_hat_Z_Y` (2)**: `ε Ŷ_μ = -Ŷ_μ ε`（前提と場合分けは `epsilon_anticomm_integerHatZ` と同じ）。 -/
+theorem epsilon_anticomm_integerHatY (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
     epsilon M * integerHatY M μ = -(integerHatY M μ * epsilon M) := by
   cases M with
-  | zero => simp [integerHatY]
+  | zero => omega
   | succ r => exact epsilon_anticomm_integerHatY_succ r μ
 
 /-- **本文 `epsilon_anticommutes_with_hat_Z_Y` (3) の鎖**。`(Ψ, p, q)` を `def_hat_fermi` の二つの組
@@ -150,7 +149,7 @@ theorem epsilon_anticomm_hatPsiDag (K : IsingConst) (M : ℕ) (hM : 2 ≤ M) (μ
       = epsilon M * (hatPmat K M hM μ 0 0 • integerHatZ M μ + hatPmat K M hM μ 1 0 • integerHatY M μ) := rfl
                                                         -- `def_hat_fermi`
     _ = -((hatPmat K M hM μ 0 0 • integerHatZ M μ + hatPmat K M hM μ 1 0 • integerHatY M μ) * epsilon M) :=
-        epsilon_anticomm_hat_two_term _ _ _ _ (epsilon_anticomm_integerHatZ M μ) (epsilon_anticomm_integerHatY M μ)
+        epsilon_anticomm_hat_two_term _ _ _ _ (epsilon_anticomm_integerHatZ M hM μ) (epsilon_anticomm_integerHatY M hM μ)
                                                         -- 人手の鎖の 2〜8 行目
     _ = -(hatPsiDag K M hM μ * epsilon M) := rfl           -- `def_hat_fermi`
 
@@ -162,7 +161,7 @@ theorem epsilon_anticomm_hatPsi (K : IsingConst) (M : ℕ) (hM : 2 ≤ M) (μ : 
       = epsilon M * (hatPmat K M hM μ 0 1 • integerHatZ M μ + hatPmat K M hM μ 1 1 • integerHatY M μ) := rfl
                                                         -- `def_hat_fermi`
     _ = -((hatPmat K M hM μ 0 1 • integerHatZ M μ + hatPmat K M hM μ 1 1 • integerHatY M μ) * epsilon M) :=
-        epsilon_anticomm_hat_two_term _ _ _ _ (epsilon_anticomm_integerHatZ M μ) (epsilon_anticomm_integerHatY M μ)
+        epsilon_anticomm_hat_two_term _ _ _ _ (epsilon_anticomm_integerHatZ M hM μ) (epsilon_anticomm_integerHatY M hM μ)
                                                         -- 人手の鎖の 2〜8 行目
     _ = -(hatPsi K M hM μ * epsilon M) := rfl              -- `def_hat_fermi`
 
@@ -260,7 +259,7 @@ theorem epsilon_anticommutes_with_hat_Z_Y (hM : 2 ≤ M) :
     (∀ F : HatFermiSetup M, (∀ ν : HatIdx M, epsilon M * F.nOp ν = F.nOp ν * epsilon M) ∧
       ∀ T : Finset (HatIdx M), epsilon M * F.Qproj T = F.Qproj T * epsilon M) :=
   ⟨fun j => ⟨epsilon_anticomm_Z j, epsilon_anticomm_Y j⟩,
-    fun μ => ⟨epsilon_anticomm_integerHatZ M μ, epsilon_anticomm_integerHatY M μ⟩,
+    fun μ => ⟨epsilon_anticomm_integerHatZ M hM μ, epsilon_anticomm_integerHatY M hM μ⟩,
     fun K μ => ⟨epsilon_anticomm_hatPsiDag K M hM μ, epsilon_anticomm_hatPsi K M hM μ⟩,
     fun F => ⟨F.commute_epsilon_nOp, F.commute_epsilon_Qproj⟩⟩
 
