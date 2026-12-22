@@ -65,7 +65,7 @@ mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_smul` で書き、`mat_mult_as
 theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
     {lam : ℂ} {x : Conf M → ℂ} (hx : (VPlus M s2 K1 K2star).mulVec x = lam • x)
     (T : Finset (CheckIdx M)) :
     ((checkBigLambda F g s2 T : ℝ) : ℂ) • (F.Qproj T).mulVec x = lam • (F.Qproj T).mulVec x :=
@@ -74,7 +74,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
         (Matrix.smul_mulVec _ _ _).symm
                                                         -- `scalar_multiple_factors_out_of_left_factor`（`p → 1`）を右辺から左辺へ
     _ = (F.Qproj T * VPlus M s2 K1 K2star).mulVec x := by
-        rw [Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq T]
+        rw [Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq hcne T]
                                                         -- (1) の第二の鎖を右辺から左辺へ
     _ = (F.Qproj T).mulVec ((VPlus M s2 K1 K2star).mulVec x) :=
         mat_mult_associative_mulVec_tensorPow _ _ _
@@ -93,11 +93,11 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
 theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
     {lam : ℂ} {x : Conf M → ℂ} (hx : (VPlus M s2 K1 K2star).mulVec x = lam • x)
     {T : Finset (CheckIdx M)} (hne : ((checkBigLambda F g s2 T : ℝ) : ℂ) ≠ lam) :
     (F.Qproj T).mulVec x = 0 := by
-  have hchain := checkBigLambda_smul_Qproj_mulVec_of_eigenvalue F g hK1 hK2 hs2 hVeq hx T
+  have hchain := checkBigLambda_smul_Qproj_mulVec_of_eigenvalue F g hK1 hK2 hs2 hVeq hcne hx T
                                                         -- 上の鎖の両端の等式 `(Λ̌_ε)_ℂ(Q̌_εx) = λ(Q̌_εx)`
   set a : ℂ := ((checkBigLambda F g s2 T : ℝ) : ℂ)
   set v : Conf M → ℂ := (F.Qproj T).mulVec x
@@ -140,14 +140,14 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : Check
 theorem exists_checkBigLambda_eq_of_eigenvalue {r : ℕ} (F : CheckFermiSetup (r + 1))
     (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g)
+    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
     {lam : ℂ} (hlam : IsEigenvalue (VPlus (r + 1) s2 K1 K2star) lam) :
     ∃ T : Finset (CheckIdx (r + 1)), ((checkBigLambda F g s2 T : ℝ) : ℂ) = lam := by
   obtain ⟨x, hx0, hx⟩ := hlam                            -- `λ` に属する固有ベクトル `x`（`def_eigenvalue`・`def_eigenvector`）
   by_contra hall
   push Not at hall                                      -- 全ての `ε` について `(Λ̌_ε)_ℂ ≠ λ` と仮定する
   have hz : ∀ T : Finset (CheckIdx (r + 1)), (F.Qproj T).mulVec x = 0 :=
-    fun T => Qproj_mulVec_eq_zero_of_ne_eigenvalue F g hK1 hK2 hs2 hVeq hx (hall T)
+    fun T => Qproj_mulVec_eq_zero_of_ne_eigenvalue F g hK1 hK2 hs2 hVeq hcne hx (hall T)
                                                         -- 全ての `ε` について `Q̌_εx = O`
   obtain ⟨ε₀, hε₀⟩ := CheckFermiSetup.finsetOfBinWord_bijective.2 (Finset.univ : Finset (CheckIdx (r + 1)))
                                                         -- 人手の `(1,…,1)` に当たる語 `ε₀`（運ぶ段）

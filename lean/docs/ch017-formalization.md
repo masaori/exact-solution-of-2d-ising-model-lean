@@ -152,7 +152,6 @@
 | `tauPlusPrime_eq_tauPlus` | `τ' = τ`（`trace_similarity_invariant_tensorPow` は `trace_basic_properties` (4) の人手の形の `Mat(2^M, ℂ)` の場合） | 同 Step 2 |
 | `constantCW` / `VPlus_mul_W` / `W_mul_VPlus` / `VPlusInv_eq_W` / `trace_VPlus_eq_c_mul` / `trace_VPlusInv_eq_cinv_mul` | `W := c^{-1}(V̌')^{-1}`、`V^{(+)}W = I`、`WV^{(+)} = I`、逆元の一意性で `(V^{(+)})^{-1} = W`、`tr(V^{(+)}) = ct_ℂ`、`tr((V^{(+)})^{-1}) = c^{-1}t_ℂ` | 同 Step 3 |
 | `constant_c_steps_four_five` | Step 4 の `w`・`c^2w`・`c^2` の鎖、Step 5 の `c = ρ_ℂ`・`(ρρ, 0)`・`ρ^2 = a^2` の鎖と `ρ = a`（`positive_real_square_injective`） | 同 Step 4・Step 5 |
-| `c_ne_zero_of_VPlus_eq_smul` | `V^{(+)} = cV̌'` と `V^{(+)}` の可逆性から `c ≠ 0`（人手の行は無い。仮定に `c ∈ ℂ^×` を持たない使う側の橋渡し） | — |
 | `constant_c_value_even_sector` | **`c = (2 sinh 2K_2)^{M/2}`**（仮定 `c ≠ 0` は人手の `c ∈ ℂ^×`） | `constant_c_value_even_sector` |
 | `constant_c_value_even_sector_checkFermiSetupOf`（`ClaimConstantCEvenSectorForCheckFermiSetupOf.lean`） | 具体的な `V^{(+)}` について **`V^{(+)} = ((2 sinh 2K_2)^{M/2})_ℂ V̌'`**（`c` を `V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` から取り、上の `constant_c_value_even_sector` で `c = a` を得て、人手の最後の第二の鎖を書く） | `constant_c_value_even_sector` |
 | `eigenvalues_of_V_plus`（`TheoremEigenvaluesVPlusAllParts.lean`） | 主の宣言: (1) の `V^{(+)}Q̌_ε = Q̌_εV^{(+)} = (Λ̌_ε)_ℂQ̌_ε` と「固有値はどれも `(Λ̌_ε)_ℂ`」、(2) の大小・`Λ̌_max`・`Λ̌_min`・積・`c^2` を `∧` で束ねる | `eigenvalues_of_V_plus` |

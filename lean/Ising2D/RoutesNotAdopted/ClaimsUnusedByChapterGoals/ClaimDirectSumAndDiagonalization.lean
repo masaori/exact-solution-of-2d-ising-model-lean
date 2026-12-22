@@ -223,7 +223,8 @@ variable {M : ℕ}
 theorem VPlus_mulVec_of_mem_range {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) (T : Finset (CheckIdx (r + 1)))
+    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
+    (T : Finset (CheckIdx (r + 1)))
     (x : Conf (r + 1) → ℂ) :
     (VPlus (r + 1) s2 K1 K2star).mulVec ((F.Qproj T).mulVec x)
       = ((checkBigLambda F g s2 T : ℝ) : ℂ) • ((F.Qproj T).mulVec x) := by
@@ -238,7 +239,7 @@ theorem VPlus_mulVec_of_mem_range {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : C
                                                         -- を右辺から左辺へ。Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、
                                                         -- 具体版 `mat_mult_associative_mulVec_tensorPow`（`Qproj_mulVec_Qproj_mulVec` の 1 行目と同じ）
     _ = (((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T).mulVec y := by
-          rw [VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq T]  -- (1) の第一の鎖
+          rw [VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq hcne T]  -- (1) の第一の鎖
     _ = ((checkBigLambda F g s2 T : ℝ) : ℂ) • (F.Qproj T).mulVec y := smul_mulVec_tensorPow _ _ _
                                                         -- `scalar_multiple_factors_out_of_left_factor`（`m,n → 2^{M_col}`、`p → 1`、
                                                         -- `a → (Λ̌_ε)_ℂ`、`A → Q̌_ε`、`B → y`）
@@ -270,12 +271,12 @@ theorem checkBigLambda_pos (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) {s2 
 theorem eigenvalue_VPlus_eq_positive_real {r : ℕ} (F : CheckFermiSetup (r + 1))
     (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g)
+    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
     {lam : ℂ} {x : Conf (r + 1) → ℂ} (hx0 : x ≠ 0)
     (hx : (VPlus (r + 1) s2 K1 K2star).mulVec x = lam • x) :
     ∃ T : Finset (CheckIdx (r + 1)),
       0 < checkBigLambda F g s2 T ∧ ((checkBigLambda F g s2 T : ℝ) : ℂ) = lam := by
-  obtain ⟨T, hT⟩ := exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq ⟨x, hx0, hx⟩
+  obtain ⟨T, hT⟩ := exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hcne ⟨x, hx0, hx⟩
                                                         -- (1): 固有値はどれもある `(Λ̌_ε)_ℂ` に等しい
   exact ⟨T, checkBigLambda_pos F g hs2 T, hT⟩          -- 上の正値性（`ε → T`）
 

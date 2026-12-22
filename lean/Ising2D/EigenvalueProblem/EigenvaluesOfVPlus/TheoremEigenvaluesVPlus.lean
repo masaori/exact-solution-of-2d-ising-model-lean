@@ -52,14 +52,15 @@ noncomputable def checkBigLambda (F : CheckFermiSetup M) (g : CheckIdx M → ℝ
 人手の (1) の第一の鎖（9 行）と 1 対 1 である（calc は 6 段。1〜5 行目が 1 段ずつ、6・7・9 行目が最後の 1 段、8 行目は無い）。人手の 6・7・9 行目（`a` の置き方、`ǧ(ε)` の定義、`Λ̌_ε` の定義）は、
 Lean では `checkBigLambda` の定義（`ǧ(ε)` を `F.gval g T` で書く）の展開 `rfl` の 1 段が受け持つ。人手の 8 行目（`s_2 = sinh 2K_2`）に当たる段は無い。
 Lean の `VPlus`・`checkBigLambda` は `s2` を `K_2` から独立な引数に取り、主張は全ての `s2 > 0` について述べるからである。
-`hVeq` の `c` が 0 でないことは `constant_c_value_even_sector` の証明の中で出す。 -/
+`c ≠ 0` は人手の `c ∈ ℂ^×` の前提である。 -/
 theorem VPlus_mul_Qproj (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (T : Finset (CheckIdx M)) :
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
+    (T : Finset (CheckIdx M)) :
     VPlus M s2 K1 K2star * F.Qproj T
       = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T := by
-  have hc := constant_c_value_even_sector F g hK1 hK2 hs2 hVeq
+  have hc := constant_c_value_even_sector F g hK1 hK2 hs2 hVeq hcne
   calc VPlus M s2 K1 K2star * F.Qproj T
       = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • F.Vprime g) * F.Qproj T := by
         rw [hVeq, hc]                                                 -- `constant_c_value_even_sector`
@@ -80,10 +81,11 @@ theorem VPlus_mul_Qproj (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
 theorem Qproj_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (T : Finset (CheckIdx M)) :
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
+    (T : Finset (CheckIdx M)) :
     F.Qproj T * VPlus M s2 K1 K2star
       = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T := by
-  have hc := constant_c_value_even_sector F g hK1 hK2 hs2 hVeq
+  have hc := constant_c_value_even_sector F g hK1 hK2 hs2 hVeq hcne
   calc F.Qproj T * VPlus M s2 K1 K2star
       = F.Qproj T * ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • F.Vprime g) := by
         rw [hVeq, hc]                                                 -- `constant_c_value_even_sector`
@@ -510,10 +512,10 @@ open CheckFermiSetup in
 theorem checkBigLambda_max_mul_min_eq_c_sq (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0) :
     ((checkBigLambda F g s2 Finset.univ * checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) : ℝ) : ℂ)
       = c ^ 2 := by
-  have hc := constant_c_value_even_sector F g hK1 hK2 hs2 hVeq
+  have hc := constant_c_value_even_sector F g hK1 hK2 hs2 hVeq hcne
   calc ((checkBigLambda F g s2 Finset.univ * checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) : ℝ) : ℂ)
       = (((2 * s2) ^ ((M : ℝ) / 2) * (2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) := by
         rw [checkBigLambda_max_mul_min_eq_sq_prefactor F g s2]   -- 1 行目: 上の鎖の `Λ̌_max Λ̌_min = aa`

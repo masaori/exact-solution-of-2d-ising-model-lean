@@ -24,7 +24,7 @@ theorem eigenvalues_of_V_plus (F : CheckFermiSetup M) (P : IsingParam) (g : Chec
     (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1))
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0) :
     (∀ T : Finset (CheckIdx M),
       VPlus M s2 K1 K2star * F.Qproj T = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T ∧
       F.Qproj T * VPlus M s2 K1 K2star = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T) ∧
@@ -39,14 +39,14 @@ theorem eigenvalues_of_V_plus (F : CheckFermiSetup M) (P : IsingParam) (g : Chec
       = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (-((1 / 2) * ∑ j : Fin M, g (CheckFermiSetup.checkIdxOfFin j))) ∧
     checkBigLambda F g s2 Finset.univ * checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) = (2 * s2) ^ M ∧
     ((checkBigLambda F g s2 Finset.univ * checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) : ℝ) : ℂ) = c ^ 2 := by
-  refine ⟨fun T => ⟨VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq T, Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq T⟩, ?_,
+  refine ⟨fun T => ⟨VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq hcne T, Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq hcne T⟩, ?_,
     fun T => ⟨checkBigLambda_empty_le_checkBigLambda F P g hg hs2 T,
       checkBigLambda_le_checkBigLambda_univ F P g hg hs2 T⟩,
     checkBigLambda_max_eq F g s2, checkBigLambda_min_eq F g s2, checkBigLambda_max_mul_min F g hs2,
-    checkBigLambda_max_mul_min_eq_c_sq F g hK1 hK2 hs2 hVeq⟩
+    checkBigLambda_max_mul_min_eq_c_sq F g hK1 hK2 hs2 hVeq hcne⟩
   intro lam hM hlam
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
-  exact exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hlam
+  exact exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hcne hlam
 
 /-- 本文 `eigenvalues_of_V_plus` (2) の最大比較。`ǧ` は具体的な `checkG` の有限和である。 -/
 theorem checkBigLambda_le_checkBigLambda_univ_concrete (F : CheckFermiSetup M)

@@ -37,8 +37,13 @@ theorem eigenvalues_of_V_plus_concrete (P : IsingParam) (hM2 : 2 ≤ M) :
     linarith
   have hVeq : VPlus M s2 (P.K1 : ℂ) (P.K2star : ℂ) = (C : ℂ) • F.Vprime (fun i => gammaTilde P M i.1) :=
     constant_c_value_even_sector_checkFermiSetupOf P hM hM2
+  have hCpos : 0 < C := by
+    dsimp [C, s2]
+    exact V2_prefactor_pos P.K2_pos M
+  have hcne : (C : ℂ) ≠ 0 := by
+    exact_mod_cast (ne_of_gt hCpos)
   have hgen := eigenvalues_of_V_plus F P (fun i => gammaTilde P M i.1) (fun _ => rfl)
-    (star_ofReal_self P.K1) (star_ofReal_self P.K2star) hs2 hVeq
+    (star_ofReal_self P.K1) (star_ofReal_self P.K2star) hs2 hVeq hcne
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro T
     exact VPlus_mul_Qproj_checkFermiSetupOf P hM hM2 T

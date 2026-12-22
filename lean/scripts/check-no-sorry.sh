@@ -3277,7 +3277,6 @@ targets=(
   Ising2D.trace_VPlusInv_eq_cinv_mul
   Ising2D.constant_c_steps_four_five
   Ising2D.constant_c_steps_four_five_of_necSuf
-  Ising2D.c_ne_zero_of_VPlus_eq_smul
   Ising2D.constant_c_value_even_sector_of_trace_pos
   Ising2D.constant_c_value_even_sector
   Ising2D.constant_c_value_even_sector_checkFermiSetupOf
