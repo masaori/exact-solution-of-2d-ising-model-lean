@@ -3,6 +3,7 @@
 `relation_of_gamma_2_nonzero_general_theta` の具体版。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2TildeAllParts
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 
 namespace Ising2D
 
@@ -108,7 +109,8 @@ private theorem conj_I_eq_neg_I_minus_general_theta : star Complex.I = -Complex.
         rw [Complex.ofReal_neg, Complex.ofReal_one] -- `(-1)_ℂ` を `-1_ℂ` と書く（`inclusion_rr_to_cc` の略記）
     _ = (-1 : ℂ) * Complex.I := rfl               -- 10 行目: `def_imaginary_unit` の `i := (0,1)`
     _ = -Complex.I := by
-        rw [neg_one_mul]                          -- 11 行目: `multiply_by_minus_one`
+        rw [complex_neg_eq_ofReal_neg_one_mul Complex.I, Complex.ofReal_neg,
+          Complex.ofReal_one]                     -- 11 行目: `multiply_by_minus_one`
 
 
 private theorem conj_exp_I_mul_real_minus_general_theta (θ : ℝ) :

@@ -44,6 +44,12 @@ private theorem projectorVecOneSmul {M : ℕ} (v : Conf M → ℂ) :
     (one_smul_tensorPow (projectorColumns v))
   simpa only [projectorColumns, Matrix.smul_apply, Pi.smul_apply] using h
 
+private theorem projectorVecDoubleNeg {M : ℕ} (v : Conf M → ℂ) : -(-v) = v := by
+  funext i
+  have h := congrArg (fun A : TensorPow M => A i default)
+    (neg_neg_tensorPow (projectorColumns v))
+  simpa only [projectorColumns, Matrix.neg_apply, Pi.neg_apply] using h
+
 private theorem projectorMulVecSmul {M : ℕ} (A : TensorPow M) (c : ℂ)
     (v : Conf M → ℂ) : A *ᵥ (c • v) = c • (A *ᵥ v) := by
   funext i
@@ -169,7 +175,7 @@ theorem epsProjMinus_mulVec_eq_self {f : Conf M → ℂ}
     _ = (1 / 2 : ℂ) • (f - epsilon M *ᵥ f) := by rw [identity_matrix_mulVec_tensorPow]
     _ = (1 / 2 : ℂ) • (f - -f) := by rw [hf]
     _ = (1 / 2 : ℂ) • (f + -(-f)) := by rw [sub_eq_add_neg]
-    _ = (1 / 2 : ℂ) • (f + f) := by rw [neg_neg]
+    _ = (1 / 2 : ℂ) • (f + f) := by rw [projectorVecDoubleNeg]
     _ = (1 / 2 : ℂ) • ((2 : ℂ) • f) := by rw [two_smul]
     _ = ((1 / 2 : ℂ) * 2) • f := scalar_multiple_is_associative_confVec _ _ _
     _ = ((((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ))) • f := by norm_num
