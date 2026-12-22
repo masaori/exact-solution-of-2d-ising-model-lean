@@ -19,6 +19,7 @@ export default defineBlocks([
     title: { text: "Averages over equally spaced points converge to the integral" },
     labels: ["riemann_sum_to_integral"],
     lean: ["Ising2D.riemann_sum_to_integral", "Ising2D.riemann_sum_to_integral_error", "Ising2D.continuityModulus_well_defined_nonneg", "Ising2D.continuityModulus_tendsto_zero","Ising2D.riemann_sum_to_integral_indep_delta"],
+    symbolUses: [{ from: "real_cos_sin_and_pi_used_without_proof", tex: String.raw`\pi`, lean: "Real.pi" }],
     statement: [
       paragraph([
         "In what follows, we use the following as an external premise. A continuous real function ",
@@ -62,7 +63,7 @@ export default defineBlocks([
         " be a continuous function, and fix ",
         math(String.raw`\delta \in [0,1]`),
         " (**periodicity is not assumed**). ",
-        math(String.raw`\pi \in \mathbb{R}`),
+        math(String.raw`\pi`),
         " is the number pi of ",
         ref("real_cos_sin_and_pi_used_without_proof"),
         ". For ",

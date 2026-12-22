@@ -208,7 +208,8 @@ theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := b
 theorem Sfun_two_pi_sub (θ κ : ℝ) : Sfun (2 * Real.pi - θ) κ = Sfun θ κ := by
   simp only [Sfun]
   congr 2
-  rw [show (2 * Real.pi - θ) / 2 = Real.pi - θ / 2 by ring, Real.sin_pi_sub]
+  rw [show (2 * Real.pi - θ) / 2 = Real.pi - θ / 2 by ring,  -- `ℝ` の四則
+    imported_real_sin_pi_sub]  -- `real_cos_sin_and_pi_used_without_proof` の π から引いた角の正弦
 
 theorem d2gammaK_two_pi_sub (θ κ : ℝ) : d2gammaK (2 * Real.pi - θ) κ = d2gammaK θ κ := by
   simp only [d2gammaK, gammaK, Sfun_two_pi_sub]
@@ -317,8 +318,8 @@ theorem integral_d2gammaK_eq {κ : ℝ} (hκ : κ ≠ 0) :
 
 theorem Sfun_le_cosh_sq (θ κ : ℝ) : Sfun θ κ ≤ Real.cosh (κ / 2) ^ 2 := by
   have h := cosh_sq_eq_one_add_sinh_sq (κ / 2)
-  have hs : Real.sin (θ / 2) ^ 2 ≤ 1 := by
-    nlinarith [Real.sin_sq_add_cos_sq (θ / 2), sq_nonneg (Real.cos (θ / 2))]
+  -- `real_cos_sin_and_pi_used_without_proof` の上界
+  have hs : Real.sin (θ / 2) ^ 2 ≤ 1 := imported_real_sin_sq_le_one (θ / 2)
   simp only [Sfun]
   linarith
 
@@ -542,8 +543,9 @@ set_option maxHeartbeats 1000000 in
 theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     |Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ)| ≤ 2.201 := by
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
-  have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
-  have hpiu : Real.pi < 3.141593 := Real.pi_lt_d6
+  -- `real_cos_sin_and_pi_used_without_proof` の円周率の数値
+  have hpil : (3.141592:ℝ) ≤ Real.pi := imported_real_pi_bounds.1
+  have hpiu : Real.pi ≤ 3.141593 := imported_real_pi_bounds.2
   -- 対数の単調性（`real_log_strictly_increasing`。等号のときは両辺が等しい）
   have hlogle : ∀ u v : ℝ, 0 < u → u ≤ v → Real.log u ≤ Real.log v := fun u v hu huv =>
     huv.eq_or_lt.elim (fun h => h ▸ le_rfl)
@@ -762,8 +764,9 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / κ)| ≤ 6/5 := by
   have hκ0 : κ ≠ 0 := ne_of_gt h0
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
-  have hpiu : Real.pi < 3.141593 := Real.pi_lt_d6
-  have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
+  -- `real_cos_sin_and_pi_used_without_proof` の円周率の数値
+  have hpiu : Real.pi ≤ 3.141593 := imported_real_pi_bounds.2
+  have hpil : (3.141592:ℝ) ≤ Real.pi := imported_real_pi_bounds.1
   -- 数値の評価（`remark_real_analysis_escape_chapter_E` が持ち込むもの）
   have hE14u : Real.exp (1/4) ≤ 1.2840267 := by
     have h := Real.exp_bound' (x := 1/4) (by norm_num) (by norm_num) (n := 5) (by norm_num)

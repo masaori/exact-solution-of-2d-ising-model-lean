@@ -17,6 +17,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 
 namespace Ising2D.DetAGeneralTheta
@@ -243,16 +244,12 @@ theorem complex_sub_sq_chain (x y : ℂ) :
     _ = x ^ 2 - 2 * (x * y) + y ^ 2 := by rw [square_of_complex_number_is_product x, square_of_complex_number_is_product y]
                           -- 18 行目: `square_of_complex_number_is_product` の `z^2 = zz` を 2 箇所へ右辺から左辺へ
 
-/-- **人手証明 `det_A_general_theta` の第一の準備の `u + iv = e_+`**。
-本文が `real_cos_sin_and_pi_used_without_proof` で置く Euler の公式を `Complex.exp_ofReal_mul_I` で受ける。 -/
+/-- **人手証明 `det_A_general_theta` の第一の準備の `u^2 + v^2` の鎖の 3 行目が用いる `u + iv = e_+`**。
+`real_cos_sin_and_pi_used_without_proof` の Euler の公式を右辺から左辺へ用いる。 -/
 theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
-    (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) = Complex.exp (Complex.I * (θ : ℂ)) := by
-  calc (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ)
-      = (Real.cos θ : ℂ) + (Real.sin θ : ℂ) * Complex.I := by
-          rw [complex_numbers_form_a_field_mul_comm Complex.I (Real.sin θ : ℂ)]
-    _ = Complex.exp ((θ : ℂ) * Complex.I) := (Complex.exp_ofReal_mul_I θ).symm
-    _ = Complex.exp (Complex.I * (θ : ℂ)) := by
-          rw [complex_numbers_form_a_field_mul_comm (θ : ℂ) Complex.I]
+    (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) = Complex.exp (Complex.I * (θ : ℂ)) :=
+  (imported_real_euler θ).symm
+                          -- `real_cos_sin_and_pi_used_without_proof` の Euler の公式を右辺から左辺へ
 
 /-- **人手証明 `det_A_general_theta` の第一の準備の `u^2 + v^2 = 1_ℂ`**（人手の 5 行）。 -/
 theorem cos_sq_add_sin_sq_complex_chain (θ : ℝ) :
@@ -267,7 +264,7 @@ theorem cos_sq_add_sin_sq_complex_chain (θ : ℝ) :
                           -- 2 行目: `exp_of_negative_i_real_as_cos_minus_i_sin` を右辺から左辺へ
     _ = Complex.exp (-(Complex.I * (θ : ℂ))) * Complex.exp (Complex.I * (θ : ℂ)) := by
         rw [complex_cos_add_I_mul_sin_chain θ]
-                          -- 3 行目: 上の `u + iv = e_+`（`complex_cos_add_I_mul_sin_chain`）
+                          -- 3 行目: `real_cos_sin_and_pi_used_without_proof` の Euler の公式を右辺から左辺へ（`complex_cos_add_I_mul_sin_chain`）
     _ = Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp (-(Complex.I * (θ : ℂ))) := complex_numbers_form_a_field_mul_comm _ _
                           -- 4 行目: `complex_numbers_form_a_field` の積の可換律
     _ = 1 := exp_I_mul_exp_neg_I_mul θ

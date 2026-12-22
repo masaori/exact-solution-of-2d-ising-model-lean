@@ -125,15 +125,8 @@ theorem expPhase_conj (M : ℕ) (k : ℤ) :
               complex_sub_eq_add_neg _ _
         _ = ((Real.cos x : ℝ) : ℂ) + -(-z) := by rw [neg_I_mul_eq_neg_of_I_mul]
         _ = ((Real.cos x : ℝ) : ℂ) + z := by rw [hneg]
-    _ = Complex.exp (Complex.I * (x : ℂ)) := by
-      symm
-      calc
-        Complex.exp (Complex.I * (x : ℂ))
-            = Complex.exp ((x : ℂ) * Complex.I) := by rw [complex_numbers_form_a_field_mul_comm Complex.I]
-        _ = ((Real.cos x : ℝ) : ℂ) + ((Real.sin x : ℝ) : ℂ) * Complex.I := by
-          rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-        _ = ((Real.cos x : ℝ) : ℂ) + Complex.I * ((Real.sin x : ℝ) : ℂ) := by
-          rw [complex_numbers_form_a_field_mul_comm _ Complex.I]
+    _ = Complex.exp (Complex.I * (x : ℂ)) := (imported_real_euler x).symm
+      -- `real_cos_sin_and_pi_used_without_proof` の Euler の公式（`θ → x`）を右辺から左辺へ
     _ = expPhase M (-k) := hphaseNeg.symm
 
 theorem checkPhase_conj_star (hM : M ≠ 0) (k μ : ℤ) :

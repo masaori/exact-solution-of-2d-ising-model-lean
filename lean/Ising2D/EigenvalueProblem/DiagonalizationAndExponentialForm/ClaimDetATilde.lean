@@ -55,6 +55,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 
 namespace Ising2D
@@ -276,8 +277,7 @@ theorem complex_sub_sq_chain (x y : ℂ) :
 theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
     (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) = Complex.exp (Complex.I * (θ : ℂ)) := by
   calc (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ)
-      = Complex.exp (Complex.I * (θ : ℂ)) := by
-        simpa only [mul_comm, Complex.ofReal_cos, Complex.ofReal_sin] using (Complex.exp_mul_I θ).symm
+      = Complex.exp (Complex.I * (θ : ℂ)) := (imported_real_euler θ).symm
                           -- `real_cos_sin_and_pi_used_without_proof` の Euler の公式を右辺から左辺へ
 
 /-- **人手証明 `det_A_theta_tilde` の第一の準備の `u^2 + v^2 = 1_ℂ`**（人手の 5 行）。 -/

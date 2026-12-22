@@ -175,9 +175,9 @@ theorem cos_thetaInteger_eq_neg_one_of_sin_eq_zero
     rw [inclusionNNtoZZ_eq_natCast]
     exact Nat.cast_ne_zero.mpr (by omega)
   have hpi : Real.pi ≠ 0 := ne_of_gt pi_is_positive
-  obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaInteger M μ = (k : ℝ) * Real.pi := by
-    obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.1 hsin
-    exact ⟨n, hn.symm⟩
+  obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaInteger M μ = (k : ℝ) * Real.pi :=
+    imported_real_sin_eq_zero (thetaInteger M μ) hsin
+                                -- `real_cos_sin_and_pi_used_without_proof` の正弦が 0 になる点
   have h2 : 2 * Real.pi * (μ : ℝ) / (((inclusionNNtoZZ M : ℤ) : ℝ)) =
       (k : ℝ) * Real.pi := hk
   have h3 : 2 * (μ : ℝ) / (((inclusionNNtoZZ M : ℤ) : ℝ)) = (k : ℝ) := by
@@ -227,9 +227,11 @@ theorem cos_thetaInteger_eq_neg_one_of_sin_eq_zero
   calc
     Real.cos (thetaInteger M μ) = Real.cos ((k : ℝ) * Real.pi) := by rw [hk]
     _ = Real.cos ((2 * (l : ℝ) + 1) * Real.pi) := by rw [hkcast]
-    _ = Real.cos (Real.pi + (l : ℝ) * (2 * Real.pi)) := by congr 1; ring
-    _ = Real.cos Real.pi := Real.cos_add_int_mul_two_pi Real.pi l
-    _ = -1 := Real.cos_pi
+    _ = Real.cos (Real.pi + 2 * Real.pi * (l : ℝ)) := by congr 1; ring
+    _ = Real.cos Real.pi := imported_real_cos_period Real.pi l
+                                -- `real_cos_sin_and_pi_used_without_proof` の 2π 周期性（`θ → π`, `k → l`）
+    _ = -1 := imported_real_cos_pi
+                                -- `real_cos_sin_and_pi_used_without_proof` の 0 と π での値
 
 /-- 本文 `gamma_2_theta_integer_momentum_nonzero`。 -/
 theorem gamma2_thetaInteger_ne_zero

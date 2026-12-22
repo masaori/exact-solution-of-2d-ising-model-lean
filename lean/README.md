@@ -1210,7 +1210,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.expPhase` | 位相因子 `exp(-√-1·2πk/M)`（`k : ℤ`） | `<def_integer_momentum_hatZ>` / `<def_integer_momentum_hatY>` |
 | `Ising2D.expPhase_eq_one_iff` | `exp(-√-1·2πk/M) = 1 ⟺ M ∣ k`。`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimExpPhaseAuxiliary.lean` の参照用補助主張 | 整数運動量の参照用経路と必要十分版からの導出 |
 | `Ising2D.expPhasePositive_sum` | `∑_{j=1}^M exp(+√-1·2πjk/M) = M δ^M_{k,0}` | `<exp_sum>` の本文と対応する具体版 |
-| `Ising2D.expPhase_sum` | `∑_{j=1}^M exp(-√-1·2πjk/M) = M δ^M_{k,0}` | 正の虚指数版から符号反転で得る補助。必要十分版からの導出は `expPhase_sum_of_necSuf` |
+| `Ising2D.expPhase_sum` / `expPhase_sum_of_necSuf` | `∑_{j=1}^M exp(-√-1·2πjk/M) = M δ^M_{k,0}`。`expPhase_sum_of_necSuf` は必要十分版からの導出 | 正の虚指数版から符号反転で得る補助 |
 | `Ising2D.deltaMod` | `δ^M_{(μ,ν)}` の整数添字版 | `parts/004/007_definition_…` |
 | `Ising2D.hatZ` / `hatZPlus` / `hatZMinus` | `hat(Z)_μ^{(±)}` | `<def_integer_momentum_hatZ>` |
 | `Ising2D.hatY` | `hat(Y)_μ` | `<def_integer_momentum_hatY>` |

@@ -19,6 +19,7 @@ export default defineBlocks([
     title: { text: "等間隔点の平均は積分に収束する" },
     labels: ["riemann_sum_to_integral"],
     lean: ["Ising2D.riemann_sum_to_integral", "Ising2D.riemann_sum_to_integral_error", "Ising2D.continuityModulus_well_defined_nonneg", "Ising2D.continuityModulus_tendsto_zero","Ising2D.riemann_sum_to_integral_indep_delta"],
+    symbolUses: [{ from: "real_cos_sin_and_pi_used_without_proof", tex: String.raw`\pi`, lean: "Real.pi" }],
     statement: [
       paragraph([
         "以下では、次を外部前提として用いる。有界閉区間 ",
@@ -61,7 +62,7 @@ export default defineBlocks([
         " を連続関数とし、",
         math(String.raw`\delta \in [0,1]`),
         " を固定する（**周期性は仮定しない**）。",
-        math(String.raw`\pi \in \mathbb{R}`),
+        math(String.raw`\pi`),
         " は ",
         ref("real_cos_sin_and_pi_used_without_proof"),
         " の円周率である。",

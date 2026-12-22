@@ -33,6 +33,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 namespace Ising2D
 
@@ -45,12 +46,11 @@ noncomputable def kappaP (P : IsingParam) : ℝ := 2 * P.K1 - 2 * P.K2star
 noncomputable def AP (P : IsingParam) : ℝ :=
   Real.sinh (2 * P.K1) * Real.sinh (2 * P.K2star)
 
-/-- `1 - cos θ = 2 sin²(θ/2)`（原文の倍角公式の使用箇所）。 -/
+/-- `1 - cos θ = 2 sin²(θ/2)`（人手 `gamma_kappa_identity` の Step 1 の、`real_cos_sin_and_pi_used_without_proof` の
+半角の公式の行と、それに続く `ℝ` の四則の行）。 -/
 theorem one_sub_cos_eq (θ : ℝ) : 1 - Real.cos θ = 2 * Real.sin (θ / 2) ^ 2 := by
-  have h := Real.cos_two_mul (θ / 2)
-  rw [show 2 * (θ / 2) = θ by ring] at h
-  have hs := Real.sin_sq_add_cos_sq (θ / 2)
-  rw [h]; nlinarith [hs]
+  rw [imported_real_cos_half_angle θ]  -- `cos θ = 1 - 2 sin²(θ/2)`（半角の公式）
+  ring                                 -- `ℝ` の四則
 
 /-- **人手証明 `gamma_kappa_identity` の第 1 式**:
 `γ_1(θ) = cosh κ + 2A sin²(θ/2)`。 -/

@@ -1949,6 +1949,7 @@ X^{k+1}P
     title: { tex: String.raw`n\in\mathbb Z\text{ について }\exp(-i(2\pi n_{\mathbb R})_{\mathbb C}) = 1_{\mathbb C}` },
     labels: ["exp_of_negative_i_two_pi_integer_is_one"],
     lean: ["Ising2D.exp_neg_I_two_pi_integer_eq_one"],
+    symbolUses: [{ from: "real_cos_sin_and_pi_used_without_proof", tex: String.raw`\pi`, lean: "Real.pi" }],
     statement: [
       paragraph([
         math(String.raw`n\in\mathbb Z`),
@@ -1963,7 +1964,7 @@ X^{k+1}P
         "）は ",
         ref("inclusion_rr_to_cc"),
         " の像、",
-        math(String.raw`\pi\in\mathbb R`),
+        math(String.raw`\pi`),
         " は ",
         ref("real_cos_sin_and_pi_used_without_proof"),
         " の円周率である。主張の ",

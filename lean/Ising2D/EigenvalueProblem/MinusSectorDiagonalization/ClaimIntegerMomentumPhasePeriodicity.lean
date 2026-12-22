@@ -6,32 +6,47 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMom
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealDifference
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfITwoPiIntegerIsOne
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 
 namespace Ising2D
 
 /-- 本文 `exp_of_negative_i_two_pi_integer_is_one`: 整数回転の位相。 -/
 theorem exp_neg_I_two_pi_integer_eq_one (n : ℤ) :
     Complex.exp ((-Complex.I) * (((2 * Real.pi * (n : ℝ) : ℝ) : ℂ))) = 1 := by
+  -- 準備: `(-n)_ℝ = -(n_ℝ)`
+  have hneg : (((-n : ℤ) : ℝ)) = -((n : ℤ) : ℝ) :=
+    calc (((-n : ℤ) : ℝ))
+        = (((0 - n : ℤ) : ℝ)) := by rw [zero_sub]
+                                  -- `def_theta_tilde` の `a_ℝ := ι(a)` と ℤ で `-n = 0_ℤ - n`
+      _ = ((0 : ℤ) : ℝ) - ((n : ℤ) : ℝ) := inclusion_zz_to_rr_preserves_difference 0 n
+                                  -- `inclusion_zz_to_rr_preserves_difference`（`a → 0_ℤ`, `b → n`）
+      _ = 0 - ((n : ℤ) : ℝ) := by rw [inclusion_zz_to_rr_zero_intCast]
+                                  -- `inclusion_zz_to_rr` の `ι(0_ℤ) := 0_ℝ`
+      _ = 0 + -((n : ℤ) : ℝ) := real_sub_eq_add_neg _ _
+                                  -- `def_real_difference`（`y → 0_ℝ`, `z → n_ℝ`）
+      _ = -((n : ℤ) : ℝ) := zero_add _
+                                  -- `0_ℝ` は ℝ の加法の単位元（`set_and_algebra_notation`）
   calc
     Complex.exp ((-Complex.I) * (((2 * Real.pi * (n : ℝ) : ℝ) : ℂ)))
         = Complex.exp (-(Complex.I * (((2 * Real.pi * (n : ℝ) : ℝ) : ℂ)))) := by
           rw [neg_I_mul_eq_neg_of_I_mul]
-    _ = ((Real.cos (2 * Real.pi * (n : ℝ)) : ℝ) : ℂ) -
-          Complex.I * ((Real.sin (2 * Real.pi * (n : ℝ)) : ℝ) : ℂ) :=
-            exp_neg_I_mul_real_eq_cos_sub_I_mul_sin _
-    _ = ((1 : ℝ) : ℂ) -
-          Complex.I * ((Real.sin (2 * Real.pi * (n : ℝ)) : ℝ) : ℂ) := by
-            rw [mul_comm (2 * Real.pi) (n : ℝ), Real.cos_int_mul_two_pi]
-    _ = ((1 : ℝ) : ℂ) - Complex.I * ((0 : ℝ) : ℂ) := by
-          rw [show 2 * Real.pi * (n : ℝ) = ((2 * n : ℤ) : ℝ) * Real.pi by
-            push_cast
-            ring, Real.sin_int_mul_pi]
-    _ = (1 : ℂ) - Complex.I * 0 := rfl
-    _ = (1 : ℂ) - 0 := by rw [complex_times_zero_is_zero]
-    _ = (1 : ℂ) + (-0) := by rw [sub_eq_add_neg]
-    _ = (1 : ℂ) + (-1 : ℂ) * 0 := by rw [neg_one_mul]
-    _ = (1 : ℂ) + 0 := by rw [complex_times_zero_is_zero]
-    _ = (1 : ℂ) := by rw [add_zero]
+          -- `negative_i_times_complex_is_negation_of_i_times`（`z → (2πn_ℝ)_ℂ`）
+    _ = Complex.exp (Complex.I * (((-(2 * Real.pi * (n : ℝ)) : ℝ) : ℂ))) := by
+          rw [I_mul_real_neg_eq_neg_I_mul]
+          -- `i_times_negated_real_is_negation_of_i_times`（`θ → 2πn_ℝ`）を右辺から左辺へ
+    _ = Complex.exp (Complex.I * (((2 * Real.pi * (-((n : ℤ) : ℝ)) : ℝ) : ℂ))) := by
+          rw [real_times_negation_is_negation_of_product]
+          -- `real_times_negation_is_negation_of_product`（`x → 2π`, `t → n_ℝ`）を右辺から左辺へ
+    _ = Complex.exp (Complex.I * (((2 * Real.pi * (((-n : ℤ) : ℝ)) : ℝ) : ℂ))) := by
+          rw [hneg]
+          -- 準備の `(-n)_ℝ = -(n_ℝ)` を右辺から左辺へ
+          -- 本文の次の行（`def_theta_tilde` の `a_ℝ := ι(a)`（`a → -n`））は、Lean では同じ式なので要らない
+    _ = 1 := exp_of_i_two_pi_integer_is_one (-n)
+          -- `exp_of_i_two_pi_integer_is_one`（`n → -n`）
 
 /-- 本文 `integer_momentum_phase_periodicity`: 整数運動量の位相は一周期で 1。 -/
 theorem integerMomentum_phase_periodicity (r : ℕ) (μ : ℤ) :

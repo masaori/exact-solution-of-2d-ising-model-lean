@@ -124,7 +124,7 @@ theorem hatFermi_conjugate_index_nonzero (P : IsingParam) (M : ℕ) (hM : 2 ≤ 
           -- 4 行目: (∵ def_gamma1_gamma2_of_theta を -θ_μ に適用)
       _ = P.const.c1 * P.const.c2star
             - P.const.s1 * P.const.s2star * Real.cos (thetaInteger M μ) := by
-          rw [Real.cos_neg]
+          rw [imported_real_cos_neg]
           -- 5 行目: (∵ real_cos_sin_and_pi_used_without_proof の偶奇性 (θ → θ_μ))
       _ = gamma1R P.const (thetaInteger M μ) := rfl
           -- 6 行目: (∵ def_gamma1_gamma2_of_theta)

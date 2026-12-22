@@ -73,10 +73,10 @@ private theorem gamma2_neg_minus_general_theta (P : IsingParam) (θ : ℝ) :
         rw [I_mul_real_neg_eq_neg_I_mul]          -- 2 行目: `i_times_negated_real_is_negation_of_i_times`
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (Real.sin (-θ) : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [Real.cos_neg]                      -- 3 行目: `real_cos_sin_and_pi_used_without_proof` の余弦の偶性
+        rw [imported_real_cos_neg]             -- 3 行目: `real_cos_sin_and_pi_used_without_proof` の余弦の偶性
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (-(Real.sin θ : ℂ)) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [Real.sin_neg, Complex.ofReal_neg] -- 4 行目: `real_cos_sin_and_pi_used_without_proof` の正弦の奇性
+        rw [imported_real_sin_neg, Complex.ofReal_neg] -- 4 行目: `real_cos_sin_and_pi_used_without_proof` の正弦の奇性
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
         rw [← Complex.ofReal_neg, I_mul_real_neg_eq_neg_I_mul] -- 5 行目: `i_times_negated_real_is_negation_of_i_times`
@@ -115,9 +115,7 @@ private theorem conj_exp_I_mul_real_minus_general_theta (θ : ℝ) :
     star (Complex.exp (Complex.I * (θ : ℂ))) = Complex.exp (-(Complex.I * (θ : ℂ))) :=
   calc star (Complex.exp (Complex.I * (θ : ℂ)))
       = star (((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ)) := by
-        rw [complex_numbers_form_a_field_mul_comm Complex.I, Complex.exp_mul_I,
-          ← Complex.ofReal_cos, ← Complex.ofReal_sin,
-          complex_numbers_form_a_field_mul_comm _ Complex.I]
+        rw [imported_real_euler]
                                                                    -- 1 行目: `real_cos_sin_and_pi_used_without_proof` の Euler の公式
     _ = star ((Real.cos θ : ℝ) : ℂ) + star (Complex.I * ((Real.sin θ : ℝ) : ℂ)) := by
         rw [complex_conjugate_of_sum_two]         -- 2 行目: `complex_conjugate_of_sum` を `m = 2` で

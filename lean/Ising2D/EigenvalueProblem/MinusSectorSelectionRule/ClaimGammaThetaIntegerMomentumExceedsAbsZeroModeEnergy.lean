@@ -14,9 +14,9 @@
 | Step 2（`cosh|e(0)| < cosh γ(θ_μ)`）: 含意の鎖 3 行と、`cosh|e(0)|` から `cosh γ(θ_μ)` までの 9 行 | `cosh_abs_zeroModeEnergy_lt_cosh_gammaFn_thetaInteger` |
 | Step 3（`γ(θ_μ) > |e(0)| ≥ e(0)`） | `gammaFn_thetaInteger_gt_abs_zeroModeEnergy` |
 
-- 主張の前提「`t ∈ ℝ` について `cos t ≤ 1` であり、`cos t = 1` となるのはある `k ∈ ℤ` で `t = 2πk_ℝ` のときに限る」は、
-  本文が全実数への拡張が未整備のまま前提とする性質で、mathlib の `Real.cos_le_one`・`Real.cos_eq_one_iff` で受け取る
-  （`gamma1_lower_bound_all_theta` の具体版が `Real.cos_le_one` を受け取るのと同じ扱い）。
+- Step 1 の `cos θ_μ ≤ 1` と `θ_μ = 2πk_ℝ`、Step 2 の `cos 0 = 1` は、本文 `real_cos_sin_and_pi_used_without_proof` の
+  上界・余弦が 1 になる点・0 と π での値で、その具体版 `imported_real_cos_le_one`・`imported_real_cos_eq_one`・
+  `imported_real_cos_zero` を使う。
 - 本文の整数 `M_col` は、Lean の `M : ℕ` の像 `ι_{ℕ→ℤ}(M)`（`inclusionNNtoZZ M`）である（`thetaInteger` の分母と同じ）。
   本文の `μ ∈ ℤ_{≥1}` に `inclusion_zz_to_rr_of_positive_is_at_least_one`（Lean では `ℕ` の元について述べてある）を当てる段は、
   `μ` を `ℕ` の元の像として書き直し（`inclusionNNtoZZ_exists_preimage_of_nonneg`）、`inclusion_zz_to_rr_of_natCast` で移す（Lean だけの段）。
@@ -51,18 +51,17 @@ theorem cos_thetaInteger_lt_one (M : ℕ) (hM : 2 ≤ M) (μ : ℤ)
     exact_mod_cast (show M ≠ 0 by omega)
   -- `2π > 0`（`pi_is_positive` と `real_zero_less_than_two`）
   have h2pi : (0 : ℝ) < 2 * Real.pi := mul_pos real_zero_less_than_two pi_is_positive
-  -- 前提より `cos θ_μ ≤ 1`
-  have hle : Real.cos (thetaInteger M μ) ≤ 1 := Real.cos_le_one _
+  -- `real_cos_sin_and_pi_used_without_proof` の上界より `cos θ_μ ≤ 1`
+  have hle : Real.cos (thetaInteger M μ) ≤ 1 := imported_real_cos_le_one _
   have hne : Real.cos (thetaInteger M μ) ≠ 1 := by
     intro h1
-    -- 前提より `θ_μ = 2πk_ℝ` を満たす `k ∈ ℤ` がある
-    obtain ⟨k, hk⟩ := (Real.cos_eq_one_iff (thetaInteger M μ)).1 h1
+    -- `real_cos_sin_and_pi_used_without_proof` の余弦が 1 になる点より `θ_μ = 2πk_ℝ` を満たす `k ∈ ℤ` がある
+    obtain ⟨k, hk⟩ := imported_real_cos_eq_one (thetaInteger M μ) h1
     -- `2πμ_ℝ/(M_col)_ℝ = 2πk_ℝ`（`def_theta_integer_momentum` と `θ_μ = 2πk_ℝ`）
     have l1 : 2 * Real.pi * (μ : ℝ) / ((Mz : ℤ) : ℝ) = 2 * Real.pi * (k : ℝ) :=
       calc 2 * Real.pi * (μ : ℝ) / ((Mz : ℤ) : ℝ)
           = thetaInteger M μ := rfl
-        _ = (k : ℝ) * (2 * Real.pi) := hk.symm
-        _ = 2 * Real.pi * (k : ℝ) := mul_comm _ _
+        _ = 2 * Real.pi * (k : ℝ) := hk
     -- `μ_ℝ/(M_col)_ℝ = k_ℝ`（両辺に `(2π)^{-1}` を掛ける）
     have l2 : (μ : ℝ) / ((Mz : ℤ) : ℝ) = (k : ℝ) :=
       calc (μ : ℝ) / ((Mz : ℤ) : ℝ)
@@ -167,7 +166,7 @@ theorem cosh_abs_zeroModeEnergy_lt_cosh_gammaFn_thetaInteger (P : IsingParam) (M
                                           -- `arccosh_properties` (2)（`y → γ_1(0)`）
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * Real.cos 0 := rfl
                                           -- `def_gamma1_gamma2_of_theta`（`θ → 0`）
-    _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * 1 := by rw [Real.cos_zero]
+    _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * 1 := by rw [imported_real_cos_zero]
                                           -- `real_cos_sin_and_pi_used_without_proof` の 0 と π での値
     _ < P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * Real.cos (thetaInteger M μ) := i3
                                           -- 上の含意の鎖

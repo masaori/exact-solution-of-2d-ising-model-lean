@@ -47,6 +47,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
@@ -71,8 +72,8 @@ theorem IsingParam.c2_pos : 0 < P.const.c2 :=
 ここで使うのは左から右への向きだけである。
 必要十分版 `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` との対応: 1 行目は同じ、2〜5 行目は必要十分版の `N·k = m` の段、
 `k` が奇数であることの鎖と Step 3 の鎖は同じである。
-`sin t = 0 ⟹ ∃k ∈ ℤ, t = kπ` と `cos` の `2π` 周期性・`cos π = -1` は人手が持ち込む ℝ の三角関数の性質で、
-mathlib の `Real.sin_eq_zero_iff`・`Real.cos_add_int_mul_two_pi`・`Real.cos_pi` で受け取る。
+`sin t = 0 ⟹ ∃k ∈ ℤ, t = kπ` と `cos` の `2π` 周期性・`cos π = -1` は `real_cos_sin_and_pi_used_without_proof` の
+正弦が 0 になる点・`2π` 周期性・`π` での値（`imported_real_sin_eq_zero`・`imported_real_cos_period`・`imported_real_cos_pi`）で受け取る。
 `thetaTilde_mul_M` を必要十分版 `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` に渡す導出は
 `ClaimGamma2TildeNonzeroFromNecSuf.lean` の `cos_thetaTilde_eq_neg_one_of_sin_eq_zero_of_necSuf`。 -/
 theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ)
@@ -84,10 +85,9 @@ theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : 
   have hpi : Real.pi ≠ 0 := ne_of_gt pi_is_positive
     -- `pi_is_positive`
   -- Step 2 の鎖の 1 行目: `sin θ~_μ = 0 ⟹ ∃k ∈ ℤ, θ~_μ = kπ`
-  obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaTilde M μ = (k : ℝ) * Real.pi := by
-    obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.1 hsin
-    exact ⟨n, hn.symm⟩
-    -- `sin t = 0 ⟺ ∃k ∈ ℤ, t = kπ`（`t → θ~_μ`）
+  obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaTilde M μ = (k : ℝ) * Real.pi :=
+    imported_real_sin_eq_zero (thetaTilde M μ) hsin
+    -- `real_cos_sin_and_pi_used_without_proof` の正弦が 0 になる点（`θ → θ~_μ`）
   -- 2 行目: `2π(μ − 1/2)/M_col = kπ`
   have h2 : 2 * Real.pi * ((μ : ℝ) - 1 / 2) / ((inclusionNNtoZZ M : ℤ) : ℝ) = (k : ℝ) * Real.pi := hk
     -- `antiperiodic_exp_sum` の `θ~_μ` の定義
@@ -145,10 +145,10 @@ theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : 
         rw [inclusion_zz_to_rr_of_one_intCast]
     _ = Real.cos (((2 * (l : ℝ) + 1)) * Real.pi) := by norm_num
     _ = Real.cos (Real.pi + 2 * Real.pi * (l : ℝ)) := by ring
-    _ = Real.cos Real.pi := by
-        rw [mul_comm (2 * Real.pi) (l : ℝ)]
-        exact Real.cos_add_int_mul_two_pi Real.pi l
-    _ = -1 := Real.cos_pi
+    _ = Real.cos Real.pi := imported_real_cos_period Real.pi l
+        -- `real_cos_sin_and_pi_used_without_proof` の `2π` 周期性（`θ → π`、`k → l`）
+    _ = -1 := imported_real_cos_pi
+        -- `real_cos_sin_and_pi_used_without_proof` の `0` と `π` での値
 
 /-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 1**: `c_1 cos θ − s_1c_2 = 0` と `c_1 cos θ = s_1c_2` の
 同値を示す二つの鎖（同値の鎖の 5 行目の根拠）。人手の 8 行と 3 行に 1 段ずつ対応する。

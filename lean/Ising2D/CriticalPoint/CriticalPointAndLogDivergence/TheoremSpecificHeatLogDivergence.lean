@@ -248,7 +248,8 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
       _ ≤ 1/2 := by nlinarith [sq_nonneg (q - 1/2)]
   have hkL : |kappaK K| * L ≤ 1/2 := hxlog _ hkpos (by linarith)
   have hinv2pi : 1 / (2 * Real.pi) ≤ 0.1592 := by
-    have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
+    have hpil : (3.141592:ℝ) ≤ Real.pi := imported_real_pi_bounds.1
+      -- `real_cos_sin_and_pi_used_without_proof` の円周率の数値
     rw [div_le_iff₀ (by positivity)]
     nlinarith [hpil]
   have hGa := abs_Gsecond_le hκ hhalf
@@ -408,7 +409,8 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
 /-- **人手証明 Step 7**: `|d²f/dK²(K) - (8/π)log(1/|K-K_c|)| ≤ 49`。 -/
 theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
     |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |K - Kc|)| ≤ 49 := by
-  have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
+  have hpil : (3.141592:ℝ) ≤ Real.pi := imported_real_pi_bounds.1
+    -- `real_cos_sin_and_pi_used_without_proof` の円周率の数値
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have h43 : |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|)| ≤ 43.46 := by
     rw [deriv_deriv_fFun (pos_of_mem_Dnbhd hK) hKc]

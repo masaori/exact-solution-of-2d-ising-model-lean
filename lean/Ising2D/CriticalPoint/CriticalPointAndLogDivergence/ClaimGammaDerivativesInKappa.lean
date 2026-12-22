@@ -39,6 +39,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 namespace Ising2D
 
@@ -300,8 +301,22 @@ theorem abs_dgammaK_le_one {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : |dgammaK θ 
 private theorem continuous_cosh_from_derivative : Continuous Real.cosh :=
   continuous_iff_continuousAt.mpr (fun x => (cosh_derivative x).continuousAt)
 
+/-- 人手証明 (4) の「1 変数の関数」の段: `sin` は `real_cos_sin_and_pi_used_without_proof` の連続性より連続。 -/
+private theorem continuous_sin_from_imported : Continuous Real.sin :=
+  Metric.continuous_iff.mpr fun θ₀ ε hε => by
+    obtain ⟨δ, hδ, h⟩ := imported_real_cos_sin_continuity θ₀ ε hε
+    exact ⟨δ, hδ, fun θ hθ => by
+      rw [Real.dist_eq] at hθ ⊢
+      exact (h θ hθ).2⟩
+
+/-- `u ↦ sin(u/2)` は連続な関数の合成として連続（人手証明 (4) の「1 変数の関数」の段）。 -/
+private theorem continuous_sin_half : Continuous fun u : ℝ => Real.sin (u / 2) :=
+  continuous_sin_from_imported.comp (continuous_id.div_const 2)
+
 theorem continuous_Sfun : Continuous fun p : ℝ × ℝ => Sfun p.1 p.2 := by
-  unfold Sfun; fun_prop
+  unfold Sfun
+  exact ((Real.continuous_sinh.comp (continuous_snd.div_const 2)).pow 2).add
+    ((continuous_sin_half.comp continuous_fst).pow 2)
 
 theorem continuous_gammaK : Continuous fun p : ℝ × ℝ => gammaK p.1 p.2 := by
   unfold gammaK
@@ -364,7 +379,8 @@ theorem continuousOn_d2gammaK {κ₁ κ₂ : ℝ} (h₁ : 0 < κ₁) :
 /-! ## `θ` を動かしたときの連続性（積分のために使う） -/
 
 theorem continuous_Sfun_fixed (κ : ℝ) : Continuous fun θ : ℝ => Sfun θ κ := by
-  unfold Sfun; fun_prop
+  unfold Sfun
+  exact continuous_const.add (continuous_sin_half.pow 2)
 
 theorem continuous_Qfun_fixed (κ : ℝ) : Continuous fun θ : ℝ => Qfun θ κ := by
   unfold Qfun

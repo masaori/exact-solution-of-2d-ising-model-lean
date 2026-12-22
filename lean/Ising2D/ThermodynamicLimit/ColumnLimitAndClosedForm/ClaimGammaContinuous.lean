@@ -16,16 +16,25 @@
 Step 3（合成）は `gamma_is_continuous` の証明の中の同名の段が対応する。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 namespace Ising2D
 
 open Real
 
-/-- 人手証明 Step 1: `γ_1` は連続（定数と `cos` の 1 次式）。全実数上の `cos` とその連続性、連続関数の積と差の
-連続性は本文が `remark_real_analysis_escape_point` の (R0) として前提に置くもので、mathlib で受ける。 -/
+/-- 人手証明 Step 1: `γ_1` は連続（定数と `cos` の 1 次式）。`cos` の連続性は `real_cos_sin_and_pi_used_without_proof` の
+連続性で受ける。連続関数の積と差の連続性は本文が `remark_real_analysis_escape_point` の (R0) として前提に置くもので、
+mathlib で受ける。 -/
 theorem continuous_gamma1R (K : IsingConst) : Continuous (gamma1R K) := by
+  -- `cos : ℝ → ℝ` は連続（`real_cos_sin_and_pi_used_without_proof` の連続性）
+  have hcos : Continuous Real.cos :=
+    Metric.continuous_iff.mpr fun θ₀ ε hε => by
+      obtain ⟨δ, hδ, h⟩ := imported_real_cos_sin_continuity θ₀ ε hε
+      exact ⟨δ, hδ, fun θ hθ => by
+        rw [Real.dist_eq] at hθ ⊢
+        exact (h θ hθ).1⟩
   unfold gamma1R
-  exact continuous_const.sub (continuous_const.mul Real.continuous_cos)
+  exact continuous_const.sub (continuous_const.mul hcos)
 
 /-- **人手証明 `gamma_is_continuous`**: `γ` は `ℝ` 上連続。人手証明の Step 1・Step 2・Step 3 に
 1 対 1 に対応する。連続関数の積・差・和・合成の連続性、

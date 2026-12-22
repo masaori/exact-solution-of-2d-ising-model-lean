@@ -348,32 +348,22 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
       _ = (M : ℂ) * 0 := (complex_times_zero_is_zero _).symm
       _ = (M : ℂ) * deltaMod M k 0 := by rw [deltaMod, sub_zero, if_neg hdvd]
 
-/-- 正の虚指数の和から得る、転送行列の負の虚指数に使う形。 -/
+/-- 正の虚指数の和から得る、転送行列の負の虚指数に使う形。
+`expPhase M t` を指数の実部の積の形に読み直す段だけが Lean の段で、和は `expPhasePositive_sum` を `-k` で当てる。 -/
 theorem expPhase_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
     ∑ j : Fin M, expPhase M (finIndexToZZ M j * k) = (M : ℂ) * deltaMod M k 0 := by
-  let positivePhase : ℤ → ℂ := fun t =>
-    Complex.exp (Complex.I * ((((2 : ℝ) * Real.pi * (t : ℝ) / (M : ℝ) : ℝ) : ℂ)))
-  have hsign (t : ℤ) : expPhase M t = positivePhase (-t) := by
-    dsimp [expPhase, positivePhase]
-    congr 1
-    push_cast
-    ring
   calc
     (∑ j : Fin M, expPhase M (finIndexToZZ M j * k)) =
-        ∑ j : Fin M, positivePhase (finIndexToZZ M j * -k) := by
+        ∑ j : Fin M, Complex.exp (Complex.I *
+          ((((2 : ℝ) * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * ((-k : ℤ) : ℝ) /
+            (M : ℝ) : ℝ) : ℂ))) := by
           apply Finset.sum_congr rfl
           intro j _
-          rw [hsign]
+          dsimp [expPhase]
           congr 1
+          push_cast
           ring
-    _ = (M : ℂ) * deltaMod M (-k) 0 := by
-      have hpos := expPhasePositive_sum hM (-k)
-      convert hpos using 1
-      apply Finset.sum_congr rfl
-      intro j _
-      dsimp [positivePhase]
-      rw [inclusion_zz_to_rr_preserves_product]
-      ring
+    _ = (M : ℂ) * deltaMod M (-k) 0 := expPhasePositive_sum hM (-k)
     _ = (M : ℂ) * deltaMod M k 0 := by simp [deltaMod]
 
 end Ising2D
