@@ -369,7 +369,7 @@ z\cdot 1_{\mathbb{C}}
       tex: "\\mathbb{C}\\text{の乗法群}",
     },
     labels: ["multiplicative_group_of_cc"],
-    lean: ["Ising2D.multiplicative_group_of_cc", "Ising2D.multiplicative_group_of_cc_chain_ne_zero_iff", "Ising2D.multiplicative_group_of_cc_chain_mul_ne_zero", "Ising2D.multiplicative_group_of_cc_chain_one_ne_zero", "Ising2D.multiplicative_group_of_cc_chain_inverse", "Ising2D.multiplicative_group_of_cc_chain_inverse_unique", "Ising2D.multiplicative_group_of_cc_chain_inv_eq", "Ising2D.multiplicative_group_of_cc_chain_one_div"],
+    lean: ["Ising2D.multiplicative_group_of_cc", "Ising2D.multiplicative_group_of_cc_chain_ne_zero_iff", "Ising2D.multiplicative_group_of_cc_chain_mul_ne_zero", "Ising2D.multiplicative_group_of_cc_chain_one_ne_zero", "Ising2D.multiplicative_group_of_cc_chain_inverse", "Ising2D.multiplicative_group_of_cc_chain_inverse_unique", "Ising2D.multiplicative_group_of_cc_chain_inv_eq", "Ising2D.multiplicative_group_of_cc_mul_inv_cancel", "Ising2D.multiplicative_group_of_cc_chain_one_div"],
     statement: [
       paragraph([
         ref("def_nonzero_complex_numbers"),

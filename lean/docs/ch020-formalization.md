@@ -158,6 +158,8 @@
 
 ### 1.5 `MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimElementarySineBounds.lean`（ラベル `elementary_sine_bounds`・`sine_half_angle_linear_bounds`・`def_sine_bound_constant`）
 
+本文で証明せずに用いる三角関数の性質と円周率の数値は `MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/TheoremRealCosSinAndPiUsedWithoutProof.lean` に対応する。
+
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
 | `Ising2D.pi_squared_numerical_bounds` | `9.8696 ≤ π² ≤ 9.8697` | `pi_squared_numerical_bounds` |

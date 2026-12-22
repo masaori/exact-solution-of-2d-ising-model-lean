@@ -7,12 +7,12 @@
 **具体版**（人手証明と同じ抽象度）。必要十分版は置かない（主張に固有の内容は `t = θ/2` と置いて `θ ∈ [0,π]` に制限することだけで、
 使う正弦の評価は本文で証明せずに持ち込む）。
 
-- 一般の `t ∈ [0,π/2]` の評価は、本文が証明なしで持ち込む性質を
-  `Real.sin_ge_sub_cube`・`Real.sin_le` から `t = θ/2` に当てて引く。
-- `π` の数値評価は `Real.pi_gt_d6` / `Real.pi_lt_d6`。
+- 一般の `t ∈ [0,π/2]` の評価は、本文が証明なしで持ち込む `imported_real_sin_near_zero` を `t = θ/2` に当てて引く。
+- `π` の数値評価は `imported_real_pi_bounds` を使う。
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 
@@ -25,11 +25,11 @@ noncomputable def c0 : ℝ := 1 - Real.pi ^ 2 / 24
 
 /-- **人手 `pi_squared_numerical_bounds`**: `9.8696 ≤ π² ≤ 9.8697`。
 人手が `remark_real_analysis_facts_R3_R4` から持ち込む円周率の数値の評価 `3.141592 ≤ π ≤ 3.141593` は
-mathlib の `Real.pi_gt_d6`・`Real.pi_lt_d6` で、`π > 0` は `pi_is_positive` で引く。
+`imported_real_pi_bounds` で、`π > 0` は `pi_is_positive` で引く。
 二つの `calc` は人手の二本の鎖と 1 対 1 である（下界の鎖は右から左へ読む）。 -/
 theorem pi_squared_numerical_bounds : (9.8696 : ℝ) ≤ Real.pi ^ 2 ∧ Real.pi ^ 2 ≤ 9.8697 := by
-  have hl : (3.141592 : ℝ) ≤ Real.pi := Real.pi_gt_d6.le
-  have hu : Real.pi ≤ 3.141593 := Real.pi_lt_d6.le
+  have hl : (3.141592 : ℝ) ≤ Real.pi := imported_real_pi_bounds.1
+  have hu : Real.pi ≤ 3.141593 := imported_real_pi_bounds.2
   have hpos : 0 < Real.pi := pi_is_positive                    -- `pi_is_positive`
   constructor
   · calc (9.8696 : ℝ)
@@ -62,7 +62,8 @@ theorem elementary_sine_bounds_cube {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ Rea
   -- `0 ≤ θ ≤ π` の各辺を `2 > 0` で割って `θ/2 ∈ [0, π/2]`
   have hh : (0:ℝ) ≤ θ / 2 := by linarith
   have hhπ : θ / 2 ≤ Real.pi / 2 := by linarith
-  have hlower : θ / 2 - (θ / 2) ^ 3 / 6 ≤ Real.sin (θ / 2) := Real.sin_ge_sub_cube hh
+  have hlower : θ / 2 - (θ / 2) ^ 3 / 6 ≤ Real.sin (θ / 2) :=
+    (imported_real_sin_near_zero (θ / 2) ⟨hh, hhπ⟩).1
   calc θ / 2 - Real.sin (θ / 2)
       ≤ θ / 2 - (θ / 2 - (θ / 2) ^ 3 / 6) := sub_le_sub_left hlower _
     _ = 1 / 6 * (θ / 2) ^ 3 := by ring
@@ -99,7 +100,8 @@ theorem elementary_sine_bounds_linear {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ R
   -- 直前の不等式の両辺に `1` を足す
   have hone : 1 + -(1 / 6) * (Real.pi ^ 2 / 4) ≤ 1 + -(1 / 6) * (θ / 2) ^ 2 :=
     add_le_add_right hneg 1
-  have hlower : θ / 2 - (θ / 2) ^ 3 / 6 ≤ Real.sin (θ / 2) := Real.sin_ge_sub_cube hh
+  have hnear := imported_real_sin_near_zero (θ / 2) ⟨hh, hhπ⟩
+  have hlower : θ / 2 - (θ / 2) ^ 3 / 6 ≤ Real.sin (θ / 2) := hnear.1
   refine ⟨?_, ?_⟩
   · -- 下からの評価
     calc Real.sin (θ / 2)
@@ -114,6 +116,6 @@ theorem elementary_sine_bounds_linear {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ R
       _ = c0 * (θ / 2) := by rw [c0, mul_comm]
                                         -- `def_sine_bound_constant` と ℝ の積の可換性
   · -- 上からの評価
-    exact Real.sin_le hh
+    exact hnear.2
 
 end Ising2D

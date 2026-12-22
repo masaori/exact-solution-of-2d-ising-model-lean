@@ -263,6 +263,7 @@ cd lean
   | `000_calculation_formulae_10_19.ts` の `<def_arcsin>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionArcsin.lean`（補題 `real_arcsin_of_negative`。第二の式だけを述べ、弧の長さで定める第一の式は弧の長さが Lean に無いので述べない。定義なので必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<arcsin_is_bijection>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArcsinIsBijection.lean`（主の宣言 `arcsin_is_bijection`。外部の書物に委ねる二点は `arcsin_on_unit_interval_saito_facts`。必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<arcsin_of_one_is_half_pi>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArcsinOfOneIsHalfPi.lean`（必要十分版は無い） |
+  | `000_calculation_formulae_10_19.ts` の `<real_cos_sin_and_pi_used_without_proof>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/TheoremRealCosSinAndPiUsedWithoutProof.lean`（本文が証明せずに用いる三角関数と円周率の性質） |
   | `000_calculation_formulae_10_19.ts` の `<pi_is_positive>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimPiIsPositive.lean`（必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<def_sin>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionSin.lean`（補題 `real_sin_mem_and_arcsin_sin`。定義なので必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<def_cos>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionCos.lean`（補題 `real_cos_eq_sqrt_one_sub_sin_sq`。定義なので必要十分版は無い） |
@@ -1076,6 +1077,9 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `exp_of_diagonal_matrix` | `Ising2D.matrixExp_diagonal_apply` / `matrixExp_diagonal`（人手の対角行列の積・冪・部分和の成分・極限の中間目標を証明の中でたどる。必要十分版 `NecSuf/ExpDiagonal.lean` からの導出 `matrixExp_diagonal_of_necSuf`・`exp_pi_apply_of_necSuf` は `ClaimExpOfDiagonalMatrixFromNecSuf.lean`） | `MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrix.lean` |
 | `real_exp_series_converges` | `Ising2D.real_exp_series_converges`（`MathematicalTools/MatrixExponentialAndCommutators/ClaimRealExpSeriesConverges.lean`。部分和 `realExpPartialSum` の単調性と、項が等比数列で上から抑えられることによる有界性の本文の鎖。補助は `real_exp_term_nonneg`・`realExpPartialSum_succ_sub`・`realExpPartialSum_monotone`・`real_exp_term_succ_le_half`・`real_exp_term_le_geometric`・`geometric_sum_half`・`realExpPartialSum_bddAbove`） |
 | `complex_exp_of_natural_number_multiple_is_power` | `Ising2D.complex_exp_of_natural_number_multiple_is_power`（`MathematicalTools/MatrixExponentialAndCommutators/ClaimComplexExpOfNaturalNumberMultipleIsPower.lean`。本文の零の場合と自然数についての帰納法に対応） |
+| `exp_of_i_pi_is_minus_one` | `Ising2D.exp_of_i_pi_is_minus_one`（`MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfIPiIsMinusOne.lean`。Euler の公式と π での余弦・正弦の値から示す） |
+| `exp_of_i_two_pi_integer_is_one` | `Ising2D.exp_of_i_two_pi_integer_is_one`（`MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfITwoPiIntegerIsOne.lean`。指数法則と整数についての帰納法から示す） |
+| `finite_geometric_sum_in_cc` | `Ising2D.finite_geometric_sum_in_cc`（`MathematicalTools/MatrixExponentialAndCommutators/ClaimFiniteGeometricSumInCC.lean`。有限和と複素数の逆元から示す） |
 | `real_exp_strictly_increasing` | `Ising2D.real_exp_strictly_increasing`（Step 1 の `a > 0` なら `exp(a) > 1` は `real_exp_gt_one_of_pos`。`real_exp_series_converges`・`scalar_exp_is_limit_of_partial_sums`（`K = ℝ`）・`scalar_exp_product`・`real_exp_positive` を具体版で引く。`MathematicalTools/MatrixExponentialAndCommutators/ClaimRealExpStrictlyIncreasing.lean`） | なし（まだ置いていない） |
 | `matrix_exp_series_converges` | `Ising2D.matrix_exp_series_converges`（`K = ℝ` または `ℂ` を `RCLike 𝕂` で。`MathematicalTools/MatrixExponentialAndCommutators/ClaimMatrixExpSeriesConverges.lean`。項のノルムを `‖A‖^m/m!` で抑え、実数の指数級数の収束へ帰着させる本文の鎖。補助は `matrixExpPartialSum`・`norm_matrix_pow_le`・`norm_matrix_exp_term`・`sum_norm_matrix_exp_term_le`・`summable_norm_matrix_exp_term`） |
 | `exp_converges` | `Ising2D.exp_converges`（`K = ℝ` または `ℂ` を `RCLike 𝕂` で。`MathematicalTools/MatrixExponentialAndCommutators/TheoremExpConverges.lean`。(1b) を `S_N → S` を仮定に置いた形で `Ising2D.exp_converges_entry_of_tendsto`。Step ごとの補助は `exp_converges_entry_norm_le`・`exp_converges_mulVec_of_tendsto`・`exp_converges_matrix_unit_expansion`・`exp_converges_linear_map_bound`・`exp_converges_linear_map_iterate`・`exp_converges_linear_map_series_tendsto`・`exp_converges_linear_map_series_add`・`exp_converges_linear_map_series_smul`、定義は `expConvergesConstant`（`c_Φ`）・`linMapExpPartialSum`（`T_N`）・`linMapExpSum`（`T`）） |
@@ -1204,8 +1208,9 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.ZY_coeffs_eq_zero` | `(Z_1,…,Z_M,Y_1,…,Y_M)` の複素係数和が零なら各係数が零 | `004/001`（**形式化時点の原文は TODO**） |
 | `Ising2D.ZY_linearIndependent_of_necSuf` | 上の主張を線型独立性の型で、必要十分版の特殊化として得た版（導出ファイル） | 同上 |
 | `Ising2D.expPhase` | 位相因子 `exp(-√-1·2πk/M)`（`k : ℤ`） | `<def_integer_momentum_hatZ>` / `<def_integer_momentum_hatY>` |
-| `Ising2D.expPhase_eq_one_iff` | `exp(-√-1·2πk/M) = 1 ⟺ M ∣ k` | `<exp_sum>` (a)(b) の場合分け |
-| `Ising2D.expPhase_sum` | `∑_{j=1}^M exp(-√-1·2πjk/M) = M δ^M_{k,0}` | `<exp_sum>` |
+| `Ising2D.expPhase_eq_one_iff` | `exp(-√-1·2πk/M) = 1 ⟺ M ∣ k`。`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimExpPhaseAuxiliary.lean` の参照用補助主張 | 整数運動量の参照用経路と必要十分版からの導出 |
+| `Ising2D.expPhasePositive_sum` | `∑_{j=1}^M exp(+√-1·2πjk/M) = M δ^M_{k,0}` | `<exp_sum>` の本文と対応する具体版 |
+| `Ising2D.expPhase_sum` | `∑_{j=1}^M exp(-√-1·2πjk/M) = M δ^M_{k,0}` | 正の虚指数版から符号反転で得る補助。必要十分版からの導出は `expPhase_sum_of_necSuf` |
 | `Ising2D.deltaMod` | `δ^M_{(μ,ν)}` の整数添字版 | `parts/004/007_definition_…` |
 | `Ising2D.hatZ` / `hatZPlus` / `hatZMinus` | `hat(Z)_μ^{(±)}` | `<def_integer_momentum_hatZ>` |
 | `Ising2D.hatY` | `hat(Y)_μ` | `<def_integer_momentum_hatY>` |

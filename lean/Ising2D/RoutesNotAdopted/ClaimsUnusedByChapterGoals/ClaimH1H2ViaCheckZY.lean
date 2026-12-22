@@ -36,6 +36,21 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- 参照用の指数位相経路で使う `expPhase (2M) M = -1`。 -/
+theorem expPhase_two_mul_half (hM : M ≠ 0) : expPhase (2 * M) (M : ℤ) = -1 := by
+  have hMC : ((M : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
+  have harg : -(2 * (Real.pi : ℂ) * Complex.I * (((M : ℤ) : ℂ))) / ((2 * M : ℕ) : ℂ)
+      = -((Real.pi : ℂ) * Complex.I) := by
+    push_cast
+    field_simp
+  rw [expPhase, harg, Complex.exp_neg, Complex.exp_pi_mul_I]
+  norm_num
+
+/-- 参照用の指数位相経路で使う `expPhase (2M) (-M) = -1`。 -/
+theorem expPhase_two_mul_neg_half (hM : M ≠ 0) : expPhase (2 * M) (-(M : ℤ)) = -1 := by
+  rw [show (-(M : ℤ)) = (-1 : ℤ) * (M : ℤ) by ring, expPhase_zpow, expPhase_two_mul_half hM]
+  norm_num
+
 /-- 共役添字での `check(Z)` の展開（参照用ノートへ退避した `H1_H2_via_check_Z_Y` の証明の 1 行目）:
 `check(Z)_{M+1-μ} = ∑_{k=1}^{M} Z_k e^{ik θ~_μ}`。この退避した経路の記録だけが使う。 -/
 theorem checkZ_conj_eq (hM : M ≠ 0) (μ : ℤ) :

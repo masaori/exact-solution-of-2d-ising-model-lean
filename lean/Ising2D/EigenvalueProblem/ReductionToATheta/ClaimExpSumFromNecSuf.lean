@@ -1,5 +1,5 @@
 /-
-# `<exp_sum>` — 具体版を必要十分版の特殊化として導出する
+# 指数和の負の虚指数版を必要十分版から導出する
 
 対応する人手証明:
 `parts/004_転送行列/008_claim_指数関数の和とクロネッカーのデルタの関係.typ` (`<exp_sum>`)
@@ -10,22 +10,23 @@
 
 | | 定理 | 何を仮定しているか |
 | --- | --- | --- |
-| **具体版** | `Ising2D.expPhase_sum`（`ClaimExpSum.lean`） | 複素指数関数 `exp(-2π√-1 k/M)` |
+| **本文と対応する具体版** | `Ising2D.expPhasePositive_sum`（`ClaimExpSum.lean`） | 複素指数関数 `exp(+2π√-1 k/M)` |
+| **符号反転で得る補助** | `Ising2D.expPhase_sum`（`ClaimExpSum.lean`） | 複素指数関数 `exp(-2π√-1 k/M)` |
 | **必要十分版** | `NecSuf.sum_zpow_primitiveRoot`（`NecSuf/RootOfUnitySum.lean`） | 任意の体 `K` と、その中の 1 の原始 `M` 乗根 `ζ` |
 
-本ファイルは、**具体版が必要十分版の特殊化にすぎないこと**を導出として書く
+本ファイルは、負の虚指数版を必要十分版の特殊化として導出する
 （`expPhase_sum_of_necSuf`）。特殊化で埋めるべきなのは
 
 * `zetaM M := exp(2π√-1/M)` が 1 の原始 `M` 乗根であること（`isPrimitiveRoot_zetaM`、
   mathlib の `Complex.isPrimitiveRoot_exp`）
 * 原文の位相因子が `zetaM M` の整数べきであること（`expPhase_eq_zetaM_zpow`）
 
-の 2 点だけである。したがって原文 `exp_sum` に効いているのは
-「1 の原始 `M` 乗根であること」と「割り算ができること」だけで、
-指数関数・円周率の解析的性質は効いていない。
+の 2 点だけである。この導出は、本文と対応する正の虚指数版の証明とは別に、
+負の虚指数版に必要な性質を示す。
 -/
 import Ising2D.NecSuf.RootOfUnitySum
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimExpPhaseAuxiliary
 
 namespace Ising2D
 
