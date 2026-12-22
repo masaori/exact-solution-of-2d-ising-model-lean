@@ -10,7 +10,7 @@ namespace Ising2D
 /-- **本文 `matrix_power_agrees_on_image_of_commuting_idempotent`**。
 `X`, `Y`, `P` は複素正方行列である。 -/
 theorem matrix_power_agrees_on_image_of_commuting_idempotent
-    {d : ℕ} (X Y P : Matrix (Fin d) (Fin d) ℂ)
+    {d : ℕ} (_hd : 0 < d) (X Y P : Matrix (Fin d) (Fin d) ℂ)
     (hPP : P * P = P) (hPY : P * Y = Y * P) (hXP : X * P = Y * P)
     (k : ℕ) : X ^ k * P = Y ^ k * P := by
   induction k with

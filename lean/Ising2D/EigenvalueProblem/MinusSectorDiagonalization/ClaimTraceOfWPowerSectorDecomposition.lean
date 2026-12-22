@@ -19,6 +19,9 @@ theorem matrix_power_agrees_on_image_tensorPow {M : ℕ}
     (X Y P : TensorPow M) (hPP : P * P = P) (hPY : P * Y = Y * P)
     (hXP : X * P = Y * P) (k : ℕ) : X ^ k * P = Y ^ k * P := by
   obtain ⟨d, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  have hd : 0 < d := by
+    obtain ⟨k, _⟩ := hord (fun _ => 0)
+    exact lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
   have hpow (A : TensorPow M) (j : ℕ) :
       numberedMatrix σ (A ^ j) = (numberedMatrix σ A) ^ j := by
     induction j with
@@ -35,7 +38,7 @@ theorem matrix_power_agrees_on_image_tensorPow {M : ℕ}
   apply numberedMatrix_injective hord hσ
   rw [numberedMatrix_mul hord hσ, numberedMatrix_mul hord hσ, hpow X k, hpow Y k]
   exact matrix_power_agrees_on_image_of_commuting_idempotent
-    (numberedMatrix σ X) (numberedMatrix σ Y) (numberedMatrix σ P)
+    hd (numberedMatrix σ X) (numberedMatrix σ Y) (numberedMatrix σ P)
     hPP' hPY' hXP' k
 
 /-- 本文 `trace_of_W_power_sector_decomposition`。 -/
