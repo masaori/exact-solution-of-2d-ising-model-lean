@@ -1729,6 +1729,88 @@ b
     },
   },
   {
+    id: "calculation_formulae_claim_real_product_of_positives_is_positive",
+    kind: "claim",
+    title: { text: "The product of positive real numbers is positive" },
+    labels: ["real_product_of_positives_is_positive"],
+    lean: ["Ising2D.real_product_of_positives_is_positive"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`a, b \in \mathbb{R}`),
+        ", ",
+        math(String.raw`0 < a`),
+        ", and ",
+        math(String.raw`0 < b`),
+        ". The product, ",
+        math(String.raw`0`),
+        ", and the order ",
+        math(String.raw`\leq`),
+        " are those of the ordered field ",
+        math(String.raw`\mathbb{R}`),
+        " in ",
+        ref("set_and_algebra_notation"),
+        ", and ",
+        math(String.raw`<`),
+        " is the strict order defined in ",
+        ref("def_real_strict_order"),
+        ". Then",
+      ]),
+      displayMath(String.raw`0 < a\cdot b`),
+      paragraph(["holds."]),
+    ],
+    proof: [
+      paragraph([
+        "Preparation. From ",
+        math(String.raw`0 < a`),
+        " and ",
+        math(String.raw`0 < b`),
+        " we obtain ",
+        math(String.raw`0 \leq a`),
+        ", ",
+        math(String.raw`0 \leq b`),
+        ", ",
+        math(String.raw`a \neq 0`),
+        ", and ",
+        math(String.raw`b \neq 0`),
+        ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0 < a
+&\Longrightarrow 0 \leq a\ \wedge\ 0 \neq a
+&&\bigl(\because\ \text{definition of strict order}\ (x \to 0,\ y \to a)\bigr)\\
+&\Longrightarrow 0 \leq a\ \wedge\ a \neq 0
+&&\bigl(\because\ \text{symmetry of equality}\ x = y \Rightarrow y = x\ (x \to a,\ y \to 0)\ \text{by contraposition}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+0 < b
+&\Longrightarrow 0 \leq b\ \wedge\ 0 \neq b
+&&\bigl(\because\ \text{definition of strict order}\ (x \to 0,\ y \to b)\bigr)\\
+&\Longrightarrow 0 \leq b\ \wedge\ b \neq 0
+&&\bigl(\because\ \text{symmetry of equality}\ x = y \Rightarrow y = x\ (x \to b,\ y \to 0)\ \text{by contraposition}\bigr)
+\end{aligned}`),
+      paragraph(["From these four facts,"]),
+      displayMath(String.raw`\begin{aligned}
+0 \leq a\ \wedge\ 0 \leq b
+&\Longrightarrow 0 \leq a\cdot b
+&&\bigl(\because\ \mathbb{R}\ \text{: compatibility of order and multiplication}\ (0 \leq x\ \wedge\ 0 \leq y) \Rightarrow 0 \leq x\cdot y\ (x \to a,\ y \to b)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+a \neq 0\ \wedge\ b \neq 0
+&\Longrightarrow a\cdot b \neq 0
+&&\bigl(\because\ \blkref{real_product_of_nonzero_is_nonzero}\ (a \to a,\ b \to b)\bigr)\\
+&\Longrightarrow 0 \neq a\cdot b
+&&\bigl(\because\ \text{symmetry of equality}\ x = y \Rightarrow y = x\ (x \to 0,\ y \to a\cdot b)\ \text{by contraposition}\bigr)
+\end{aligned}`),
+      paragraph(["Combining these two results,"]),
+      displayMath(String.raw`\begin{aligned}
+0 \leq a\cdot b\ \wedge\ 0 \neq a\cdot b
+&\Longrightarrow 0 < a\cdot b
+&&\bigl(\because\ \text{definition of strict order}\ (x \to 0,\ y \to a\cdot b)\ \text{from the right-hand side to the left-hand side}\bigr)
+\end{aligned}`),
+    ],
+  },
+  {
     id: "calculation_formulae_claim_real_product_of_inverses_is_inverse_of_product",
     kind: "claim",
     title: { text: "The product of the inverses of nonzero real numbers is the inverse of the product" },
@@ -1893,7 +1975,7 @@ a^{-1}\cdot b^{-1}
       displayMath(String.raw`\begin{aligned}
 0
 &< (-1)\cdot(-1)
-&&\bigl(\because\ \text{applying}\ 0 < -1\ \text{of the chain above to the 2 factors; in }\mathbb{R}\ \text{the product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{)}\bigr)\\
+&&\bigl(\because\ \text{applying}\ 0 < -1\ \text{from the preceding chain to}\blkref{real_product_of_positives_is_positive}\ (a \to -1,\ b \to -1)\text{ for both factors}\bigr)\\
 &= 1\cdot 1
 &&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (a \to 1,\ b \to 1)\bigr)\\
 &= 1
@@ -2404,7 +2486,7 @@ a^{-1} \neq 0
       displayMath(String.raw`\begin{aligned}
 0
 &< a\cdot(-a^{-1})
-&&\bigl(\because\ \text{the assumption of the claim}\ 0 < a\ \text{, the}\ 0 < -a^{-1}\ \text{of the chain above, and }\mathbb{R}\ \text{: the product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{)}\bigr)\\
+&&\bigl(\because\ \text{the claim assumption}\ 0 < a\ \text{and the preceding chain}\ 0 < -a^{-1}\ \text{are applied to}\blkref{real_product_of_positives_is_positive}\ (a \to a,\ b \to -a^{-1})\text{ for the two factors}\bigr)\\
 &= a\cdot\bigl((-1)\cdot a^{-1}\bigr)
 &&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to a^{-1})\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \bigl(a\cdot(-1)\bigr)\cdot a^{-1}
@@ -2908,7 +2990,7 @@ z - 0_{\mathbb{C}}
 &= \Bigl(\prod_{j=1}^{m} r_j\Bigr)\, r_{m+1}
 &&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{: if}\ a > 0,\ b > 0\ \text{then}\ ab > 0\ \bigl(a \to \textstyle\prod_{j=1}^{m} r_j,\ b \to r_{m+1}\bigr)\ \text{, applied with the 2 inequalities of the preamble}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \bigl(a \to \textstyle\prod_{j=1}^{m} r_j,\ b \to r_{m+1}\bigr)\ \text{applied to the two inequalities of the preparation}\bigr)
 \end{aligned}`),
       paragraph(["holds."]),
     ],

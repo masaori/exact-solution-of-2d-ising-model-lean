@@ -534,3 +534,8 @@ def_dimension	追加	5c6996eadca625ee	欠け	トレースと像の次元の等�
 image_and_kernel_are_subspaces	追加	c6329cf9fe74c01e	欠け	像と核の基底を取る前に要る部分空間の三条件を、行列積の具体的な演算律から証明した。
 check_r_conjugate_index	追加	852e60ae0bbdcc5e	引用・組み・欠け	反交換関係の準備で証明していた共役添字の絶対値の等号を、数演算子のエルミート性でも引用できる独立した主張に移した。 共役添字が添字集合に属する根拠を明記した。
 def_rayleigh_sup	変更	73f14f8389e96db2	欠け・引用	正規化したベクトルへ上限の不等式を適用する証明で欠けていた段を補った。二次形式のスカラー倍を成分表示・実数の乗法則・有限和の定数倍から導き、ノルムの平方と成分の平方和の一致、正規化係数の平方、正数を掛ける不等式を明記した。
+real_product_of_positives_is_positive	追加	7a022a0544aa1fc3	欠け	三つの生きた証明が使う正の実数の積の正値性を、非負性・非零性・狭義順序の定義から独立して証明した。
+real_zero_less_than_one	変更	913f2319d8f62dac	引用	負の一同士の積が正である段に、正の実数の積の正値性の主張を引用した。
+real_inverse_of_positive_is_positive	変更	71da4a35609b0fec	引用	正数と負の逆数の積が正である段に、正の実数の積の正値性の主張を引用した。
+finite_product_of_positive_reals_is_positive	変更	48c62b64060b5c7b	引用	有限積の帰納段で、二つの正の実数の積の正値性の主張を引用した。
+def_real_strict_order	追加	96faa3a17160a328	欠け	生きた証明が引用する実数の狭義順序の定義を本文に戻した。

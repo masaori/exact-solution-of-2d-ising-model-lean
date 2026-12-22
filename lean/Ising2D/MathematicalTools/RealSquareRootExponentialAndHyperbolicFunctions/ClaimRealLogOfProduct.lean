@@ -23,7 +23,6 @@
 必要十分版は `Ising2D/NecSuf/InverseOfAdditiveToMultiplicativeMap.lean` の `NecSuf.inv_map_mul`、
 具体版をその系として導くのは `ClaimRealLogOfProductFromNecSuf.lean`。
 -/
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

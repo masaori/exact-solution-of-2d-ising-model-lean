@@ -18,7 +18,7 @@
 
 - 人手の全順序 `x ≤ y ∨ y ≤ x`（`set_and_algebra_notation`）は mathlib の `le_total` で読む。
 - 人手の狭義の順序の定義 `def_real_strict_order` は具体版 `real_lt_iff_le_and_ne`（同じフォルダの `DefinitionRealStrictOrder.lean`）で読む。
-- 人手の正の数どうしの積は正は本文の主張 実数の順序体における積の正値性（同じフォルダの `ClaimRealProductOfPositivesIsPositive.lean`）で読む。
+- 人手の正の数どうしの積の正値性は具体版 `real_product_of_positives_is_positive` で読む。
 - 人手の狭義の順序と加法の両立 `x < y ⇒ x + c < y + c` は、順序体の公理ではなく本文の主張 `real_less_than_preserved_by_adding_on_right`（同じフォルダの `ClaimRealLessThanPreservedByAddingOnRight.lean`）で読む。
 - 人手の `def_real_difference` の加法の逆元 `z + (−z) = 0` は `add_neg_cancel` で読む。
 - mathlib の `zero_lt_one` は使わない（人手の鎖をそのまま書くため）。
@@ -47,7 +47,7 @@ theorem real_zero_less_than_one : (0 : ℝ) < 1 := by
         _ < 0 + (-1) := real_less_than_preserved_by_adding_on_right 1 0 (-1) hlt              -- 第 2 の鎖の結論 `1 < 0` と `real_less_than_preserved_by_adding_on_right`（`x → 1, y → 0, c → −1`）
         _ = -1 := zero_add (-1)                               -- 加法の単位元
     calc (0 : ℝ)
-        < (-1) * (-1) := mul_pos hneg hneg  -- 実数の順序体における積の正値性（`a → −1, b → −1`）
+        < (-1) * (-1) := real_product_of_positives_is_positive _ _ hneg hneg  -- 実数の順序体における積の正値性（`a → −1, b → −1`）
       _ = 1 * 1 := real_negation_times_negation_is_product 1 1   -- `a → 1, b → 1`
       _ = 1 := mul_one 1                                      -- 乗法の単位元 `x·1 = x`（`x → 1`）
 

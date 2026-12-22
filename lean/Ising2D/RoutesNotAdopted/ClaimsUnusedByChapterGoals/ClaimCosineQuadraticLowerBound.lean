@@ -12,7 +12,7 @@
 必要十分版は置かない。主張は特定の関数 `sin`・`cos` についての評価で、抽象度を上げる対象の構造を持たない。
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineZero
+import Ising2D.RoutesNotAdopted.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineZero
 import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimArgumentMinusSineNonnegative
 
 namespace Ising2D

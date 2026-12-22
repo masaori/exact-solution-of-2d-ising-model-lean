@@ -179,6 +179,43 @@ export default defineBlocks([
     },
   },
   {
+    id: "calc_formulae_definition_real_strict_order",
+    kind: "definition",
+    title: { text: "実数の狭義の順序" },
+    labels: ["def_real_strict_order"],
+    lean: ["Ising2D.real_lt_iff_le_and_ne"],
+    statement: [
+      paragraph([
+        math(String.raw`x, y \in \mathbb{R}`),
+        " について、",
+        math(String.raw`x < y`),
+        " を",
+      ]),
+      displayMath(String.raw`x < y\ :\Leftrightarrow\ \bigl(x \le y\ \wedge\ x \neq y\bigr)`),
+      paragraph([
+        "で定める。右辺の ",
+        math(String.raw`\le`),
+        " は ",
+        ref("set_and_algebra_notation"),
+        " の順序 ",
+        math(String.raw`\le_{\mathbb{R}}`),
+        "、",
+        math(String.raw`\neq`),
+        " は同じブロックの等号の否定である。",
+        math(String.raw`x > y`),
+        " は ",
+        math(String.raw`y < x`),
+        " の略記とする。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-22（Lean の点検の直し、未定義の記号）: 原文（Typst）に対応ブロックは無い。< は本文全体で使われ、real_less_than_is_asymmetric が主張の中で「x < y は x ≤ y かつ x ≠ y のこと」と断っていたが、定めるブロックが無かった。def_real_difference と同じ形で、set_and_algebra_notation の直後の def_real_difference の後に置いた。Lean の具体版は Ising2D.real_lt_iff_le_and_ne（MathematicalTools/SetNotationAndComplexCartesianArithmetic/DefinitionRealStrictOrder.lean）。mathlib の ℝ の < は ≤ から定めたものではないので、一致を補題一本で示す。",
+      ],
+    },
+  },
+  {
     id: "calc_formulae_definition_real_quotient",
     kind: "definition",
     title: { text: "実数の商" },

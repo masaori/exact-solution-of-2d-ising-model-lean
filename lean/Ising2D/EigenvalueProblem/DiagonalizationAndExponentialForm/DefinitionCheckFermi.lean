@@ -25,7 +25,7 @@
   （採用経路では `relation_of_gamma_2_theta_tilde` の実数の二乗の式を直接使う）。
 * 人手の「定義が意味をもつ」段落は、係数の分母 `u := 2_ℂ s`・`d := u b` が `ℂ^×` に属することを
   `diagonalization_check_P_D` Step 1 から引く（Lean では `checkU_ne_zero`・`checkD_ne_zero`、`ClaimEigenATildeDiag.lean`。
-  Lean の割り算は分母 `0` でも値を返すので、定義そのものに仮定は要らない）。`r > 0`（人手は `relation_of_gamma_2_theta_tilde` (4)。Lean は `absGamma2_pos_of_ne_zero`）を
+  Lean の割り算は分母 `0` でも値を返すので、定義そのものに仮定は要らない）。`r > 0`（人手は `relation_of_gamma_2_theta_tilde` (3)。Lean は `absGamma2_pos_of_ne_zero`）を
   使う反交換関係の具体版は、`r > 0` と `t ≠ 0` を仮定に取り、人手どおり `def_check_fermi` の前置き・後段の具体版
   `checkFermi_r_pos`・`checkFermi_u_d_ne_zero`（`ClaimCommutationVPlusCheckPsi.lean`）から受け取る。
   （`γ_2(-θ̃_μ) ≠ 0` は反交換関係の証明で `(r_μ)_ℂ ≠ 0` と `relation_of_gamma_2_theta_tilde` から示すので、別に仮定しない。）

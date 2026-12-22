@@ -5,48 +5,6 @@ load("_prelude.sage")
 
 rep = Report("relation_of_gamma_2_theta_tilde: 一般の点での鎖")
 
-# ---- 準備の第一: exp(iθ) を cos θ・sin θ で書く鎖 ----
-K0.<I0> = QuadraticField(-1)
-Rt.<t, Ep, Em> = PolynomialRing(K0)
-Ft = Rt.fraction_field()
-
-# i(-θ) = -iθ・-i(-θ) = iθ・cos(-θ)・sin(-θ) の鎖は主張 i_times_negated_real_is_negation_of_i_times・
-# negation_of_i_times_negated_real_is_i_times・cos_of_negated_real・sin_of_negated_real へ移した（検算はそれぞれのラベルのディレクトリ）。
-cos_theta = (Ft(Ep) + Ft(Em)) / 2                    # euler_formula_cos_sin
-sin_theta = (Ft(Ep) - Ft(Em)) / (2 * I0)
-
-T2 = Ft(2)
-T2i = T2^-1                                          # multiplicative_group_of_cc の 2_C の逆元
-T2Ii = (T2 * I0)^-1                                  # 2_C i の逆元
-euler_chain = [
-    (Ft(Ep) + Ft(Em)) / 2 + I0 * ((Ft(Ep) - Ft(Em)) / (2 * I0)),               # euler_formula_cos_sin
-    (Ft(Ep) + Ft(Em)) * T2i + I0 * ((Ft(Ep) - Ft(Em)) * T2Ii),                 # def_complex_quotient を 2 箇所へ
-    (Ft(Ep) + Ft(Em)) * T2i + (I0 * (Ft(Ep) - Ft(Em))) * T2Ii,                 # 積の結合律（右辺から左辺へ）
-    (Ft(Ep) + Ft(Em)) * T2i + ((Ft(Ep) - Ft(Em)) * I0) * T2Ii,                 # 積の可換律
-    (Ft(Ep) + Ft(Em)) * T2i + (Ft(Ep) - Ft(Em)) * (I0 * T2Ii),                 # 積の結合律
-    (Ft(Ep) + Ft(Em)) * T2i + (Ft(Ep) - Ft(Em)) * T2i,                         # i_times_inverse_of_two_i_is_inverse_of_two_in_cc
-    ((Ft(Ep) + Ft(Em)) + (Ft(Ep) - Ft(Em))) * T2i,                             # 右からの分配律（右辺から左辺へ）
-    ((Ft(Ep) + Ft(Em)) + (Ft(Ep) + (-Ft(Em)))) * T2i,                          # def_complex_difference
-    (Ft(Ep) + (Ft(Em) + (Ft(Ep) + (-Ft(Em))))) * T2i,                          # 和の結合律
-    (Ft(Ep) + ((Ft(Em) + Ft(Ep)) + (-Ft(Em)))) * T2i,                          # 和の結合律（右辺から左辺へ）
-    (Ft(Ep) + ((Ft(Ep) + Ft(Em)) + (-Ft(Em)))) * T2i,                          # 和の可換律
-    (Ft(Ep) + (Ft(Ep) + (Ft(Em) + (-Ft(Em))))) * T2i,                          # 和の結合律
-    (Ft(Ep) + (Ft(Ep) + 0)) * T2i,                                             # 加法逆元
-    (Ft(Ep) + Ft(Ep)) * T2i,                                                   # 零元
-    (1 * Ft(Ep) + 1 * Ft(Ep)) * T2i,                                           # 積の単位元を 2 箇所へ（右辺から左辺へ）
-    ((1 + 1) * Ft(Ep)) * T2i,                                                  # 右からの分配律（右辺から左辺へ）
-    ((QQ(1) + QQ(1)) * Ft(Ep)) * T2i,                                          # real_inclusion_preserves_sum
-    (T2 * Ft(Ep)) * T2i,                                                       # def_real_two を右辺から左辺へ（2_C は (2)_C の略記）
-    (Ft(Ep) * T2) * T2i,                                                       # 積の可換律
-    Ft(Ep) * (T2 * T2i),                                                       # 積の結合律
-    Ft(Ep) * 1,                                                                # multiplicative_group_of_cc の逆元 2_C
-    Ft(Ep),                                                                    # 積の単位元
-]
-rep.check(I0 * T2Ii == T2i and T2Ii != T2i * I0, "cos θ + i sin θ の鎖 否定の対照: i(2_C i)^{-1} = 2_C^{-1} だが (2_C i)^{-1} は 2_C^{-1} i ではない（逆元の取り違えを見分ける）")
-rep.check((Ft(Ep) - Ft(Em)) / 2 != (Ft(Ep) - Ft(Em)) / (2 * I0), "cos θ + i sin θ の鎖 否定の対照: 分母の i だけを落とすと（分子に i が残ると）等号が崩れる")
-for k in range(len(euler_chain) - 1):
-    rep.check(euler_chain[k] == euler_chain[k + 1], f"cos θ + i sin θ の鎖 第 {k+1} 行 = 第 {k+2} 行")
-rep.check(cos_theta + I0 * sin_theta == euler_chain[0], "cos θ + i sin θ の鎖 第 1 行は euler_formula_cos_sin の代入")
 
 # ---- 準備の第二: ī = -i（実数の対で） ----
 i_pair = (QQ(0), QQ(1))                                            # def_imaginary_unit: i := (0,1)
@@ -149,7 +107,7 @@ for k in range(len(cg_chain) - 1):
         rep.check(not in_ideal(cg_chain[k], cg_chain[k + 1], []), "  対照: 同じ行は関係なしでは一致しない")
 rep.check(mul(ig(c1), ig(cc)) == ig(c1 * cc) and mul(ig(s1), ig(c2)) == ig(s1 * c2), "real_inclusion_preserves_product: c_1 cos θ・s_1 c_2 は実数の像")
 
-# ---- (1)(2) の鎖、γ_2(-θ) ≠ 0 の背理の鎖、(4)(5) の末尾（一般の点） ----
+# ---- (1)(2) の鎖と γ_2(-θ) ≠ 0 の背理の鎖（一般の点） ----
 Rz.<x, y, g0, r0> = PolynomialRing(QQ)
 iz = lambda a: iota(a, Rz)
 Z_ = (x, y)
@@ -178,21 +136,5 @@ rep.check(cc_neg(zero, Rz) == cc_mul(m1, zero), "背理の鎖: -0_C = (-1_C)0_C�
 rep.check(cc_mul(m1, zero) == zero, "背理の鎖: (-1_C)0_C = 0_C（complex_times_zero_is_zero）")
 rep.check(cc_conj(zero) == zero, "背理の鎖: conj(0_C) = 0_C")
 Pz = (g0, x)   # γ_2(θ)γ_2(-θ) を一般の対で
-rep.check(cc_neg(Pz, Rz) == cc_mul(m1, Pz), "(4) の準備 第 1 行: -z = (-1_C) z")
-rep.check(cc_mul(iz(-1), iz(-r0)) == iz((-1) * (-r0)) and iz((-1) * (-r0)) == iz(r0), "(4) の準備 第 3・4 行: (-1_C)(-r)_C = ((-1)(-r))_C = r_C")
-five_tail = [
-    (g0 * 0, g0 * 1),
-    (0 * g0, 1 * g0),                      # 積の可換律を 2 成分へ
-    (0 * g0 - 0, 1 * g0),                  # real_minus_zero_is_self（a → 0·|γ| を右辺から左辺へ）
-    (0 * g0 - 1 * 0, 1 * g0),              # real_times_zero_is_zero（x → 1）
-    (0 * g0 - 1 * 0, 0 + 1 * g0),          # 0 + a = a
-    (0 * g0 - 1 * 0, 0 * 0 + 1 * g0),      # real_zero_times_is_zero（x → 0）
-    cc_mul((Rz(0), Rz(1)), iz(g0)),        # definition_of_cc の積
-]
-for k in range(len(five_tail) - 1):
-    rep.check(five_tail[k] == five_tail[k + 1], f"(5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 {k+1} 段")
-rep.check(cc_mul((Rz(1), Rz(0)), iz(g0)) != (Rz(0), g0), "(5) 否定の対照: (1,0)(|γ|,0) は (0,|γ|) にならない")
-rep.check(iz(g0) == (g0, Rz(0)), "(5) の鎖 最後の行: (|γ|, 0) = |γ|_C")
-rep.check(cc_mul(iz(g0), (Rz(1), Rz(0))) == (g0, Rz(0)) and (g0 * 1, g0 * 0) == (g0, g0 * 0) and (g0, g0 * 0) == (g0, 0), "(4) 第 9〜11 行: (|γ|·1, |γ|·0) = (|γ|, |γ|·0) = (|γ|, 0)")
 
 rep.finish()

@@ -117,7 +117,7 @@ theorem det_checkPmat_of_necSuf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : 
     (checkD_mul_checkU P.const M μ)
 
 /-- **`det_checkPmat_ne_zero`（`diagonalization_check_P_D` Step 3 の結論）を `NecSuf.det_of_quotient_entries_ne_zero` の特殊化として導いたもの**。
-`ρ ≠ 0` には、具体版と同じく `r > 0`（`absGamma2_thetaTilde_pos`、人手 `relation_of_gamma_2_theta_tilde` (4)）と
+`ρ ≠ 0` には、具体版と同じく `r > 0`（`absGamma2_thetaTilde_pos`、人手 `relation_of_gamma_2_theta_tilde` (3)）と
 `ρ = (r, 0)` の第 1 成分の比較を渡す。 -/
 theorem det_checkPmat_ne_zero_of_necSuf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     (checkPmat P.const M μ).det ≠ 0 := by
