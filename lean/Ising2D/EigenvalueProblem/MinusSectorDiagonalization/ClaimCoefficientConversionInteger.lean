@@ -7,6 +7,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
@@ -128,8 +129,10 @@ private theorem coefficient_power_induction_route_minus_integer (k : ℂ) :
 
 /-- 本文の準備にある `(-1_ℂ)(-1_ℂ) = 1_ℂ` の成分計算。 -/
 private theorem neg_one_mul_neg_one_route_minus_integer : (-1 : ℂ) * (-1) = 1 :=
-  have hcast : (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) := by
-    apply Complex.ext <;> norm_num
+  have hcast : (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) :=
+    calc
+      (-1 : ℂ) = (⟨-(1 : ℝ), -(0 : ℝ)⟩ : ℂ) := rfl
+      _ = (⟨-1, 0⟩ : ℂ) := by rw [real_negation_of_zero_is_zero]
   calc
     (-1 : ℂ) * (-1) = (⟨-1, 0⟩ : ℂ) * (⟨-1, 0⟩ : ℂ) := by rw [hcast]
     _ = (⟨(-1 : ℝ) * (-1) - 0 * 0, (-1 : ℝ) * 0 + 0 * (-1)⟩ : ℂ) :=

@@ -4142,8 +4142,10 @@ i\,i
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (-1_{\mathbb{C}})(-1_{\mathbb{C}})
+&= (-1_{\mathbb{R}}, -0_{\mathbb{R}})(-1_{\mathbb{R}}, -0_{\mathbb{R}})
+&&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\ (\blkref{inclusion_rr_to_cc})\text{、成分ごとの和 }\blkref{definition_of_cc}\text{、加法の逆元 }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= (-1_{\mathbb{R}}, 0_{\mathbb{R}})(-1_{\mathbb{R}}, 0_{\mathbb{R}})
-&&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ の加法の逆元。}\blkref{complex_numbers_form_a_field}\bigr)\\
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\text{ を二か所に}\bigr)\\
 &= \bigl((-1_{\mathbb{R}})(-1_{\mathbb{R}}) - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)
 &&\bigl(\because\ \blkref{definition_of_cc}\text{ の積}\bigr)\\
 &= \bigl(1_{\mathbb{R}}1_{\mathbb{R}} - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)

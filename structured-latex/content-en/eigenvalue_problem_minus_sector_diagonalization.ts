@@ -4201,8 +4201,10 @@ i\,i
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (-1_{\mathbb{C}})(-1_{\mathbb{C}})
+&= (-1_{\mathbb{R}}, -0_{\mathbb{R}})(-1_{\mathbb{R}}, -0_{\mathbb{R}})
+&&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\ (\blkref{inclusion_rr_to_cc})\text{, componentwise addition }\blkref{definition_of_cc}\text{, additive inverse }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= (-1_{\mathbb{R}}, 0_{\mathbb{R}})(-1_{\mathbb{R}}, 0_{\mathbb{R}})
-&&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ and its additive inverse; }\blkref{complex_numbers_form_a_field}\bigr)\\
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\text{ in both factors}\bigr)\\
 &= \bigl((-1_{\mathbb{R}})(-1_{\mathbb{R}}) - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)
 &&\bigl(\because\ \blkref{definition_of_cc}\text{: product}\bigr)\\
 &= \bigl(1_{\mathbb{R}}1_{\mathbb{R}} - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)

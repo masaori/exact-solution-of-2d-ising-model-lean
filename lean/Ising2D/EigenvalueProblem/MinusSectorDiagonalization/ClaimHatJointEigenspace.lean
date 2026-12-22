@@ -256,7 +256,11 @@ theorem coefFactor_of_mem {T : Finset (HatIdx M)} {μ : HatIdx M} (h : μ ∈ T)
                                                         -- 場合の仮定 `ε(μ) = 1`
     _ = (1 : ℂ) • F.nOp μ + (1 + -(1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
                                                         -- `def_complex_difference`（`z → 1_ℂ`、`w → 1_ℂ`）
-    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 1) • (1 - F.nOp μ) := by rw [neg_one_mul]
+    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 1) • (1 - F.nOp μ) := by
+      have hNeg : -(1 : ℂ) = (-1 : ℂ) * 1 := by
+        simpa only [Complex.ofReal_neg, Complex.ofReal_one] using
+          (complex_neg_eq_ofReal_neg_one_mul (1 : ℂ))
+      exact congrArg (fun z : ℂ => (1 : ℂ) • F.nOp μ + (1 + z) • (1 - F.nOp μ)) hNeg
                                                         -- `multiply_by_minus_one`（`z → 1_ℂ`）
     _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_one_is_multiplicative_identity_right]
                                                         -- `complex_numbers_form_a_field` の乗法の単位元
@@ -278,7 +282,11 @@ theorem coefFactor_of_notMem {T : Finset (HatIdx M)} {μ : HatIdx M} (h : μ ∉
                                                         -- 場合の仮定 `ε(μ) = 0`
     _ = (0 : ℂ) • F.nOp μ + (1 + -(0 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
                                                         -- `def_complex_difference`（`z → 1_ℂ`、`w → 0_ℂ`）
-    _ = (0 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 0) • (1 - F.nOp μ) := by rw [neg_one_mul]
+    _ = (0 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 0) • (1 - F.nOp μ) := by
+      have hNeg : -(0 : ℂ) = (-1 : ℂ) * 0 := by
+        simpa only [Complex.ofReal_neg, Complex.ofReal_one] using
+          (complex_neg_eq_ofReal_neg_one_mul (0 : ℂ))
+      exact congrArg (fun z : ℂ => (0 : ℂ) • F.nOp μ + (1 + z) • (1 - F.nOp μ)) hNeg
                                                         -- `multiply_by_minus_one`（`z → 0_ℂ`）
     _ = (0 : ℂ) • F.nOp μ + (1 + 0 : ℂ) • (1 - F.nOp μ) := by rw [complex_times_zero_is_zero]
                                                         -- `complex_times_zero_is_zero`（`z → −1_ℂ`）
