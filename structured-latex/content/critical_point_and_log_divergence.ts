@@ -4187,7 +4187,31 @@ f(K)
         ref("specific_heat_log_divergence"),
         " の ",
         math(String.raw`f(K)`),
-        " の定義そのものである。したがって ",
+        " の定義そのものである。",
+        math(String.raw`K>0`),
+        " なので、",
+        ref("specific_heat_log_divergence"),
+        " が与える微分可能性の近傍の半径を ",
+        math(String.raw`\varepsilon>0`),
+        " とし、",
+        math(String.raw`\delta:=\min(\varepsilon,K)>0`),
+        " とおく。",
+        math(String.raw`|y-K|<\delta`),
+        " なら次の計算により ",
+        math(String.raw`y>0`),
+        " であり、この近傍で二つの ",
+        math(String.raw`f`),
+        " は一致する。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+y
+&= K+(y-K) &&(\because\ \mathbb R\text{ の四則})\\
+&\geq K-|y-K| &&(\because\ \blkref{negative_absolute_value_is_at_most_real_number}\ (q\to y-K))\\
+&> K-\delta &&(\because\ |y-K|<\delta)\\
+&\geq 0 &&(\because\ \delta\leq K).
+\end{aligned}`),
+      paragraph([
+        "したがって ",
         ref("specific_heat_log_divergence"),
         " の二つ目の不等式が主張の不等式である（2 回微分可能であることも同じ定理が述べている）。",
       ]),

@@ -144,7 +144,7 @@ theorem epsProjMinus_mulVec_mem (x : Conf M → ℂ) :
           rw [mul_neg_matrix_tensorPow]
     _ = (1 / 2 : ℂ) • ((epsilon M + -1) *ᵥ y) := by rw [epsilon_mul_self]
     _ = (1 / 2 : ℂ) • (((-1 : TensorPow M) + epsilon M) *ᵥ y) := by
-          rw [add_comm]
+          rw [add_comm_tensorPow]
     _ = (1 / 2 : ℂ) • (((-1 : TensorPow M) + -(-epsilon M)) *ᵥ y) := by
           rw [neg_neg_tensorPow]
     _ = (1 / 2 : ℂ) • ((-(1 + -epsilon M)) *ᵥ y) := by

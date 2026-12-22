@@ -80,6 +80,18 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
         rw [swap_adjacent c e f]
       _ = (a * d) * (b * e) * (c * f) := by
         simp only [complex_numbers_form_a_field_mul_assoc]
+  have hII : Complex.I * Complex.I = (-1 : ℂ) := by
+    calc
+      Complex.I * Complex.I = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := by rw [complex_I_eq_mk]
+      _ = (⟨(0 : ℝ) * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) := complex_mk_mul_mk 0 1 0 1
+      _ = -1 := by apply Complex.ext <;> norm_num
+  have hMinusOne : (-1 : ℂ) * (-1) = 1 := by
+    calc
+      (-1 : ℂ) * (-1) = (⟨-1, 0⟩ : ℂ) * (⟨-1, 0⟩ : ℂ) := by
+        apply congrArg₂ (· * ·) <;> apply Complex.ext <;> norm_num
+      _ = (⟨(-1 : ℝ) * (-1) - 0 * 0, (-1 : ℝ) * 0 + 0 * (-1)⟩ : ℂ) :=
+        complex_mk_mul_mk (-1) 0 (-1) 0
+      _ = 1 := by apply Complex.ext <;> norm_num
   calc (Complex.I * e₁ * (P.const.s2star : ℂ)) * ((-Complex.I) * e₂ * ((P.const.s2star⁻¹ : ℝ) : ℂ))
       = (Complex.I * (-Complex.I)) * (e₁ * e₂) * r := by
         simpa only [r] using regroup Complex.I e₁ (P.const.s2star : ℂ)
@@ -89,13 +101,13 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
     _ = ((-1) * (Complex.I * Complex.I)) * (e₁ * e₂) * r := by
         rw [swap_adjacent Complex.I (-1 : ℂ) Complex.I]
     _ = ((-1) * (-1)) * (e₁ * e₂) * r := by
-        rw [Complex.I_mul_I]                             -- `definition_of_cc` の積で `(0,1)(0,1) = (-1,0)`
+        rw [hII]
     _ = 1 * (e₁ * e₂) * r := by
-        norm_num                                         -- `definition_of_cc` の積で `(-1,0)(-1,0) = (1,0)`
+        rw [hMinusOne]
     _ = 1 * Complex.exp (Complex.I * (θ : ℂ) + -(Complex.I * (θ : ℂ))) * r := by
         rw [complex_scalar_exp_product]                  -- `scalar_exp_product` を `K = ℂ` で
     _ = 1 * Complex.exp 0 * r := by
-        rw [add_neg_cancel]                              -- `iθ + (-iθ) = 0_ℂ`
+        rw [complex_numbers_form_a_field_add_neg]        -- `iθ + (-iθ) = 0_ℂ`
     _ = 1 * 1 * r := by
         rw [complex_scalar_exp_zero]                     -- `scalar_exp_zero` を `K = ℂ` で
     _ = 1 * 1 * ((P.const.s2star * P.const.s2star⁻¹ : ℝ) : ℂ) := by

@@ -27,6 +27,7 @@
 -/
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.ClaimCriticalPointSinhKcAndSecondDerivativeLogDivergence
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimCPlusValueCSandwichAndDoubleLimitOfLogZ
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
 
 namespace Ising2D
 
@@ -116,7 +117,7 @@ theorem onsager_exact_solution_end_to_end :
     · have hyε : |y - K| < ε := lt_of_lt_of_le hy (min_le_left ε K)
       have hyK : |y - K| < K := lt_of_lt_of_le hy (min_le_right ε K)
       have hy0 : 0 < y := by
-        have := neg_abs_le (y - K)
+        have := negative_absolute_value_is_at_most_real_number (y - K)
         linarith
       rw [(hloc y hy0).deriv_eq]
       exact (hball y hyε).congr_of_eventuallyEq (hloc y hy0)

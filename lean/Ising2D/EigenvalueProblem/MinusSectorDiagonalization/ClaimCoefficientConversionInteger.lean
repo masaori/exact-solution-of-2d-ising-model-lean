@@ -160,7 +160,7 @@ private theorem I_even_times_neg_one_route_minus_integer (l : ℕ) :
   induction l with
   | zero =>
     calc
-      Complex.I ^ (2 * 0) * (-1 : ℂ) ^ 0 = Complex.I ^ 0 * (-1 : ℂ) ^ 0 := by norm_num
+      Complex.I ^ (2 * 0) * (-1 : ℂ) ^ 0 = Complex.I ^ 0 * (-1 : ℂ) ^ 0 := rfl
       _ = (1 : ℂ) * 1 := by
         rw [(complex_pow_zero_and_succ _).1, (complex_pow_zero_and_succ _).1]
       _ = 1 := complex_numbers_form_a_field_one_mul 1

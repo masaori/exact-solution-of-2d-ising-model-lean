@@ -4224,7 +4224,31 @@ f(K)
         math(String.raw`f(K)`),
         " of ",
         ref("specific_heat_log_divergence"),
-        ". Therefore the second inequality of ",
+        ". Since ",
+        math(String.raw`K>0`),
+        ", let ",
+        math(String.raw`\varepsilon>0`),
+        " be a radius of the differentiability neighborhood from ",
+        ref("specific_heat_log_divergence"),
+        ", and put ",
+        math(String.raw`\delta:=\min(\varepsilon,K)>0`),
+        ". If ",
+        math(String.raw`|y-K|<\delta`),
+        ", then the following calculation gives ",
+        math(String.raw`y>0`),
+        ", so the two expressions for ",
+        math(String.raw`f`),
+        " agree throughout this neighborhood.",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+y
+&= K+(y-K) &&(\because\ \mathbb R\text{ arithmetic})\\
+&\geq K-|y-K| &&(\because\ \blkref{negative_absolute_value_is_at_most_real_number}\ (q\to y-K))\\
+&> K-\delta &&(\because\ |y-K|<\delta)\\
+&\geq 0 &&(\because\ \delta\leq K).
+\end{aligned}`),
+      paragraph([
+        "Therefore the second inequality of ",
         ref("specific_heat_log_divergence"),
         " is the inequality of the claim (the same theorem also states that the function is twice differentiable).",
       ]),

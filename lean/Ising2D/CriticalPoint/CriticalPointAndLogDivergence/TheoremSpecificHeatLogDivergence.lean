@@ -418,7 +418,8 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
   have hlog := abs_log_kappa_sub_log_dist_le hK hKc
   have hcoef : (8:ℝ) / Real.pi ≤ 2.5465 := by
     rw [div_le_iff₀ hpi]; nlinarith [hpil]
-  have hcoefnn : (0:ℝ) ≤ 8 / Real.pi := by positivity
+  have hcoefnn : (0:ℝ) ≤ 8 / Real.pi :=
+    (div_pos (by norm_num : (0 : ℝ) < 8) hpi).le
   have hmid : |(8 / Real.pi) * Real.log (1 / |kappaK K|)
       - (8 / Real.pi) * Real.log (1 / |K - Kc|)|
       = (8 / Real.pi) * |Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)| := by
