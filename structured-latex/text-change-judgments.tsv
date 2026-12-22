@@ -512,7 +512,7 @@ commutator_via_anticommutators	変更	ed46380aeb9c05f0	記号	交換子と反交
 def_matrix_commutator	追加	7a2c4b19b4c92155	記号・移す	複数の主張が使う行列の交換子を、独立した定義ブロックにした。 実数行列の場合は最終定理の証明で使わないため、参照用ノートへ移し、複素行列に限定した。
 scalar_identity_commutes	変更	ad6f4cb6de16c631	記号・引用	交換子の定義を交換子と反交換子の恒等式の主張から切り離し、定義ブロックを引用した。
 commutator_of_scalar_multiples	変更	21d731d00645f167	記号・引用	交換子の展開を、交換子の定義ブロックから得る形にした。
-critical_condition_c1_eq_s1_c2	変更	a8a52a0208fa0a3d	欠け	積の二乗を積の二乗へ変形する四つの行に、本文で証明済みの product_of_real_powers_is_power_of_product を根拠として引用した。式と主張は変えない。
+critical_condition_c1_eq_s1_c2	変更	0d64502574d47384	欠け	積の二乗の変形に product_of_real_powers_is_power_of_product を引用し、実数の一の二乗を power_of_real_one_is_one による一段として明示した。式と主張は変えない。
 three_halves_power_integral_bound	変更	4c661b0f1478217e	欠け	平方根と逆数の正値性、実数の二の正値性、平方の積表示を使う段に、本文で証明済みの主張への引用を補った。式と主張は変えていない。
 def_subspace	追加	6550237fa20a7a7c	欠け	像と核の基底を取る段が部分空間を前提とするため、閉性の定義を補った。
 def_linear_combination	追加	f645c098f35ec618	欠け	基底存在の証明が使う有限線型結合の値を定めた。

@@ -11,7 +11,7 @@ Step 0「`𝓕^{(+)}` の上で `W` と `V^{(+)}` が一致すること」。
 | --- | --- |
 | `P^{(+)}x = ½(x + εx)`（`def_epsilon_projectors` の `P^{(+)}` の定義） | `epsProjPlus_mulVec_of_even` の 1 行目 |
 | `= ½(x + x)`（`x ∈ 𝓕^{(+)}` より `εx = x`、`def_even_eigenvectors_of_epsilon`） | 同 2 行目 |
-| `= x`（スカラー倍を整理する） | 同 3 行目 |
+| `= x`（和とスカラー倍の成分で `½(x_k+x_k)=x_k`） | 同 3 行目 |
 | `Wx = WP^{(+)}x`（直前の `P^{(+)}x = x`） | `W_mulVec_eq_VPlus_mulVec_of_even` の 1 行目 |
 | `= V^{(+)}P^{(+)}x`（`symmetrized_transfer_matrix_on_sectors` の `WP^{(+)} = V^{(+)}P^{(+)}`） | 同 2 行目 |
 | `= V^{(+)}x`（直前の `P^{(+)}x = x`） | 同 3 行目 |
@@ -78,9 +78,9 @@ theorem epsProjPlus_mulVec_of_even {f : Conf M → ℂ} (hf : epsilon M *ᵥ f =
         -- `x ∈ 𝓕^{(+)}` より `εx = x`（`def_even_eigenvectors_of_epsilon`）
         rw [hf]
       _ = f := by
-        -- スカラー倍を整理する
-        rw [← two_smul ℂ f, smul_smul]
-        norm_num
+        funext i
+        change (1 / 2 : ℂ) * (f i + f i) = f i
+        ring
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` Step 0 の後半（複素ベクトル上）**:
 `x ∈ 𝓕^{(+)}` なら `W x = V^{(+)} x`（`W` は `def_symmetrized_transfer_matrix` の `physicalSymTransferC`、

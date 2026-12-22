@@ -377,8 +377,10 @@ s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
    \quad (\because\ \text{分配律}) \\
 &= s_1^2 + (s_1 s_2)^2
    \quad (\because\ \blkref{product_of_real_powers_is_power_of_product}\text{（}m=2\text{）を左辺から右辺へ}) \\
+&= s_1^2 + 1^2
+   \quad (\because\ s_1 s_2 = 1\ \text{（仮定）}) \\
 &= s_1^2 + 1
-   \quad (\because\ s_1 s_2 = 1\ \text{（仮定）と } 1^2 = 1) \\
+   \quad (\because\ \blkref{power_of_real_one_is_one}\text{（}m=2\text{）}) \\
 &= c_1^2
    \quad (\because\ \text{Step 0 の } c_1^2 = 1 + s_1^2)
 \end{aligned}`,

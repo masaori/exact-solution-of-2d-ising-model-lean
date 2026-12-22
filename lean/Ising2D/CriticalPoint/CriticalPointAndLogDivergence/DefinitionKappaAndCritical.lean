@@ -25,6 +25,7 @@
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
@@ -166,7 +167,8 @@ theorem critical_condition_c1_eq_s1_c2 {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K
         _ = Real.sinh (2 * K1) ^ 2 + Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 := by ring
         _ = Real.sinh (2 * K1) ^ 2 + (Real.sinh (2 * K1) * Real.sinh (2 * K2)) ^ 2 := by
             rw [product_of_real_powers_is_power_of_product 2 (Real.sinh (2 * K1)) (Real.sinh (2 * K2))]
-        _ = Real.sinh (2 * K1) ^ 2 + 1 := by rw [h, one_pow]
+        _ = Real.sinh (2 * K1) ^ 2 + 1 ^ 2 := by rw [h]
+        _ = Real.sinh (2 * K1) ^ 2 + 1 := by rw [power_of_real_one_is_one 2]
         _ = Real.cosh (2 * K1) ^ 2 := by rw [hc1sq]; ring
     -- `s_1c_2 > 0 ∧ c_1 > 0 ∧ (s_1c_2)^2 = c_1^2 ⟹ s_1c_2 = c_1`（正の実数の二乗の一意性、(4)）
     exact ((pow_left_inj₀ (mul_pos hs1 hc2).le hc1.le two_ne_zero).mp hsq).symm
