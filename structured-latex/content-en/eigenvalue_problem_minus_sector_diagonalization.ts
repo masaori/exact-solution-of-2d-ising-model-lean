@@ -8715,7 +8715,7 @@ s_1c_2
 &= \left(\cosh 0\right)^2
 &&(\because\ \text{assumption}\ e(0) = 0)\\
 &= \left(\cosh 0\right)^2 - 0
-&&(\because\ \mathbb{R}\ \text{:}\ a - 0 = a\ (a \to (\cosh 0)^2)\ \text{, from the right-hand side to the left-hand side; }\blkref{set_and_algebra_notation})\\
+&&(\because\ \blkref{real_minus_zero_is_self}\ (a \to (\cosh 0)^2)\ \text{from right to left})\\
 &= \left(\cosh 0\right)^2 - 0\cdot 0
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \left(\cosh 0\right)^2 - 0^2
@@ -8755,7 +8755,7 @@ s_1c_2
 &\Longrightarrow\ g^2 = 1
 &&(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{; }\blkref{set_and_algebra_notation})\\
 &\Longrightarrow\ g^2 = 1^2
-&&(\because\ 1\ \text{is the multiplicative identity of}\ \mathbb{R}\ \text{,}\ 1\cdot 1 = 1\ \text{, from the right-hand side to the left-hand side; }\blkref{set_and_algebra_notation})\\
+&&(\because\ \blkref{power_of_real_one_is_one}\ (m\to 2)\ \text{from right to left})\\
 &\Longrightarrow\ g = 1
 &&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (4)\ (a \to g,\ b \to 1)\text{; the Preparation's}\ g > 0\ \text{and}\ 1 > 0\bigr)
 \end{aligned}`),
@@ -8885,7 +8885,7 @@ e(0)
 &= 1
 &&(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{; }\blkref{set_and_algebra_notation})\\
 &= 1^2
-&&(\because\ 1\ \text{is the multiplicative identity of}\ \mathbb{R}\ \text{,}\ 1\cdot 1 = 1\ \text{, from the right-hand side to the left-hand side; }\blkref{set_and_algebra_notation})
+&&(\because\ \blkref{power_of_real_one_is_one}\ (m\to 2)\ \text{from right to left})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 &\left(\cosh 0\right)^2 = 1^2\ \land\ \cosh 0 > 0\ \land\ 1 > 0

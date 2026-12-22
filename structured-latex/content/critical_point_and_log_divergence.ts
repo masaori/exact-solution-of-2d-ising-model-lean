@@ -3475,8 +3475,11 @@ T
  + \frac{\cosh\kappa}{2}|R| + |-T|
 &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ \blkref{cosh_sinh_basic_properties}\ \text{(1) の}\ \cosh\kappa>0\ \text{から}\ \tfrac{\cosh\kappa}{2}>0\bigr) \\
 &= \left|\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right|
+ + \frac{\cosh\kappa}{2}|R| + \bigl(-(-T)\bigr)
+&&\bigl(\because\ \blkref{real_absolute_value_of_nonpositive}\ \text{を Step 5 の}\ T\geq0\ \text{による}\ -T\leq0\ \text{に当てた}\ |-T|=-(-T)\bigr) \\
+&= \left|\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right|
  + \frac{\cosh\kappa}{2}|R| + T
-&&\bigl(\because\ \blkref{real_absolute_value_of_nonpositive}\ \text{を Step 5 の}\ T\geq0\ \text{による}\ -T\leq0\ \text{に当てた}\ |-T|=-(-T)=T\bigr) \\
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to T)\bigr) \\
 &\leq 2.201 + \frac{1.1277}{2}\cdot 1.621 + 3.615
 &&\bigl(\because\ \text{Step 6 の}\ 2.201\ \text{と}\ \cosh\kappa\leq1.1277\text{、Step 4 の}\ |R|\leq1.621\text{、Step 5 の}\ T\leq3.615\bigr) \\
 &\leq 2.201 + 0.915 + 3.615

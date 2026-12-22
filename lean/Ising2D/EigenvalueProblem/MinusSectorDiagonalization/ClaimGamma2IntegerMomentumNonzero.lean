@@ -97,7 +97,8 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
         simpa only [r] using regroup Complex.I e₁ (P.const.s2star : ℂ)
           (-Complex.I) e₂ ((P.const.s2star⁻¹ : ℝ) : ℂ)
     _ = (Complex.I * ((-1) * Complex.I)) * (e₁ * e₂) * r := by
-        rw [neg_one_mul]                                 -- `multiply_by_minus_one` の `-i := (-1_ℂ)i`
+        rw [complex_neg_eq_ofReal_neg_one_mul Complex.I, Complex.ofReal_neg, Complex.ofReal_one]
+                                                        -- `multiply_by_minus_one` の `-i := (-1_ℂ)i`
     _ = ((-1) * (Complex.I * Complex.I)) * (e₁ * e₂) * r := by
         rw [swap_adjacent Complex.I (-1 : ℂ) Complex.I]
     _ = ((-1) * (-1)) * (e₁ * e₂) * r := by

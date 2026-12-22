@@ -873,9 +873,10 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
       _ ≤ 0.915 := by norm_num
   have htot : |2 * Real.pi * Gsecond κ - Real.log (1 / κ)| ≤ 6.731 := by
     rw [hdecomp]
-    have hTabs : |-Tint κ| = Tint κ := by
-      rw [real_absolute_value_of_nonpositive (neg_nonpos.mpr hT.1)]
-      ring
+    have hTabs : |-Tint κ| = Tint κ :=
+      calc |-Tint κ| = -(-Tint κ) :=
+            real_absolute_value_of_nonpositive (neg_nonpos.mpr hT.1)
+        _ = Tint κ := real_double_negation _
     calc |(Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ))
             + Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))
             - Tint κ|

@@ -10,11 +10,13 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
 
 namespace Ising2D
 
@@ -109,7 +111,7 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
         1 + r ^ 2 = g ^ 2 := hdet.symm
         _ = (Real.cosh (zeroModeEnergy P)) ^ 2 := by rw [hg]
         _ = (Real.cosh 0) ^ 2 := by rw [hezero]
-        _ = (Real.cosh 0) ^ 2 - 0 := by rw [sub_zero]
+        _ = (Real.cosh 0) ^ 2 - 0 := by rw [real_minus_zero_is_self]
         _ = (Real.cosh 0) ^ 2 - (0 : ℝ) ^ 2 := by rw [hzero_sq]
         _ = (Real.cosh 0) ^ 2 - (Real.sinh 0) ^ 2 := by rw [real_sinh_zero]
         _ = 1 := cosh_sinh_basic_properties_2 0
@@ -130,7 +132,9 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
     have hg_pos : 0 < g := lt_of_lt_of_le hone_pos hg_lower
     have hg_one : g = 1 :=
       (positive_real_sq_eq_iff_eq_zero_mode g 1 hg_pos hone_pos).mp
-        (by simpa only [one_pow] using hg_sq)
+        (by calc
+          g ^ 2 = 1 := hg_sq
+          _ = (1 : ℝ) ^ 2 := (power_of_real_one_is_one 2).symm)
     have he_abs_zero : |zeroModeEnergy P| = 0 := by
       calc
         |zeroModeEnergy P| = gammaFn P θ := (gamma_integer_zero_mode P M hM).2.2.symm
@@ -185,7 +189,9 @@ theorem AMat_integer_zero_mode_eq_identity_of_energy_zero
         _ = 1 := (real_field_axioms.2.2.1 (1 : ℝ)).1
     have hpositive : 0 < Real.cosh 0 := (cosh_sinh_basic_properties_1 0).2.2.1
     exact (positive_real_sq_eq_iff_eq_zero_mode (Real.cosh 0) 1 hpositive (by norm_num)).mp
-      (by simpa only [one_pow] using hsquare)
+      (by calc
+        Real.cosh 0 ^ 2 = 1 := hsquare
+        _ = (1 : ℝ) ^ 2 := (power_of_real_one_is_one 2).symm)
   have hγ1_cosh : gamma1R P.const θ = Real.cosh (gammaFn P θ) := by
     exact (cosh_gammaFn P θ).symm
   have hγ1R : gamma1R P.const θ = 1 := by
