@@ -4631,8 +4631,25 @@ u^*Au
         math(String.raw`u = \iota^{n}(x)`),
         " (",
         math(String.raw`x \in \mathbb{R}^{n}`),
-        "), then",
+        "), then the following componentwise identity holds.",
       ]),
+      paragraph(["For each ", math(String.raw`k \in \{1,\dots,n\}`), ", the squared absolute value of the real component satisfies"]),
+      displayMath(
+        String.raw`\begin{aligned}
+|x_k|^2
+&= |(x_k)_{\mathbb{C}}|^2
+ &&\left(\because\ \blkref{abs_basic_properties}\ \text{(5)}\right)\\
+&= x_k^2 + 0^2
+ &&\left(\because\ \blkref{abs_basic_properties}\ \text{(1)}\right)\\
+&= x_k^2 + 0\cdot 0
+ &&\left(\because\ \blkref{square_of_real_number_is_product}\ (r\to 0)\right)\\
+&= x_k^2 + 0
+ &&\left(\because\ \blkref{real_times_zero_is_zero}\ (x\to 0)\right)\\
+&= x_k^2
+ &&\left(\because\ \mathbb{R}\ \text{has additive identity 0}\ \left(\blkref{set_and_algebra_notation}\right)\right)
+\end{aligned}`,
+      ),
+      paragraph(["Consequently,"]),
       displayMath(
         String.raw`\begin{aligned}
 \|u\|^2
@@ -4640,8 +4657,10 @@ u^*Au
  &&\left(\because\ \blkref{def_matrix_norm}\ \text{and}\ \blkref{definition_of_sqrt_r_positive}\ \text{:}\ y^2 = x\right)\\
 &= \sum_{k=1}^{n}|x_k|^2
  &&\left(\because\ \blkref{abs_basic_properties}\ \text{(5)}\right)\\
+&= \sum_{k=1}^{n}x_k^2
+ &&\left(\because\ \text{the preceding}\ |x_k|^2 = x_k^2\ \text{in each term}\right)\\
 &= \|x\|^2
- &&\left(\because\ \blkref{def_matrix_norm}\ \text{and}\ \blkref{definition_of_sqrt_r_positive}\ \text{:}\ y^2 = x\right)
+ &&\left(\because\ \blkref{def_matrix_norm}\ \text{and}\ \blkref{definition_of_sqrt_r_positive}\ \text{:}\ y^2 = x\text{, and the preceding}\ |x_k|^2 = x_k^2\right)
 \end{aligned}`,
       ),
       paragraph([

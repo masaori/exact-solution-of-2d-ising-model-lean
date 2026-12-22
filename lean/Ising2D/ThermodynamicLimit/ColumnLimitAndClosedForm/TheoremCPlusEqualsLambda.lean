@@ -76,9 +76,11 @@ theorem cvec_normSq_eq_vecNormSq {n : Type*} [Fintype n] [DecidableEq n] (x : n 
     _ = ∑ k, x k ^ 2 := Finset.sum_congr rfl fun k _ => by
       calc |x k| ^ 2 = ‖((x k : ℝ) : ℂ)‖ ^ 2 :=
           congrArg (fun t : ℝ => t ^ 2) (abs_basic_properties_ofReal (x k)).symm
-        _ = (x k) ^ 2 := by
-          simpa only [complex_ofReal_eq_mk, sq, mul_zero, add_zero] using
-            abs_basic_properties_sq (x k) 0
+        _ = (x k) ^ 2 + (0 : ℝ) ^ 2 := by
+          simpa only [complex_ofReal_eq_mk] using abs_basic_properties_sq (x k) 0
+        _ = (x k) ^ 2 + 0 * 0 := by rw [square_of_real_number_is_product 0]
+        _ = (x k) ^ 2 + 0 := by rw [real_times_zero_is_zero 0]
+        _ = (x k) ^ 2 := add_zero _
     _ = vecNormSq x := (vecNormSq_eq_sum x).symm
 
 /-- 複素数の有限和の共役は共役の和（人手 `complex_conjugate_of_sum` の `\overline{z+w} = \bar z + \bar w` を項の数だけ繰り返す）。 -/

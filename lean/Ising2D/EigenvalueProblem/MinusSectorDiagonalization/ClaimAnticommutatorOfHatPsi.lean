@@ -41,6 +41,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
@@ -459,13 +460,16 @@ theorem hatPsiCar_prep5_zero_mode (K : IsingConst) {M : ℕ} (hM : 2 ≤ M) :
       ∧ hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUPlus K M (M : ℤ) = (hatPsiCarT M * hatPsiCarT M)⁻¹ := by
   set t := hatPsiCarT M with htdef
   have ht : t ≠ 0 := hatPsiCar_t_ne_zero hM
+  have hnegOne : ((-1 : ℝ) : ℂ) = -1 :=
+    ((complex_neg_eq_ofReal_neg_one_mul 1).trans
+      (complex_numbers_form_a_field_mul_one _)).symm
   have hm : hatPsiCarUMinus K M (M : ℤ) = Complex.I * t⁻¹ := by rw [hatPsiCarUMinus, if_pos rfl]
   have hp : hatPsiCarUPlus K M (M : ℤ) = (-Complex.I) * t⁻¹ := by rw [hatPsiCarUPlus, if_pos rfl]
   have hmm : hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUMinus K M (M : ℤ) = -((t * t)⁻¹) :=
     calc hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUMinus K M (M : ℤ)
         = (Complex.I * t⁻¹) * (Complex.I * t⁻¹) := by rw [hm]   -- (∵ u^-_{M_col} の定義)
       _ = (Complex.I * Complex.I) * (t⁻¹ * t⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]       -- (∵ ℂ の積の結合律と交換律)
-      _ = (-1) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I]; norm_num        -- (∵ i_times_i_is_minus_one_in_cc)
+      _ = (-1) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I, hnegOne]        -- (∵ i_times_i_is_minus_one_in_cc)
       _ = (-1) * (t * t)⁻¹ := by rw [hatPsiCar_mul_inv _ _ ht ht] -- (∵ 準備 4 (vii) を右辺から左辺へ)
       _ = -((t * t)⁻¹) := by
         rw [← Complex.ofReal_one, ← Complex.ofReal_neg]
@@ -484,7 +488,7 @@ theorem hatPsiCar_prep5_zero_mode (K : IsingConst) {M : ℕ} (hM : 2 ≤ M) :
       _ = (Complex.I * (-Complex.I)) * (t⁻¹ * t⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]          -- (∵ ℂ の積の結合律と交換律)
       _ = (-(Complex.I * Complex.I)) * (t⁻¹ * t⁻¹) := by
         rw [mul_neg_eq_neg_mul_complex]  -- (∵ 準備 4 (i) を z, w → i で)
-      _ = (-(-1)) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I]; norm_num           -- (∵ i_times_i_is_minus_one_in_cc)
+      _ = (-(-1)) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I, hnegOne]           -- (∵ i_times_i_is_minus_one_in_cc)
       _ = 1 * (t⁻¹ * t⁻¹) := by rw [complex_double_negation]                         -- (∵ 準備 4 (iii) を z → 1_ℂ で)
       _ = t⁻¹ * t⁻¹ := complex_numbers_form_a_field_one_mul _                                     -- (∵ 1_ℂ は積の単位元)
       _ = (t * t)⁻¹ := (hatPsiCar_mul_inv _ _ ht ht).symm            -- (∵ 準備 4 (vii) を右辺から左辺へ)

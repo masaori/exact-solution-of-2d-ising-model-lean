@@ -15,6 +15,9 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 
 namespace Ising2D
 
@@ -222,7 +225,11 @@ private theorem integerPhase_zero_boundary_coefficient (M : ℕ) (hM : 2 ≤ M) 
       integerPhase M μ (⟨M - 1, by omega⟩ : Fin M) := by
   calc
     Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ)))
-        = 1 := by simp
+        = Complex.exp ((-Complex.I) * 0) := by
+            rw [real_zero_times_is_zero]
+            rfl
+    _ = Complex.exp 0 := by rw [complex_times_zero_is_zero]
+    _ = 1 := complex_scalar_exp_zero
     _ = integerPhase M μ (⟨M - 1, by omega⟩ : Fin M) :=
           (integerPhase_last_eq_one M hM μ _ (by simp; omega)).symm
 
@@ -233,14 +240,18 @@ private theorem integerPhase_zero_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
       integerPhase M μ ⟨M - 1, by omega⟩ • Y (⟨M - 1, by omega⟩ : Fin M) := by
   have hprev : previousSite M hM (⟨0, by omega⟩ : Fin M) = ⟨M - 1, by omega⟩ := by
     simp [previousSite]
+  have hexp : Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ))) = 1 :=
+    (integerPhase_zero_boundary_coefficient M hM μ).trans
+      (integerPhase_last_eq_one M hM μ _ (by simp; omega))
   calc
     Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ))) •
         Y (previousSite M hM ⟨0, by omega⟩)
-        = (1 : ℂ) • Y (previousSite M hM ⟨0, by omega⟩) := by simp
+        = (1 : ℂ) • Y (previousSite M hM ⟨0, by omega⟩) := by
+            rw [hexp]
     _ = (1 : ℂ) • Y (⟨M - 1, by omega⟩ : Fin M) := by rw [hprev]
     _ = integerPhase M μ ⟨M - 1, by omega⟩ • Y (⟨M - 1, by omega⟩ : Fin M) := by
           rw [← integerPhase_zero_boundary_coefficient M hM μ]
-          simp
+          rw [hexp]
 
 /-- 本文 Step 4 の境界の五行: `l=M+1` の係数を `l=1` に戻す。 -/
 private theorem integerPhase_next_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :

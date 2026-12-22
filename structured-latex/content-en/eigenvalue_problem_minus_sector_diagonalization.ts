@@ -3111,8 +3111,12 @@ Z_jZ_j &= I,\quad Y_jY_j = I
       displayMath(
         String.raw`\begin{aligned}
 \exp(-i\cdot 0\cdot\theta_\mu)\,Y_0^{\sharp}
+&= \exp((-i)\cdot 0_{\mathbb C})\,Y_0^{\sharp}
+   &&(\because \blkref{real_zero_times_is_zero}\ (x\to\theta_\mu)\ \text{and the inclusion of the real zero in the complex numbers}) \\
+&= \exp(0_{\mathbb C})\,Y_0^{\sharp}
+   &&(\because \blkref{complex_times_zero_is_zero}\ (z\to-i)) \\
 &= 1\cdot Y_0^{\sharp}
-   &&(\because \exp(0)=1) \\
+   &&(\because \blkref{scalar_exp_zero}\ (K\to\mathbb C)) \\
 &= 1\cdot Y_{M_{\mathrm{col}}}
    &&(\because Y_0^{\sharp} := Y_{M_{\mathrm{col}}}) \\
 &= \exp(-iM_{\mathrm{col}}\theta_\mu)\,Y_{M_{\mathrm{col}}}
