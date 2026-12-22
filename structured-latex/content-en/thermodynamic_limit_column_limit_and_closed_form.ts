@@ -5025,9 +5025,23 @@ x^\top W_{\mathbb{R}}x
         math(String.raw`\overline{\overline{c}} = c`),
         " (",
         math(String.raw`c \in \mathbb{C}`),
-        ") and ",
-        math(String.raw`\overline{i} = (0,-1) = -i`),
-        ". For each ",
+        "). Also,",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\overline{i}
+&= \overline{(0,1)}
+&&\bigl(\because\ \blkref{def_imaginary_unit}\bigr)\\
+&= (0,-1)
+&&\bigl(\because\ \blkref{def_complex_conjugate}\bigr)\\
+&= (-0,-1)
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\ \text{applied backwards to the first component}\bigr)\\
+&= -(0,1)
+&&\bigl(\because\ \blkref{definition_of_cc}\text{ gives addition, and }\blkref{complex_numbers_form_a_field}\text{ gives the additive inverse}\bigr)\\
+&= -i
+&&\bigl(\because\ \blkref{def_imaginary_unit}\bigr)
+\end{aligned}`),
+      paragraph([
+        "For each ",
         math(String.raw`k`),
         ",",
       ]),
@@ -5056,8 +5070,14 @@ x^\top W_{\mathbb{R}}x
  &&\left(\because\ \blkref{complex_conjugate_of_difference}\right)\\
 &= (-i)\left(\overline{q_k} - q_k\right)
  &&\left(\because\ \overline{\overline{c}} = c\right)\\
+&= (-i)\left(-\left(q_k - \overline{q_k}\right)\right)
+ &&\left(\because\ \blkref{reversed_difference_is_negation_of_difference_in_cc}\right)\\
+&= -\left(i\left(-\left(q_k - \overline{q_k}\right)\right)\right)
+ &&\left(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\right)\\
+&= -\left(-\left(i\left(q_k - \overline{q_k}\right)\right)\right)
+ &&\left(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\right)\\
 &= i\left(q_k - \overline{q_k}\right)
- &&\left(\because\ \mathbb{C}\ \text{: distributivity and signs (}\blkref{complex_numbers_form_a_field}\text{)}\right)\\
+ &&\left(\because\ \blkref{double_negation_in_cc}\right)\\
 &= p'_k
  &&\left(\because\ p'\ \text{as set}\right)
 \end{aligned}`,

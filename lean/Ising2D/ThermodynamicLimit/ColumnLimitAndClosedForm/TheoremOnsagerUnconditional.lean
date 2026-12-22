@@ -54,6 +54,10 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimWEqVPlusOnEvenSe
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimSumPlusAndMinusDifferenceInCC
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimSumOverBinaryWordsEntrywise
@@ -643,13 +647,24 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     rw [complex_conjugate_of_add, star_star, complex_numbers_form_a_field_add_comm]
   have hp' : star (Complex.I • (q - star q)) = Complex.I • (q - star q) := by
     have hconjI : star Complex.I = -Complex.I := by
-      calc star Complex.I = star (⟨0, 1⟩ : ℂ) := rfl
+      calc star Complex.I = star (⟨0, 1⟩ : ℂ) := congrArg star complex_I_eq_mk
         _ = (⟨0, -1⟩ : ℂ) := complex_star_mk _ _
-        _ = -Complex.I := Complex.ext (by norm_num) (by norm_num)
+        _ = (⟨-(0 : ℝ), -(1 : ℝ)⟩ : ℂ) := by
+          apply Complex.ext
+          · exact real_negation_of_zero_is_zero.symm
+          · rfl
+        _ = -Complex.I := (congrArg (fun z : ℂ => -z) complex_I_eq_mk).symm
     funext k
     show star (Complex.I * (q k - star (q k))) = Complex.I * (q k - star (q k))
     rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, star_star, hconjI]
-    ring
+    calc
+      (-Complex.I) * (star (q k) - q k)
+          = (-Complex.I) * (-(q k - star (q k))) := by
+              rw [complex_reversed_difference]
+      _ = -(Complex.I * (-(q k - star (q k)))) := neg_I_mul_eq_neg_of_I_mul _
+      _ = -(-(Complex.I * (q k - star (q k)))) := by
+              rw [mul_neg_eq_neg_mul_complex]
+      _ = Complex.I * (q k - star (q k)) := complex_double_negation _
   have hpIm : ∃ z, q + star q = F.Qproj Finset.univ *ᵥ z := by
     rw [hqbar, show q + zc • q = (1 + zc) • q by rw [add_smul, one_smul_confVec_from_matrix_for_half_integer_product]]
     exact hmemIm _
@@ -670,7 +685,13 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
       have e3 : q k - star (q k) = 0 :=
         (mul_eq_zero.mp e2).resolve_left Complex.I_ne_zero
       show q k = 0
-      linear_combination (e1 + e3) / 2
+      have hq2 : 2 * q k = 0 := by
+        calc
+          2 * q k = (q k + star (q k)) + (q k - star (q k)) :=
+            (complex_sum_add_difference _ _).symm
+          _ = 0 + 0 := by rw [e1, e3]
+          _ = 0 := complex_numbers_form_a_field_add_zero 0
+      exact (mul_eq_zero.mp hq2).resolve_left (by norm_num)
     · exact ⟨q + star q, h1, hp, hpIm⟩
   obtain ⟨w, hw0, hwstar, hwIm⟩ := hw
   -- 実ベクトル `v` で `ι(v) = w`、`x_0 = v / ‖v‖`
@@ -680,7 +701,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     apply hw0
     rw [← hv]
     funext k
-    simp [cvec]
+    rfl
   have ⟨k, hk⟩ : ∃ k, v k ≠ 0 := by
     by_contra h
     apply hv0
