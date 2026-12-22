@@ -12,6 +12,7 @@
 人手の証明は積の順序の入れ替えを使わない。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimHatNumberOperatorsCommute
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
@@ -142,7 +143,8 @@ theorem trace_mul_one_sub_nOp_prep3 (P : TensorPow M) (ν : HatIdx M) :
                                                           -- `trace_basic_properties` (1)（`α → 1_ℂ`、`β → -1_ℂ`）
     _ = P.trace + (-1) * (P * F.nOp ν).trace := by rw [complex_numbers_form_a_field_one_mul]
                                                           -- `1_ℂ` は `ℂ` の積の単位元
-    _ = P.trace + (-(P * F.nOp ν).trace) := by rw [neg_one_mul]
+    _ = P.trace + (-(P * F.nOp ν).trace) := by
+          rw [complex_neg_eq_ofReal_neg_one_mul ((P * F.nOp ν).trace), Complex.ofReal_neg, Complex.ofReal_one]
                                                           -- `multiply_by_minus_one` を右辺から左辺へ
     _ = P.trace - (P * F.nOp ν).trace := (sub_eq_add_neg _ _).symm
                                                           -- `def_complex_difference` を右辺から左辺へ

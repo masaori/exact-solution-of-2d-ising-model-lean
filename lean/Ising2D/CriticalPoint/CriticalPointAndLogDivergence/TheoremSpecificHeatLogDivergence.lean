@@ -403,7 +403,7 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
     exact le_trans hlogle log_472_le
   have hneg : -(Real.log (|kappaK K| / |K - Kc|)) < 0 := real_negation_of_positive_is_negative _ hlb
   rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg]
-  rw [neg_neg]
+  rw [real_double_negation]
   exact hub
 
 /-- **人手証明 Step 7**: `|d²f/dK²(K) - (8/π)log(1/|K-K_c|)| ≤ 49`。 -/

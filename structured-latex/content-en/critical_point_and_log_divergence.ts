@@ -4002,8 +4002,10 @@ G''(\kappa)
 &&\bigl(\because\ \blkref{real_log_of_product}\ \text{applied to}\ \tfrac{1}{|\kappa|}\cdot\rho=\tfrac{1}{|K-K_c|}\text{}\bigr)\\
 &= \left|-\log\rho\right|
 &&\bigl(\because\ \mathbb R\text{: arithmetic operations}\bigr)\\
-&= \log\rho
+&= -(-\log\rho)
 &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{and the preceding negativity bound}\bigr)\\
+&= \log\rho
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to\log\rho)\bigr)\\
 &\leq \log 4.72
 &&\bigl(\because\ \rho\leq4.72\ \text{and}\ \blkref{real_log_strictly_increasing}\text{ (if they are equal, both sides are equal)}\bigr)\\
 &\leq \log\left(1.474^4\right)

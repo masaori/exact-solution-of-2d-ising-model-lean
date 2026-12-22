@@ -3968,8 +3968,10 @@ G''(\kappa)
 &&\bigl(\because\ \blkref{real_log_of_product}\ \text{を}\ \tfrac{1}{|\kappa|}\cdot\rho=\tfrac{1}{|K-K_c|}\text{ に当てる}\bigr)\\
 &= \left|-\log\rho\right|
 &&\bigl(\because\ \mathbb R\text{ の四則}\bigr)\\
-&= \log\rho
+&= -(-\log\rho)
 &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と直前の負値の評価}\bigr)\\
+&= \log\rho
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to\log\rho)\bigr)\\
 &\leq \log 4.72
 &&\bigl(\because\ \rho\leq4.72\ \text{と}\ \blkref{real_log_strictly_increasing}\text{（等しいときは両辺が等しい）}\bigr)\\
 &\leq \log\left(1.474^4\right)

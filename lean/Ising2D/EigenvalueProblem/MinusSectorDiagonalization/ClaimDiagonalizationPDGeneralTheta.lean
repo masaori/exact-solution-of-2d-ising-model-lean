@@ -2,6 +2,7 @@
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEigenvectorAGeneralTheta
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionEigenvectorEigenvalueDetTwoByTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -244,11 +245,13 @@ private theorem aGeneralPmat_det_formula (P : IsingParam) {M : ℤ} (hM : 2 ≤ 
     _ = (-ρ) * (d⁻¹ * u⁻¹) + -(ρ * (d⁻¹ * u⁻¹)) := sub_eq_add_neg _ _
                                         -- 5 行目: `def_complex_difference`
     _ = (-ρ) * (d⁻¹ * u⁻¹) + (-1) * (ρ * (d⁻¹ * u⁻¹)) := by
-        rw [neg_one_mul]                -- 6 行目: `multiply_by_minus_one`
+        rw [complex_neg_eq_ofReal_neg_one_mul (ρ * (d⁻¹ * u⁻¹)), Complex.ofReal_neg,
+          Complex.ofReal_one]           -- 6 行目: `multiply_by_minus_one`
     _ = (-ρ) * (d⁻¹ * u⁻¹) + ((-1) * ρ) * (d⁻¹ * u⁻¹) := by
         rw [complex_numbers_form_a_field_mul_assoc (-1 : ℂ) ρ]       -- 7 行目: 積の結合律を右辺から左辺へ
     _ = (-ρ) * (d⁻¹ * u⁻¹) + (-ρ) * (d⁻¹ * u⁻¹) := by
-        rw [neg_one_mul]                -- 8 行目: `multiply_by_minus_one` を右辺から左辺へ
+        rw [complex_neg_eq_ofReal_neg_one_mul ρ, Complex.ofReal_neg,
+          Complex.ofReal_one]           -- 8 行目: `multiply_by_minus_one` を右辺から左辺へ
     _ = 1 * ((-ρ) * (d⁻¹ * u⁻¹)) + 1 * ((-ρ) * (d⁻¹ * u⁻¹)) := by
         rw [complex_numbers_form_a_field_one_mul]                    -- 9 行目: 積の単位元を右辺から左辺へ 2 か所へ
     _ = (1 + 1) * ((-ρ) * (d⁻¹ * u⁻¹)) := (complex_numbers_form_a_field_add_mul _ _ _).symm

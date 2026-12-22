@@ -272,7 +272,8 @@ theorem relation_of_gamma_2_nonzero_general_theta (P : IsingParam) (θ : ℝ)
         = (⟨x, y⟩ : ℂ) := hxy
       _ = (⟨x, -(-y)⟩ : ℂ) := by rw [real_double_neg_from_field]
       _ = star (⟨x, -y⟩ : ℂ) := by rw [complex_star_mk]
-      _ = star (star (⟨x, y⟩ : ℂ)) := by rw [complex_star_mk]; simp
+      _ = star (star (⟨x, y⟩ : ℂ)) :=
+            congrArg star (complex_star_mk x y).symm
       _ = star (star (gamma2 P.const θ)) := by rw [hxy]
       _ = star (-gamma2 P.const (-θ)) := by
           have hstar : -gamma2 P.const (-θ) = star (gamma2 P.const θ) := by
