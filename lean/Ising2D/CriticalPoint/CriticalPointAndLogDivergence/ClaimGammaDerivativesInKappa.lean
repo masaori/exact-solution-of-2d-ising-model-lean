@@ -240,6 +240,7 @@ theorem hasDerivAt_gammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
   have hval : 2 * (1 / Real.sqrt (Real.sqrt (Sfun θ κ) ^ 2 + 1)
       * (Real.sinh κ / 2 / (2 * Real.sqrt (Sfun θ κ)))) = dgammaK θ κ := by
     simp only [hs1, dgammaK, h2rt]
+    generalize Real.sinh κ = a
     field_simp [hrne, htne]
   rw [hval] at h
   simpa [gammaK] using h
@@ -283,7 +284,8 @@ theorem abs_dgammaK_le_one {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : |dgammaK θ 
       rw [hγ, hκ2, hcγ, hcκ, sinh_half_gammaK, hsq]
       simp only [Sfun]; ring
     have hnn : 0 ≤ 4 * Real.sin (θ / 2) ^ 2 * (1 + Sfun θ κ + Real.sinh (κ / 2) ^ 2) := by
-      have := Sfun_nonneg θ κ; positivity
+      exact mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg _))
+        (by linarith [Sfun_nonneg θ κ, sq_nonneg (Real.sinh (κ / 2))])
     linarith
   have habs : |Real.sinh κ| ≤ Real.sinh (gammaK θ κ) := by
     by_contra hc

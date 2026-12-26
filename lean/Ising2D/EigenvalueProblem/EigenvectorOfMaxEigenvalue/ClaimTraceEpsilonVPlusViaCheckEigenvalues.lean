@@ -124,7 +124,7 @@ variable {F : CheckFermi M} (D : VPlusData M F)
 /-- `(2 sinh 2K_2)^{M/2} > 0`。底の `2 sinh 2K_2 > 0` は `def_second_transfer_matrix_prefactor` の底の正値性。 -/
 theorem C_pos : 0 < D.C := by
   rw [D.hCdef]
-  exact Real.rpow_pos_of_pos (secondTransferPrefactor_base_pos D.P.K2_pos) _
+  exact rpow_half_pos _ (secondTransferPrefactor_base_pos D.P.K2_pos) _
 
 /-- 運ぶ段: `eigenvalues_of_V_plus` の `Λ̌_{e(T)}`（`checkBigLambda`。`ǧ(ε) = Σ_{μ∈𝓜̌} γ(θ~_μ) h(ε(μ))`）と
 `checkLambda`（`h(ε(μ))` を `χ_T(μ) − ½` と書く）は同じ実数。`ǧ` を `gval_eq_sum_fin_real` で `Fin M` の和に開き、

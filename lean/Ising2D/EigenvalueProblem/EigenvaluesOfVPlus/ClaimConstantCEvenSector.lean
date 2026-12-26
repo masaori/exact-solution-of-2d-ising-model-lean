@@ -420,7 +420,7 @@ theorem constant_c_value_even_sector_of_trace_pos (F : CheckFermiSetup M) (g : C
     (hr : ∃ r : ℝ, 0 < r ∧ (tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star)) = (r : ℂ)) :
     c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) := by
   -- 準備: `a ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）、`t`（`trace_of_check_Vprime`）、`r`（`trace_V_plus_is_positive`）
-  have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
+  have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := rpow_half_pos _ (by linarith) _
   obtain ⟨t, htpos, ht⟩ := F.trace_Vprime_pos g
   obtain ⟨r, hrpos, hr⟩ := hr
   exact constant_c_steps_four_five hcne

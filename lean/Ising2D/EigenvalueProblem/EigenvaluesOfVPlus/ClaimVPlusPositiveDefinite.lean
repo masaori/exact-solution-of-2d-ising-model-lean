@@ -249,7 +249,7 @@ theorem VPlus_posDef {K1 K2star : ℝ} {s2 : ℝ}
     IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 (K1 : ℂ) (K2star : ℂ)) := by
   rw [VPlus_eq_smul]
   have : (0 : ℝ) < 2 * s2 := by linarith
-  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real K1 K2star (Real.rpow_pos_of_pos this _)
+  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real K1 K2star (rpow_half_pos _ this _)
 
 /-- **人手 `def_inverse_of_second_transfer_matrix_prefactor`**:
 正の前係数 `a` の実数の逆数 `(2s_2)^{-M_col/2} := a^{-1}`。 -/
@@ -285,7 +285,7 @@ theorem VPlusInvOfTransfer_eq_VPlusInv (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ)
 /-- `a := (2s_2)^{M/2} ∈ ℝ_{>0}` は `0` でない（人手 Step 2 の `a ∈ ℝ_{>0}`）。 -/
 theorem real_rpow_two_s2_ne_zero {s2 : ℝ} (hs2 : 0 < s2) :
     (2 * s2) ^ ((M : ℝ) / 2) ≠ 0 :=
-  (Real.rpow_pos_of_pos (by linarith) _).ne'
+  (rpow_half_pos _ (by linarith) _).ne'
 
 /-! ### 原文 `V_plus_is_invertible` Step 1（指数行列どうしの左右逆）
 

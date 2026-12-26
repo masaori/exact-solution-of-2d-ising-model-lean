@@ -90,7 +90,7 @@ theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam)
     rw [IsingParam.K2star]
     exact VPlusInvOfTransfer_eq_VPlusInv M hM2 P.K1 P.K2_pos
   have hapos : 0 < (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) :=
-    Real.rpow_pos_of_pos (by linarith) _
+    rpow_half_pos _ (by linarith) _
   obtain ⟨t, htpos, ht⟩ :=
     (checkFermiSetupOf P hM).trace_Vprime_pos (fun i => gammaTilde P M i.1)
   obtain ⟨r, hrpos, hr⟩ := hr

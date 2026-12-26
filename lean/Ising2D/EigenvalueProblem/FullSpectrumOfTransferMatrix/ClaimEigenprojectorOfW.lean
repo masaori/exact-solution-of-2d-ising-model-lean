@@ -1,4 +1,5 @@
 import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimWOnWeightedJointEigenprojectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimMultiplicityBySectorWeights
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
@@ -368,7 +369,7 @@ private theorem weighted_eigen_term_fixes {M : ℕ} (W Q : TensorPow M)
         (μ - lam) • v = μ • v - lam • v := (vector_smul_sub_smul μ lam v).symm
         _ = 0 := (vec_sub_eq_zero_iff_tensorPow _ _).2 hv
     have hv0 : v = 0 := by
-      have hne : μ - lam ≠ 0 := sub_ne_zero.mpr hμ
+      have hne : μ - lam ≠ 0 := fun h => hμ ((complex_sub_eq_zero_iff_by_components μ lam).mp h)
       obtain ⟨invd, _, hinvd⟩ := complex_numbers_form_a_field.2.2.2.2 (μ - lam) hne
       calc
         v = (1 : ℂ) • v := (vector_one_smul v).symm

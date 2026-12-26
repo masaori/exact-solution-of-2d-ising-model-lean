@@ -161,7 +161,7 @@ theorem minusLambda_eq_prefactor_mul_exp_gval (K2 : ℝ) (T : Finset (HatIdx M))
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の準備: `s_2 = sinh 2K_2`（`def_indexed_hyperbolic_abbreviations`（`i → 2`））と
 `def_second_transfer_matrix_prefactor` より `P := (2 sinh 2K_2)^{M_col/2} ∈ ℝ_{>0}`。 -/
 theorem prefactor_minus_pos : 0 < (2 * Real.sinh (2 * F.P.K2)) ^ ((M : ℝ) / 2) :=
-  Real.rpow_pos_of_pos (secondTransferPrefactor_base_pos F.P.K2_pos) _
+  rpow_half_pos _ (secondTransferPrefactor_base_pos F.P.K2_pos) _
                                                         -- `def_second_transfer_matrix_prefactor` の底 `2s_2 > 0` の実冪
 
 end HatFermiSetup

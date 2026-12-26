@@ -251,7 +251,7 @@ theorem gval_lt_gval_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (hgpo
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (2) の `Λ̌_ε` の鎖**: `γ(θ~_μ) > 0` かつ `ε ≠ (1,…,1)` なら `Λ̌_ε < Λ̌_max`。
 人手の行と対応する calc。鎖の前の `exp(ǧ(ε)) < exp(ǧ(1,…,1))` は人手 `real_exp_strictly_increasing` の具体版
-`real_exp_strictly_increasing`（`ClaimRealExpStrictlyIncreasing.lean`）、`(2s_2)^{M_col/2} > 0` は `Real.rpow_pos_of_pos`
+`real_exp_strictly_increasing`（`ClaimRealExpStrictlyIncreasing.lean`）、`(2s_2)^{M_col/2} > 0` は `rpow_half_pos`
 （本文に実数冪を定めるブロックが無い）で出す。段にしない人手の行（`s_2` の略記の 2 行と最後の `Λ̌_{(1,…,1)} = Λ̌_max`）は calc の注記に書いた。 -/
 theorem checkBigLambda_lt_checkBigLambda_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     (hgpos : ∀ i, 0 < g i) {s2 : ℝ} (hs2 : 0 < s2) {T : Finset (CheckIdx M)}
@@ -260,7 +260,7 @@ theorem checkBigLambda_lt_checkBigLambda_univ (F : CheckFermiSetup M) (g : Check
   have hexp : Real.exp (F.gval g T) < Real.exp (F.gval g Finset.univ) :=
     real_exp_strictly_increasing _ _ (gval_lt_gval_univ F g hgpos hT)
                                                         -- `real_exp_strictly_increasing`（`x → ǧ(ε)`、`y → ǧ(1,…,1)`）
-  have hpow : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
+  have hpow : 0 < (2 * s2) ^ ((M : ℝ) / 2) := rpow_half_pos _ (by linarith) _
                                                         -- `2s_2 > 0` の実数冪
   calc checkBigLambda F g s2 T
       = (2 * s2) ^ ((M : ℝ) / 2)

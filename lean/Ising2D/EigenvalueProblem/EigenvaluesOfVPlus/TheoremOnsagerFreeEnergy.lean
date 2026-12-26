@@ -22,6 +22,7 @@
 `eigenvalues_of_V` の `Λ_max` との同定は本章の主張ではない）。
 `γ` は `Ising2D.gammaFn`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma1LowerBound.lean`）。
 -/
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimGammaContinuous
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRiemannSumToIntegral
@@ -50,7 +51,7 @@ theorem two_sinh_pos (P : IsingParam) : 0 < 2 * Real.sinh (2 * P.K2) := by
 
 theorem LambdaM_pos (P : IsingParam) (δ : ℝ) (M : ℕ) : 0 < LambdaM P δ M := by
   unfold LambdaM
-  exact real_product_of_positives_is_positive _ _ (Real.rpow_pos_of_pos (two_sinh_pos P) _) (real_exp_positive _)
+  exact real_product_of_positives_is_positive _ _ (rpow_half_pos _ (two_sinh_pos P) _) (real_exp_positive _)
 
 /-- 人手証明 proof の第 1 式:
 `log Λ^{(δ)}_M = (M/2) log(2 sinh 2K_2) + (1/2) Σ γ(θ)`。
@@ -68,7 +69,7 @@ theorem log_LambdaM (P : IsingParam) (δ : ℝ) (M : ℕ) :
     -- 第 2 行（∵ 積の対数 `log(ab) = log a + log b`。`a > 0`（`hA` と冪の正値性）、`b > 0`（`exp` の正値性））
     _ = Real.log ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
           + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) :=
-        (real_log_of_product (Real.rpow_pos_of_pos hA _) (real_exp_positive _)).2
+        (real_log_of_product (rpow_half_pos _ hA _) (real_exp_positive _)).2
     -- 第 3 行（∵ 冪の対数 `log(x^r) = r log x`。`x > 0`）
     _ = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2))
           + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) := by

@@ -106,12 +106,12 @@ noncomputable def secondTransferExponent (M : ℕ) (_hM : 0 < M)
 `scalar_multiple_is_associative_tensorPow` で受ける。 -/
 
 /-- 人手 `V2_invertible` の `a ∈ ℝ_{>0}`（`def_indexed_hyperbolic_abbreviations` の `s_2 = sinh 2K_2`、
-`def_second_transfer_matrix_prefactor`）。Lean の `a` は `Real.rpow` なので `Real.rpow_pos_of_pos` で作る。
+`def_second_transfer_matrix_prefactor`）。Lean の `a` は `Real.rpow` なので `rpow_half_pos` で作る。
 人手の 2 行の鎖（`s_2` の略記、`def_second_transfer_matrix_prefactor`）と 1 対 1 ではない（`ClaimConstantCEvenSector.lean` の
 準備の `a ∈ ℝ_{>0}` と同じ書き方。状態台帳の残りの件）。 -/
 theorem V2_prefactor_pos {K2 : ℝ} (hK2 : 0 < K2) (M : ℕ) :
     0 < (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) :=
-  Real.rpow_pos_of_pos (secondTransferPrefactor_base_pos hK2) _
+  rpow_half_pos _ (secondTransferPrefactor_base_pos hK2) _
 
 /-- **人手 `V2_invertible` の 1 本目の鎖**: `V_2h = I`（`h := (a^{-1})_ℂ exp(-Y)`）。人手の 13 行と 1 対 1
 （1 行目（`h` の置き方）は主張が `h` を展開した式なので段を持たず、2〜4 行目は 1 段）。 -/

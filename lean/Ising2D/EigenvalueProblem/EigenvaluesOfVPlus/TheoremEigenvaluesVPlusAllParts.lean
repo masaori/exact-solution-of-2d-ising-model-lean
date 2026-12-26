@@ -57,7 +57,7 @@ theorem checkBigLambda_le_checkBigLambda_univ_concrete (F : CheckFermiSetup M)
     have h := secondTransferPrefactor_base_pos P.K2_pos
     linarith
   have ha : 0 ≤ (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) :=
-    le_of_lt (Real.rpow_pos_of_pos (by linarith) _)
+    le_of_lt (rpow_half_pos _ (by linarith) _)
   calc
     checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) T
         = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) *
@@ -78,7 +78,7 @@ theorem checkBigLambda_empty_le_checkBigLambda_concrete (F : CheckFermiSetup M)
     have h := secondTransferPrefactor_base_pos P.K2_pos
     linarith
   have ha : 0 ≤ (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) :=
-    le_of_lt (Real.rpow_pos_of_pos (by linarith) _)
+    le_of_lt (rpow_half_pos _ (by linarith) _)
   calc
     checkBigLambda F (fun i => gammaTilde P M i.1) (Real.sinh (2 * P.K2)) ∅
         = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) *

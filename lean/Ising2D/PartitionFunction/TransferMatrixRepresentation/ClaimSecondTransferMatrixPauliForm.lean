@@ -54,6 +54,9 @@
 突き合わせであり、一般的な部分（連続な環準同型と指数関数の可換性）は `Ising2D/NecSuf/ExpDiagonal.lean`
 が扱っている。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimConfigNumberingEqualsKroneckerNumbering
@@ -101,6 +104,18 @@ theorem rpow_half_pow (x : ℝ) (hx : 0 ≤ x) (M : ℕ) :
   | succ n ih =>
     rw [pow_succ, ← ih, Real.sqrt_eq_rpow, Nat.cast_succ, show ((n : ℝ) + 1) / 2 = (n : ℝ) / 2 + 1 / 2 by ring,
       Real.rpow_add_of_nonneg hx (hnonneg n) one_half_pos.le]
+
+/-- **人手 `def_second_transfer_matrix_prefactor` の「平方根は正の実数であり、その `M_col` 乗も正の実数である」。**
+底 `x > 0` の `x^{M/2} = (√x)^M`（`rpow_half_pow`）について述べる。`√x > 0` は `sqrt_of_positive_real_is_positive`、
+冪は `M` についての帰納法で、`(√x)^0 = 1 > 0`（`real_zero_less_than_one`）と正の実数の積が正であること
+（`real_product_of_positives_is_positive`）による。 -/
+theorem rpow_half_pos (x : ℝ) (hx : 0 < x) (M : ℕ) : 0 < x ^ ((M : ℝ) / 2) := by
+  rw [rpow_half_pow x hx.le M]
+  induction M with
+  | zero => rw [pow_zero]; exact real_zero_less_than_one
+  | succ n ih =>
+    rw [pow_succ]
+    exact real_product_of_positives_is_positive _ _ ih (sqrt_of_positive_real_is_positive x hx)
 
 /-- **人手 `def_second_transfer_matrix_prefactor` の「`K_2>0` と `cosh_sinh_basic_properties` より `2 sinh 2K_2 > 0`」。** -/
 theorem secondTransferPrefactor_base_pos {K2 : ℝ} (h : 0 < K2) : 0 < 2 * Real.sinh (2 * K2) := by

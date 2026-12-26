@@ -428,7 +428,7 @@ noncomputable def twoS2Pow (M : ℕ) (K2 : ℝ) : ℝ := (2 * Real.sinh (2 * K2)
 
 /-- 人手 Step 3: `K_2 > 0` なら `(2s_2)^{M_col/2} > 0`。 -/
 theorem twoS2Pow_pos {K2 : ℝ} (hK2 : 0 < K2) : 0 < twoS2Pow M K2 :=
-  Real.rpow_pos_of_pos (by linarith [sinh_two_mul_pos hK2]) _
+  rpow_half_pos _ (by linarith [sinh_two_mul_pos hK2]) _
 
 /-! ## Step 2: `A = exp(S_2)` は実対称、Step 3 が使う `V_2^⊤ = V_2` -/
 

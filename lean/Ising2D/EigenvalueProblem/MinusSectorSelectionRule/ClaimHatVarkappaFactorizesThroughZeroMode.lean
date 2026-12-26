@@ -141,11 +141,11 @@ theorem prod_two_sinh_gammaFn_thetaInteger_half_pos {r : ℕ} (F : HatFermiSetup
 
 /-- 原文 (2) の 5 本目の鎖: `ϰ̂° = (2 sinh 2K_2)^{M_col/2} Π_{μ=1}^{M_col−1} 2 sinh(γ(θ_μ)/2) > 0`
 （`def_second_transfer_matrix_prefactor` の `(2 sinh 2K_2)^{M_col/2} ∈ ℝ_{>0}` は、底の正値性
-`secondTransferPrefactor_base_pos` と実数の冪の正値性 `Real.rpow_pos_of_pos`）。 -/
+`secondTransferPrefactor_base_pos` と `rpow_half_pos`）。 -/
 theorem hatTraceFactorNonzero_pos_step2 {r : ℕ} (F : HatFermiSetup (r + 2)) :
     F.hatTraceFactorNonzero > 0 :=
   have hP : 0 < (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) :=
-    Real.rpow_pos_of_pos (secondTransferPrefactor_base_pos F.P.K2_pos) _
+    rpow_half_pos _ (secondTransferPrefactor_base_pos F.P.K2_pos) _
                                                         -- `def_second_transfer_matrix_prefactor` の `(2 sinh 2K_2)^{M_col/2} ∈ ℝ_{>0}`
   calc F.hatTraceFactorNonzero
       = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)

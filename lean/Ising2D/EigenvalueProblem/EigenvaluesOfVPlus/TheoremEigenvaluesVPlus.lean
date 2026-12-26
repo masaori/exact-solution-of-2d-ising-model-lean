@@ -312,11 +312,11 @@ theorem real_exp_le_exp_of_le {x y : ℝ} (hxy : x ≤ y) : Real.exp x ≤ Real.
 /-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `Λ̌_ε ≤ Λ̌_{(1,…,1)}` の鎖**。人手の 9 行と 1 対 1 の calc。
 人手の 1〜4 行目（`Λ̌_ε` の定義、`s_2 = sinh 2K_2`、`ǧ(ε)` の定義、`a` の置き方）は `rfl` の 1 段が受け持ち、
 2 行目に当たる段は `s2` が引数なので無い。6〜9 行目も同じく `rfl` の 1 段である。`a > 0`（人手の (1) の `a` の置き方。所属は
-`def_second_transfer_matrix_prefactor`）は `Real.rpow_pos_of_pos` で作る。必要十分版の特殊化は `TheoremEigenvaluesVPlusFromNecSuf.lean` の `checkBigLambda_le_checkBigLambda_univ_of_necSuf`。 -/
+`def_second_transfer_matrix_prefactor`）は `rpow_half_pos` で作る。必要十分版の特殊化は `TheoremEigenvaluesVPlusFromNecSuf.lean` の `checkBigLambda_le_checkBigLambda_univ_of_necSuf`。 -/
 theorem checkBigLambda_le_checkBigLambda_univ (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
     (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) {s2 : ℝ} (hs2 : 0 < s2) (T : Finset (CheckIdx M)) :
     checkBigLambda F g s2 T ≤ checkBigLambda F g s2 Finset.univ := by
-  have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
+  have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := rpow_half_pos _ (by linarith) _
                                                         -- (2) の正値性の前置き: `a > 0`
   have hexp : Real.exp (F.gval g T) ≤ Real.exp (F.gval g Finset.univ) :=
     real_exp_le_exp_of_le (gval_le_gval_univ F P g hg T)
@@ -335,7 +335,7 @@ theorem checkBigLambda_le_checkBigLambda_univ (F : CheckFermiSetup M) (P : Ising
 theorem checkBigLambda_empty_le_checkBigLambda (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
     (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) {s2 : ℝ} (hs2 : 0 < s2) (T : Finset (CheckIdx M)) :
     checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) ≤ checkBigLambda F g s2 T := by
-  have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
+  have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := rpow_half_pos _ (by linarith) _
                                                         -- (2) の正値性の前置き: `a > 0`
   have hexp : Real.exp (F.gval g ∅) ≤ Real.exp (F.gval g T) :=
     real_exp_le_exp_of_le (gval_empty_le_gval F P g hg T)
