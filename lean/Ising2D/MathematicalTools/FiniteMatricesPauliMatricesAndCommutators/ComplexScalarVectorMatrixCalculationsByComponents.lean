@@ -57,14 +57,6 @@ theorem complex_two_mul_by_components (z : ℂ) : 2 * z = z + z := by
   have him : (2 : ℝ) * z.im + 0 * z.re = z.im + z.im := by ring
   exact Complex.ext hre him
 
-/-- 積が `0_ℂ` なら、どちらかの因子が `0_ℂ` である（`multiplicative_group_of_cc` の「`ℂ^×` が積について閉じること」の対偶）。 -/
-theorem complex_eq_zero_or_eq_zero_of_mul_eq_zero (z w : ℂ) (h : z * w = 0) : z = 0 ∨ w = 0 := by
-  by_cases hz : z = 0
-  · exact Or.inl hz
-  · by_cases hw : w = 0
-    · exact Or.inr hw
-    · exact (multiplicative_group_of_cc_chain_mul_ne_zero z w hz hw h).elim
-
 /-- `y ≠ 0` のとき `(x / y)_ℂ = x_ℂ / y_ℂ`（商と逆数の定義へ戻し、対の成分の積を計算する）。 -/
 theorem real_inclusion_div_by_components (x y : ℝ) (hy : y ≠ 0) :
     ((x / y : ℝ) : ℂ) = (x : ℂ) / (y : ℂ) := by
@@ -94,13 +86,13 @@ theorem complex_eq_by_equation_by_components (e : ℂ) {a b l r : ℂ} (h : l = 
   rw [h] at h2
   exact Complex.ext (add_right_cancel (congrArg Complex.re h2)) (add_right_cancel (congrArg Complex.im h2))
 
-/-- `0_ℂ` でない複素数は、等式の両辺の右から約せる。 -/
-theorem complex_mul_right_cancel_by_components {a b c : ℂ} (hc : c ≠ 0) (h : a * c = b * c) : a = b := by
-  have h0 : (a - b) * c = 0 := by
-    rw [show (a - b) * c = a * c - b * c by complex_by_components, h]
-    exact complex_sub_self_by_components _
-  exact (complex_sub_eq_zero_iff_by_components a b).mp
-    ((complex_eq_zero_or_eq_zero_of_mul_eq_zero (a - b) c h0).resolve_right hc)
+/-- `0_ℂ` でない複素数は、等式の両辺の右から約せる（両辺に右から逆数を掛け、逆数の定義 `c c⁻¹ = 1_ℂ` を使う）。 -/
+theorem complex_mul_right_cancel_by_components {a b c : ℂ} (hc : c ≠ 0) (h : a * c = b * c) : a = b :=
+  calc a = a * (c * c⁻¹) := by rw [complex_mul_inv_cancel c hc]; complex_by_components
+    _ = a * c * c⁻¹ := by complex_by_components
+    _ = b * c * c⁻¹ := by rw [h]
+    _ = b * (c * c⁻¹) := by complex_by_components
+    _ = b := by rw [complex_mul_inv_cancel c hc]; complex_by_components
 
 /-! ### 複素数の有限和・有限積（有限集合の元の個数の帰納法） -/
 
