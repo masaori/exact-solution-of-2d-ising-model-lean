@@ -21,6 +21,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 
 namespace Ising2D
 
@@ -86,12 +87,8 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
       _ = (a * d) * (b * e) * (c * f) := by
         simp only [complex_numbers_form_a_field_mul_assoc]
   have hII : Complex.I * Complex.I = (-1 : ℂ) := by
-    calc
-      Complex.I * Complex.I = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := by rw [complex_I_eq_mk]
-      _ = (⟨(0 : ℝ) * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) := complex_mk_mul_mk 0 1 0 1
-      _ = (⟨-1, 0⟩ : ℂ) := by apply Complex.ext <;> norm_num
-      _ = ((-1 : ℝ) : ℂ) := (complex_ofReal_eq_mk (-1)).symm
-      _ = -1 := by rw [Complex.ofReal_neg, Complex.ofReal_one]
+    have h := complex_I_mul_I                            -- `i_times_i_is_minus_one_in_cc`
+    rwa [Complex.ofReal_neg, Complex.ofReal_one] at h
   have hMinusOne : (-1 : ℂ) * (-1) = 1 := by
     have h := complex_minus_one_mul_minus_one
     rwa [Complex.ofReal_neg, Complex.ofReal_one] at h

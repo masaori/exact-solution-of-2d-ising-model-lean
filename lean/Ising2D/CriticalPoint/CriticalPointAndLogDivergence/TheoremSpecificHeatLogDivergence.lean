@@ -82,7 +82,7 @@ theorem hasDerivAt_logTerm {K : ℝ} (hK : 0 < K) :
   have hmul : HasDerivAt (fun x : ℝ => 2 * Real.sinh (2 * x))
       (2 * (Real.cosh (2 * K) * 2)) K := hsin.const_mul (2 : ℝ)
   have hlog := hmul.log
-    (ne_of_gt (real_product_of_positives_is_positive _ _ (by norm_num) hs))
+    (ne_of_gt (real_product_of_positives_is_positive _ _ real_zero_less_than_two hs))
   have hres := hlog.const_mul (1 / 2 : ℝ)
   have hv : (1 / 2 : ℝ) * (2 * (Real.cosh (2 * K) * 2) / (2 * Real.sinh (2 * K)))
       = Real.cosh (2 * K) / Real.sinh (2 * K) := by
@@ -203,12 +203,12 @@ theorem abs_Gsecond_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     have hlog1 : Real.log 1 = 0 := by
       rw [← real_scalar_exp_zero, Real.log_exp]
     have hlogpos : Real.log 1 < Real.log (1 / |κ|) :=
-      real_log_strictly_increasing (by norm_num) (one_div_pos.2 hkpos) hinv
+      real_log_strictly_increasing (by norm_num) (one_div_real_pos hkpos) hinv
     rw [hlog1] at hlogpos
     exact hlogpos.le
   have hterm : 0 ≤ (1 / (2 * Real.pi)) * Real.log (1 / |κ|) :=
-    mul_nonneg (one_div_pos.2
-      (real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive)).le hL0
+    mul_nonneg (one_div_real_pos
+      (real_product_of_positives_is_positive _ _ real_zero_less_than_two pi_is_positive)).le hL0
   calc |Gsecond κ|
       = |(Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|))
           + (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| := by ring
@@ -246,7 +246,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
       have hprod : (1 / x : ℝ) = (1 / q) * (1 / q) := by
         rw [← hq2]
         field_simp
-      rw [hprod, (real_log_of_product (one_div_pos.2 hq0) (one_div_pos.2 hq0)).2]
+      rw [hprod, (real_log_of_product (one_div_real_pos hq0) (one_div_real_pos hq0)).2]
       ring
     have hlogq : Real.log (1 / q) ≤ 1 / q - 1 := by
       have h := (log_one_plus_at_most_argument hqinv).2
@@ -259,8 +259,8 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
       _ ≤ 1/2 := by nlinarith [sq_nonneg (q - 1/2)]
   have hkL : |kappaK K| * L ≤ 1/2 := hxlog _ hkpos (by linarith)
   have h2pipos : 0 < 2 * Real.pi :=
-    real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive
-  have hc2pi : 0 < 1 / (2 * Real.pi) := one_div_pos.2 h2pipos
+    real_product_of_positives_is_positive _ _ real_zero_less_than_two pi_is_positive
+  have hc2pi : 0 < 1 / (2 * Real.pi) := one_div_real_pos h2pipos
   have hinv2pi : 1 / (2 * Real.pi) ≤ 0.1592 := by
     have hpil : (3.141592:ℝ) ≤ Real.pi := imported_real_pi_bounds.1
       -- `real_cos_sin_and_pi_used_without_proof` の円周率の数値
@@ -397,7 +397,7 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
     have hfactor : (1 / |kappaK K|) * (|kappaK K| / |K - Kc|)
         = (1 : ℝ) / |K - Kc| := by
       field_simp
-    have hprod := (real_log_of_product (one_div_pos.2 hkpos) (div_pos hkpos ht)).2
+    have hprod := (real_log_of_product (one_div_real_pos hkpos) (div_pos hkpos ht)).2
     rw [hfactor] at hprod
     linarith
   rw [hratio]

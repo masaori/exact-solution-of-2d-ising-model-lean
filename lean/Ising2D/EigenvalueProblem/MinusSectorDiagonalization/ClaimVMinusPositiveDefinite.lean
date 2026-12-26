@@ -381,14 +381,7 @@ theorem boundaryYXY_eq_neg_one_smul_real_minus (r : ℕ) :
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → i`）
     _ = (-1 : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
       have hii : Complex.I * Complex.I = (-1 : ℂ) := by
-        calc
-          Complex.I * Complex.I = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := by
-            rw [complex_I_eq_mk]                       -- `def_imaginary_unit` の `i = (0,1)`
-          _ = (⟨0 * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) :=
-            complex_mk_mul_mk 0 1 0 1                  -- `definition_of_cc` の積
-          _ = (⟨-1, 0⟩ : ℂ) := by congr 1 <;> norm_num
-          _ = ((-1 : ℝ) : ℂ) := (complex_ofReal_eq_mk (-1)).symm
-          _ = (-1 : ℂ) := hneg.symm
+        exact complex_I_mul_I.trans hneg.symm           -- `i_times_i_is_minus_one_in_cc`
       rw [hii]
     _ = ((-1 : ℝ) : ℂ) • siteProd (r + 2) (F pauliYReal pauliYReal) := by
       rw [hneg]                                        -- `inclusion_rr_to_cc` の略記

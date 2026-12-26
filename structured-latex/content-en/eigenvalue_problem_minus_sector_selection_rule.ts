@@ -1378,7 +1378,7 @@ V_1^{(-)}
  - \prod_{j=1}^{M_{\mathrm{col}}}\bigl(\exp(K_2)\cdot 2\sinh K_1\bigr)
 &&(\because \blkref{finite_product_of_real_products}) \\
 &= \left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} - \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}}
-&&(\because \mathbb{R}\ \text{: commutativity and associativity of multiplication, and the definition of powers})
+&&(\because \mathbb{R}\ \text{: commutativity and associativity of multiplication, and the definition of powers. }\blkref{finite_product_of_constant_real_is_power})
 \end{aligned}`,
       ),
       paragraph([

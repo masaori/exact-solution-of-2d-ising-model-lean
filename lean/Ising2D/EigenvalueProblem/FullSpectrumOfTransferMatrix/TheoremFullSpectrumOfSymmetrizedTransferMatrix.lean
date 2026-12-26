@@ -16,6 +16,11 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
 
 namespace Ising2D
 
@@ -139,7 +144,7 @@ theorem full_spectrum_of_symmetrized_transfer_matrix (r : ℕ)
       calc
         x = eigenprojectorOfW r Fminus lam *ᵥ y := hfix
         _ = (0 : TensorPow (r + 2)) *ᵥ y := by rw [hPi]
-        _ = 0 := Matrix.zero_mulVec y
+        _ = 0 := zero_matrix_mulVec y
     exact hx0 hxzero
   · rintro (⟨ε, hχ, rfl⟩ | ⟨ε, hχ, rfl⟩)
     · let Q := Fplus.Qproj (CheckFermi.finsetOfWord ε)
@@ -221,11 +226,18 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
       IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam}) := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
   have hcount := (count_of_plus_sector_weights Fplus).1
-  have htwo : ((2 : ℝ) : ℂ) ≠ 0 := by
+  have hpos : ∀ n : ℕ, 0 < (2 : ℝ) ^ (n + 1) := by
+    intro n
+    induction n with
+    | zero => rw [(real_pow_zero_and_succ _).2, (real_pow_zero_and_succ _).1, one_mul]; exact real_zero_less_than_two
+    | succ n ih =>
+      rw [(real_pow_zero_and_succ _).2]
+      exact real_product_of_positives_is_positive _ _ ih real_zero_less_than_two
+  have hnonzero : (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) ≠ 0 := by
     intro hzero
-    have hreal : (2 : ℝ) = 0 := inclusion_rr_to_cc_is_injective hzero
-    exact (ne_of_gt (by norm_num : (0 : ℝ) < 2)) hreal
-  have hnonzero : ((2 : ℝ) ^ (r + 1) : ℂ) ≠ 0 := pow_ne_zero _ htwo
+    have hreal : (2 : ℝ) ^ (r + 1) = 0 :=
+      inclusion_rr_to_cc_is_injective hzero
+    exact (ne_of_gt (hpos r)) hreal
   have hex : ∃ ε : Fin (r + 2) → Fin 2,
       plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) = 1 := by
     by_contra h
@@ -338,7 +350,7 @@ private theorem finite_real_sum_single (s : Finset ℂ) (v : ℂ → ℝ) (k : �
     (∑ j ∈ s, v j) = ∑ j : {z : ℂ // z ∈ s}, v j :=
       Finset.sum_subtype s (fun _ => Iff.rfl) v
     _ = ∑ j : Fin (m + 1), v (e.symm j) :=
-      (e.symm.sum_comp (fun j : {z : ℂ // z ∈ s} => v j)).symm
+      finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective _
     _ = v (e.symm k') :=
       finite_sum_of_real_numbers_with_single_nonzero_term_succ m (fun j => v (e.symm j)) k' hzero
     _ = v k := by simp [k']
@@ -404,7 +416,7 @@ private theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset (
           (CheckFermi.finsetOfWord ε))
         (fun ε => Fminus.minusLambda Fminus.P.K2
           (HatFermiSetup.finsetOfBinWord ε)) lam) =
-      ((2 : ℝ) ^ (r + 2) : ℂ) := by
+      (((2 : ℝ) ^ (r + 2) : ℝ) : ℂ) := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
   let checkMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
     ((checkLambda
@@ -465,7 +477,7 @@ private theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset (
     _ = binaryWordComplexSum (r + 1) plusWeight +
         binaryWordComplexSum (r + 1) minusWeight := by
           simp only [hminus]
-    _ = ((2 : ℝ) ^ (r + 2) : ℂ) :=
+    _ = (((2 : ℝ) ^ (r + 2) : ℝ) : ℂ) :=
       sum_of_plus_and_minus_sector_weights Fplus Fminus
 
 /-- **本文 `sum_of_multiplicities_over_distinct_eigenvalues_of_W`**。
@@ -485,7 +497,7 @@ theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W (r : ℕ)
             (CheckFermi.finsetOfWord ε))
           (fun ε => Fminus.minusLambda Fminus.P.K2
             (HatFermiSetup.finsetOfBinWord ε)) lam) =
-        ((2 : ℝ) ^ (r + 2) : ℂ) := by
+        (((2 : ℝ) ^ (r + 2) : ℝ) : ℂ) := by
   let E : Set ℂ := {lam |
     IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam}
   have hfinite : E.Finite := set_of_eigenvalues_of_W_is_finite r Fminus

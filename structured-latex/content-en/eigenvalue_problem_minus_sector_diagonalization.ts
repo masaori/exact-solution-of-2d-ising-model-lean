@@ -3266,7 +3266,7 @@ Z_jZ_j
 &= \exp(-i\theta_\mu)\,Z_1
    &&(\because 1\ \text{is the multiplicative identity of}\ \mathbb{C}\ \text{}) \\
 &= \exp(-i\cdot 1\cdot\theta_\mu)\,Z_1^{\sharp}
-   &&(\because Z_1^{\sharp} := Z_1)
+   &&(\because Z_1^{\sharp} := Z_1\text{; by }\blkref{inclusion_zz_to_rr_of_one}\text{ and the fact that }1\text{ is the multiplicative identity of }\mathbb{R}\text{, }(1_{\mathbb{Z}})_{\mathbb{R}}\,\theta_\mu = \theta_\mu)
 \end{aligned}`,
       ),
       paragraph([
@@ -4282,14 +4282,8 @@ F_{n+1}
       paragraph(["Preparation (", math(String.raw`i\,i`), " and ", math(String.raw`(-1_{\mathbb{C}})(-1_{\mathbb{C}})`), ")."]),
       displayMath(String.raw`\begin{aligned}
 i\,i
-&= (0_{\mathbb{R}}, 1_{\mathbb{R}})(0_{\mathbb{R}}, 1_{\mathbb{R}})
-&&\bigl(\because\ \blkref{def_imaginary_unit}\bigr)\\
-&= \bigl(0_{\mathbb{R}}0_{\mathbb{R}} - 1_{\mathbb{R}}1_{\mathbb{R}},\ 0_{\mathbb{R}}1_{\mathbb{R}} + 1_{\mathbb{R}}0_{\mathbb{R}}\bigr)
-&&\bigl(\because\ \blkref{definition_of_cc}\text{: product}\bigr)\\
-&= (-1_{\mathbb{R}}, 0_{\mathbb{R}})
-&&\bigl(\because\ \mathbb{R}\text{: the arithmetic operations}\bigr)\\
 &= -1_{\mathbb{C}}
-&&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ and its additive inverse; }\blkref{complex_numbers_form_a_field}\bigr)
+&&\bigl(\because\ \blkref{i_times_i_is_minus_one_in_cc}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (-1_{\mathbb{C}})(-1_{\mathbb{C}})
@@ -6031,20 +6025,14 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
 &= \bigl((-1)(-1)\bigr)_{\mathbb{C}}\,z
 &&(\because\ \blkref{real_inclusion_preserves_product})\\
 &= 1_{\mathbb{C}}\,z
-&&(\because\ \mathbb{R}\ \text{: the arithmetic operations})\\
+&&(\because\ \blkref{real_negation_times_negation_is_product}\ \text{and}\ 1\cdot 1 = 1)\\
 &= z
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 ii
-&= (0,1)(0,1)
-&&(\because\ \blkref{def_imaginary_unit})\\
-&= (0\cdot 0 - 1\cdot 1,\ 0\cdot 1 + 1\cdot 0)
-&&(\because\ \blkref{definition_of_cc}\ \text{: product})\\
-&= (-1, 0)
-&&(\because\ \mathbb{R}\ \text{: the arithmetic operations})\\
 &= -1_{\mathbb{C}}
-&&(\because\ \blkref{inclusion_rr_to_cc}\ \text{from the right-hand side to the left-hand side})
+&&(\because\ \blkref{i_times_i_is_minus_one_in_cc})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 e_+e_-
@@ -6115,7 +6103,7 @@ e_+e_-
 &= xx + \bigl((-1) + (-1)\bigr)_{\mathbb{C}}(xy) + \bigl((-1)(-1)\bigr)_{\mathbb{C}}(yy)
 &&(\because\ \blkref{real_inclusion_preserves_product})\\
 &= xx + \bigl((-1)\cdot 2\bigr)_{\mathbb{C}}(xy) + 1_{\mathbb{C}}(yy)
-&&(\because\ \mathbb{R}\ \text{: the arithmetic operations, applied at 2 places})\\
+&&(\because\ \mathbb{R}\ \text{: the arithmetic operations, together with }\blkref{real_negation_times_negation_is_product}\ \text{and}\ 1\cdot 1 = 1)\\
 &= xx + \bigl((-1_{\mathbb{C}})\,2_{\mathbb{C}}\bigr)(xy) + 1_{\mathbb{C}}(yy)
 &&(\because\ \blkref{real_inclusion_preserves_product}\ \text{from the right-hand side to the left-hand side})\\
 &= xx + (-1_{\mathbb{C}})\bigl(2_{\mathbb{C}}(xy)\bigr) + 1_{\mathbb{C}}(yy)
@@ -6326,7 +6314,7 @@ c_2s_2^*
 &&(\because\ \blkref{real_inclusion_preserves_product}\ \text{applied at 2 places})\\
 &\quad= c_1^2(c_2^*)^2 - 2_{\mathbb{C}}c_1c_2^*s_1s_2^*u + s_1^2(s_2^*)^2u^2 + (-1_{\mathbb{C}})\bigl(c_1^2(s_2^*)^2u^2\bigr) + 1_{\mathbb{C}}\bigl(2_{\mathbb{C}}c_1s_1c_2(s_2^*)^2u\bigr) \\
 &\qquad\quad + (-1_{\mathbb{C}})\bigl(s_1^2c_2^2(s_2^*)^2\bigr) + (-1_{\mathbb{C}})(s_2^*)^2 + 1_{\mathbb{C}}\bigl((s_2^*)^2u^2\bigr)
-&&(\because\ \mathbb{R}\ \text{: the arithmetic operations, applied at 2 places})\\
+&&(\because\ \blkref{real_negation_times_negation_is_product}\ \text{and}\ 1\cdot 1 = 1\ \text{, applied at 2 places})\\
 &\quad= c_1^2(c_2^*)^2 - 2_{\mathbb{C}}c_1c_2^*s_1s_2^*u + s_1^2(s_2^*)^2u^2 + (-1_{\mathbb{C}})\bigl(c_1^2(s_2^*)^2u^2\bigr) + 2_{\mathbb{C}}c_1s_1c_2(s_2^*)^2u \\
 &\qquad\quad + (-1_{\mathbb{C}})\bigl(s_1^2c_2^2(s_2^*)^2\bigr) + (-1_{\mathbb{C}})(s_2^*)^2 + (s_2^*)^2u^2
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, applied at 2 places})\\
@@ -6390,7 +6378,7 @@ c_2s_2^*
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, from the right-hand side to the left-hand side})\\
 &\quad= \bigl(c_1^2 + (-1_{\mathbb{C}})s_1^2\bigr)(c_2^*)^2 + (-1_{\mathbb{C}})(s_2^*)^2
  + \bigl((-1_{\mathbb{C}})c_1^2 + \bigl((-1)(-1)\bigr)_{\mathbb{C}}s_1^2 + 1_{\mathbb{C}}\bigr)\bigl((s_2^*)^2u^2\bigr)
-&&(\because\ \mathbb{R}\ \text{: the arithmetic operations}\ 1 = (-1)(-1))\\
+&&(\because\ 1\cdot 1 = 1\ \text{and}\ \blkref{real_negation_times_negation_is_product}\ \text{from right to left: }1 = (-1)(-1))\\
 &\quad= \bigl(c_1^2 + (-1_{\mathbb{C}})s_1^2\bigr)(c_2^*)^2 + (-1_{\mathbb{C}})(s_2^*)^2
  + \bigl((-1_{\mathbb{C}})c_1^2 + \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)s_1^2 + 1_{\mathbb{C}}\bigr)\bigl((s_2^*)^2u^2\bigr)
 &&(\because\ \blkref{real_inclusion_preserves_product}\ \text{from the right-hand side to the left-hand side})\\
@@ -8153,7 +8141,7 @@ w(\theta)
 &= (c_1\cos\theta, 0) + (-1,0)(0, \sin\theta) + (-1,0)(s_1c_2, 0)
    \quad (\because \blkref{definition_of_cc}\text{: the product, at three places}\text{; componentwise by }\blkref{real_times_zero_is_zero}\text{, }\blkref{real_zero_times_is_zero}\text{, and }\blkref{real_minus_zero_is_self}) \\
 &= (c_1\cos\theta, 0) + (0, -\sin\theta) + (-s_1c_2, 0)
-   \quad (\because \blkref{definition_of_cc}\text{: the product, at two places}\text{; componentwise by }\blkref{real_times_zero_is_zero}\text{, }\blkref{real_zero_times_is_zero}\text{, and }\blkref{real_minus_zero_is_self}) \\
+   \quad (\because \blkref{definition_of_cc}\text{: the product, at two places}\text{; componentwise by }\blkref{real_times_zero_is_zero}\text{, }\blkref{real_zero_times_is_zero}\text{, }\blkref{real_minus_zero_is_self}\text{, and }\blkref{real_minus_one_times_is_negation}) \\
 &= (c_1\cos\theta - s_1c_2,\ -\sin\theta)
    \quad (\because \blkref{definition_of_cc}\text{: the sum})
 \end{aligned}`,
@@ -8176,7 +8164,7 @@ a(\theta)\,b(\theta)
 &= \bigl((-1_{\mathbb{C}})(i\,i)\bigr)\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \mathbb{C} \text{: associativity and commutativity of multiplication; }\blkref{complex_numbers_form_a_field}) \\
 &= \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
-   \quad (\because \blkref{definition_of_cc}\text{: by the product, } (0,1)(0,1) = (-1,0)) \\
+   \quad (\because \blkref{i_times_i_is_minus_one_in_cc}) \\
 &= 1_{\mathbb{C}}\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= 1_{\mathbb{C}}\exp\bigl(i\theta + (-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)

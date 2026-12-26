@@ -1372,7 +1372,7 @@ V_1^{(-)}
  - \prod_{j=1}^{M_{\mathrm{col}}}\bigl(\exp(K_2)\cdot 2\sinh K_1\bigr)
 &&(\because \blkref{finite_product_of_real_products}) \\
 &= \left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} - \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}}
-&&(\because \mathbb{R}\ \text{の積の可換律・結合律と冪の定義})
+&&(\because \mathbb{R}\ \text{の積の可換律・結合律と冪の定義。}\blkref{finite_product_of_constant_real_is_power})
 \end{aligned}`,
       ),
       paragraph([

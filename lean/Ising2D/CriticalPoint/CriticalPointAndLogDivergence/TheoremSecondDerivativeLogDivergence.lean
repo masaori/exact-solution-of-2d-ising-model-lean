@@ -44,6 +44,11 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 
 namespace Ising2D
 
+/-- 正の実数 `x` について `1/x > 0`（`1/x = x^{-1}` と `real_inverse_of_positive_is_positive`）。 -/
+theorem one_div_real_pos {x : ℝ} (hx : 0 < x) : 0 < 1 / x := by
+  rw [one_div]
+  exact real_inverse_of_positive_is_positive x hx
+
 open Real MeasureTheory intervalIntegral
 open scoped Topology
 
@@ -653,13 +658,13 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     rw [div_le_iff₀ hδpos]; linarith
   -- `−log cosh(κ/2) ≤ log(κ/δ) − log 2 ≤ 0`
   have hlog2c : Real.log 2 = Real.log (2 / Real.cosh (κ / 2)) + Real.log (Real.cosh (κ / 2)) := by
-    have h := (real_log_of_product (div_pos two_pos hcpos) hcpos).2
+    have h := (real_log_of_product (div_pos real_zero_less_than_two hcpos) hcpos).2
     rwa [div_mul_cancel₀ (2:ℝ) hcpos.ne'] at h
   have hρlb : -Real.log (Real.cosh (κ / 2)) ≤ Real.log (κ / δ) - Real.log 2 :=
     calc -Real.log (Real.cosh (κ / 2))
         = Real.log (2 / Real.cosh (κ / 2)) - Real.log 2 := by rw [hlog2c]; ring  -- real_log_of_product
       _ ≤ Real.log (κ / δ) - Real.log 2 := by
-          have := hlogle _ _ (div_pos two_pos hcpos) hratio_lb; linarith  -- real_log_strictly_increasing
+          have := hlogle _ _ (div_pos real_zero_less_than_two hcpos) hratio_lb; linarith  -- real_log_strictly_increasing
   have hρub : Real.log (κ / δ) - Real.log 2 ≤ 0 :=
     calc Real.log (κ / δ) - Real.log 2
         ≤ Real.log 2 - Real.log 2 := by
@@ -673,9 +678,9 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       calc Real.pi / δ = (κ⁻¹ * κ) * (Real.pi / δ) := by rw [hκκ, one_mul]
         _ = (1 / κ * Real.pi) * (κ / δ) := by ring
     have hA := (real_log_of_product
-      (real_product_of_positives_is_positive _ _ (one_div_pos.2 h0) hpi) (div_pos h0 hδpos)).2
-    have hB := (real_log_of_product (one_div_pos.2 h0) hpi).2
-    have hC := (real_log_of_product two_pos hpi).2
+      (real_product_of_positives_is_positive _ _ (one_div_real_pos h0) hpi) (div_pos h0 hδpos)).2
+    have hB := (real_log_of_product (one_div_real_pos h0) hpi).2
+    have hC := (real_log_of_product real_zero_less_than_two hpi).2
     calc Real.log (Real.pi / δ)
         = Real.log (1 / κ) + Real.log Real.pi + Real.log (κ / δ) := by
           rw [hprod1, hA, hB]                                        -- real_log_of_product
@@ -714,11 +719,11 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       _ ≤ 0.532 * κ ^ 2 := by nlinarith [sq_nonneg κ]
   -- 第 1 項: `κ² log(1/κ) ≤ 0.1733`（`F(s) := −s² log s` に (R4)・(R3)）
   have hlog_inv : Real.log (1 / κ) = -Real.log κ := by
-    have h := (real_log_of_product h0 (one_div_pos.2 h0)).2
+    have h := (real_log_of_product h0 (one_div_real_pos h0)).2
     rw [mul_one_div_cancel h0.ne', hlog1] at h
     linarith
   have hlog_half : Real.log (1/2) = -Real.log 2 := by
-    have h := (real_log_of_product (by norm_num : (0:ℝ) < 1/2) two_pos).2
+    have h := (real_log_of_product (by norm_num : (0:ℝ) < 1/2) real_zero_less_than_two).2
     rw [show (1/2 : ℝ) * 2 = 1 by norm_num, hlog1] at h
     linarith
   have hsq_log : κ ^ 2 * Real.log (1 / κ) ≤ 0.1733 := by
@@ -762,7 +767,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       _ = 1/4 * Real.log 2 := by simp only [hFdef]; rw [hlog_half]; ring
       _ ≤ 0.1733 := by linarith
   have hlogκ_pos : 0 < Real.log (1 / κ) := by
-    have h := real_log_strictly_increasing one_pos (one_div_pos.2 h0)
+    have h := real_log_strictly_increasing one_pos (one_div_real_pos h0)
       (by rw [lt_one_div one_pos h0]; linarith)
     rwa [hlog1] at h
   have hcm_nn : 0 ≤ Real.cosh κ - 1 := by linarith [cosh_at_least_one κ]

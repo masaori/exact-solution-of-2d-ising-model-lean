@@ -121,7 +121,8 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
     exact eigenspace_of_W_is_image_of_eigenprojector r F lam
   · intro lam
     exact eigenprojector_of_W_is_idempotent r F lam
-  · exact sum_of_multiplicities_over_distinct_eigenvalues_of_W r F
+  · obtain ⟨s, hne, hmem, hsum⟩ := sum_of_multiplicities_over_distinct_eigenvalues_of_W r F
+    exact ⟨s, hne, hmem, hsum.trans (real_inclusion_of_power 2 (r + 2))⟩
   · exact ⟨F.odd_sector_eigenvalues_of_V_minus,
       F.max_odd_sector_eigenvalue_of_V_minus,
       F.value_of_max_odd_sector_eigenvalue_of_V_minus⟩

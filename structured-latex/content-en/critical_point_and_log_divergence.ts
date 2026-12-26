@@ -362,7 +362,7 @@ c_1^2
         String.raw`\begin{aligned}
 s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
 &\Longrightarrow s_1s_2=1
-&& (\because\ \text{uniqueness of positive real numbers with a given square, }\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{; }s_1s_2 > 0\text{ by }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to s_2))
+&& (\because\ \blkref{positive_real_square_injective}\ (a \to s_1s_2,\ b \to 1)\text{; }s_1s_2 > 0\text{ by }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to s_2)\text{, and }1 > 0\text{ by }\blkref{real_zero_less_than_one})
 \end{aligned}`,
       ),
       paragraph([
@@ -396,7 +396,7 @@ s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
         String.raw`\begin{aligned}
 s_1c_2>0\ \land\ c_1>0\ \land\ (s_1c_2)^2=c_1^2
 &\Longrightarrow s_1c_2=c_1
-&& (\because\ \text{uniqueness of positive real numbers with a given square, }\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{; }s_1c_2 > 0\text{ by }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2))
+&& (\because\ \blkref{positive_real_square_injective}\ (a \to s_1c_2,\ b \to c_1)\text{; }s_1c_2 > 0\text{ by }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2))
 \end{aligned}`,
       ),
       paragraph([
@@ -2095,7 +2095,7 @@ S > 0
 &\Longrightarrow r > 0
    &&(\because\ r \geq 0) \\
 &\Longrightarrow 2rt > 0
-   &&(\because\ t \geq 1 > 0\ (\text{the paragraph on the membership of the symbols})\text{; }\blkref{real_product_of_positives_is_positive}\text{ with }(a \to 2,\ b \to r)\text{ and with }(a \to 2r,\ b \to t)\text{}) \\
+   &&(\because\ t \geq 1 > 0\ (\text{the paragraph on the membership of the symbols, }\blkref{real_zero_less_than_one})\text{; }2 > 0\ (\blkref{real_zero_less_than_two})\text{; }\blkref{real_product_of_positives_is_positive}\text{ with }(a \to 2,\ b \to r)\text{ and with }(a \to 2r,\ b \to t)\text{}) \\
 &\Longrightarrow \sinh\gamma > 0
    &&(\because\ \text{the proof of (1) of this claim: }\sinh\gamma = 2rt)
 \end{aligned}`,
@@ -2973,8 +2973,15 @@ G''(\kappa)
         math(String.raw`[0,\pi]`),
         " as products and quotients of continuous functions with positive denominators (",
         math(String.raw`r > 0`),
-        ", ",
+        ", and ",
+        "from ",
         math(String.raw`t \geq 1`),
+        " and ",
+        ref("real_zero_less_than_one"),
+        " (",
+        math(String.raw`0 < 1`),
+        "), ",
+        math(String.raw`t > 0`),
         ").",
         " Further, set ",
         math(String.raw`J := \int_0^{\pi}\frac{d\theta}{rt}`),
@@ -3839,9 +3846,11 @@ G''(\kappa)
         " products of positive numbers are positive (",
         ref("real_product_of_positives_is_positive"),
         ") and so are reciprocals of positive numbers (",
-        math(String.raw`\mathbb{R}`),
-        " is an ordered field, ",
-        ref("set_and_algebra_notation"),
+        ref("real_inverse_of_positive_is_positive"),
+        "), together with ",
+        math(String.raw`0 < 2`),
+        " (",
+        ref("real_zero_less_than_two"),
         "), ",
         math(String.raw`0 < \tfrac{1}{2\pi}`),
         " and ",

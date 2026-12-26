@@ -3,6 +3,7 @@
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimRelationGamma2GeneralTheta
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDetAGeneralThetaPreparations
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 
 namespace Ising2D
 
@@ -130,7 +131,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 1 * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
           + (-1) * (s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2) + (-1) * s₂' ^ 2
           + 1 * (s₂' ^ 2 * u ^ 2) := by
-        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, ← complex_one_eq_ofReal_one]
+        rw [show ((-1) * (-1) : ℝ) = 1 by rw [real_negation_times_negation_is_product, one_mul], ← complex_one_eq_ofReal_one]
                           -- 21 行目: ℝ の四則を 2 箇所へ（`1_ℂ` は略記 `(1)_ℂ`）
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u
@@ -238,7 +239,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 42 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + (((-1) * (-1) : ℝ) : ℂ) * s₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by
-        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, ← complex_one_eq_ofReal_one]
+        rw [show ((-1) * (-1) : ℝ) = 1 by rw [real_negation_times_negation_is_product, one_mul], ← complex_one_eq_ofReal_one]
                           -- 43 行目: ℝ の四則 `1 = (-1)(-1)`（`1_ℂ` は略記 `(1)_ℂ`）
     _ = (c₁ ^ 2 + (-1) * s₁ ^ 2) * c₂' ^ 2 + (-1) * s₂' ^ 2
           + ((-1) * c₁ ^ 2 + ((-1) * (-1)) * s₁ ^ 2 + 1) * (s₂' ^ 2 * u ^ 2) := by

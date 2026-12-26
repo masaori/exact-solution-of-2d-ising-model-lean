@@ -18,6 +18,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimN
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 
 
 namespace Ising2D.DetAGeneralTheta
@@ -123,22 +125,14 @@ theorem complex_neg_neg_chain (z : ℂ) : -(-z) = z :=
         rw [← real_inclusion_mul, ← det_neg_one_eq_ofReal_neg_one]
                           -- 3 行目: `real_inclusion_preserves_product`（`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = 1 * z := by
-        rw [show ((-1) * (-1) : ℝ) = 1 by norm_num, ← complex_one_eq_ofReal_one]
+        rw [show ((-1) * (-1) : ℝ) = 1 by rw [real_negation_times_negation_is_product, one_mul], ← complex_one_eq_ofReal_one]
                           -- 4 行目: ℝ の四則 `(-1)(-1) = 1`（`1_ℂ` は略記 `1_ℂ = (1)_ℂ`）
     _ = z := complex_numbers_form_a_field_one_mul z
                           -- 5 行目: `complex_numbers_form_a_field` の積の単位元
 
-/-- **人手証明 `det_A_general_theta` の第一の準備の `ii = -1_ℂ`**（人手の 4 行）。 -/
-theorem complex_I_mul_I_chain : Complex.I * Complex.I = -1 :=
-  calc Complex.I * Complex.I
-      = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := rfl
-                          -- 1 行目: `def_imaginary_unit` の `i := (0,1)`
-    _ = (⟨0 * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) := rfl
-                          -- 2 行目: `definition_of_cc` の積
-    _ = (⟨-1, 0⟩ : ℂ) := by norm_num
-                          -- 3 行目: ℝ の四則（成分ごと）
-    _ = -1 := by rw [show (⟨-1, 0⟩ : ℂ) = ((-1 : ℝ) : ℂ) from rfl, ← det_neg_one_eq_ofReal_neg_one]
-                          -- 4 行目: `inclusion_rr_to_cc` を右辺から左辺へ（`-1_ℂ` は略記 `(-1)_ℂ`）
+/-- **人手証明 `det_A_general_theta` の第一の準備の `ii = -1_ℂ`**（人手の `i_times_i_is_minus_one_in_cc`）。 -/
+theorem complex_I_mul_I_chain : Complex.I * Complex.I = -1 := by
+  rw [complex_I_mul_I, ← det_neg_one_eq_ofReal_neg_one]
 
 /-- **人手証明 `det_A_general_theta` の第一の準備の `(x - iy)(x + iy) = x^2 + y^2`**（`x, y ∈ ℂ`、人手の 15 行）。 -/
 theorem complex_sub_I_mul_mul_add_I_mul (x y : ℂ) :
@@ -227,7 +221,7 @@ theorem complex_sub_sq_chain (x y : ℂ) :
         rw [← real_inclusion_mul (-1) (-1), ← det_neg_one_eq_ofReal_neg_one]
                           -- 11 行目: `real_inclusion_preserves_product`
     _ = x * x + (((-1) * 2 : ℝ) : ℂ) * (x * y) + 1 * (y * y) := by
-        rw [show ((-1) + (-1) : ℝ) = (-1) * 2 by norm_num, show ((-1) * (-1) : ℝ) = 1 by norm_num,
+        rw [show ((-1) + (-1) : ℝ) = (-1) * 2 by norm_num, show ((-1) * (-1) : ℝ) = 1 by rw [real_negation_times_negation_is_product, one_mul],
           ← complex_one_eq_ofReal_one]
                           -- 12 行目: ℝ の四則を 2 箇所へ（`1_ℂ` は略記 `(1)_ℂ`）
     _ = x * x + ((-1) * 2) * (x * y) + 1 * (y * y) := by

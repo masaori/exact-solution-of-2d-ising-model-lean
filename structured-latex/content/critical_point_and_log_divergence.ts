@@ -356,7 +356,7 @@ c_1^2
         String.raw`\begin{aligned}
 s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
 &\Longrightarrow s_1s_2=1
-&& (\because\ \text{正の実数の二乗の一意性、}\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{。}s_1s_2 > 0\text{ は }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to s_2))
+&& (\because\ \blkref{positive_real_square_injective}\ (a \to s_1s_2,\ b \to 1)\text{。}s_1s_2 > 0\text{ は }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to s_2)\text{、}1 > 0\text{ は }\blkref{real_zero_less_than_one})
 \end{aligned}`,
       ),
       paragraph([
@@ -389,7 +389,7 @@ s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
         String.raw`\begin{aligned}
 s_1c_2>0\ \land\ c_1>0\ \land\ (s_1c_2)^2=c_1^2
 &\Longrightarrow s_1c_2=c_1
-&& (\because\ \text{正の実数の二乗の一意性、}\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{。}s_1c_2 > 0\text{ は }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2))
+&& (\because\ \blkref{positive_real_square_injective}\ (a \to s_1c_2,\ b \to c_1)\text{。}s_1c_2 > 0\text{ は }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2))
 \end{aligned}`,
       ),
       paragraph([
@@ -2071,7 +2071,7 @@ S > 0
 &\Longrightarrow r > 0
    &&(\because\ r \geq 0) \\
 &\Longrightarrow 2rt > 0
-   &&(\because\ t \geq 1 > 0\ (\text{記号の帰属の段})\text{。}\blkref{real_product_of_positives_is_positive}\text{ を }(a \to 2,\ b \to r)\text{ と }(a \to 2r,\ b \to t)\text{ で}) \\
+   &&(\because\ t \geq 1 > 0\ (\text{記号の帰属の段、}\blkref{real_zero_less_than_one})\text{。}2 > 0\ (\blkref{real_zero_less_than_two})\text{。}\blkref{real_product_of_positives_is_positive}\text{ を }(a \to 2,\ b \to r)\text{ と }(a \to 2r,\ b \to t)\text{ で}) \\
 &\Longrightarrow \sinh\gamma > 0
    &&(\because\ \text{本主張 (1) の証明の }\sinh\gamma = 2rt)
 \end{aligned}`,
@@ -2948,6 +2948,12 @@ G''(\kappa)
         math(String.raw`r > 0`),
         "、",
         math(String.raw`t \geq 1`),
+        " と ",
+        ref("real_zero_less_than_one"),
+        " の ",
+        math(String.raw`0 < 1`),
+        " による ",
+        math(String.raw`t > 0`),
         "）。",
         "さらに ",
         math(String.raw`J := \int_0^{\pi}\frac{d\theta}{rt}`),
@@ -3804,9 +3810,11 @@ G''(\kappa)
         " で正の数どうしの積は正（",
         ref("real_product_of_positives_is_positive"),
         "）で正の数の逆数も正であること（",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
+        ref("real_inverse_of_positive_is_positive"),
+        "）と、",
+        math(String.raw`0 < 2`),
+        "（",
+        ref("real_zero_less_than_two"),
         "）から ",
         math(String.raw`0 < \tfrac{1}{2\pi}`),
         "、",

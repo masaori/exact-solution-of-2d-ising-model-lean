@@ -14,6 +14,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 
 namespace Ising2D
 
@@ -148,15 +149,10 @@ private theorem neg_one_mul_neg_one_route_minus_integer : (-1 : ℂ) * (-1) = 1 
     _ = (⟨1, 0⟩ : ℂ) := by rw [zero_add]
     _ = (1 : ℂ) := rfl
 
-/-- 本文の準備にある `i i = -1_ℂ` の成分計算。 -/
+/-- 本文の準備にある `i i = -1_ℂ`（`i_times_i_is_minus_one_in_cc`）。 -/
 private theorem I_mul_I_route_minus_integer : Complex.I * Complex.I = (-1 : ℂ) := by
-  calc
-    Complex.I * Complex.I = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := by rw [complex_I_eq_mk]
-    _ = (⟨(0 : ℝ) * 0 - 1 * 1, (0 : ℝ) * 1 + 1 * 0⟩ : ℂ) :=
-          complex_mk_mul_mk 0 1 0 1
-    _ = (⟨-1, 0⟩ : ℂ) := by apply Complex.ext <;> norm_num
-    _ = (⟨-(1 : ℝ), -(0 : ℝ)⟩ : ℂ) := by rw [real_negation_of_zero_is_zero]
-    _ = (-1 : ℂ) := rfl
+  have h := complex_I_mul_I
+  rwa [Complex.ofReal_neg, Complex.ofReal_one] at h
 
 /-- 本文の準備 `(‡)`。 -/
 private theorem I_even_times_neg_one_route_minus_integer (l : ℕ) :

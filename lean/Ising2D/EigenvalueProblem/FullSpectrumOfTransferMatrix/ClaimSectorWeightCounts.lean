@@ -8,6 +8,8 @@ import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEpsilonEigenvalue
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
 
 namespace Ising2D
 
@@ -78,7 +80,7 @@ private theorem minus_weight_pair {r : ℕ} (F : HatFermiSetup (r + 2))
 /-- **本文 `count_of_plus_sector_weights`**。 -/
 theorem count_of_plus_sector_weights {r : ℕ} (F : CheckFermi (r + 2)) :
     binaryWordComplexSum (r + 1)
-      (fun ε => plusSectorWeight F (CheckFermi.finsetOfWord ε)) = ((2 : ℝ) ^ (r + 1) : ℂ) ∧
+      (fun ε => plusSectorWeight F (CheckFermi.finsetOfWord ε)) = (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) ∧
     ∀ ε : Fin (r + 2) → Fin 2,
       plusSectorWeight F (CheckFermi.finsetOfWord ε) = 0 ∨
       plusSectorWeight F (CheckFermi.finsetOfWord ε) = 1 := by
@@ -94,7 +96,8 @@ theorem count_of_plus_sector_weights {r : ℕ} (F : CheckFermi (r + 2)) :
       funext ε'
       exact plus_weight_pair F ε'
     _ = ((binaryWordRealSum r (fun _ => (1 : ℝ)) : ℝ) : ℂ) := binaryWordComplexSum_ofReal r _
-    _ = ((2 : ℝ) ^ (r + 1) : ℂ) := by rw [sum_over_binary_words_of_real_ones r]; norm_cast
+    _ = (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by
+      rw [sum_over_binary_words_of_real_ones r]
   · intro ε
     rcases F.eta_mem (CheckFermi.finsetOfWord ε) with h | h
     · exact Or.inr ((plus_sector_weight_by_value_of_eta F _).1 h)
@@ -103,7 +106,7 @@ theorem count_of_plus_sector_weights {r : ℕ} (F : CheckFermi (r + 2)) :
 /-- **本文 `count_of_minus_sector_weights`**。 -/
 theorem count_of_minus_sector_weights {r : ℕ} (F : HatFermiSetup (r + 2)) :
     binaryWordComplexSum (r + 1)
-      (fun ε => minusSectorWeight F (HatFermiSetup.finsetOfBinWord ε)) = ((2 : ℝ) ^ (r + 1) : ℂ) := by
+      (fun ε => minusSectorWeight F (HatFermiSetup.finsetOfBinWord ε)) = (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by
   calc
     binaryWordComplexSum (r + 1) (fun ε => minusSectorWeight F (HatFermiSetup.finsetOfBinWord ε))
       = binaryWordComplexSum r (fun ε' =>
@@ -115,29 +118,28 @@ theorem count_of_minus_sector_weights {r : ℕ} (F : HatFermiSetup (r + 2)) :
       funext ε'
       exact minus_weight_pair F ε'
     _ = ((binaryWordRealSum r (fun _ => (1 : ℝ)) : ℝ) : ℂ) := binaryWordComplexSum_ofReal r _
-    _ = ((2 : ℝ) ^ (r + 1) : ℂ) := by rw [sum_over_binary_words_of_real_ones r]; norm_cast
+    _ = (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by
+      rw [sum_over_binary_words_of_real_ones r]
 
 /-- **本文 `sum_of_plus_and_minus_sector_weights`**。 -/
 theorem sum_of_plus_and_minus_sector_weights {r : ℕ} (Fplus : CheckFermi (r + 2))
     (Fminus : HatFermiSetup (r + 2)) :
     binaryWordComplexSum (r + 1) (fun ε => plusSectorWeight Fplus (CheckFermi.finsetOfWord ε)) +
       binaryWordComplexSum (r + 1) (fun ε => minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε)) =
-        ((2 : ℝ) ^ (r + 2) : ℂ) := by
+        (((2 : ℝ) ^ (r + 2) : ℝ) : ℂ) := by
   calc
-    _ = ((2 : ℝ) ^ (r + 1) : ℂ) +
+    _ = (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) +
         binaryWordComplexSum (r + 1) (fun ε => minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε)) := by
           rw [(count_of_plus_sector_weights Fplus).1]
-    _ = ((2 : ℝ) ^ (r + 1) : ℂ) + ((2 : ℝ) ^ (r + 1) : ℂ) := by
+    _ = (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) + (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by
       rw [count_of_minus_sector_weights Fminus]
-    _ = ((((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) +
-        (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ)) := by norm_cast
     _ = (((2 : ℝ) ^ (r + 1) + (2 : ℝ) ^ (r + 1) : ℝ) : ℂ) :=
       real_inclusion_add ((2 : ℝ) ^ (r + 1)) ((2 : ℝ) ^ (r + 1))
     _ = ((2 * (2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by
       rw [real_sum_of_two_equal_terms_is_twice]
     _ = (((2 : ℝ) ^ (r + 1) * 2 : ℝ) : ℂ) := by rw [mul_comm]
-    _ = ((2 : ℝ) ^ (r + 2) : ℂ) := by
-      norm_cast
+    _ = (((2 : ℝ) ^ (r + 2) : ℝ) : ℂ) := by
+      rw [← (real_pow_zero_and_succ (2 : ℝ)).2]
 
 
 

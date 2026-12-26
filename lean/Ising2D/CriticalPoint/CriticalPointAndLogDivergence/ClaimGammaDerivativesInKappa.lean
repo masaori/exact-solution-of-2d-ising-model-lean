@@ -42,6 +42,8 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -172,8 +174,8 @@ private theorem sinh_gammaK_pos_of_Sfun_pos (θ κ : ℝ)
     nlinarith
   rw [sinh_eq_two_sinh_half_mul_cosh_half (gammaK θ κ),
     sinh_half_gammaK, cosh_half_gammaK]
-  exact real_product_of_positives_is_positive _ _ (real_product_of_positives_is_positive _ _ two_pos hr)
-    (lt_of_lt_of_le zero_lt_one ht)
+  exact real_product_of_positives_is_positive _ _ (real_product_of_positives_is_positive _ _ real_zero_less_than_two hr)
+    (lt_of_lt_of_le real_zero_less_than_one ht)
 
 /-- 人手証明 (2) の `r > 0`・`t ≥ 1`・`sinh γ = 2rt > 0` と、(1) の
 `sinh γ = 2√(S(1+S))` を合わせた正値性。 -/
