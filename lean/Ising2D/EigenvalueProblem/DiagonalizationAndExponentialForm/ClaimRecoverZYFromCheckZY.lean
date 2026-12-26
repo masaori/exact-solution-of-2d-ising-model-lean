@@ -55,6 +55,10 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 
 namespace Ising2D
 
@@ -73,14 +77,13 @@ private theorem recover_sum_smul_one (hM : M ≠ 0) (c : Fin M → ℂ) (A : Ten
   | succ r => exact finite_sum_smul_one_tensorPow r c A
 
 /-- （読み）`checkPhase M (-k) λ` は人手の準備の `f_{k,λ} = exp(i(k_ℝ θ~_λ)_ℂ)` そのもの。
-`checkPhase_eq_exp_neg_I_mul` の `exp((-i)(((-k)_ℝ) θ~_λ)_ℂ)` を、`ℤ → ℝ` が符号反転を保つこと・`(-a)b = -(ab)`・
-`negative_i_times_complex_is_negation_of_i_times` と
-`i_times_negated_real_is_negation_of_i_times` で直す。 -/
+`checkPhase_eq_exp_neg_I_mul` の `exp((-i)(((-k)_ℝ) θ~_λ)_ℂ)` を、
+`negative_i_times_complex_is_negation_of_i_times`・`i_times_negated_real_is_negation_of_i_times`（右辺から左辺へ）・
+`(-a)b = -(ab)`（右辺から左辺へ）・`ℤ → ℝ` が符号反転を保つこと・ℤ の `-(-k) = k` の順に直す。 -/
 theorem checkPhase_neg_eq_exp_I_mul (hM : M ≠ 0) (k l : ℤ) :
     checkPhase M (-k) l = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M l : ℝ) : ℂ)) := by
-  rw [checkPhase_eq_exp_neg_I_mul hM, Int.cast_neg,
-    real_negation_times_is_negation_of_product, neg_I_mul_eq_neg_of_I_mul,
-    I_mul_real_neg_eq_neg_I_mul, neg_neg]
+  rw [checkPhase_eq_exp_neg_I_mul hM, neg_I_mul_eq_neg_of_I_mul, ← I_mul_real_neg_eq_neg_I_mul,
+    ← real_negation_times_is_negation_of_product, ← Int.cast_neg, Int.neg_neg]
 
 /-- **準備 2 の実数の鎖**: `j_ℝx + (-(k_ℝx)) = (j_ℤ - k_ℤ)_ℝ x`。
 人手の `j`・`k` は Lean の `k`・`l`（`ℤ` の元。人手の `j_ℝ = (j_ℤ)_ℝ`）。人手の 4 行に 1 段ずつ対応する。 -/
@@ -225,14 +228,18 @@ theorem recover_checkY (hM : M ≠ 0) (m : Fin M) :
 theorem Z_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
     Z m = ((M : ℂ))⁻¹ • ∑ μ : Fin M,
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkZ M (finIndexToZZ M μ) := by
-  rw [recover_checkZ hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
+  rw [recover_checkZ hM, scalar_multiple_is_associative_tensorPow,
+    complex_numbers_form_a_field_mul_comm ((M : ℂ)⁻¹) (M : ℂ),
+    multiplicative_group_of_cc_mul_inv_cancel _ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-- **原文第 2 式**: `Y_j = (1/M) ∑_{μ=1}^{M} check(Y)_μ e^{ij θ~_μ}`。 -/
 theorem Y_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
     Y m = ((M : ℂ))⁻¹ • ∑ μ : Fin M,
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkY M (finIndexToZZ M μ) := by
-  rw [recover_checkY hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
+  rw [recover_checkY hM, scalar_multiple_is_associative_tensorPow,
+    complex_numbers_form_a_field_mul_comm ((M : ℂ)⁻¹) (M : ℂ),
+    multiplicative_group_of_cc_mul_inv_cancel _ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 

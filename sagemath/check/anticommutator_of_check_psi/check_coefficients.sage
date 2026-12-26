@@ -54,8 +54,8 @@ tt = t * t
 rr = rho * rho
 
 # 二乗は def_power_of_real_number の冪（m = 2）として rpow で組み、積の形とは square_of_real_number_is_product の行で行き来する。
-generic_chain([bm * bn, bm * am, am * bm, -(rpow(rho, 2)), -(rpow(rho, 2)), -(rho * rho), (-1) * (rho * rho), -(rho * rho), -(rho * rho)],
-              [['per'], [], ['rel2'], [], [], [], [], []], "b_μ b_ν")
+generic_chain([bm * bn, bm * am, am * bm, -(rpow(rho, 2)), -(rpow(rho, 2)), -(rho * rho), (-1) * (rho * rho), (-1) * (rho * rho), -(rho * rho), -(rho * rho)],
+              [['per'], [], ['rel2'], [], [], [], [], [], []], "b_μ b_ν")
 generic_chain([(2 * sig) * (2 * sig), (2 * 2) * (sig * sig), (2 * 2) * (sig * sig), 4 * (sig * sig), 4 * rpow(sig, 2), 4 * Mc, 4 * Mc],
               [[], [], [], [], ['sq'], []], "t t")
 generic_chain([(t * bm) * (t * bn), (t * t) * (bm * bn), tt * (-rr), -(tt * rr)],
@@ -79,6 +79,9 @@ generic_chain([(1 / tt + 1 / tt) * om, (1 * (1 / tt) + 1 * (1 / tt)) * om, ((1 +
                (2 * (1 / tt)) * ((2 * Mc) * 1), (2 * (1 / tt)) * (2 * Mc), ((2 * 2) * Mc) * (1 / tt), ((2 * 2) * Mc) * (1 / tt),
                (4 * Mc) * (1 / tt), tt * (1 / tt), 1],
               [[], [], [], [], [], [], [], [], ['sq'], []], "(u^-u^+ + hh)ω")
+r_rows = [((-1) * x - 0 * (-y), (-1) * (-y) + 0 * x), (-x - 0 * (-y), -(-y) + 0 * x), (-x - 0 * (-y), y + 0 * x),
+          (-x - 0, y + 0), (-x, y + 0), (-x, y)]
+rep.check(all(r_rows[k] == r_rows[k + 1] for k in range(len(r_rows) - 1)), "r_ν の鎖 積の成分から (-x, y) までの 5 等号（一般の点）")
 # r_ν の鎖の成分の行: (-1, 0)(x, -y) = ((-1)x - 0(-y), (-1)(-y) + 0x) = (-x, y)、(-x)^2 + y^2 = (-x)(-x) + y^2 = xx + y^2 = x^2 + y^2
 rep.check(((-1) * x - 0 * (-y), (-1) * (-y) + 0 * x) == (-x, y), "r_ν の鎖 definition_of_cc の積の行（一般の点）")
 rep.check((-x)**2 + y**2 == (-x) * (-x) + y**2, "r_ν の鎖 square_of_real_number_is_product (r → -x) の行（一般の点）")
@@ -145,7 +148,7 @@ for M in range(2, 7):
             bm_, bn_, am_ = F(b_m), F(b_n), F(a_m)
             chk = lambda rows, lab: rep.check(all(rows[i] == rows[i + 1] for i in range(len(rows) - 1)), f"{lab} {tag}", quiet=True)
             rr_ = rho_ * rho_
-            chk([bm_ * bn_, bm_ * am_, am_ * bm_, F(-n2), -rpow(rho_, 2), -rr_, F(-1) * rr_, -rr_, -rr_], "b_μ b_ν")
+            chk([bm_ * bn_, bm_ * am_, am_ * bm_, F(-n2), -rpow(rho_, 2), -rr_, F(-1 * 1) * rr_, F(-1) * rr_, -rr_, -rr_], "b_μ b_ν")
             chk([(F(2) * sg) * (F(2) * sg), (F(2) * F(2)) * (sg * sg), F(2 * 2) * (sg * sg), F(4) * (sg * sg), F(4) * rpow(sg, 2), F(4) * Mf, F(4) * Mf], "t t")
             tt_ = t_ * t_
             dm_, dn_ = t_ * bm_, t_ * bn_

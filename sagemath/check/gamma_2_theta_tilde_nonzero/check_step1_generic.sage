@@ -19,15 +19,35 @@ def real(x):
 I2 = (P(0), P(1))
 m1 = real(-1)
 
-# (a) w(θ) の成分の鎖（4 行）
+# (a) w(θ) の成分の鎖（14 行）
 w_l1 = cadd(cmul(real(c1), real(co)), cmul(m1, cmul(I2, real(si))), cmul(m1, cmul(real(s1), real(c2))))
 w_l2 = cadd((c1*co, P(0)), cmul(m1, (P(0), si)), cmul(m1, (s1*c2, P(0))))
 w_l3 = cadd((c1*co, P(0)), (P(0), -si), (-s1*c2, P(0)))
+zero, one = P(0), P(1)
+first = (c1*co, zero)
+w_rows = [
+    ("definition_of_cc の積（三か所）", cadd((c1*co - zero*zero, c1*zero + zero*co), cmul(m1, (zero*si - one*zero, zero*zero + one*si)), cmul(m1, (s1*c2 - zero*zero, s1*zero + zero*c2)))),
+    ("real_zero_times_is_zero", cadd((c1*co - zero, c1*zero + zero), cmul(m1, (zero - one*zero, zero + one*si)), cmul(m1, (s1*c2 - zero, s1*zero + zero)))),
+    ("real_times_zero_is_zero", cadd((c1*co - zero, zero + zero), cmul(m1, (zero - zero, zero + one*si)), cmul(m1, (s1*c2 - zero, zero + zero)))),
+    ("real_minus_zero_is_self", cadd((c1*co, zero + zero), cmul(m1, (zero, zero + one*si)), cmul(m1, (s1*c2, zero + zero)))),
+    ("加法の単位元", cadd(first, cmul(m1, (zero, one*si)), cmul(m1, (s1*c2, zero)))),
+    ("乗法の単位元", w_l2),
+    ("definition_of_cc の積（二か所）", cadd(first, ((-one)*zero - zero*si, (-one)*si + zero*zero), ((-one)*(s1*c2) - zero*zero, (-one)*zero + zero*(s1*c2)))),
+    ("real_zero_times_is_zero", cadd(first, ((-one)*zero - zero, (-one)*si + zero), ((-one)*(s1*c2) - zero, (-one)*zero + zero))),
+    ("real_times_zero_is_zero", cadd(first, (zero - zero, (-one)*si + zero), ((-one)*(s1*c2) - zero, zero + zero))),
+    ("real_minus_zero_is_self", cadd(first, (zero, (-one)*si + zero), ((-one)*(s1*c2), zero + zero))),
+    ("加法の単位元", cadd(first, (zero, (-one)*si), ((-one)*(s1*c2), zero))),
+    ("real_minus_one_times_is_negation", w_l3),
+]
+w_prev = w_l1
+for k, (nm, row) in enumerate(w_rows):
+    rep.check(w_prev == row, "w の成分 第 %d 行 → 第 %d 行: %s" % (k+1, k+2, nm))
+    w_prev = row
 w_l4 = (c1*co - s1*c2, -si)
 rep.check(cmul(real(c1), real(co)) == (c1*co, 0) and cmul(I2, real(si)) == (0, si) and cmul(real(s1), real(c2)) == (s1*c2, 0),
-          "w の成分 第 1 行 → 第 2 行: 三か所の積 (c_1,0)(cos θ,0)・(0,1)(sin θ,0)・(s_1,0)(c_2,0)")
-rep.check(cmul(m1, (P(0), si)) == (0, -si) and cmul(m1, (s1*c2, P(0))) == (-s1*c2, 0), "w の成分 第 2 行 → 第 3 行: 二か所の積")
-rep.check(w_l1 == w_l2 == w_l3 and w_l3 == w_l4, "w の成分 第 3 行 → 第 4 行: 和。鎖の両端 w(θ) = (c_1 cos θ - s_1c_2, -sin θ)")
+          "w の成分 三か所の積の値 (c_1,0)(cos θ,0)・(0,1)(sin θ,0)・(s_1,0)(c_2,0)")
+rep.check(cmul(m1, (P(0), si)) == (0, -si) and cmul(m1, (s1*c2, P(0))) == (-s1*c2, 0), "w の成分 二か所の積の値")
+rep.check(w_l1 == w_l2 == w_l3 and w_l3 == w_l4, "w の成分 第 13 行 → 第 14 行: 和。鎖の両端 w(θ) = (c_1 cos θ - s_1c_2, -sin θ)")
 # c_1 cos θ - s_1c_2 = 0 と c_1 cos θ = s_1c_2 の同値を示す二つの鎖（同値の鎖の 5 行目の根拠）。
 # 各行を上の多項式環 P（不定元 co,si,c1,s1,c2,s,t）の元として持ち、隣の行との一致を確かめる。仮定の行だけは、仮定の式が生成する
 # イデアルを法として一致し、法なしでは異なることを確かめる

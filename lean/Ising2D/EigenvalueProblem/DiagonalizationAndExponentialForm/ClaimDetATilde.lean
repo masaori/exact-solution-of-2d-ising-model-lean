@@ -57,6 +57,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 
 namespace Ising2D
 
@@ -321,8 +322,8 @@ theorem gamma2_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
 
 /-- **人手証明 `det_A_theta_tilde` の第二の準備の `γ_2(-θ)` の鎖**（人手の 9 行）:
 `γ_2(-θ) = i e_- s_2^*(a_0 + iv)`。`A(θ)_{2,1}` の積は `def_A_theta` の読みのとおり左から括る
-（Lean の `-Complex.I * e * s * P` は `(((-I) * e) * s) * P`）。人手の `(-x)y = -(xy)`（ℂ は体）は具体版が Lean に無く、
-`AMat_two_one_eq_neg_gamma2_neg` と同じく mathlib の `neg_mul` で 1 回ずつ受ける。 -/
+（Lean の `-Complex.I * e * s * P` は `(((-I) * e) * s) * P`）。人手の `(-x)y = -(xy)` は具体版
+`neg_mul_eq_neg_mul_complex` で 1 回ずつ受ける。 -/
 theorem gamma2_neg_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
     (ha : a₀ = (K.c1 : ℂ) * (Real.cos θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) :
     gamma2 K (-θ)
@@ -341,12 +342,12 @@ theorem gamma2_neg_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
                           -- 4 行目: `negative_i_times_complex_is_negation_of_i_times`（`z → e_-`）
     _ = -((-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ)))
           * ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ))) := by
-        rw [neg_mul (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (K.s2star : ℂ)]
-                          -- 5 行目: ℂ で `(-x)y = -(xy)`（`x → ie_-`, `y → s_2^*`）
+        rw [neg_mul_eq_neg_mul_complex (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (K.s2star : ℂ)]
+                          -- 5 行目: `negation_times_complex_is_negation_of_product_in_cc`（`x → ie_-`, `y → s_2^*`）
     _ = -(-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ)
           * ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)))) := by
-        rw [neg_mul (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ))]
-                          -- 6 行目: ℂ で `(-x)y = -(xy)`（`x → (ie_-)s_2^*`, `y → c_1u + iv - s_1c_2`）
+        rw [neg_mul_eq_neg_mul_complex (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ))]
+                          -- 6 行目: `negation_times_complex_is_negation_of_product_in_cc`（`x → (ie_-)s_2^*`, `y → c_1u + iv - s_1c_2`）
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ)
           * ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) :=
         complex_neg_neg_chain _
@@ -706,7 +707,7 @@ theorem gamma1_sq_add_gamma2_mul_thetaTilde (M : ℕ) (μ : ℤ) :
 /-- **人手証明 `det_A_theta_tilde` の最後の式**: `γ_1(θ~_μ)^2 = 1 + |γ_2(θ~_μ)|^2`（実数の等式）。
 
 人手の「まず ℂ の中で」の 12 行の鎖（左辺だけの行を第 1 行と数える）と 1 対 1 の `calc` で
-`((γ_1^2 : ℝ) : ℂ) = ((1 + r^2 : ℝ) : ℂ)` を示し、`inclusion_rr_to_cc` の対の第 1 成分の比較（`Complex.ofReal_injective`）で
+`((γ_1^2 : ℝ) : ℂ) = ((1 + r^2 : ℝ) : ℂ)` を示し、`inclusion_rr_to_cc` の対の第 1 成分の比較（`inclusion_rr_to_cc_is_injective`）で
 ℝ の等式に戻す。人手が像の記号を省く第 5〜10 行の `γ_1(θ)^2` は `((g : ℂ))^2`（`γ_1(θ)_ℂ` の ℂ の冪）である。
 第 9 行の `relation_of_gamma_2_theta_tilde` (2) は、人手の (2) と同じ形 `γ_2(θ)γ_2(-θ) = (-r^2)_ℂ` の
 `gamma2_mul_gamma2_neg_eq_neg_absSq` で受ける。 -/
@@ -745,7 +746,7 @@ theorem gamma1R_sq_thetaTilde (M : ℕ) (μ : ℤ) :
                           -- 第 11 行: 上の第 2 の等式の鎖（`gamma1_sq_add_gamma2_mul_thetaTilde`）
       _ = ((1 + r ^ 2 : ℝ) : ℂ) := real_inclusion_add 1 (r ^ 2)
                           -- 第 12 行: `real_inclusion_preserves_sum`（`a → 1`、`b → r^2`。`1_ℂ` は略記 `(1)_ℂ`）
-  exact Complex.ofReal_injective hC
+  exact inclusion_rr_to_cc_is_injective hC
 
 /-! ## `γ_1(θ~_μ) > 1`（人手証明 `gamma1_gt_1_theta_tilde`）
 

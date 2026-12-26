@@ -30,6 +30,9 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 
 namespace Ising2D
 
@@ -135,7 +138,8 @@ theorem conj_index_exponent_real_chain (hM : M ≠ 0) (k μ : ℤ) :
 theorem neg_I_mul_real_inclusion_neg (x : ℝ) :
     (-Complex.I) * ((-x : ℝ) : ℂ) = Complex.I * (x : ℂ) :=
   calc (-Complex.I) * ((-x : ℝ) : ℂ)
-      = (-Complex.I) * (((-1) * x : ℝ) : ℂ) := by rw [neg_one_mul]         -- ℝ で `-x = (-1_ℝ)x`
+      = (-Complex.I) * (((-1) * x : ℝ) : ℂ) := by
+        rw [real_minus_one_times_is_negation]                               -- `real_minus_one_times_is_negation` を右辺から左辺へ
     _ = (-Complex.I) * (((-1 : ℝ) : ℂ) * (x : ℂ)) := by
         rw [real_inclusion_mul]                                             -- `real_inclusion_preserves_product`
     _ = (-Complex.I) * ((-1 : ℂ) * (x : ℂ)) := by
@@ -157,7 +161,10 @@ theorem neg_I_mul_real_inclusion_neg (x : ℝ) :
     _ = ((-1 : ℂ) * (-1 : ℂ)) * (Complex.I * (x : ℂ)) :=
         (complex_numbers_form_a_field_mul_assoc _ _ _).symm                -- 積の結合律を右辺から左辺へ
     _ = 1 * (Complex.I * (x : ℂ)) := by
-        rw [neg_one_mul, neg_neg]          -- `(-1_ℂ)(-1_ℂ) = 1_ℂ`（`(-1)(-1) = -(-1) = 1`）
+        rw [show (-1 : ℂ) * (-1 : ℂ) = 1 by
+          have h := complex_minus_one_mul_minus_one
+          rwa [Complex.ofReal_neg, Complex.ofReal_one] at h]
+                                                                            -- `minus_one_times_minus_one_is_one_in_cc`
     _ = Complex.I * (x : ℂ) := complex_numbers_form_a_field_one_mul _       -- `1_ℂ` は積の単位元
 
 /-- (2) の準備の第三の鎖: 整数 `0-j` の実数への像を本文の四段で書き直す。 -/
@@ -177,7 +184,7 @@ theorem conj_index_int_neg_real_chain (k : ℤ) :
 （`checkPhase_eq_exp` は `-(i · k_ℂ · θ~_ℂ)` の形で、人手の `(-i)(j_ℝ θ~)_ℂ` に `real_inclusion_mul` で直す）。
 
 - 人手の `real_inclusion_preserves_finite_sum` を `m = 2` で当てる行（二項の和の像）は、
-  2 項の場合の具体版 `real_inclusion_add`（人手 `real_inclusion_preserves_sum`）を右辺から左辺へ当てる。
+  具体版 `real_inclusion_of_finite_sum_succ` を `m = 2` で右辺から左辺へ当てる。
 - 人手の `(-i)(2πj_ℝ)_ℂ` を `-(i(2πj_ℝ)_ℂ)` へ読み替える行（`negative_i_times_complex_is_negation_of_i_times`）は具体版
   `neg_I_mul_eq_neg_of_I_mul`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimEulerFormulaCosSin.lean`）、
   続く符号の変換には具体版 `I_mul_real_neg_eq_neg_I_mul`、周期性には
@@ -189,28 +196,26 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
   calc checkPhase M k ((M : ℤ) + 1 - μ)
       -- （読み）checkPhase は e^{-ik θ~_{M+1-μ}} そのもの。人手の形 `(-i)(j_ℝ θ~)_ℂ` に直す
       = Complex.exp ((-Complex.I) * (((k : ℝ) * thetaTilde M ((M : ℤ) + 1 - μ) : ℝ) : ℂ)) := by
-        rw [checkPhase_eq_exp hM k _, ← real_inclusion_mul, Complex.ofReal_intCast, neg_mul,
-          mul_assoc]
+        rw [checkPhase_eq_exp_neg_I_mul hM]
       -- (∵ 準備の第一の鎖)
     _ = Complex.exp ((-Complex.I)
           * ((2 * Real.pi * (k : ℝ) + (-((k : ℝ) * thetaTilde M μ)) : ℝ) : ℂ)) := by
         rw [conj_index_exponent_real_chain hM k μ]
-      -- (∵ real_inclusion_preserves_finite_sum を m = 2 で。2 項の場合の real_inclusion_add を右辺から左辺へ)
+      -- (∵ real_inclusion_preserves_finite_sum を m = 2 で)
     _ = Complex.exp ((-Complex.I)
           * (((2 * Real.pi * (k : ℝ) : ℝ) : ℂ) + ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ))) := by
         have hcast :
             ((2 * Real.pi * (k : ℝ) + -((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ) =
               ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ) +
                 ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ) := by
-          let r : Fin 2 → ℝ := fun j =>
-            if j = 0 then 2 * Real.pi * (k : ℝ) else -((k : ℝ) * thetaTilde M μ)
+          let r : Fin 2 → ℝ := ![2 * Real.pi * (k : ℝ), -((k : ℝ) * thetaTilde M μ)]
           calc
             ((2 * Real.pi * (k : ℝ) + -((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ)
-                = ((∑ j, r j : ℝ) : ℂ) := by simp [r, Fin.sum_univ_two]
+                = ((∑ j, r j : ℝ) : ℂ) := by rw [Fin.sum_univ_two]; rfl
             _ = ∑ j, ((r j : ℝ) : ℂ) := (real_inclusion_of_finite_sum_succ 1 r).symm
             _ = ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ) +
                 ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ) := by
-                  simp [r, Fin.sum_univ_two]
+                  rw [Fin.sum_univ_two]; rfl
         rw [hcast]
       -- (∵ ℂ の分配律)
     _ = Complex.exp ((-Complex.I) * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ)
@@ -248,15 +253,13 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
         complex_numbers_form_a_field_one_mul _
       -- （読み）checkPhase は e^{-i(-k) θ~_μ} そのもの
     _ = checkPhase M (-k) μ := by
-        rw [checkPhase_eq_exp hM, ← real_inclusion_mul, Complex.ofReal_intCast]
-        congr 1
         have hk : ((-k : ℤ) : ℝ) = -(k : ℝ) := by
           calc
             ((-k : ℤ) : ℝ) = (((0 : ℤ) - k : ℤ) : ℝ) := by rw [zero_sub]
             _ = -(k : ℝ) := conj_index_int_neg_real_chain k
-        have hkc : ((-k : ℤ) : ℂ) = -(k : ℂ) := by exact_mod_cast hk
-        rw [hkc]
-        ring
+        rw [checkPhase_eq_exp_neg_I_mul hM, hk, mul_comm (-(k : ℝ)),
+          real_times_negation_is_negation_of_product, neg_I_mul_real_inclusion_neg,
+          mul_comm (thetaTilde M μ)]
 
 /-- (2) を `2M` 乗根の位相因子で書いた形: `e^{-ij θ~_{M+1-μ}} = exp(2π√-1 · j(2μ-1)/(2M))`。
 `(2)` の右辺 `checkPhase M (-j) μ` を `checkPhase` の定義で開いたものである。 -/

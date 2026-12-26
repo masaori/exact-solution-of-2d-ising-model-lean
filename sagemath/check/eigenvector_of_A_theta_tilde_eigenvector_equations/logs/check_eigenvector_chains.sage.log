@@ -5,11 +5,13 @@
 第 1 成分（+） 第 4 行 = 第 5 行 (分配律): PASS
 第 1 成分（+） 第 5 行 = 第 6 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_1 = ∓r): PASS
 第 2 成分（+） 第 1 行 = 第 2 行 (def_gamma1_gamma2_of_theta と行列とベクトルの積): PASS
-第 2 成分（+） 第 2 行 = 第 3 行 (ℂ の四則): PASS
-第 2 成分（+） 第 3 行 = 第 4 行 (積の可換律): PASS
-第 2 成分（+） 第 4 行 = 第 5 行 (分配律): PASS
-第 2 成分（+） 第 5 行 = 第 6 行 (加法の交換律): PASS
-第 2 成分（+） 第 6 行 = 第 7 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_2 = b): PASS
+第 2 成分（+） 第 2 行 = 第 3 行 (negation_times_complex_is_negation_of_product_in_cc (z -> b, w -> ∓r)): PASS
+第 2 成分（+） 第 3 行 = 第 4 行 (complex_times_negation_is_negation_of_product_in_cc (z -> b, w -> ∓r) を右辺から左辺へ): PASS
+第 2 成分（+） 第 4 行 = 第 5 行 (上の符号は double_negation_in_cc (z -> r)、下の符号は同じ式): PASS
+第 2 成分（+） 第 5 行 = 第 6 行 (積の可換律): PASS
+第 2 成分（+） 第 6 行 = 第 7 行 (分配律): PASS
+第 2 成分（+） 第 7 行 = 第 8 行 (加法の交換律): PASS
+第 2 成分（+） 第 8 行 = 第 9 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_2 = b): PASS
 c 倍の第 1 成分（+） 第 1 行 = 第 2 行 (スカラー倍は積の外へ出る): PASS
 c 倍の第 1 成分（+） 第 2 行 = 第 3 行 (上で示した A v = λ v): PASS
 c 倍の第 1 成分（+） 第 3 行 = 第 4 行 (積の可換性と結合): PASS
@@ -23,11 +25,13 @@ c 倍の第 2 成分（+） 第 3 行 = 第 4 行 (積の可換性と結合): PA
 第 1 成分（-） 第 4 行 = 第 5 行 (分配律): PASS
 第 1 成分（-） 第 5 行 = 第 6 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_1 = ∓r): PASS
 第 2 成分（-） 第 1 行 = 第 2 行 (def_gamma1_gamma2_of_theta と行列とベクトルの積): PASS
-第 2 成分（-） 第 2 行 = 第 3 行 (ℂ の四則): PASS
-第 2 成分（-） 第 3 行 = 第 4 行 (積の可換律): PASS
-第 2 成分（-） 第 4 行 = 第 5 行 (分配律): PASS
-第 2 成分（-） 第 5 行 = 第 6 行 (加法の交換律): PASS
-第 2 成分（-） 第 6 行 = 第 7 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_2 = b): PASS
+第 2 成分（-） 第 2 行 = 第 3 行 (negation_times_complex_is_negation_of_product_in_cc (z -> b, w -> ∓r)): PASS
+第 2 成分（-） 第 3 行 = 第 4 行 (complex_times_negation_is_negation_of_product_in_cc (z -> b, w -> ∓r) を右辺から左辺へ): PASS
+第 2 成分（-） 第 4 行 = 第 5 行 (上の符号は double_negation_in_cc (z -> r)、下の符号は同じ式): PASS
+第 2 成分（-） 第 5 行 = 第 6 行 (積の可換律): PASS
+第 2 成分（-） 第 6 行 = 第 7 行 (分配律): PASS
+第 2 成分（-） 第 7 行 = 第 8 行 (加法の交換律): PASS
+第 2 成分（-） 第 8 行 = 第 9 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_2 = b): PASS
 c 倍の第 1 成分（-） 第 1 行 = 第 2 行 (スカラー倍は積の外へ出る): PASS
 c 倍の第 1 成分（-） 第 2 行 = 第 3 行 (上で示した A v = λ v): PASS
 c 倍の第 1 成分（-） 第 3 行 = 第 4 行 (積の可換性と結合): PASS

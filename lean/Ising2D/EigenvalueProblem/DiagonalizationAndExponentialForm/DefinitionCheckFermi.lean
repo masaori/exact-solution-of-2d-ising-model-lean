@@ -50,6 +50,9 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 
 namespace Ising2D
 
@@ -209,19 +212,30 @@ theorem checkR_conj (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
           rw [show star a = ⟨x, -y⟩ from complex_star_mk x y]
                                                     -- `def_complex_conjugate`
     _ = Real.sqrt (Complex.normSq ((⟨-1, 0⟩ : ℂ) * ⟨x, -y⟩)) := by
-          rw [show (-1 : ℂ) = ⟨-1, 0⟩ from Complex.ext (by simp) (by simp)]
+          rw [show (-1 : ℂ) = ⟨-1, 0⟩ by
+            rw [← complex_ofReal_eq_mk, Complex.ofReal_neg, Complex.ofReal_one]]
                                                     -- `-1_ℂ = (-1_ℝ)_ℂ = (-1_ℝ, 0_ℝ)`（`inclusion_rr_to_cc`）
+    _ = Real.sqrt (Complex.normSq ⟨-1 * x - 0 * -y, -1 * -y + 0 * x⟩) := by
+          rw [complex_mk_mul_mk]                    -- `definition_of_cc` の積
+    _ = Real.sqrt (Complex.normSq ⟨-x - 0 * -y, - -y + 0 * x⟩) := by
+          rw [real_minus_one_times_is_negation x, real_minus_one_times_is_negation (-y)]
+                                                    -- `real_minus_one_times_is_negation`（`a → x`, `a → -y`）
+    _ = Real.sqrt (Complex.normSq ⟨-x - 0 * -y, y + 0 * x⟩) := by
+          rw [real_double_negation]                 -- `real_double_negation`（`a → y`）
+    _ = Real.sqrt (Complex.normSq ⟨-x - 0, y + 0⟩) := by
+          rw [real_zero_times_is_zero (-y), real_zero_times_is_zero x]
+                                                    -- `real_zero_times_is_zero`
+    _ = Real.sqrt (Complex.normSq ⟨-x, y + 0⟩) := by
+          rw [real_minus_zero_is_self]              -- `real_minus_zero_is_self`
     _ = Real.sqrt (Complex.normSq ⟨-x, y⟩) := by
-          rw [show (⟨-1, 0⟩ : ℂ) * ⟨x, -y⟩ = ⟨-x, y⟩ from
-            Complex.ext (by simp [Complex.mul_re]) (by simp [Complex.mul_im])]
-                                                    -- `definition_of_cc` の積:
-                                                    -- `((-1)x - 0(-y), (-1)(-y) + 0x) = (-x, y)`
+          rw [add_zero]                             -- ℝ の加法の単位元
     _ = Real.sqrt ((-x) ^ 2 + y ^ 2) := sqrt_normSq_mk_eq_sqrt_sq_add_sq (-x) y
                                                     -- `abs_basic_properties` (1)
     _ = Real.sqrt ((-x) * (-x) + y ^ 2) := by
           rw [square_of_real_number_is_product (-x)] -- `square_of_real_number_is_product`（`r → -x`）
     _ = Real.sqrt (x * x + y ^ 2) := by
-          rw [neg_mul_neg]                          -- ℝ の四則演算 `(-a)(-b) = ab`（`a → x`, `b → x`）
+          rw [real_negation_times_negation_is_product]
+                                                    -- `real_negation_times_negation_is_product`（`a → x`, `b → x`）
     _ = Real.sqrt (x ^ 2 + y ^ 2) := by
           rw [← square_of_real_number_is_product x] -- `square_of_real_number_is_product`（`r → x`）
     _ = Real.sqrt (Complex.normSq a) := by

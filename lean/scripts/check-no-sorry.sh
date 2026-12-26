@@ -3019,9 +3019,7 @@ targets=(
   Ising2D.CheckFermiSetup.eq_zero_of_sum_eq_zero
   Ising2D.CheckFermiSetup.Xop_eq_sum_fin
   Ising2D.CheckFermiSetup.Xop_mul_Qproj_step1
-  Ising2D.CheckFermiSetup.Xop_mul_Qproj_of_finset_sum
   Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1
-  Ising2D.CheckFermiSetup.Qproj_mul_Xop_of_commute
   Ising2D.CheckFermiSetup.Xop_mul_Qproj
   Ising2D.CheckFermiSetup.Qproj_mul_Xop
   Ising2D.CheckFermiSetup.Xop_pow_mul_Qproj

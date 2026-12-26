@@ -49,6 +49,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
@@ -80,26 +81,10 @@ theorem acomm_checkY_checkZ (μ ν : ℤ) : acomm (checkY M μ) (checkZ M ν) = 
 
 /-- 本文が引く複素体の逆元存在を、Lean の逆元の記法で使う。 -/
 private theorem checkPsi_field_inverse (z : ℂ) (hz : z ≠ 0) :
-    z * z⁻¹ = 1 ∧ z⁻¹ * z = 1 := by
-  rcases z with ⟨a, b⟩
-  obtain ⟨y, hy, hy'⟩ := complex_numbers_form_a_field_chain_exists_inv (⟨a, b⟩ : ℂ) hz
-  let e : ℂ := ⟨a / (a ^ 2 + b ^ 2), -b / (a ^ 2 + b ^ 2)⟩
-  have he := multiplicative_group_of_cc_chain_inverse a b hz
-  have hye : y = e :=
-    multiplicative_group_of_cc_chain_inverse_unique (⟨a, b⟩ : ℂ) y e
-      ⟨hy, hy'⟩ ⟨he.1, he.2.1⟩
-  have hcanonical : (⟨a, b⟩ : ℂ)⁻¹ = e := by
-    rw [Complex.inv_def]
-    apply Complex.ext
-    · simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im,
-        Complex.ofReal_re, Complex.ofReal_im, Complex.normSq_mk,
-        e, mul_zero, sub_zero, pow_two, div_eq_mul_inv]
-    · simp only [Complex.mul_im, Complex.conj_re, Complex.conj_im,
-        Complex.ofReal_re, Complex.ofReal_im, Complex.normSq_mk,
-        e, mul_zero, zero_add, pow_two, div_eq_mul_inv]
-  have hident : (⟨a, b⟩ : ℂ)⁻¹ = y :=
-    hcanonical.trans hye.symm
-  exact ⟨by rw [hident]; exact hy, by rw [hident]; exact hy'⟩
+    z * z⁻¹ = 1 ∧ z⁻¹ * z = 1 :=
+  ⟨multiplicative_group_of_cc_mul_inv_cancel z hz, by
+    rw [complex_numbers_form_a_field_mul_comm]
+    exact multiplicative_group_of_cc_mul_inv_cancel z hz⟩
 
 /-- 準備 4 (v)–(vii): 逆元の一意性から積の逆元を求める。 -/
 private theorem checkPsi_inverse_product {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0) :
@@ -162,12 +147,13 @@ private theorem checkPsi_t_sq (M : ℕ) :
         (((Real.sqrt M * Real.sqrt M : ℝ) : ℂ)) := by
           exact congrArg₂ (· * ·) (real_inclusion_mul (2 : ℝ) 2)
             (real_inclusion_mul (Real.sqrt M) (Real.sqrt M))
-  _ = (((4 : ℝ) : ℂ)) * (((Real.sqrt M * Real.sqrt M : ℝ) : ℂ)) := by norm_num
+  _ = (((4 : ℝ) : ℂ)) * (((Real.sqrt M * Real.sqrt M : ℝ) : ℂ)) := by
+        rw [show (2 : ℝ) * 2 = 4 by norm_num]
   _ = (((4 : ℝ) : ℂ)) * (((Real.sqrt M ^ 2 : ℝ) : ℂ)) := by
         rw [square_of_real_number_is_product]
   _ = (((4 : ℝ) : ℂ)) * ((M : ℝ) : ℂ) := by
         rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
-  _ = 4 * (M : ℂ) := by norm_num
+  _ = 4 * (M : ℂ) := by rw [Complex.ofReal_ofNat, Complex.ofReal_natCast]
 
 /-- 準備 5 の `a_μb_μ = -(ρ_μρ_μ)`。実数の平方を積へ戻してから包含を使う。 -/
 private theorem checkPsi_gamma2_product (K : IsingConst) (M : ℕ) (μ : ℤ) :
@@ -180,15 +166,12 @@ private theorem checkPsi_gamma2_product (K : IsingConst) (M : ℕ) (μ : ℤ) :
     _ = ((-(checkR K M μ ^ 2) : ℝ) : ℂ) := rfl
     _ = ((-((checkR K M μ : ℝ) * checkR K M μ) : ℝ) : ℂ) := by
           rw [square_of_real_number_is_product]
-    _ = (-1 : ℂ) * (((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ) := by
-          rw [show (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) by
-            apply Complex.ext <;> norm_num]
-          simp only [complex_ofReal_eq_mk, complex_mk_mul_mk,
-            mul_zero, zero_mul, sub_zero, neg_one_mul, add_zero]
-    _ = -((((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ)) := by
-          simpa only [Complex.ofReal_neg, complex_one_eq_ofReal_one.symm] using
-            (complex_neg_eq_ofReal_neg_one_mul
-              ((((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ))).symm
+    _ = (((-1) * ((checkR K M μ : ℝ) * checkR K M μ) : ℝ) : ℂ) := by
+          rw [real_minus_one_times_is_negation]
+    _ = ((-1 : ℝ) : ℂ) * (((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ) :=
+          (real_inclusion_mul _ _).symm
+    _ = -((((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ)) :=
+          (complex_neg_eq_ofReal_neg_one_mul _).symm
     _ = -(((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) := by
           rw [real_inclusion_mul]
 

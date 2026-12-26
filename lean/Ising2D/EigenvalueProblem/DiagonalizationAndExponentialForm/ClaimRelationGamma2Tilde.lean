@@ -31,6 +31,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 
 namespace Ising2D
 
@@ -74,7 +75,7 @@ theorem gamma2_mul_gamma2_neg_eq_neg_absSq :
     _ = (((-1) * absGamma2 K θ ^ 2 : ℝ) : ℂ) :=
         real_inclusion_mul (-1) (absGamma2 K θ ^ 2)                          -- `real_inclusion_preserves_product`
     _ = ((-(absGamma2 K θ ^ 2) : ℝ) : ℂ) := by
-        rw [neg_one_mul]                                                     -- ℝ で `(-1)a = -a`（`set_and_algebra_notation` の ℝ の体。`a → |γ_2(θ)|^2`）
+        rw [real_minus_one_times_is_negation]                                -- `real_minus_one_times_is_negation`（`a → |γ_2(θ)|^2`）
 
 /-- **人手証明 (3) の `|γ_2(θ)| > 0`**: `γ_2(θ) ≠ 0_ℂ` なら `|γ_2(θ)| > 0`。
 人手の 3 段に 1 段ずつ対応させる。

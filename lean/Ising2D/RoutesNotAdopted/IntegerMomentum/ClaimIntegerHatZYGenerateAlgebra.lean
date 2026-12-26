@@ -20,14 +20,14 @@ theorem integerHatZ_integerHatY_generate_algebra (hM : 2 ≤ M)
     intro m
     rw [← Z_eq_inverse_dft_integer hM m]
     apply hT.closedSmul
-    apply hT.sum_mem
+    apply hT.sum_mem _ ⟨m, Finset.mem_univ m⟩
     intro μ _
     exact hT.closedSmul _ (hHatZ μ)
   have hY : ∀ m : Fin M, Y m ∈ T := by
     intro m
     rw [← Y_eq_inverse_dft_integer hM m]
     apply hT.closedSmul
-    apply hT.sum_mem
+    apply hT.sum_mem _ ⟨m, Finset.mem_univ m⟩
     intro μ _
     exact hT.closedSmul _ (hHatY μ)
   have hZY : ZYClosed M T := { hT with containsZ := hZ, containsY := hY }

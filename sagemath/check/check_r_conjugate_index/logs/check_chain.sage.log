@@ -1,4 +1,4 @@
-PASS r の鎖の十三段の平方根の中身（QQ[x,y]）
+PASS r の鎖の十八段の平方根の中身（QQ[x,y]）
 PASS a_ν の二段、b_μ = -conj(a_μ)、r_ν = r_μ（各 140 組、AA の厳密等号）
 PASS r_ν = r_μ と QQbar の絶対値との独立照合
 RESULT: PASS

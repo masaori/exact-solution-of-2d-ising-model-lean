@@ -9,6 +9,7 @@ PASS b_μ b_ν 第 5→6 行（関係 []）
 PASS b_μ b_ν 第 6→7 行（関係 []）
 PASS b_μ b_ν 第 7→8 行（関係 []）
 PASS b_μ b_ν 第 8→9 行（関係 []）
+PASS b_μ b_ν 第 9→10 行（関係 []）
 PASS t t 第 1→2 行（関係 []）
 PASS t t 第 2→3 行（関係 []）
 PASS t t 第 3→4 行（関係 []）
@@ -60,6 +61,7 @@ PASS (u^-u^+ + hh)ω 第 8→9 行（関係 []）
 PASS (u^-u^+ + hh)ω 第 9→10 行（関係 ['sq']）
 PASS 対照 (u^-u^+ + hh)ω 第 9→10 行は関係なしでは一致しない
 PASS (u^-u^+ + hh)ω 第 10→11 行（関係 []）
+PASS r_ν の鎖 積の成分から (-x, y) までの 5 等号（一般の点）
 PASS r_ν の鎖 definition_of_cc の積の行（一般の点）
 PASS r_ν の鎖 square_of_real_number_is_product (r → -x) の行（一般の点）
 PASS r_ν の鎖 (-a)(-b) = ab の行（一般の点）
@@ -69,5 +71,5 @@ M=3 済み
 M=4 済み
 M=5 済み
 M=6 済み
--- anticommutator_of_check_psi: 準備 4・準備 5 の係数の鎖: 1673/1673 PASS
+-- anticommutator_of_check_psi: 準備 4・準備 5 の係数の鎖: 1675/1675 PASS
 RESULT: PASS

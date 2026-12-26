@@ -44,6 +44,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 
 namespace Ising2D
 
@@ -79,17 +80,9 @@ theorem ZYGenerated_closed (M : ℕ) : ZYClosed M (ZYGenerated M) where
   closedMul _ _ hA hB T hT := hT.closedMul (hA T hT) (hB T hT)
 
 theorem MatrixClosed.sum_mem {T : Set (TensorPow M)} (hT : MatrixClosed M T)
-    {ι : Type*} (s : Finset ι) (f : ι → TensorPow M)
-    (hf : ∀ i ∈ s, f i ∈ T) : (∑ i ∈ s, f i) ∈ T := by
-  classical
-  have hzero : (0 : TensorPow M) ∈ T := by
-    simpa using hT.closedSmul (0 : ℂ) hT.containsOne
-  induction s using Finset.induction_on with
-  | empty => simpa using hzero
-  | @insert i s hi ih =>
-      rw [Finset.sum_insert hi]
-      exact hT.closedAdd (hf i (Finset.mem_insert_self i s))
-        (ih (fun j hj => hf j (Finset.mem_insert_of_mem hj)))
+    {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (f : ι → TensorPow M)
+    (hf : ∀ i ∈ s, f i ∈ T) : (∑ i ∈ s, f i) ∈ T :=
+  Finset.sum_induction_nonempty f (· ∈ T) (fun _ _ hA hB => hT.closedAdd hA hB) hs hf
 
 theorem ZYSet_subset_ZYGenerated (M : ℕ) : ZYSet M ⊆ ZYGenerated M := by
   intro A hA
@@ -781,13 +774,13 @@ theorem Z_Y_generate_algebra (M : ℕ) : ZYGenerated M = Set.univ := by
     obtain ⟨d, hd⟩ := kronecker_family_of_spanning_family_spans hM pauliFamily π pauliFamily_spans X
     rw [hd]
     change (∑ q, d q • siteProd M (fun k => pauliFamily ((π q) k))) ∈ A
-    exact hA.toMatrixClosed.sum_mem Finset.univ _
+    exact hA.toMatrixClosed.sum_mem Finset.univ Finset.univ_nonempty _
       (fun q _ => hA.closedSmul (d q)
         (siteProd_mem A hA _ fun k => siteOp_pauliFamily_mem_adjoin k ((π q) k)))
   · obtain ⟨d, hd⟩ :=
       kronecker_family_of_spanning_family_spans_indexed_by_patterns pauliFamily pauliFamily_spans X
     rw [hd]
-    exact hA.toMatrixClosed.sum_mem Finset.univ _
+    exact hA.toMatrixClosed.sum_mem Finset.univ Finset.univ_nonempty _
       (fun p _ => hA.closedSmul (d p)
         (siteProd_mem A hA _ fun k => siteOp_pauliFamily_mem_adjoin k (p k)))
 

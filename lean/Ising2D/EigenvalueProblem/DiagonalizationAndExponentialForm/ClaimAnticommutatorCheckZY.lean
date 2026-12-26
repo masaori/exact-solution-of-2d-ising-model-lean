@@ -58,6 +58,9 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionInclusionOfNaturalNumbersIntoIntegers
 
 namespace Ising2D
 
@@ -73,16 +76,21 @@ private theorem checkZY_finite_sum_of_zero_matrices (M n : ℕ) :
     ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
   by_cases hn : n = 0
   · subst n
-    simp
+    exact Fin.sum_univ_zero _
   · obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero hn
     subst n
-    apply Matrix.ext
-    intro i k
-    have h := congrArg
-      (fun A : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
-        A (finFunctionFinEquiv i) (finFunctionFinEquiv k))
-      (finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r)
-    simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
+    -- 行・列の添字を番号に付け替える同型 `R` で、番号の行列の和へ移す
+    let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
+    let R : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ ≃+ TensorPow M :=
+      Matrix.reindexAddEquiv ℂ e.symm e.symm
+    calc
+      ∑ _j : Fin (r + 1), (0 : TensorPow M)
+          = ∑ _j : Fin (r + 1), R (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ) := by
+            simp only [R.map_zero]
+      _ = R (∑ _j : Fin (r + 1), (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ)) := by
+            rw [map_sum R]
+      _ = R 0 := by rw [finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r]
+      _ = 0 := R.map_zero
 
 /-- 原文の行「`1 ≤ j, k ≤ M` では `δ^M_{(j,k)} = 1 ⟺ j = k`」:
 二重和 `∑_j ∑_k c_j d_k · 2I δ^M_{(j,k)}` は `j = k` の項だけが残り `2I ∑_j c_j d_j` になる。 -/
@@ -172,7 +180,7 @@ theorem anticomm_exponent_real_chain (k μ ν : ℤ) :
     _ = (k : ℝ) * (2 * Real.pi * ((μ : ℝ) + (ν : ℝ) - 1) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
         rw [← sub_eq_add_neg]                                         -- 差は加法の逆元の和
     _ = (k : ℝ) * (2 * Real.pi * (-(-((μ : ℝ) + (ν : ℝ) - 1))) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
-        rw [neg_neg]                                                  -- `-(-x) = x`
+        rw [real_double_negation]                                     -- `real_double_negation` を右辺から左辺へ
     _ = (k : ℝ) * (2 * Real.pi * (-(-((μ : ℝ) + (ν : ℝ) - ((1 : ℤ) : ℝ)))) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
         rw [inclusion_zz_to_rr_of_one_intCast]                        -- `inclusion_zz_to_rr_of_one` を右辺から左辺へ
     _ = (k : ℝ) * (2 * Real.pi * (-(-(((μ + ν : ℤ) : ℝ) - ((1 : ℤ) : ℝ)))) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
@@ -231,10 +239,12 @@ theorem exp_sum_as_I_mul_real (hM : M ≠ 0) (κ : ℤ) :
           * ((2 * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * (κ : ℝ) / ((inclusionNNtoZZ M : ℤ) : ℝ) : ℝ) : ℂ))
         = expPhase M (finIndexToZZ M j * (-κ)) := by
     intro j
-    -- Lean だけの段: 分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` の `(M : ℤ)` へ移す（`expPhase` の分母 `(M : ℂ)` へは続く `push_cast` が運ぶ）
-    rw [expPhase, inclusionNNtoZZ_eq_natCast]
+    -- Lean だけの段: 分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` の `(M : ℤ)` へ移し、`expPhase` の分母 `(M : ℂ)` へ運ぶ。
+    -- 実数の積の像は像の積（`real_inclusion_preserves_product`）
+    rw [expPhase, inclusionNNtoZZ_eq_natCast, Complex.ofReal_div, ← real_inclusion_mul,
+      ← real_inclusion_mul, ← real_inclusion_mul, Complex.ofReal_ofNat, Complex.ofReal_intCast,
+      Complex.ofReal_intCast, Complex.ofReal_intCast, Int.cast_natCast, Int.cast_mul, Int.cast_neg]
     congr 1
-    push_cast
     ring
   rw [Finset.sum_congr rfl fun j _ => hterm j, expPhase_sum hM (-κ), deltaMod, deltaMod,
     sub_zero, sub_zero]

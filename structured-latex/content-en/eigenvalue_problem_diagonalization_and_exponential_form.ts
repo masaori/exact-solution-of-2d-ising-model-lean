@@ -1559,7 +1559,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         String.raw`\begin{aligned}
 (-i)\left(-(j_{\mathbb R}\tilde\theta_\mu)\right)_{\mathbb C}
 &= (-i)\left((-1_{\mathbb R})(j_{\mathbb R}\tilde\theta_\mu)\right)_{\mathbb C}
-   &&(\because\ \mathbb R\text{: }-x=(-1_{\mathbb R})x) \\
+   &&(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to j_{\mathbb R}\tilde\theta_\mu)\text{ from right to left}) \\
 &= (-i)\left((-1_{\mathbb R})_{\mathbb C}\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
    &&(\because\ \blkref{real_inclusion_preserves_product}) \\
 &= (-i)\left((-1_{\mathbb C})\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
@@ -1569,7 +1569,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
 &= \left((-1_{\mathbb C})(-1_{\mathbb C})\right)\left(i\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
    &&(\because\ \mathbb C\text{: associativity and commutativity of multiplication. }\blkref{complex_numbers_form_a_field}) \\
 &= 1_{\mathbb C}\left(i\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
-   &&(\because\ (-1_{\mathbb C})(-1_{\mathbb C})=1_{\mathbb C}\ (\blkref{complex_numbers_form_a_field})) \\
+   &&(\because\ \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= i\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}
    &&(\because\ 1_{\mathbb C}\text{ is the multiplicative identity}\ (\blkref{complex_numbers_form_a_field}))
 \end{aligned}`,
@@ -1849,7 +1849,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{: a difference is the sum with the additive inverse}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \mathbb R\text{: }-(-x)=x) \\
+&&(\because\ \blkref{real_double_negation}\ (a \to \mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R})) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\text{ from right to left}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left((\mu+\nu)_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -2083,7 +2083,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         "), and its inverse ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb C}^{-1}\in\mathbb C`),
         " exists (",
-        ref("complex_numbers_form_a_field"),
+        ref("multiplicative_group_of_cc"),
         "). For ",
         math(String.raw`j \in \{1,\dots,N\}`),
         ",",
@@ -2248,7 +2248,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Z}_{\mu_{\mathbb Z}}
 &= \left(c\,(M_{\mathrm{col}})_{\mathbb C}\right)Z_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\bigr) \\
 &= 1_{\mathbb C}\,Z_{j_{\mathbb Z}}
-&&\bigl(\because\ c\text{ is the inverse of }(M_{\mathrm{col}})_{\mathbb C}\text{. }\blkref{complex_numbers_form_a_field}\bigr) \\
+&&\bigl(\because\ c\text{ is the inverse of }(M_{\mathrm{col}})_{\mathbb C}\text{. }\blkref{multiplicative_group_of_cc}\bigr) \\
 &= Z_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)
 \end{aligned}`,
@@ -2280,7 +2280,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
 &= \left(c\,(M_{\mathrm{col}})_{\mathbb C}\right)Y_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\bigr) \\
 &= 1_{\mathbb C}\,Y_{j_{\mathbb Z}}
-&&\bigl(\because\ c\text{ is the inverse of }(M_{\mathrm{col}})_{\mathbb C}\text{. }\blkref{complex_numbers_form_a_field}\bigr) \\
+&&\bigl(\because\ c\text{ is the inverse of }(M_{\mathrm{col}})_{\mathbb C}\text{. }\blkref{multiplicative_group_of_cc}\bigr) \\
 &= Y_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)
 \end{aligned}`,
@@ -2843,10 +2843,30 @@ w(\theta) &:= (c_1)_{\mathbb{C}}(\cos\theta)_{\mathbb{C}} - i\,(\sin\theta)_{\ma
 w(\theta)
 &= (c_1,0)(\cos\theta,0) + (-1,0)\bigl((0,1)(\sin\theta,0)\bigr) + (-1,0)\bigl((s_1,0)(c_2,0)\bigr)
    \quad (\because w(\theta)\text{: its definition, }\blkref{inclusion_rr_to_cc}\text{, }\blkref{def_imaginary_unit}\ (i = (0,1))\text{, }\blkref{def_complex_difference}\text{, }\blkref{multiply_by_minus_one}) \\
-&= (c_1\cos\theta, 0) + (-1,0)(0, \sin\theta) + (-1,0)(s_1c_2, 0)
+&= (c_1\cos\theta - 0\cdot 0,\ c_1\cdot 0 + 0\cdot\cos\theta) + (-1,0)(0\cdot\sin\theta - 1\cdot 0,\ 0\cdot 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2 - 0\cdot 0,\ s_1\cdot 0 + 0\cdot c_2)
    \quad (\because \blkref{definition_of_cc}\text{: the product, applied at three places}) \\
-&= (c_1\cos\theta, 0) + (0, -\sin\theta) + (-s_1c_2, 0)
+&= (c_1\cos\theta - 0,\ c_1\cdot 0 + 0) + (-1,0)(0 - 1\cdot 0,\ 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2 - 0,\ s_1\cdot 0 + 0)
+   \quad (\because \blkref{real_zero_times_is_zero}) \\
+&= (c_1\cos\theta - 0,\ 0 + 0) + (-1,0)(0 - 0,\ 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2 - 0,\ 0 + 0)
+   \quad (\because \blkref{real_times_zero_is_zero}) \\
+&= (c_1\cos\theta,\ 0 + 0) + (-1,0)(0,\ 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2,\ 0 + 0)
+   \quad (\because \blkref{real_minus_zero_is_self}) \\
+&= (c_1\cos\theta, 0) + (-1,0)(0,\ 1\cdot\sin\theta) + (-1,0)(s_1c_2, 0)
+   \quad (\because \mathbb{R}\text{: the additive identity. }\blkref{set_and_algebra_notation}) \\
+&= (c_1\cos\theta, 0) + (-1,0)(0, \sin\theta) + (-1,0)(s_1c_2, 0)
+   \quad (\because \mathbb{R}\text{: the multiplicative identity. }\blkref{set_and_algebra_notation}) \\
+&= (c_1\cos\theta, 0) + \bigl((-1)\cdot 0 - 0\cdot\sin\theta,\ (-1)\sin\theta + 0\cdot 0\bigr) + \bigl((-1)(s_1c_2) - 0\cdot 0,\ (-1)\cdot 0 + 0\cdot(s_1c_2)\bigr)
    \quad (\because \blkref{definition_of_cc}\text{: the product, applied at two places}) \\
+&= (c_1\cos\theta, 0) + \bigl((-1)\cdot 0 - 0,\ (-1)\sin\theta + 0\bigr) + \bigl((-1)(s_1c_2) - 0,\ (-1)\cdot 0 + 0\bigr)
+   \quad (\because \blkref{real_zero_times_is_zero}) \\
+&= (c_1\cos\theta, 0) + \bigl(0 - 0,\ (-1)\sin\theta + 0\bigr) + \bigl((-1)(s_1c_2) - 0,\ 0 + 0\bigr)
+   \quad (\because \blkref{real_times_zero_is_zero}) \\
+&= (c_1\cos\theta, 0) + \bigl(0,\ (-1)\sin\theta + 0\bigr) + \bigl((-1)(s_1c_2),\ 0 + 0\bigr)
+   \quad (\because \blkref{real_minus_zero_is_self}) \\
+&= (c_1\cos\theta, 0) + \bigl(0,\ (-1)\sin\theta\bigr) + \bigl((-1)(s_1c_2),\ 0\bigr)
+   \quad (\because \mathbb{R}\text{: the additive identity. }\blkref{set_and_algebra_notation}) \\
+&= (c_1\cos\theta, 0) + (0, -\sin\theta) + (-s_1c_2, 0)
+   \quad (\because \blkref{real_minus_one_times_is_negation}) \\
 &= (c_1\cos\theta - s_1c_2,\ -\sin\theta)
    \quad (\because \blkref{definition_of_cc}\text{: the sum})
 \end{aligned}`,
@@ -2871,7 +2891,7 @@ a(\theta)\,b(\theta)
 &= \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \blkref{definition_of_cc}\text{: the product gives } (0,1)(0,1) = (-1,0)) \\
 &= 1_{\mathbb{C}}\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
-   \quad (\because \blkref{definition_of_cc}\text{: the product gives } (-1,0)(-1,0) = (1,0)) \\
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= 1_{\mathbb{C}}\exp\bigl(i\theta + (-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \blkref{scalar_exp_product}\text{ with }K = \mathbb{C}\text{}) \\
 &= 1_{\mathbb{C}}\exp(0_{\mathbb{C}})\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
@@ -3061,7 +3081,19 @@ c_1\cos\theta - s_1c_2
 \end{aligned}`,
       ),
       paragraph([
-        "Then ",
+        "Both sides of the last equality are the images of the integers ",
+        math(String.raw`2\mu - 1`),
+        " and ",
+        math(String.raw`kM_{\mathrm{col}}`),
+        " (",
+        ref("inclusion_zz_to_rr_preserves_difference"),
+        ", ",
+        ref("inclusion_zz_to_rr_preserves_product"),
+        ", ",
+        ref("inclusion_zz_to_rr_of_one"),
+        "), so it is an equality in ",
+        math(String.raw`\mathbb{Z}`),
+        ". Then ",
         math(String.raw`k`),
         " is odd.",
       ]),
@@ -3141,7 +3173,7 @@ s_1c_2
         String.raw`\begin{aligned}
 0
 &< s_1c_2
-   \quad (\because \text{Step 0: } s_1 > 0,\ c_2 > 0 \text{, and the product of positive numbers}) \\
+   \quad (\because \text{Step 0: } s_1 > 0,\ c_2 > 0 \text{, and }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2)) \\
 &= -c_1
    \quad (\because \text{the preceding chain}) \\
 &< 0
@@ -3440,7 +3472,7 @@ s_1c_2
 &= \left((-1)\left|\gamma_2(\theta)\right|^2\right)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_product})\\
 &= \left(-\left|\gamma_2(\theta)\right|^2\right)_{\mathbb{C}}
-&&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ (-1)a = -a\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ a \to \left|\gamma_2(\theta)\right|^2\bigr)
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \left|\gamma_2(\theta)\right|^2)\bigr)
 \end{aligned}`),
       paragraph(["This is claim (2)."]),
       paragraph([
@@ -3457,7 +3489,7 @@ s_1c_2
 &= (x,y)
 &&(\because\ \text{the components as set})\\
 &= \bigl(x,-(-y)\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ -(-a) = a\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ a \to y\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&&\bigl(\because\ \blkref{real_double_negation}\ (a \to y)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \overline{(x,-y)}
 &&(\because\ \blkref{def_complex_conjugate})\\
 &= \overline{\overline{(x,y)}}
@@ -3759,8 +3791,12 @@ s_1c_2
 \left(A(\theta)v_\pm\right)_2
 &= (-b)(\mp r) + g_1 b
    \quad (\because \blkref{def_gamma1_gamma2_of_theta}\text{ and the definition of the product of a matrix and a vector}) \\
+&= -\bigl(b(\mp r)\bigr) + g_1 b
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to b,\ w \to \mp r)) \\
+&= b\bigl(-(\mp r)\bigr) + g_1 b
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to b,\ w \to \mp r)\text{ from the right-hand side to the left-hand side}) \\
 &= b(\pm r) + g_1 b
-   \quad (\because \mathbb{C}\text{: the arithmetic operations}\ ((-b)(\mp r) = b(\pm r))) \\
+   \quad (\because \text{for the upper sign, }\blkref{double_negation_in_cc}\ (z \to r)\text{; for the lower sign, both sides are the same expression}) \\
 &= (\pm r)\,b + g_1 b
    \quad (\because \mathbb{C}\text{: commutativity of multiplication}) \\
 &= \left(\pm r + g_1\right)b
@@ -5029,9 +5065,9 @@ u^2 + v^2
 &= -\Bigl(\Bigl(\bigl(-(i\,e_-)\bigr)s_2^*\Bigr)(c_1u + iv - s_1c_2)\Bigr)
 &&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to e_-)\bigr)\\
 &= -\Bigl(\Bigl(-\bigl((i\,e_-)s_2^*\bigr)\Bigr)(c_1u + iv - s_1c_2)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{satisfies}\ (-x)y = -(xy)\ \text{(}\mathbb{C}\ \text{is a field }\blkref{complex_numbers_form_a_field}\text{)}\text{ with}\ x \to i\,e_-,\ y \to s_2^*\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to i\,e_-,\ w \to s_2^*)\bigr)\\
 &= -\Bigl(-\Bigl(\bigl((i\,e_-)s_2^*\bigr)(c_1u + iv - s_1c_2)\Bigr)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{satisfies}\ (-x)y = -(xy)\ \text{(}\mathbb{C}\ \text{is a field }\blkref{complex_numbers_form_a_field}\text{)}\text{ with}\ x \to (i\,e_-)s_2^*,\ y \to c_1u + iv - s_1c_2\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to (i\,e_-)s_2^*,\ w \to c_1u + iv - s_1c_2)\bigr)\\
 &= i\,e_-\,s_2^*\bigl(c_1u + iv - s_1c_2\bigr)
 &&(\because\ \text{the above}\ -(-z) = z)\\
 &= i\,e_-\,s_2^*\bigl((c_1u - s_1c_2) + iv\bigr)
@@ -5298,11 +5334,15 @@ c_2s_2^*
 &&(\because\ \blkref{inclusion_rr_to_cc})
 \end{aligned}`),
       paragraph([
-        "Since, in ",
-        ref("definition_of_cc"),
-        ", elements of the underlying set ",
-        math(String.raw`\mathbb{R}^2`),
-        " are equal if and only if all their components are equal, comparing the first components gives ",
+        "The two ends are the images of the real numbers ",
+        math(String.raw`\gamma_1(\theta)^2`),
+        " and ",
+        math(String.raw`1 + r^2`),
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ", so ",
+        ref("inclusion_rr_to_cc_is_injective"),
+        " gives ",
         math(String.raw`\gamma_1(\theta)^2 = 1 + r^2 = 1 + \left|\gamma_2(\theta)\right|^2`),
         " (an equality in ",
         math(String.raw`\mathbb{R}`),
@@ -6407,14 +6447,24 @@ r_\nu
 &&\bigl(\because\ \blkref{def_complex_conjugate}\bigr)\\
 &= \left|(-1_{\mathbb R}, 0_{\mathbb R})\,(x, -y)\right|
 &&\bigl(\because\ -1_{\mathbb C} = (-1_{\mathbb R})_{\mathbb C} = (-1_{\mathbb R}, 0_{\mathbb R})\ (\blkref{inclusion_rr_to_cc})\bigr)\\
+&= \left|\bigl((-1_{\mathbb R})x - 0_{\mathbb R}(-y),\ (-1_{\mathbb R})(-y) + 0_{\mathbb R}x\bigr)\right|
+&&\bigl(\because\ \blkref{definition_of_cc}\text{: the product}\bigr)\\
+&= \left|\bigl(-x - 0_{\mathbb R}(-y),\ -(-y) + 0_{\mathbb R}x\bigr)\right|
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to x,\ a \to -y)\bigr)\\
+&= \left|\bigl(-x - 0_{\mathbb R}(-y),\ y + 0_{\mathbb R}x\bigr)\right|
+&&\bigl(\because\ \blkref{real_double_negation}\ (a \to y)\bigr)\\
+&= \left|\bigl(-x - 0_{\mathbb R},\ y + 0_{\mathbb R}\bigr)\right|
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\bigr)\\
+&= \left|\bigl(-x,\ y + 0_{\mathbb R}\bigr)\right|
+&&\bigl(\because\ \blkref{real_minus_zero_is_self}\bigr)\\
 &= \left|(-x,\ y)\right|
-&&\bigl(\because\ \blkref{definition_of_cc}\text{: the product, }\bigl((-1_{\mathbb R})x - 0_{\mathbb R}(-y),\ (-1_{\mathbb R})(-y) + 0_{\mathbb R}x\bigr) = (-x, y)\bigr)\\
+&&\bigl(\because\ \mathbb{R}\text{: the additive identity. }\blkref{set_and_algebra_notation}\bigr)\\
 &= \sqrt{(-x)^2 + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
 &= \sqrt{(-x)(-x) + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -x)\bigr)\\
 &= \sqrt{x\,x + y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \mathbb{R}\ \text{: the arithmetic operations,}\ (-a)(-b) = ab\ (a \to x,\ b \to x)\bigr)\\
+&&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (a \to x,\ b \to x)\bigr)\\
 &= \sqrt{x^2 + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to x)\bigr)\\
 &= |a_\mu|
@@ -6866,8 +6916,10 @@ b_\mu b_\nu
 &&(\because\ r\text{ and }r_\mu\text{: their definitions, }r = r_\mu = |a_\mu|)\\
 &= \bigl(-(r\,r)\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\bigr)\\
+&= \bigl((-1_{\mathbb R})(r\,r)\bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to r\,r)\text{ from right to left}\bigr)\\
 &= (-1_{\mathbb C})\,(r\,r)_{\mathbb C}
-&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\text{ and the product of }\blkref{definition_of_cc}\text{: }(-1_{\mathbb R}, 0_{\mathbb R})(rr, 0_{\mathbb R}) = (-(rr), 0_{\mathbb R})\bigr)\\
+&&\bigl(\because\ \blkref{real_inclusion_preserves_product}\text{, where }-1_{\mathbb C} = (-1_{\mathbb R})_{\mathbb C}\ (\blkref{inclusion_rr_to_cc})\bigr)\\
 &= -\bigl((r\,r)_{\mathbb C}\bigr)
 &&\bigl(\because\ \blkref{multiply_by_minus_one}\bigr)\\
 &= -(\rho\rho)
@@ -7270,6 +7322,23 @@ T_{(V^{(+)})}\!\left(\check\psi_\mu\right) = \left(\exp(-\gamma(\tilde\theta_\mu
         ref("def_finite_sum_of_matrices"),
         " and ",
         ref("def_finite_sum_of_complex_numbers"),
+        ".",
+      ]),
+      paragraph([
+        "The entries of ",
+        math(String.raw`A(\tilde\theta_\mu)`),
+        ", taken below from ",
+        ref("T_V_plus_check_Z_Y"),
+        ", are built from the values of ",
+        math(String.raw`\cosh`),
+        " and ",
+        math(String.raw`\sinh`),
+        " at the real numbers ",
+        math(String.raw`2K_1,\ 2K_2,\ 2K_2^*`),
+        ". By ",
+        ref("real_inclusion_preserves_product"),
+        ", the arguments of the complex cosh and sinh in its proof are read as ",
+        math(String.raw`(2K_1)_{\mathbb{C}} = 2_{\mathbb{C}}(K_1)_{\mathbb{C}},\ (2K_2)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2)_{\mathbb{C}},\ (2K_2^*)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2^*)_{\mathbb{C}}`),
         ".",
       ]),
       paragraph([
@@ -8570,7 +8639,7 @@ T\!\left(\check\psi_\mu^\dagger\right)
 &= \left((-1)\,\gamma(\tilde\theta_\mu)\right)_{\mathbb{C}}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\bigr)\\
 &= \left(-\gamma(\tilde\theta_\mu)\right)_{\mathbb{C}}
-&&\bigl(\because\ \mathbb{R}\ \text{arithmetic:}\ (-1)x = -x\bigr)
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \gamma(\tilde\theta_\mu))\bigr)
 \end{aligned}`),
       paragraph(["hold, so"]),
       displayMath(String.raw`\begin{aligned}
@@ -9350,7 +9419,7 @@ T_{(V^{(+)})}(I)
 &= \check{V}'\left(\left(\check{V}'\right)^{-1}V^{(+)}\right)
    \quad (\because W := \left(\check{V}'\right)^{-1}V^{(+)}) \\
 &= \left(\check{V}'\left(\check{V}'\right)^{-1}\right)V^{(+)}
-   \quad (\because \text{associativity of matrix multiplication}) \\
+   \quad (\because \blkref{mat_mult_associative}) \\
 &= I\,V^{(+)}
    \quad (\because \text{the definition of invertible elements}) \\
 &= V^{(+)}
@@ -9400,7 +9469,7 @@ V^{(+)}x\left(V^{(+)}\right)^{-1}
 &= \left(\check{V}'W\right)x\left(W^{-1}\left(\check{V}'\right)^{-1}\right)
    \quad (\because \text{Step 1 and the formula for the inverse of a product}) \\
 &= \check{V}'\left(W x W^{-1}\right)\left(\check{V}'\right)^{-1}
-   \quad (\because \text{associativity of matrix multiplication})
+   \quad (\because \blkref{mat_mult_associative})
 \end{aligned}`,
       ),
       paragraph([

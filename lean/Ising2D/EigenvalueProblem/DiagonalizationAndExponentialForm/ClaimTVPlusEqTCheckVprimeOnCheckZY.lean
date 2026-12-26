@@ -68,9 +68,7 @@ private theorem rowMul_one_checkZY (p : TensorPow M × TensorPow M) :
         have hdiag : (1 : Matrix (Fin 2) (Fin 2) ℂ) l l = 1 := by simp
         rw [hdiag]
         exact one_smul_tensorPow (X l)
-  apply Prod.ext
-  · convert hcol 0 using 1 <;> simp [rowMul, X, Fin.sum_univ_two]
-  · convert hcol 1 using 1 <;> simp [rowMul, X, Fin.sum_univ_two]
+  exact Prod.ext ((Fin.sum_univ_two _).symm.trans (hcol 0)) ((Fin.sum_univ_two _).symm.trans (hcol 1))
 
 /-- **人手 Step 1 の鎖**: `(Ž_μ, Y̌_μ) = (ψ̌_μ^†, ψ̌_μ) P̌_μ^{-1}`。 -/
 theorem checkZY_row_eq_rowMul_checkPmat_inv (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :

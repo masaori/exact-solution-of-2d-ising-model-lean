@@ -52,6 +52,13 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConve
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfNegatedMatrices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 
@@ -107,11 +114,6 @@ theorem binOfMem_finsetOfBinWord (ε : Fin M → Fin 2) (j : Fin M) :
     generalize ε j = e at h ⊢
     fin_cases e <;> simp_all
 
-theorem Xop_neg (g : CheckIdx M → ℝ) : F.Xop (fun i => -(g i)) = -F.Xop g := by
-  simp only [Xop, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Complex.ofReal_neg, neg_smul]
-
 /-- 人手の Step 1 の前置き「`𝓜̌ = {1, …, M_col}` なので `X̌` の和は `Σ_{μ=1}^{M_col}`」: `Xop`（`CheckIdx M` の上の `Finset.sum`）を、
 人手の添字 `μ = finIndexToZZ M j`（`checkIdxOfFin`）で `Fin M` の上の和へ付け替える。添字を付け替える段で、人手の鎖の行ではない。 -/
 theorem Xop_eq_sum_fin (g : CheckIdx M → ℝ) :
@@ -125,12 +127,11 @@ theorem sum_fin_eq_sum_checkIdx (f : CheckIdx M → ℂ) :
     ∑ j : Fin M, f (checkIdxOfFin j) = ∑ i : CheckIdx M, f i :=
   Fintype.sum_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _ (fun _ => rfl)
 
-/-- 「`ǧ` の定義」の行の `ℂ` の値: `(ǧ(ε))_ℂ = Σ_{μ∈𝓜̌} (γ(θ~_μ))_ℂ (h(ε(μ)))_ℂ`（ℝ から ℂ への包含が和・積を保つことを `push_cast` で出す）。 -/
+/-- 「`ǧ` の定義」の行の `ℂ` の値: `(ǧ(ε))_ℂ = Σ_{μ∈𝓜̌} (γ(θ~_μ))_ℂ (h(ε(μ)))_ℂ`（`real_inclusion_preserves_finite_sum` と `real_inclusion_preserves_product` を右辺から左辺へ）。 -/
 theorem gval_ofReal (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     ((F.gval g T : ℝ) : ℂ) = ∑ i : CheckIdx M, ((g i : ℂ)) * ((halfSign (binOfMem T i) : ℝ) : ℂ) := by
-  rw [gval]
-  push_cast
-  rfl
+  rw [gval, ← real_inclusion_of_finite_sum_fintype_or_empty]
+  exact Finset.sum_congr rfl fun i _ => (real_inclusion_mul _ _).symm
 
 /-! ## 原文 Step 1 の `μ` ごとの等式 `(ň_μ - ½I)Q̌_ε = h(ε(μ))Q̌_ε`・`Q̌_ε(ň_μ - ½I) = h(ε(μ))Q̌_ε`
 
@@ -168,7 +169,9 @@ theorem nOp_sub_half_mul_Qproj_of_mem {μ : CheckIdx M} {T : Finset (CheckIdx M)
     _ = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
                                                         -- `difference_of_scalar_multiples_of_one_matrix`
     _ = (1 / 2 : ℂ) • F.Qproj T := by
-        rw [show ((1 : ℂ) - 1 / 2) = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) by push_cast; ring, real_one_minus_half_is_half]
+        rw [show ((1 : ℂ) - 1 / 2) = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) by
+          rw [← real_inclusion_sub, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat],
+          real_one_minus_half_is_half]
         push_cast; rfl                                  -- `real_one_minus_half_is_half`（ℝ の等式を包含で ℂ へ）
     _ = ((halfSign 1 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_one]; push_cast; rfl
                                                         -- `def_half_sign_of_binary_value` の `h(1) := ½` を右辺から左辺へ
@@ -233,7 +236,9 @@ theorem Qproj_mul_nOp_sub_half_of_mem {μ : CheckIdx M} {T : Finset (CheckIdx M)
     _ = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
                                                         -- `difference_of_scalar_multiples_of_one_matrix`
     _ = (1 / 2 : ℂ) • F.Qproj T := by
-        rw [show ((1 : ℂ) - 1 / 2) = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) by push_cast; ring, real_one_minus_half_is_half]
+        rw [show ((1 : ℂ) - 1 / 2) = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) by
+          rw [← real_inclusion_sub, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat],
+          real_one_minus_half_is_half]
         push_cast; rfl                                  -- `real_one_minus_half_is_half`（ℝ の等式を包含で ℂ へ）
     _ = ((halfSign 1 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_one]; push_cast; rfl
                                                         -- `def_half_sign_of_binary_value` の `h(1) := ½` を右辺から左辺へ
@@ -300,20 +305,12 @@ theorem Xop_mul_Qproj_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckId
     _ = ((F.gval g T : ℝ) : ℂ) • Q := by rw [F.gval_ofReal g T]
                                                         -- `ǧ` の定義
 
-/-- 人手の範囲外の `M_col = 0`（人手は `M_col ≥ 2`）でだけ使う `X̌Q̌_ε = ǧ(ε)Q̌_ε`。mathlib の `Finset.sum_mul` などで閉じる
-（人手の鎖とは対応しない。各項は `μ` ごとの左の等式 `nOp_sub_half_mul_Qproj`）。 -/
-theorem Xop_mul_Qproj_of_finset_sum (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
-    F.Xop g * F.Qproj T = ((F.gval g T : ℝ) : ℂ) • F.Qproj T := by
-  rw [Xop, Finset.sum_mul, F.gval_ofReal g T, Finset.sum_smul]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [smul_mul_matrix_tensorPow, F.nOp_sub_half_mul_Qproj i T, smul_smul]
-
 /-- **原文 `eigenvalues_of_check_Vprime` Step 1**: `X̌ Q̌_ε = ǧ(ε) Q̌_ε`。
-`M = r + 1` では人手の鎖と 1 対 1 の `Xop_mul_Qproj_step1`、人手の範囲外の `M = 0` では `Xop_mul_Qproj_of_finset_sum` による。 -/
+`M = r + 1` では人手の鎖と 1 対 1 の `Xop_mul_Qproj_step1`、`M = 0` は `CheckFermiSetup` の仮定 `hM : M ≠ 0` が除く。 -/
 theorem Xop_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     F.Xop g * F.Qproj T = ((F.gval g T : ℝ) : ℂ) • F.Qproj T := by
   match M, F, g, T with
-  | 0, F, g, T => exact F.Xop_mul_Qproj_of_finset_sum g T
+  | 0, F, _, _ => exact absurd rfl F.hM
   | r + 1, F, g, T => exact Xop_mul_Qproj_step1 F g T
 
 /-- **原文 `eigenvalues_of_check_Vprime` Step 1**（右から掛ける形）: `Q̌_εX̌ = ǧ(ε)Q̌_ε`。人手の 8 行の鎖と 1 対 1 の calc
@@ -349,23 +346,12 @@ theorem Qproj_mul_Xop_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckId
     _ = ((F.gval g T : ℝ) : ℂ) • Q := by rw [F.gval_ofReal g T]
                                                         -- `ǧ` の定義
 
-/-- 人手の範囲外の `M_col = 0`（人手は `M_col ≥ 2`）でだけ使う `Q̌_εX̌ = ǧ(ε)Q̌_ε`。`X̌` と `Q̌_ε` の可換性と
-`Xop_mul_Qproj_of_finset_sum` で閉じる（人手の鎖とは対応しない）。 -/
-theorem Qproj_mul_Xop_of_commute (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
-    F.Qproj T * F.Xop g = ((F.gval g T : ℝ) : ℂ) • F.Qproj T := by
-  have hcomm : Commute (F.Xop g) (F.Qproj T) := by
-    refine Commute.sum_left _ _ _ fun i _ => ?_
-    refine Commute.smul_left ?_ _
-    refine Commute.sub_left (F.commute_nOp_Qproj i T) ?_
-    exact Commute.smul_left (Commute.one_left _) _
-  rw [← hcomm.eq, F.Xop_mul_Qproj_of_finset_sum g T]
-
 /-- **原文 `eigenvalues_of_check_Vprime` Step 1**（右から掛ける形）: `Q̌_ε X̌ = ǧ(ε) Q̌_ε`。
-`M = r + 1` では人手の鎖と 1 対 1 の `Qproj_mul_Xop_step1`、人手の範囲外の `M = 0` では `Qproj_mul_Xop_of_commute` による。 -/
+`M = r + 1` では人手の鎖と 1 対 1 の `Qproj_mul_Xop_step1`、`M = 0` は `CheckFermiSetup` の仮定 `hM : M ≠ 0` が除く。 -/
 theorem Qproj_mul_Xop (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     F.Qproj T * F.Xop g = ((F.gval g T : ℝ) : ℂ) • F.Qproj T := by
   match M, F, g, T with
-  | 0, F, g, T => exact F.Qproj_mul_Xop_of_commute g T
+  | 0, F, _, _ => exact absurd rfl F.hM
   | r + 1, F, g, T => exact Qproj_mul_Xop_step1 F g T
 
 /-- **原文 `eigenvalues_of_check_Vprime` Step 2**: `X̌^k Q̌_ε = ǧ(ε)^k Q̌_ε`。
@@ -382,8 +368,8 @@ theorem Xop_pow_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (k 
                                                         -- `def_matrix_power` の `A^0 := I`
       _ = F.Qproj T := identity_matrix_mul_tensorPow _
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
-      _ = (1 : ℂ) • F.Qproj T := (one_smul ℂ _).symm
-                                                        -- `scalar_multiple_by_one` を右辺から左辺へ（Lean の具体版は無く、mathlib の `one_smul`）
+      _ = (1 : ℂ) • F.Qproj T := (one_smul_tensorPow _).symm
+                                                        -- `scalar_multiple_by_one` を右辺から左辺へ
       _ = (((F.gval g T : ℝ) : ℂ)) ^ 0 • F.Qproj T := by rw [pow_zero]
                                                         -- `ǧ(ε)^0 := 1`
   | succ k ih =>
@@ -419,8 +405,8 @@ theorem Qproj_mul_Xop_pow (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) (k 
                                                         -- `def_matrix_power` の `A^0 := I`
       _ = F.Qproj T := mul_identity_matrix_tensorPow _
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`
-      _ = (1 : ℂ) • F.Qproj T := (one_smul ℂ _).symm
-                                                        -- `scalar_multiple_by_one` を右辺から左辺へ（Lean の具体版は無く、mathlib の `one_smul`）
+      _ = (1 : ℂ) • F.Qproj T := (one_smul_tensorPow _).symm
+                                                        -- `scalar_multiple_by_one` を右辺から左辺へ
       _ = (((F.gval g T : ℝ) : ℂ)) ^ 0 • F.Qproj T := by rw [pow_zero]
                                                         -- `ǧ(ε)^0 := 1`
   | succ k ih =>
@@ -561,7 +547,7 @@ Frobenius ノルムのまま使う（どちらも人手の行ではない。収�
 - 2 行目: `matrix_multiplication_continuity`（`n → 2^{M_col}`。Lean は `TensorPow M` の具体版 `mul_right_tendsto_tensorPow`）。
 - 3 行目: 部分和の鎖 `partialExpSum_mul_Qproj` を各 `K` へ。
 - 4 行目: Lean の `G` は初めから `((ǧ(ε) : ℝ) : ℂ)`（`inclusion_rr_to_cc` の `ǧ(ε)_ℂ`）なので、この行は `rfl` である。
-- 5 行目: `(1/k!) z = z (1/k!) = z/k!`（mathlib の `mul_comm`・`mul_one_div`）を各項へ。
+- 5 行目: `(1/k!) z = z (1/k!) = z/k!`（`complex_numbers_form_a_field` の積の可換律と、商の定義 `mul_one_div`）を各項へ。
 - 6 行目: `scalar_exp_is_limit_of_partial_sums`（`complex_exp_partial_sum_tendsto`。`ClaimScalarExpIsLimitOfPartialSums.lean`）の極限を仮定に置いた
   `scalar_sequence_times_matrix_converges`（Lean は `TensorPow M` の具体版 `smul_tendsto_tensorPow`）と、`matrix_norm_triangle_inequality` (4)。
 - 7 行目: `complex_exp_of_real_argument`（`x → ǧ(ε)`）。 -/
@@ -593,7 +579,7 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
     rw [F.partialExpSum_mul_Qproj g T K]
     congr 1
-    exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
+    exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
   have hunique : F.Vprime g * Q = Complex.exp G • Q :=
     matrix_limit_unique (fun K => F.partialExpSum g K * Q) _ _
       (tendsto_iff_norm_sub_tendsto_zero.1 hEQ)
@@ -611,7 +597,7 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
                                                         -- 鎖の係数 `ǧ(ε) ∈ ℝ` は `inclusion_rr_to_cc` の `ǧ(ε)_ℂ` として掛けている
     _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
           congr 1; funext K; congr 1
-          exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
+          exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
                                                         -- `(1/k!) z = z (1/k!) =: z/k!` を各項へ
     _ = Complex.exp G • Q := by
           calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))
@@ -666,7 +652,7 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
     rw [F.Qproj_mul_partialExpSum g T K]
     congr 1
-    exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
+    exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
   have hunique : Q * F.Vprime g = Complex.exp G • Q :=
     matrix_limit_unique (fun K => Q * F.partialExpSum g K) _ _
       (tendsto_iff_norm_sub_tendsto_zero.1 hQE)
@@ -684,7 +670,7 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
                                                         -- 鎖の係数 `ǧ(ε) ∈ ℝ` は `inclusion_rr_to_cc` の `ǧ(ε)_ℂ` として掛けている
     _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
           congr 1; funext K; congr 1
-          exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
+          exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
                                                         -- `(1/k!) z = z (1/k!) =: z/k!` を各項へ
     _ = Complex.exp G • Q := by
           calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))

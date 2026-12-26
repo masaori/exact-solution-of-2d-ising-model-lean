@@ -6,7 +6,7 @@
 
 - ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
   （ブロック `Athetatilde_004_claim_eigenvector`）
-- 範囲: 証明の第 1 成分の鎖（6 行）・第 2 成分の鎖（7 行）を符号 ± の両方で、c ∈ ℂ^× 倍しても固有ベクトルであることの鎖（各成分 4 行）、v ≠ 0 の根拠（b ≠ 0）。
+- 範囲: 証明の第 1 成分の鎖（6 行）・第 2 成分の鎖（9 行）を符号 ± の両方で、c ∈ ℂ^× 倍しても固有ベクトルであることの鎖（各成分 4 行）、v ≠ 0 の根拠（b ≠ 0）。
 
 ## チェック一覧
 

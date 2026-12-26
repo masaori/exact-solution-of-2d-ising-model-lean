@@ -60,6 +60,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 
 namespace Ising2D
 
@@ -76,8 +78,8 @@ theorem tagPoint_half_eq_thetaTilde (M : ℕ) (j : Fin M) :
     tagPoint (1 / 2) M ((j : ℕ) + 1) = thetaTilde M (finIndexToZZ M j) := by
   unfold tagPoint thetaTilde finIndexToZZ
   simp only [inclusionNNtoZZ_eq_natCast]                -- `ι_{ℕ→ℤ}` を Lean の `Nat.cast` へ（添字と分母の 2 か所。Lean だけの段）
-  push_cast
-  ring
+  rw [Int.cast_natCast M, show (((j : ℕ) : ℤ) + 1) = (((j : ℕ) + 1 : ℕ) : ℤ) from rfl, Int.cast_natCast]
+                                                        -- `ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(n))` を `ι_{ℕ→ℝ}(n)` へ（Lean だけの段）
 
 end Reindex
 
@@ -328,7 +330,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
 左から `Q̌_{ε'}` を掛ける鎖（`checkBigLambda_smul_Qproj_mulVec_of_eigen`）の両端の等式から、
 `d := Λ̌_{ε'} − Λ̌_max` について `d(Q̌_{ε'}x) = O` の 4 行、`Q̌_{ε'}x = O` の 5 行を人手の順に示す。
 `d ≠ 0` は人手と同じく (2)（`checkBigLambda_lt_checkBigLambda_univ`）と `ι_{ℝ→ℂ}` の単射性
-（mathlib の `Complex.ofReal_injective`）と加法の群構造（主張から取り出した和の結合律・可換律・零元・逆元と、`def_complex_difference` の `sub_eq_add_neg`）から出す。
+（`inclusion_rr_to_cc_is_injective`）と加法の群構造（主張から取り出した和の結合律・可換律・零元・逆元と、`def_complex_difference` の `sub_eq_add_neg`）から出す。
 Lean の数ベクトルは `Conf M → ℂ` で、零ベクトルは `0`。`scalar_multiple_is_associative`（`n → 1`）は
 この型の具体版 `scalar_multiple_is_associative_confVec` を使う。`difference_of_scalar_multiples_of_one_matrix`・
 `scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は有限行列の具体版を一列行列へ適用する。 -/
@@ -348,7 +350,7 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
   set v : Conf M → ℂ := (F.Qproj T).mulVec x
   set d : ℂ := a - b with hd_def                        -- `d := Λ̌_{ε'} − Λ̌_max`（`def_complex_difference`）
   have hab : a ≠ b := fun hc =>
-    ne_of_lt (checkBigLambda_lt_checkBigLambda_univ F g hgpos hs2 hT) (Complex.ofReal_injective hc)
+    ne_of_lt (checkBigLambda_lt_checkBigLambda_univ F g hgpos hs2 hT) (inclusion_rr_to_cc_is_injective hc)
                                                         -- (2) の `Λ̌_{ε'} < Λ̌_max` と、`(Λ̌, 0)` の第 1 成分が違うこと
   have hd : d ≠ 0 := fun h => hab (                         -- `complex_numbers_form_a_field` の加法の群構造: `d = 0` なら左辺 `= d + 右辺 = 右辺`
     calc a
@@ -371,7 +373,9 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
   calc v
       = (1 : ℂ) • v := (one_smul_confVec_max v).symm
                                                         -- `scalar_multiple_by_one` を右辺から左辺へ
-    _ = (d⁻¹ * d) • v := by rw [inv_mul_cancel₀ hd]     -- `d^{-1}d = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
+    _ = (d⁻¹ * d) • v := by
+        rw [complex_numbers_form_a_field_mul_comm d⁻¹ d, multiplicative_group_of_cc_mul_inv_cancel d hd]
+                                                           -- `d^{-1}d = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
     _ = d⁻¹ • (d • v) := (scalar_multiple_is_associative_confVec _ _ _).symm
                                                         -- `scalar_multiple_is_associative`（`n → 1`。数ベクトルの具体版）を右辺から左辺へ
     _ = d⁻¹ • (0 : Conf M → ℂ) := by rw [hdv]          -- 上の鎖 `d(Q̌_{ε'}x) = O`

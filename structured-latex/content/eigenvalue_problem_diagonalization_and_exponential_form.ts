@@ -1546,7 +1546,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         String.raw`\begin{aligned}
 (-i)\left(-(j_{\mathbb R}\tilde\theta_\mu)\right)_{\mathbb C}
 &= (-i)\left((-1_{\mathbb R})(j_{\mathbb R}\tilde\theta_\mu)\right)_{\mathbb C}
-   &&(\because\ \mathbb R\text{ で }-x=(-1_{\mathbb R})x) \\
+   &&(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to j_{\mathbb R}\tilde\theta_\mu)\text{ を右辺から左辺へ}) \\
 &= (-i)\left((-1_{\mathbb R})_{\mathbb C}\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
    &&(\because\ \blkref{real_inclusion_preserves_product}) \\
 &= (-i)\left((-1_{\mathbb C})\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
@@ -1556,7 +1556,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
 &= \left((-1_{\mathbb C})(-1_{\mathbb C})\right)\left(i\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
    &&(\because\ \mathbb C\text{ の積の結合律と交換律。}\blkref{complex_numbers_form_a_field}) \\
 &= 1_{\mathbb C}\left(i\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
-   &&(\because\ (-1_{\mathbb C})(-1_{\mathbb C})=1_{\mathbb C}\ (\blkref{complex_numbers_form_a_field})) \\
+   &&(\because\ \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= i\,(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}
    &&(\because\ 1_{\mathbb C}\text{ は積の単位元}\ (\blkref{complex_numbers_form_a_field}))
 \end{aligned}`,
@@ -1835,7 +1835,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ の差は加法の逆元の和}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \mathbb R\text{ で }-(-x)=x) \\
+&&(\because\ \blkref{real_double_negation}\ (a \to \mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R})) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\text{ を右辺から左辺へ}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left((\mu+\nu)_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -2068,7 +2068,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         "）であり、その逆元 ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb C}^{-1}\in\mathbb C`),
         " がある（",
-        ref("complex_numbers_form_a_field"),
+        ref("multiplicative_group_of_cc"),
         "）。",
         math(String.raw`j \in \{1,\dots,N\}`),
         " について",
@@ -2233,7 +2233,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Z}_{\mu_{\mathbb Z}}
 &= \left(c\,(M_{\mathrm{col}})_{\mathbb C}\right)Z_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\bigr) \\
 &= 1_{\mathbb C}\,Z_{j_{\mathbb Z}}
-&&\bigl(\because\ c\text{ は }(M_{\mathrm{col}})_{\mathbb C}\text{ の逆元。}\blkref{complex_numbers_form_a_field}\bigr) \\
+&&\bigl(\because\ c\text{ は }(M_{\mathrm{col}})_{\mathbb C}\text{ の逆元。}\blkref{multiplicative_group_of_cc}\bigr) \\
 &= Z_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)
 \end{aligned}`,
@@ -2265,7 +2265,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
 &= \left(c\,(M_{\mathrm{col}})_{\mathbb C}\right)Y_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\bigr) \\
 &= 1_{\mathbb C}\,Y_{j_{\mathbb Z}}
-&&\bigl(\because\ c\text{ は }(M_{\mathrm{col}})_{\mathbb C}\text{ の逆元。}\blkref{complex_numbers_form_a_field}\bigr) \\
+&&\bigl(\because\ c\text{ は }(M_{\mathrm{col}})_{\mathbb C}\text{ の逆元。}\blkref{multiplicative_group_of_cc}\bigr) \\
 &= Y_{j_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)
 \end{aligned}`,
@@ -2820,10 +2820,30 @@ w(\theta) &:= (c_1)_{\mathbb{C}}(\cos\theta)_{\mathbb{C}} - i\,(\sin\theta)_{\ma
 w(\theta)
 &= (c_1,0)(\cos\theta,0) + (-1,0)\bigl((0,1)(\sin\theta,0)\bigr) + (-1,0)\bigl((s_1,0)(c_2,0)\bigr)
    \quad (\because w(\theta)\text{ の定義、}\blkref{inclusion_rr_to_cc}\text{、}\blkref{def_imaginary_unit}\ (i = (0,1))\text{、}\blkref{def_complex_difference}\text{、}\blkref{multiply_by_minus_one}) \\
-&= (c_1\cos\theta, 0) + (-1,0)(0, \sin\theta) + (-1,0)(s_1c_2, 0)
+&= (c_1\cos\theta - 0\cdot 0,\ c_1\cdot 0 + 0\cdot\cos\theta) + (-1,0)(0\cdot\sin\theta - 1\cdot 0,\ 0\cdot 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2 - 0\cdot 0,\ s_1\cdot 0 + 0\cdot c_2)
    \quad (\because \blkref{definition_of_cc}\text{ の積を三か所に}) \\
-&= (c_1\cos\theta, 0) + (0, -\sin\theta) + (-s_1c_2, 0)
+&= (c_1\cos\theta - 0,\ c_1\cdot 0 + 0) + (-1,0)(0 - 1\cdot 0,\ 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2 - 0,\ s_1\cdot 0 + 0)
+   \quad (\because \blkref{real_zero_times_is_zero}) \\
+&= (c_1\cos\theta - 0,\ 0 + 0) + (-1,0)(0 - 0,\ 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2 - 0,\ 0 + 0)
+   \quad (\because \blkref{real_times_zero_is_zero}) \\
+&= (c_1\cos\theta,\ 0 + 0) + (-1,0)(0,\ 0 + 1\cdot\sin\theta) + (-1,0)(s_1c_2,\ 0 + 0)
+   \quad (\because \blkref{real_minus_zero_is_self}) \\
+&= (c_1\cos\theta, 0) + (-1,0)(0,\ 1\cdot\sin\theta) + (-1,0)(s_1c_2, 0)
+   \quad (\because \mathbb{R}\text{ の加法の単位元。}\blkref{set_and_algebra_notation}) \\
+&= (c_1\cos\theta, 0) + (-1,0)(0, \sin\theta) + (-1,0)(s_1c_2, 0)
+   \quad (\because \mathbb{R}\text{ の乗法の単位元。}\blkref{set_and_algebra_notation}) \\
+&= (c_1\cos\theta, 0) + \bigl((-1)\cdot 0 - 0\cdot\sin\theta,\ (-1)\sin\theta + 0\cdot 0\bigr) + \bigl((-1)(s_1c_2) - 0\cdot 0,\ (-1)\cdot 0 + 0\cdot(s_1c_2)\bigr)
    \quad (\because \blkref{definition_of_cc}\text{ の積を二か所に}) \\
+&= (c_1\cos\theta, 0) + \bigl((-1)\cdot 0 - 0,\ (-1)\sin\theta + 0\bigr) + \bigl((-1)(s_1c_2) - 0,\ (-1)\cdot 0 + 0\bigr)
+   \quad (\because \blkref{real_zero_times_is_zero}) \\
+&= (c_1\cos\theta, 0) + \bigl(0 - 0,\ (-1)\sin\theta + 0\bigr) + \bigl((-1)(s_1c_2) - 0,\ 0 + 0\bigr)
+   \quad (\because \blkref{real_times_zero_is_zero}) \\
+&= (c_1\cos\theta, 0) + \bigl(0,\ (-1)\sin\theta + 0\bigr) + \bigl((-1)(s_1c_2),\ 0 + 0\bigr)
+   \quad (\because \blkref{real_minus_zero_is_self}) \\
+&= (c_1\cos\theta, 0) + \bigl(0,\ (-1)\sin\theta\bigr) + \bigl((-1)(s_1c_2),\ 0\bigr)
+   \quad (\because \mathbb{R}\text{ の加法の単位元。}\blkref{set_and_algebra_notation}) \\
+&= (c_1\cos\theta, 0) + (0, -\sin\theta) + (-s_1c_2, 0)
+   \quad (\because \blkref{real_minus_one_times_is_negation}) \\
 &= (c_1\cos\theta - s_1c_2,\ -\sin\theta)
    \quad (\because \blkref{definition_of_cc}\text{ の和})
 \end{aligned}`,
@@ -2848,7 +2868,7 @@ a(\theta)\,b(\theta)
 &= \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \blkref{definition_of_cc}\text{ の積で } (0,1)(0,1) = (-1,0)) \\
 &= 1_{\mathbb{C}}\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
-   \quad (\because \blkref{definition_of_cc}\text{ の積で } (-1,0)(-1,0) = (1,0)) \\
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= 1_{\mathbb{C}}\exp\bigl(i\theta + (-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \blkref{scalar_exp_product}\text{ を }K = \mathbb{C}\text{ で}) \\
 &= 1_{\mathbb{C}}\exp(0_{\mathbb{C}})\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
@@ -3038,7 +3058,19 @@ c_1\cos\theta - s_1c_2
 \end{aligned}`,
       ),
       paragraph([
-        "このとき ",
+        "最後の等式の両辺は、整数 ",
+        math(String.raw`2\mu - 1`),
+        " と ",
+        math(String.raw`kM_{\mathrm{col}}`),
+        " の像である（",
+        ref("inclusion_zz_to_rr_preserves_difference"),
+        "、",
+        ref("inclusion_zz_to_rr_preserves_product"),
+        "、",
+        ref("inclusion_zz_to_rr_of_one"),
+        "）から、この等式は ",
+        math(String.raw`\mathbb{Z}`),
+        " の等式である。このとき ",
         math(String.raw`k`),
         " は奇数である。",
       ]),
@@ -3118,7 +3150,7 @@ s_1c_2
         String.raw`\begin{aligned}
 0
 &< s_1c_2
-   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と正数の積}) \\
+   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2)) \\
 &= -c_1
    \quad (\because \text{直前の鎖}) \\
 &< 0
@@ -3416,7 +3448,7 @@ s_1c_2
 &= \left((-1)\left|\gamma_2(\theta)\right|^2\right)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_product})\\
 &= \left(-\left|\gamma_2(\theta)\right|^2\right)_{\mathbb{C}}
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ (-1)a = -a\ \text{（}\mathbb{R}\ \text{は体 }\blkref{set_and_algebra_notation}\text{）}\text{の}\ a \to \left|\gamma_2(\theta)\right|^2\bigr)
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \left|\gamma_2(\theta)\right|^2)\bigr)
 \end{aligned}`),
       paragraph(["これが主張 (2) である。"]),
       paragraph([
@@ -3432,7 +3464,7 @@ s_1c_2
 &= (x,y)
 &&(\because\ \text{成分の置き方})\\
 &= \bigl(x,-(-y)\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-a) = a\ \text{（}\mathbb{R}\ \text{は体 }\blkref{set_and_algebra_notation}\text{）}\text{の}\ a \to y\ \text{を右辺から左辺へ}\bigr)\\
+&&\bigl(\because\ \blkref{real_double_negation}\ (a \to y)\ \text{を右辺から左辺へ}\bigr)\\
 &= \overline{(x,-y)}
 &&(\because\ \blkref{def_complex_conjugate})\\
 &= \overline{\overline{(x,y)}}
@@ -3730,8 +3762,12 @@ s_1c_2
 \left(A(\theta)v_\pm\right)_2
 &= (-b)(\mp r) + g_1 b
    \quad (\because \blkref{def_gamma1_gamma2_of_theta}\text{ と行列とベクトルの積の定義}) \\
+&= -\bigl(b(\mp r)\bigr) + g_1 b
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to b,\ w \to \mp r)) \\
+&= b\bigl(-(\mp r)\bigr) + g_1 b
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to b,\ w \to \mp r)\text{ を右辺から左辺へ}) \\
 &= b(\pm r) + g_1 b
-   \quad (\because \mathbb{C}\text{ の四則}\ ((-b)(\mp r) = b(\pm r))) \\
+   \quad (\because \text{上の符号では }\blkref{double_negation_in_cc}\ (z \to r)\text{。下の符号では両辺は同じ式}) \\
 &= (\pm r)\,b + g_1 b
    \quad (\because \mathbb{C}\text{ の乗法の可換律}) \\
 &= \left(\pm r + g_1\right)b
@@ -4994,9 +5030,9 @@ u^2 + v^2
 &= -\Bigl(\Bigl(\bigl(-(i\,e_-)\bigr)s_2^*\Bigr)(c_1u + iv - s_1c_2)\Bigr)
 &&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to e_-)\bigr)\\
 &= -\Bigl(\Bigl(-\bigl((i\,e_-)s_2^*\bigr)\Bigr)(c_1u + iv - s_1c_2)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i\,e_-,\ y \to s_2^*\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to i\,e_-,\ w \to s_2^*)\bigr)\\
 &= -\Bigl(-\Bigl(\bigl((i\,e_-)s_2^*\bigr)(c_1u + iv - s_1c_2)\Bigr)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to (i\,e_-)s_2^*,\ y \to c_1u + iv - s_1c_2\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to (i\,e_-)s_2^*,\ w \to c_1u + iv - s_1c_2)\bigr)\\
 &= i\,e_-\,s_2^*\bigl(c_1u + iv - s_1c_2\bigr)
 &&(\because\ \text{上の}\ -(-z) = z)\\
 &= i\,e_-\,s_2^*\bigl((c_1u - s_1c_2) + iv\bigr)
@@ -5263,11 +5299,15 @@ c_2s_2^*
 &&(\because\ \blkref{inclusion_rr_to_cc})
 \end{aligned}`),
       paragraph([
-        "となる。",
-        ref("definition_of_cc"),
-        " の台集合 ",
-        math(String.raw`\mathbb{R}^2`),
-        " の元は成分がすべて等しいときに限り等しいので、第 1 成分を比べて ",
+        "となる。両端は実数 ",
+        math(String.raw`\gamma_1(\theta)^2`),
+        " と ",
+        math(String.raw`1 + r^2`),
+        " の ",
+        ref("inclusion_rr_to_cc"),
+        " の像なので、",
+        ref("inclusion_rr_to_cc_is_injective"),
+        " より ",
         math(String.raw`\gamma_1(\theta)^2 = 1 + r^2 = 1 + \left|\gamma_2(\theta)\right|^2`),
         "（",
         math(String.raw`\mathbb{R}`),
@@ -6361,14 +6401,24 @@ r_\nu
 &&\bigl(\because\ \blkref{def_complex_conjugate}\bigr)\\
 &= \left|(-1_{\mathbb R}, 0_{\mathbb R})\,(x, -y)\right|
 &&\bigl(\because\ -1_{\mathbb C} = (-1_{\mathbb R})_{\mathbb C} = (-1_{\mathbb R}, 0_{\mathbb R})\ (\blkref{inclusion_rr_to_cc})\bigr)\\
+&= \left|\bigl((-1_{\mathbb R})x - 0_{\mathbb R}(-y),\ (-1_{\mathbb R})(-y) + 0_{\mathbb R}x\bigr)\right|
+&&\bigl(\because\ \blkref{definition_of_cc}\text{ の積}\bigr)\\
+&= \left|\bigl(-x - 0_{\mathbb R}(-y),\ -(-y) + 0_{\mathbb R}x\bigr)\right|
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to x,\ a \to -y)\bigr)\\
+&= \left|\bigl(-x - 0_{\mathbb R}(-y),\ y + 0_{\mathbb R}x\bigr)\right|
+&&\bigl(\because\ \blkref{real_double_negation}\ (a \to y)\bigr)\\
+&= \left|\bigl(-x - 0_{\mathbb R},\ y + 0_{\mathbb R}\bigr)\right|
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\bigr)\\
+&= \left|\bigl(-x,\ y + 0_{\mathbb R}\bigr)\right|
+&&\bigl(\because\ \blkref{real_minus_zero_is_self}\bigr)\\
 &= \left|(-x,\ y)\right|
-&&\bigl(\because\ \blkref{definition_of_cc}\text{ の積：}\bigl((-1_{\mathbb R})x - 0_{\mathbb R}(-y),\ (-1_{\mathbb R})(-y) + 0_{\mathbb R}x\bigr) = (-x, y)\bigr)\\
+&&\bigl(\because\ \mathbb{R}\text{ の加法の単位元。}\blkref{set_and_algebra_notation}\bigr)\\
 &= \sqrt{(-x)^2 + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
 &= \sqrt{(-x)(-x) + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -x)\bigr)\\
 &= \sqrt{x\,x + y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \mathbb{R}\ \text{の四則演算}\ (-a)(-b) = ab\ (a \to x,\ b \to x)\bigr)\\
+&&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (a \to x,\ b \to x)\bigr)\\
 &= \sqrt{x^2 + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to x)\bigr)\\
 &= |a_\mu|
@@ -6819,8 +6869,10 @@ b_\mu b_\nu
 &&(\because\ r\text{ と }r_\mu\text{ の定義：}r = r_\mu = |a_\mu|)\\
 &= \bigl(-(r\,r)\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\bigr)\\
+&= \bigl((-1_{\mathbb R})(r\,r)\bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to r\,r)\text{ を右辺から左辺へ}\bigr)\\
 &= (-1_{\mathbb C})\,(r\,r)_{\mathbb C}
-&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\text{ と }\blkref{definition_of_cc}\text{ の積：}(-1_{\mathbb R}, 0_{\mathbb R})(rr, 0_{\mathbb R}) = (-(rr), 0_{\mathbb R})\bigr)\\
+&&\bigl(\because\ \blkref{real_inclusion_preserves_product}\text{。}-1_{\mathbb C} = (-1_{\mathbb R})_{\mathbb C}\ (\blkref{inclusion_rr_to_cc})\bigr)\\
 &= -\bigl((r\,r)_{\mathbb C}\bigr)
 &&\bigl(\because\ \blkref{multiply_by_minus_one}\bigr)\\
 &= -(\rho\rho)
@@ -7219,6 +7271,23 @@ T_{(V^{(+)})}\!\left(\check\psi_\mu\right) = \left(\exp(-\gamma(\tilde\theta_\mu
         " と ",
         ref("def_finite_sum_of_complex_numbers"),
         " による。",
+      ]),
+      paragraph([
+        "以下で ",
+        ref("T_V_plus_check_Z_Y"),
+        " から引く ",
+        math(String.raw`A(\tilde\theta_\mu)`),
+        " の成分は、実数 ",
+        math(String.raw`2K_1,\ 2K_2,\ 2K_2^*`),
+        " での ",
+        math(String.raw`\cosh`),
+        "、",
+        math(String.raw`\sinh`),
+        " の値から作られている。その証明の複素数の cosh、sinh の引数は、",
+        ref("real_inclusion_preserves_product"),
+        " により ",
+        math(String.raw`(2K_1)_{\mathbb{C}} = 2_{\mathbb{C}}(K_1)_{\mathbb{C}},\ (2K_2)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2)_{\mathbb{C}},\ (2K_2^*)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2^*)_{\mathbb{C}}`),
+        " と読む。",
       ]),
       paragraph([
         "準備 1（組と ",
@@ -8513,7 +8582,7 @@ T\!\left(\check\psi_\mu^\dagger\right)
 &= \left((-1)\,\gamma(\tilde\theta_\mu)\right)_{\mathbb{C}}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\bigr)\\
 &= \left(-\gamma(\tilde\theta_\mu)\right)_{\mathbb{C}}
-&&\bigl(\because\ \mathbb{R}\ \text{の}\ (-1)x = -x\bigr)
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \gamma(\tilde\theta_\mu))\bigr)
 \end{aligned}`),
       paragraph(["であるから"]),
       displayMath(String.raw`\begin{aligned}
@@ -9286,7 +9355,7 @@ T_{(V^{(+)})}(I)
 &= \check{V}'\left(\left(\check{V}'\right)^{-1}V^{(+)}\right)
    \quad (\because W := \left(\check{V}'\right)^{-1}V^{(+)}) \\
 &= \left(\check{V}'\left(\check{V}'\right)^{-1}\right)V^{(+)}
-   \quad (\because \text{行列の積の結合律}) \\
+   \quad (\because \blkref{mat_mult_associative}) \\
 &= I\,V^{(+)}
    \quad (\because \text{可逆元の定義}) \\
 &= V^{(+)}
@@ -9336,7 +9405,7 @@ V^{(+)}x\left(V^{(+)}\right)^{-1}
 &= \left(\check{V}'W\right)x\left(W^{-1}\left(\check{V}'\right)^{-1}\right)
    \quad (\because \text{Step 1 と積の逆元の公式}) \\
 &= \check{V}'\left(W x W^{-1}\right)\left(\check{V}'\right)^{-1}
-   \quad (\because \text{行列の積の結合律})
+   \quad (\because \blkref{mat_mult_associative})
 \end{aligned}`,
       ),
       paragraph([

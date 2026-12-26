@@ -52,7 +52,9 @@ for s in (1, -1):
     chain(f"第 2 成分（{sg}）", [
         (Av2, "出発"),
         ((-b) * (-s * r) + g1 * b, "def_gamma1_gamma2_of_theta と行列とベクトルの積"),
-        (b * (s * r) + g1 * b, "ℂ の四則"),
+        (-(b * (-s * r)) + g1 * b, "negation_times_complex_is_negation_of_product_in_cc (z -> b, w -> ∓r)"),
+        (b * (-(-s * r)) + g1 * b, "complex_times_negation_is_negation_of_product_in_cc (z -> b, w -> ∓r) を右辺から左辺へ"),
+        (b * (s * r) + g1 * b, "上の符号は double_negation_in_cc (z -> r)、下の符号は同じ式"),
         ((s * r) * b + g1 * b, "積の可換律"),
         ((s * r + g1) * b, "分配律"),
         ((g1 + s * r) * b, "加法の交換律"),

@@ -1,7 +1,19 @@
 == Step 1（零点の必要条件）一般の θ
-PASS w の成分 第 1 行 → 第 2 行: 三か所の積 (c_1,0)(cos θ,0)・(0,1)(sin θ,0)・(s_1,0)(c_2,0)
-PASS w の成分 第 2 行 → 第 3 行: 二か所の積
-PASS w の成分 第 3 行 → 第 4 行: 和。鎖の両端 w(θ) = (c_1 cos θ - s_1c_2, -sin θ)
+PASS w の成分 第 1 行 → 第 2 行: definition_of_cc の積（三か所）
+PASS w の成分 第 2 行 → 第 3 行: real_zero_times_is_zero
+PASS w の成分 第 3 行 → 第 4 行: real_times_zero_is_zero
+PASS w の成分 第 4 行 → 第 5 行: real_minus_zero_is_self
+PASS w の成分 第 5 行 → 第 6 行: 加法の単位元
+PASS w の成分 第 6 行 → 第 7 行: 乗法の単位元
+PASS w の成分 第 7 行 → 第 8 行: definition_of_cc の積（二か所）
+PASS w の成分 第 8 行 → 第 9 行: real_zero_times_is_zero
+PASS w の成分 第 9 行 → 第 10 行: real_times_zero_is_zero
+PASS w の成分 第 10 行 → 第 11 行: real_minus_zero_is_self
+PASS w の成分 第 11 行 → 第 12 行: 加法の単位元
+PASS w の成分 第 12 行 → 第 13 行: real_minus_one_times_is_negation
+PASS w の成分 三か所の積の値 (c_1,0)(cos θ,0)・(0,1)(sin θ,0)・(s_1,0)(c_2,0)
+PASS w の成分 二か所の積の値
+PASS w の成分 第 13 行 → 第 14 行: 和。鎖の両端 w(θ) = (c_1 cos θ - s_1c_2, -sin θ)
 PASS c_1cos θ - s_1c_2 = 0 ⇒ c_1cos θ = s_1c_2 の鎖 第 1 行: 加法の単位元を右辺から左辺へ
 PASS c_1cos θ - s_1c_2 = 0 ⇒ c_1cos θ = s_1c_2 の鎖 第 2 行: 加法の逆元 (x → s_1c_2) を右辺から左辺へ
 PASS c_1cos θ - s_1c_2 = 0 ⇒ c_1cos θ = s_1c_2 の鎖 第 3 行: 加法の交換律
@@ -36,5 +48,5 @@ PASS 背理の鎖: 1 = a b、a = 0 なら 0·b = 0、1 ≠ 0
 PASS a w = 0 ⇒ w = 0 の鎖: w = 1 w = (b a) w = b (a w)（b a = 1 を法として）
 PASS 同 b 0 = 0 b = 0
 PASS w = 0 ⇒ a w = 0 の鎖: a 0 = 0 a = 0
--- Step 1（零点の必要条件）一般の θ: 37/37 PASS
+-- Step 1（零点の必要条件）一般の θ: 49/49 PASS
 RESULT: PASS

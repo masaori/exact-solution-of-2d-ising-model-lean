@@ -8,6 +8,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTVPlusAction
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 
 namespace Ising2D
 
@@ -73,11 +74,17 @@ theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : �
   have h : ActsBy (TVPlus M P.K2_pos (P.K1 : ℂ))
       (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) :=
     TVPlus_checkZ_checkY_components (M := M) hM P.const μ P.K1 P.K2_pos
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
-    (by simp [IsingParam.const, Complex.ofReal_cosh])          -- `T_V_plus_check_Z_Y`
+    (by change ((Real.cosh (2 * P.K1) : ℝ) : ℂ) = _
+        rw [Complex.ofReal_cosh, ← real_inclusion_mul, Complex.ofReal_ofNat])
+    (by change ((Real.sinh (2 * P.K1) : ℝ) : ℂ) = _
+        rw [Complex.ofReal_sinh, ← real_inclusion_mul, Complex.ofReal_ofNat])
+    (by change ((Real.cosh (2 * Kstar P.K2) : ℝ) : ℂ) = Complex.cosh (2 * (Kstar P.K2 : ℂ))
+        rw [Complex.ofReal_cosh, ← real_inclusion_mul, Complex.ofReal_ofNat])
+    (by change ((Real.sinh (2 * Kstar P.K2) : ℝ) : ℂ) = Complex.sinh (2 * (Kstar P.K2 : ℂ))
+        rw [Complex.ofReal_sinh, ← real_inclusion_mul, Complex.ofReal_ofNat])
+    (by change ((Real.cosh (2 * P.K2) : ℝ) : ℂ) = _
+        rw [Complex.ofReal_cosh, ← real_inclusion_mul, Complex.ofReal_ofNat])
+                                                               -- `T_V_plus_check_Z_Y`
   rwa [TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)] at h               -- `T_V_plus_is_conjugation`
 
 
@@ -136,8 +143,8 @@ theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
                                         -- `multiply_by_minus_one`（`-1_ℂ = (-1)_ℂ` は `inclusion_rr_to_cc`）
       _ = (((-1) * gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := real_inclusion_mul _ _
                                         -- `real_inclusion_preserves_product`
-      _ = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := by rw [neg_one_mul]
-                                        -- `ℝ` の `(-1)x = -x`
+      _ = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := by rw [real_minus_one_times_is_negation]
+                                        -- `real_minus_one_times_is_negation`
   constructor
   · calc TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
         = Complex.exp (gammaTildeC P M (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) := hDag

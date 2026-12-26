@@ -135,7 +135,7 @@ theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
     calc (AMat K (thetaTilde M μ) *ᵥ ![-r, b]) 0
         = g₁ * (-r) + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_thetaTilde_eq K M μ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
       _ = g₁ * (-r) + a * (-star a) := by rw [hb]  -- `relation_of_gamma_2_theta_tilde` (1)
       _ = -(g₁ * r) + a * (-star a) := by rw [mul_neg_eq_neg_mul_complex]
       _ = -(g₁ * r) + -(a * star a) := by rw [mul_neg_eq_neg_mul_complex]
@@ -146,18 +146,27 @@ theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
             rw [square_of_real_number_is_product]
       _ = -(g₁ * r) + -(r * r) := by rw [← real_inclusion_mul]
       _ = -(g₁ * r) - r * r := by rw [← sub_eq_add_neg]
-      _ = (g₁ + r) * (-r) := by ring                                          -- 分配律
-      _ = ((g₁ + r) • ![-r, b]) 0 := by simp                                   -- `(v_+)_1 = -r`
+      _ = (g₁ + r) * (-r) := by                                               -- 分配律
+          rw [complex_numbers_form_a_field_add_mul, mul_neg_eq_neg_mul_complex,
+            mul_neg_eq_neg_mul_complex, sub_eq_add_neg]
+      _ = ((g₁ + r) • ![-r, b]) 0 := rfl                                       -- `(v_+)_1 = -r`
   · -- 第 2 成分（`b = -ā` を使わない）
     calc (AMat K (thetaTilde M μ) *ᵥ ![-r, b]) 1
         = (-b) * (-r) + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
-      _ = b * r + g₁ * b := by rw [neg_mul_neg]                   -- ℂ の四則 `(-b)(-r) = b r`
-      _ = r * b + g₁ * b := by rw [mul_comm b r]                  -- ℂ の乗法の可換律
-      _ = (r + g₁) * b := by rw [add_mul]                          -- 分配律で `b` を括り出す
-      _ = (g₁ + r) * b := by rw [add_comm r g₁]                    -- ℂ の加法の交換律
-      _ = ((g₁ + r) • ![-r, b]) 1 := by simp                       -- `λ_+ = g_1 + r`、`(v_+)_2 = b`
+          rw [AMat_thetaTilde_eq K M μ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
+      _ = -(b * (-r)) + g₁ * b := by rw [neg_mul_eq_neg_mul_complex]
+                                                                  -- `negation_times_complex_is_negation_of_product_in_cc`
+      _ = b * (-(-r)) + g₁ * b := by rw [mul_neg_eq_neg_mul_complex b (-r)]
+                                                                  -- `complex_times_negation_is_negation_of_product_in_cc` を右辺から左辺へ
+      _ = b * r + g₁ * b := by rw [complex_double_negation]       -- `double_negation_in_cc`
+      _ = r * b + g₁ * b := by rw [complex_numbers_form_a_field_mul_comm b r]
+                                                                  -- ℂ の乗法の可換律
+      _ = (r + g₁) * b := (complex_numbers_form_a_field_add_mul r g₁ b).symm
+                                                                  -- 分配律で `b` を括り出す
+      _ = (g₁ + r) * b := by rw [complex_numbers_form_a_field_add_comm r g₁]
+                                                                  -- ℂ の加法の交換律
+      _ = ((g₁ + r) • ![-r, b]) 1 := rfl                          -- `λ_+ = g_1 + r`、`(v_+)_2 = b`
 
 /-- **人手証明 Step 2**: `v_{-,μ} = (+r, b)` は固有値 `λ_{-,μ} = g_1 - r` の固有ベクトル。 -/
 theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
@@ -176,7 +185,7 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
     calc (AMat K (thetaTilde M μ) *ᵥ ![r, b]) 0
         = g₁ * r + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_thetaTilde_eq K M μ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
       _ = g₁ * r + a * (-star a) := by rw [hb]                      -- `b = -ā`
       _ = g₁ * r + -(a * star a) := by rw [mul_neg_eq_neg_mul_complex]
       _ = g₁ * r + -(star a * a) := by rw [complex_numbers_form_a_field_mul_comm a (star a)]
@@ -186,18 +195,26 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
             rw [square_of_real_number_is_product]
       _ = g₁ * r + -(r * r) := by rw [← real_inclusion_mul]
       _ = g₁ * r - r * r := by rw [← sub_eq_add_neg]
-      _ = (g₁ - r) * r := by ring                                             -- 分配律
-      _ = ((g₁ - r) • ![r, b]) 0 := by simp                                    -- `(v_-)_1 = +r`
+      _ = (g₁ - r) * r := by                                                  -- 分配律
+          rw [sub_eq_add_neg g₁ r, complex_numbers_form_a_field_add_mul,
+            neg_mul_eq_neg_mul_complex, ← sub_eq_add_neg]
+      _ = ((g₁ - r) • ![r, b]) 0 := rfl                                        -- `(v_-)_1 = +r`
   · -- 第 2 成分（`b = -ā` を使わない）
     calc (AMat K (thetaTilde M μ) *ᵥ ![r, b]) 1
         = (-b) * r + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
-      _ = b * (-r) + g₁ * b := by rw [neg_mul_comm]               -- ℂ の四則 `(-b) r = b (-r)`
-      _ = (-r) * b + g₁ * b := by rw [mul_comm b (-r)]            -- ℂ の乗法の可換律
-      _ = (-r + g₁) * b := by rw [add_mul]                         -- 分配律で `b` を括り出す
-      _ = (g₁ - r) * b := by rw [add_comm, ← sub_eq_add_neg]       -- ℂ の加法の交換律（`g_1 + (-r) = g_1 - r`）
-      _ = ((g₁ - r) • ![r, b]) 1 := by simp                        -- `λ_- = g_1 - r`、`(v_-)_2 = b`
+          rw [AMat_thetaTilde_eq K M μ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
+      _ = -(b * r) + g₁ * b := by rw [neg_mul_eq_neg_mul_complex]
+                                                                  -- `negation_times_complex_is_negation_of_product_in_cc`
+      _ = b * (-r) + g₁ * b := by rw [mul_neg_eq_neg_mul_complex b r]
+                                                                  -- `complex_times_negation_is_negation_of_product_in_cc` を右辺から左辺へ
+      _ = (-r) * b + g₁ * b := by rw [complex_numbers_form_a_field_mul_comm b (-r)]
+                                                                  -- ℂ の乗法の可換律
+      _ = (-r + g₁) * b := (complex_numbers_form_a_field_add_mul (-r) g₁ b).symm
+                                                                  -- 分配律で `b` を括り出す
+      _ = (g₁ - r) * b := by rw [complex_numbers_form_a_field_add_comm (-r) g₁, ← sub_eq_add_neg]
+                                                                  -- ℂ の加法の交換律（`g_1 + (-r) = g_1 - r`）
+      _ = ((g₁ - r) • ![r, b]) 1 := rfl                           -- `λ_- = g_1 - r`、`(v_-)_2 = b`
 
 /-- **人手証明 Step 2**: `b ≠ 0` より `v_{+,μ} = (-r, b) ≠ 0`。 -/
 theorem eigenvector_pos_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :

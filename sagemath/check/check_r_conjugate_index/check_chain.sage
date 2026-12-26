@@ -7,6 +7,16 @@ z = (x, y)
 assert cc_conj(z) == (x, -y)
 assert cc_neg(cc_conj(z), P) == cc_mul(iota(-1, P), (x, -y))
 assert cc_mul((-P(1), P(0)), (x, -y)) == (-x, y)
+components = [
+    ((-1) * x - 0 * (-y), (-1) * (-y) + 0 * x),
+    (-x - 0 * (-y), -(-y) + 0 * x),
+    (-x - 0 * (-y), y + 0 * x),
+    (-x - 0, y + 0),
+    (-x, y + 0),
+    (-x, y),
+]
+for j in range(len(components) - 1):
+    assert components[j] == components[j + 1], j
 assert (-x)^2 + y^2 == (-x) * (-x) + y^2
 assert (-x) * (-x) + y^2 == x * x + y^2
 assert x * x + y^2 == x^2 + y^2
@@ -21,7 +31,12 @@ radicands = [
     norm_sq(cc_mul(iota(-1, P), cc_conj(z))),
     norm_sq(cc_mul(iota(-1, P), (x, -y))),
     norm_sq(cc_mul((-P(1), P(0)), (x, -y))),
-    norm_sq((-x, y)),
+    norm_sq(((-1) * x - 0 * (-y), (-1) * (-y) + 0 * x)),  # definition_of_cc の積
+    norm_sq((-x - 0 * (-y), -(-y) + 0 * x)),               # real_minus_one_times_is_negation
+    norm_sq((-x - 0 * (-y), y + 0 * x)),                   # real_double_negation
+    norm_sq((-x - 0, y + 0)),                              # real_zero_times_is_zero
+    norm_sq((-x, y + 0)),                                  # real_minus_zero_is_self
+    norm_sq((-x, y)),                                      # 加法の単位元
     (-x)^2 + y^2,
     (-x) * (-x) + y^2,
     x * x + y^2,
@@ -31,7 +46,7 @@ radicands = [
 ]
 for j in range(len(radicands) - 1):
     assert radicands[j] == radicands[j + 1], j
-print("PASS r の鎖の十三段の平方根の中身（QQ[x,y]）")
+print("PASS r の鎖の十八段の平方根の中身（QQ[x,y]）")
 
 
 def coupling_coefficients(Y, Z):

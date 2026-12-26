@@ -22,6 +22,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -85,7 +86,7 @@ theorem commute_of_TConj_eq (u v : (TensorPow M)ˣ)
       = (((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
           * (((v⁻¹ * u : (TensorPow M)ˣ)⁻¹ : (TensorPow M)ˣ) : TensorPow M))
         * ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) := by
-        rw [mul_assoc, Units.inv_mul, mul_one]
+        rw [mat_mult_associative_tensorPow, Units.inv_mul, mul_one]
     _ = x * ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) := by rw [hWx]
 
 /-- **原文 `V_plus_eq_c_check_Vprime`**（`V^{(+)}` に依存しない一般形）:
@@ -108,7 +109,7 @@ theorem exists_smul_of_TConj_eq (u v : (TensorPow M)ˣ)
     rw [hc, hc0, zero_smul_tensorPow]
   refine ⟨c, hc0, ?_⟩
   have huv : (u : TensorPow M) = (v : TensorPow M) * (W : TensorPow M) := by
-    rw [hWdef, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
+    rw [hWdef, Units.val_mul, ← mat_mult_associative_tensorPow, Units.mul_inv, one_mul]
   calc (u : TensorPow M)
       = (v : TensorPow M) * (W : TensorPow M) := huv
     _ = (v : TensorPow M) * (c • (1 : TensorPow M)) := by rw [hc]
