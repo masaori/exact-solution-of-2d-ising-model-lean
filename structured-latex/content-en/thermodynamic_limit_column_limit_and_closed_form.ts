@@ -2212,7 +2212,7 @@ b_+ := \iota^{2}(a_+) \in \mathbb{C}^2`,
         String.raw`\begin{aligned}
 \sigma^x b_+
 &= \begin{pmatrix}(b_+)_2 \\ (b_+)_1\end{pmatrix}
-   \quad (\because \blkref{mat_mult}\ \text{: the product of a matrix and a column vector, and the entries of}\ \sigma^x\ \text{, with }\blkref{complex_zero_times_is_zero}\text{ and }\blkref{complex_zero_plus_is_original}) \\
+   \quad (\because \blkref{mat_mult}\ \text{: the product of a matrix and a column vector, and the entries of}\ \sigma^x\ \text{, with }\blkref{complex_zero_times_is_zero}\text{, }\blkref{complex_zero_plus_is_original}\text{, and the additive and multiplicative identities }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}(b_+)_1 \\ (b_+)_2\end{pmatrix}
    \quad (\because (b_+)_1 = (b_+)_2) \\
 &= b_+

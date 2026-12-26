@@ -4283,7 +4283,7 @@ F_{n+1}
       displayMath(String.raw`\begin{aligned}
 i\,i
 &= -1_{\mathbb{C}}
-&&\bigl(\because\ \blkref{i_times_i_is_minus_one_in_cc}\bigr)
+&&\bigl(\because\ \blkref{i_times_i_is_minus_one_in_cc}\text{; }(-1)_{\mathbb{C}} = (-1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ is, by }\blkref{inclusion_rr_to_cc}\text{ and }\blkref{real_negation_of_zero_is_zero}\text{, the additive inverse of }1_{\mathbb{C}}\text{}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (-1_{\mathbb{C}})(-1_{\mathbb{C}})
@@ -6314,7 +6314,7 @@ c_2s_2^*
 &&(\because\ \blkref{real_inclusion_preserves_product}\ \text{applied at 2 places})\\
 &\quad= c_1^2(c_2^*)^2 - 2_{\mathbb{C}}c_1c_2^*s_1s_2^*u + s_1^2(s_2^*)^2u^2 + (-1_{\mathbb{C}})\bigl(c_1^2(s_2^*)^2u^2\bigr) + 1_{\mathbb{C}}\bigl(2_{\mathbb{C}}c_1s_1c_2(s_2^*)^2u\bigr) \\
 &\qquad\quad + (-1_{\mathbb{C}})\bigl(s_1^2c_2^2(s_2^*)^2\bigr) + (-1_{\mathbb{C}})(s_2^*)^2 + 1_{\mathbb{C}}\bigl((s_2^*)^2u^2\bigr)
-&&(\because\ \blkref{real_negation_times_negation_is_product}\ \text{and}\ 1\cdot 1 = 1\ \text{, applied at 2 places})\\
+&&(\because\ \blkref{real_negation_times_negation_is_product}\ \text{and}\ 1\cdot 1 = 1\ \text{(applied at 2 places)})\\
 &\quad= c_1^2(c_2^*)^2 - 2_{\mathbb{C}}c_1c_2^*s_1s_2^*u + s_1^2(s_2^*)^2u^2 + (-1_{\mathbb{C}})\bigl(c_1^2(s_2^*)^2u^2\bigr) + 2_{\mathbb{C}}c_1s_1c_2(s_2^*)^2u \\
 &\qquad\quad + (-1_{\mathbb{C}})\bigl(s_1^2c_2^2(s_2^*)^2\bigr) + (-1_{\mathbb{C}})(s_2^*)^2 + (s_2^*)^2u^2
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, applied at 2 places})\\

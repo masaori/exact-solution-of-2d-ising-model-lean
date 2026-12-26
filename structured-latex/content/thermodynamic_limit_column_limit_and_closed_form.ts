@@ -2179,7 +2179,7 @@ b_+ := \iota^{2}(a_+) \in \mathbb{C}^2`,
         String.raw`\begin{aligned}
 \sigma^x b_+
 &= \begin{pmatrix}(b_+)_2 \\ (b_+)_1\end{pmatrix}
-   \quad (\because \blkref{mat_mult}\ \text{の行列と数ベクトルの積と}\ \sigma^x\ \text{の成分。}\blkref{complex_zero_times_is_zero}\text{、}\blkref{complex_zero_plus_is_original}) \\
+   \quad (\because \blkref{mat_mult}\ \text{の行列と数ベクトルの積と}\ \sigma^x\ \text{の成分。}\blkref{complex_zero_times_is_zero}\text{、}\blkref{complex_zero_plus_is_original}\text{、和と積の単位元 }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}(b_+)_1 \\ (b_+)_2\end{pmatrix}
    \quad (\because (b_+)_1 = (b_+)_2) \\
 &= b_+

@@ -123,7 +123,7 @@ theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
 
 /-- **人手証明 `critical_condition_c1_eq_s1_c2`**:
 `K_1, K_2 > 0` について `c_1 = s_1 c_2 ⟺ s_1 s_2 = 1`（`c_i = cosh 2K_i`、`s_i = sinh 2K_i`）。
-人手の (4)（正の実数の二乗の一意性）の具体版は `positive_real_square_injective` である。 -/
+人手の `positive_real_square_injective`（正の実数の二乗の一意性）の具体版は、同名の `positive_real_square_injective` である。 -/
 theorem critical_condition_c1_eq_s1_c2 {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) :
     Real.cosh (2 * K1) = Real.sinh (2 * K1) * Real.cosh (2 * K2) ↔
       Real.sinh (2 * K1) * Real.sinh (2 * K2) = 1 := by
@@ -157,7 +157,7 @@ theorem critical_condition_c1_eq_s1_c2 {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K
         _ = Real.cosh (2 * K1) ^ 2 - Real.sinh (2 * K1) ^ 2 := by rw [e1]; ring
         _ = (1 + Real.sinh (2 * K1) ^ 2) - Real.sinh (2 * K1) ^ 2 := by rw [hc1sq]
         _ = 1 ^ 2 := by ring
-    -- `s_1s_2 > 0 ∧ 1 > 0 ∧ (s_1s_2)^2 = 1^2 ⟹ s_1s_2 = 1`（正の実数の二乗の一意性、(4)）
+    -- `s_1s_2 > 0 ∧ 1 > 0 ∧ (s_1s_2)^2 = 1^2 ⟹ s_1s_2 = 1`（`positive_real_square_injective`）
     exact (positive_real_square_injective (real_product_of_positives_is_positive _ _ hs1 hs2) real_zero_less_than_one).mp hsq
   · -- Step 2: `(⟸)`
     intro h
@@ -173,7 +173,7 @@ theorem critical_condition_c1_eq_s1_c2 {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K
         _ = Real.sinh (2 * K1) ^ 2 + 1 ^ 2 := by rw [h]
         _ = Real.sinh (2 * K1) ^ 2 + 1 := by rw [power_of_real_one_is_one 2]
         _ = Real.cosh (2 * K1) ^ 2 := by rw [hc1sq]; ring
-    -- `s_1c_2 > 0 ∧ c_1 > 0 ∧ (s_1c_2)^2 = c_1^2 ⟹ s_1c_2 = c_1`（正の実数の二乗の一意性、(4)）
+    -- `s_1c_2 > 0 ∧ c_1 > 0 ∧ (s_1c_2)^2 = c_1^2 ⟹ s_1c_2 = c_1`（`positive_real_square_injective`）
     exact ((positive_real_square_injective (real_product_of_positives_is_positive _ _ hs1 hc2) hc1).mp hsq).symm
 
 /-- **人手証明 `critical_point_iff_kappa_zero`**:

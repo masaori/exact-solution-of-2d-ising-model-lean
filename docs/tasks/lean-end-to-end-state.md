@@ -1596,12 +1596,16 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-26: (+) セクターと最大固有値・分配関数・数学的道具立ての章と `Ising2D/Representation.lean` の具体版を、本文で証明した主張の具体版で書き直し、「迂回しない」の台帳を 1,307 行から 250 行へ減らした。本文が引かずに使っていた段には日英の本文に引用を足した。V^{(+)} の固有値の主張の係数 K₁・K₂* は、共役の条件つきの複素数でなく、本文と同じ実数で受ける。分離・繋がり・一般論・一対一の台帳は0行のまま。
 
-2026-12-26: 「迂回しない」の検査が見ていない同じ内容の補題が二種類ある。(1) 本文 `finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing` に当たる `Fintype.sum_equiv`・`Equiv.sum_comp`・`Function.Bijective.sum_comp`（実数）。一覧には `Fintype.sum_bijective` だけがある。有限集合の元に番号を付ける段は、和の帰納の式から示した `finset_sum_real_eq_finite_sum_over_numbering` を使うように直したが、`ClaimOpenChainSpinSums` の全単射による付け替えは `Function.Bijective.sum_comp` のまま残る。(2) 行列への `mul_neg`・`neg_mul`・`mul_add`・`add_mul`・`smul_mul_assoc`・`mul_smul_comm`。一覧には名前に `Matrix.` の付くものだけがある。`ClaimCommutatorHCheckZY`・`ClaimExpConjugation` に残り、`mul_neg_matrix_tensorPow`・`neg_mul_matrix_tensorPow`・`mul_add_matrix_tensorPow` で書ける。
+2026-12-26: (−) セクターと全固有値、熱力学極限と臨界点の章の具体版を、本文で証明した主張の具体版で書き直し、「迂回しない」の台帳を 250 行から 0 行にした。重みの個数の主張の右辺は、本文どおり実数の冪の像で書いた。本文が引かずに使っていた段には日英の本文に引用を足した。五つの台帳は全て 0 行である。
+
+2026-12-26: 台帳は空だが、「迂回しない」はまだ達していない。検査が見るのは一覧 `lean/scripts/no-mathlib-bypass/proved-claim-mathlib-lemmas.tsv` に載った補題だけで、同じ内容なのに載っていない補題の使用が残る。ゴールの状態は一覧の有無によらず同じ内容の補題を禁じるので、下の表の行で一覧に足し、出る箇所を同じ組で直す（台帳の行は増やさない）。
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
-| 迂回しない | 固有値問題の章の (−) セクターと全固有値の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 175。`MinusSectorDiagonalization` 102、`FullSpectrumOfTransferMatrix` 46、`MinusSectorSelectionRule` 27。多いファイルは `ClaimCommutatorOfHMinusAndHatZY` 42、`TraceFormula` 25。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
-| 迂回しない | 熱力学極限と臨界点の章の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 75。`CriticalPoint` 46、`ThermodynamicLimit` 29。多いファイルは `TheoremSecondDerivativeLogDivergence` 23。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
+| 迂回しない | 実数の有限和の付け替えを、一覧に無い同じ内容の補題（`Fintype.sum_equiv`・`Equiv.sum_comp`・`Function.Bijective.sum_comp`・`Finset.sum_equiv`・`Finset.sum_bij`）で済ませている箇所を直し、補題を一覧に足す | 未着手 | なし | 本文の主張は `finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing`。元に番号を付ける段は `finset_sum_real_eq_finite_sum_over_numbering` で書ける |
+| 迂回しない | 行列の符号・分配・スカラー倍を、一覧に無い同じ内容の補題（行列への `mul_neg`・`neg_mul`・`mul_add`・`add_mul`・`smul_mul_assoc`・`mul_smul_comm`・`Matrix.zero_mulVec`）で済ませている箇所を直し、補題を一覧に足す | 未着手 | なし | `mul_neg_matrix_tensorPow`・`neg_mul_matrix_tensorPow`・`mul_add_matrix_tensorPow`・`add_mul_matrix_tensorPow`・`smul_mul_matrix_tensorPow`・`mul_smul_matrix_tensorPow`・`zero_matrix_mulVec` で書ける |
+| 迂回しない | 実数の順序の小さな段を、一覧に無い同じ内容の補題（`two_pos`・`zero_lt_one`・`one_pos`・`one_div_pos`・`inv_pos_of_pos`・`pow_left_inj₀`）か `norm_num` で済ませている箇所を直し、補題を一覧に足す | 未着手 | なし | `real_zero_less_than_two`・`real_zero_less_than_one`・`real_inverse_of_positive_is_positive`・`positive_real_square_injective` で書ける。`(by norm_num : (0:ℝ) < 2)` は一覧に足しても検査に出ないので、文字列でも探す |
+| 迂回しない | 本文に証明がある主張ごとに、名前の違う同じ内容の mathlib の補題がほかに無いかを、具体版が実際に使う mathlib の補題の一覧から査定し、見つけた補題を一覧に足して出る箇所を直す | 未着手 | 上の三行 | 一覧は主張ごとに思いついた補題を載せたもので、具体版が使う補題の側からは洗っていない |
 
 
 2026-12-20: 実数の包含の有限積の存在主張と、既に与えた実数列の有限積を包含へ移す等式は異なる。後者の mathlib の補題を前者と同内容の候補から外し、査定理由を記録した。具体版の迂回検査は引き続き未完である。

@@ -4224,7 +4224,7 @@ F_{n+1}
       displayMath(String.raw`\begin{aligned}
 i\,i
 &= -1_{\mathbb{C}}
-&&\bigl(\because\ \blkref{i_times_i_is_minus_one_in_cc}\bigr)
+&&\bigl(\because\ \blkref{i_times_i_is_minus_one_in_cc}\text{。}(-1)_{\mathbb{C}} = (-1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ は、}\blkref{inclusion_rr_to_cc}\text{ と }\blkref{real_negation_of_zero_is_zero}\text{ により }1_{\mathbb{C}}\text{ の加法の逆元である}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (-1_{\mathbb{C}})(-1_{\mathbb{C}})
