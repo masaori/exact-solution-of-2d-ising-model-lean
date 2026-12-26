@@ -6086,9 +6086,9 @@ u^2 + v^2
 &= -\Bigl(\Bigl(\bigl(-(i\,e_-)\bigr)s_2^*\Bigr)(c_1u + iv - s_1c_2)\Bigr)
 &&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to e_-)\bigr)\\
 &= -\Bigl(\Bigl(-\bigl((i\,e_-)s_2^*\bigr)\Bigr)(c_1u + iv - s_1c_2)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i\,e_-,\ y \to s_2^*\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to i\,e_-,\ w \to s_2^*)\bigr)\\
 &= -\Bigl(-\Bigl(\bigl((i\,e_-)s_2^*\bigr)(c_1u + iv - s_1c_2)\Bigr)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to (i\,e_-)s_2^*,\ y \to c_1u + iv - s_1c_2\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to (i\,e_-)s_2^*,\ w \to c_1u + iv - s_1c_2)\bigr)\\
 &= i\,e_-\,s_2^*\bigl(c_1u + iv - s_1c_2\bigr)
 &&(\because\ \text{上の}\ -(-z) = z)\\
 &= i\,e_-\,s_2^*\bigl((c_1u - s_1c_2) + iv\bigr)
@@ -8025,9 +8025,9 @@ w(\theta)
 &= (c_1,0)(\cos\theta,0) + (-1,0)\bigl((0,1)(\sin\theta,0)\bigr) + (-1,0)\bigl((s_1,0)(c_2,0)\bigr)
    \quad (\because w(\theta)\text{ の定義、}\blkref{inclusion_rr_to_cc}\text{、}\blkref{def_imaginary_unit}\ (i = (0,1))\text{、}\blkref{def_complex_difference}\text{、}\blkref{multiply_by_minus_one}) \\
 &= (c_1\cos\theta, 0) + (-1,0)(0, \sin\theta) + (-1,0)(s_1c_2, 0)
-   \quad (\because \blkref{definition_of_cc}\text{ の積を三か所に}) \\
+   \quad (\because \blkref{definition_of_cc}\text{ の積を三か所に}\text{。成分は }\blkref{real_times_zero_is_zero}\text{、}\blkref{real_zero_times_is_zero}\text{、}\blkref{real_minus_zero_is_self}) \\
 &= (c_1\cos\theta, 0) + (0, -\sin\theta) + (-s_1c_2, 0)
-   \quad (\because \blkref{definition_of_cc}\text{ の積を二か所に}) \\
+   \quad (\because \blkref{definition_of_cc}\text{ の積を二か所に}\text{。成分は }\blkref{real_times_zero_is_zero}\text{、}\blkref{real_zero_times_is_zero}\text{、}\blkref{real_minus_zero_is_self}) \\
 &= (c_1\cos\theta - s_1c_2,\ -\sin\theta)
    \quad (\because \blkref{definition_of_cc}\text{ の和})
 \end{aligned}`,
@@ -8052,7 +8052,7 @@ a(\theta)\,b(\theta)
 &= \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \blkref{definition_of_cc}\text{ の積で } (0,1)(0,1) = (-1,0)) \\
 &= 1_{\mathbb{C}}\bigl(\exp(i\theta)\exp(-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
-   \quad (\because \blkref{definition_of_cc}\text{ の積で } (-1,0)(-1,0) = (1,0)) \\
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= 1_{\mathbb{C}}\exp\bigl(i\theta + (-i\theta)\bigr)\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
    \quad (\because \blkref{scalar_exp_product}\text{ を }K = \mathbb{C}\text{ で}) \\
 &= 1_{\mathbb{C}}\exp(0_{\mathbb{C}})\bigl((s_2^*)_{\mathbb{C}}((s_2^*)^{-1})_{\mathbb{C}}\bigr)
@@ -8314,7 +8314,7 @@ s_1c_2
         String.raw`\begin{aligned}
 0
 &< s_1c_2
-   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と }\mathbb R\text{ の順序体公理。}\blkref{set_and_algebra_notation}) \\
+   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2)) \\
 &= -c_1
    \quad (\because \text{直前の鎖}) \\
 &< 0

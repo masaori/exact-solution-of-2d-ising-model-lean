@@ -8,6 +8,11 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
@@ -84,14 +89,12 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
     calc
       Complex.I * Complex.I = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := by rw [complex_I_eq_mk]
       _ = (⟨(0 : ℝ) * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) := complex_mk_mul_mk 0 1 0 1
-      _ = -1 := by apply Complex.ext <;> norm_num
+      _ = (⟨-1, 0⟩ : ℂ) := by apply Complex.ext <;> norm_num
+      _ = ((-1 : ℝ) : ℂ) := (complex_ofReal_eq_mk (-1)).symm
+      _ = -1 := by rw [Complex.ofReal_neg, Complex.ofReal_one]
   have hMinusOne : (-1 : ℂ) * (-1) = 1 := by
-    calc
-      (-1 : ℂ) * (-1) = (⟨-1, 0⟩ : ℂ) * (⟨-1, 0⟩ : ℂ) := by
-        apply congrArg₂ (· * ·) <;> apply Complex.ext <;> norm_num
-      _ = (⟨(-1 : ℝ) * (-1) - 0 * 0, (-1 : ℝ) * 0 + 0 * (-1)⟩ : ℂ) :=
-        complex_mk_mul_mk (-1) 0 (-1) 0
-      _ = 1 := by apply Complex.ext <;> norm_num
+    have h := complex_minus_one_mul_minus_one
+    rwa [Complex.ofReal_neg, Complex.ofReal_one] at h
   calc (Complex.I * e₁ * (P.const.s2star : ℂ)) * ((-Complex.I) * e₂ * ((P.const.s2star⁻¹ : ℝ) : ℂ))
       = (Complex.I * (-Complex.I)) * (e₁ * e₂) * r := by
         simpa only [r] using regroup Complex.I e₁ (P.const.s2star : ℂ)
@@ -150,25 +153,31 @@ theorem gamma2_integer_step1_zero (θ : ℝ) (h : gamma2 P.const θ = 0) :
       w = Complex.mk P.const.c1 0 * Complex.mk (Real.cos θ) 0
             + Complex.mk (-1) 0 * (Complex.mk 0 1 * Complex.mk (Real.sin θ) 0)
             + Complex.mk (-1) 0 * (Complex.mk P.const.s1 0 * Complex.mk P.const.c2 0) := by
-          apply Complex.ext <;> simp [hw, Complex.mul_re, Complex.mul_im,
-            Complex.cos_ofReal_re, Complex.sin_ofReal_re]; ring
+          simp only [hw, complex_sub_eq_add_neg, complex_neg_eq_ofReal_neg_one_mul,
+            complex_ofReal_eq_mk]
+          rfl
       _ = Complex.mk (P.const.c1 * Real.cos θ) 0
             + Complex.mk (-1) 0 * Complex.mk 0 (Real.sin θ)
             + Complex.mk (-1) 0 * Complex.mk (P.const.s1 * P.const.c2) 0 := by
-          apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+          rw [complex_mk_mul_mk, complex_mk_mul_mk, complex_mk_mul_mk]
+          simp only [real_zero_times_is_zero, real_times_zero_is_zero, real_minus_zero_is_self,
+            zero_add, add_zero, one_mul, complex_mk_mul_mk]
       _ = Complex.mk (P.const.c1 * Real.cos θ) 0
             + Complex.mk 0 (-Real.sin θ)
-            + Complex.mk (-P.const.s1 * P.const.c2) 0 := by
-          apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+            + Complex.mk (-(P.const.s1 * P.const.c2)) 0 := by
+          rw [complex_mk_mul_mk, complex_mk_mul_mk]
+          simp only [real_zero_times_is_zero, real_times_zero_is_zero, real_minus_zero_is_self,
+            add_zero, real_minus_one_times_is_negation]
       _ = Complex.mk (P.const.c1 * Real.cos θ - P.const.s1 * P.const.c2) (-Real.sin θ) := by
-          apply Complex.ext <;> simp; ring
+          rw [complex_mk_add_mk, complex_mk_add_mk]
+          simp only [zero_add, add_zero, sub_eq_add_neg]
   -- 成分の鎖と `w(θ) = 0` から各成分が零である
   have hre : P.const.c1 * Real.cos θ - P.const.s1 * P.const.c2 = 0 := by
-    have := congrArg Complex.re hw0
-    simpa [hw_components] using this
+    have := congrArg Complex.re (hw_components.symm.trans hw0)
+    exact this
   have him : -Real.sin θ = 0 := by
-    have := congrArg Complex.im hw0
-    simpa [hw_components] using this
+    have := congrArg Complex.im (hw_components.symm.trans hw0)
+    exact this
   -- 5 段目: 第 1 式を `c_1cos θ = s_1c_2` へ（`gamma2_integer_step1_first_equation_iff` の前者から後者への向き）
   refine ⟨(gamma2_integer_step1_first_equation_iff P θ).1 hre, ?_⟩
   -- 6 段目: 第 2 式を `sin θ = 0` へ（本文の 3 行）
@@ -270,7 +279,7 @@ theorem gamma2_thetaInteger_ne_zero
   have hlt : (0 : ℝ) < 0 := by
     calc
       (0 : ℝ) < P.const.s1 * P.const.c2 :=
-          mul_pos P.s1_pos hc2_pos  -- `set_and_algebra_notation` の ℝ の順序体公理
+          real_product_of_positives_is_positive _ _ P.s1_pos hc2_pos  -- `real_product_of_positives_is_positive`
       _ = -P.const.c1 := hchain
       _ < 0 := neg_neg_of_pos hc1_pos
   exact lt_irrefl 0 hlt

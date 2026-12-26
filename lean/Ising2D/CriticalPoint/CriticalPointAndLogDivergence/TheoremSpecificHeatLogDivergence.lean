@@ -44,6 +44,8 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpP
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfPositiveIsNegative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
 
 namespace Ising2D
@@ -79,11 +81,13 @@ theorem hasDerivAt_logTerm {K : ℝ} (hK : 0 < K) :
     (sinh_derivative (2 * K)).comp K h2
   have hmul : HasDerivAt (fun x : ℝ => 2 * Real.sinh (2 * x))
       (2 * (Real.cosh (2 * K) * 2)) K := hsin.const_mul (2 : ℝ)
-  have hlog := hmul.log (by positivity)
+  have hlog := hmul.log
+    (ne_of_gt (real_product_of_positives_is_positive _ _ (by norm_num) hs))
   have hres := hlog.const_mul (1 / 2 : ℝ)
   have hv : (1 / 2 : ℝ) * (2 * (Real.cosh (2 * K) * 2) / (2 * Real.sinh (2 * K)))
       = Real.cosh (2 * K) / Real.sinh (2 * K) := by
-    field_simp
+    -- `(1/2)·(2(c·2)/(2s)) = c/s`（ℝ の四則）
+    ring
   rwa [hv] at hres
 
 /-- **人手証明 Step 2**: `(cosh 2K/sinh 2K)' = -2/sinh²2K`。 -/
@@ -103,8 +107,14 @@ theorem hasDerivAt_logTermDeriv {K : ℝ} (hK : 0 < K) :
       = -(2 / Real.sinh (2 * K) ^ 2) := by
     have hid : Real.cosh (2 * K) ^ 2 - Real.sinh (2 * K) ^ 2 = 1 :=
       cosh_sinh_basic_properties_2 (2 * K)
-    field_simp
-    nlinarith [hid]
+    calc (Real.sinh (2 * K) * 2 * Real.sinh (2 * K)
+          - Real.cosh (2 * K) * (Real.cosh (2 * K) * 2)) / Real.sinh (2 * K) ^ 2
+        = -(2 * (Real.cosh (2 * K) ^ 2 - Real.sinh (2 * K) ^ 2) / Real.sinh (2 * K) ^ 2) := by
+          -- `ℝ` の分配律
+          ring
+      _ = -(2 / Real.sinh (2 * K) ^ 2) := by
+          -- `cosh_sinh_basic_properties` (2)
+          rw [hid, mul_one]
   rwa [hv] at hdiv
 
 /-- **人手証明 Step 3**: `f` は 1 回微分可能で `f' = fFirst`。 -/
@@ -165,7 +175,7 @@ theorem abs_logTerm_second_le {K : ℝ} (hK : K ∈ Dnbhd) :
     one_div_le_one_div_of_le (by norm_num) hsq
   have hneg : -(2 / Real.sinh (2 * K) ^ 2) < 0 :=
     real_negation_of_positive_is_negative _ (div_pos (by norm_num) (pow_pos hs _))
-  rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg, neg_neg]
+  rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg, real_double_negation]
   calc 2 / Real.sinh (2 * K) ^ 2
       = 2 * (1 / Real.sinh (2 * K) ^ 2) := by ring
     _ ≤ 2 * (1 / ((0.7353:ℝ) ^ 2)) :=
@@ -197,7 +207,8 @@ theorem abs_Gsecond_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     rw [hlog1] at hlogpos
     exact hlogpos.le
   have hterm : 0 ≤ (1 / (2 * Real.pi)) * Real.log (1 / |κ|) :=
-    mul_nonneg (by positivity) hL0
+    mul_nonneg (one_div_pos.2
+      (real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive)).le hL0
   calc |Gsecond κ|
       = |(Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|))
           + (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| := by ring
@@ -247,10 +258,13 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
       _ = 1/2 - 2 * (q - 1/2) ^ 2 := by ring
       _ ≤ 1/2 := by nlinarith [sq_nonneg (q - 1/2)]
   have hkL : |kappaK K| * L ≤ 1/2 := hxlog _ hkpos (by linarith)
+  have h2pipos : 0 < 2 * Real.pi :=
+    real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive
+  have hc2pi : 0 < 1 / (2 * Real.pi) := one_div_pos.2 h2pipos
   have hinv2pi : 1 / (2 * Real.pi) ≤ 0.1592 := by
     have hpil : (3.141592:ℝ) ≤ Real.pi := imported_real_pi_bounds.1
       -- `real_cos_sin_and_pi_used_without_proof` の円周率の数値
-    rw [div_le_iff₀ (by positivity)]
+    rw [div_le_iff₀ h2pipos]
     nlinarith [hpil]
   have hGa := abs_Gsecond_le hκ hhalf
   rw [← hLdef] at hGa
@@ -259,17 +273,19 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
       = |kappaDeriv K ^ 2 - 16| * |Gsecond (kappaK K)| := real_abs_of_product _ _
     -- (∵ kappa_of_K_basic (5) と second_derivative_log_divergence)
     _ ≤ (24.7 * |kappaK K|) * ((1 / (2 * Real.pi)) * L + 6/5) :=
-        mul_le_mul hq hGa (real_abs_of_nonneg_and_of_neg _).2.2 (by positivity)
+        mul_le_mul hq hGa (real_abs_of_nonneg_and_of_neg _).2.2
+          (mul_nonneg (by norm_num) (real_abs_of_nonneg_and_of_neg _).2.2)
     -- (∵ ℝ の分配律)
     _ = 24.7 * ((1 / (2 * Real.pi)) * (|kappaK K| * L) + 6/5 * |kappaK K|) := by ring
     -- (∵ |κ| ≤ 0.472 と |κ| log(1/|κ|) ≤ 1/2)
-    _ ≤ 24.7 * ((1 / (2 * Real.pi)) * (1/2 : ℝ) + 6/5 * 0.472) := by
-        gcongr
+    _ ≤ 24.7 * ((1 / (2 * Real.pi)) * (1/2 : ℝ) + 6/5 * 0.472) :=
+        mul_le_mul_of_nonneg_left (add_le_add (mul_le_mul_of_nonneg_left hkL hc2pi.le)
+          (mul_le_mul_of_nonneg_left hka (by norm_num))) (by norm_num)
     _ = 24.7 * (1 / (4 * Real.pi) + 0.5664) := by
-        field_simp [ne_of_gt pi_is_positive] <;> ring
+        ring
     _ ≤ 24.7 * (0.0796 + 0.5664) := by
         have hhalfInv : 1 / (4 * Real.pi) = (1 / (2 * Real.pi)) / 2 := by
-          field_simp [ne_of_gt pi_is_positive] <;> ring
+          ring
         have hnum : 1 / (4 * Real.pi) ≤ 0.0796 := by
           rw [hhalfInv]
           linarith [hinv2pi]
@@ -295,7 +311,7 @@ theorem abs_fSecond_sub_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
   have hka : |kappaK K| ≤ 0.472 := (abs_kappaK_bounds hK).2.2
   have hhalf : |kappaK K| ≤ 1/2 := by linarith
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
-  have hpiq : (8:ℝ) / Real.pi = 16 * (1 / (2 * Real.pi)) := by field_simp; ring
+  have hpiq : (8:ℝ) / Real.pi = 16 * (1 / (2 * Real.pi)) := by ring
   set a1 : ℝ := -(2 / Real.sinh (2 * K) ^ 2) with ha1
   set a2 : ℝ := Gfirst (kappaK K) * kappaSecond K with ha2
   set a3 : ℝ := (kappaDeriv K ^ 2 - 16) * Gsecond (kappaK K) with ha3
@@ -434,7 +450,7 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
         have := real_abs_triangle_inequality (deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|))
           ((8 / Real.pi) * Real.log (1 / |kappaK K|)
             - (8 / Real.pi) * Real.log (1 / |K - Kc|))
-        simpa using this
+        rwa [sub_add_sub_cancel] at this
     _ ≤ 43.46 + (8 / Real.pi) * 1.896 := by rw [hmid]; nlinarith [h43, hlog, hcoefnn]
     _ ≤ 43.46 + 4.83 := by nlinarith [hcoef]
     _ = 48.29 := by norm_num

@@ -141,7 +141,7 @@ private theorem aGeneralPmat_mul (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)
       aGeneralPmat P.const M θ * aGeneralDmat P.const θ := by
   have hc : aGeneralC P.const M θ ≠ 0 := by
     unfold aGeneralC
-    exact div_ne_zero one_ne_zero (aGeneralD_ne_zero P hM θ hγ)
+    exact div_ne_zero complex_numbers_form_a_field_chain_one_ne_zero (aGeneralD_ne_zero P hM θ hγ)
   have heig := eigenvector_of_A_general_theta P θ hγ hc
   calc AMat P.const θ * aGeneralPmat P.const M θ
       = AMat P.const θ * Matrix.of (fun j k => aGeneralCols P.const M θ k j) := rfl

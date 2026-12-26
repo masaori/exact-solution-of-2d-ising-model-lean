@@ -66,7 +66,7 @@ private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ :
     calc (AMat P.const (θ) *ᵥ ![-r, b]) 0
         = g₁ * (-r) + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_eq P.const θ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
       _ = -(g₁ * r) + a * (-star a) := by rw [hb, mul_neg_eq_neg_mul_complex g₁ r]
       _ = -(g₁ * r) - r * r := by rw [mul_neg_eq_neg_mul_complex a (star a), haa, ← sub_eq_add_neg]
       _ = (g₁ + r) * (-r) := by
@@ -75,12 +75,12 @@ private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ :
           _ = g₁ * (-r) + -(r * r) := by rw [mul_neg_eq_neg_mul_complex g₁ r]
           _ = g₁ * (-r) + r * (-r) := by rw [mul_neg_eq_neg_mul_complex r r]
           _ = (g₁ + r) * (-r) := (complex_numbers_form_a_field_add_mul g₁ r (-r)).symm
-      _ = ((g₁ + r) • ![-r, b]) 0 := by simp                                   -- `(v_+)_1 = -r`
+      _ = ((g₁ + r) • ![-r, b]) 0 := rfl                                   -- `(v_+)_1 = -r`
   · -- 第 2 成分（`b = -ā` を使わない）
     calc (AMat P.const (θ) *ᵥ ![-r, b]) 1
         = (-b) * (-r) + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_eq P.const θ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
       _ = b * r + g₁ * b := by
         congr 1
         calc (-b) * (-r) = -(b * (-r)) := neg_mul_eq_neg_mul_complex b (-r)
@@ -89,7 +89,7 @@ private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ :
       _ = r * b + g₁ * b := by rw [complex_numbers_form_a_field_mul_comm b r]                  -- ℂ の乗法の可換律
       _ = (r + g₁) * b := by rw [complex_numbers_form_a_field_add_mul]                          -- 分配律で `b` を括り出す
       _ = (g₁ + r) * b := by rw [complex_numbers_form_a_field_add_comm r g₁]                    -- ℂ の加法の交換律
-      _ = ((g₁ + r) • ![-r, b]) 1 := by simp                       -- `λ_+ = g_1 + r`、`(v_+)_2 = b`
+      _ = ((g₁ + r) • ![-r, b]) 1 := rfl                       -- `λ_+ = g_1 + r`、`(v_+)_2 = b`
 
 
 private theorem AMat_mulVec_eigen_neg_minus_general_theta (P : IsingParam) (θ : ℝ) :
@@ -114,7 +114,7 @@ private theorem AMat_mulVec_eigen_neg_minus_general_theta (P : IsingParam) (θ :
     calc (AMat P.const (θ) *ᵥ ![r, b]) 0
         = g₁ * r + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_eq P.const θ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
       _ = g₁ * r + a * (-star a) := by rw [hb]                      -- `b = -ā`
       _ = g₁ * r - r * r := by rw [mul_neg_eq_neg_mul_complex a (star a), haa, ← sub_eq_add_neg]
       _ = (g₁ - r) * r := by
@@ -123,12 +123,12 @@ private theorem AMat_mulVec_eigen_neg_minus_general_theta (P : IsingParam) (θ :
           _ = g₁ * r + (-r) * r := by rw [neg_mul_eq_neg_mul_complex]
           _ = (g₁ + -r) * r := (complex_numbers_form_a_field_add_mul g₁ (-r) r).symm
           _ = (g₁ - r) * r := by rw [sub_eq_add_neg]
-      _ = ((g₁ - r) • ![r, b]) 0 := by simp                                    -- `(v_-)_1 = +r`
+      _ = ((g₁ - r) • ![r, b]) 0 := rfl                                    -- `(v_-)_1 = +r`
   · -- 第 2 成分（`b = -ā` を使わない）
     calc (AMat P.const (θ) *ᵥ ![r, b]) 1
         = (-b) * r + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_eq P.const θ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
       _ = b * (-r) + g₁ * b := by
         congr 1
         calc (-b) * r = -(b * r) := neg_mul_eq_neg_mul_complex b r
@@ -136,7 +136,7 @@ private theorem AMat_mulVec_eigen_neg_minus_general_theta (P : IsingParam) (θ :
       _ = (-r) * b + g₁ * b := by rw [complex_numbers_form_a_field_mul_comm b (-r)]            -- ℂ の乗法の可換律
       _ = (-r + g₁) * b := by rw [complex_numbers_form_a_field_add_mul]                         -- 分配律で `b` を括り出す
       _ = (g₁ - r) * b := by rw [complex_numbers_form_a_field_add_comm (-r) g₁, ← sub_eq_add_neg]       -- ℂ の加法の交換律（`g_1 + (-r) = g_1 - r`）
-      _ = ((g₁ - r) • ![r, b]) 1 := by simp                        -- `λ_- = g_1 - r`、`(v_-)_2 = b`
+      _ = ((g₁ - r) • ![r, b]) 1 := rfl                        -- `λ_- = g_1 - r`、`(v_-)_2 = b`
 
 
 private theorem AMat_mulVec_smul_eigen_pos_minus_general_theta (P : IsingParam) (θ : ℝ) (c : ℂ) :

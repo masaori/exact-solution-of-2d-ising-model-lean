@@ -155,7 +155,8 @@ private theorem I_mul_I_route_minus_integer : Complex.I * Complex.I = (-1 : ℂ)
     _ = (⟨(0 : ℝ) * 0 - 1 * 1, (0 : ℝ) * 1 + 1 * 0⟩ : ℂ) :=
           complex_mk_mul_mk 0 1 0 1
     _ = (⟨-1, 0⟩ : ℂ) := by apply Complex.ext <;> norm_num
-    _ = (-1 : ℂ) := by apply Complex.ext <;> norm_num
+    _ = (⟨-(1 : ℝ), -(0 : ℝ)⟩ : ℂ) := by rw [real_negation_of_zero_is_zero]
+    _ = (-1 : ℂ) := rfl
 
 /-- 本文の準備 `(‡)`。 -/
 private theorem I_even_times_neg_one_route_minus_integer (l : ℕ) :

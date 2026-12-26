@@ -40,10 +40,10 @@ theorem gammaFn_zero_eq_abs_zeroModeEnergy (P : IsingParam) :
   let t : ℝ := |e|
   have ht : 0 ≤ t := abs_nonneg e
   have hcosh : Real.cosh t = Real.cosh e := by
-    rcases le_total 0 e with he | he
-    · rw [show t = e from abs_of_nonneg he]
+    rcases le_or_gt 0 e with he | he
+    · rw [show t = e from (real_abs_of_nonneg_and_of_neg _).1 he]
     · calc
-        Real.cosh t = Real.cosh (-e) := by rw [show t = -e from abs_of_nonpos he]
+        Real.cosh t = Real.cosh (-e) := by rw [show t = -e from (real_abs_of_nonneg_and_of_neg _).2.1 he]
         _ = Real.cosh e := cosh_is_even e
   have hγ : Real.cosh t = gamma1R P.const 0 :=
     hcosh.trans (gamma1R_zero_eq_cosh_zeroModeEnergy P).symm

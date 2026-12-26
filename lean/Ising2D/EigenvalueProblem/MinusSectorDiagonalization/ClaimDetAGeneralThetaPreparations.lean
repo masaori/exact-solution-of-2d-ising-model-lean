@@ -292,8 +292,8 @@ theorem gamma2_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
 
 /-- **人手証明 `det_A_general_theta` の第二の準備の `γ_2(-θ)` の鎖**（人手の 9 行）:
 `γ_2(-θ) = i e_- s_2^*(a_0 + iv)`。`A(θ)_{2,1}` の積は `def_A_theta` の読みのとおり左から括る
-（Lean の `-Complex.I * e * s * P` は `(((-I) * e) * s) * P`）。人手の `(-x)y = -(xy)`（ℂ は体）は具体版が Lean に無く、
-`AMat_two_one_eq_neg_gamma2_neg` と同じく mathlib の `neg_mul` で 1 回ずつ受ける。 -/
+（Lean の `-Complex.I * e * s * P` は `(((-I) * e) * s) * P`）。人手の `(-x)y = -(xy)`（`negation_times_complex_is_negation_of_product_in_cc`）は
+具体版 `neg_mul_eq_neg_mul_complex` で 1 回ずつ受ける。 -/
 theorem gamma2_neg_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
     (ha : a₀ = (K.c1 : ℂ) * (Real.cos θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) :
     gamma2 K (-θ)
@@ -312,12 +312,12 @@ theorem gamma2_neg_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
                           -- 4 行目: `negative_i_times_complex_is_negation_of_i_times`（`z → e_-`）
     _ = -((-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ)))
           * ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ))) := by
-        rw [neg_mul (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (K.s2star : ℂ)]
-                          -- 5 行目: ℂ で `(-x)y = -(xy)`（`x → ie_-`, `y → s_2^*`）
+        rw [neg_mul_eq_neg_mul_complex (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (K.s2star : ℂ)]
+                          -- 5 行目: `negation_times_complex_is_negation_of_product_in_cc`（`x → ie_-`, `y → s_2^*`）
     _ = -(-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ)
           * ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)))) := by
-        rw [neg_mul (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ))]
-                          -- 6 行目: ℂ で `(-x)y = -(xy)`（`x → (ie_-)s_2^*`, `y → c_1u + iv - s_1c_2`）
+        rw [neg_mul_eq_neg_mul_complex (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ))]
+                          -- 6 行目: `negation_times_complex_is_negation_of_product_in_cc`（`x → (ie_-)s_2^*`, `y → c_1u + iv - s_1c_2`）
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ)
           * ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) :=
         complex_neg_neg_chain _

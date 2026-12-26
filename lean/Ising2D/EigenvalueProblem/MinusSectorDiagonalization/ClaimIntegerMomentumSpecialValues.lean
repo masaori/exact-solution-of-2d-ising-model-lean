@@ -85,7 +85,8 @@ theorem integerMomentum_zero_mode_positive_phase (M : ℕ) (hM : 2 ≤ M) (j : �
       _ = (1 : ℂ) * (Complex.I * (((2 * Real.pi * (j : ℝ) : ℝ) : ℂ))) := by
             let a : ℂ := ((-1 : ℝ) : ℂ)
             have ha : a = -(1 : ℂ) := by
-              apply Complex.ext <;> norm_num [a]
+              change ((-1 : ℝ) : ℂ) = -(1 : ℂ)
+              rw [Complex.ofReal_neg, Complex.ofReal_one]
             have ha_add : a + 1 = 0 := by
               rw [ha, complex_numbers_form_a_field_add_comm]
               exact complex_numbers_form_a_field_add_neg 1

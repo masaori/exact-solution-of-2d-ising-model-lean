@@ -362,7 +362,7 @@ c_1^2
         String.raw`\begin{aligned}
 s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
 &\Longrightarrow s_1s_2=1
-&& (\because\ \text{uniqueness of positive real numbers with a given square, }\blkref{cosh_sinh_basic_properties}\text{ (4)})
+&& (\because\ \text{uniqueness of positive real numbers with a given square, }\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{; }s_1s_2 > 0\text{ by }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to s_2))
 \end{aligned}`,
       ),
       paragraph([
@@ -396,7 +396,7 @@ s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
         String.raw`\begin{aligned}
 s_1c_2>0\ \land\ c_1>0\ \land\ (s_1c_2)^2=c_1^2
 &\Longrightarrow s_1c_2=c_1
-&& (\because\ \text{uniqueness of positive real numbers with a given square, }\blkref{cosh_sinh_basic_properties}\text{ (4)})
+&& (\because\ \text{uniqueness of positive real numbers with a given square, }\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{; }s_1c_2 > 0\text{ by }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2))
 \end{aligned}`,
       ),
       paragraph([
@@ -1343,7 +1343,7 @@ K_2^*
 &= -\frac{1}{2\sinh K\cosh K}
 &&\bigl(\because\ \mathbb R\text{: arithmetic operations}\bigr) \\
 &= -\frac{1}{\sinh 2K}
-&&\bigl(\because\ \blkref{sinh_double_angle_formula}\text{ with }x = 2K\text{}\bigr)
+&&\bigl(\because\ \blkref{sinh_double_angle_formula}\text{ with }x = 2K\text{; }\tfrac{2K}{2} = K\text{ by }\blkref{real_two_is_nonzero}\text{}\bigr)
 \end{aligned}`,
       ),
       displayMath(String.raw`\begin{aligned}
@@ -1604,7 +1604,7 @@ K_2^*
         String.raw`\begin{aligned}
 h'(t)
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\,(\sinh\cdot\sinh)'(t)}{\sinh^4 t}
-&&(\because\ \text{the rule for derivatives for quotients}) \\
+&&(\because\ \text{the rule for derivatives for quotients; }(\sinh t)(\sinh t) > 0\text{ by }\blkref{real_product_of_positives_is_positive}\ (a \to \sinh t,\ b \to \sinh t)) \\
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\bigl(\sinh'(t)\sinh t+\sinh t\,\sinh'(t)\bigr)}{\sinh^4 t}
 &&(\because\ \text{the rule for derivatives for products}) \\
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\bigl(\sinh t\,\sinh'(t)+\sinh t\,\sinh'(t)\bigr)}{\sinh^4 t}
@@ -1666,7 +1666,7 @@ h(b) - h(a)
 &=\left|-\frac{4\cosh 2K}{\sinh^2 2K}\right|
 &&(\because\ \text{(3)}) \\
 &=\frac{4\cosh 2K}{\sinh^2 2K}
-&&(\because\ \cosh 2K > 0\text{ (}\blkref{cosh_sinh_basic_properties}\text{ (1)), }\sinh^2 2K > 0) \\
+&&(\because\ \cosh 2K > 0\text{ (}\blkref{cosh_sinh_basic_properties}\text{ (1)), }\blkref{real_product_of_positives_is_positive}\ (a \to 4,\ b \to \cosh 2K)\text{, and }\sinh^2 2K > 0) \\
 &=4h(2K)
 &&(\because\ h\text{: definition}) \\
 &\leq4h\left(2K_c-\tfrac15\right)
@@ -1743,9 +1743,9 @@ h(b) - h(a)
 &= |\kappa(K) - \kappa(K_c)|
 &&(\because\ \text{the above expression for }\kappa(b) - \kappa(a)\text{}) \\
 &= |\kappa(K)|
-&&(\because\ \text{(2): }\kappa(K_c) = 0) \\
+&&(\because\ \text{(2): }\kappa(K_c) = 0\text{, and }\blkref{real_minus_zero_is_self}\ (a \to \kappa(K))) \\
 &= \kappa(b) - \kappa(a)
-&&(\because\ \text{(2): }\kappa(K_c) = 0\text{, and the above expression for }\kappa(b) - \kappa(a)\text{}) \\
+&&(\because\ \text{(2): }\kappa(K_c) = 0\text{, }\blkref{real_minus_zero_is_self}\ (a \to \kappa(K))\text{, and the above expression for }\kappa(b) - \kappa(a)\text{}) \\
 &= \int_a^b \kappa'(t)\,dt
 &&(\because\ \text{(R4) applied to }F = \kappa\text{}) \\
 &\leq \int_a^b 4.72\,dt
@@ -2067,7 +2067,7 @@ t < 1
         String.raw`\begin{aligned}
 \kappa \neq 0
 &\Longrightarrow \frac{\kappa}{2} \neq 0
-   &&(\because\ \mathbb R\text{: arithmetic operations}) \\
+   &&(\because\ \blkref{real_two_is_nonzero}\text{; }\mathbb R\text{: arithmetic operations}) \\
 &\Longrightarrow \sinh\frac{\kappa}{2} \neq \sinh 0
    &&(\because\ \blkref{sinh_is_injective}\text{: contrapositive}) \\
 &\Longrightarrow \sinh\frac{\kappa}{2} \neq 0
@@ -2095,7 +2095,7 @@ S > 0
 &\Longrightarrow r > 0
    &&(\because\ r \geq 0) \\
 &\Longrightarrow 2rt > 0
-   &&(\because\ t \geq 1 > 0\ (\text{the paragraph on the membership of the symbols})) \\
+   &&(\because\ t \geq 1 > 0\ (\text{the paragraph on the membership of the symbols})\text{; }\blkref{real_product_of_positives_is_positive}\text{ with }(a \to 2,\ b \to r)\text{ and with }(a \to 2r,\ b \to t)\text{}) \\
 &\Longrightarrow \sinh\gamma > 0
    &&(\because\ \text{the proof of (1) of this claim: }\sinh\gamma = 2rt)
 \end{aligned}`,
@@ -2563,9 +2563,7 @@ S
         ", since the product of positive numbers is positive in ",
         math(String.raw`\mathbb{R}`),
         " (",
-        math(String.raw`\mathbb{R}`),
-        " is an ordered field, ",
-        ref("set_and_algebra_notation"),
+        ref("real_product_of_positives_is_positive"),
         "), we get ",
         math(String.raw`0 < 2\pi`),
         ". From this and the fact that the reciprocal of a positive number is positive in ",
@@ -3838,7 +3836,9 @@ G''(\kappa)
         ref("pi_is_positive"),
         " and the fact that in ",
         math(String.raw`\mathbb{R}`),
-        " products of positive numbers and reciprocals of positive numbers are positive (",
+        " products of positive numbers are positive (",
+        ref("real_product_of_positives_is_positive"),
+        ") and so are reciprocals of positive numbers (",
         math(String.raw`\mathbb{R}`),
         " is an ordered field, ",
         ref("set_and_algebra_notation"),

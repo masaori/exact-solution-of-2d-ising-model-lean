@@ -3,6 +3,7 @@
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimCoefficientConversionInteger
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExtractTaylor
+import Ising2D.EigenvalueProblem.ReductionToATheta.SeriesSumUnderReindexToFin
 
 namespace Ising2D
 
@@ -16,11 +17,6 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNo
 private noncomputable def finReindexIntegerTaylor (M : ℕ) :
     TensorPow M ≃ Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ :=
   Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
-
-private theorem finReindexIntegerTaylor_sum {M : ℕ} {ι : Type*} (s : Finset ι) (f : ι → TensorPow M) :
-    finReindexIntegerTaylor M (∑ i ∈ s, f i) = ∑ i ∈ s, finReindexIntegerTaylor M (f i) := by
-  ext p q
-  simp [finReindexIntegerTaylor, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.sum_apply]
 
 private theorem finReindexIntegerTaylor_smul {M : ℕ} (c : ℂ) (A : TensorPow M) :
     finReindexIntegerTaylor M (c • A) = c • finReindexIntegerTaylor M A := by
@@ -42,17 +38,8 @@ private theorem finReindexIntegerTaylor_symm_add {M : ℕ}
 
 private theorem finReindexIntegerTaylor_tsum {M : ℕ} {T : ℕ → TensorPow M} {S : TensorPow M}
     (h : HasSum (fun n => ((n ! : ℂ))⁻¹ • T n) S) :
-    finReindexIntegerTaylor M S = evenOddSeriesSum (fun n => finReindexIntegerTaylor M (T n)) := by
-  have hΦ : Continuous (finReindexIntegerTaylor M) := continuous_id.matrix_reindex _ _
-  have h' : Tendsto (fun N => evenOddPartialSum (fun n => finReindexIntegerTaylor M (T n)) N) atTop
-      (𝓝 (finReindexIntegerTaylor M S)) := by
-    refine ((tendsto_add_atTop_iff_nat 1).2
-      ((hΦ.tendsto _).comp h.tendsto_sum_nat)).congr fun N => ?_
-    rw [Function.comp_apply, finReindexIntegerTaylor_sum, evenOddPartialSum,
-      ← Fin.sum_univ_eq_sum_range (fun n => finReindexIntegerTaylor M (((n.factorial : ℂ))⁻¹ • T n))]
-    refine Finset.sum_congr rfl fun n _ => ?_
-    rw [finReindexIntegerTaylor_smul, one_div, Complex.ofReal_inv, Complex.ofReal_natCast]
-  exact (limUnder_matrix_eq_of_tendsto _ _ h').symm
+    finReindexIntegerTaylor M S = evenOddSeriesSum (fun n => finReindexIntegerTaylor M (T n)) :=
+  toFinPow_eq_evenOddSeriesSum_of_hasSum h
 
 /-! ## 各項（`cosh_sinh_coefficient_conversion` を `exponential_series_of_even_odd_power_terms` の仮定の形へ） -/
 

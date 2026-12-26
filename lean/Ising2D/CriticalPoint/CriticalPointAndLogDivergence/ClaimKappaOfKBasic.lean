@@ -30,6 +30,9 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 
 namespace Ising2D
 
@@ -156,13 +159,21 @@ theorem hasDerivAt_Kstar {K : ℝ} (hK : 0 < K) :
     calc -(1 / 2 : ℝ) * (1 / Real.cosh K ^ 2 / Real.tanh K)
         = -(1 / 2 : ℝ) * (Real.cosh K / Real.sinh K) * (1 / Real.cosh K ^ 2) := by
           -- `1/tanh = cosh/sinh`
-          rw [Real.tanh_eq_sinh_div_cosh]; field_simp
+          rw [Real.tanh_eq_sinh_div_cosh, div_div_eq_mul_div]; ring
       _ = -(1 / (2 * Real.sinh K * Real.cosh K)) := by
-          -- `ℝ` の四則
-          field_simp
+          -- `ℝ` の四則（`cosh K · (1/cosh² K) = 1/cosh K`）
+          have hcancel : Real.cosh K * (1 / Real.cosh K ^ 2) = 1 / Real.cosh K := by
+            rw [eq_div_iff hc.ne']
+            calc Real.cosh K * (1 / Real.cosh K ^ 2) * Real.cosh K
+                = Real.cosh K ^ 2 * (Real.cosh K ^ 2)⁻¹ := by ring
+              _ = 1 := mul_inv_cancel₀ (pow_ne_zero 2 hc.ne')
+          calc -(1 / 2 : ℝ) * (Real.cosh K / Real.sinh K) * (1 / Real.cosh K ^ 2)
+              = -(1 / 2 : ℝ) * (1 / Real.sinh K) * (Real.cosh K * (1 / Real.cosh K ^ 2)) := by ring
+            _ = -(1 / 2 : ℝ) * (1 / Real.sinh K) * (1 / Real.cosh K) := by rw [hcancel]
+            _ = -(1 / (2 * Real.sinh K * Real.cosh K)) := by ring
       _ = -(1 / Real.sinh (2 * K)) := by
-          -- `sinh_double_angle_formula` を `x = 2K` で。続く `2K/2 = K` の書き換えは、人手のこの行が根拠を書いていない段
-          rw [sinh_eq_two_sinh_half_mul_cosh_half (2 * K), mul_div_cancel_left₀ K two_ne_zero]
+          -- `sinh_double_angle_formula` を `x = 2K` で。`2K/2 = K` は `real_two_is_nonzero` による
+          rw [sinh_eq_two_sinh_half_mul_cosh_half (2 * K), mul_div_cancel_left₀ K real_two_is_nonzero]
   rw [hfun, ← hv]
   exact h
 
@@ -189,8 +200,10 @@ theorem hasDerivAt_kappaDeriv {K : ℝ} (hK : 0 < K) :
     (sinh_derivative (2 * K)).comp K h2
   have hone : HasDerivAt (fun x : ℝ => 2 / Real.sinh (2 * x))
       (2 * (-(Real.cosh (2 * K) * 2) / Real.sinh (2 * K) ^ 2)) K := by
-    have := (hsin.inv (ne_of_gt hs)).const_mul (2 : ℝ)
-    simpa [div_eq_mul_inv] using this
+    have hfun : (fun x : ℝ => 2 / Real.sinh (2 * x)) = fun x : ℝ => 2 * (Real.sinh (2 * x))⁻¹ := by
+      funext x; exact div_eq_mul_inv _ _
+    rw [hfun]
+    exact (hsin.inv (ne_of_gt hs)).const_mul (2 : ℝ)
   have hres := hone.const_add (2 : ℝ)
   have hv : (2 : ℝ) * (-(Real.cosh (2 * K) * 2) / Real.sinh (2 * K) ^ 2) = kappaSecond K := by
     simp only [kappaSecond]; ring
@@ -339,7 +352,8 @@ Lean ではこの 3 行が導関数の値を作る段に入り、下の `calc` �
 theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
     HasDerivAt hCoshOverSinhSq ((-1 - Real.cosh t ^ 2) / Real.sinh t ^ 3) t := by
   have hs : Real.sinh t > 0 := real_sinh_pos_of_pos ht
-  have hss : Real.sinh t * Real.sinh t ≠ 0 := by positivity
+  have hss : Real.sinh t * Real.sinh t ≠ 0 :=
+    ne_of_gt (real_product_of_positives_is_positive _ _ hs hs)
   -- 微分の公式の積: `(sinh·sinh)' = sinh' sinh + sinh sinh'`
   have hprod := (sinh_derivative t).mul (sinh_derivative t)
   -- 微分の公式の商
@@ -475,7 +489,8 @@ theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.
         rfl
     _ = 4 * Real.cosh (2 * K) / Real.sinh (2 * K) ^ 2 := by
         -- `cosh 2K > 0`（`cosh_sinh_basic_properties` (1)）、`sinh² 2K > 0`
-        rw [neg_div, abs_neg, abs_of_pos (div_pos (mul_pos (by norm_num) hc) (pow_pos hs 2))]
+        rw [neg_div, abs_neg, abs_of_pos (div_pos
+          (real_product_of_positives_is_positive _ _ (by norm_num) hc) (pow_pos hs 2))]
     _ = 4 * hCoshOverSinhSq (2 * K) := by
         -- `h` の定義
         simp only [hCoshOverSinhSq]; ring
@@ -585,14 +600,14 @@ theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
           -- 上の `κ(b) − κ(a)` の表示
           exact hbaκ
       _ = |kappaK K| := by
-          -- (2) の `κ(K_c) = 0`
-          rw [kappaK_Kc, sub_zero]
+          -- (2) の `κ(K_c) = 0` と `real_minus_zero_is_self`
+          rw [kappaK_Kc, real_minus_zero_is_self]
   -- 人手の鎖の 7〜11 行目
   have hup : |kappaK K| ≤ 4.72 * |K - Kc| :=
     calc |kappaK K|
         = kappaK b - kappaK a := by
-          -- (2) の `κ(K_c) = 0` と上の `κ(b) − κ(a)` の表示
-          rw [hbaκ, kappaK_Kc, sub_zero]
+          -- (2) の `κ(K_c) = 0`・`real_minus_zero_is_self` と上の `κ(b) − κ(a)` の表示
+          rw [hbaκ, kappaK_Kc, real_minus_zero_is_self]
       _ = ∫ t in a..b, kappaDeriv t := by
           -- (R4) を `F = κ` で
           exact hFTC.symm

@@ -356,7 +356,7 @@ c_1^2
         String.raw`\begin{aligned}
 s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
 &\Longrightarrow s_1s_2=1
-&& (\because\ \text{正の実数の二乗の一意性、}\blkref{cosh_sinh_basic_properties}\text{ (4)})
+&& (\because\ \text{正の実数の二乗の一意性、}\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{。}s_1s_2 > 0\text{ は }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to s_2))
 \end{aligned}`,
       ),
       paragraph([
@@ -389,7 +389,7 @@ s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
         String.raw`\begin{aligned}
 s_1c_2>0\ \land\ c_1>0\ \land\ (s_1c_2)^2=c_1^2
 &\Longrightarrow s_1c_2=c_1
-&& (\because\ \text{正の実数の二乗の一意性、}\blkref{cosh_sinh_basic_properties}\text{ (4)})
+&& (\because\ \text{正の実数の二乗の一意性、}\blkref{cosh_sinh_basic_properties}\text{ (4)}\text{。}s_1c_2 > 0\text{ は }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2))
 \end{aligned}`,
       ),
       paragraph([
@@ -1323,7 +1323,7 @@ K_2^*
 &= -\frac{1}{2\sinh K\cosh K}
 &&\bigl(\because\ \mathbb R\text{ の四則}\bigr) \\
 &= -\frac{1}{\sinh 2K}
-&&\bigl(\because\ \blkref{sinh_double_angle_formula}\text{ を }x = 2K\text{ で}\bigr)
+&&\bigl(\because\ \blkref{sinh_double_angle_formula}\text{ を }x = 2K\text{ で。}\tfrac{2K}{2} = K\text{ は }\blkref{real_two_is_nonzero}\text{ による}\bigr)
 \end{aligned}`,
       ),
       displayMath(String.raw`\begin{aligned}
@@ -1583,7 +1583,7 @@ K_2^*
         String.raw`\begin{aligned}
 h'(t)
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\,(\sinh\cdot\sinh)'(t)}{\sinh^4 t}
-&&(\because\ \text{微分の公式の商}) \\
+&&(\because\ \text{微分の公式の商。}(\sinh t)(\sinh t) > 0\text{ は }\blkref{real_product_of_positives_is_positive}\ (a \to \sinh t,\ b \to \sinh t)) \\
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\bigl(\sinh'(t)\sinh t+\sinh t\,\sinh'(t)\bigr)}{\sinh^4 t}
 &&(\because\ \text{微分の公式の積}) \\
 &= \frac{\cosh'(t)\sinh^2 t - \cosh t\bigl(\sinh t\,\sinh'(t)+\sinh t\,\sinh'(t)\bigr)}{\sinh^4 t}
@@ -1645,7 +1645,7 @@ h(b) - h(a)
 &=\left|-\frac{4\cosh 2K}{\sinh^2 2K}\right|
 &&(\because\ \text{(3)}) \\
 &=\frac{4\cosh 2K}{\sinh^2 2K}
-&&(\because\ \cosh 2K > 0\text{（}\blkref{cosh_sinh_basic_properties}\text{ (1)）、}\sinh^2 2K > 0) \\
+&&(\because\ \cosh 2K > 0\text{（}\blkref{cosh_sinh_basic_properties}\text{ (1)）と }\blkref{real_product_of_positives_is_positive}\ (a \to 4,\ b \to \cosh 2K)\text{、}\sinh^2 2K > 0) \\
 &=4h(2K)
 &&(\because\ h\text{ の定義}) \\
 &\leq4h\left(2K_c-\tfrac15\right)
@@ -1722,9 +1722,9 @@ h(b) - h(a)
 &= |\kappa(K) - \kappa(K_c)|
 &&(\because\ \text{上の }\kappa(b) - \kappa(a)\text{ の表示}) \\
 &= |\kappa(K)|
-&&(\because\ \text{(2) の }\kappa(K_c) = 0) \\
+&&(\because\ \text{(2) の }\kappa(K_c) = 0\text{ と }\blkref{real_minus_zero_is_self}\ (a \to \kappa(K))) \\
 &= \kappa(b) - \kappa(a)
-&&(\because\ \text{(2) の }\kappa(K_c) = 0\text{ と上の }\kappa(b) - \kappa(a)\text{ の表示}) \\
+&&(\because\ \text{(2) の }\kappa(K_c) = 0\text{、}\blkref{real_minus_zero_is_self}\ (a \to \kappa(K))\text{ と上の }\kappa(b) - \kappa(a)\text{ の表示}) \\
 &= \int_a^b \kappa'(t)\,dt
 &&(\because\ \text{(R4) を }F = \kappa\text{ で}) \\
 &\leq \int_a^b 4.72\,dt
@@ -2043,7 +2043,7 @@ t < 1
         String.raw`\begin{aligned}
 \kappa \neq 0
 &\Longrightarrow \frac{\kappa}{2} \neq 0
-   &&(\because\ \mathbb R\text{ の四則}) \\
+   &&(\because\ \blkref{real_two_is_nonzero}\text{ と }\mathbb R\text{ の四則}) \\
 &\Longrightarrow \sinh\frac{\kappa}{2} \neq \sinh 0
    &&(\because\ \blkref{sinh_is_injective}\text{ の対偶}) \\
 &\Longrightarrow \sinh\frac{\kappa}{2} \neq 0
@@ -2071,7 +2071,7 @@ S > 0
 &\Longrightarrow r > 0
    &&(\because\ r \geq 0) \\
 &\Longrightarrow 2rt > 0
-   &&(\because\ t \geq 1 > 0\ (\text{記号の帰属の段})) \\
+   &&(\because\ t \geq 1 > 0\ (\text{記号の帰属の段})\text{。}\blkref{real_product_of_positives_is_positive}\text{ を }(a \to 2,\ b \to r)\text{ と }(a \to 2r,\ b \to t)\text{ で}) \\
 &\Longrightarrow \sinh\gamma > 0
    &&(\because\ \text{本主張 (1) の証明の }\sinh\gamma = 2rt)
 \end{aligned}`,
@@ -2537,9 +2537,7 @@ S
         " から、",
         math(String.raw`\mathbb{R}`),
         " で正の数どうしの積は正（",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
+        ref("real_product_of_positives_is_positive"),
         "）なので ",
         math(String.raw`0 < 2\pi`),
         " である。これと、",
@@ -3803,7 +3801,9 @@ G''(\kappa)
         ref("pi_is_positive"),
         " と、",
         math(String.raw`\mathbb{R}`),
-        " で正の数どうしの積と正の数の逆数は正であること（",
+        " で正の数どうしの積は正（",
+        ref("real_product_of_positives_is_positive"),
+        "）で正の数の逆数も正であること（",
         math(String.raw`\mathbb{R}`),
         " は順序体 ",
         ref("set_and_algebra_notation"),
