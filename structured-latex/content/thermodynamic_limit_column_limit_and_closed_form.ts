@@ -3120,6 +3120,7 @@ v^\top W_{\mathbb{R}}v
         math(String.raw`y^2-1 \geq 0`),
         "、",
         math(String.raw`y+\sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \geq 1 > 0`),
+        "（", ref("real_zero_less_than_one"), "）",
         " である。恒等写像 ",
         math(String.raw`y \mapsto y`),
         " と定数関数は連続であり（連続の定義の ",
@@ -3135,7 +3136,7 @@ v^\top W_{\mathbb{R}}v
       list([
         [
           math(String.raw`[1,\infty) \to \mathbb{R},\ y \mapsto y^2-1`),
-          "（恒等写像の積と定数関数の差。値は ",
+          "（", ref("square_of_real_number_is_product"), " より恒等写像の積と定数関数の差。値は ",
           math(String.raw`\mathbb{R}_{\geq 0}`),
           " に入る）",
         ],
@@ -4973,8 +4974,14 @@ x^\top W_{\mathbb{R}}x
  &&\left(\because\ \blkref{complex_conjugate_of_difference}\right)\\
 &= (-i)\left(\overline{q_k} - q_k\right)
  &&\left(\because\ \overline{\overline{c}} = c\right)\\
+&= (-i)\left(-\left(q_k - \overline{q_k}\right)\right)
+ &&\left(\because\ \blkref{reversed_difference_is_negation_of_difference_in_cc}\right)\\
+&= -\left(i\left(-\left(q_k - \overline{q_k}\right)\right)\right)
+ &&\left(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\right)\\
+&= -\left(-\left(i\left(q_k - \overline{q_k}\right)\right)\right)
+ &&\left(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\right)\\
 &= i\left(q_k - \overline{q_k}\right)
- &&\left(\because\ \mathbb{C}\ \text{の分配律と符号（}\blkref{complex_numbers_form_a_field}\text{）}\right)\\
+ &&\left(\because\ \blkref{double_negation_in_cc}\right)\\
 &= p'_k
  &&\left(\because\ p'\ \text{の置き方}\right)
 \end{aligned}`,
@@ -5035,7 +5042,9 @@ p' &= i\left(q - zq\right)
         math(String.raw`q_{k_0} = c^{-1}(c\,q_{k_0}) = 0`),
         "（",
         ref("complex_numbers_form_a_field"),
-        " の逆元）となるので ",
+        " の逆元と ",
+        ref("complex_times_zero_is_zero"),
+        "）となるので ",
         math(String.raw`v_{k_0} \neq 0`),
         "、すなわち ",
         math(String.raw`v \neq 0`),
@@ -5640,7 +5649,7 @@ c(M_{\mathrm{col}})
 &&\bigl(\because\ \text{実対数の単調性と上の両側評価}\bigr)\\
 \log\bigl(2\Lambda^{(1/2)}_{M_{\mathrm{col}}}\bigr)
 &=\log 2+\log\Lambda^{(1/2)}_{M_{\mathrm{col}}}
-&&\bigl(\because\ \blkref{real_log_of_product}\bigr).
+&&\bigl(\because\ \blkref{real_log_of_product}\text{。}\blkref{real_zero_less_than_two}\bigr).
 \end{aligned}`,
       ),
       paragraph([

@@ -77,4 +77,9 @@ theorem real_inverse_of_positive_is_positive (a : ℝ) (ha : 0 < a) : 0 < a⁻¹
     have h00 : (0 : ℝ) < 0 := lt_trans real_zero_less_than_one h3  -- 推移律
     exact (lt_iff_le_and_ne.mp h00).2 rfl                    -- `<` の意味の後半で `0 ≠ 0`、反射律に反する
 
+/-- 正の実数 `x` について `1/x > 0`（`1/x = x^{-1}` と `real_inverse_of_positive_is_positive`）。 -/
+theorem one_div_real_pos {x : ℝ} (hx : 0 < x) : 0 < 1 / x := by
+  rw [one_div]
+  exact real_inverse_of_positive_is_positive x hx
+
 end Ising2D

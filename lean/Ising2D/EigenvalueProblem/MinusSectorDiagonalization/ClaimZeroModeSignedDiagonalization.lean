@@ -16,6 +16,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 open Matrix
@@ -79,7 +80,7 @@ private theorem zeroModeH_sigma (M : ℕ) (hM : 2 ≤ M) :
   have hs : zeroModeSigma M ≠ 0 := by
     have hM1 : 1 ≤ M := by omega
     have hp : (0 : ℝ) < (M : ℝ) :=
-      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1)
+      lt_of_lt_of_le real_zero_less_than_one
         (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
     exact Complex.ofReal_ne_zero.mpr (sqrt_of_positive_real_is_positive _ hp).ne'
   have ht : (2 : ℂ) * zeroModeSigma M ≠ 0 :=

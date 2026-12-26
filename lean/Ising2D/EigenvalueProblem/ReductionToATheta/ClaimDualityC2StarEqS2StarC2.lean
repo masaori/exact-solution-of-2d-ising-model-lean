@@ -31,6 +31,7 @@
 `exp` の加法則・`exp ∘ log = id`（正の実数上）だけである。これを一般の構造へ持ち上げても
 `exp`・`log` を持つ体を述べ直すだけになり、何が本質的かについて新しい情報を与えない。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
@@ -117,7 +118,8 @@ theorem s2star_eq_inv_s2 {K2 : ℝ} (hK2 : 0 < K2) :
       ring
     _ = (Real.cosh K2 ^ 2 - Real.sinh K2 ^ 2) / (2 * Real.sinh K2 * Real.cosh K2) := by
       -- 通分（分母 `sinh K_2 cosh K_2 ≠ 0`）
-      rw [div_sub_div _ _ hs hc, div_mul_div_comm, one_mul, ← mul_assoc, ← sq, ← sq]
+      rw [div_sub_div _ _ hs hc, div_mul_div_comm, one_mul, ← mul_assoc, ← square_of_real_number_is_product,
+        ← square_of_real_number_is_product]
     _ = 1 / Real.sinh (2 * K2) := by
       -- `cosh² x - sinh² x = 1`、`2 sinh x cosh x = sinh 2x`
       have hdouble : Real.sinh (2 * K2) = 2 * Real.sinh K2 * Real.cosh K2 := by
@@ -140,7 +142,8 @@ theorem c2star_eq_c2_div_s2 {K2 : ℝ} (hK2 : 0 < K2) :
       ring
     _ = (Real.cosh K2 ^ 2 + Real.sinh K2 ^ 2) / (2 * Real.sinh K2 * Real.cosh K2) := by
       -- 通分（分母 `sinh K_2 cosh K_2 ≠ 0`）
-      rw [div_add_div _ _ hs hc, div_mul_div_comm, one_mul, ← mul_assoc, ← sq, ← sq]
+      rw [div_add_div _ _ hs hc, div_mul_div_comm, one_mul, ← mul_assoc, ← square_of_real_number_is_product,
+        ← square_of_real_number_is_product]
     _ = Real.cosh (2 * K2) / Real.sinh (2 * K2) := by
       -- `cosh² x + sinh² x = cosh 2x`、`2 sinh x cosh x = sinh 2x`
       have hdouble : Real.sinh (2 * K2) = 2 * Real.sinh K2 * Real.cosh K2 := by

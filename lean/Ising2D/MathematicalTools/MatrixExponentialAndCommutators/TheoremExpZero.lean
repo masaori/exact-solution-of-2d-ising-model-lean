@@ -22,6 +22,7 @@
 - 零行列の積は添字 `m` を `Fin (Fintype.card m)` へ読み替えて `matrix_mul_zero_matrix` を引く。
   スカラー倍と和は、各成分で `matrix_smul_zero_matrix_apply`・`matrix_add_zero_matrix_apply` を引く。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Normed
@@ -58,7 +59,7 @@ theorem summable_inv_factorial_succ : Summable fun n : ℕ => (((n + 1) ! : ℝ)
       ≤ ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹ + 1 := le_add_of_nonneg_right zero_le_one
     _ = realExpPartialSum 1 k := by
         -- `E_k(1)` の第 0 項 `1^0/0! = 1` を分ける
-        rw [realExpPartialSum, Finset.sum_range_succ', pow_zero, Nat.factorial_zero, Nat.cast_one, div_one]
+        rw [realExpPartialSum, Finset.sum_range_succ', pow_zero, Nat.factorial_zero, inclusion_zz_to_rr_of_one, div_one]
         simp only [power_of_real_one_is_one, one_div]                   -- `power_of_real_one_is_one`
     _ ≤ realExpSeriesSum 1 := hE k
 

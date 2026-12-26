@@ -62,6 +62,7 @@ import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalized
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimRealMatrixFixedVectorStaysFixedAfterNormalization
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimRealBilinearValueOfNormalizedVector
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealBilinearValueWithNonnegativeEntriesAndScalarMultiple
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -197,7 +198,7 @@ theorem onsager_limit_in_M (P : IsingParam) {cM : ℕ → ℝ}
       calc Real.log (cM m)
           ≤ Real.log (2 * LambdaM P (1 / 2) m) := Real.log_le_log hcpos (hc m hm).2
         _ = Real.log 2 + Real.log (LambdaM P (1 / 2) m) :=
-          (real_log_of_product (by norm_num : (0 : ℝ) < 2) hΛ).2
+          (real_log_of_product real_zero_less_than_two hΛ).2
     calc 1 / (m : ℝ) * Real.log (cM m)
         ≤ 1 / (m : ℝ) * (Real.log 2 + Real.log (LambdaM P (1 / 2) m)) :=
           mul_le_mul_of_nonneg_left hlog hm0

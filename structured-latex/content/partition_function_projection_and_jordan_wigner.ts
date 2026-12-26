@@ -975,7 +975,7 @@ K_2^*&=-\frac12\log(\tanh K_2)
 &=\sinh K_2\cosh K_2\left(\frac{\cosh K_2}{\sinh K_2}-\frac{\sinh K_2}{\cosh K_2}\right)
 &&\left(\because\ \sinh K_2\ne0\ \land\ \cosh K_2\ne0\right)\\
 &=\sinh K_2\cosh K_2\frac{(\cosh K_2)^2-(\sinh K_2)^2}{\sinh K_2\cosh K_2}
-&&\left(\because\ \mathbb{R}\text{ の分数の通分}\right)\\
+&&\left(\because\ \mathbb{R}\text{ の分数の通分と }\blkref{square_of_real_number_is_product}\right)\\
 &=(\cosh K_2)^2-(\sinh K_2)^2
 &&\left(\because\ \sinh K_2\cosh K_2\ne0\right)\\
 &=1

@@ -15,6 +15,8 @@ Step 4〜7 の途中の定数（`|R| ≤ 1.621`・`T ≤ 3.615`・Step 6 の `2.
 本文が `remark_real_analysis_escape_chapter_E` から持ち込む初等関数の値の数値の評価は、`step6_bound`・
 `second_derivative_log_divergence_pos` の証明の中の段で、mathlib の指数関数の級数の評価から受ける。
 -/
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.ClaimGammaDerivativesInKappa
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.DefinitionKappaAndCritical
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineIntegralTwoSided
@@ -43,11 +45,6 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpP
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhIsOdd
 
 namespace Ising2D
-
-/-- 正の実数 `x` について `1/x > 0`（`1/x = x^{-1}` と `real_inverse_of_positive_is_positive`）。 -/
-theorem one_div_real_pos {x : ℝ} (hx : 0 < x) : 0 < 1 / x := by
-  rw [one_div]
-  exact real_inverse_of_positive_is_positive x hx
 
 open Real MeasureTheory intervalIntegral
 open scoped Topology
@@ -362,10 +359,9 @@ theorem inv_sqrt_diff_S_Q {θ κ : ℝ} (hκ : κ ≠ 0) :
   · exact div_nonneg (sub_nonneg.mpr hv1) hav.le
   · rw [div_le_div_iff₀ hav (by norm_num)]
     have hacosh : a ≤ Real.cosh (κ / 2) := by
-      rw [ha]
-      have h1 : Real.sqrt (Sfun θ κ) ≤ Real.sqrt (Real.cosh (κ / 2) ^ 2) :=
-        Real.sqrt_le_sqrt (Sfun_le_cosh_sq θ κ)
-      rwa [Real.sqrt_sq (cosh_pos_of_two_cosh_pos _).le] at h1
+      apply nonnegative_real_order_from_squares hapos.le (cosh_pos_of_two_cosh_pos _).le
+      rw [hasq]
+      exact Sfun_le_cosh_sq θ κ
     have hkey : 2 * (v - 1) ≤ a ^ 2 * v := by
       rw [hasq]
       nlinarith [hv1, hvsq]
@@ -506,9 +502,8 @@ theorem Tint_le {κ : ℝ} (hκ : 0 < κ) :
         have hsin := (elementary_sine_bounds_linear h0 hπ).1
         have hc0nn : (0:ℝ) ≤ c0 * (θ / 2) := mul_nonneg c0_pos.le (by linarith)
         have hsin0 : 0 ≤ Real.sin (θ / 2) := le_trans hc0nn hsin
-        have hsq : (c0 * (θ / 2)) ^ 2 ≤ Real.sin (θ / 2) ^ 2 := by
-          have h := mul_self_le_mul_self hc0nn hsin
-          nlinarith [h]
+        have hsq : (c0 * (θ / 2)) ^ 2 ≤ Real.sin (θ / 2) ^ 2 :=
+          nonnegative_real_square_is_monotone hc0nn hsin0 hsin
         simp only [Sfun, hw]
         nlinarith [hsq]
       have h1 := coshgamma_div_sinhgamma_cube_le (θ := θ) hκ0
@@ -591,7 +586,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       (fun h => (real_log_strictly_increasing hu (hu.trans h) h).le)
   -- `log 1 = 0`（`real_log_of_product` を `1 · 1 = 1` に当てる）
   have hlog1 : Real.log 1 = 0 := by
-    have h := (real_log_of_product one_pos one_pos).2
+    have h := (real_log_of_product real_zero_less_than_one real_zero_less_than_one).2
     rw [one_mul] at h
     linarith
   -- 数値の評価（`remark_real_analysis_escape_chapter_E` が持ち込むもの）
@@ -689,7 +684,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       _ = Real.log (1 / κ) + Real.log (2 * Real.pi) + ρ := by rw [hρdef]  -- ρ の定義
   -- `|ρ| ≤ 0.0310`
   have hlogc_nn : 0 ≤ Real.log (Real.cosh (κ / 2)) := by
-    have := hlogle 1 (Real.cosh (κ / 2)) one_pos (cosh_at_least_one (κ / 2)); rwa [hlog1] at this
+    have := hlogle 1 (Real.cosh (κ / 2)) real_zero_less_than_one (cosh_at_least_one (κ / 2)); rwa [hlog1] at this
   have hρabs : |ρ| ≤ 0.0310 :=
     calc |ρ| ≤ Real.log (Real.cosh (κ / 2)) := abs_le.2 ⟨by linarith, by linarith⟩
       _ ≤ Real.log (Real.cosh (1/4)) := hlogle _ _ hcpos hc14     -- real_log_strictly_increasing
@@ -706,14 +701,15 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     calc Real.cosh κ - 1 = 2 * δ ^ 2 := by
           rw [cosh_eq_one_add_two_sinh_half_sq κ]; ring             -- cosh_half_angle_formula
       _ ≤ 2 * (κ / 2 * Real.cosh (κ / 2)) ^ 2 := by
-          have := pow_le_pow_left₀ hδpos.le hδub 2; linarith         -- sinh_at_most_argument_times_cosh
+          have := nonnegative_real_square_is_monotone hδpos.le (le_trans hδpos.le hδub) hδub; linarith         -- sinh_at_most_argument_times_cosh
       _ ≤ 2 * (κ / 2 * Real.cosh (1/4)) ^ 2 := by
-          have := pow_le_pow_left₀
-            (mul_nonneg (by linarith) hcpos.le) (mul_le_mul_of_nonneg_left hc14 (by linarith : (0:ℝ) ≤ κ / 2)) 2
+          have hle := mul_le_mul_of_nonneg_left hc14 (by linarith : (0:ℝ) ≤ κ / 2)
+          have hnn : 0 ≤ κ / 2 * Real.cosh (κ / 2) := mul_nonneg (by linarith) hcpos.le
+          have := nonnegative_real_square_is_monotone hnn (le_trans hnn hle) hle
           linarith                                                   -- cosh_monotone_on_nonnegative
       _ = κ ^ 2 * Real.cosh (1/4) ^ 2 / 2 := by ring
       _ ≤ κ ^ 2 * 1.0315 ^ 2 / 2 := by
-          have hsq := pow_le_pow_left₀ (cosh_pos_of_two_cosh_pos (1/4)).le hcosh14 2
+          have hsq := nonnegative_real_square_is_monotone (cosh_pos_of_two_cosh_pos (1/4)).le (by norm_num) hcosh14
           have := mul_le_mul_of_nonneg_left hsq (sq_nonneg κ)
           linarith                                                   -- cosh(1/4) の数値上界
       _ ≤ 0.532 * κ ^ 2 := by nlinarith [sq_nonneg κ]
@@ -767,8 +763,8 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       _ = 1/4 * Real.log 2 := by simp only [hFdef]; rw [hlog_half]; ring
       _ ≤ 0.1733 := by linarith
   have hlogκ_pos : 0 < Real.log (1 / κ) := by
-    have h := real_log_strictly_increasing one_pos (one_div_real_pos h0)
-      (by rw [lt_one_div one_pos h0]; linarith)
+    have h := real_log_strictly_increasing real_zero_less_than_one (one_div_real_pos h0)
+      (by rw [lt_one_div real_zero_less_than_one h0]; linarith)
     rwa [hlog1] at h
   have hcm_nn : 0 ≤ Real.cosh κ - 1 := by linarith [cosh_at_least_one κ]
   have hterm1 : 0 ≤ (Real.cosh κ - 1) * Real.log (1 / κ) ∧
@@ -784,7 +780,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     cosh_monotone_on_nonnegative h0.le h1                                -- cosh_monotone_on_nonnegative
   have hcoshκpos : 0 < Real.cosh κ := cosh_pos_of_two_cosh_pos κ
   have hlog2pi_nn : 0 ≤ Real.log (2 * Real.pi) := by
-    have := hlogle 1 (2 * Real.pi) one_pos (by linarith); rwa [hlog1] at this
+    have := hlogle 1 (2 * Real.pi) real_zero_less_than_one (by linarith); rwa [hlog1] at this
   have hterm2 : |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)| ≤ 2.108 :=
     calc |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)|
         ≤ Real.cosh κ * (|Real.log (2 * Real.pi)| + |ρ|) := by
@@ -891,7 +887,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     have hu : 2 * Real.sinh (κ / 2) ^ 2 / Real.pi ^ 2 + Bconst ≤ 1.621 :=
       calc 2 * Real.sinh (κ / 2) ^ 2 / Real.pi ^ 2 + Bconst
           ≤ 2 * 0.2527 ^ 2 / 9.8696 + 0.88 := by
-            have hδsq := pow_le_pow_left₀ hδpos.le hδub 2
+            have hδsq := nonnegative_real_square_is_monotone hδpos.le (by norm_num) hδub
             exact add_le_add (div_le_div₀ (by norm_num)
               (mul_le_mul_of_nonneg_left hδsq (by norm_num)) (by norm_num) hpi_sq) hB
           _ ≤ 0.0130 + 0.88 := by norm_num
@@ -911,7 +907,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     calc Tint κ ≤ 2 * Real.cosh (κ / 2) ^ 2 / c0 := hT.2
       _ ≤ 2 * 1.0315 ^ 2 / 0.5887 :=
           div_le_div₀ (by norm_num) (mul_le_mul_of_nonneg_left
-            (pow_le_pow_left₀ hcpos.le hc14 2) (by norm_num)) (by norm_num) hc0.1
+            (nonnegative_real_square_is_monotone hcpos.le (by norm_num) hc14) (by norm_num)) (by norm_num) hc0.1
       _ ≤ 3.615 := by norm_num
   -- Step 7: 総合
   have hGs := two_pi_mul_Gsecond h0

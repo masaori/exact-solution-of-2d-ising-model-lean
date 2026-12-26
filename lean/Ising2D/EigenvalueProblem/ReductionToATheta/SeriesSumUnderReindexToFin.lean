@@ -7,7 +7,7 @@
 添字が `Conf M` で、級数は mathlib の `HasSum`（係数 `(n! : ℂ)⁻¹`）で書かれている。
 
 添字の付け替え `Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv` で `HasSum` の和 `S` と各項を移す。
-連続性は `Continuous.matrix_reindex` を使う。部分和の等式は、付け替えが有限和を保つことで示し、
+連続性は `Continuous.matrix_reindex`・`Continuous.matrix_submatrix` を使う。部分和の等式は、付け替えが有限和を保つことで示し、
 `Finset.range (N + 1)` と `Fin (N + 1)` の添字、係数 `(n! : ℂ)⁻¹` と `(1/n!)_ℂ` を読み替える。
 最後に `def_matrix_norm` の極限の値を `limUnder_matrix_eq_of_tendsto` で読む。これらは人手の行ではない。
 -/
@@ -62,5 +62,28 @@ theorem toFinPow_eq_evenOddSeriesSum_of_hasSum {T : ℕ → TensorPow M} {S : Te
     rw [real_inclusion_one_div_factorial]
     rfl
   exact (limUnder_matrix_eq_of_tendsto _ _ h').symm
+
+/-- 付け替えた列の部分和 `Σ_{n=0}^{N}(1/n!)_ℂ Φ(T_n)` が収束するなら、もとの級数の和（部分和 `Σ_{n=0}^{N}(1/n!)T_n` の極限）を
+付け替えたものは、付け替えた列の級数の和 `evenOddSeriesSum` に等しい（`Φ^{-1}` の連続性と極限の一意性）。 -/
+theorem toFinPow_limUnder_eq_evenOddSeriesSum {T : ℕ → TensorPow M}
+    {L : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ}
+    (h : Tendsto (fun N => evenOddPartialSum
+      (fun n => Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (T n)) N) atTop (𝓝 L)) :
+    Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
+        (limUnder atTop (fun N => ∑ n ∈ Finset.range (N + 1), ((n ! : ℂ))⁻¹ • T n)) =
+      evenOddSeriesSum (fun n => Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (T n)) := by
+  have hΨ : Continuous ((Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv).symm :
+      Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ → TensorPow M) :=
+    continuous_id.matrix_submatrix finFunctionFinEquiv finFunctionFinEquiv
+  have h' : Tendsto (fun N => ∑ n ∈ Finset.range (N + 1), ((n ! : ℂ))⁻¹ • T n) atTop
+      (𝓝 ((Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv).symm L)) := by
+    refine ((hΨ.tendsto _).comp h).congr fun N => ?_
+    rw [Function.comp_apply, Equiv.symm_apply_eq, evenOddPartialSum,
+      ← Fin.sum_univ_eq_sum_range (fun n => ((n.factorial : ℂ))⁻¹ • T n), reindex_finite_sum]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [real_inclusion_one_div_factorial]
+    rfl
+  rw [limUnder_matrix_eq_of_tendsto _ _ h', Equiv.apply_symm_apply]
+  exact (limUnder_matrix_eq_of_tendsto _ _ h).symm
 
 end Ising2D

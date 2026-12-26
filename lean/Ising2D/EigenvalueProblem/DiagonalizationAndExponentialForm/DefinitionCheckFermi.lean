@@ -53,6 +53,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -260,7 +261,7 @@ noncomputable def sqrtM (M : ℕ) : ℂ := (Real.sqrt M : ℂ)
 theorem sqrtM_ne_zero {M : ℕ} (hM : M ≠ 0) : sqrtM M ≠ 0 := by
   have hM1 : 1 ≤ M := Nat.one_le_iff_ne_zero.2 hM
                                       -- 段 1: `M_col ≥ 1`（ℕ の順序）
-  have hMpos : (0 : ℝ) < M := lt_of_lt_of_le one_pos (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
+  have hMpos : (0 : ℝ) < M := lt_of_lt_of_le real_zero_less_than_one (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
                                       -- 段 1: `ι(M_col) ≥ 1 > 0`（`inclusion_zz_to_rr_of_positive_is_at_least_one`（`n → M_col`）と ℝ の順序）
   have hpos : 0 < Real.sqrt M := sqrt_of_positive_real_is_positive M hMpos
                                       -- 段 1: `√M_col > 0`（`sqrt_of_positive_real_is_positive`（`x → ι(M_col)`））

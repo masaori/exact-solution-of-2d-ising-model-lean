@@ -233,10 +233,10 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
   -- Step 4: `q = √x` と `log(1+y) ≤ y` による `x log(1/x) ≤ 1/2`。
   have hxlog : ∀ x : ℝ, 0 < x → x ≤ 1 → x * Real.log (1 / x) ≤ 1/2 := by
     intro x hx0 hx1
-    set q := Real.sqrt x with hqdef
-    have hqsqrt := real_sqrt_nonneg_and_sq x hx0.le
+    obtain ⟨q, hqsqrt⟩ : ∃ q : ℝ, 0 ≤ q ∧ q ^ 2 = x := ⟨Real.sqrt x, real_sqrt_nonneg_and_sq x hx0.le⟩
     have hq2 : q ^ 2 = x := hqsqrt.2
     have hq0 : 0 < q := by nlinarith [hqsqrt.1, hq2]
+    have hqne : q ≠ 0 := ne_of_gt hq0
     have hq1 : q ≤ 1 :=
       nonnegative_real_order_from_squares hq0.le (by norm_num) (by nlinarith [hq2, hx1])
     have hqinv : 0 ≤ 1 / q - 1 := by

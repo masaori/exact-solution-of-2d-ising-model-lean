@@ -1243,8 +1243,8 @@ K_2^*
         " で、その 2 乗は ",
         math(String.raw`2 \neq 0`),
         "）に ",
-        ref("cosh_sinh_basic_properties"),
-        " (4) を当てて ",
+        ref("positive_real_square_injective"),
+        " を当てて ",
         math(String.raw`\cosh 2K_c = \sqrt{2}^{(\mathbb{R}_{\ge 0})}`),
         "。",
       ]),
@@ -1655,7 +1655,7 @@ h(b) - h(a)
 &\leq\frac{4\cdot1.2413}{\sinh^2(2K_c-\frac15)}
 &&(\because\ \text{上の }\cosh(2K_c-\tfrac15) \leq 1.2413) \\
 &\leq\frac{4\cdot1.2413}{0.7353^2}
-&&(\because\ \sinh(2K_c-\tfrac15) \geq 0.7353 > 0) \\
+&&(\because\ \sinh(2K_c-\tfrac15) \geq 0.7353 > 0\text{ と }\blkref{nonnegative_real_square_is_monotone}) \\
 &\leq9.19
 &&(\because\ \mathbb Q\text{ の四則と大小}).
 \end{aligned}`,
@@ -3000,14 +3000,14 @@ r^2
 && (\because\ \blkref{cosh_sinh_basic_properties}\ \text{(2)}).
 \end{aligned}`),
       paragraph([
-        math(String.raw`r > \cosh(\tfrac\kappa2)`),
-        " なら、",
         ref("cosh_sinh_basic_properties"),
         " (1) の ",
         math(String.raw`\cosh(\tfrac\kappa2) > 0`),
-        " より両辺が正なので ",
-        math(String.raw`r^2 > \cosh^2(\tfrac\kappa2)`),
-        " となり直前の評価に反する。よって ",
+        " と ",
+        math(String.raw`r \geq 0`),
+        " より両辺が 0 以上なので、直前の評価と ",
+        ref("nonnegative_real_order_from_squares"),
+        " から ",
         math(String.raw`r \leq \cosh(\tfrac\kappa2)`),
         " である。また ",
         math(String.raw`t+1 \geq 2 > 0`),
@@ -3123,7 +3123,7 @@ R
       displayMath(String.raw`\begin{aligned}
 |R|
 &\leq\max\left\{\frac{2\cdot 0.2527^2}{9.8696}+0.88,\ \frac{3.1416}{2}\cdot1.0315\right\}
-&&\bigl(\because\ \text{直前の }|R|\text{ の評価と数値上下界。}B \leq 0.88\ \text{は}\ \blkref{sine_integral_constant_numerical_bound}\bigr)\\
+&&\bigl(\because\ \text{直前の }|R|\text{ の評価と数値上下界（平方は }\blkref{nonnegative_real_square_is_monotone}\text{）。}B \leq 0.88\ \text{は}\ \blkref{sine_integral_constant_numerical_bound}\bigr)\\
 &\leq\max\left\{0.0130+0.88,\ 1.6203\right\}
 &&\bigl(\because\ \text{有理数の四則}\bigr)\\
 &\leq1.621
@@ -3241,7 +3241,7 @@ T
 &= \frac{2\cosh^2\!\left(\frac{\kappa}{2}\right)}{c_0}
 && (\because \delta>0\text{ と }\mathbb R\text{ の四則}) \\
 &\leq \frac{2\cdot 1.0315^2}{0.5887}
-&& (\because \kappa \leq \tfrac12,\ \cosh(\tfrac\kappa2)\leq\cosh\tfrac14\leq1.0315\ (\blkref{cosh_monotone_on_nonnegative}),\ \blkref{sine_bound_constant_numerical_bounds}:c_0\geq0.5887) \\
+&& (\because \kappa \leq \tfrac12,\ \cosh(\tfrac\kappa2)\leq\cosh\tfrac14\leq1.0315\ (\blkref{cosh_monotone_on_nonnegative}),\ \blkref{sine_bound_constant_numerical_bounds}:c_0\geq0.5887\text{。平方は }\blkref{nonnegative_real_square_is_monotone}) \\
 &\leq 3.615
 && (\because \text{有理数の大小比較})
 \end{aligned}`,
@@ -3330,9 +3330,9 @@ T
 &=2\sinh^2\!\left(\frac\kappa2\right)
 &&\bigl(\because\ \blkref{cosh_half_angle_formula}\bigr)\\
 &\leq2\left(\frac\kappa2\cosh\frac\kappa2\right)^2
-&&\bigl(\because\ \blkref{sinh_at_most_argument_times_cosh}\text{ を }\tfrac\kappa2\text{ に。両辺は }0\text{ 以上なので 2 乗しても向きは保たれる}\bigr)\\
+&&\bigl(\because\ \blkref{sinh_at_most_argument_times_cosh}\text{ を }\tfrac\kappa2\text{ に。両辺は }0\text{ 以上なので 2 乗しても向きは保たれる（}\blkref{nonnegative_real_square_is_monotone}\text{）}\bigr)\\
 &\leq2\left(\frac\kappa2\cosh\frac14\right)^2
-&&\bigl(\because\ \blkref{cosh_monotone_on_nonnegative}\text{ と }0<\kappa\leq\tfrac12\bigr)\\
+&&\bigl(\because\ \blkref{cosh_monotone_on_nonnegative}\text{ と }0<\kappa\leq\tfrac12\text{。平方は }\blkref{nonnegative_real_square_is_monotone}\bigr)\\
 &\leq0.532\,\kappa^2
 &&\bigl(\because\ \cosh\tfrac14\text{ の数値上界}\bigr).
 \end{aligned}`),

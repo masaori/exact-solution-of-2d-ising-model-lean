@@ -545,7 +545,7 @@ a^2+b^2
 &= 1
 &&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to 1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &> 0
-&&(\because\ \mathbb{R}\ \text{の順序})
+&&(\because\ \blkref{real_zero_less_than_one})
 \end{aligned}`,
       ),
       paragraph([

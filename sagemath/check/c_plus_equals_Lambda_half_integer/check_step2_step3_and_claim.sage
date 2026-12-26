@@ -4,7 +4,7 @@
 #   im Q̌_{(1,…,1)} が 1 次元（rank 1）、生成元 q ≠ 0、V^(+)q = (Λ̌_max)_ℂ q、q ∈ F^(+)、Wq = V^(+)q、εq = q。
 #   (Wq̄)_k の鎖 10 行（def_W_real の ((W_ℝ)_kl)_ℂ = W_kl を使う）と、同じ鎖の W → ε、W_ℝ → ε_ℝ（def_epsilon_real）、(Λ̌_max)_ℂ → 1_ℂ 版。
 #   q̄ ∈ F^(+)、V^(+)q̄ = Wq̄ = (Λ̌_max)_ℂ q̄、q̄ = zq（max_eigenvalue_of_V_plus_simple (3) の固有空間が ℂq）、
-#   conj(p_k) の鎖 4 行、conj(p'_k) の鎖 7 行、p の鎖 2 行、p' の鎖 3 行、1 + z と i(1 − z) は同時に 0 にならない、
+#   conj(p_k) の鎖 4 行、conj(p'_k) の鎖 10 行、p の鎖 2 行、p' の鎖 3 行、1 + z と i(1 − z) は同時に 0 にならない、
 #   v = cq ≠ 0、conj(v_k) = v_k、v_k = (a_k)_ℂ、r := (a_k) ≠ 0、‖r‖ > 0、x_0 := r/‖r‖ で ‖x_0‖ = 1、ι^n(x_0) = ((1/‖r‖)_ℂ c)q。
 #   証明の q は im Q̌_(1,…,1) の任意の生成元なので、q に c_gen = 1, 1 + 2i, i を掛けた三つの生成元で行う
 #   （c_gen = 1 は q̄ = q、1 + 2i は q が実でない場合、i は p = 0 で p' を使う場合）。
@@ -91,7 +91,9 @@ for s in c_plus_settings([2, 3]):
                       f"{tag}: conj(p_k) の鎖")
             rep.chain([cj(pp[k, 0]), cj(iQ * (q[k, 0] - cj(q[k, 0]))), cj(iQ) * cj(q[k, 0] - cj(q[k, 0])),
                        (-iQ) * cj(q[k, 0] - cj(q[k, 0])), (-iQ) * (cj(q[k, 0]) - cj(cj(q[k, 0]))),
-                       (-iQ) * (cj(q[k, 0]) - q[k, 0]), iQ * (q[k, 0] - cj(q[k, 0])), pp[k, 0]], f"{tag}: conj(p'_k) の鎖")
+                       (-iQ) * (cj(q[k, 0]) - q[k, 0]), (-iQ) * (-(q[k, 0] - cj(q[k, 0]))),
+                       -(iQ * (-(q[k, 0] - cj(q[k, 0])))), -(-(iQ * (q[k, 0] - cj(q[k, 0])))),
+                       iQ * (q[k, 0] - cj(q[k, 0])), pp[k, 0]], f"{tag}: conj(p'_k) の鎖")
         rep.chain([p, q + z * q, body_scalar(one + z, q)], f"{tag}: p = q + zq = (1 + z)q")
         rep.chain([pp, body_scalar(iQ, q - z * q), body_scalar(iQ, body_scalar(one - z, q)), body_scalar(iQ * (one - z), q)],
                   f"{tag}: p' = i(q − zq) = i((1 − z)q) = (i(1 − z))q")

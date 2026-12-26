@@ -137,6 +137,7 @@ export default defineBlocks([
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         " より ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \geq 1_{\mathbb R} > 0_{\mathbb R}`),
+        "（", ref("real_zero_less_than_one"), "）",
         "、したがって ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \neq 0_{\mathbb R}`),
         " である。分数 ",
@@ -400,6 +401,7 @@ r^{(M_{\mathrm{col}})_{\mathbb Z}}
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         " より ",
         math(String.raw`\iota_{\mathbb Z\to\mathbb R}(a) \geq 1_{\mathbb R} > 0_{\mathbb R}`),
+        "（", ref("real_zero_less_than_one"), "）",
         " となり矛盾する。",
         math(String.raw`a \leq -1`),
         " なら ",
@@ -1726,7 +1728,7 @@ Y_\nu Y_\mu
     },
     title: null,
     labels: ["exp_X_Y_exp_-X"],
-    lean: ["Ising2D.matExp_conj_eq_tsum", "Ising2D.exp_X_Y_exp_neg_X_eq_adConj", "Ising2D.exp_X_Y_exp_neg_X_adConj_eq_exp_ad", "Ising2D.exp_X_Y_exp_neg_X_exp_ad_eq_tsum"],
+    lean: ["Ising2D.matExp_conj_eq_adSeriesSum", "Ising2D.exp_X_Y_exp_neg_X_eq_adConj", "Ising2D.exp_X_Y_exp_neg_X_adConj_eq_exp_ad", "Ising2D.exp_X_Y_exp_neg_X_exp_ad_eq_adSeriesSum"],
     statement: [
       paragraph([
         math(String.raw`d\in\mathbb{Z}_{\ge 1}`),
@@ -1817,7 +1819,9 @@ Y_\nu Y_\mu
         math(String.raw`m=0`),
         " のとき括弧なしで ",
         math(String.raw`Y`),
-        " と読む。したがって Step 1 の中辺は主張の最右辺に一致する。",
+        " と読む。級数の和は部分和の極限（",
+        ref("def_matrix_norm"),
+        "）なので、Step 1 の中辺は主張の最右辺に一致する。",
       ]),
       paragraph([
         "Step 3: ",
@@ -1939,7 +1943,7 @@ s_2^*
 &= \frac{1}{2}\left(\frac{\cosh K_2}{\sinh K_2} - \frac{\sinh K_2}{\cosh K_2}\right)
 &&(\because \tanh x = \tfrac{\sinh x}{\cosh x}\ \text{とその逆数}) \\
 &= \frac{\cosh^2 K_2 - \sinh^2 K_2}{2\sinh K_2\cosh K_2}
-&&(\because \text{通分。分母 } \sinh K_2\cosh K_2 \neq 0\ \text{は準備で確認済み}) \\
+&&(\because \blkref{square_of_real_number_is_product}\text{ と通分。分母 } \sinh K_2\cosh K_2 \neq 0\ \text{は準備で確認済み}) \\
 &= \frac{1}{\sinh 2K_2}
 &&(\because \cosh^2 x - \sinh^2 x = 1\ (\blkref{cosh_sinh_basic_properties}\ \text{(2)}),\ 2\sinh x\cosh x = \sinh 2x\ (\blkref{sinh_double_angle_formula})) \\
 &= \frac{1}{s_2}
@@ -1958,7 +1962,7 @@ c_2^*
 &= \frac{1}{2}\left(\frac{\cosh K_2}{\sinh K_2} + \frac{\sinh K_2}{\cosh K_2}\right)
 &&(\because \tanh x = \tfrac{\sinh x}{\cosh x}\ \text{とその逆数}) \\
 &= \frac{\cosh^2 K_2 + \sinh^2 K_2}{2\sinh K_2\cosh K_2}
-&&(\because \text{通分。分母 } \sinh K_2\cosh K_2 \neq 0\ \text{は準備で確認済み}) \\
+&&(\because \blkref{square_of_real_number_is_product}\text{ と通分。分母 } \sinh K_2\cosh K_2 \neq 0\ \text{は準備で確認済み}) \\
 &= \frac{\cosh 2K_2}{\sinh 2K_2}
 &&(\because \cosh^2 x + \sinh^2 x = \cosh 2x,\ 2\sinh x\cosh x = \sinh 2x\ (\blkref{sinh_double_angle_formula})) \\
 &= \frac{c_2}{s_2}
@@ -2492,6 +2496,7 @@ S_{M_{\mathrm{col}},k}
         ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"),
         " と自然数から整数への包含写像の順序保存により ",
         math(String.raw`N_{\mathbb R}\ge1_{\mathbb R}>0_{\mathbb R}`),
+        "（", ref("real_zero_less_than_one"), "）",
         " なので ",
         math(String.raw`N_{\mathbb R}\ne0_{\mathbb R}`),
         " である。したがって",
@@ -3428,9 +3433,9 @@ Z_{M_{\mathrm{col}}+1}^{\flat} := -Z_1,\quad Z_j^{\flat} := Z_j\ (1\leq j\leq M_
       displayMath(
         String.raw`\begin{aligned}
 Z_jZ_k &= -Z_kZ_j,\quad Y_jY_k = -Y_kY_j
-&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y},\ j\ne k\bigr), \\
-Z_jY_k &= -Y_kZ_j
-&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y}\bigr), \\
+&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y},\ j\ne k\text{。}\blkref{matrix_equals_negation_if_sum_is_zero}\bigr), \\
+Z_jY_k &= -Y_kZ_j,\quad Y_jZ_k = -Z_kY_j
+&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y}\text{。}\blkref{matrix_equals_negation_if_sum_is_zero}\text{、}\blkref{matrix_sum_is_commutative}\bigr), \\
 Z_jZ_j &= I,\quad Y_jY_j = I
 &&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y},\ \delta^{(M_{\mathrm{col}})}_{(j,j)}=1,\ \mathbb C\text{ の四則}\bigr)
 \end{aligned}`,
@@ -3481,11 +3486,11 @@ Z_jZ_j
 &= Z_a\left(-Z_jY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= -\left(Z_aZ_j\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ と }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aZ_j = -Z_jZ_a,\ a \neq j)) \\
 &= \left(Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ と }\blkref{matrix_double_negation}) \\
 &= Z_j\left(Z_aY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -3507,11 +3512,11 @@ Z_jZ_j
 &= Z_a\left(-Y_jY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= -\left(Z_aY_j\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ と }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aY_j = -Y_jZ_a)) \\
 &= \left(Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ と }\blkref{matrix_double_negation}) \\
 &= Y_j\left(Z_aY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -3533,11 +3538,11 @@ Z_jZ_j
 &= Y_a\left(-Z_jZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bZ_j = -Z_jZ_b,\ b \neq j)) \\
 &= -\left(Y_aZ_j\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ と }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= \left(Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ と }\blkref{matrix_double_negation}) \\
 &= Z_j\left(Y_aZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -3559,11 +3564,11 @@ Z_jZ_j
 &= Y_a\left(-Y_jZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bY_j = -Y_jZ_b)) \\
 &= -\left(Y_aY_j\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ と }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= \left(Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ と }\blkref{matrix_double_negation}) \\
 &= Y_j\left(Y_aZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -3585,7 +3590,7 @@ Z_jZ_j
 &= Z_j\left(-Z_jY_j\right) - \left(Z_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= -\left(Z_jZ_j\right)Y_j - \left(Z_jZ_j\right)Y_j
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ と }\blkref{negation_factors_out_of_right_factor}) \\
 &= -I\,Y_j - I\,Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_jZ_j = I)) \\
 &= -Y_j - Y_j
@@ -3609,7 +3614,7 @@ Z_jZ_j
 &= Z_j - \left(-Z_jY_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= Z_j + Z_j\left(Y_jY_j\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{・}\blkref{negation_factors_out_of_left_factor}\text{・}\blkref{matrix_difference_is_sum_with_negation}\text{ と }\blkref{matrix_double_negation}) \\
 &= Z_j + Z_j\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j + Z_j
@@ -3637,7 +3642,7 @@ Z_jZ_j
 &= Y_m - \left(-Y_mZ_{m+1}\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= Y_m + Y_m\left(Z_{m+1}Z_{m+1}\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{・}\blkref{negation_factors_out_of_left_factor}\text{・}\blkref{matrix_difference_is_sum_with_negation}\text{ と }\blkref{matrix_double_negation}) \\
 &= Y_m + Y_m\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m + Y_m
@@ -3657,7 +3662,7 @@ Z_jZ_j
 &= Y_m\left(-Y_mZ_{m+1}\right) - \left(Y_mY_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= -\left(Y_mY_m\right)Z_{m+1} - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ と }\blkref{negation_factors_out_of_right_factor}) \\
 &= -I\,Z_{m+1} - I\,Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_mY_m = I)) \\
 &= -Z_{m+1} - Z_{m+1}
@@ -3685,7 +3690,7 @@ Z_jZ_j
 &= -\left(Y_{M_{\mathrm{col}}} - \left(-Y_{M_{\mathrm{col}}}Z_1\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right)\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{・}\blkref{negation_factors_out_of_left_factor}\text{・}\blkref{matrix_difference_is_sum_with_negation}\text{ と }\blkref{matrix_double_negation}) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\,I\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\right)
@@ -3711,7 +3716,7 @@ Z_jZ_j
 &= -\left(Y_{M_{\mathrm{col}}}\left(-Y_{M_{\mathrm{col}}}Z_1\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(-\left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1 - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ と }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-I\,Z_1 - I\,Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}} = I)) \\
 &= -\left(-Z_1 - Z_1\right)
@@ -7473,7 +7478,7 @@ e_- := \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr) \in \mathbb{C}
       displayMath(String.raw`\begin{aligned}
 a^2 + b^2
 &= (\cosh K_1)_{\mathbb{C}}(\cosh K_1)_{\mathbb{C}} + (\sinh K_1)_{\mathbb{C}}(\sinh K_1)_{\mathbb{C}}
-&&(\because\ a, b\ \text{の定義と二乗の記法})\\
+&&(\because\ a, b\ \text{の定義と}\ \blkref{square_of_complex_number_is_product})\\
 &= \bigl(\cosh K_1 \cosh K_1\bigr)_{\mathbb{C}} + \bigl(\sinh K_1 \sinh K_1\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_product}\ \text{を 2 箇所へ})\\
 &= \bigl(\cosh K_1 \cosh K_1 + \sinh K_1 \sinh K_1\bigr)_{\mathbb{C}}
@@ -7505,7 +7510,7 @@ a^2 + b^2
       displayMath(String.raw`\begin{aligned}
 a^2 - b^2
 &= (\cosh K_1)_{\mathbb{C}}(\cosh K_1)_{\mathbb{C}} - (\sinh K_1)_{\mathbb{C}}(\sinh K_1)_{\mathbb{C}}
-&&(\because\ a, b\ \text{の定義と二乗の記法})\\
+&&(\because\ a, b\ \text{の定義と}\ \blkref{square_of_complex_number_is_product})\\
 &= \bigl(\cosh K_1 \cosh K_1\bigr)_{\mathbb{C}} - \bigl(\sinh K_1 \sinh K_1\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_product}\ \text{を 2 箇所へ})\\
 &= \bigl(\cosh K_1 \cosh K_1\bigr)_{\mathbb{C}} + (-1_{\mathbb{C}})\bigl(\sinh K_1 \sinh K_1\bigr)_{\mathbb{C}}
@@ -7519,7 +7524,7 @@ a^2 - b^2
 &= \bigl(\cosh K_1 \cosh K_1 + (-(\sinh K_1 \sinh K_1))\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \sinh K_1 \sinh K_1))\\
 &= \bigl((\cosh K_1)^2 - (\sinh K_1)^2\bigr)_{\mathbb{C}}
-&&(\because\ \mathbb{R}\ \text{の差と二乗の記法})\\
+&&(\because\ \mathbb{R}\ \text{の差の記法と}\ \blkref{square_of_real_number_is_product})\\
 &= (1)_{\mathbb{C}}
 &&(\because\ \blkref{cosh_sinh_basic_properties}\ (2))\\
 &= 1_{\mathbb{C}}

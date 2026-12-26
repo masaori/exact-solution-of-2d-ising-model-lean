@@ -18,6 +18,7 @@
 必要十分版は `Ising2D/NecSuf/PositiveSquareInjective.lean` の `NecSuf.positive_square_injective'`
 （零因子の無い環で、`b a = a b`、前順序と `AddLeftStrictMono` だけ）。特殊化は `ClaimPositiveRealSquareInjectiveFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfNonzeroIsNonzero
 import Mathlib.Data.Real.Basic
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 
@@ -44,8 +45,10 @@ theorem positive_real_square_injective {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     have h1 : (a - b) * (a + b) = 0 := factor_difference_of_squares_eq_zero h
     have hpos : a + b > 0 := add_pos ha hb               -- 正の実数の和は正
     have hne : a + b ≠ 0 := ne_of_gt hpos                -- 正の実数は 0 でない
-    have hsub : a - b = 0 :=
-      (mul_eq_zero.1 h1).resolve_right hne               -- ℝ は整域
+    have hsub : a - b = 0 := by
+      by_contra hsub0
+      exact real_product_of_nonzero_is_nonzero _ _ hsub0 hne h1
+                                                         -- `real_product_of_nonzero_is_nonzero` の対偶
     exact sub_eq_zero.1 hsub                             -- 両辺に `b` を加える
   · intro h
     rw [h]                                               -- `a^2` の `a` へ `a = b` を代入する

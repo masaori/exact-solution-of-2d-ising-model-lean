@@ -539,7 +539,7 @@ X - O
     kind: "claim",
     title: { text: "A finite sum of zero matrices is the zero matrix" },
     labels: ["finite_sum_of_zero_matrices"],
-    lean: ["Ising2D.finite_sum_of_zero_matrices"],
+    lean: ["Ising2D.finite_sum_of_zero_matrices", "Ising2D.finite_sum_of_zero_matrices_tensorPow"],
     statement: [
       paragraph([
         "For ",
@@ -2613,7 +2613,7 @@ X - (-Y)
     kind: "claim",
     title: { text: "Multiplying by the zero matrix from the left gives the zero matrix" },
     labels: ["zero_matrix_is_left_zero_of_mat_mult"],
-    lean: ["Ising2D.zero_matrix_mul", "Ising2D.zero_matrix_mul_apply", "Ising2D.zero_matrix_mul_tensorPow"],
+    lean: ["Ising2D.zero_matrix_mul", "Ising2D.zero_matrix_mul_apply", "Ising2D.zero_matrix_mul_tensorPow", "Ising2D.zero_matrix_mulVec"],
     statement: [
       paragraph([
         "Let ",
@@ -7860,7 +7860,7 @@ W E_{KL}
 &= \left(\sum_{I,J} w_{IJ}E_{IJ}\right)E_{KL}
 &&(\because W \text{: expansion in the basis } \mathcal{E} \text{}) \\
 &= \sum_{I,J} w_{IJ}(E_{IJ}E_{KL})
-&&(\because \text{bilinearity of the product}\text{. }\blkref{finite_sum_of_matrices_distributes_in_left_factor}) \\
+&&(\because \text{bilinearity of the product}\text{. }\blkref{finite_sum_of_matrices_distributes_in_left_factor}\text{, }\blkref{scalar_multiple_factors_out_of_left_factor}) \\
 &= \sum_{I,J} w_{IJ}\delta_{JK}E_{IL}
 &&(\because \text{the product formula of Step 2}) \\
 &= \sum_{I\in\{1,2\}^M} w_{IK}E_{IL}
@@ -7874,11 +7874,11 @@ E_{KL} W
 &= E_{KL}\left(\sum_{I,J} w_{IJ}E_{IJ}\right)
 &&(\because W \text{: expansion in the basis } \mathcal{E} \text{}) \\
 &= \sum_{I,J} w_{IJ}(E_{KL}E_{IJ})
-&&(\because \text{bilinearity of the product}\text{. }\blkref{finite_sum_of_matrices_distributes_in_right_factor}) \\
+&&(\because \text{bilinearity of the product}\text{. }\blkref{finite_sum_of_matrices_distributes_in_right_factor}\text{, }\blkref{scalar_multiple_factors_out_of_right_factor}) \\
 &= \sum_{I,J} w_{IJ}\delta_{LI}E_{KJ}
 &&(\because \text{the product formula of Step 2}) \\
 &= \sum_{J\in\{1,2\}^M} w_{LJ}E_{KJ}
-&&(\because \delta_{LI} \text{ is nonzero only for } I=L \text{}\text{. }\blkref{finite_sum_of_matrices_with_single_nonzero_term})
+&&(\because \delta_{LI} \text{ is nonzero only for } I=L \text{, and the terms with }I \neq L\text{ are sums of zero matrices, hence }O\text{ (}\blkref{finite_sum_of_zero_matrices}\text{). }\blkref{finite_sum_of_matrices_with_single_nonzero_term})
 \end{aligned}`,
       ),
       paragraph([
@@ -7981,7 +7981,7 @@ W
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "Norms of column vectors and matrices, and convergence" },
     labels: ["def_matrix_norm"],
-    lean: ["Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq", "Ising2D.vecNorm_eq_sqrt_sum_abs_sq", "Ising2D.real_sequence_tendsto_iff", "Ising2D.complex_sequence_tendsto_iff", "Ising2D.matrix_sequence_tendsto_iff", "Ising2D.tensorPow_sequence_tendsto_iff", "Ising2D.limUnder_matrix_eq_of_tendsto"],
+    lean: ["Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq", "Ising2D.vecNorm_eq_sqrt_sum_abs_sq", "Ising2D.vecNormSq_eq_sum", "Ising2D.real_sequence_tendsto_iff", "Ising2D.complex_sequence_tendsto_iff", "Ising2D.matrix_sequence_tendsto_iff", "Ising2D.tensorPow_sequence_tendsto_iff", "Ising2D.limUnder_matrix_eq_of_tendsto"],
     statement: [
       paragraph([
         "Let ",
@@ -8116,10 +8116,10 @@ W
     ],
     proof: [
       displayMath(String.raw`\begin{aligned}
-u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
+u^2&=u\cdot u &&(\because\ \blkref{square_of_real_number_is_product})\\
 &\le v\cdot u &&(\because\ u\le v,\ u\ge0)\\
 &\le v\cdot v &&(\because\ u\le v,\ v\ge0)\\
-&=v^2 &&(\because\ \text{definition of the square})
+&=v^2 &&(\because\ \blkref{square_of_real_number_is_product})
 \end{aligned}`),
     ],
     conversion: {
@@ -8331,7 +8331,7 @@ R^2
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "Basic properties of the norm (nondegeneracy, homogeneity, triangle inequality)" },
     labels: ["matrix_norm_triangle_inequality"],
-    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
+    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.matrix_limit_unique_of_tendsto", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
     statement: [
       paragraph([
         "For the norm of ",

@@ -56,6 +56,9 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimWEqVPlusOnEvenSe
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimSumOverBinaryWordsEntrywise
@@ -660,29 +663,52 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     funext k
     show star (Complex.I * (q k - star (q k))) = Complex.I * (q k - star (q k))
     rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, star_star, hconjI]
-    ring
+    calc (-Complex.I) * (star (q k) - q k)
+        = (-Complex.I) * (-(q k - star (q k))) := by rw [complex_reversed_difference]
+      _ = -(Complex.I * (-(q k - star (q k)))) := neg_I_mul_eq_neg_of_I_mul _
+      _ = -(-(Complex.I * (q k - star (q k)))) := by rw [mul_neg_eq_neg_mul_complex]
+      _ = Complex.I * (q k - star (q k)) := complex_double_negation _
+  have hpc : q + star q = (1 + zc) • q := by
+    rw [hqbar, add_smul, one_smul_confVec_from_matrix_for_half_integer_product]
+  have hp'c : Complex.I • (q - star q) = (Complex.I * (1 - zc)) • q := by
+    calc Complex.I • (q - star q)
+        = Complex.I • (q - zc • q) := by rw [hqbar]
+      _ = Complex.I • ((1 - zc) • q) := by
+          rw [sub_smul, one_smul_confVec_from_matrix_for_half_integer_product]
+      _ = (Complex.I * (1 - zc)) • q := scalar_multiple_is_associative_confVec _ _ _
   have hpIm : ∃ z, q + star q = F.Qproj Finset.univ *ᵥ z := by
-    rw [hqbar, show q + zc • q = (1 + zc) • q by rw [add_smul, one_smul_confVec_from_matrix_for_half_integer_product]]
+    rw [hpc]
     exact hmemIm _
   have hp'Im : ∃ z, Complex.I • (q - star q) = F.Qproj Finset.univ *ᵥ z := by
-    rw [hqbar, show Complex.I • (q - zc • q) = (Complex.I * (1 - zc)) • q by
-      calc Complex.I • (q - zc • q)
-          = Complex.I • ((1 - zc) • q) := by rw [sub_smul, one_smul_confVec_from_matrix_for_half_integer_product]
-        _ = (Complex.I * (1 - zc)) • q := scalar_multiple_is_associative_confVec _ _ _]
+    rw [hp'c]
     exact hmemIm _
+  -- `c ≠ 0` なら `v = cq ≠ 0`（`q_{k_0} ≠ 0` なる `k_0` で、`v_{k_0} = 0` なら `q_{k_0} = c^{-1}(c q_{k_0}) = 0`）
+  have hcq : ∀ c : ℂ, c ≠ 0 → c • q ≠ 0 := by
+    intro c hc h
+    apply hq0
+    funext k0
+    have hk0 : c * q k0 = 0 := congrFun h k0
+    show q k0 = 0
+    obtain ⟨y, _, hy⟩ := complex_numbers_form_a_field_chain_exists_inv c hc
+    calc q k0 = 1 * q k0 := (complex_numbers_form_a_field_one_mul _).symm
+      _ = (y * c) * q k0 := by rw [hy]
+      _ = y * (c * q k0) := complex_numbers_form_a_field_mul_assoc _ _ _
+      _ = 0 := by rw [hk0, complex_times_zero_is_zero]
   have hw : ∃ w : Conf (r + 1) → ℂ, w ≠ 0 ∧ star w = w ∧ ∃ z, w = F.Qproj Finset.univ *ᵥ z := by
-    by_cases h1 : q + star q = 0
-    · refine ⟨Complex.I • (q - star q), ?_, hp', hp'Im⟩
-      intro h2
-      apply hq0
-      funext k
-      have e1 : q k + star (q k) = 0 := congrFun h1 k
-      have e2 : Complex.I * (q k - star (q k)) = 0 := congrFun h2 k
-      have e3 : q k - star (q k) = 0 :=
-        (mul_eq_zero.mp e2).resolve_left Complex.I_ne_zero
-      show q k = 0
-      linear_combination (e1 + e3) / 2
-    · exact ⟨q + star q, h1, hp, hpIm⟩
+    by_cases h1 : 1 + zc = 0
+    · -- `1 + z = 0` と `i(1 − z) = 0` が同時に成り立つと `z = -1` かつ `z = 1` で矛盾する
+      have h2 : Complex.I * (1 - zc) ≠ 0 := by
+        intro h2
+        have h3 : 1 - zc = 0 := (mul_eq_zero.mp h2).resolve_left Complex.I_ne_zero
+        have hz1 : zc = 1 := (sub_eq_zero.mp h3).symm
+        rw [hz1] at h1
+        norm_num at h1
+      refine ⟨Complex.I • (q - star q), ?_, hp', hp'Im⟩
+      rw [hp'c]
+      exact hcq _ h2
+    · refine ⟨q + star q, ?_, hp, hpIm⟩
+      rw [hpc]
+      exact hcq _ h1
   obtain ⟨w, hw0, hwstar, hwIm⟩ := hw
   -- 実ベクトル `v` で `ι(v) = w`、`x_0 = v / ‖v‖`
   obtain ⟨v, hv⟩ := exists_cvec_eq_of_star_eq_self hwstar

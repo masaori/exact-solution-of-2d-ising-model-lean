@@ -699,7 +699,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
       ),
       paragraph([
         math(String.raw`(f_I)`),
-        " が基底だから（第 ", math(String.raw`I`), " 成分を取り、", ref("finite_sum_of_matrices_entrywise"), "、", ref("finite_sum_with_single_nonzero_term"), "、", ref("complex_numbers_form_a_field"), " による）すべての ",
+        " が基底だから（第 ", math(String.raw`I`), " 成分を取り、", ref("finite_sum_of_matrices_entrywise"), "、", ref("finite_sum_with_single_nonzero_term"), "、", ref("finite_sum_of_complex_zeros"), "、", ref("complex_numbers_form_a_field"), " による）すべての ",
         math(String.raw`I`),
         " で ",
         math(String.raw`c_{I,K}=0`),
@@ -1016,7 +1016,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{I,J\in\mathcal{I}}A_{\nu(I),\nu(J)}\,\delta_{I,K}\,\delta_{J,L}
 &&(\because\ \text{上の}\ (E_{I,J})_{\nu(K),\nu(L)}=\delta_{I,K}\delta_{J,L})\\
 &= A_{\nu(K),\nu(L)}
-&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{は}\ (I,J)=(K,L)\ \text{のときだけ}\ 1\ \text{で他は}\ 0\text{。}\blkref{finite_sum_with_single_nonzero_term}\text{、}\blkref{complex_times_zero_is_zero}\text{、}\blkref{complex_numbers_form_a_field})
+&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{は}\ (I,J)=(K,L)\ \text{のときだけ}\ 1\ \text{で他は}\ 0\text{。}\blkref{finite_sum_with_single_nonzero_term}\text{、}\blkref{finite_sum_of_complex_zeros}\text{、}\blkref{complex_times_zero_is_zero}\text{、}\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       paragraph([

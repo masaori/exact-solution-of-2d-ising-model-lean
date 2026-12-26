@@ -22,6 +22,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshIsEven
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -303,9 +304,9 @@ theorem trace_Vprime_inv {r : ℕ} (F : HatFermiSetup (r + 1)) :
 /-- 本文 Step 4 の各因子の正値性。 -/
 theorem two_cosh_half_step4 (x : ℝ) : 2 * Real.cosh (x / 2) > 0 :=
   calc 2 * Real.cosh (x / 2)
-      ≥ 2 * 1 := mul_le_mul_of_nonneg_left (cosh_at_least_one (x / 2)) two_pos.le
+      ≥ 2 * 1 := mul_le_mul_of_nonneg_left (cosh_at_least_one (x / 2)) real_zero_less_than_two.le
     _ = 2 := mul_one 2
-    _ > 0 := two_pos
+    _ > 0 := real_zero_less_than_two
 
 theorem prod_two_cosh_half_pos_step4 {r : ℕ} (F : HatFermiSetup (r + 1)) :
     ∏ j : Fin (r + 1),

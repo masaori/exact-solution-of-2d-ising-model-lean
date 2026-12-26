@@ -388,12 +388,12 @@ theorem Vprime_mul_Qproj (T : Finset (HatIdx M)) :
       (tendsto_iff_norm_sub_tendsto_zero.1 hEQ)
       (tendsto_iff_norm_sub_tendsto_zero.1 hright)
   calc F.Vprime * Q
-      = (limUnder atTop (fun K => F.partialExpSum K)) * Q := by rw [hE.limUnder_eq]
-    _ = limUnder atTop (fun K => F.partialExpSum K * Q) := by rw [hE.limUnder_eq, hEQ.limUnder_eq]
+      = (limUnder atTop (fun K => F.partialExpSum K)) * Q := by rw [limUnder_matrix_eq_of_tendsto _ _ hE]
+    _ = limUnder atTop (fun K => F.partialExpSum K * Q) := by rw [limUnder_matrix_eq_of_tendsto _ _ hE, limUnder_matrix_eq_of_tendsto _ _ hEQ]
     _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) :=
           congrArg (limUnder atTop) hsame
     _ = Complex.exp G • Q := by
-          rw [← hsame, hEQ.limUnder_eq]
+          rw [← hsame, limUnder_matrix_eq_of_tendsto _ _ hEQ]
           exact hunique
     _ = ((Real.exp (F.gval T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
 
@@ -435,12 +435,12 @@ theorem Qproj_mul_Vprime (T : Finset (HatIdx M)) :
       (tendsto_iff_norm_sub_tendsto_zero.1 hQE)
       (tendsto_iff_norm_sub_tendsto_zero.1 hright)
   calc Q * F.Vprime
-      = Q * (limUnder atTop (fun K => F.partialExpSum K)) := by rw [hE.limUnder_eq]
-    _ = limUnder atTop (fun K => Q * F.partialExpSum K) := by rw [hE.limUnder_eq, hQE.limUnder_eq]
+      = Q * (limUnder atTop (fun K => F.partialExpSum K)) := by rw [limUnder_matrix_eq_of_tendsto _ _ hE]
+    _ = limUnder atTop (fun K => Q * F.partialExpSum K) := by rw [limUnder_matrix_eq_of_tendsto _ _ hE, limUnder_matrix_eq_of_tendsto _ _ hQE]
     _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) :=
           congrArg (limUnder atTop) hsame
     _ = Complex.exp G • Q := by
-          rw [← hsame, hQE.limUnder_eq]
+          rw [← hsame, limUnder_matrix_eq_of_tendsto _ _ hQE]
           exact hunique
     _ = ((Real.exp (F.gval T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
 

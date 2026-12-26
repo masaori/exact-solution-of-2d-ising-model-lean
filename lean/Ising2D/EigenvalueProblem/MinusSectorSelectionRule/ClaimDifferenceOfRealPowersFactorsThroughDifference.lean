@@ -28,6 +28,7 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -60,7 +61,7 @@ theorem difference_of_real_powers_factors_through_difference (a b : ℝ) (ha : 0
     have hb1 : ∏ _j : Fin 1, b = b :=
       finset_prod_fin_real_eq_finite_product_of_real_numbers.1 (fun _ => b) 0 finIndexToZZ_one_zero_of_real_powers
     -- `S := 1 > 0`（順序体 `ℝ` で `0 < 1`）
-    refine ⟨1, zero_lt_one, ?_⟩
+    refine ⟨1, real_zero_less_than_one, ?_⟩
     calc ∏ _j : Fin 1, a - ∏ _j : Fin 1, b
         = a - ∏ _j : Fin 1, b := by rw [ha1]            -- `Π_{j=1}^{1} a = a`
       _ = a - b := by rw [hb1]                          -- `Π_{j=1}^{1} b = b`

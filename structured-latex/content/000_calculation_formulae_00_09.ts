@@ -358,7 +358,7 @@ a>0\ \land\ b>0
 &&(\because\ \text{正の実数は }0\text{ でない})\\
 (a-b)(a+b)=0\ \land\ a+b\ne0
 &\Longrightarrow a-b=0
-&&(\because\ \mathbb R\text{ は整域})\\
+&&(\because\ \blkref{real_product_of_nonzero_is_nonzero}\text{ の対偶})\\
 &\Longrightarrow a=b
 &&(\because\ \text{両辺に }b\text{ を加える})
 \end{aligned}`),
@@ -558,7 +558,7 @@ s^2
 &= s\cdot s
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to s)\bigr)\\
 &> (1+x)\cdot 1
-&&(\because\ s>1+x>0\ \text{と}\ s>1>0\text{、順序体の乗法の単調性})\\
+&&(\because\ s>1+x>0\ \text{と}\ s>1>0\ (\blkref{real_zero_less_than_one})\text{、順序体の乗法の単調性})\\
 &= 1+x
 &&(\because\ 1\ \text{は乗法の単位元})\\
 &> x
@@ -599,6 +599,7 @@ s^2
           math(String.raw`\varepsilon:=\min\left\{1,\ \dfrac{x-y^2}{2y+1}\right\}\in\mathbb{R}`),
           " とおく（",
           math(String.raw`2y+1\ge 1>0`),
+          "（", ref("real_zero_less_than_one"), "）",
           " なので商は定義され、",
           math(String.raw`x-y^2>0`),
           " より ",
@@ -2311,7 +2312,7 @@ T_B(X - W)
     kind: "claim",
     title: { text: "複素数の零の有限和は零" },
     labels: ["finite_sum_of_complex_zeros"],
-    lean: ["Ising2D.finite_sum_of_complex_zeros"],
+    lean: ["Ising2D.finite_sum_of_complex_zeros", "Ising2D.finite_sum_of_complex_zeros_fintype"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),

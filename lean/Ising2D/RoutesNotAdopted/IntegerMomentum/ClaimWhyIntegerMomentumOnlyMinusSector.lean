@@ -50,8 +50,9 @@ private theorem Y_ne_zero_inWhyMinusOnly (m : Fin M) : Y m ≠ (0 : TensorPow M)
   exact zero_ne_one h1
 
 /-- **原文第 1 式**: `[H_2, hat(Z)_μ^{(-)}] = -2 hat(Y)_μ`。サイトごとの `[H_2, Z_j] = -2 Y_j` を和へ代入する。 -/
-theorem lie_H2_hatZMinus_eq (μ : ℤ) :
+theorem lie_H2_hatZMinus_eq (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatZMinus M μ⁆ = (-2 : ℂ) • hatY M μ := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M hM⟩
   calc
     ⁅H2 M, hatZMinus M μ⁆
         = ⁅H2 M, ∑ j : Fin M, expPhase M (((j : ℕ) + 1 : ℤ) * μ) • Z j⁆ := by
@@ -80,7 +81,7 @@ theorem lie_H2_hatZPlus_eq (hM : M ≠ 0) (μ : ℤ) :
             Algebra.smul_mul_assoc, smul_sub]
           abel
     _ = (-2 : ℂ) • hatY M μ - (2 * expPhase M μ) • ((-2 : ℂ) • Y (firstSite M hM)) := by
-          rw [lie_H2_hatZMinus_eq, commutator_H2_integer_Z_site]
+          rw [lie_H2_hatZMinus_eq hM, commutator_H2_integer_Z_site]
     _ = (-2 : ℂ) • hatY M μ + (4 * expPhase M μ) • Y (firstSite M hM) := by
           rw [smul_smul, sub_eq_add_neg, ← neg_smul]
           congr 2
@@ -107,7 +108,7 @@ theorem lie_H2_hatZPlus_ne_lie_H2_hatZMinus (hM : M ≠ 0) (μ : ℤ) :
 /-- 同じことを「2 つの交換子が一致しない」形で述べたもの。 -/
 theorem lie_H2_hatZPlus_ne_hatZMinus (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatZPlus M μ⁆ ≠ ⁅H2 M, hatZMinus M μ⁆ := by
-  rw [lie_H2_hatZMinus_eq]
+  rw [lie_H2_hatZMinus_eq hM]
   exact lie_H2_hatZPlus_ne_lie_H2_hatZMinus hM μ
 
 end Ising2D

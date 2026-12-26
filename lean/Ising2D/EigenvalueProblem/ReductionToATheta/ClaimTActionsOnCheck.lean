@@ -36,7 +36,7 @@
 | `V2_exponential_representation`、`V2_invertible` の `a`・`Y` | `V2_exponential_representation` の書き換えと `V2H2Form` の展開の 1 段 |
 | `scalar_multiple_factors_out_of_left_factor` を 2 回、`_right_factor`、`scalar_multiple_is_associative` | `smul_mul_matrix_tensorPow`・`mul_smul_matrix_tensorPow`・`scalar_multiple_is_associative_tensorPow` |
 | `real_inclusion_preserves_product`（`a_ℂ(a^{-1})_ℂ = (aa^{-1})_ℂ`）、ℝ で `aa^{-1} = 1`、`1_ℂ` の略記、`scalar_multiple_by_one` | `real_inclusion_mul`・`mul_inv_cancel₀`（ℝ）・`Complex.ofReal_one`・`one_smul_tensorPow` |
-| `exp_X_Y_exp_-X` | `matExp_conj_eq_tsum` |
+| `exp_X_Y_exp_-X` | `matExp_conj_eq_adSeriesSum` |
 | `extract_taylor_coefficient_of_check_Z_Y` (h1.z)(h1.y)(h2.z)(h2.y) | `extract_taylor_H1Plus_checkZ` ほか |
 
 `calc_of_TxT_check_Z_Y` は、人手どおり 4 式の列を 2 列並べ（`ActsBy` の定義）、`def_B1_theta_B2` の成分と
@@ -109,15 +109,13 @@ theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       -- 単元 `V1plusHalfUnits` の値は `exp(X)`）
     _ = matExp ((Complex.I / 2 * K1) • H1plus M) * checkZ M μ *
           matExp (-((Complex.I / 2 * K1) • H1plus M)) := by
-            have h : ((V1plusHalfUnits M (K1 : ℂ) : (TensorPow M)ˣ) : TensorPow M)
-                * matExp (-((Complex.I / 2 * K1) • H1plus M)) = 1 := by
-              rw [V1plusHalfUnits_val, V1plusHalf]
-              exact (matExp_mul_matExp_neg ((Complex.I / 2 * K1) • H1plus M)).1
-            rw [Units.inv_eq_of_mul_eq_one_right h]
+            have hu : V1plusHalfUnits M (K1 : ℂ) = matExpUnitsOfExpProduct ((Complex.I / 2 * K1) • H1plus M) :=
+              Units.ext rfl
+            rw [hu]
+            rfl
       -- `exp_X_Y_exp_-X`
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
-          adPow ((Complex.I / 2 * K1) • H1plus M) n (checkZ M μ) :=
-        matExp_conj_eq_tsum _ _
+    _ = adSeriesSum ((Complex.I / 2 * K1) • H1plus M) (checkZ M μ) :=
+        matExp_conj_eq_adSeriesSum _ _
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.z)
     _ = Complex.cosh K1 • checkZ M μ
           + (Complex.I * checkPhase M 1 μ * Complex.sinh K1) • checkY M μ :=
@@ -143,15 +141,13 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       -- 単元 `V1plusHalfUnits` の値は `exp(X)`）
     _ = matExp ((Complex.I / 2 * K1) • H1plus M) * checkY M μ *
           matExp (-((Complex.I / 2 * K1) • H1plus M)) := by
-            have h : ((V1plusHalfUnits M (K1 : ℂ) : (TensorPow M)ˣ) : TensorPow M)
-                * matExp (-((Complex.I / 2 * K1) • H1plus M)) = 1 := by
-              rw [V1plusHalfUnits_val, V1plusHalf]
-              exact (matExp_mul_matExp_neg ((Complex.I / 2 * K1) • H1plus M)).1
-            rw [Units.inv_eq_of_mul_eq_one_right h]
+            have hu : V1plusHalfUnits M (K1 : ℂ) = matExpUnitsOfExpProduct ((Complex.I / 2 * K1) • H1plus M) :=
+              Units.ext rfl
+            rw [hu]
+            rfl
       -- `exp_X_Y_exp_-X`
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
-          adPow ((Complex.I / 2 * K1) • H1plus M) n (checkY M μ) :=
-        matExp_conj_eq_tsum _ _
+    _ = adSeriesSum ((Complex.I / 2 * K1) • H1plus M) (checkY M μ) :=
+        matExp_conj_eq_adSeriesSum _ _
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.y)
     _ = (-Complex.I * checkPhase M (-1) μ * Complex.sinh K1) • checkZ M μ
           + Complex.cosh K1 • checkY M μ :=
@@ -163,7 +159,7 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
 `T_{V_2}(check(Z)_μ) = (cosh 2K_2^*)_ℂ check(Z)_μ + ((-i)(sinh 2K_2^*)_ℂ) check(Y)_μ`。
 人手の `T_{V_2}(check(Z)_μ)` の鎖と 1 対 1（3〜5 行目は 1 段、`Y = G_2` と `(1/n!)_ℂ` の行は段を持たない）。
 最後の行（`def_pair_of_matrices_times_column_of_numbers`）は `actsBy_TConj_V2_check` が受け持つ。 -/
-theorem TConj_V2_checkZ {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
+theorem TConj_V2_checkZ (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     TConj (V2Units M hK2) (checkZ M μ)
       = ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • checkZ M μ
           + (-Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • checkY M μ := by
@@ -196,17 +192,17 @@ theorem TConj_V2_checkZ {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     _ = (matExp Y * checkZ M μ) * matExp (-Y) :=
         one_smul_tensorPow _                               -- `scalar_multiple_by_one`
         -- 人手の次の行「準備の `Y = G_2`」は、Lean の `extract_taylor_H2_*` の生成子が `Y` と同じ式なので段を持たない
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (checkZ M μ) :=
-        matExp_conj_eq_tsum _ _                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Ž_μ`）
+    _ = adSeriesSum Y (checkZ M μ) :=
+        matExp_conj_eq_adSeriesSum _ _                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Ž_μ`）
         -- 人手の次の行（係数 `1/n!` を `(1/n!)_ℂ` と書く）は、Lean では係数が最初から `ℂ` の `(n! : ℂ)⁻¹` なので段を持たない
     _ = ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • checkZ M μ
           + (-Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • checkY M μ :=
-        (extract_taylor_H2_checkZ (Kstar K2) μ).2           -- `extract_taylor_coefficient_of_check_Z_Y` (h2.z)
+        (extract_taylor_H2_checkZ hM (Kstar K2) μ).2           -- `extract_taylor_coefficient_of_check_Z_Y` (h2.z)
 
 /-- **原文 第 4 式**（`V_2` は `def_transfer_matrix` の `V_2`）:
 `T_{V_2}(check(Y)_μ) = (i(sinh 2K_2^*)_ℂ) check(Z)_μ + (cosh 2K_2^*)_ℂ check(Y)_μ`。
 人手の `T_{V_2}(check(Y)_μ)` の鎖と 1 対 1（`TConj_V2_checkZ` と同じ段の分け方）。 -/
-theorem TConj_V2_checkY {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
+theorem TConj_V2_checkY (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     TConj (V2Units M hK2) (checkY M μ)
       = (Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • checkY M μ := by
@@ -239,12 +235,12 @@ theorem TConj_V2_checkY {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     _ = (matExp Y * checkY M μ) * matExp (-Y) :=
         one_smul_tensorPow _                               -- `scalar_multiple_by_one`
         -- 人手の次の行「準備の `Y = G_2`」は、Lean の `extract_taylor_H2_*` の生成子が `Y` と同じ式なので段を持たない
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (checkY M μ) :=
-        matExp_conj_eq_tsum _ _                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Y̌_μ`）
+    _ = adSeriesSum Y (checkY M μ) :=
+        matExp_conj_eq_adSeriesSum _ _                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Y̌_μ`）
         -- 人手の次の行（係数 `1/n!` を `(1/n!)_ℂ` と書く）は、Lean では係数が最初から `ℂ` の `(n! : ℂ)⁻¹` なので段を持たない
     _ = (Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • checkY M μ :=
-        (extract_taylor_H2_checkY (Kstar K2) μ).2           -- `extract_taylor_coefficient_of_check_Z_Y` (h2.y)
+        (extract_taylor_H2_checkY hM (Kstar K2) μ).2           -- `extract_taylor_coefficient_of_check_Z_Y` (h2.y)
 
 /-! ## 原文 `calc_of_TxT_check_Z_Y`（4 式を 2 列に並べる） -/
 
@@ -265,15 +261,15 @@ theorem actsBy_TConj_V1plusHalf (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
 
 /-- **原文 `calc_of_TxT_check_Z_Y` の第 2 式**（`V_2` は `def_transfer_matrix` の `V_2`）:
 `(T_{V_2}(check(Z)_μ), T_{V_2}(check(Y)_μ)) = (check(Z)_μ, check(Y)_μ) B_2`。 -/
-theorem actsBy_TConj_V2_check {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
+theorem actsBy_TConj_V2_check (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     ActsBy (TConj (V2Units M hK2)) (checkZ M μ) (checkY M μ)
       (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
   constructor
   · change TConj (V2Units M hK2) (checkZ M μ) = _
-    rw [TConj_V2_checkZ hK2 μ, B2mat_ofReal]                -- `def_B1_theta_B2` の成分
+    rw [TConj_V2_checkZ hM hK2 μ, B2mat_ofReal]                -- `def_B1_theta_B2` の成分
     rfl
   · change TConj (V2Units M hK2) (checkY M μ) = _
-    rw [TConj_V2_checkY hK2 μ, B2mat_ofReal]
+    rw [TConj_V2_checkY hM hK2 μ, B2mat_ofReal]
     rfl
 
 /-! ## 共役写像の一般線型性と半指数行列への特殊化 -/

@@ -29,6 +29,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -43,7 +44,7 @@ theorem one_lt_gamma1R_thetaTilde_checkIndex (P : IsingParam) (hM : M ≠ 0) {μ
   have hg_ge : 1 ≤ gamma1R P.const (thetaTilde M μ) :=
     (gamma1_lower_bound_all_theta P (thetaTilde M μ)).2
   have hg_pos : 0 < gamma1R P.const (thetaTilde M μ) :=
-    lt_of_lt_of_le one_pos hg_ge
+    lt_of_lt_of_le real_zero_less_than_one hg_ge
   -- `gamma_2_theta_tilde_nonzero`、`det_A_theta_tilde` から `g² > 1`。
   have hsq_gt : 1 < gamma1R P.const (thetaTilde M μ) ^ 2 :=
     one_lt_gamma1R_sq_thetaTilde P hM μ

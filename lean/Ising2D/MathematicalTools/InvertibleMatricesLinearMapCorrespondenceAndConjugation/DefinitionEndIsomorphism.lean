@@ -22,6 +22,7 @@
 使って `Θ_{I,J}(v) := Σ_K v_K Θ_{I,J}(f_K)` と書き下し、`end` も `A` の基底 `(E_{I,J})` による係数 `A_{I,J}`
 （`A = Σ_{I,J} A_{I,J} E_{I,J}`。`sum_smul_endBasisMat`）を使って `end(A) := Σ_{I,J} A_{I,J} Θ_{I,J}` と書き下す。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.Representation
@@ -142,7 +143,7 @@ theorem sum_smul_endBasisMat (A : TensorPow M) :
       rw [Matrix.smul_apply, endBasisMat_apply, if_neg (fun h => hJ h.2), smul_zero]
   · intro I hI
     rw [finite_sum_of_matrices_entrywise_fintype]
-    refine Finset.sum_eq_zero fun J _ => ?_
+    refine finite_sum_of_complex_zeros_fintype _ fun J => ?_
     rw [Matrix.smul_apply, endBasisMat_apply, if_neg (fun h => hI h.1), smul_zero]
 
 /-- 人手 `def_end_iso` の `end(E_{I,J}) = Θ_{I,J}`（`end` の定義の基底上の値）。 -/

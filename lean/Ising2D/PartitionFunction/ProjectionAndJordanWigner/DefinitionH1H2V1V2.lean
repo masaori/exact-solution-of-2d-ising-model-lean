@@ -327,14 +327,10 @@ theorem indexedHyperbolicAbbreviations_pos
         (indexedHyperbolicAbbreviations K1 K2 K1star K2star).c2star := by
     simpa [indexedHyperbolicAbbreviations] using hSinhLtCoshK2star
   -- 人手本文の第4・第5段: `s_i`, `s_i^*` の正値性を定義から取り出す。
-  have hS1 : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s1 := by
-    simpa [indexedHyperbolicAbbreviations] using hSinhK1
-  have hS1star : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s1star := by
-    simpa [indexedHyperbolicAbbreviations] using hSinhK1star
-  have hS2 : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s2 := by
-    simpa [indexedHyperbolicAbbreviations] using hSinhK2
-  have hS2star : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s2star := by
-    simpa [indexedHyperbolicAbbreviations] using hSinhK2star
+  have hS1 : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s1 := hSinhK1
+  have hS1star : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s1star := hSinhK1star
+  have hS2 : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s2 := hSinhK2
+  have hS2star : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s2star := hSinhK2star
   -- 人手本文の第6・第7段: 推移律で `c_i`, `c_i^*` の正値性を得る。
   have hC1 : 0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).c1 :=
     lt_trans hS1 hS1LtC1

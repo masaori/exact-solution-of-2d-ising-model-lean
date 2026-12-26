@@ -64,6 +64,8 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionRealSequenceConvergence
 import Mathlib.Topology.Instances.Real.Lemmas
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -80,7 +82,7 @@ theorem abs_log_Z_sub_log_c_le
       ≤ Real.log 2 / N := by
   have hM1 : 1 ≤ M := le_trans (by norm_num) hM
   have hcN := real_log_of_power hc N hN                           -- `c^N ∈ ℝ_{>0}`、`log(c^N) = ι(N) log c`
-  have h2M := real_log_of_power (by norm_num : (0 : ℝ) < 2) M hM1 -- `2^M ∈ ℝ_{>0}`、`log(2^M) = ι(M) log 2`
+  have h2M := real_log_of_power real_zero_less_than_two M hM1 -- `2^M ∈ ℝ_{>0}`、`log(2^M) = ι(M) log 2`
   have hprod := real_log_of_product h2M.1 hcN.1                   -- `log(2^M c^N) = log(2^M) + log(c^N)`
   have hZ : 0 < Z N := lt_of_lt_of_le hcN.1 (h1 N hN)             -- `Z ∈ ℝ_{>0}`
   have hmono : ∀ u v : ℝ, 0 < u → u ≤ v → Real.log u ≤ Real.log v := fun u v hu huv => by
@@ -88,9 +90,9 @@ theorem abs_log_Z_sub_log_c_le
     · exact le_of_lt (real_log_strictly_increasing hu (hu.trans h) h)
                                                                   -- `u < v`: `real_log_strictly_increasing`
     · rw [h]                                                      -- `u = v`: 写像 `log` の値が一つに定まる
-  have hMR : (0 : ℝ) < M := lt_of_lt_of_le one_pos (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
+  have hMR : (0 : ℝ) < M := lt_of_lt_of_le real_zero_less_than_one (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
                                                                   -- `ι(M_col) ≥ 1 > 0`（`inclusion_zz_to_rr_of_positive_is_at_least_one`）
-  have hNR : (0 : ℝ) < N := lt_of_lt_of_le one_pos (inclusion_zz_to_rr_of_positive_is_at_least_one N hN)
+  have hNR : (0 : ℝ) < N := lt_of_lt_of_le real_zero_less_than_one (inclusion_zz_to_rr_of_positive_is_at_least_one N hN)
                                                                   -- `ι(N_row) ≥ 1 > 0`（同じ主張）
   have hMN : (0 : ℝ) < (M : ℝ) * N := (real_log_of_product hMR hNR).1
                                                                   -- `real_log_of_product` を `a = ι(M_col), b = ι(N_row)` で
@@ -138,7 +140,7 @@ theorem abs_log_Z_sub_log_c_le
 
 /-- **`log 2 > 0`**（人手証明 `limit_of_log_Z_in_N_row` の準備）。 -/
 theorem log_two_pos : Real.log 2 > 0 :=
-  calc Real.log 2 > Real.log 1 := real_log_strictly_increasing one_pos two_pos one_lt_two
+  calc Real.log 2 > Real.log 1 := real_log_strictly_increasing real_zero_less_than_one real_zero_less_than_two one_lt_two
                                         -- `real_log_strictly_increasing` を `1 < 2` に
     _ = Real.log (Real.exp 0) := by rw [real_scalar_exp_zero]
                                         -- `scalar_exp_zero`

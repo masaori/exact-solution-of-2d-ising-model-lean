@@ -2253,6 +2253,7 @@ v
         math(String.raw`0<y`),
         " と ",
         math(String.raw`0<1`),
+        "（", ref("real_zero_less_than_one"), "）",
         " より ",
         math(String.raw`y,1\in\mathbb{R}_{>0}`),
         " であり、",
@@ -2719,6 +2720,8 @@ m\ \text{奇数} & (b^{(m)})_{ij} = (\sigma^x)_{ij} = 0_{\mathbb{C}} = (0)_{\mat
         math(String.raw`2s_2 > 0`),
         "（",
         ref("real_product_of_positives_is_positive"),
+        "、",
+        ref("real_zero_less_than_two"),
         "）、よって同じく ",
         math(String.raw`q > 0`),
         " である。最後に、",
@@ -3105,7 +3108,7 @@ q\sinh K_2^* = \exp(-K_2)`,
         String.raw`\begin{aligned}
 \bigl(\exp(-K_2^*)\bigr)^2
 &= \exp(-K_2^*)\exp(-K_2^*)
-&&(\because \text{実数の二乗}) \\
+&&(\because \blkref{square_of_real_number_is_product}\ (r \to \exp(-K_2^*))) \\
 &= \exp(-2K_2^*)
 &&(\because \blkref{scalar_exp_product}) \\
 &= t
@@ -3239,8 +3242,8 @@ q\sinh K_2^* = \exp(-K_2)`,
         "、また ",
         math(String.raw`\cosh K_2 > 0`),
         " なので、",
-        ref("cosh_sinh_basic_properties"),
-        " (4) より ",
+        ref("positive_real_square_injective"),
+        " より ",
         math(String.raw`q/(2r) = \cosh K_2`),
         " である。",
       ]),
@@ -3507,7 +3510,7 @@ A
       displayMath(
         String.raw`\exp\!\left(K_2^*\sigma_m^x\right)
 = I\boxtimes\cdots\boxtimes\exp\!\left(K_2^*\sigma^x\right)\boxtimes\cdots\boxtimes I
-\quad (\because \text{指数級数の部分和へ直前の冪の等式を適用し、成分ごとの極限を取る})`,
+\quad (\because \text{指数級数の部分和へ直前の冪の等式を適用し、成分ごとの極限を取る。極限は }\blkref{matrix_norm_triangle_inequality}\ (4)\ \text{により一意})`,
       ),
       paragraph([
         "中間目標: 積にまとめる。相異なる ",

@@ -15,6 +15,7 @@
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -40,7 +41,7 @@ theorem cosh_monotone_on_nonnegative {u t : ℝ} (hu : 0 ≤ u) (hut : u ≤ t) 
   have h2 : Real.sinh a * Real.sinh b ≥ 0 := mul_nonneg h1.1 h1.2
                                                           -- 非負の実数の積は非負
   have h3 : 2 * Real.sinh a * Real.sinh b ≥ 0 := by
-    rw [mul_assoc]; exact mul_nonneg two_pos.le h2        -- 両辺に `2 > 0` を掛ける
+    rw [mul_assoc]; exact mul_nonneg real_zero_less_than_two.le h2        -- 両辺に `2 > 0` を掛ける
   -- 差の鎖
   have hdiff : Real.cosh t - Real.cosh u ≥ 0 :=
     calc Real.cosh t - Real.cosh u

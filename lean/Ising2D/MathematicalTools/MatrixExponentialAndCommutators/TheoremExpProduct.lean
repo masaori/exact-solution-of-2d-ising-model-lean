@@ -41,6 +41,7 @@
   `real_exp_add_of_exp_product`・`complex_exp_add_of_exp_product` として出す。有限和へ繰り返し当てる形は
   `real_exp_finset_sum_of_exp_product`（`ClaimScalarExpProductAndZero.lean`。1 項の和から始める、項の数についての帰納法）である。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleDistributesOverMatrixDifference
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimMatMultVectorDifference
@@ -310,6 +311,13 @@ theorem matrix_mul_pow_comm_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B *
       _ = (B ^ p * B) * A := (real_or_complex_matrix_mul_assoc _ _ _).symm                      -- 積の結合律
       _ = B ^ (p + 1) * A := by rw [pow_succ]                                  -- `B^pB = B^{p+1}`
 
+/-- `K`（`ℝ` または `ℂ`）の中で、非負整数 `a`・`b` の和の像は像の和である: `ℝ` の中の式
+（`inclusion_zz_to_rr_preserves_sum_of_nonnegatives`）を `K` へ移したもの。 -/
+theorem natCast_add_real_or_complex (a b : ℕ) : ((a + b : ℕ) : 𝕂) = (a : 𝕂) + (b : 𝕂) := by
+  have h : (((a + b : ℕ) : ℝ) : 𝕂) = (((a : ℝ) + (b : ℝ) : ℝ) : 𝕂) :=
+    congrArg _ (inclusion_zz_to_rr_preserves_sum_of_nonnegatives a b)
+  rwa [RCLike.ofReal_add, RCLike.ofReal_natCast, RCLike.ofReal_natCast, RCLike.ofReal_natCast] at h
+
 /-- 人手の Step 2（二項定理）: `AB = BA` なら `(A+B)^k = Σ_{j=0}^{k} C(k,j) A^jB^{k-j}`。 -/
 theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (k : ℕ) :
     (A + B) ^ k = ∑ j ∈ range (k + 1), ((k.choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k - j)) := by
@@ -361,7 +369,7 @@ theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (
       _ = ∑ j ∈ range (k + 1), (((k + 1).choose (j + 1) : ℕ) : 𝕂) • (A ^ (j + 1) * B ^ (k + 1 - (j + 1)))
           + (((k + 1).choose 0 : ℕ) : 𝕂) • (A ^ 0 * B ^ (k + 1 - 0)) := by
           -- Pascal の関係式 `C(k,j) + C(k,j+1) = C(k+1,j+1)` と `C(k,0) = 1 = C(k+1,0)`（`ad_binomial` の Step 1）
-          simp only [← Nat.cast_add, ad_binomial_pascal]
+          simp only [← natCast_add_real_or_complex, ad_binomial_pascal]
           rw [ad_binomial_pascal_zero k]
       _ = ∑ j ∈ range (k + 1 + 1), (((k + 1).choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k + 1 - j)) :=
           -- `j = 0` の項を和へ戻した
@@ -490,7 +498,7 @@ theorem one_le_norm_one_matrix [Nonempty m] : 1 ≤ ‖(1 : Matrix m m 𝕂)‖ 
     have := congrArg NNReal.toReal (Matrix.frobenius_nnnorm_one (n := m) (α := 𝕂))
     simpa [Real.coe_sqrt] using this
   rw [hI, norm_one, mul_one]
-  exact Real.one_le_sqrt.mpr (by exact_mod_cast Fintype.card_pos)
+  exact Real.one_le_sqrt.mpr (inclusion_zz_to_rr_of_positive_is_at_least_one _ Fintype.card_pos)
 
 /-- 人手の Step 4 の `‖A^j‖ ≤ ‖I‖ a^j`（`j ≥ 1` は `matrix_exp_series_converges` の Step 1 と `‖I‖ ≥ 1`、`j = 0` は `‖A^0‖ = ‖I‖`）。 -/
 theorem norm_matrix_pow_le_norm_one_mul [Nonempty m] (A : Matrix m m 𝕂) (j : ℕ) :

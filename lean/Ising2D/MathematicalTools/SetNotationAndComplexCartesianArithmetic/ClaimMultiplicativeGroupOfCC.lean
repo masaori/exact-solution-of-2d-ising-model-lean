@@ -47,6 +47,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimProductOfSumsOfTwoSquaresIdentity
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -126,7 +127,7 @@ theorem multiplicative_group_of_cc_chain_one_ne_zero : (1 : ℂ) ≠ 0 := by
       _ = 1 + 0 * 0 := by rw [(real_field_axioms.2.2.2.2.2.2.1 (1 : ℝ)).1]  -- `x·1 = x`（`x → 1`）
       _ = 1 + 0 := by rw [real_zero_times_is_zero 0]               -- `real_zero_times_is_zero`（`x → 0`）
       _ = 1 := (real_field_axioms.2.2.1 (1 : ℝ)).1                 -- `x + 0 = x`（`x → 1`）
-      _ > 0 := zero_lt_one                                         -- `ℝ` の順序
+      _ > 0 := real_zero_less_than_one                                         -- `ℝ` の順序
   exact (multiplicative_group_of_cc_chain_ne_zero_iff 1 0).2 hpos   -- `1_ℂ = (1, 0)` と上の同値
 
 /-- **`multiplicative_group_of_cc`** の証明の「逆元の存在」: `z = (a, b) ∈ ℂ^×` について

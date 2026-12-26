@@ -20,6 +20,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -147,7 +148,7 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
       calc 1 / D1
           = D2 * (1 / (D1 * D2)) := by field_simp             -- ℝ の四則。`D₁D₂ ≠ 0`
         _ ≤ D1 * (1 / (D1 * D2)) :=                          -- `D₂ ≤ D₁` の両辺に `1/(D₁D₂) > 0` を掛ける
-            mul_le_mul_of_nonneg_right hD21 (le_of_lt (one_div_pos.2 hD12pos))
+            mul_le_mul_of_nonneg_right hD21 (le_of_lt (one_div_real_pos hD12pos))
         _ = 1 / D2 := by field_simp                          -- 約分
     -- 差の各点評価の準備: `p - s ≤ p³/6`
     have hps : p - s ≤ p ^ 3 / 6 :=
@@ -204,7 +205,7 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
             _ ≤ D1 * D2 * (D1 + D2) / (D1 * D2 * (D1 + D2))
                   * (1 / (c0 * (1 + c0) * p ^ 3)) :=       -- `c₀(1+c₀)p³ ≤ D₁D₂(D₁+D₂)` の両辺に正の数を掛ける
                 mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hden hDDDpos.le)
-                  (one_div_pos.2 hK).le
+                  (one_div_real_pos hK).le
             _ = 1 / (c0 * (1 + c0) * p ^ 3) := by          -- 約分
                 rw [div_self (ne_of_gt hDDDpos), one_mul]
         calc 1 / D2 - 1 / D1

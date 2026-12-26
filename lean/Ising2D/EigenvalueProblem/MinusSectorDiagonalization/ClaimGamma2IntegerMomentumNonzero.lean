@@ -2,6 +2,7 @@
 本文 `gamma_2_theta_integer_momentum_nonzero` の具体版。
 零点の必要条件は本文の複素成分計算からこのファイル内で示す。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfPositiveIsNegative
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumIndexSet
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
@@ -212,7 +213,10 @@ theorem cos_thetaInteger_eq_neg_one_of_sin_eq_zero
     (div_eq_iff hMR).1 h3
   have h4Z : 2 * μ = k * (M : ℤ) := by
     rw [← inclusionNNtoZZ_eq_natCast]
-    exact_mod_cast h4
+    refine Int.cast_injective (α := ℝ) ?_
+    rw [inclusion_zz_to_rr_preserves_product, inclusion_zz_to_rr_preserves_product,
+      show ((2 : ℤ) : ℝ) = 2 by norm_num]
+    exact h4
   have hμ_bounds : 1 ≤ μ ∧ μ ≤ (M : ℤ) - 1 := hμ
   have hkodd : Odd k := by
     rcases Int.even_or_odd k with ⟨l, hl⟩ | hodd
@@ -278,7 +282,7 @@ theorem gamma2_thetaInteger_ne_zero
       (0 : ℝ) < P.const.s1 * P.const.c2 :=
           real_product_of_positives_is_positive _ _ P.s1_pos hc2_pos  -- `real_product_of_positives_is_positive`
       _ = -P.const.c1 := hchain
-      _ < 0 := neg_neg_of_pos hc1_pos
+      _ < 0 := real_negation_of_positive_is_negative _ hc1_pos
   exact lt_irrefl 0 hlt
 
 end Ising2D

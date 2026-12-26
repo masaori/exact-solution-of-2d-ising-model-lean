@@ -818,7 +818,7 @@ y
    \quad (\because \blkref{finite_sum_of_matrices_distributes_in_left_factor}) \\
 &= \sum_{k=0}^{m}\binom{m}{k}\,X\left(X^{k}Y(-X)^{m-k}\right)
    -\sum_{k=0}^{m}\binom{m}{k}\left(X^{k}Y(-X)^{m-k}\right)X
-   \quad (\because \text{taking the scalar } \binom{m}{k} \text{ out of the matrix products}) \\
+   \quad (\because \text{taking the scalar } \binom{m}{k} \text{ out of the matrix products; }\blkref{scalar_multiple_factors_out_of_right_factor}\text{, }\blkref{scalar_multiple_factors_out_of_left_factor}) \\
 &= \sum_{k=0}^{m}\binom{m}{k}\,(X\,X^{k})Y(-X)^{m-k}
    -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y\left((-X)^{m-k}X\right)
    \quad (\because \blkref{mat_mult_associative}) \\
@@ -834,7 +834,7 @@ y
 &= -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y\left(-(-X)^{m+1-k}\right)
    \quad (\because \text{Step 0}) \\
 &= -\sum_{k=0}^{m}\binom{m}{k}\left(-\left(X^{k}Y(-X)^{m+1-k}\right)\right)
-   \quad (\because \text{taking the sign out of the matrix product}) \\
+   \quad (\because \blkref{negation_factors_out_of_right_factor}) \\
 &= -\sum_{k=0}^{m}\left(-\left(\binom{m}{k}X^{k}Y(-X)^{m+1-k}\right)\right)
    \quad (\because \blkref{scalar_multiple_of_negated_matrix}) \\
 &= -\left(-\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m+1-k}\right)
@@ -877,7 +877,7 @@ y
 \mathrm{ad}_X^{m+1}(Y)
 &= \sum_{j=1}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}
    +\sum_{j=0}^{m}\binom{m}{j}X^{j}Y(-X)^{m+1-j}
-   \quad (\because \text{the two formulas above for the first and second terms}) \\
+   \quad (\because \text{writing the difference as a sum (}\blkref{matrix_difference_is_sum_with_negation}\text{), and the two formulas above for the first and second terms}) \\
 &= \left(\sum_{j=1}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}+O\right)
    +\left(\sum_{j=0}^{m}\binom{m}{j}X^{j}Y(-X)^{m+1-j}+O\right)
    \quad (\because \blkref{matrix_plus_zero_matrix}) \\
@@ -1183,7 +1183,7 @@ y
 &= X(Z+W)-(Z+W)X
 &&(\because\ \mathrm{ad}_X \text{: definition})\\
 &= (XZ+XW)-(ZX+WX)
-&&(\because\ \text{distributivity of matrix multiplication})\\
+&&(\because\ \text{distributivity of matrix multiplication; }\blkref{mat_mult_distributes_over_sum_in_right_factor}\text{, }\blkref{mat_mult_distributes_over_sum_in_left_factor})\\
 &= (XZ-ZX)+(XW-WX)
 &&(\because\ \text{commutativity and associativity of matrix addition})\\
 &= \mathrm{ad}_X(Z)+\mathrm{ad}_X(W)
@@ -1249,7 +1249,7 @@ P_N := \sum_{m=0}^{N}\frac{1}{m!}\,\mathrm{ad}_X^{m}(Y)`,
 &= \left\|C_N D_N-C_N D+C_N D-CD\right\|
    \quad (\because \text{the intermediate term } C_N D \text{ is subtracted and added}) \\
 &= \left\|C_N(D_N-D)+(C_N-C)D\right\|
-   \quad (\because \text{distributivity of matrix multiplication}) \\
+   \quad (\because \text{distributivity of matrix multiplication; }\blkref{mat_mult_distributes_over_sum_in_right_factor}\text{, }\blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
 &\le \left\|C_N(D_N-D)\right\|+\left\|(C_N-C)D\right\|
    \quad (\because \text{triangle inequality; }\blkref{matrix_norm_triangle_inequality}) \\
 &\le \left\|C_N\right\|\left\|D_N-D\right\|+\left\|C_N-C\right\|\left\|D\right\|
@@ -1304,7 +1304,11 @@ P_N := \sum_{m=0}^{N}\frac{1}{m!}\,\mathrm{ad}_X^{m}(Y)`,
       paragraph([
         "(the first time with ",
         math(String.raw`C_N=S_N(X),\ D_N=Y`),
-        " (a constant sequence), giving ",
+        " (a constant sequence; ",
+        math(String.raw`Y-Y=O`),
+        " by ",
+        ref("matrix_difference_zero_iff_equal"),
+        "), giving ",
         math(String.raw`S_N(X)Y\to\exp(X)Y`),
         ", and the second time with ",
         math(String.raw`C_N=S_N(X)Y,\ D_N=S_N(-X)`),

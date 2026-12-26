@@ -24,6 +24,7 @@
 数ベクトルの基底による展開後は `endTheta` の線型性と基底上の値を当てる。人手の番号 `ν : 𝓘 → {1,…,2^M}` は、
 Lean では数ベクトルと行列の添字が `I : Conf M` なので現れない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionEndIsomorphism
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndIsAlgebraIsomorphism
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
@@ -81,7 +82,7 @@ theorem end_agrees_with_matrix_vector_product (A : TensorPow M) (v : Conf M → 
         rw [finite_sum_with_single_nonzero_term_fintype _ L]
         · simp only [if_true, complex_numbers_form_a_field_mul_one]
         · intro I hI
-          exact Finset.sum_eq_zero fun J _ => by rw [if_neg hI, complex_times_zero_is_zero]
+          exact finite_sum_of_complex_zeros_fintype _ fun J => by rw [if_neg hI, complex_times_zero_is_zero]
 
 /-- 人手 `end_agrees_with_matrix_vector_product` の結び: `def_end_iso` の作用の記法 `Av := (end(A))(v)` と、
 `mat_mult` の行列と数ベクトルの積 `Av`（Lean の `A *ᵥ v`）は同じ数ベクトルを表す。 -/

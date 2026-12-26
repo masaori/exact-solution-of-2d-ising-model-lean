@@ -78,22 +78,13 @@ private theorem matrix_sub_zero_tensorPow_from_concrete (A : TensorPow M) : A - 
       C (finFunctionFinEquiv i) (finFunctionFinEquiv j)) h
   simpa only [B, Matrix.sub_apply, Matrix.zero_apply, Equiv.symm_apply_apply] using hij
 
-private theorem zero_mulVec_tensorPow_from_concrete (v : Conf M → ℂ) :
-    (0 : TensorPow M) *ᵥ v = 0 := by
-  let B : TensorPow M := fun i _ => v i
-  have h := zero_matrix_mul_tensorPow B
-  funext i
-  have hi := congrArg (fun C : TensorPow M => C i (fun _ => 0)) h
-  simpa only [Matrix.mul_apply, Matrix.mulVec, dotProduct, B, Matrix.zero_apply,
-    Pi.zero_apply] using hi
-
 private theorem mulVec_zero_from_concrete (A : TensorPow M) (v : Conf M → ℂ) :
     A *ᵥ (0 : Conf M → ℂ) = 0 :=
   calc A *ᵥ (0 : Conf M → ℂ)
-      = A *ᵥ ((0 : TensorPow M) *ᵥ v) := by rw [zero_mulVec_tensorPow_from_concrete]
+      = A *ᵥ ((0 : TensorPow M) *ᵥ v) := by rw [zero_matrix_mulVec]
     _ = (A * (0 : TensorPow M)) *ᵥ v := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
     _ = (0 : TensorPow M) *ᵥ v := by rw [zero_matrix_is_right_zero_tensorPow]
-    _ = 0 := zero_mulVec_tensorPow_from_concrete v
+    _ = 0 := zero_matrix_mulVec v
 
 private theorem neg_eq_neg_one_smul_confVec_from_concrete (v : Conf M → ℂ) :
     -v = (-1 : ℂ) • v :=
@@ -435,7 +426,7 @@ theorem nOp_mulVec_generator_eq_zero {T : Finset (Fin M)} {μ : Fin M} (hμ : μ
                                                         -- `mat_mult_associative`
     _ = (0 : TensorPow M) *ᵥ q := by rw [F.nOp_mul_Qproj_of_notMem hμ]
                                                         -- `check_joint_eigenspace_decomposition` (3) の `ε(ν) = 0` の場合の `ň_νQ̌_ε = O`（`ν → μ`）
-    _ = 0 := zero_mulVec_tensorPow_from_concrete q      -- `zero_matrix_is_left_zero_of_mat_mult`（右の因子が数ベクトル）
+    _ = 0 := zero_matrix_mulVec q      -- `zero_matrix_is_left_zero_of_mat_mult`（右の因子が数ベクトル）
 
 /-- **原文 (2) Step 1** の `ψ̌_{M_col+1−μ}(ψ̌_μ^† q) = q` の 6 行の鎖（Lean の `ann μ` が人手の `ψ̌_{M_col+1−μ}`）。 -/
 theorem ann_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} (hn : F.nOp μ *ᵥ q = 0) :

@@ -5,6 +5,7 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGam
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -43,7 +44,7 @@ theorem gamma1_gt_1_general_theta (P : IsingParam) (θ : ℝ)
   have hcosh_ge : 1 ≤ Real.cosh (2 * P.K1 - 2 * P.K2star) :=
     cosh_at_least_one _
   have hge : 1 ≤ gamma1R P.const θ := le_trans hcosh_ge hcosh_le
-  have hg0 : 0 < gamma1R P.const θ := lt_of_lt_of_le one_pos hge
+  have hg0 : 0 < gamma1R P.const θ := lt_of_lt_of_le real_zero_less_than_one hge
   have hr2 : 0 < absGamma2 P.const θ ^ 2 := absGamma2_sq_pos_general_theta P θ hγ
   have hg2 : 1 < gamma1R P.const θ ^ 2 := by
     calc gamma1R P.const θ ^ 2

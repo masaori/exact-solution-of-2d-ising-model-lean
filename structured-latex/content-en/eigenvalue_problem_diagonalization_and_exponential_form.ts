@@ -46,7 +46,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 y \ge 1
 &\Longrightarrow y^2 - 1 \ge 0
-   &&(\because\ y \ge 1 > 0 \text{ implies } y^2 \ge 1) \\
+   &&(\because\ y \ge 1 > 0\ (\blkref{real_zero_less_than_one}) \text{ implies } y^2 \ge 1) \\
 y \ge 1 \ \land\ \sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \ge 0
 &\Longrightarrow y + \sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \ge 1 > 0
    &&(\because\ \text{order and addition of real numbers})
@@ -177,7 +177,7 @@ y \ge 1 \ \land\ \sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \ge 0
 &= \log(y + r)
    &&(\because\ \blkref{def_arccosh}) \\
 &> \log 1
-   &&(\because\ y + r > 1 \text{ and } \blkref{real_log_strictly_increasing}) \\
+   &&(\because\ y + r > 1 > 0\ (\blkref{real_zero_less_than_one}) \text{ and } \blkref{real_log_strictly_increasing}) \\
 &= 0
    &&(\because\ \text{Preparation: }\log 1 = 0)
 \end{aligned}`,
@@ -3173,7 +3173,7 @@ s_1c_2
 &= -c_1
    \quad (\because \text{the preceding chain}) \\
 &< 0
-   \quad (\because \text{Step 0: } c_1 > 0)
+   \quad (\because \text{Step 0: } c_1 > 0\text{, and }\blkref{real_negation_of_positive_is_negative})
 \end{aligned}`,
       ),
       paragraph([
@@ -3998,6 +3998,8 @@ A(\theta)(cv)
         math(String.raw`\gamma_2(-\tilde\theta_\mu) \neq 0_{\mathbb{C}}`),
         "; by ",
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        ", ",
+        ref("real_zero_less_than_one"),
         " and ",
         ref("sqrt_of_positive_real_is_positive"),
         ", ",
@@ -4244,6 +4246,7 @@ A(\tilde\theta_\mu) = \check{P}_\mu\,\check{D}_\mu\,\check{P}_\mu^{-1}`,
         math(String.raw`\mathbb{Z}`),
         "), so ",
         math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}) \geq 1_{\mathbb{R}} > 0`),
+        " (", ref("real_zero_less_than_one"), ")",
         " (",
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         " (",
@@ -5455,7 +5458,7 @@ c_2s_2^*
 &\Longrightarrow\ g \geq 1
 &&(\because\ \mathbb{R}\ \text{: transitivity of the order})\\
 &\Longrightarrow\ g > 0
-&&(\because\ g \geq 1\ \text{and}\ 1 > 0\ \text{, by the transitivity of the order of}\ \mathbb{R}\ \text{})
+&&(\because\ g \geq 1\ \text{and}\ 1 > 0\ (\blkref{real_zero_less_than_one})\ \text{, by the transitivity of the order of}\ \mathbb{R}\ \text{})
 \end{aligned}`,
       ),
       displayMath(
@@ -5816,8 +5819,8 @@ g
         " satisfy ",
         math(String.raw`a^2 = b^2`),
         ", so by ",
-        ref("cosh_sinh_basic_properties"),
-        " (4), ",
+        ref("positive_real_square_injective"),
+        ", ",
         math(String.raw`\sinh t = r`),
         ".",
       ]),

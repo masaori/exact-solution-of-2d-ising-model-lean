@@ -25,6 +25,7 @@
 
 必要十分版は置かない。主張は `ℝ` の順序と完備性（上限の存在）についてのもので、取り払える構造は無い。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 import Mathlib.Order.Filter.AtTopBot.Basic
@@ -81,8 +82,7 @@ theorem real_exp_term_succ_le_half {a : ℝ} (ha : 0 ≤ a) {m : ℕ} (hm : 2 * 
     rw [div_le_iff₀ hm1]; linarith
   calc a ^ (m + 1) / (Nat.factorial (m + 1) : ℝ)
       = a / ((m : ℝ) + 1) * (a ^ m / (Nat.factorial m : ℝ)) := by
-        rw [nat_factorial_zero_and_succ.2 m, Nat.cast_mul, pow_succ]  -- `(m+1)! = (m+1)·m!`（`def_factorial`）
-        push_cast
+        rw [nat_factorial_zero_and_succ.2 m, inclusion_zz_to_rr_preserves_product_natCast, inclusion_zz_to_rr_succ, pow_succ]  -- `(m+1)! = (m+1)·m!`（`def_factorial`）
         field_simp
     _ ≤ 1 / 2 * (a ^ m / (Nat.factorial m : ℝ)) :=
         mul_le_mul_of_nonneg_right hratio (real_exp_term_nonneg ha m)  -- `a/(m+1) ≤ 1/2` と `a^m/m! ≥ 0`
@@ -93,7 +93,8 @@ theorem real_exp_term_le_geometric {a : ℝ} (ha : 0 ≤ a) {m₀ : ℕ} (hm₀ 
       ≤ (1 / 2) ^ k * (a ^ m₀ / (Nat.factorial m₀ : ℝ))
   | 0 => by simp                                            -- `k = 0` は等号
   | k + 1 => by
-    have hm : 2 * a ≤ ((m₀ + k : ℕ) : ℝ) + 1 := by push_cast; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+    have hm : 2 * a ≤ ((m₀ + k : ℕ) : ℝ) + 1 := by
+      rw [inclusion_zz_to_rr_preserves_sum_of_nonnegatives]; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
     calc a ^ (m₀ + (k + 1)) / (Nat.factorial (m₀ + (k + 1)) : ℝ)
         = a ^ ((m₀ + k) + 1) / (Nat.factorial ((m₀ + k) + 1) : ℝ) := by rw [Nat.add_assoc]
       _ ≤ 1 / 2 * (a ^ (m₀ + k) / (Nat.factorial (m₀ + k) : ℝ)) :=
@@ -114,7 +115,7 @@ theorem realExpPartialSum_bddAbove {a : ℝ} (ha : 0 ≤ a) : BddAbove (Set.rang
   -- Archimedes の原理: `m_0 ∈ ℤ_{≥1}` で `m_0 ≥ 2a` を満たすもの
   obtain ⟨k₀, hk₀⟩ := exists_nat_ge (2 * a)
   set m₀ : ℕ := k₀ + 1 with hm₀def
-  have hm₀ : 2 * a ≤ (m₀ : ℝ) := by rw [hm₀def]; push_cast; linarith
+  have hm₀ : 2 * a ≤ (m₀ : ℝ) := by rw [hm₀def, inclusion_zz_to_rr_succ]; linarith
   set t₀ : ℝ := a ^ m₀ / (Nat.factorial m₀ : ℝ)
   have ht₀ : 0 ≤ t₀ := real_exp_term_nonneg ha m₀
   refine ⟨realExpPartialSum a k₀ + 2 * t₀, ?_⟩
@@ -177,9 +178,8 @@ theorem real_exp_series_converges {a : ℝ} (ha : 0 ≤ a) :
   -- Step 3: 単調非減少かつ上に有界な実数列は収束する（`ℝ` の連続性）
   have hsup := tendsto_atTop_ciSup hmono hbdd
   have hlim : Tendsto (nonnegRealExpPartialSum a ha) atTop
-      (𝓝 (nonnegRealExpSeriesSum a ha)) := by
-    rw [nonnegRealExpSeriesSum, hsup.limUnder_eq]
-    exact hsup
+      (𝓝 (nonnegRealExpSeriesSum a ha)) :=
+    tendsto_nhds_limUnder ⟨_, hsup⟩
   -- Step 4: 単調非減少な収束列の極限はその上限
   have hle : ∀ N, nonnegRealExpPartialSum a ha N ≤ nonnegRealExpSeriesSum a ha :=
     hmono.ge_of_tendsto hlim

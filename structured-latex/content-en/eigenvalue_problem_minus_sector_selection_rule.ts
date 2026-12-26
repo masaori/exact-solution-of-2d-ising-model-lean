@@ -4003,6 +4003,7 @@ ct
         ref("set_and_algebra_notation"),
         "), ",
         math(String.raw`S = 1 > 0`),
+        " (", ref("real_zero_less_than_one"), ")",
         ".",
       ]),
       displayMath(
@@ -4981,6 +4982,7 @@ g(\epsilon^\sharp)
       paragraph([
         "which contradicts ",
         math(String.raw`0_{\mathbb R} < 1_{\mathbb R}`),
+        " (", ref("real_zero_less_than_one"), ")",
         ". If ",
         math(String.raw`k \geq 1`),
         ", then from ",
@@ -5001,8 +5003,10 @@ g(\epsilon^\sharp)
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}`),
         " from both sides gives ",
         math(String.raw`0_{\mathbb R} \leq -1_{\mathbb R}`),
+        " (whereas −1 is negative; ", ref("real_negation_of_positive_is_negative"), ")",
         ", which contradicts ",
         math(String.raw`0_{\mathbb R} < 1_{\mathbb R}`),
+        " (", ref("real_zero_less_than_one"), ")",
         ". Hence ",
         math(String.raw`\cos\theta_\mu \neq 1`),
         ", and together with ",

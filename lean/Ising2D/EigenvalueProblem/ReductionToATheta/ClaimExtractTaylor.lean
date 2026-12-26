@@ -40,9 +40,9 @@
 `d = 2^{M_col}` はこの `Φ` の行き先の添字の個数である。
 
 人手の級数の和は `def_matrix_norm` の部分和の極限である。各主張は、`Φ` で移した部分和
-`Σ_{n=0}^{N}(1/n!)_ℂΦ(ad^n_G(·))` がその値の像へ収束すること（人手の「収束し」）と、Lean の級数の和 `∑'` の値の 2 つを述べる。
-`∑'` と部分和の極限を結ぶ段（`finReindex_tsum`）が使う `HasSum` は、
-`summable_adPow_series` のノルム評価から取る（`∑'` を値として使うのに無条件収束が要るため。人手の行ではない）。
+`Σ_{n=0}^{N}(1/n!)_ℂΦ(ad^n_G(·))` がその値の像へ収束すること（人手の「収束し」）と、級数の和（部分和の極限 `adSeriesSum`）の値の
+2 つを述べる。もとの部分和の極限を `Φ` で移した部分和の極限で読む段（`finReindex_adSeriesSum`）は、`Φ` で移した部分和の収束と
+`Φ^{-1}` の連続性による（人手の行ではない）。
 
 必要十分版は置かない。このファイル固有の段は ℂ の積の結合律・可換律による並べ替えと、実数の積の像（準備）だけで、
 取り払える構造が無い。部品の係数変換（`ClaimCoefficientConversionFromNecSuf.lean`）と、引く主張のノルムの評価・`ε` の鎖
@@ -88,10 +88,10 @@ private theorem finReindex_symm_add {M : ℕ}
     (finReindex M).symm (A + B) = (finReindex M).symm A + (finReindex M).symm B := by
   rfl
 
-private theorem finReindex_tsum {M : ℕ} {T : ℕ → TensorPow M} {S : TensorPow M}
-    (h : HasSum (fun n => ((n ! : ℂ))⁻¹ • T n) S) :
-    finReindex M S = evenOddSeriesSum (fun n => finReindex M (T n)) :=
-  toFinPow_eq_evenOddSeriesSum_of_hasSum h
+private theorem finReindex_adSeriesSum {M : ℕ} {X A : TensorPow M} {L : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ}
+    (h : Tendsto (fun N => evenOddPartialSum (fun n => finReindex M (adPow X n A)) N) atTop (𝓝 L)) :
+    finReindex M (adSeriesSum X A) = evenOddSeriesSum (fun n => finReindex M (adPow X n A)) :=
+  toFinPow_limUnder_eq_evenOddSeriesSum h
 
 /-! ## 準備 -/
 
@@ -154,51 +154,51 @@ theorem adPow_G1_checkY_of_odd (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (h
 
 /-- **人手 (h2.z) の `n` 偶数の場合**: `ad^n_{G_2}(check(Z)_μ) = ((2K_2^*)_ℂ)^n check(Z)_μ`。
 人手の 2 行と calc の 2 段が 1 対 1 である。 -/
-theorem adPow_G2_checkZ_of_even (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Even n) :
+theorem adPow_G2_checkZ_of_even (hM : M ≠ 0) (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Even n) :
     adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkZ M μ)
       = ((2 * K2star : ℝ) : ℂ) ^ n • checkZ M μ :=
   calc adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkZ M μ)
       = (2 * (K2star : ℂ)) ^ n • checkZ M μ := by
         obtain ⟨k, rfl⟩ := hn
         rw [← two_mul]
-        exact conversion_H2_checkZ_even (K2star : ℂ) μ k      -- 人手 1: (h2.z) の偶数の場合
+        exact conversion_H2_checkZ_even hM (K2star : ℂ) μ k      -- 人手 1: (h2.z) の偶数の場合
     _ = ((2 * K2star : ℝ) : ℂ) ^ n • checkZ M μ := by
         rw [two_mul_real_inclusion]                           -- 人手 2: 準備
 
 /-- **人手 (h2.z) の `n` 奇数の場合**: `ad^n_{G_2}(check(Z)_μ) = ((-i)((2K_2^*)_ℂ)^n)check(Y)_μ`。
 人手の 2 行と calc の 2 段が 1 対 1 である。 -/
-theorem adPow_G2_checkZ_of_odd (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Odd n) :
+theorem adPow_G2_checkZ_of_odd (hM : M ≠ 0) (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Odd n) :
     adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkZ M μ)
       = (-Complex.I * ((2 * K2star : ℝ) : ℂ) ^ n) • checkY M μ :=
   calc adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkZ M μ)
       = (-Complex.I * (2 * (K2star : ℂ)) ^ n) • checkY M μ := by
         obtain ⟨k, rfl⟩ := hn
-        exact conversion_H2_checkZ_odd (K2star : ℂ) μ k       -- 人手 1: (h2.z) の奇数の場合
+        exact conversion_H2_checkZ_odd hM (K2star : ℂ) μ k       -- 人手 1: (h2.z) の奇数の場合
     _ = (-Complex.I * ((2 * K2star : ℝ) : ℂ) ^ n) • checkY M μ := by
         rw [two_mul_real_inclusion]                           -- 人手 2: 準備
 
 /-- **人手 (h2.y) の `n` 偶数の場合**: `ad^n_{G_2}(check(Y)_μ) = ((2K_2^*)_ℂ)^n check(Y)_μ`。
 人手の 2 行と calc の 2 段が 1 対 1 である。 -/
-theorem adPow_G2_checkY_of_even (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Even n) :
+theorem adPow_G2_checkY_of_even (hM : M ≠ 0) (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Even n) :
     adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkY M μ)
       = ((2 * K2star : ℝ) : ℂ) ^ n • checkY M μ :=
   calc adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkY M μ)
       = (2 * (K2star : ℂ)) ^ n • checkY M μ := by
         obtain ⟨k, rfl⟩ := hn
         rw [← two_mul]
-        exact conversion_H2_checkY_even (K2star : ℂ) μ k      -- 人手 1: (h2.y) の偶数の場合
+        exact conversion_H2_checkY_even hM (K2star : ℂ) μ k      -- 人手 1: (h2.y) の偶数の場合
     _ = ((2 * K2star : ℝ) : ℂ) ^ n • checkY M μ := by
         rw [two_mul_real_inclusion]                           -- 人手 2: 準備
 
 /-- **人手 (h2.y) の `n` 奇数の場合**: `ad^n_{G_2}(check(Y)_μ) = (i((2K_2^*)_ℂ)^n)check(Z)_μ`。
 人手の 2 行と calc の 2 段が 1 対 1 である。 -/
-theorem adPow_G2_checkY_of_odd (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Odd n) :
+theorem adPow_G2_checkY_of_odd (hM : M ≠ 0) (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Odd n) :
     adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkY M μ)
       = (Complex.I * ((2 * K2star : ℝ) : ℂ) ^ n) • checkZ M μ :=
   calc adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkY M μ)
       = (Complex.I * (2 * (K2star : ℂ)) ^ n) • checkZ M μ := by
         obtain ⟨k, rfl⟩ := hn
-        exact conversion_H2_checkY_odd (K2star : ℂ) μ k       -- 人手 1: (h2.y) の奇数の場合
+        exact conversion_H2_checkY_odd hM (K2star : ℂ) μ k       -- 人手 1: (h2.y) の奇数の場合
     _ = (Complex.I * ((2 * K2star : ℝ) : ℂ) ^ n) • checkZ M μ := by
         rw [two_mul_real_inclusion]                           -- 人手 2: 準備
 
@@ -211,25 +211,26 @@ theorem extract_taylor_H1Plus_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
           (adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkZ M μ))) N) atTop
         (𝓝 (finReindex M (((Real.cosh K1 : ℝ) : ℂ) • checkZ M μ
           + ((Complex.I * checkPhase M 1 μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ •
-          adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
+      ∧ adSeriesSum ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) (checkZ M μ)
         = ((Real.cosh K1 : ℝ) : ℂ) • checkZ M μ
           + ((Complex.I * checkPhase M 1 μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkY M μ := by
   set G := (Complex.I / 2 * (K1 : ℂ)) • H1plus M with hG
   set Φ := finReindex M with hΦ
   -- `exponential_series_of_even_odd_power_terms` を `A = Φ(check(Z)_μ)`、`B = Φ(check(Y)_μ)`、`x = K_1`、`c = ie_-`、
   -- `T_n := Φ(ad^n_{G_1}(check(Z)_μ))` で当てる（仮定は各項の 2 つの場合。続く `finReindex_smul` は `Φ` をスカラー倍の内側へ移す段で、人手の行ではない）
+  have hTe : ∀ n, Even n → Φ (adPow G n (checkZ M μ)) = ((K1 : ℝ) : ℂ) ^ n • Φ (checkZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_checkZ_of_even hM K1 μ hn, hΦ, finReindex_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (checkZ M μ)) = ((Complex.I * checkPhase M 1 μ) * ((K1 : ℝ) : ℂ) ^ n) • Φ (checkY M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_checkZ_of_odd hM K1 μ hn, hΦ, finReindex_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (checkZ M μ)) (Φ (checkY M μ)) K1
-    (Complex.I * checkPhase M 1 μ) (fun n => Φ (adPow G n (checkZ M μ)))
-    (fun _ hn => by rw [hG, adPow_G1_checkZ_of_even hM K1 μ hn, hΦ, finReindex_smul])
-    (fun _ hn => by rw [hG, adPow_G1_checkZ_of_odd hM K1 μ hn, hΦ, finReindex_smul])
+    (Complex.I * checkPhase M 1 μ) (fun n => Φ (adPow G n (checkZ M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（人手の行ではない）のあと `h.1`
   refine ⟨by rw [finReindex_add, finReindex_smul, finReindex_smul]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkZ M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkZ M μ))) :=
+  calc adSeriesSum G (checkZ M μ)
+      = Φ.symm (Φ (adSeriesSum G (checkZ M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkZ M μ)))) := by
-        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkZ M μ)).hasSum]
+        rw [hΦ, finReindex_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh K1 : ℝ) : ℂ) • Φ (checkZ M μ)
           + ((Complex.I * checkPhase M 1 μ) * ((Real.sinh K1 : ℝ) : ℂ)) • Φ (checkY M μ)) := by
@@ -246,25 +247,26 @@ theorem extract_taylor_H1Plus_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
           (adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkY M μ))) N) atTop
         (𝓝 (finReindex M (((-Complex.I * checkPhase M (-1) μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh K1 : ℝ) : ℂ) • checkY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ •
-          adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkY M μ)
+      ∧ adSeriesSum ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) (checkY M μ)
         = ((-Complex.I * checkPhase M (-1) μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh K1 : ℝ) : ℂ) • checkY M μ := by
   set G := (Complex.I / 2 * (K1 : ℂ)) • H1plus M with hG
   set Φ := finReindex M with hΦ
   -- `A = Φ(check(Y)_μ)`、`B = Φ(check(Z)_μ)`、`x = K_1`、`c = (-i)e_+` で当てる
+  have hTe : ∀ n, Even n → Φ (adPow G n (checkY M μ)) = ((K1 : ℝ) : ℂ) ^ n • Φ (checkY M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_checkY_of_even hM K1 μ hn, hΦ, finReindex_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (checkY M μ)) = ((-Complex.I * checkPhase M (-1) μ) * ((K1 : ℝ) : ℂ) ^ n) • Φ (checkZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_checkY_of_odd hM K1 μ hn, hΦ, finReindex_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (checkY M μ)) (Φ (checkZ M μ)) K1
-    (-Complex.I * checkPhase M (-1) μ) (fun n => Φ (adPow G n (checkY M μ)))
-    (fun _ hn => by rw [hG, adPow_G1_checkY_of_even hM K1 μ hn, hΦ, finReindex_smul])
-    (fun _ hn => by rw [hG, adPow_G1_checkY_of_odd hM K1 μ hn, hΦ, finReindex_smul])
+    (-Complex.I * checkPhase M (-1) μ) (fun n => Φ (adPow G n (checkY M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（人手の行ではない）と
   -- `matrix_sum_is_commutative`（`matrix_add_comm`。人手 2）のあと `h.1`
   refine ⟨by rw [finReindex_add, finReindex_smul, finReindex_smul, matrix_add_comm]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkY M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkY M μ))) :=
+  calc adSeriesSum G (checkY M μ)
+      = Φ.symm (Φ (adSeriesSum G (checkY M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkY M μ)))) := by
-        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkY M μ)).hasSum]
+        rw [hΦ, finReindex_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh K1 : ℝ) : ℂ) • Φ (checkY M μ)
           + ((-Complex.I * checkPhase M (-1) μ) * ((Real.sinh K1 : ℝ) : ℂ)) • Φ (checkZ M μ)) := by
@@ -279,28 +281,30 @@ theorem extract_taylor_H1Plus_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
 
 /-- **人手 (h2.z)**: `Σ_{n=0}^{∞}(1/n!)_ℂ ad^n_{G_2}(check(Z)_μ) = (cosh 2K_2^*)_ℂ check(Z)_μ + ((-i)(sinh 2K_2^*)_ℂ)check(Y)_μ`。
 印 `人手` の段が人手の 1 行に当たる。 -/
-theorem extract_taylor_H2_checkZ (K2star : ℝ) (μ : ℤ) :
+theorem extract_taylor_H2_checkZ (hM : M ≠ 0) (K2star : ℝ) (μ : ℤ) :
     Tendsto (fun N => evenOddPartialSum (fun n => finReindex M
           (adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkZ M μ))) N) atTop
         (𝓝 (finReindex M (((Real.cosh (2 * K2star) : ℝ) : ℂ) • checkZ M μ
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • checkY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkZ M μ)
+      ∧ adSeriesSum ((Complex.I * (K2star : ℂ)) • H2 M) (checkZ M μ)
         = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • checkZ M μ
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • checkY M μ := by
   set G := (Complex.I * (K2star : ℂ)) • H2 M with hG
   set Φ := finReindex M with hΦ
   -- `A = Φ(check(Z)_μ)`、`B = Φ(check(Y)_μ)`、`x = 2K_2^*`、`c = -i` で当てる
+  have hTe : ∀ n, Even n → Φ (adPow G n (checkZ M μ)) = (((2 * K2star) : ℝ) : ℂ) ^ n • Φ (checkZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_checkZ_of_even hM K2star μ hn, hΦ, finReindex_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (checkZ M μ)) = ((-Complex.I) * (((2 * K2star) : ℝ) : ℂ) ^ n) • Φ (checkY M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_checkZ_of_odd hM K2star μ hn, hΦ, finReindex_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (checkZ M μ)) (Φ (checkY M μ)) (2 * K2star)
-    (-Complex.I) (fun n => Φ (adPow G n (checkZ M μ)))
-    (fun _ hn => by rw [hG, adPow_G2_checkZ_of_even K2star μ hn, hΦ, finReindex_smul])
-    (fun _ hn => by rw [hG, adPow_G2_checkZ_of_odd K2star μ hn, hΦ, finReindex_smul])
+    (-Complex.I) (fun n => Φ (adPow G n (checkZ M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（人手の行ではない）のあと `h.1`
   refine ⟨by rw [finReindex_add, finReindex_smul, finReindex_smul]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkZ M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkZ M μ))) :=
+  calc adSeriesSum G (checkZ M μ)
+      = Φ.symm (Φ (adSeriesSum G (checkZ M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkZ M μ)))) := by
-        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkZ M μ)).hasSum]
+        rw [hΦ, finReindex_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh (2 * K2star) : ℝ) : ℂ) • Φ (checkZ M μ)
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • Φ (checkY M μ)) := by
@@ -312,29 +316,31 @@ theorem extract_taylor_H2_checkZ (K2star : ℝ) (μ : ℤ) :
 
 /-- **人手 (h2.y)**: `Σ_{n=0}^{∞}(1/n!)_ℂ ad^n_{G_2}(check(Y)_μ) = (i(sinh 2K_2^*)_ℂ)check(Z)_μ + (cosh 2K_2^*)_ℂ check(Y)_μ`。
 印 `人手 1`・`人手 2` の段が人手の 2 行に当たる。 -/
-theorem extract_taylor_H2_checkY (K2star : ℝ) (μ : ℤ) :
+theorem extract_taylor_H2_checkY (hM : M ≠ 0) (K2star : ℝ) (μ : ℤ) :
     Tendsto (fun N => evenOddPartialSum (fun n => finReindex M
           (adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkY M μ))) N) atTop
         (𝓝 (finReindex M ((Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • checkY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (checkY M μ)
+      ∧ adSeriesSum ((Complex.I * (K2star : ℂ)) • H2 M) (checkY M μ)
         = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • checkY M μ := by
   set G := (Complex.I * (K2star : ℂ)) • H2 M with hG
   set Φ := finReindex M with hΦ
   -- `A = Φ(check(Y)_μ)`、`B = Φ(check(Z)_μ)`、`x = 2K_2^*`、`c = i` で当てる
+  have hTe : ∀ n, Even n → Φ (adPow G n (checkY M μ)) = (((2 * K2star) : ℝ) : ℂ) ^ n • Φ (checkY M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_checkY_of_even hM K2star μ hn, hΦ, finReindex_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (checkY M μ)) = (Complex.I * (((2 * K2star) : ℝ) : ℂ) ^ n) • Φ (checkZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_checkY_of_odd hM K2star μ hn, hΦ, finReindex_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (checkY M μ)) (Φ (checkZ M μ)) (2 * K2star)
-    Complex.I (fun n => Φ (adPow G n (checkY M μ)))
-    (fun _ hn => by rw [hG, adPow_G2_checkY_of_even K2star μ hn, hΦ, finReindex_smul])
-    (fun _ hn => by rw [hG, adPow_G2_checkY_of_odd K2star μ hn, hΦ, finReindex_smul])
+    Complex.I (fun n => Φ (adPow G n (checkY M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（人手の行ではない）と
   -- `matrix_sum_is_commutative`（`matrix_add_comm`。人手 2）のあと `h.1`
   refine ⟨by rw [finReindex_add, finReindex_smul, finReindex_smul, matrix_add_comm]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkY M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkY M μ))) :=
+  calc adSeriesSum G (checkY M μ)
+      = Φ.symm (Φ (adSeriesSum G (checkY M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkY M μ)))) := by
-        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkY M μ)).hasSum]
+        rw [hΦ, finReindex_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh (2 * K2star) : ℝ) : ℂ) • Φ (checkY M μ)
           + (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • Φ (checkZ M μ)) := by

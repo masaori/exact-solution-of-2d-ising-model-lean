@@ -41,4 +41,17 @@ theorem finite_sum_of_complex_zeros : ∀ m : ℕ, ∑ _j : Fin (m + 1), (0 : �
       _ = ⟨0, 0⟩ := by rw [add_zero]                                           -- `ℝ` で `0 + 0 = 0`
       _ = 0 := rfl                                                             -- `inclusion_rr_to_cc`（`(0, 0) = 0_ℂ`）
 
+/-- **人手 `finite_sum_of_complex_zeros`**（添字が有限型 `κ` で、各項が `0_ℂ` に等しい和）。
+`κ` に固定した番号を付けて `Fin (m + 1)` の上の和へ移す。`κ` が空なら和の値は定義により `0_ℂ` である。 -/
+theorem finite_sum_of_complex_zeros_fintype {κ : Type*} [Fintype κ] (z : κ → ℂ) (hz : ∀ j, z j = 0) :
+    ∑ j, z j = 0 := by
+  rcases Nat.eq_zero_or_eq_succ_pred (Fintype.card κ) with h0 | hm
+  · haveI : IsEmpty κ := Fintype.card_eq_zero_iff.1 h0
+    exact Fintype.sum_empty z
+  · let e : κ ≃ Fin ((Fintype.card κ).pred + 1) := (Fintype.equivFin κ).trans (finCongr hm)
+    calc ∑ j, z j = ∑ i : Fin ((Fintype.card κ).pred + 1), z (e.symm i) := (e.symm.sum_comp z).symm
+                                                                               -- `κ` に番号を付ける
+      _ = ∑ _i : Fin ((Fintype.card κ).pred + 1), (0 : ℂ) := Finset.sum_congr rfl fun i _ => hz _
+      _ = 0 := finite_sum_of_complex_zeros _                                   -- `finite_sum_of_complex_zeros`
+
 end Ising2D

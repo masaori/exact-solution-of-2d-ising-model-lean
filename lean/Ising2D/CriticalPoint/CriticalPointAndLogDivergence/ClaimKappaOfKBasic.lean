@@ -17,6 +17,9 @@
 この上下界を本文の端点の鎖へ当て、`sinh 2K`・`κ'`・`κ''`・`κ'²-16` の数値を得る。
 
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.DefinitionKappaAndCritical
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -95,8 +98,14 @@ theorem cosh_two_Kc : Real.cosh (2 * Kc) = Real.sqrt 2 := by
   have hsq : Real.cosh (2 * Kc) ^ 2 = 2 := by
     rw [cosh_sq_eq_one_add_sinh_sq, sinh_two_Kc]; norm_num
   have hpos : 0 < Real.cosh (2 * Kc) := cosh_pos_of_two_cosh_pos _
-  have h := congrArg Real.sqrt hsq
-  rwa [Real.sqrt_sq hpos.le] at h
+  have h2 : (0 : ℝ) ≤ 2 := by norm_num
+  have hs := real_sqrt_nonneg_and_sq 2 h2
+  have hs0 : 0 < Real.sqrt 2 := by                          -- `√2 ≥ 0` で、その 2 乗は `2 ≠ 0`
+    refine lt_of_le_of_ne hs.1 fun h0 => ?_
+    have h3 := hs.2
+    rw [← h0] at h3
+    norm_num at h3
+  exact (positive_real_square_injective hpos hs0).1 (hsq.trans hs.2.symm)
 
 theorem Kc_gt_tenth : (1:ℝ)/10 < Kc := by
   have h1 : Real.sinh (0.2 : ℝ) < Real.sinh (2 * Kc) := by
@@ -352,6 +361,7 @@ Lean ではこの 3 行が導関数の値を作る段に入り、下の `calc` �
 theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
     HasDerivAt hCoshOverSinhSq ((-1 - Real.cosh t ^ 2) / Real.sinh t ^ 3) t := by
   have hs : Real.sinh t > 0 := real_sinh_pos_of_pos ht
+  have hs0 : Real.sinh t ≠ 0 := ne_of_gt hs
   have hss : Real.sinh t * Real.sinh t ≠ 0 :=
     ne_of_gt (real_product_of_positives_is_positive _ _ hs hs)
   -- 微分の公式の積: `(sinh·sinh)' = sinh' sinh + sinh sinh'`
@@ -404,7 +414,7 @@ theorem hCoshOverSinhSq_deriv_neg {t : ℝ} (ht : 0 < t) :
     (-1 - Real.cosh t ^ 2) / Real.sinh t ^ 3 < 0 := by
   have hs : Real.sinh t > 0 := real_sinh_pos_of_pos ht
   have hnum : -1 - Real.cosh t ^ 2 < 0 := by nlinarith [sq_nonneg (Real.cosh t)]
-  exact div_neg_of_neg_of_pos hnum (by positivity)
+  exact div_neg_of_neg_of_pos hnum (pow_pos hs 3)
 
 /-- 人手 (4) の証明の「`0 < a ≤ b` なら `h(b) ≤ h(a)`」。
 人手の鎖 `h(b) − h(a) = ∫_a^b h' ≤ ∫_a^b 0 = 0` と 1 対 1:
@@ -482,7 +492,7 @@ theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.
   have h0 := two_Kc_sub_fifth_pos
   have hle : 2 * Kc - 0.2 ≤ 2 * K := by norm_num at hl ⊢; linarith
   have hsc := sinh_two_Kc_sub_fifth_ge
-  have hscpos : (0 : ℝ) < Real.sinh (2 * Kc - 0.2) ^ 2 := by positivity
+  have hscpos : (0 : ℝ) < Real.sinh (2 * Kc - 0.2) ^ 2 := pow_pos (real_sinh_pos_of_pos h0) 2
   calc |kappaSecond K|
       = |-(4 * Real.cosh (2 * K)) / Real.sinh (2 * K) ^ 2| := by
         -- (3)
@@ -508,7 +518,7 @@ theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.
     _ ≤ 4 * 1.2413 / 0.7353 ^ 2 := by
         -- `sinh(2K_c − 1/5) ≥ 0.7353 > 0`
         have h7 : (0.7353 : ℝ) ^ 2 ≤ Real.sinh (2 * Kc - 0.2) ^ 2 :=
-          pow_le_pow_left₀ (by norm_num) hsc 2
+          nonnegative_real_square_is_monotone (by norm_num) (real_sinh_pos_of_pos h0).le hsc
         exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) h7
     _ ≤ 9.19 := by
         -- `ℚ` の四則と大小

@@ -21,7 +21,7 @@
   人手の境界項 `[-Y_M Z_1, Z_1]`・`[-Y_M Z_1, Y_M]` は、交換子の第 1 引数の線型性で
   `lie_YZ_Z_right`・`lie_YZ_Y_left` の `a = M, b = 1` に帰着させている（人手の鎖の第 1 行と同じ）。
   反周期的な延長 `Y♭_l`・`Z♭_l` は `Yflat`・`Zflat`。
-* Step 2（(C)(D)）: `lie_H2_checkZ`・`lie_H2_checkY`（`M = 0` でも成り立つので `M ≠ 0` を取らない）。
+* Step 2（(C)(D)）: `lie_H2_checkZ`・`lie_H2_checkY`（`M ≠ 0` は人手の `M_col ≥ 2` から出る）。
 * Step 3（(A)）: 境界の二項の等式 `checkPhase_smul_Yflat_boundary` と `lie_H1Plus_checkZ`。
 * Step 4（(B)）: 境界の二項の等式 `checkPhase_smul_Zflat_boundary` と `lie_H1Plus_checkY`。
 
@@ -74,12 +74,13 @@ Lean の定義 `lastSign`・`nextSite` の仮定（値の `m.val + 1 = M` など
 であることと値が `l` であることの同値）で行い、境界の `Y♭_0 = -Y_M`・`Z♭_{M+1} = -Z_1` の右辺は `lastSite`・`firstSite` で書く。
 モード添字 `μ` は `ℤ` のまま扱う（4 式とも `μ ∈ ℤ` で成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixEqualsNegationIfSumIsZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckZY
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
@@ -222,25 +223,25 @@ private theorem lie_smul_left' (c : ℂ) (A C : TensorPow M) :
 theorem Z_mul_Z_of_ne {j k : Fin M} (h : j ≠ k) : Z j * Z k = -(Z k * Z j) := by
   have := anticomm_Z_Z j k
   rw [acomm, deltaM_of_ne h, complex_times_zero_is_zero, zero_smul_tensorPow] at this
-  exact eq_neg_of_add_eq_zero_left this
+  exact eq_neg_of_add_eq_zero_tensorPow _ _ this
 
 /-- `j ≠ k` なら `Y_j Y_k = -Y_k Y_j`。 -/
 theorem Y_mul_Y_of_ne {j k : Fin M} (h : j ≠ k) : Y j * Y k = -(Y k * Y j) := by
   have := anticomm_Y_Y j k
   rw [acomm, deltaM_of_ne h, complex_times_zero_is_zero, zero_smul_tensorPow] at this
-  exact eq_neg_of_add_eq_zero_left this
+  exact eq_neg_of_add_eq_zero_tensorPow _ _ this
 
 /-- 任意の `j, k` で `Z_j Y_k = -Y_k Z_j`。 -/
 theorem Z_mul_Y_anticomm (j k : Fin M) : Z j * Y k = -(Y k * Z j) := by
   have := anticomm_Z_Y j k
   rw [acomm] at this
-  exact eq_neg_of_add_eq_zero_left this
+  exact eq_neg_of_add_eq_zero_tensorPow _ _ this
 
 /-- 任意の `j, k` で `Y_j Z_k = -Z_k Y_j`。 -/
 theorem Y_mul_Z_anticomm (j k : Fin M) : Y j * Z k = -(Z k * Y j) := by
   have := anticomm_Z_Y k j
-  rw [acomm] at this
-  exact eq_neg_of_add_eq_zero_right this
+  rw [acomm, add_comm_tensorPow] at this
+  exact eq_neg_of_add_eq_zero_tensorPow _ _ this
 
 /-- 人手の準備の「両辺を `2` で割る」段: `X + X = 2I` なら `X = I`。 -/
 private theorem eq_one_of_add_self_eq_two_smul_one {X : TensorPow M}
@@ -275,9 +276,9 @@ theorem lie_ZY_Z_of_ne {a j : Fin M} (h : a ≠ j) : ⁅Z a * Y a, Z j⁆ = 0 :=
       = (Z a * Y a) * Z j - Z j * (Z a * Y a) := Ring.lie_def _ _
     _ = Z a * (Y a * Z j) - Z j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = Z a * (-(Z j * Y a)) - Z j * (Z a * Y a) := by rw [Y_mul_Z_anticomm]
-    _ = -((Z a * Z j) * Y a) - Z j * (Z a * Y a) := by rw [mul_neg, mat_mult_associative_tensorPow]
+    _ = -((Z a * Z j) * Y a) - Z j * (Z a * Y a) := by rw [mul_neg_matrix_tensorPow, mat_mult_associative_tensorPow]
     _ = -((-(Z j * Z a)) * Y a) - Z j * (Z a * Y a) := by rw [Z_mul_Z_of_ne h]
-    _ = (Z j * Z a) * Y a - Z j * (Z a * Y a) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = (Z j * Z a) * Y a - Z j * (Z a * Y a) := by rw [neg_mul_matrix_tensorPow, neg_neg_tensorPow]
     _ = Z j * (Z a * Y a) - Z j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
@@ -287,9 +288,9 @@ theorem lie_ZY_Y_of_ne {a j : Fin M} (h : a ≠ j) : ⁅Z a * Y a, Y j⁆ = 0 :=
       = (Z a * Y a) * Y j - Y j * (Z a * Y a) := Ring.lie_def _ _
     _ = Z a * (Y a * Y j) - Y j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = Z a * (-(Y j * Y a)) - Y j * (Z a * Y a) := by rw [Y_mul_Y_of_ne h]
-    _ = -((Z a * Y j) * Y a) - Y j * (Z a * Y a) := by rw [mul_neg, mat_mult_associative_tensorPow]
+    _ = -((Z a * Y j) * Y a) - Y j * (Z a * Y a) := by rw [mul_neg_matrix_tensorPow, mat_mult_associative_tensorPow]
     _ = -((-(Y j * Z a)) * Y a) - Y j * (Z a * Y a) := by rw [Z_mul_Y_anticomm]
-    _ = (Y j * Z a) * Y a - Y j * (Z a * Y a) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = (Y j * Z a) * Y a - Y j * (Z a * Y a) := by rw [neg_mul_matrix_tensorPow, neg_neg_tensorPow]
     _ = Y j * (Z a * Y a) - Y j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
@@ -299,9 +300,9 @@ theorem lie_YZ_Z_of_ne (a : Fin M) {b j : Fin M} (h : b ≠ j) : ⁅Y a * Z b, Z
       = (Y a * Z b) * Z j - Z j * (Y a * Z b) := Ring.lie_def _ _
     _ = Y a * (Z b * Z j) - Z j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = Y a * (-(Z j * Z b)) - Z j * (Y a * Z b) := by rw [Z_mul_Z_of_ne h]
-    _ = -((Y a * Z j) * Z b) - Z j * (Y a * Z b) := by rw [mul_neg, mat_mult_associative_tensorPow]
+    _ = -((Y a * Z j) * Z b) - Z j * (Y a * Z b) := by rw [mul_neg_matrix_tensorPow, mat_mult_associative_tensorPow]
     _ = -((-(Z j * Y a)) * Z b) - Z j * (Y a * Z b) := by rw [Y_mul_Z_anticomm]
-    _ = (Z j * Y a) * Z b - Z j * (Y a * Z b) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = (Z j * Y a) * Z b - Z j * (Y a * Z b) := by rw [neg_mul_matrix_tensorPow, neg_neg_tensorPow]
     _ = Z j * (Y a * Z b) - Z j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
@@ -311,9 +312,9 @@ theorem lie_YZ_Y_of_ne {a j : Fin M} (b : Fin M) (h : a ≠ j) : ⁅Y a * Z b, Y
       = (Y a * Z b) * Y j - Y j * (Y a * Z b) := Ring.lie_def _ _
     _ = Y a * (Z b * Y j) - Y j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = Y a * (-(Y j * Z b)) - Y j * (Y a * Z b) := by rw [Z_mul_Y_anticomm]
-    _ = -((Y a * Y j) * Z b) - Y j * (Y a * Z b) := by rw [mul_neg, mat_mult_associative_tensorPow]
+    _ = -((Y a * Y j) * Z b) - Y j * (Y a * Z b) := by rw [mul_neg_matrix_tensorPow, mat_mult_associative_tensorPow]
     _ = -((-(Y j * Y a)) * Z b) - Y j * (Y a * Z b) := by rw [Y_mul_Y_of_ne h]
-    _ = (Y j * Y a) * Z b - Y j * (Y a * Z b) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = (Y j * Y a) * Z b - Y j * (Y a * Z b) := by rw [neg_mul_matrix_tensorPow, neg_neg_tensorPow]
     _ = Y j * (Y a * Z b) - Y j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
@@ -325,7 +326,7 @@ theorem lie_ZY_Z_self (j : Fin M) : ⁅Z j * Y j, Z j⁆ = (-2 : ℂ) • Y j :=
       = (Z j * Y j) * Z j - Z j * (Z j * Y j) := Ring.lie_def _ _
     _ = Z j * (Y j * Z j) - (Z j * Z j) * Y j := by rw [mat_mult_associative_tensorPow, mat_mult_associative_tensorPow]
     _ = Z j * (-(Z j * Y j)) - (Z j * Z j) * Y j := by rw [Y_mul_Z_anticomm]
-    _ = -((Z j * Z j) * Y j) - (Z j * Z j) * Y j := by rw [mul_neg, mat_mult_associative_tensorPow]
+    _ = -((Z j * Z j) * Y j) - (Z j * Z j) * Y j := by rw [mul_neg_matrix_tensorPow, mat_mult_associative_tensorPow]
     _ = -(1 * Y j) - 1 * Y j := by rw [Z_mul_self_from_anticomm]
     _ = -Y j - Y j := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = -Y j + -Y j := sub_eq_add_neg_tensorPow _ _
@@ -340,7 +341,7 @@ theorem lie_ZY_Y_self (j : Fin M) : ⁅Z j * Y j, Y j⁆ = (2 : ℂ) • Z j := 
     _ = Z j * 1 - (Y j * Z j) * Y j := by rw [Y_mul_self_from_anticomm]
     _ = Z j - (Y j * Z j) * Y j := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = Z j - (-(Z j * Y j)) * Y j := by rw [Y_mul_Z_anticomm]
-    _ = Z j + Z j * (Y j * Y j) := by rw [neg_mul, sub_neg_eq_add, mat_mult_associative_tensorPow]
+    _ = Z j + Z j * (Y j * Y j) := by rw [neg_mul_matrix_tensorPow, sub_eq_add_neg_tensorPow, neg_neg_tensorPow, mat_mult_associative_tensorPow]
     _ = Z j + Z j * 1 := by rw [Y_mul_self_from_anticomm]
     _ = Z j + Z j := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = (2 : ℂ) • Z j := (two_smul ℂ _).symm
@@ -353,7 +354,7 @@ theorem lie_YZ_Z_right (a b : Fin M) : ⁅Y a * Z b, Z b⁆ = (2 : ℂ) • Y a 
     _ = Y a * 1 - (Z b * Y a) * Z b := by rw [Z_mul_self_from_anticomm]
     _ = Y a - (Z b * Y a) * Z b := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = Y a - (-(Y a * Z b)) * Z b := by rw [Z_mul_Y_anticomm]
-    _ = Y a + Y a * (Z b * Z b) := by rw [neg_mul, sub_neg_eq_add, mat_mult_associative_tensorPow]
+    _ = Y a + Y a * (Z b * Z b) := by rw [neg_mul_matrix_tensorPow, sub_eq_add_neg_tensorPow, neg_neg_tensorPow, mat_mult_associative_tensorPow]
     _ = Y a + Y a * 1 := by rw [Z_mul_self_from_anticomm]
     _ = Y a + Y a := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = (2 : ℂ) • Y a := (two_smul ℂ _).symm
@@ -364,7 +365,7 @@ theorem lie_YZ_Y_left (a b : Fin M) : ⁅Y a * Z b, Y a⁆ = (-2 : ℂ) • Z b 
       = (Y a * Z b) * Y a - Y a * (Y a * Z b) := Ring.lie_def _ _
     _ = Y a * (Z b * Y a) - (Y a * Y a) * Z b := by rw [mat_mult_associative_tensorPow, mat_mult_associative_tensorPow]
     _ = Y a * (-(Y a * Z b)) - (Y a * Y a) * Z b := by rw [Z_mul_Y_anticomm]
-    _ = -((Y a * Y a) * Z b) - (Y a * Y a) * Z b := by rw [mul_neg, mat_mult_associative_tensorPow]
+    _ = -((Y a * Y a) * Z b) - (Y a * Y a) * Z b := by rw [mul_neg_matrix_tensorPow, mat_mult_associative_tensorPow]
     _ = -(1 * Z b) - 1 * Z b := by rw [Y_mul_self_from_anticomm]
     _ = -Z b - Z b := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = -Z b + -Z b := sub_eq_add_neg_tensorPow _ _
@@ -407,41 +408,37 @@ theorem Zflat_last (hM : M ≠ 0) : Zflat M (M + 1) = -Z (firstSite M hM) := by
 
 /-! ## Step 1: 和へまとめる -/
 
-/-- 空の和（項が無い場合）のための段。本文の和は項を一つ以上持つ。 -/
-private theorem lie_zero_left' (w : TensorPow M) : ⁅(0 : TensorPow M), w⁆ = 0 := by
-  rw [Ring.lie_def, zero_mul, mul_zero]
-  exact (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl
-
-/-- 空の和（項が無い場合）のための段。本文の和は項を一つ以上持つ。 -/
-private theorem lie_zero_right' (w : TensorPow M) : ⁅w, (0 : TensorPow M)⁆ = 0 := by
-  rw [Ring.lie_def, zero_mul, mul_zero]
-  exact (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl
-
-/-- 交換子の第 1 引数についての加法性（有限和）。加法性を項の数だけ繰り返す。 -/
-theorem sum_lie' {ι : Type*} [Fintype ι] (x : ι → TensorPow M) (w : TensorPow M) :
+/-- 交換子の第 1 引数についての加法性（有限和）。加法性を項の数だけ繰り返す。
+本文の和は項を一つ以上持つ。 -/
+theorem sum_lie' {ι : Type*} [Fintype ι] [Nonempty ι] (x : ι → TensorPow M) (w : TensorPow M) :
     ⁅∑ i, x i, w⁆ = ∑ i, ⁅x i, w⁆ := by
-  classical
-  induction (Finset.univ : Finset ι) using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, lie_zero_left']
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, lie_add_left', ih]
+  have h : ∀ s : Finset ι, s.Nonempty → ⁅∑ i ∈ s, x i, w⁆ = ∑ i ∈ s, ⁅x i, w⁆ := by
+    intro s hs
+    induction hs using Finset.Nonempty.cons_induction with
+    | singleton i => rw [Finset.sum_singleton, Finset.sum_singleton]
+    | cons i s hi _ ih => rw [Finset.sum_cons, Finset.sum_cons, lie_add_left', ih]
+  exact h Finset.univ Finset.univ_nonempty
 
 /-- 交換子の第 1 引数についての線型性（有限和とスカラー倍）。 -/
-theorem lie_sum_smul_left' {ι : Type*} [Fintype ι] (c : ι → ℂ) (x : ι → TensorPow M)
+theorem lie_sum_smul_left' {ι : Type*} [Fintype ι] [Nonempty ι] (c : ι → ℂ) (x : ι → TensorPow M)
     (w : TensorPow M) : ⁅∑ i, c i • x i, w⁆ = ∑ i, c i • ⁅x i, w⁆ := by
   rw [sum_lie']
   exact Finset.sum_congr rfl fun i _ => lie_smul_left' _ _ _
 
 /-- 交換子の第 2 引数についての線型性（有限和とスカラー倍）。加法性を項の数だけ繰り返し、各項のスカラーを外へ出す。 -/
-theorem lie_sum_smul_right' {ι : Type*} [Fintype ι] (c : ι → ℂ) (x : ι → TensorPow M)
+theorem lie_sum_smul_right' {ι : Type*} [Fintype ι] [Nonempty ι] (c : ι → ℂ) (x : ι → TensorPow M)
     (w : TensorPow M) : ⁅w, ∑ i, c i • x i⁆ = ∑ i, c i • ⁅w, x i⁆ := by
-  classical
-  induction (Finset.univ : Finset ι) using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, lie_zero_right']
-  | insert i s hi ih =>
-      rw [Finset.sum_insert hi, Finset.sum_insert hi, lie_add_right', lie_smul_right', ih]
+  have h : ∀ s : Finset ι, s.Nonempty → ⁅w, ∑ i ∈ s, c i • x i⁆ = ∑ i ∈ s, c i • ⁅w, x i⁆ := by
+    intro s hs
+    induction hs using Finset.Nonempty.cons_induction with
+    | singleton i => rw [Finset.sum_singleton, Finset.sum_singleton, lie_smul_right']
+    | cons i s hi _ ih =>
+        rw [Finset.sum_cons, Finset.sum_cons, lie_add_right', lie_smul_right', ih]
+  exact h Finset.univ Finset.univ_nonempty
 
 /-- **Step 1 の第 1 式** `[H_2, Z_j] = -2 Y_j`。 -/
 theorem lie_H2_Z (j : Fin M) : ⁅H2 M, Z j⁆ = (-2 : ℂ) • Y j := by
+  haveI : Nonempty (Fin M) := ⟨j⟩
   calc ⁅H2 M, Z j⁆
       = ⁅∑ a : Fin M, Z a * Y a, Z j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Z j⁆ := sum_lie' _ _
@@ -461,6 +458,7 @@ theorem lie_H2_Z (j : Fin M) : ⁅H2 M, Z j⁆ = (-2 : ℂ) • Y j := by
 
 /-- **Step 1 の第 2 式** `[H_2, Y_j] = 2 Z_j`。 -/
 theorem lie_H2_Y (j : Fin M) : ⁅H2 M, Y j⁆ = (2 : ℂ) • Z j := by
+  haveI : Nonempty (Fin M) := ⟨j⟩
   calc ⁅H2 M, Y j⁆
       = ⁅∑ a : Fin M, Z a * Y a, Y j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Y j⁆ := sum_lie' _ _
@@ -581,6 +579,7 @@ theorem lie_H1Plus_Z (k : Fin M) : ⁅H1plus M, Z k⁆ = (2 : ℂ) • Yflat M (
   · -- `M = 1` は本文の仮定外。`M ≥ 2` は本文の境界の鎖を使う。
     by_cases hM1 : M = 1
     ·
+      haveI : Nonempty (Fin M) := ⟨k⟩
       rw [H1plus, lie_sum_smul_left']
       set last : Fin M := lastSite M hM.ne'
       have hlastZ : finIndexToZZ M last = inclusionNNtoZZ M := finIndexToZZ_lastSite hM.ne'
@@ -748,6 +747,7 @@ theorem lie_H1Plus_Y (k : Fin M) : ⁅H1plus M, Y k⁆ = (-2 : ℂ) • Zflat M 
   · -- `M = 1` は本文の仮定外。`M ≥ 2` は本文の境界の鎖を使う。
     by_cases hM1 : M = 1
     ·
+      haveI : Nonempty (Fin M) := ⟨k⟩
       rw [H1plus, lie_sum_smul_left']
       have hk : (k : ℕ) + 1 = M := (finIndexToZZ_eq_iff_val_add_one_eq M k).1 hkZ
       have hnext : nextSite k = firstSite M hM.ne' :=
@@ -791,8 +791,9 @@ theorem lie_H1Plus_Y (k : Fin M) : ⁅H1plus M, Y k⁆ = (-2 : ℂ) • Zflat M 
 /-! ## Step 2: (C)(D) -/
 
 /-- **原文 (C) の形式化**: `[H_2, check(Z)_μ] = -2 check(Y)_μ`。 -/
-theorem lie_H2_checkZ (ν : ℤ) :
+theorem lie_H2_checkZ (hM : M ≠ 0) (ν : ℤ) :
     ⁅H2 M, checkZ M ν⁆ = (-2 : ℂ) • checkY M ν := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M hM⟩
   calc ⁅H2 M, checkZ M ν⁆
       = ⁅H2 M, ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • Z j⁆ := rfl
     _ = ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • ⁅H2 M, Z j⁆ := lie_sum_smul_right' _ _ _
@@ -804,8 +805,9 @@ theorem lie_H2_checkZ (ν : ℤ) :
     _ = (-2 : ℂ) • checkY M ν := rfl
 
 /-- **原文 (D) の形式化**: `[H_2, check(Y)_μ] = 2 check(Z)_μ`。 -/
-theorem lie_H2_checkY (ν : ℤ) :
+theorem lie_H2_checkY (hM : M ≠ 0) (ν : ℤ) :
     ⁅H2 M, checkY M ν⁆ = (2 : ℂ) • checkZ M ν := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M hM⟩
   calc ⁅H2 M, checkY M ν⁆
       = ⁅H2 M, ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • Y j⁆ := rfl
     _ = ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • ⁅H2 M, Y j⁆ := lie_sum_smul_right' _ _ _
@@ -841,6 +843,7 @@ theorem checkPhase_smul_Yflat_boundary (hM : M ≠ 0) (ν : ℤ) :
 /-- **原文 (A) の形式化**: `[H_1^{(+)}, check(Z)_μ] = 2 e^{-iθ~_μ} check(Y)_μ`。 -/
 theorem lie_H1Plus_checkZ (hM : M ≠ 0) (ν : ℤ) :
     ⁅H1plus M, checkZ M ν⁆ = (2 * checkPhase M 1 ν) • checkY M ν := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M hM⟩
   obtain ⟨n, rfl⟩ : ∃ n, M = n + 1 := Nat.exists_eq_succ_of_ne_zero hM
   -- 人手の `∑_{l=1}^{M} e^{-ilθ~} Y♭_l` を、最後の項 `l = M` を分けた形で。人手の `l ∈ {1,…,M}` は像 `finIndexToZZ (n+1) k`、
   -- 分けた残りの `l ∈ {1,…,M-1}` は像 `finIndexToZZ n i`（`def_index_set_from_one_to_n`）。延長の自然数の添字は値 `k.val + 1`
@@ -925,6 +928,7 @@ theorem checkPhase_smul_Zflat_boundary (hM : M ≠ 0) (ν : ℤ) :
 （`e^{iθ~_μ} = checkPhase M (-1) μ`）。 -/
 theorem lie_H1Plus_checkY (hM : M ≠ 0) (ν : ℤ) :
     ⁅H1plus M, checkY M ν⁆ = (-2 * checkPhase M (-1) ν) • checkZ M ν := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M hM⟩
   obtain ⟨n, rfl⟩ : ∃ n, M = n + 1 := Nat.exists_eq_succ_of_ne_zero hM
   -- 人手の `∑_{l=2}^{M+1} e^{-ilθ~} Z♭_l` を、最後の項 `l = M+1` を分けた形で。人手の `l = j + 1`（`j ∈ {1,…,M}`）は
   -- 像 `finIndexToZZ (n+1) k + 1_ℤ`、分けた残りの `l = j + 1`（`j ∈ {1,…,M-1}`）は `finIndexToZZ n i + 1_ℤ`（`def_index_set_from_one_to_n`）。

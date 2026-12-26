@@ -546,4 +546,27 @@ theorem inclusion_zz_to_rr_is_monotone_on_nonnegatives (a b : ℤ) (ha : 0 ≤ a
                                                                            -- `inclusion_zz_to_rr_preserves_sum_of_nonnegatives`（`b → k`）
     _ = ((b : ℤ) : ℝ) := by rw [← hbk]                                     -- `b = a +_ℤ k`
 
+/-- `inclusion_zz_to_rr_is_monotone_on_nonnegatives` を、`ℤ_{≥0}` の元を Lean の `ℕ` で書いた形へ移したもの。 -/
+theorem inclusion_zz_to_rr_is_monotone_natCast (a b : ℕ) (hab : a ≤ b) : (a : ℝ) ≤ (b : ℝ) :=
+  calc (a : ℝ) = (((a : ℤ)) : ℝ) := (inclusion_zz_to_rr_of_natCast a).symm
+    _ ≤ (((b : ℤ)) : ℝ) :=
+        inclusion_zz_to_rr_is_monotone_on_nonnegatives _ _ (Int.natCast_nonneg a) (Int.natCast_nonneg b)
+          (Int.ofNat_le.2 hab)
+    _ = (b : ℝ) := inclusion_zz_to_rr_of_natCast b
+
+/-- `inclusion_zz_to_rr_preserves_product` を、`ℤ_{≥0}` の元を Lean の `ℕ` で書いた形へ移したもの。 -/
+theorem inclusion_zz_to_rr_preserves_product_natCast (a b : ℕ) : ((a * b : ℕ) : ℝ) = (a : ℝ) * (b : ℝ) :=
+  calc ((a * b : ℕ) : ℝ) = (((a * b : ℕ) : ℤ) : ℝ) := (inclusion_zz_to_rr_of_natCast _).symm
+    _ = (((a : ℤ) * (b : ℤ) : ℤ) : ℝ) := rfl
+    _ = (((a : ℤ)) : ℝ) * (((b : ℤ)) : ℝ) := inclusion_zz_to_rr_preserves_product _ _
+    _ = (a : ℝ) * (b : ℝ) := by rw [inclusion_zz_to_rr_of_natCast, inclusion_zz_to_rr_of_natCast]
+
+/-- `inclusion_zz_to_rr_preserves_difference` を、`b ≤ a` なる `ℤ_{≥0}` の元を Lean の `ℕ` で書いた形へ移したもの。 -/
+theorem inclusion_zz_to_rr_preserves_difference_natCast (a b : ℕ) (hab : b ≤ a) :
+    ((a - b : ℕ) : ℝ) = (a : ℝ) - (b : ℝ) :=
+  calc ((a - b : ℕ) : ℝ) = (((a - b : ℕ) : ℤ) : ℝ) := (inclusion_zz_to_rr_of_natCast _).symm
+    _ = (((a : ℤ) - (b : ℤ) : ℤ) : ℝ) := by rw [Int.ofNat_sub hab]
+    _ = (((a : ℤ)) : ℝ) - (((b : ℤ)) : ℝ) := inclusion_zz_to_rr_preserves_difference _ _
+    _ = (a : ℝ) - (b : ℝ) := by rw [inclusion_zz_to_rr_of_natCast, inclusion_zz_to_rr_of_natCast]
+
 end Ising2D

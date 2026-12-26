@@ -37,17 +37,20 @@
 - 人手の `e_1` は Lean の `Pi.single i 1`（`i` は値がすべて `0` の配位）である。
 - 人手の実数の冪の定義 `def_power_of_real_number` の `a^{m+1} := a^ma`・`a^0 := 1` は、その具体版 `real_pow_zero_and_succ`
   （`DefinitionPowerOfRealNumber.lean`）で書く。人手の「`ℝ` の分配律」「乗法の交換律・結合律」
-  「`ℝ` の加法」の行は `ring` で、`(n c^{n-1})^{-1} = n^{-1}(c^{n-1})^{-1}` は `mul_inv`、`c^{n-1}(c^{n-1})^{-1} = 1` は `mul_inv_cancel₀`、
+  「`ℝ` の加法」の行は `ring` で、`(n c^{n-1})^{-1} = n^{-1}(c^{n-1})^{-1}` は `inverse_of_product_of_nonzero_reals`、`c^{n-1}(c^{n-1})^{-1} = 1` は `mul_inv_cancel₀`、
   正の数を掛けても順序を保つ行は `mul_lt_mul_of_pos_*`・`mul_le_mul_of_nonneg_left`・`mul_le_mul_of_nonneg_right` で、移項は `linarith` で、
   `0 < n^{-1} ≤ 1` と `c > 0` から `cn^{-1} ≤ c` の行は `inv_le_one_of_one_le₀` と `nlinarith` で、`ℤ` の `n = (n−1)+1`・`p = (p+1)−1` は
   `Nat.sub_add_cancel`・`Nat.add_sub_cancel` で書く（人手のこれらの行には参照が無い）。
 - 人手の「上限は最小の上界なので `r` は `𝓡` の上界でない」は mathlib の `exists_lt_of_lt_csSup` で書く（`c` は Lean の `sSup` で、
   `def_rayleigh_sup` の上限と同じものである）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfInversesIsInverseOfProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerSandwichUnitVectorBound
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 set_option linter.unusedSectionVars false
 
@@ -68,7 +71,7 @@ theorem power_comparison_of_positive_reals {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
       · rw [hr1]; exact hr                                                  -- (a) は `0 < r`
       · rw [hr1, hs1]; exact hrs                                            -- (a) は `r < s`
       · rw [hr1, hs1]
-        exact le_of_eq (by rw [Nat.sub_self, (real_pow_zero_and_succ _).1, Nat.cast_one, one_mul, one_mul])
+        exact le_of_eq (by rw [Nat.sub_self, (real_pow_zero_and_succ _).1, inclusion_zz_to_rr_of_one, one_mul, one_mul])
                                                                             -- (b) は `s − r = 1·s^0(s − r)`（`def_power_of_real_number` で `s^0 = 1`）
   | succ p hp ih =>
       obtain ⟨⟨hrp, hrsp⟩, hb⟩ := ih
@@ -97,7 +100,7 @@ theorem power_comparison_of_positive_reals {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
         _ = (p : ℝ) * s ^ p * (s - r) + s ^ p * (s - r) := by
             rw [← hss]; ring                                                -- `s s^{p−1} = s^p`（`def_power_of_real_number`）と乗法の交換律・結合律
         _ = ((p + 1 : ℕ) : ℝ) * s ^ (p + 1 - 1) * (s - r) := by
-            rw [Nat.add_sub_cancel]; push_cast; ring                        -- `ℝ` の分配律と `ℤ` で `p = (p+1)−1`
+            rw [Nat.add_sub_cancel, inclusion_zz_to_rr_succ]; ring                        -- `ℝ` の分配律と `ℤ` で `p = (p+1)−1`
 
 variable {M : ℕ}
 
@@ -105,7 +108,7 @@ variable {M : ℕ}
 `r → c, s → c+1, p → n−1` に当てる。 -/
 theorem pow_pred_pos_of_pos {c : ℝ} (hc : 0 < c) {n : ℕ} (hn : 1 ≤ n) : 0 < c ^ (n - 1) := by
   rcases Nat.lt_or_ge n 2 with h | h
-  · rw [show n - 1 = 0 by omega, (real_pow_zero_and_succ _).1]; exact one_pos                    -- `n = 1` なら `c^0 = 1`（`def_power_of_real_number`）
+  · rw [show n - 1 = 0 by omega, (real_pow_zero_and_succ _).1]; exact real_zero_less_than_one                    -- `n = 1` なら `c^0 = 1`（`def_power_of_real_number`）
   · exact ((power_comparison_of_positive_reals hc (by linarith) (by linarith : c < c + 1)
       (show 1 ≤ n - 1 by omega)).1).1                                       -- 【正の実数の冪の比較】(a)（`r → c, s → c+1, p → n−1`）
 
@@ -161,11 +164,11 @@ theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup hd (realMatri
       _ = c ^ (n - 1) * c * ((n : ℝ) * c ^ (n - 1))⁻¹ := by
           rw [← (real_pow_zero_and_succ _).2, Nat.sub_add_cancel hn]                            -- `def_power_of_real_number` で `c^{(n−1)+1} = c^{n−1}c` と `ℤ` で `n = (n−1)+1`
       _ = c ^ (n - 1) * c * ((n : ℝ)⁻¹ * (c ^ (n - 1))⁻¹) := by
-          rw [mul_inv]                                                      -- `n ≠ 0`, `c^{n-1} ≠ 0` なので `(n c^{n-1})^{-1} = n^{-1}(c^{n-1})^{-1}`
+          rw [← real_product_of_inverses_is_inverse_of_product _ _ hn0.ne' hcn1.ne']                                                      -- `n ≠ 0`, `c^{n-1} ≠ 0` なので `(n c^{n-1})^{-1} = n^{-1}(c^{n-1})^{-1}`
       _ = c * (n : ℝ)⁻¹ * (c ^ (n - 1) * (c ^ (n - 1))⁻¹) := by ring       -- `ℝ` の乗法の交換律・結合律
       _ = c * (n : ℝ)⁻¹ := by rw [mul_inv_cancel₀ hcn1.ne', mul_one]       -- `c^{n-1}(c^{n-1})^{-1} = 1`
       _ ≤ c := by
-          have hn1 : (n : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by exact_mod_cast hn)
+          have hn1 : (n : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (inclusion_zz_to_rr_of_positive_is_at_least_one n hn)
           nlinarith                                                         -- `n ≥ 1` なので `0 < n^{-1} ≤ 1` と `c > 0`
   have hrpos : 0 < r := by rw [hr]; linarith                                -- `r = c − δ > 0`
   obtain ⟨t, ⟨x, hx1, rfl⟩, hrt⟩ :=

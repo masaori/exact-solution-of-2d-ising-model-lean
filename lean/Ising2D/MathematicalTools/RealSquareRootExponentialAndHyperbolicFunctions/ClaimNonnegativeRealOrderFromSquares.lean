@@ -15,8 +15,9 @@
 
 必要十分版は `Ising2D/NecSuf/NonnegativeOrderFromSquares.lean` の `NecSuf.order_from_squares'`
 （全順序と `PosMulMono`・`MulPosStrictMono` だけ）。特殊化は `ClaimNonnegativeRealOrderFromSquaresFromNecSuf.lean`。
-人手の `v^2` は `v·v` の略記で、Lean の `v ^ 2` は `sq` で `v * v` に読み替える。
+人手の `v^2` は `v·v` の略記で、Lean の `v ^ 2` は `square_of_real_number_is_product` で `v * v` に読み替える。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.GroupWithZero.Defs
 
@@ -31,10 +32,10 @@ theorem nonnegative_real_order_from_squares {u v : ℝ} (_hu : 0 ≤ u) (hv : 0 
   have hupos : 0 < u := lt_of_le_of_lt hv hvu                               -- `0 ≤ v < u` なので `u > 0`
   have hlt : v ^ 2 < u ^ 2 :=
     calc v ^ 2
-        = v * v := sq v                                                     -- 1 行目: `v^2 = v·v`
+        = v * v := square_of_real_number_is_product v                                                     -- 1 行目: `v^2 = v·v`
       _ ≤ v * u := mul_le_mul_of_nonneg_left hvu.le hv                      -- 2 行目: `v < u` の両辺に `v ≥ 0` を掛ける
       _ < u * u := mul_lt_mul_of_pos_right hvu hupos                        -- 3 行目: `v < u` の両辺に `u > 0` を掛ける
-      _ = u ^ 2 := (sq u).symm                                              -- 4 行目: `u·u = u^2`
+      _ = u ^ 2 := (square_of_real_number_is_product u).symm                                              -- 4 行目: `u·u = u^2`
   exact absurd h (not_le.mpr hlt)                                           -- `u^2 ≤ v^2` に矛盾する
 
 end Ising2D

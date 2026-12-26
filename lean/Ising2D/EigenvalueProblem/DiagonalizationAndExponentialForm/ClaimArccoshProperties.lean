@@ -34,6 +34,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealZeroIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -49,7 +50,7 @@ theorem real_arcosh_eq {y : ℝ} (hy : 1 ≤ y) :
                                         -- `definition_of_sqrt_r_positive` の `√(y²−1) ≥ 0`
   have h2 : y + √(y ^ 2 - 1) ≥ 1 := by linarith
                                         -- 実数の順序と加法（`y ≥ 1`、`√(y²−1) ≥ 0`）
-  exact ⟨h1, h2, lt_of_lt_of_le one_pos h2, rfl⟩
+  exact ⟨h1, h2, lt_of_lt_of_le real_zero_less_than_one h2, rfl⟩
                                         -- `1 > 0` と、mathlib の `Real.arcosh` の定義を開く
 
 /-- **`arccosh_properties` の準備**: `log 1 = log(exp(0)) = 0`。 -/
@@ -69,7 +70,7 @@ theorem arccosh_properties_1 {y : ℝ} (hy : 1 ≤ y) : Real.arcosh y ≥ 0 := b
       calc Real.arcosh y
           = Real.log (y + √(y ^ 2 - 1)) := (real_arcosh_eq hy).2.2.2
                                         -- `def_arccosh`
-        _ > Real.log 1 := real_log_strictly_increasing one_pos (real_arcosh_eq hy).2.2.1 h
+        _ > Real.log 1 := real_log_strictly_increasing real_zero_less_than_one (real_arcosh_eq hy).2.2.1 h
                                         -- `y + r > 1` と `real_log_strictly_increasing`
         _ = 0 := arccosh_log_one_eq_zero
                                         -- 準備の `log 1 = 0`

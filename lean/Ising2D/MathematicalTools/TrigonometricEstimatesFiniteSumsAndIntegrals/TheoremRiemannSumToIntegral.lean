@@ -36,6 +36,8 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Topology.UniformSpace.HeineCantor
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -87,7 +89,7 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
     ∃ K : ℕ, ∀ s ∈ Icc 0 (2 * Real.pi), ∀ t ∈ Icc 0 (2 * Real.pi), |g t - g s| ≤ K := by
   have hpi : (0 : ℝ) < 2 * Real.pi := real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive
   -- 一様連続性を `ε = 1` で適用して `η_1` を取る
-  obtain ⟨η₁, hη₁, hη₁g⟩ := uniform_continuity_on_zero_two_pi hg one_pos
+  obtain ⟨η₁, hη₁, hη₁g⟩ := uniform_continuity_on_zero_two_pi hg real_zero_less_than_one
   -- `ℝ` のアルキメデス性より `K η_1 ≥ 2π` となる `K` を取る（`2π/η_1 ≤ K`）
   obtain ⟨K, hK⟩ := exists_nat_ge (2 * Real.pi / η₁)
   have hKpos : (0 : ℝ) < K := lt_of_lt_of_le (div_pos hpi hη₁) hK
@@ -111,7 +113,7 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
   -- `u_j ∈ [0,2π]`（`j ∈ {0,…,K}`）
   have humem : ∀ j, j ≤ K → u j ∈ Icc 0 (2 * Real.pi) := by
     intro j hj
-    have hjK : (j : ℝ) ≤ K := by exact_mod_cast hj
+    have hjK : (j : ℝ) ≤ K := inclusion_zz_to_rr_is_monotone_natCast _ _ hj
     have ha : 0 ≤ 1 - (j : ℝ) / K := by
       rw [sub_nonneg, div_le_one hKpos]; exact hjK
     have hb : 0 ≤ (j : ℝ) / K := by positivity
@@ -136,7 +138,7 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
     intro j
     have hKne : (K : ℝ) ≠ 0 := ne_of_gt hKpos
     calc |u (j + 1) - u j| = |(t - s) / K| := by
-            congr 1; simp only [hu]; push_cast; field_simp; ring  -- `u_j` の定義と `ℝ` の四則
+            congr 1; simp only [hu]; rw [inclusion_zz_to_rr_succ]; field_simp; ring  -- `u_j` の定義と `ℝ` の四則
       _ = |t - s| / K := by rw [abs_div, abs_of_pos hKpos]        -- `K > 0` による絶対値の商
       _ ≤ 2 * Real.pi / K := div_le_div_of_nonneg_right hts hKpos.le  -- `|t-s| ≤ 2π` を `K` で割る
       _ ≤ η₁ := by rw [div_le_iff₀ hKpos]; linarith                -- `2π ≤ K η_1` を `K` で割る
@@ -206,7 +208,7 @@ theorem riemann_sum_to_integral_error
   have hxstep : ∀ μ, 1 ≤ μ → x μ - x (μ - 1) = 2 * Real.pi / M := by
     intro μ hμ
     simp only [hxdef, riemannNode]
-    rw [Nat.cast_sub hμ, Nat.cast_one]
+    rw [inclusion_zz_to_rr_preserves_difference_natCast _ _ hμ, inclusion_zz_to_rr_of_one]
     generalize 2 * Real.pi = L
     field_simp
     ring                                                                      -- `x_ν` の定義と四則
@@ -230,7 +232,7 @@ theorem riemann_sum_to_integral_error
     · calc x μ = 2 * Real.pi / M * (μ : ℝ) := by
             simp only [hxdef, riemannNode]; ring                              -- `x_ν` の定義
         _ ≤ 2 * Real.pi / M * (M : ℝ) :=
-            mul_le_mul_of_nonneg_left (by exact_mod_cast h2) hL.le           -- `μ ≤ M` に `2π/M` を掛ける
+            mul_le_mul_of_nonneg_left (inclusion_zz_to_rr_is_monotone_natCast _ _ h2) hL.le           -- `μ ≤ M` に `2π/M` を掛ける
         _ = 2 * Real.pi := by generalize 2 * Real.pi = L; field_simp                                      -- `ℝ` の四則
   -- Step 2: 代表点が区間に入ること
   have htag : ∀ μ ∈ Finset.Icc 1 M,
@@ -244,7 +246,7 @@ theorem riemann_sum_to_integral_error
       rwa [mul_one] at this
     have hdecomp : tagPoint δ M μ = x (μ - 1) + 2 * Real.pi / M * (1 - δ) := by
       simp only [tagPoint, hxdef, riemannNode]
-      rw [Nat.cast_sub h1, Nat.cast_one]
+      rw [inclusion_zz_to_rr_preserves_difference_natCast _ _ h1, inclusion_zz_to_rr_of_one]
       generalize 2 * Real.pi = L
       field_simp
       ring                                                                    -- 定義と `ℝ` の四則
@@ -352,10 +354,10 @@ theorem riemann_sum_to_integral_error
         congr 2; generalize 2 * Real.pi = L at hpine ⊢; field_simp                                                  -- `1/M = (1/2π)(2π/M)`
     _ = |1 / (2 * Real.pi) * (2 * Real.pi / M * S - I)| := by ring_nf        -- 分配法則
     _ = 1 / (2 * Real.pi) * |2 * Real.pi / M * S - I| := by
-        rw [real_abs_of_product, abs_of_pos (one_div_pos.2 hpi)]  -- `|cy| = c|y|`
+        rw [real_abs_of_product, abs_of_pos (one_div_real_pos hpi)]  -- `|cy| = c|y|`
     _ = 1 / (2 * Real.pi) * |I - 2 * Real.pi / M * S| := by rw [abs_sub_comm]  -- `|-y| = |y|`
     _ ≤ 1 / (2 * Real.pi) * (2 * Real.pi * ω) :=
-        mul_le_mul_of_nonneg_left htotal (one_div_pos.2 hpi).le                     -- Step 4 に `1/2π` を掛ける
+        mul_le_mul_of_nonneg_left htotal (one_div_real_pos hpi).le                     -- Step 4 に `1/2π` を掛ける
     _ = ω := by generalize 2 * Real.pi = L at hpine ⊢; field_simp                                                   -- `ℝ` の四則
 
 /-- **`riemann_sum_to_integral` の主張「`ω(h) → 0 (h → +0)`」**（人手証明 Step 6 の前半）:
@@ -389,7 +391,9 @@ theorem riemann_sum_to_integral
   refine ⟨⌊2 * Real.pi / η₀⌋₊ + 1, fun M hM => ?_⟩
   -- `M ≥ ⌊2π/η_0⌋ + 1 > 2π/η_0`
   have hMgt : 2 * Real.pi / η₀ < M :=
-    lt_of_lt_of_le (Nat.lt_floor_add_one _) (by exact_mod_cast hM)
+    lt_of_lt_of_le (Nat.lt_floor_add_one _) (by
+      rw [← inclusion_zz_to_rr_succ]
+      exact inclusion_zz_to_rr_is_monotone_natCast _ _ hM)
   have hMpos : (0 : ℝ) < M := lt_trans (div_pos hpi hη₀) hMgt
   have hM0 : M ≠ 0 := by
     intro h; rw [h, Nat.cast_zero] at hMpos; exact lt_irrefl _ hMpos

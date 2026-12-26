@@ -3972,6 +3972,7 @@ ct
         ref("set_and_algebra_notation"),
         "）なので ",
         math(String.raw`S = 1 > 0`),
+        "（", ref("real_zero_less_than_one"), "）",
         " である。",
       ]),
       displayMath(
@@ -4944,6 +4945,7 @@ g(\epsilon^\sharp)
       paragraph([
         "となり、",
         math(String.raw`0_{\mathbb R} < 1_{\mathbb R}`),
+        "（", ref("real_zero_less_than_one"), "）",
         " に反する。",
         math(String.raw`k \geq 1`),
         " なら、",
@@ -4964,8 +4966,10 @@ g(\epsilon^\sharp)
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}`),
         " を引くと ",
         math(String.raw`0_{\mathbb R} \leq -1_{\mathbb R}`),
+        "（一方 −1 は負である。", ref("real_negation_of_positive_is_negative"), "）",
         " となって ",
         math(String.raw`0_{\mathbb R} < 1_{\mathbb R}`),
+        "（", ref("real_zero_less_than_one"), "）",
         " に反する。よって ",
         math(String.raw`\cos\theta_\mu \neq 1`),
         " であり、",

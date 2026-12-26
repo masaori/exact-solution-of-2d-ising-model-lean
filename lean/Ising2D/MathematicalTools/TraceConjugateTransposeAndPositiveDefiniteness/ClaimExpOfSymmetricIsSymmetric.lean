@@ -44,6 +44,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Mathlib.Logic.Equiv.Fin.Basic
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 
 namespace Ising2D
 
@@ -110,8 +111,10 @@ private theorem norm_reindex_tensorPow (B : TensorPow M) :
     ‖Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv B‖ = ‖B‖ := by
   rw [Matrix.frobenius_norm_def, Matrix.frobenius_norm_def]              -- `def_matrix_norm`
   congr 1
-  exact Fintype.sum_equiv finFunctionFinEquiv.symm _ _ fun i =>
-    Fintype.sum_equiv finFunctionFinEquiv.symm _ _ fun j => rfl         -- 和の添字を `Conf M` へ付け替える
+  rw [finset_sum_real_eq_finite_sum_over_numbering finFunctionFinEquiv.symm finFunctionFinEquiv.symm.bijective]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [finset_sum_real_eq_finite_sum_over_numbering finFunctionFinEquiv.symm finFunctionFinEquiv.symm.bijective]
+  rfl                                                                    -- `Conf M` の上の和を番号 `ν^{-1}` で読む
 
 /-- 付け替えは差を保つ（`def_matrix_difference` の成分ごと）。 -/
 private theorem reindex_sub_tensorPow (X Y : TensorPow M) :

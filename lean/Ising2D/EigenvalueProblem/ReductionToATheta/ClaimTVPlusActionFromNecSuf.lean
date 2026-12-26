@@ -33,7 +33,7 @@ theorem TVPlus_checkZ_checkY_of_necSuf (hM : M ≠ 0) (K : IsingConst) (μ : ℤ
     ActsBy (TV (V1plusHalfUnits M K1) (V2Units M hK2)) (checkZ M μ) (checkY M μ)
       (AMat K (thetaTilde M μ)) := by
   have h₁ := actsBy_TConj_V1plusHalf hM K1 μ
-  have h₂ := actsBy_TConj_V2_check (M := M) hK2 μ
+  have h₂ := actsBy_TConj_V2_check hM hK2 μ
   rw [TConj_eq_TConj_necSuf, actsBy_iff_actsBy_necSuf] at h₁ h₂
   have h := NecSuf.actsBy_TV_sandwich h₁ h₂
   rw [← actsBy_iff_actsBy_necSuf, ← TV_eq_TV_necSuf] at h

@@ -12,6 +12,7 @@
 具体版をその特殊化として得る導出は `ClaimCoshAtLeastOneFromNecSuf.lean`。
 -/
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -20,7 +21,7 @@ theorem cosh_at_least_one (x : ℝ) : Real.cosh x ≥ 1 := by
   have h0 : Real.sinh (x / 2) ^ 2 ≥ 0 := sq_nonneg _
                                                         -- 実数の平方は非負
   have h1 : 2 * Real.sinh (x / 2) ^ 2 ≥ 2 * 0 :=
-    mul_le_mul_of_nonneg_left h0 two_pos.le            -- 両辺に `2 > 0` を掛ける
+    mul_le_mul_of_nonneg_left h0 real_zero_less_than_two.le            -- 両辺に `2 > 0` を掛ける
   have h2 : 1 + 2 * Real.sinh (x / 2) ^ 2 ≥ 1 + 2 * 0 :=
     add_le_add_right h1 1                              -- 両辺に `1` を加える
   calc Real.cosh x

@@ -6,9 +6,9 @@
 `TV1_hatZ_hatY_006_claim_exp_conjugation`）。
 
 具体版は `ClaimExpConjugation.lean`（本文 `<matrix_exp_conjugation>` の段どおりに示した等式の両端
-`Ising2D.matExp_conj_eq_tsum`）。必要十分版は `Ising2D/NecSuf/ExpConjugation.lean`。
+`Ising2D.matExp_conj_eq_adSeriesSum`）。必要十分版は `Ising2D/NecSuf/ExpConjugation.lean`。
 本ファイルは、具体版の主張が必要十分版 `NecSuf.hasSum_exp_conj` の特殊化としても得られることを述べる
-（級数の和 `HasSum` の形 `hasSum_matExp_conj_of_necSuf` と、等式の形 `matExp_conj_eq_tsum_of_necSuf`）。
+（級数の和 `HasSum` の形 `hasSum_matExp_conj_of_necSuf` と、等式の形 `matExp_conj_eq_adSeriesSum_of_necSuf`）。
 
 ## 2 次元不変部分空間での閉じた形
 
@@ -58,10 +58,11 @@ theorem hasSum_matExp_conj_of_necSuf (X A : TensorPow M) :
     HasSum (fun n : ℕ => ((n ! : ℂ))⁻¹ • adPow X n A) (matExp X * A * matExp (-X)) :=
   hasSum_matExp_conj_aux_of_necSuf X A
 
-/-- 具体版 `Ising2D.matExp_conj_eq_tsum` と同じ主張を、必要十分版 `NecSuf.hasSum_exp_conj` の特殊化として得る。 -/
-theorem matExp_conj_eq_tsum_of_necSuf (X A : TensorPow M) :
-    matExp X * A * matExp (-X) = ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow X n A :=
-  (hasSum_matExp_conj_of_necSuf X A).tsum_eq.symm
+/-- 具体版 `Ising2D.matExp_conj_eq_adSeriesSum` と同じ主張を、必要十分版 `NecSuf.hasSum_exp_conj` の特殊化として得る。 -/
+theorem matExp_conj_eq_adSeriesSum_of_necSuf (X A : TensorPow M) :
+    matExp X * A * matExp (-X) = adSeriesSum X A := by
+  have h := (Filter.tendsto_add_atTop_iff_nat 1).2 (hasSum_matExp_conj_of_necSuf X A).tendsto_sum_nat
+  exact h.limUnder_eq.symm
 
 /-! ## 2 次元不変部分空間での閉じた形 -/
 

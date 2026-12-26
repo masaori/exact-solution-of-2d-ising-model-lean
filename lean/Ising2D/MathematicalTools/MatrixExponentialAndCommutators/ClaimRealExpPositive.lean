@@ -21,6 +21,7 @@
 必要十分版は `Ising2D/NecSuf/PositivityOfAdditiveToMultiplicativeMap.lean`、具体版をその系として導くのは
 `ClaimRealExpPositiveFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
@@ -59,7 +60,7 @@ theorem real_exp_nonneg (x : ℝ) : Real.exp x ≥ 0 :=
                                         -- `x/2 + x/2 = x`
     _ = Real.exp (x / 2) * Real.exp (x / 2) := (real_scalar_exp_product _ _).symm
                                         -- `scalar_exp_product`
-    _ = (Real.exp (x / 2)) ^ 2 := (sq _).symm
+    _ = (Real.exp (x / 2)) ^ 2 := (square_of_real_number_is_product _).symm
                                         -- 冪の定義
     _ ≥ 0 := real_square_is_nonnegative _
                                         -- 実数の平方は非負（本文の補助計算）

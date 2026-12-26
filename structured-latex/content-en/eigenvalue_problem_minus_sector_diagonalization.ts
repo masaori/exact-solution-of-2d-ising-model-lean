@@ -2699,9 +2699,9 @@ Z_{M_{\mathrm{col}}+1}^{\sharp} := Z_1,\quad Z_j^{\sharp} := Z_j\ (1\leq j\leq M
       displayMath(
         String.raw`\begin{aligned}
 Z_jZ_k &= -Z_kZ_j,\quad Y_jY_k = -Y_kY_j
-&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y},\ j\ne k\bigr), \\
-Z_jY_k &= -Y_kZ_j
-&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y}\bigr), \\
+&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y},\ j\ne k\text{. }\blkref{matrix_equals_negation_if_sum_is_zero}\bigr), \\
+Z_jY_k &= -Y_kZ_j,\quad Y_jZ_k = -Z_kY_j
+&&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y}\text{. }\blkref{matrix_equals_negation_if_sum_is_zero}\text{, }\blkref{matrix_sum_is_commutative}\bigr), \\
 Z_jZ_j &= I,\quad Y_jY_j = I
 &&\bigl(\because\ \blkref{anticommutator_of_Z_and_Y},\ \delta^{(M_{\mathrm{col}})}_{(j,j)}=1,\ \mathbb C\text{: the arithmetic operations}\bigr)
 \end{aligned}`,
@@ -2752,11 +2752,11 @@ Z_jZ_j
 &= Z_a\left(-Z_jY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= -\left(Z_aZ_j\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ and }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aZ_j = -Z_jZ_a,\ a \neq j)) \\
 &= \left(Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ and }\blkref{matrix_double_negation}) \\
 &= Z_j\left(Z_aY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -2778,11 +2778,11 @@ Z_jZ_j
 &= Z_a\left(-Y_jY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= -\left(Z_aY_j\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ and }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aY_j = -Y_jZ_a)) \\
 &= \left(Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ and }\blkref{matrix_double_negation}) \\
 &= Y_j\left(Z_aY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -2804,11 +2804,11 @@ Z_jZ_j
 &= Y_a\left(-Z_jZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bZ_j = -Z_jZ_b,\ b \neq j)) \\
 &= -\left(Y_aZ_j\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ and }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= \left(Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ and }\blkref{matrix_double_negation}) \\
 &= Z_j\left(Y_aZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -2830,11 +2830,11 @@ Z_jZ_j
 &= Y_a\left(-Y_jZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bY_j = -Y_jZ_b)) \\
 &= -\left(Y_aY_j\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ and }\blkref{negation_factors_out_of_right_factor}) \\
 &= -\left(-Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= \left(Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \blkref{matrix_double_negation}) \\
+   &&(\because \blkref{negation_factors_out_of_left_factor}\text{ and }\blkref{matrix_double_negation}) \\
 &= Y_j\left(Y_aZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{mat_mult_associative}) \\
 &= O
@@ -2856,7 +2856,7 @@ Z_jZ_j
 &= Z_j\left(-Z_jY_j\right) - \left(Z_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= -\left(Z_jZ_j\right)Y_j - \left(Z_jZ_j\right)Y_j
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ and }\blkref{negation_factors_out_of_right_factor}) \\
 &= -I\,Y_j - I\,Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_jZ_j = I)) \\
 &= -Y_j - Y_j
@@ -2880,7 +2880,7 @@ Z_jZ_j
 &= Z_j - \left(-Z_jY_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= Z_j + Z_j\left(Y_jY_j\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{, }\blkref{negation_factors_out_of_left_factor}\text{, }\blkref{matrix_difference_is_sum_with_negation}\text{ and }\blkref{matrix_double_negation}) \\
 &= Z_j + Z_j\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j + Z_j
@@ -2908,7 +2908,7 @@ Z_jZ_j
 &= Y_m - \left(-Y_mZ_{m+1}\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= Y_m + Y_m\left(Z_{m+1}Z_{m+1}\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{, }\blkref{negation_factors_out_of_left_factor}\text{, }\blkref{matrix_difference_is_sum_with_negation}\text{ and }\blkref{matrix_double_negation}) \\
 &= Y_m + Y_m\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m + Y_m
@@ -2928,7 +2928,7 @@ Z_jZ_j
 &= Y_m\left(-Y_mZ_{m+1}\right) - \left(Y_mY_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= -\left(Y_mY_m\right)Z_{m+1} - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ and }\blkref{negation_factors_out_of_right_factor}) \\
 &= -I\,Z_{m+1} - I\,Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_mY_m = I)) \\
 &= -Z_{m+1} - Z_{m+1}
@@ -2954,7 +2954,7 @@ Z_jZ_j
 &= Y_{M_{\mathrm{col}}} - \left(-Y_{M_{\mathrm{col}}}Z_1\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right)
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{, }\blkref{negation_factors_out_of_left_factor}\text{, }\blkref{matrix_difference_is_sum_with_negation}\text{ and }\blkref{matrix_double_negation}) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}
@@ -2976,7 +2976,7 @@ Z_jZ_j
 &= Y_{M_{\mathrm{col}}}\left(-Y_{M_{\mathrm{col}}}Z_1\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1 - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
-   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\text{ and }\blkref{negation_factors_out_of_right_factor}) \\
 &= -I\,Z_1 - I\,Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}} = I)) \\
 &= -Z_1 - Z_1
@@ -7101,8 +7101,8 @@ A(\theta) = P_A(\theta)\,D_A(\theta)\,P_A(\theta)^{-1}`,
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         " (",
         math(String.raw`n \to M_{\mathrm{col}}`),
-        ") and the order of ",
-        math(String.raw`\mathbb{R}`),
+        ") and ",
+        ref("real_zero_less_than_one"),
         "), and by ",
         ref("sqrt_of_positive_real_is_positive"),
         " (",
@@ -7662,7 +7662,7 @@ A(\theta)
 &\Longrightarrow\ g \geq 1
 &&(\because\ \mathbb{R}\ \text{: transitivity of the order})\\
 &\Longrightarrow\ g > 0
-&&(\because\ g \geq 1\ \text{and}\ 1 > 0\ \text{, by transitivity of the order of}\ \mathbb{R}\ \text{})
+&&(\because\ g \geq 1\ \text{and}\ 1 > 0\ (\blkref{real_zero_less_than_one})\ \text{, by transitivity of the order of}\ \mathbb{R}\ \text{})
 \end{aligned}`,
       ),
       displayMath(
@@ -8432,7 +8432,7 @@ s_1c_2
 &= -c_1
    \quad (\because \text{the preceding chain}) \\
 &< 0
-   \quad (\because \text{Step 0: } c_1 > 0)
+   \quad (\because \text{Step 0: } c_1 > 0\text{, and }\blkref{real_negation_of_positive_is_negative})
 \end{aligned}`,
       ),
       paragraph([
@@ -8843,7 +8843,7 @@ s_1c_2
 &\Longrightarrow\ g^2 = 1^2
 &&(\because\ \blkref{power_of_real_one_is_one}\ (m\to 2)\ \text{from right to left})\\
 &\Longrightarrow\ g = 1
-&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (4)\ (a \to g,\ b \to 1)\text{; the Preparation's}\ g > 0\ \text{and}\ 1 > 0\bigr)
+&&\bigl(\because\ \blkref{positive_real_square_injective}\ (a \to g,\ b \to 1)\text{; the Preparation's}\ g > 0\ \text{and}\ 1 > 0\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 |e(0)|
@@ -8977,7 +8977,7 @@ e(0)
 &\left(\cosh 0\right)^2 = 1^2\ \land\ \cosh 0 > 0\ \land\ 1 > 0
 &&\bigl(\because\ \text{the preceding chain and}\ \blkref{cosh_sinh_basic_properties}\ (1)\ (x \to 0)\bigr)\\
 &\Longrightarrow\ \cosh 0 = 1
-&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (4)\ (a \to \cosh 0,\ b \to 1)\bigr)
+&&\bigl(\because\ \blkref{positive_real_square_injective}\ (a \to \cosh 0,\ b \to 1)\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \gamma_2(-\theta)
@@ -10345,7 +10345,9 @@ A(\theta_{M_{\mathrm{col}}}) = P_0\,D_0\,P_0^{-1}`),
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         " (",
         math(String.raw`n \to M_{\mathrm{col}}`),
-        ") and ",
+        "), ",
+        ref("real_zero_less_than_one"),
+        " and ",
         ref("sqrt_of_positive_real_is_positive"),
         ", we have ",
         math(String.raw`\sqrt{M_{\mathrm{col}}} > 0`),
@@ -17431,11 +17433,11 @@ E_K \hat{Q}_\epsilon
         String.raw`\begin{aligned}
 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)
 &\ge 2\cdot 1
-   \quad \bigl(\because\ \blkref{cosh_at_least_one}\ (x \to \tfrac{\hat\varepsilon_\mu}{2})\ \text{, multiplying both sides by}\ 2 > 0\ \text{}\bigr) \\
+   \quad \bigl(\because\ \blkref{cosh_at_least_one}\ (x \to \tfrac{\hat\varepsilon_\mu}{2})\ \text{, multiplying both sides by}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{}\bigr) \\
 &= 2
    \quad (\because\ 2\cdot 1 = 2) \\
 &>0
-   \quad (\because 2>0)
+   \quad (\because \blkref{real_zero_less_than_two})
 \end{aligned}`,
       ),
       displayMath(

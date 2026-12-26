@@ -1249,8 +1249,8 @@ K_2^*
 &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\bigr)
 \end{aligned}`),
       paragraph([
-        "Applying (4) of ",
-        ref("cosh_sinh_basic_properties"),
+        "Applying ",
+        ref("positive_real_square_injective"),
         " to ",
         math(String.raw`\cosh 2K_c > 0`),
         " (",
@@ -1676,7 +1676,7 @@ h(b) - h(a)
 &\leq\frac{4\cdot1.2413}{\sinh^2(2K_c-\frac15)}
 &&(\because\ \text{the above }\cosh(2K_c-\tfrac15) \leq 1.2413) \\
 &\leq\frac{4\cdot1.2413}{0.7353^2}
-&&(\because\ \sinh(2K_c-\tfrac15) \geq 0.7353 > 0) \\
+&&(\because\ \sinh(2K_c-\tfrac15) \geq 0.7353 > 0\text{ and }\blkref{nonnegative_real_square_is_monotone}) \\
 &\leq9.19
 &&(\because\ \mathbb Q\text{: arithmetic operations and comparison}).
 \end{aligned}`,
@@ -3028,15 +3028,15 @@ r^2
 && (\because\ \blkref{cosh_sinh_basic_properties}\ \text{(2)}).
 \end{aligned}`),
       paragraph([
-        "If ",
-        math(String.raw`r > \cosh(\tfrac\kappa2)`),
-        ", then since both sides are positive by ",
+        "By ",
         math(String.raw`\cosh(\tfrac\kappa2) > 0`),
         " of ",
         ref("cosh_sinh_basic_properties"),
-        " (1), ",
-        math(String.raw`r^2 > \cosh^2(\tfrac\kappa2)`),
-        ", contradicting the preceding estimate. Hence ",
+        " (1) and ",
+        math(String.raw`r \geq 0`),
+        ", both sides are nonnegative, so the preceding estimate and ",
+        ref("nonnegative_real_order_from_squares"),
+        " give ",
         math(String.raw`r \leq \cosh(\tfrac\kappa2)`),
         ". Also ",
         math(String.raw`t+1 \geq 2 > 0`),
@@ -3153,7 +3153,7 @@ R
       displayMath(String.raw`\begin{aligned}
 |R|
 &\leq\max\left\{\frac{2\cdot 0.2527^2}{9.8696}+0.88,\ \frac{3.1416}{2}\cdot1.0315\right\}
-&&\bigl(\because\ \text{the preceding estimate of }|R|\text{ and the numerical upper and lower bounds; }B \leq 0.88\ \text{is from}\ \blkref{sine_integral_constant_numerical_bound}\bigr)\\
+&&\bigl(\because\ \text{the preceding estimate of }|R|\text{ and the numerical upper and lower bounds (squares by }\blkref{nonnegative_real_square_is_monotone}\text{); }B \leq 0.88\ \text{is from}\ \blkref{sine_integral_constant_numerical_bound}\bigr)\\
 &\leq\max\left\{0.0130+0.88,\ 1.6203\right\}
 &&\bigl(\because\ \text{arithmetic operations on rational numbers}\bigr)\\
 &\leq1.621
@@ -3272,7 +3272,7 @@ T
 &= \frac{2\cosh^2\!\left(\frac{\kappa}{2}\right)}{c_0}
 && (\because \delta>0\text{ and }\mathbb R\text{: arithmetic operations}) \\
 &\leq \frac{2\cdot 1.0315^2}{0.5887}
-&& (\because \kappa \leq \tfrac12,\ \cosh(\tfrac\kappa2)\leq\cosh\tfrac14\leq1.0315\ (\blkref{cosh_monotone_on_nonnegative}),\ \blkref{sine_bound_constant_numerical_bounds}:c_0\geq0.5887) \\
+&& (\because \kappa \leq \tfrac12,\ \cosh(\tfrac\kappa2)\leq\cosh\tfrac14\leq1.0315\ (\blkref{cosh_monotone_on_nonnegative}),\ \blkref{sine_bound_constant_numerical_bounds}:c_0\geq0.5887\text{; for the square, }\blkref{nonnegative_real_square_is_monotone}) \\
 &\leq 3.615
 && (\because \text{comparison of rational numbers})
 \end{aligned}`,
@@ -3362,9 +3362,9 @@ T
 &=2\sinh^2\!\left(\frac\kappa2\right)
 &&\bigl(\because\ \blkref{cosh_half_angle_formula}\bigr)\\
 &\leq2\left(\frac\kappa2\cosh\frac\kappa2\right)^2
-&&\bigl(\because\ \blkref{sinh_at_most_argument_times_cosh}\text{ applied to }\tfrac\kappa2\text{; both sides are at least }0\text{, so squaring preserves the direction}\bigr)\\
+&&\bigl(\because\ \blkref{sinh_at_most_argument_times_cosh}\text{ applied to }\tfrac\kappa2\text{; both sides are at least }0\text{, so squaring preserves the direction (}\blkref{nonnegative_real_square_is_monotone}\text{)}\bigr)\\
 &\leq2\left(\frac\kappa2\cosh\frac14\right)^2
-&&\bigl(\because\ \blkref{cosh_monotone_on_nonnegative}\text{ and }0<\kappa\leq\tfrac12\bigr)\\
+&&\bigl(\because\ \blkref{cosh_monotone_on_nonnegative}\text{ and }0<\kappa\leq\tfrac12\text{; for the square, }\blkref{nonnegative_real_square_is_monotone}\bigr)\\
 &\leq0.532\,\kappa^2
 &&\bigl(\because\ \cosh\tfrac14\text{: numerical upper bound}\bigr).
 \end{aligned}`),

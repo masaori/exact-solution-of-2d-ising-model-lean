@@ -22,11 +22,12 @@ Lean は行列の列と複素数の列の収束を mathlib の `Filter.Tendsto A
   （収束する列ならその極限、そうでなければ選択で決まる何かの行列）で書き、収束する列での値が人手の `lim` に一致することを
   補題一本 `limUnder_matrix_eq_of_tendsto` で述べる（`definition_of_sqrt_r_positive` の `Real.sqrt` と同じく、本文の定義域の外の値は
   人手の `lim` に対応しない）。人手が `lim` を一つに決められる理由（極限の一意性、`matrix_norm_triangle_inequality` (4)）は、
-  Lean ではこの補題の証明の `Filter.Tendsto.limUnder_eq` で効く。
+  Lean ではこの補題の証明の `matrix_limit_unique_of_tendsto` で効く。
 
 人手の添字の `ℤ_{≥0}` は Lean の `ℕ` で書く（`inclusion_nn_to_zz`）。
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionRealSequenceConvergence
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionComplexAbsoluteValue
@@ -67,11 +68,18 @@ theorem tensorPow_sequence_tendsto_iff {M : ℕ} (A : ℕ → TensorPow M) (A₀
   simp only [← hnorm]
   exact tendsto_iff_norm_sub_tendsto_zero               -- 成分ごとの位相は Frobenius ノルムの与える位相と定義として同じ
 
-end Frobenius
+/-- **`matrix_norm_triangle_inequality`** (4): `A_N → A₀` かつ `A_N → A₁` ならば `A₀ = A₁`。
+具体版 `matrix_limit_unique` を、収束を `Tendsto … (𝓝 A₀)` で書いた形で読む。 -/
+theorem matrix_limit_unique_of_tendsto {n : Type*} [Fintype n] (A : ℕ → Matrix n n ℂ) {A₀ A₁ : Matrix n n ℂ}
+    (h : Tendsto A atTop (𝓝 A₀)) (h' : Tendsto A atTop (𝓝 A₁)) : A₀ = A₁ :=
+  matrix_limit_unique A _ _ (tendsto_iff_norm_sub_tendsto_zero.1 h) (tendsto_iff_norm_sub_tendsto_zero.1 h')
 
-/-- **`def_matrix_norm`** の極限: `A_N → A₀` ならば `lim_{N→∞} A_N = A₀`（Lean の `lim` は `limUnder atTop`）。 -/
-theorem limUnder_matrix_eq_of_tendsto {n : ℕ} (A : ℕ → Matrix (Fin n) (Fin n) ℂ) (A₀ : Matrix (Fin n) (Fin n) ℂ)
+/-- **`def_matrix_norm`** の極限: `A_N → A₀` ならば `lim_{N→∞} A_N = A₀`（Lean の `lim` は `limUnder atTop`）。
+添字は `Mat(n, ℂ)` の `Fin n` と `TensorPow M` の `𝓘_M` の両方で使うので、有限型で書く。 -/
+theorem limUnder_matrix_eq_of_tendsto {n : Type*} [Fintype n] (A : ℕ → Matrix n n ℂ) (A₀ : Matrix n n ℂ)
     (h : Tendsto A atTop (𝓝 A₀)) : limUnder atTop A = A₀ :=
-  h.limUnder_eq                                         -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
+  matrix_limit_unique_of_tendsto A (tendsto_nhds_limUnder ⟨A₀, h⟩) h   -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
+
+end Frobenius
 
 end Ising2D

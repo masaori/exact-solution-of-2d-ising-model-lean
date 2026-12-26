@@ -15,8 +15,10 @@
 人手証明の Step 1（`γ_1` の連続性）は `continuous_gamma1R`、Step 2（`arccosh` の `[1,∞)` 上の連続性）と
 Step 3（合成）は `gamma_is_continuous` の証明の中の同名の段が対応する。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -52,7 +54,7 @@ theorem gamma_is_continuous (P : IsingParam) : Continuous (gammaFn P) := by
   have hmul : Continuous fun y : ℝ => y * y - 1 :=
     (continuous_id.mul continuous_id).sub continuous_const
   have hsq : ContinuousOn (fun y : ℝ => y ^ 2 - 1) (Set.Ici 1) :=
-    hmul.continuousOn.congr fun y _ => by show y ^ 2 - 1 = y * y - 1; rw [sq y]
+    hmul.continuousOn.congr fun y _ => by show y ^ 2 - 1 = y * y - 1; rw [square_of_real_number_is_product y]
     -- `y² = y·y`
   -- `[1,∞) → ℝ, y ↦ √(y² − 1)` は連続（前の写像の値が `√ : ℝ_{≥0} → ℝ` の定義域に入るので、その連続性と合成）
   have hsqrt : ContinuousOn (fun y : ℝ => √(y ^ 2 - 1)) (Set.Ici 1) :=
@@ -64,7 +66,7 @@ theorem gamma_is_continuous (P : IsingParam) : Continuous (gammaFn P) := by
   -- `def_arccosh` の右辺が定まることの鎖の二行目: `y ≥ 1`, `√(y²−1) ≥ 0` から `y + √(y²−1) ≥ 1 > 0`。
   -- 値は `ℝ_{>0}` に入る
   have hpos : ∀ y ∈ Set.Ici (1 : ℝ), 0 < y + √(y ^ 2 - 1) := fun y hy =>
-    lt_of_lt_of_le one_pos (le_add_of_le_of_nonneg hy (Real.sqrt_nonneg _))
+    lt_of_lt_of_le real_zero_less_than_one (le_add_of_le_of_nonneg hy (Real.sqrt_nonneg _))
   -- `arccosh : [1,∞) → ℝ` は連続（前の写像の値が `log : ℝ_{>0} → ℝ` の定義域に入るので、その連続性と合成）
   have hstep2 : ContinuousOn Real.arcosh (Set.Ici 1) := by
     show ContinuousOn (fun y : ℝ => Real.log (y + √(y ^ 2 - 1))) (Set.Ici 1)

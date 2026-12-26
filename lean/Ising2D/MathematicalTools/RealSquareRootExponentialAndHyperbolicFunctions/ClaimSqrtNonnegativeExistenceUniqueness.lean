@@ -33,6 +33,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -97,7 +98,7 @@ theorem sqrt_nonnegative_existence_uniqueness (x : ℝ) (hx : 0 ≤ x) :
           calc s ^ 2
               = s * s := square_of_real_number_is_product s                    -- `square_of_real_number_is_product`（`r → s`）
             _ > (1 + x) * 1 :=
-                mul_lt_mul hgt' hs1.le zero_lt_one (by linarith)               -- `s > 1 + x > 0` と `s > 1 > 0`、順序体の乗法の単調性
+                mul_lt_mul hgt' hs1.le real_zero_less_than_one (by linarith)               -- `s > 1 + x > 0` と `s > 1 > 0`、順序体の乗法の単調性
             _ = 1 + x := mul_one (1 + x)                                       -- `1` は乗法の単位元
             _ > x := by linarith                                               -- `1 > 0`
         exact absurd hs.2 (not_le.mpr hsq)                                     -- `s^2 ≤ x` に矛盾する
@@ -111,7 +112,7 @@ theorem sqrt_nonnegative_existence_uniqueness (x : ℝ) (hx : 0 ≤ x) :
         exfalso
         have h2y1 : 0 < 2 * y + 1 := by linarith
         let ε : ℝ := min 1 ((x - y ^ 2) / (2 * y + 1))
-        have hεpos : 0 < ε := lt_min zero_lt_one (div_pos (by linarith) h2y1)
+        have hεpos : 0 < ε := lt_min real_zero_less_than_one (div_pos (by linarith) h2y1)
         have hε1 : ε ≤ 1 := min_le_left _ _
         have hε2 : ε ≤ (x - y ^ 2) / (2 * y + 1) := min_le_right _ _
         have hεsq : ε ^ 2 ≤ ε :=

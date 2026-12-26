@@ -89,7 +89,7 @@ theorem tauMinusPrime_eq_tauMinus (M : ℕ) (hM : 2 ≤ M) (K1 K2 : ℝ) :
     obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
     exact (sign_flip_conjugation_minus r K1).1
   have hS1 : Uflip M * S1 * UflipInv M = -S1 := Uflip_conj_S1minus M hM K1
-  have hS2 : Uflip M * S2 * UflipInv M = -S2 := Uflip_conj_S2 _
+  have hS2 : Uflip M * S2 * UflipInv M = -S2 := Uflip_conj_S2 (by omega) _
   calc tauMinusPrime M K1 K2
       = (matExp (-S1) * matExp (-S2)).trace := rfl
     _ = (matExp (Uflip M * S1 * UflipInv M) *

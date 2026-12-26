@@ -31,6 +31,7 @@
 人手の `x^⊤W_ℝx ≤ c‖x‖^2`（`def_rayleigh_sup`）は `quad_le_rayleighSup_mul`（`‖x‖^2` を `vecNormSq` で書く）を `vecNorm_sq` で読み替えて引く。
 具体版が必要十分版の特殊化として得られることの記録は、導出のファイル `ClaimOperatorBoundFromNecSuf.lean` に置く。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.DefinitionRayleighSup
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealMatrixVectorProductAssociativityAndIdentity
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
@@ -52,7 +53,7 @@ theorem vecNorm_mulVec_sq_eq_bilinear (hn : 1 ≤ Fintype.card n) (W : Matrix n 
       = vecNorm y ^ 2 := rfl                                                  -- 1 行目: `y := W_ℝx`
     _ = ∑ k, y k ^ 2 := by rw [vecNorm_sq, vecNormSq_eq_sum]                  -- 2 行目: `def_matrix_norm` と `(√a)^2 = a`
                                                                               -- （Lean の `vecNormSq` は `Σ y_k^2` で、人手の `|y_k|^2` の `|·|` は現れない）
-    _ = ∑ k, y k * y k := by simp only [sq]                                   -- 3 行目: `y_k ∈ ℝ` なので `|y_k|^2 = y_ky_k`
+    _ = ∑ k, y k * y k := by simp only [square_of_real_number_is_product]                                   -- 3 行目: `y_k ∈ ℝ` なので `|y_k|^2 = y_ky_k`
     _ = ∑ k, y k * ∑ l, W k l * x l := by rw [hy]; rfl                        -- 4 行目: `y = W_ℝx` の成分（`def_real_matrix_vector_product`）
     _ = ∑ k, ∑ l, y k * W k l * x l := by
         simp only [← finite_sum_of_real_scalar_multiples_fintype, mul_assoc]  -- 5 行目: 分配律と乗法の結合律

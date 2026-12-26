@@ -29,13 +29,13 @@ theorem epsilon_anticomm_checkY_of_necSuf (M : ℕ) (μ : ℤ) :
   exact NecSuf.anticomm_sum_smul (𝕜 := ℂ) (fun j => epsilon_anticomm_Y j) Finset.univ _
 
 /-- 人手 (3) の `ψ̌_μ^†` の側が必要十分版 `Ising2D.NecSuf.anticomm_add_smul` の特殊化として得られること。 -/
-theorem epsilon_anticomm_checkPsiDag_of_necSuf (K : IsingConst) (M : ℕ) (μ : ℤ) :
+theorem epsilon_anticomm_checkPsiDag_of_necSuf (K : IsingConst) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) :
     epsilon M * checkPsiDag K M μ = -(checkPsiDag K M μ * epsilon M) :=
-  NecSuf.anticomm_add_smul (𝕜 := ℂ) (epsilon_anticomm_checkZ M μ) (epsilon_anticomm_checkY M μ) _ _
+  NecSuf.anticomm_add_smul (𝕜 := ℂ) (epsilon_anticomm_checkZ M hM μ) (epsilon_anticomm_checkY M hM μ) _ _
 
 /-- 人手 (3) の `ψ̌_μ` の側が必要十分版の特殊化として得られること。 -/
-theorem epsilon_anticomm_checkPsi_of_necSuf (K : IsingConst) (M : ℕ) (μ : ℤ) :
+theorem epsilon_anticomm_checkPsi_of_necSuf (K : IsingConst) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) :
     epsilon M * checkPsi K M μ = -(checkPsi K M μ * epsilon M) :=
-  NecSuf.anticomm_add_smul (𝕜 := ℂ) (epsilon_anticomm_checkZ M μ) (epsilon_anticomm_checkY M μ) _ _
+  NecSuf.anticomm_add_smul (𝕜 := ℂ) (epsilon_anticomm_checkZ M hM μ) (epsilon_anticomm_checkY M hM μ) _ _
 
 end Ising2D

@@ -310,13 +310,6 @@ private theorem binaryWordMatrixSum_mulVec_congr {M : ℕ} (r : ℕ)
       congrArg (fun T : TensorPow M => T i default) hsum
     _ = (binaryWordMatrixSum_tensorPow r Y *ᵥ v) i := product_column _ v i
 
-theorem zero_matrix_mulVec {M : ℕ} (v : Conf M → ℂ) :
-    (0 : TensorPow M) *ᵥ v = 0 := by
-  have h := zero_matrix_mul_tensorPow (constantColumns v)
-  funext i
-  have hi := congrArg (fun T : TensorPow M => T i (default : Conf M)) h
-  simpa [product_column] using hi
-
 private theorem vector_smul_zero {M : ℕ} (a : ℂ) :
     a • (0 : Conf M → ℂ) = 0 := by
   have h := matrix_smul_zero_matrix (m := 1) (n := 1) a

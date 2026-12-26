@@ -158,7 +158,7 @@ x_M&=\frac{2\pi M}{M}
 x_\mu-x_{\mu-1}&=\frac{2\pi\mu}{M}-\frac{2\pi(\mu-1)}{M}
 &&\left(\because\ x_\nu\text{ の定義}\right)\\
 &=\frac{2\pi}{M}
-&&\left(\because\ \mathbb{R}\text{ の四則}\right).
+&&\left(\because\ \mathbb{R}\text{ の四則}\text{。}\blkref{inclusion_zz_to_rr_preserves_difference}\text{・}\blkref{inclusion_zz_to_rr_of_one}\right).
 \end{aligned}`,
       ),
       paragraph([
@@ -208,7 +208,7 @@ x_\mu-x_{\mu-1}&=\frac{2\pi\mu}{M}-\frac{2\pi(\mu-1)}{M}
 &\leq\frac{2\pi}{M}(\mu-1)
 &&\left(\because\ 0\leq\mu-1\text{ の両辺に正の }2\pi/M\text{ を掛ける}\right)\\
 &=x_{\mu-1}
-&&\left(\because\ x_\nu\text{ の定義}\right),\\[4pt]
+&&\left(\because\ x_\nu\text{ の定義と }\blkref{inclusion_zz_to_rr_preserves_difference}\right),\\[4pt]
 x_\mu&=\frac{2\pi}{M}\mu
 &&\left(\because\ x_\nu\text{ の定義}\right)\\
 &\leq\frac{2\pi}{M}M
@@ -232,6 +232,7 @@ x_\mu&=\frac{2\pi}{M}\mu
         math(String.raw`|g(s')-g(t')| \leq 1`),
         " となる ",
         math(String.raw`\eta_1 \in \mathbb{R}_{>0}`),
+        "（一様連続の定義の正の数に 1 を取る。", ref("real_zero_less_than_one"), "）",
         " を取る。",
         math(String.raw`\mathbb{R}`),
         " のアルキメデス性より ",
@@ -276,6 +277,7 @@ x_\mu&=\frac{2\pi}{M}\mu
         math(String.raw`u_j := \left(1-\tfrac{j}{K}\right)s + \tfrac{j}{K}\,t \in \mathbb{R}`),
         " とおく。",
         math(String.raw`0 \leq 1-\tfrac{j}{K}`),
+        "（", ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"), "）",
         "、",
         math(String.raw`0 \leq \tfrac{j}{K}`),
         " と ",
@@ -393,13 +395,13 @@ x_{\mu-1}
 &=\frac{2\pi(\mu-1)}{M}+\frac{2\pi}{M}(1-\delta)
 &&\left(\because\ x_\nu\text{ の定義}\right)\\
 &=\frac{2\pi(\mu-\delta)}{M}
-&&\left(\because\ \mathbb{R}\text{ の四則}\right)\\
+&&\left(\because\ \mathbb{R}\text{ の四則}\text{。}\blkref{inclusion_zz_to_rr_preserves_difference}\text{・}\blkref{inclusion_zz_to_rr_of_one}\right)\\
 &=t^{(M)}_\mu
 &&\left(\because\ t^{(M)}_\mu\text{ の定義}\right),\\[4pt]
 t^{(M)}_\mu&=\frac{2\pi(\mu-\delta)}{M}
 &&\left(\because\ t^{(M)}_\mu\text{ の定義}\right)\\
 &=\frac{2\pi(\mu-1)}{M}+\frac{2\pi}{M}(1-\delta)
-&&\left(\because\ \mathbb{R}\text{ の四則}\right)\\
+&&\left(\because\ \mathbb{R}\text{ の四則}\text{。}\blkref{inclusion_zz_to_rr_preserves_difference}\text{・}\blkref{inclusion_zz_to_rr_of_one}\right)\\
 &=x_{\mu-1}+\frac{2\pi}{M}(1-\delta)
 &&\left(\because\ x_\nu\text{ の定義}\right)\\
 &\leq x_{\mu-1}+\frac{2\pi}{M}
@@ -526,7 +528,7 @@ t^{(M)}_\mu&=\frac{2\pi(\mu-\delta)}{M}
 ={}&\frac{1}{2\pi}\left|\int_{0}^{2\pi} g(t)\,dt - \frac{2\pi}{M}\sum_{\mu=1}^{M} g\!\left(t^{(M)}_\mu\right)\right|
 &&\left(\because\ |-y|=|y|\right)\\
 \leq{}&\frac{1}{2\pi}\cdot2\pi\,\omega\!\left(\frac{2\pi}{M}\right)
-&&\left(\because\ \text{Step 4 の評価の両辺に正の }\tfrac{1}{2\pi}\text{ を掛ける}\right)\\
+&&\left(\because\ \text{Step 4 の評価の両辺に正の }\tfrac{1}{2\pi}\text{ を掛ける。}\blkref{real_inverse_of_positive_is_positive}\right)\\
 ={}&\omega\!\left(\frac{2\pi}{M}\right)
 &&\left(\because\ \mathbb{R}\text{ の四則}\right).
 \end{aligned}`,

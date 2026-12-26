@@ -45,7 +45,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 y \ge 1
 &\Longrightarrow y^2 - 1 \ge 0
-   &&(\because\ y \ge 1 > 0 \text{ より } y^2 \ge 1) \\
+   &&(\because\ y \ge 1 > 0\ (\blkref{real_zero_less_than_one}) \text{ より } y^2 \ge 1) \\
 y \ge 1 \ \land\ \sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \ge 0
 &\Longrightarrow y + \sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \ge 1 > 0
    &&(\because\ \text{実数の順序と加法})
@@ -175,7 +175,7 @@ y \ge 1 \ \land\ \sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \ge 0
 &= \log(y + r)
    &&(\because\ \blkref{def_arccosh}) \\
 &> \log 1
-   &&(\because\ y + r > 1 \text{ と } \blkref{real_log_strictly_increasing}) \\
+   &&(\because\ y + r > 1 > 0\ (\blkref{real_zero_less_than_one}) \text{ と } \blkref{real_log_strictly_increasing}) \\
 &= 0
    &&(\because\ \text{準備の }\log 1 = 0)
 \end{aligned}`,
@@ -3150,7 +3150,7 @@ s_1c_2
 &= -c_1
    \quad (\because \text{直前の鎖}) \\
 &< 0
-   \quad (\because \text{Step 0 の } c_1 > 0)
+   \quad (\because \text{Step 0 の } c_1 > 0\text{ と }\blkref{real_negation_of_positive_is_negative})
 \end{aligned}`,
       ),
       paragraph([
@@ -3969,6 +3969,8 @@ A(\theta)(cv)
         math(String.raw`\gamma_2(-\tilde\theta_\mu) \neq 0_{\mathbb{C}}`),
         "、",
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        "、",
+        ref("real_zero_less_than_one"),
         " と ",
         ref("sqrt_of_positive_real_is_positive"),
         " より ",
@@ -4212,6 +4214,7 @@ A(\tilde\theta_\mu) = \check{P}_\mu\,\check{D}_\mu\,\check{P}_\mu^{-1}`,
         math(String.raw`\mathbb{Z}`),
         " の順序）なので ",
         math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}) \geq 1_{\mathbb{R}} > 0`),
+        "（", ref("real_zero_less_than_one"), "）",
         "（",
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         "（",
@@ -5419,7 +5422,7 @@ c_2s_2^*
 &\Longrightarrow\ g \geq 1
 &&(\because\ \mathbb{R}\ \text{の順序の推移律})\\
 &\Longrightarrow\ g > 0
-&&(\because\ g \geq 1\ \text{と}\ 1 > 0\ \text{に}\ \mathbb{R}\ \text{の順序の推移律})
+&&(\because\ g \geq 1\ \text{と}\ 1 > 0\ (\blkref{real_zero_less_than_one})\ \text{に}\ \mathbb{R}\ \text{の順序の推移律})
 \end{aligned}`,
       ),
       displayMath(
@@ -5776,8 +5779,8 @@ g
         " は ",
         math(String.raw`a^2 = b^2`),
         " を満たすので、",
-        ref("cosh_sinh_basic_properties"),
-        " (4) より ",
+        ref("positive_real_square_injective"),
+        " より ",
         math(String.raw`\sinh t = r`),
         " である。",
       ]),

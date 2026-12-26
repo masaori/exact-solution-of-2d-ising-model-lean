@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -135,7 +136,7 @@ theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B)
           _ ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ := matrix_norm_submultiplicativity _ _
                                                                       -- `matrix_norm_submultiplicativity`
     refine Metric.tendsto_atTop.2 fun η hη => ?_
-    have hA : 0 < ‖A‖ + 1 := add_pos_of_nonneg_of_pos (matrix_norm_nonneg_and_eq_zero_iff A).1 one_pos
+    have hA : 0 < ‖A‖ + 1 := add_pos_of_nonneg_of_pos (matrix_norm_nonneg_and_eq_zero_iff A).1 real_zero_less_than_one
                                                                       -- `matrix_norm_triangle_inequality` (1)
     obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.1 hSE0 (η / (‖A‖ + 1)) (div_pos hη hA)
                                                                       -- `η' := η/(‖A‖ + 1)` に対する番号

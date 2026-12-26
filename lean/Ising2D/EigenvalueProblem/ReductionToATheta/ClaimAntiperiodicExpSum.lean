@@ -84,6 +84,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -234,7 +235,7 @@ theorem antiperiodic_exp_sum_delta_difference (hM : M ≠ 0) (k : ℤ) :
         _ = ((1 : ℤ) : ℝ) := by rw [zero_add (1 : ℤ)]                       -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
         _ = 1 := inclusion_zz_to_rr_of_one_intCast                          -- `inclusion_zz_to_rr_of_one`
     have hge1 : (1 : ℝ) ≤ ((inclusionNNtoZZ M : ℤ) : ℝ) := by rw [← hone]; exact hge
-    exact ne_of_gt (lt_of_lt_of_le zero_lt_one hge1)                       -- `N_ℝ ≥ 1_ℝ > 0_ℝ` なので `N_ℝ ≠ 0_ℝ`
+    exact ne_of_gt (lt_of_lt_of_le real_zero_less_than_one hge1)                       -- `N_ℝ ≥ 1_ℝ > 0_ℝ` なので `N_ℝ ≠ 0_ℝ`
   -- `(M_col)_ℕ` の像の読み替え（Lean の `(M : ℝ)` は `Nat.cast` なので、Lean だけの段）。
   have hM0 : (M : ℝ) ≠ 0 := by
     rw [← Int.cast_natCast (R := ℝ) M, ← inclusionNNtoZZ_eq_natCast M]

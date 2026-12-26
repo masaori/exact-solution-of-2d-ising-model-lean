@@ -36,10 +36,10 @@ private theorem finReindexIntegerTaylor_symm_add {M : ℕ}
     (finReindexIntegerTaylor M).symm (A + B) = (finReindexIntegerTaylor M).symm A + (finReindexIntegerTaylor M).symm B := by
   rfl
 
-private theorem finReindexIntegerTaylor_tsum {M : ℕ} {T : ℕ → TensorPow M} {S : TensorPow M}
-    (h : HasSum (fun n => ((n ! : ℂ))⁻¹ • T n) S) :
-    finReindexIntegerTaylor M S = evenOddSeriesSum (fun n => finReindexIntegerTaylor M (T n)) :=
-  toFinPow_eq_evenOddSeriesSum_of_hasSum h
+private theorem finReindexIntegerTaylor_adSeriesSum {M : ℕ} {X A : TensorPow M} {L : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ}
+    (h : Tendsto (fun N => evenOddPartialSum (fun n => finReindexIntegerTaylor M (adPow X n A)) N) atTop (𝓝 L)) :
+    finReindexIntegerTaylor M (adSeriesSum X A) = evenOddSeriesSum (fun n => finReindexIntegerTaylor M (adPow X n A)) :=
+  toFinPow_limUnder_eq_evenOddSeriesSum h
 
 /-! ## 各項（`cosh_sinh_coefficient_conversion` を `exponential_series_of_even_odd_power_terms` の仮定の形へ） -/
 
@@ -150,25 +150,26 @@ theorem extract_taylor_H1_hatZ_integer (hM : 2 ≤ M) (K1 : ℝ) (μ : ℤ) :
           (adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M) n (integerHatZ M μ))) N) atTop
         (𝓝 (finReindexIntegerTaylor M (((Real.cosh K1 : ℝ) : ℂ) • integerHatZ M μ
           + ((Complex.I * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * ((Real.sinh K1 : ℝ) : ℂ)) • integerHatY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ •
-          adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M) n (integerHatZ M μ)
+      ∧ adSeriesSum (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M) (integerHatZ M μ)
         = ((Real.cosh K1 : ℝ) : ℂ) • integerHatZ M μ
           + ((Complex.I * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * ((Real.sinh K1 : ℝ) : ℂ)) • integerHatY M μ := by
   set G := ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M with hG
   set Φ := finReindexIntegerTaylor M with hΦ
   -- `exponential_series_of_even_odd_power_terms` を `A = Φ(hat(Z)_μ^{(±)})`、`B = Φ(hat(Y)_μ)`、`x = K_1`、`c = ie^{-iθ}`、
   -- `T_n := Φ(ad^n_{G_1}(hat(Z)_μ^{(±)}))` で当てる（仮定は各項の 2 つの場合。続く `finReindexIntegerTaylor_smul` は `Φ` をスカラー倍の内側へ移す段で、本文の行ではない）
+  have hTe : ∀ n, Even n → Φ (adPow G n (integerHatZ M μ)) = ((K1 : ℝ) : ℂ) ^ n • Φ (integerHatZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_hatZ_of_even_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (integerHatZ M μ)) = ((Complex.I * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * ((K1 : ℝ) : ℂ) ^ n) • Φ (integerHatY M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_hatZ_of_odd_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (integerHatZ M μ)) (Φ (integerHatY M μ)) K1
-    (Complex.I * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) (fun n => Φ (adPow G n (integerHatZ M μ)))
-    (fun _ hn => by rw [hG, adPow_G1_hatZ_of_even_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul])
-    (fun _ hn => by rw [hG, adPow_G1_hatZ_of_odd_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul])
+    (Complex.I * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) (fun n => Φ (adPow G n (integerHatZ M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（本文の行ではない）のあと `h.1`
   refine ⟨by rw [finReindexIntegerTaylor_add, finReindexIntegerTaylor_smul, finReindexIntegerTaylor_smul]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatZ M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatZ M μ))) :=
+  calc adSeriesSum G (integerHatZ M μ)
+      = Φ.symm (Φ (adSeriesSum G (integerHatZ M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (integerHatZ M μ)))) := by
-        rw [hΦ, finReindexIntegerTaylor_tsum (summable_adPow_series G (integerHatZ M μ)).hasSum]
+        rw [hΦ, finReindexIntegerTaylor_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh K1 : ℝ) : ℂ) • Φ (integerHatZ M μ)
           + ((Complex.I * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * ((Real.sinh K1 : ℝ) : ℂ)) • Φ (integerHatY M μ)) := by
@@ -185,25 +186,26 @@ theorem extract_taylor_H1_hatY_integer (hM : 2 ≤ M) (K1 : ℝ) (μ : ℤ) :
           (adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M) n (integerHatY M μ))) N) atTop
         (𝓝 (finReindexIntegerTaylor M (((-Complex.I * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * ((Real.sinh K1 : ℝ) : ℂ)) • integerHatZ M μ
           + ((Real.cosh K1 : ℝ) : ℂ) • integerHatY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ •
-          adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M) n (integerHatY M μ)
+      ∧ adSeriesSum (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M) (integerHatY M μ)
         = ((-Complex.I * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * ((Real.sinh K1 : ℝ) : ℂ)) • integerHatZ M μ
           + ((Real.cosh K1 : ℝ) : ℂ) • integerHatY M μ := by
   set G := ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M with hG
   set Φ := finReindexIntegerTaylor M with hΦ
   -- `A = Φ(hat(Y)_μ)`、`B = Φ(hat(Z)_μ^{(±)})`、`x = K_1`、`c = (-i)e^{iθ}` で当てる
+  have hTe : ∀ n, Even n → Φ (adPow G n (integerHatY M μ)) = ((K1 : ℝ) : ℂ) ^ n • Φ (integerHatY M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_hatY_of_even_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (integerHatY M μ)) = ((-Complex.I * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * ((K1 : ℝ) : ℂ) ^ n) • Φ (integerHatZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G1_hatY_of_odd_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (integerHatY M μ)) (Φ (integerHatZ M μ)) K1
-    (-Complex.I * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) (fun n => Φ (adPow G n (integerHatY M μ)))
-    (fun _ hn => by rw [hG, adPow_G1_hatY_of_even_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul])
-    (fun _ hn => by rw [hG, adPow_G1_hatY_of_odd_integer hM K1 μ hn, hΦ, finReindexIntegerTaylor_smul])
+    (-Complex.I * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) (fun n => Φ (adPow G n (integerHatY M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（本文の行ではない）と
   -- `matrix_sum_is_commutative`（`matrix_add_comm`。本文の鎖の第 5 行）のあと `h.1`
   refine ⟨by rw [finReindexIntegerTaylor_add, finReindexIntegerTaylor_smul, finReindexIntegerTaylor_smul, matrix_add_comm]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatY M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatY M μ))) :=
+  calc adSeriesSum G (integerHatY M μ)
+      = Φ.symm (Φ (adSeriesSum G (integerHatY M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (integerHatY M μ)))) := by
-        rw [hΦ, finReindexIntegerTaylor_tsum (summable_adPow_series G (integerHatY M μ)).hasSum]
+        rw [hΦ, finReindexIntegerTaylor_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh K1 : ℝ) : ℂ) • Φ (integerHatY M μ)
           + ((-Complex.I * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * ((Real.sinh K1 : ℝ) : ℂ)) • Φ (integerHatZ M μ)) := by
@@ -223,23 +225,25 @@ theorem extract_taylor_H2_hatZMinus_integer (hM : 2 ≤ M) (K2star : ℝ) (μ : 
           (adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (integerHatZ M μ))) N) atTop
         (𝓝 (finReindexIntegerTaylor M (((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatZ M μ
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (integerHatZ M μ)
+      ∧ adSeriesSum ((Complex.I * (K2star : ℂ)) • H2 M) (integerHatZ M μ)
         = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatZ M μ
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatY M μ := by
   set G := (Complex.I * (K2star : ℂ)) • H2 M with hG
   set Φ := finReindexIntegerTaylor M with hΦ
   -- `A = Φ(hat(Z)_μ^{(-)})`、`B = Φ(hat(Y)_μ)`、`x = 2K_2^*`、`c = -i` で当てる
+  have hTe : ∀ n, Even n → Φ (adPow G n (integerHatZ M μ)) = (((2 * K2star) : ℝ) : ℂ) ^ n • Φ (integerHatZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_hatZMinus_of_even_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (integerHatZ M μ)) = ((-Complex.I) * (((2 * K2star) : ℝ) : ℂ) ^ n) • Φ (integerHatY M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_hatZMinus_of_odd_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (integerHatZ M μ)) (Φ (integerHatY M μ)) (2 * K2star)
-    (-Complex.I) (fun n => Φ (adPow G n (integerHatZ M μ)))
-    (fun _ hn => by rw [hG, adPow_G2_hatZMinus_of_even_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul])
-    (fun _ hn => by rw [hG, adPow_G2_hatZMinus_of_odd_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul])
+    (-Complex.I) (fun n => Φ (adPow G n (integerHatZ M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（本文の行ではない）のあと `h.1`
   refine ⟨by rw [finReindexIntegerTaylor_add, finReindexIntegerTaylor_smul, finReindexIntegerTaylor_smul]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatZ M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatZ M μ))) :=
+  calc adSeriesSum G (integerHatZ M μ)
+      = Φ.symm (Φ (adSeriesSum G (integerHatZ M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (integerHatZ M μ)))) := by
-        rw [hΦ, finReindexIntegerTaylor_tsum (summable_adPow_series G (integerHatZ M μ)).hasSum]
+        rw [hΦ, finReindexIntegerTaylor_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh (2 * K2star) : ℝ) : ℂ) • Φ (integerHatZ M μ)
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • Φ (integerHatY M μ)) := by
@@ -256,24 +260,26 @@ theorem extract_taylor_H2_hatY_integer (hM : 2 ≤ M) (K2star : ℝ) (μ : ℤ) 
           (adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (integerHatY M μ))) N) atTop
         (𝓝 (finReindexIntegerTaylor M ((Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatZ M μ
           + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatY M μ)))
-      ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow ((Complex.I * (K2star : ℂ)) • H2 M) n (integerHatY M μ)
+      ∧ adSeriesSum ((Complex.I * (K2star : ℂ)) • H2 M) (integerHatY M μ)
         = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatZ M μ
           + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatY M μ := by
   set G := (Complex.I * (K2star : ℂ)) • H2 M with hG
   set Φ := finReindexIntegerTaylor M with hΦ
   -- `A = Φ(hat(Y)_μ)`、`B = Φ(hat(Z)_μ^{(-)})`、`x = 2K_2^*`、`c = i` で当てる
+  have hTe : ∀ n, Even n → Φ (adPow G n (integerHatY M μ)) = (((2 * K2star) : ℝ) : ℂ) ^ n • Φ (integerHatY M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_hatY_of_even_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul]
+  have hTo : ∀ n, Odd n → Φ (adPow G n (integerHatY M μ)) = (Complex.I * (((2 * K2star) : ℝ) : ℂ) ^ n) • Φ (integerHatZ M μ) :=
+    fun _ hn => by rw [hG, adPow_G2_hatY_of_odd_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul]
   have h := exponential_series_of_even_odd_power_terms (Φ (integerHatY M μ)) (Φ (integerHatZ M μ)) (2 * K2star)
-    Complex.I (fun n => Φ (adPow G n (integerHatY M μ)))
-    (fun _ hn => by rw [hG, adPow_G2_hatY_of_even_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul])
-    (fun _ hn => by rw [hG, adPow_G2_hatY_of_odd_integer hM K2star μ hn, hΦ, finReindexIntegerTaylor_smul])
+    Complex.I (fun n => Φ (adPow G n (integerHatY M μ))) hTe hTo
   -- 1 つ目（部分和の収束）: `Φ` を右辺の和とスカラー倍へ移す段（本文の行ではない）と
   -- `matrix_sum_is_commutative`（`matrix_add_comm`。本文の鎖の第 5 行）のあと `h.1`
   refine ⟨by rw [finReindexIntegerTaylor_add, finReindexIntegerTaylor_smul, finReindexIntegerTaylor_smul, matrix_add_comm]; exact h.1, ?_⟩
-  calc ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatY M μ)
-      = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (integerHatY M μ))) :=
+  calc adSeriesSum G (integerHatY M μ)
+      = Φ.symm (Φ (adSeriesSum G (integerHatY M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (integerHatY M μ)))) := by
-        rw [hΦ, finReindexIntegerTaylor_tsum (summable_adPow_series G (integerHatY M μ)).hasSum]
+        rw [hΦ, finReindexIntegerTaylor_adSeriesSum h.1]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh (2 * K2star) : ℝ) : ℂ) • Φ (integerHatY M μ)
           + (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • Φ (integerHatZ M μ)) := by

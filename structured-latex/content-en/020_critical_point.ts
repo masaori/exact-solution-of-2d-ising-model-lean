@@ -720,7 +720,7 @@ x < y
 &= \frac{\left(\exp(y)-\exp(x)\right)+\left(\exp(-x)-\exp(-y)\right)}{2}
 &&(\because\ \text{rearranging the terms of the numerator})\\
 &> 0
-&&(\because\ \text{positivity of the numerator above, and dividing a positive number by }2>0\text{ gives a positive number})
+&&(\because\ \text{positivity of the numerator above, and dividing a positive number by }2>0\ (\blkref{real_zero_less_than_two})\text{ gives a positive number})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \sinh y - \sinh x > 0
@@ -1376,7 +1376,7 @@ s'(y)
       displayMath(String.raw`\begin{aligned}
 \sinh^2\!\left(\tfrac{x}{2}\right) \geq 0
 &\Longrightarrow 2\sinh^2\!\left(\tfrac{x}{2}\right) \geq 2\cdot 0
-&&(\because\ \text{multiplying both sides by }2>0\text{})\\
+&&(\because\ \text{multiplying both sides by }2>0\ (\blkref{real_zero_less_than_two})\text{})\\
 &\Longrightarrow 1 + 2\sinh^2\!\left(\tfrac{x}{2}\right) \geq 1 + 2\cdot 0
 &&(\because\ \text{adding }1\text{ to both sides})
 \end{aligned}`),
@@ -1467,7 +1467,7 @@ a \geq 0\ \land\ b \geq 0
 &\Longrightarrow \sinh a\sinh b \geq 0
 &&(\because\ \text{a product of nonnegative real numbers is nonnegative})\\
 &\Longrightarrow 2\sinh a\sinh b \geq 0
-&&(\because\ \text{multiplying both sides by }2>0\text{})
+&&(\because\ \text{multiplying both sides by }2>0\ (\blkref{real_zero_less_than_two})\text{})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \cosh t - \cosh u
@@ -1662,7 +1662,8 @@ t
       ]),
       displayMath(String.raw`\begin{aligned}
 \pi^2
-&= \pi \cdot \pi\\
+&= \pi \cdot \pi
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r \to \pi))\\
 &\geq 3.141592 \cdot \pi
 &&(\because\ 3.141592 \leq \pi\ \text{with both sides multiplied by}\ \blkref{pi_is_positive}\ \text{:}\ \pi > 0\ \text{})\\
 &\geq 3.141592 \cdot 3.141592
@@ -1674,7 +1675,8 @@ t
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \pi^2
-&= \pi \cdot \pi\\
+&= \pi \cdot \pi
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r \to \pi))\\
 &\leq 3.141593 \cdot \pi
 &&(\because\ \pi \leq 3.141593\ \text{with both sides multiplied by}\ \blkref{pi_is_positive}\ \text{:}\ \pi > 0\ \text{})\\
 &\leq 3.141593 \cdot 3.141593
@@ -1890,7 +1892,8 @@ c_0
       ]),
       displayMath(String.raw`\begin{aligned}
 \left(\frac{\theta}{2}\right)^2
-&= \frac{\theta}{2}\cdot\frac{\theta}{2}\\
+&= \frac{\theta}{2}\cdot\frac{\theta}{2}
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r \to \tfrac{\theta}{2}))\\
 &\leq \frac{\theta}{2}\cdot\frac{\pi}{2}
 &&(\because\ \tfrac{\theta}{2} \leq \tfrac{\pi}{2}\ \text{with both sides multiplied by}\ \tfrac{\theta}{2} \geq 0\ \text{})\\
 &\leq \frac{\pi}{2}\cdot\frac{\pi}{2}
@@ -2606,7 +2609,7 @@ y + s
 &= 2y + \frac{1}{y+s}
 &&(\because\ \text{the chain of the Preparation})\\
 &\geq 2y
-&&(\because\ y + s > 0\ \text{gives}\ \tfrac{1}{y+s} > 0)
+&&(\because\ y + s > 0\ \text{gives}\ \tfrac{1}{y+s} > 0\text{. }\blkref{real_inverse_of_positive_is_positive})
 \end{aligned}`),
       paragraph([
         "Upper estimate. From the lower estimate and ",
@@ -2676,13 +2679,14 @@ y + s
         math(String.raw`s := \sqrt{y^2+1} \in \mathbb{R}_{\geq 0}`),
         ". Since ",
         math(String.raw`2y > 0`),
-        " (", ref("real_product_of_positives_is_positive"), ")",
+        " (", ref("real_product_of_positives_is_positive"), ", ", ref("real_zero_less_than_two"), ")",
         ", ",
         math(String.raw`y + s > 0`),
         " (",
         ref("arcsinh_argument_is_positive"),
         "), ",
         math(String.raw`1 + \tfrac{1}{4y^2} > 0`),
+        " (", ref("real_zero_less_than_one"), ", ", ref("real_inverse_of_positive_is_positive"), ")",
         ", and ",
         math(String.raw`2y + \tfrac{1}{2y} > 0`),
         ", all the arguments of ",
@@ -3209,12 +3213,14 @@ r(\pi)^2
       ]),
       displayMath(String.raw`\begin{aligned}
 v^2
-&= v\cdot v\\
+&= v\cdot v
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r \to v))\\
 &\leq v\cdot u
 &&(\because\ \text{the assumption}\ v < u\ \text{with both sides multiplied by}\ v \geq 0\ \text{})\\
 &< u\cdot u
 &&(\because\ \text{the assumption}\ v < u\ \text{with both sides multiplied by}\ u > 0\ \text{})\\
 &= u^2
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r \to u))
 \end{aligned}`),
       paragraph([
         "This contradicts ",
@@ -3496,7 +3502,7 @@ D_2^2
 &= D_2\cdot\frac{1}{D_1D_2}
 &&(\because\ \mathbb{R}\ \text{: arithmetic operations; }D_1D_2 \neq 0)\\
 &\leq D_1\cdot\frac{1}{D_1D_2}
-&&(\because\ D_2 \leq D_1\ \text{with both sides multiplied by}\ \tfrac{1}{D_1D_2} > 0\ \text{}\text{. }\blkref{real_product_of_positives_is_positive})\\
+&&(\because\ D_2 \leq D_1\ \text{with both sides multiplied by}\ \tfrac{1}{D_1D_2} > 0\ \text{}\text{. }\blkref{real_product_of_positives_is_positive}\text{, }\blkref{real_inverse_of_positive_is_positive})\\
 &= \frac{1}{D_2}
 &&(\because\ \text{cancellation})
 \end{aligned}`),

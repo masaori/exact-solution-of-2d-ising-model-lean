@@ -175,13 +175,13 @@ theorem trace_VPlusInv_eq_tauPlusPrime (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
 
 /-- **人手 Step 2**: `τ' = τ`。人手の `T_U(A) := (UA)U^{-1}`（`mat_conj`）は、Lean では `Uflip M * A * UflipInv M`
 （左結合の積で `(UA)U^{-1}`）と直接書くので、人手の 5 行目（`T_U` の定義を開く）は Lean では書き換えが要らない。 -/
-theorem tauPlusPrime_eq_tauPlus (K1 K2star : ℂ) :
+theorem tauPlusPrime_eq_tauPlus (hM : M ≠ 0) (K1 K2star : ℂ) :
     tauPlusPrime M K1 K2star = tauPlus M K1 K2star := by
   -- `sign_flip_conjugation` の可逆な `U`（`UU^{-1} = I`・`U^{-1}U = I`）と `US_1^{(+)}U^{-1} = -S_1^{(+)}`
-  obtain ⟨⟨hU, hU'⟩, hUS1⟩ := Uflip_conj_S1plus (M := M) K1
+  obtain ⟨⟨hU, hU'⟩, hUS1⟩ := Uflip_conj_S1plus hM K1
   -- `S_1 := S_1^{(+)}`・`S_2` は `iH_is_real_symmetric` の置き方
   have hUS1' : Uflip M * S1plusMat M K1 * UflipInv M = -(S1plusMat M K1) := hUS1
-  have hUS2' : Uflip M * S2Mat M K2star * UflipInv M = -(S2Mat M K2star) := Uflip_conj_S2 K2star
+  have hUS2' : Uflip M * S2Mat M K2star * UflipInv M = -(S2Mat M K2star) := Uflip_conj_S2 hM K2star
   set S1 := S1plusMat M K1 with hS1
   set S2 := S2Mat M K2star with hS2
   calc tauPlusPrime M K1 K2star
@@ -424,7 +424,7 @@ theorem constant_c_value_even_sector_of_trace_pos (F : CheckFermiSetup M) (g : C
   exact constant_c_steps_four_five hcne
     (trace_VPlus_eq_tauPlus K1 s2 K2star)                             -- Step 1 の第一の鎖
     (trace_VPlusInv_eq_tauPlusPrime K1 s2 K2star)                     -- Step 1 の第二の鎖
-    (tauPlusPrime_eq_tauPlus K1 K2star)                               -- Step 2
+    (tauPlusPrime_eq_tauPlus F.hM K1 K2star)                          -- Step 2
     (trace_VPlus_eq_c_mul F g hVeq ht)                                -- Step 3 の第一のトレースの鎖
     (trace_VPlusInv_eq_cinv_mul F g hs2 hcne hVeq ht)                 -- Step 3 の第二のトレースの鎖
     hr hapos hrpos htpos

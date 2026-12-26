@@ -363,7 +363,7 @@ a>0\ \land\ b>0
 &&(\because\ \text{a positive real number is not }0\text{ })\\
 (a-b)(a+b)=0\ \land\ a+b\ne0
 &\Longrightarrow a-b=0
-&&(\because\ \mathbb R\text{ is an integral domain})\\
+&&(\because\ \blkref{real_product_of_nonzero_is_nonzero}\text{, by contraposition})\\
 &\Longrightarrow a=b
 &&(\because\ \text{add }b\text{ to both sides})
 \end{aligned}`),
@@ -567,7 +567,7 @@ s^2
 &= s\cdot s
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to s)\bigr)\\
 &> (1+x)\cdot 1
-&&(\because\ s>1+x>0\ \text{and}\ s>1>0\text{; monotonicity of multiplication in an ordered field})\\
+&&(\because\ s>1+x>0\ \text{and}\ s>1>0\ (\blkref{real_zero_less_than_one})\text{; monotonicity of multiplication in an ordered field})\\
 &= 1+x
 &&(\because\ 1\ \text{is the multiplicative identity})\\
 &> x
@@ -608,6 +608,7 @@ s^2
           math(String.raw`\varepsilon:=\min\left\{1,\ \dfrac{x-y^2}{2y+1}\right\}\in\mathbb{R}`),
           " (since ",
           math(String.raw`2y+1\ge 1>0`),
+          " (", ref("real_zero_less_than_one"), ")",
           ", the quotient is defined, and since ",
           math(String.raw`x-y^2>0`),
           ", ",
@@ -2354,7 +2355,7 @@ T_B(X - W)
     kind: "claim",
     title: { text: "A finite sum of complex zeros is zero" },
     labels: ["finite_sum_of_complex_zeros"],
-    lean: ["Ising2D.finite_sum_of_complex_zeros"],
+    lean: ["Ising2D.finite_sum_of_complex_zeros", "Ising2D.finite_sum_of_complex_zeros_fintype"],
     statement: [
       paragraph([
         "For ",

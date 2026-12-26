@@ -1,6 +1,7 @@
 /-
 本文 `gamma_at_zero_mode` と零モードの帰結の具体版。
 -/
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimIntegerMomentumSpecialValues
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimRelationGamma2GeneralTheta
@@ -57,26 +58,6 @@ theorem gamma_integer_zero_mode (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
         _ = gammaFn P 0 := rfl
     exact ⟨hγ_zero, hγ_zero.trans (gammaFn_zero_eq_abs_zeroModeEnergy P)⟩
 
-/-- 本文 `cosh_sinh_basic_properties` (4) を零モードで使う具体補題。
-正の実数の二乗の一致を、本文の因数分解と零因子の無さから示す。 -/
-private theorem positive_real_sq_eq_iff_eq_zero_mode
-    (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
-    a ^ 2 = b ^ 2 ↔ a = b := by
-  have h_eq_to_sq : a = b → a ^ 2 = b ^ 2 := by
-    intro h
-    rw [h]
-  have h_sq_to_eq : a ^ 2 = b ^ 2 → a = b := by
-    intro hsq
-    have hprod : (a - b) * (a + b) = 0 := by
-      calc
-        (a - b) * (a + b) = a ^ 2 - b ^ 2 := by ring
-        _ = 0 := sub_eq_zero.mpr hsq
-    have hsum_pos : 0 < a + b := add_pos ha hb
-    have hsum_ne : a + b ≠ 0 := ne_of_gt hsum_pos
-    have hdiff_zero : a - b = 0 := (mul_eq_zero.mp hprod).resolve_right hsum_ne
-    exact sub_eq_zero.mp hdiff_zero
-  exact ⟨h_sq_to_eq, h_eq_to_sq⟩
-
 /-- 本文 `gamma_2_at_zero_mode_nonzero_iff` の対偶。 -/
 theorem gamma2_integer_zero_mode_ne_zero_iff
     (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
@@ -131,7 +112,7 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
     have hone_pos : (0 : ℝ) < 1 := by norm_num
     have hg_pos : 0 < g := lt_of_lt_of_le hone_pos hg_lower
     have hg_one : g = 1 :=
-      (positive_real_sq_eq_iff_eq_zero_mode g 1 hg_pos hone_pos).mp
+      (positive_real_square_injective hg_pos hone_pos).mp
         (by calc
           g ^ 2 = 1 := hg_sq
           _ = (1 : ℝ) ^ 2 := (power_of_real_one_is_one 2).symm)
@@ -188,7 +169,7 @@ theorem AMat_integer_zero_mode_eq_identity_of_energy_zero
           rw [square_of_real_number_is_product, real_zero_times_is_zero]
         _ = 1 := (real_field_axioms.2.2.1 (1 : ℝ)).1
     have hpositive : 0 < Real.cosh 0 := (cosh_sinh_basic_properties_1 0).2.2.1
-    exact (positive_real_sq_eq_iff_eq_zero_mode (Real.cosh 0) 1 hpositive (by norm_num)).mp
+    exact (positive_real_square_injective hpositive (by norm_num)).mp
       (by calc
         Real.cosh 0 ^ 2 = 1 := hsquare
         _ = (1 : ℝ) ^ 2 := (power_of_real_one_is_one 2).symm)

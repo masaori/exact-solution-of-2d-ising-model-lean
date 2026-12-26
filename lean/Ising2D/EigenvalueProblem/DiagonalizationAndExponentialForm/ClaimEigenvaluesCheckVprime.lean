@@ -541,7 +541,7 @@ set_option backward.isDefEq.respectTransparency false in
 具体版が使う Frobenius ノルムへ `Matrix.frobenius_norm_def` で読み替える）・`complex_sequence_tendsto_iff`（ℂ）を通す。
 具体版の結論（Frobenius ノルムの形）を `Tendsto … (𝓝 A)` へ戻す向きは、mathlib の `tendsto_iff_norm_sub_tendsto_zero` を
 Frobenius ノルムのまま使う（どちらも人手の行ではない。収束の定義の読み替え）。
-`limUnder` は収束先の表記として `Filter.Tendsto.limUnder_eq` で読み替え、二つの収束先が一致することには
+`limUnder` は収束先の表記として `limUnder_matrix_eq_of_tendsto` で読み替え、二つの収束先が一致することには
 `matrix_norm_triangle_inequality` (4) の具体版 `matrix_limit_unique` を使う。
 - 1 行目: `partialExpSum_tendsto`（`def_exp` と `matrix_exp_series_converges` (1)）。
 - 2 行目: `matrix_multiplication_continuity`（`n → 2^{M_col}`。Lean は `TensorPow M` の具体版 `mul_right_tendsto_tensorPow`）。
@@ -585,9 +585,9 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (tendsto_iff_norm_sub_tendsto_zero.1 hEQ)
       ((tendsto_iff_norm_sub_tendsto_zero.1 hcQ).congr fun K => by rw [hsame K])
   calc F.Vprime g * Q
-      = (limUnder atTop (fun K => F.partialExpSum g K)) * Q := by rw [hE.limUnder_eq]
+      = (limUnder atTop (fun K => F.partialExpSum g K)) * Q := by rw [limUnder_matrix_eq_of_tendsto _ _ hE]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（`def_exp`、`matrix_exp_series_converges` (1)）
-    _ = limUnder atTop (fun K => F.partialExpSum g K * Q) := by rw [hE.limUnder_eq, hEQ.limUnder_eq]
+    _ = limUnder atTop (fun K => F.partialExpSum g K * Q) := by rw [limUnder_matrix_eq_of_tendsto _ _ hE, limUnder_matrix_eq_of_tendsto _ _ hEQ]
                                                         -- `matrix_multiplication_continuity`（`(A_N)_N → (E_N)_N`、`A → V̌'`、`B → Q̌_ε`）
     _ = limUnder atTop
           (fun K => (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * (((F.gval g T : ℝ) : ℂ)) ^ k) • Q) := by
@@ -603,7 +603,7 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
           calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))
               = limUnder atTop (fun K => F.partialExpSum g K * Q) := by
                   congr 1; funext K; exact (hsame K).symm
-            _ = F.Vprime g * Q := hEQ.limUnder_eq
+            _ = F.Vprime g * Q := limUnder_matrix_eq_of_tendsto _ _ hEQ
             _ = Complex.exp G • Q := hunique
                                                         -- `scalar_exp_is_limit_of_partial_sums`（`x → ǧ(ε)_ℂ`）の極限を仮定に置いた
                                                         -- `scalar_sequence_times_matrix_converges` と `matrix_norm_triangle_inequality` (4)
@@ -658,9 +658,9 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (tendsto_iff_norm_sub_tendsto_zero.1 hQE)
       ((tendsto_iff_norm_sub_tendsto_zero.1 hcQ).congr fun K => by rw [hsame K])
   calc Q * F.Vprime g
-      = Q * (limUnder atTop (fun K => F.partialExpSum g K)) := by rw [hE.limUnder_eq]
+      = Q * (limUnder atTop (fun K => F.partialExpSum g K)) := by rw [limUnder_matrix_eq_of_tendsto _ _ hE]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（Step 3 の級数表示）
-    _ = limUnder atTop (fun K => Q * F.partialExpSum g K) := by rw [hE.limUnder_eq, hQE.limUnder_eq]
+    _ = limUnder atTop (fun K => Q * F.partialExpSum g K) := by rw [limUnder_matrix_eq_of_tendsto _ _ hE, limUnder_matrix_eq_of_tendsto _ _ hQE]
                                                         -- `matrix_multiplication_continuity_in_right_factor`（`(A_N)_N → (E_N)_N`、`A → V̌'`、`B → Q̌_ε`）
     _ = limUnder atTop
           (fun K => (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * (((F.gval g T : ℝ) : ℂ)) ^ k) • Q) := by
@@ -676,7 +676,7 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
           calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))
               = limUnder atTop (fun K => Q * F.partialExpSum g K) := by
                   congr 1; funext K; exact (hsame K).symm
-            _ = Q * F.Vprime g := hQE.limUnder_eq
+            _ = Q * F.Vprime g := limUnder_matrix_eq_of_tendsto _ _ hQE
             _ = Complex.exp G • Q := hunique
                                                         -- `scalar_exp_is_limit_of_partial_sums` の極限を仮定に置いた
                                                         -- `scalar_sequence_times_matrix_converges` と `matrix_norm_triangle_inequality` (4)

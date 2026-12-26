@@ -19,13 +19,14 @@
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionRealLogarithmPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
 /-- **人手 `real_log_negative_below_one`**: `y ∈ ℝ`、`0 < y < 1` なら `log y < 0`。 -/
 theorem real_log_negative_below_one {y : ℝ} (h0 : 0 < y) (h1 : y < 1) : Real.log y < 0 :=
   calc Real.log y
-      < Real.log 1 := real_log_strictly_increasing h0 one_pos h1
+      < Real.log 1 := real_log_strictly_increasing h0 real_zero_less_than_one h1
                                         -- `y < 1` と `real_log_strictly_increasing`
     _ = Real.log (Real.exp 0) := by rw [real_scalar_exp_zero]
                                         -- `scalar_exp_zero`

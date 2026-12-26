@@ -126,60 +126,54 @@ theorem matExp_mul_eq_mul_matExp_add_smul_one {X a : TensorPow M} {c : ℂ}
           _ = a * Y ^ (n + 1) := by rw [pow_succ]
   -- Step 5: 部分和の等式とその両辺の極限。
   have hsum_mul (N : ℕ) (f : ℕ → TensorPow M) :
-      (∑ n ∈ Finset.range N, f n) * a = ∑ n ∈ Finset.range N, f n * a := by
-    cases N with
-    | zero => simp
-    | succ N =>
-        simpa only [← Fin.sum_univ_eq_sum_range] using
-          finite_sum_mul_of_matrices_tensorPow a N (fun n : Fin (N + 1) => f n)
+      (∑ n ∈ Finset.range (N + 1), f n) * a = ∑ n ∈ Finset.range (N + 1), f n * a := by
+    simpa only [← Fin.sum_univ_eq_sum_range] using
+      finite_sum_mul_of_matrices_tensorPow a N (fun n : Fin (N + 1) => f n)
   have hmul_sum (N : ℕ) (f : ℕ → TensorPow M) :
-      a * (∑ n ∈ Finset.range N, f n) = ∑ n ∈ Finset.range N, a * f n := by
-    cases N with
-    | zero => simp
-    | succ N =>
-        simpa only [← Fin.sum_univ_eq_sum_range] using
-          mul_finite_sum_of_matrices_tensorPow a N (fun n : Fin (N + 1) => f n)
+      a * (∑ n ∈ Finset.range (N + 1), f n) = ∑ n ∈ Finset.range (N + 1), a * f n := by
+    simpa only [← Fin.sum_univ_eq_sum_range] using
+      mul_finite_sum_of_matrices_tensorPow a N (fun n : Fin (N + 1) => f n)
   have hpartial (N : ℕ) :
-      (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a =
-        a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := by
+      (∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • X ^ n) * a =
+        a * (∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • Y ^ n) := by
     calc
-      (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a
-          = ∑ n ∈ Finset.range N, (((n.factorial : ℂ))⁻¹ • X ^ n) * a := hsum_mul N _
-      _ = ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (X ^ n * a) := by
+      (∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • X ^ n) * a
+          = ∑ n ∈ Finset.range (N + 1), (((n.factorial : ℂ))⁻¹ • X ^ n) * a := hsum_mul N _
+      _ = ∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • (X ^ n * a) := by
           apply Finset.sum_congr rfl
           intro n _
           exact smul_mul_matrix_tensorPow _ _ _
-      _ = ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (a * Y ^ n) := by
+      _ = ∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • (a * Y ^ n) := by
           apply Finset.sum_congr rfl
           intro n _
           rw [hpow]
-      _ = ∑ n ∈ Finset.range N, a * (((n.factorial : ℂ))⁻¹ • Y ^ n) := by
+      _ = ∑ n ∈ Finset.range (N + 1), a * (((n.factorial : ℂ))⁻¹ • Y ^ n) := by
           apply Finset.sum_congr rfl
           intro n _
           exact (mul_smul_matrix_tensorPow _ _ _).symm
-      _ = a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := (hmul_sum N _).symm
-  -- `def_exp` (1) の `exp(X) = lim_{N→∞} S_N(X)`（具体版 `matrix_exp_eq_limit_of_partial_sums`。部分和の上端を一つずらして読む）
-  have hX : Filter.Tendsto (fun N => ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n)
+      _ = a * (∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • Y ^ n) := (hmul_sum N _).symm
+  -- `def_exp` (1) の `exp(X) = lim_{N→∞} S_N(X)`（具体版 `matrix_exp_eq_limit_of_partial_sums`）
+  have hX : Filter.Tendsto (fun N => ∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • X ^ n)
       Filter.atTop (nhds (matExp X)) :=
-    (Filter.tendsto_add_atTop_iff_nat 1).mp (matrix_exp_eq_limit_of_partial_sums X)
-  have hY : Filter.Tendsto (fun N => ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n)
+    matrix_exp_eq_limit_of_partial_sums X
+  have hY : Filter.Tendsto (fun N => ∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • Y ^ n)
       Filter.atTop (nhds (matExp Y)) :=
-    (Filter.tendsto_add_atTop_iff_nat 1).mp (matrix_exp_eq_limit_of_partial_sums Y)
+    matrix_exp_eq_limit_of_partial_sums Y
   -- `S_N(X)W → exp(X)W`（`matrix_multiplication_continuity` の `n → 2^{M_col}`。`A_N → S_N(X)`、`A → exp(X)`、`B → W`）
   have hlimX : Filter.Tendsto
-      (fun N => (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a)
+      (fun N => (∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • X ^ n) * a)
       Filter.atTop (nhds (matExp X * a)) :=
     (tendsto_iff_norm_sub_tendsto_zero).mpr
       (mul_right_tendsto_tensorPow a _ (matExp X) ((tendsto_iff_norm_sub_tendsto_zero).mp hX))
   -- `WS_N(X + cI) → W exp(X + cI)`（`matrix_multiplication_continuity_in_right_factor` の `n → 2^{M_col}`。
   -- `A_N → S_N(X + cI)`、`A → exp(X + cI)`、`B → W`）
   have hlimY : Filter.Tendsto
-      (fun N => a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n))
+      (fun N => a * (∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • Y ^ n))
       Filter.atTop (nhds (a * matExp Y)) :=
     (tendsto_iff_norm_sub_tendsto_zero).mpr
       (mul_left_tendsto_tensorPow a _ (matExp Y) ((tendsto_iff_norm_sub_tendsto_zero).mp hY))
   have hlimY' : Filter.Tendsto
-      (fun N => (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a)
+      (fun N => (∑ n ∈ Finset.range (N + 1), ((n.factorial : ℂ))⁻¹ • X ^ n) * a)
       Filter.atTop (nhds (a * matExp Y)) :=
     hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
   exact matrix_limit_unique _ _ _
@@ -301,22 +295,24 @@ private theorem mul_sub_tensorPow_expanded (A B C : TensorPow M) :
     _ = C * A + -(C * B) := by rw [mul_neg_matrix_tensorPow]
     _ = C * A - C * B := (sub_eq_add_neg_tensorPow _ _).symm
 
-private theorem sum_mul_tensorPow_all (C : TensorPow M) (A : Fin M → TensorPow M) :
+private theorem sum_mul_tensorPow_all (hM : M ≠ 0) (C : TensorPow M) (A : Fin M → TensorPow M) :
     (∑ j, A j) * C = ∑ j, A j * C := by
   cases M with
-  | zero => simp
+  | zero => exact absurd rfl hM
   | succ r => exact finite_sum_mul_of_matrices_tensorPow C r A
 
-private theorem mul_sum_tensorPow_all (C : TensorPow M) (A : Fin M → TensorPow M) :
+private theorem mul_sum_tensorPow_all (hM : M ≠ 0) (C : TensorPow M) (A : Fin M → TensorPow M) :
     C * (∑ j, A j) = ∑ j, C * A j := by
   cases M with
-  | zero => simp
+  | zero => exact absurd rfl hM
   | succ r => exact mul_finite_sum_of_matrices_tensorPow C r A
 
 private theorem sum_sub_tensorPow_all (A B : Fin M → TensorPow M) :
     (∑ j, (A j - B j)) = (∑ j, A j) - (∑ j, B j) := by
   cases M with
-  | zero => simp
+  | zero =>
+      simp only [Finset.univ_eq_empty, Finset.sum_empty]
+      exact ((matrix_sub_eq_zero_iff_tensorPow (0 : TensorPow 0) 0).2 rfl).symm
   | succ r =>
       calc
         (∑ j, (A j - B j)) = ∑ j, (A j + -B j) := by
@@ -347,7 +343,7 @@ def CheckPsiCAR (K : IsingConst) (M : ℕ) : Prop :=
       ∧ acomm (checkPsi K M μ) (checkPsi K M ν) = 0
 
 /-- **人手証明の準備 5**: `[X̌, W] = Σ_ν g_ν [P_ν, W]`（`P_ν = ψ̌_ν^† ψ̌_{M+1-ν}`、和は `ν ∈ 𝓜̌`）。 -/
-theorem lie_checkX_eq_sum (W : TensorPow M) :
+theorem lie_checkX_eq_sum (hM : M ≠ 0) (W : TensorPow M) :
     checkX K M g * W - W * checkX K M g
       = ∑ j : Fin M, g (finIndexToZZ M j) •
           ((checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)) * W
@@ -387,12 +383,12 @@ theorem lie_checkX_eq_sum (W : TensorPow M) :
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W)
           - W * (∑ j : Fin M, g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) := by
-        rw [sum_mul_tensorPow_all]                        -- `finite_sum_of_matrices_distributes_in_left_factor`
+        rw [sum_mul_tensorPow_all hM]                     -- `finite_sum_of_matrices_distributes_in_left_factor`
     _ = (∑ j : Fin M, (g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W)
           - (∑ j : Fin M, W * (g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U))) := by
-        rw [mul_sum_tensorPow_all]                        -- `finite_sum_of_matrices_distributes_in_right_factor`
+        rw [mul_sum_tensorPow_all hM]                     -- `finite_sum_of_matrices_distributes_in_right_factor`
     _ = ∑ j : Fin M, ((g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W
           - W * (g (finIndexToZZ M j) •
@@ -503,7 +499,7 @@ theorem lie_checkX_checkPsiDag
             - checkPsiDag K M (finIndexToZZ M j₀)
               * (checkPsiDag K M (finIndexToZZ M j)
                 * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) :=
-        lie_checkX_eq_sum K g _                           -- 準備 5（`W → ψ̌_μ^†`）
+        lie_checkX_eq_sum K g (Nat.pos_iff_ne_zero.mp j₀.pos) _                     -- 準備 5（`W → ψ̌_μ^†`）
     _ = ∑ j : Fin M, g (finIndexToZZ M j) •
           ((if j = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j)) :=
         Finset.sum_congr rfl fun j _ => by
@@ -541,7 +537,7 @@ theorem lie_checkX_checkPsi
             - checkPsi K M (finIndexToZZ M j₀)
               * (checkPsiDag K M (finIndexToZZ M j)
                 * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) :=
-        lie_checkX_eq_sum K g _                           -- 準備 5（`W → ψ̌_μ`）
+        lie_checkX_eq_sum K g (Nat.pos_iff_ne_zero.mp j₀.pos) _                     -- 準備 5（`W → ψ̌_μ`）
     _ = ∑ j : Fin M, g (finIndexToZZ M j) •
           (-((if j = Fin.rev j₀ then (1 : ℂ) else 0)
             • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) :=

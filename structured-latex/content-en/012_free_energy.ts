@@ -159,7 +159,7 @@ x_M&=\frac{2\pi M}{M}
 x_\mu-x_{\mu-1}&=\frac{2\pi\mu}{M}-\frac{2\pi(\mu-1)}{M}
 &&\left(\because\ x_\nu\text{: definition}\right)\\
 &=\frac{2\pi}{M}
-&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\right).
+&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\text{. }\blkref{inclusion_zz_to_rr_preserves_difference}\text{, }\blkref{inclusion_zz_to_rr_of_one}\right).
 \end{aligned}`,
       ),
       paragraph([
@@ -210,7 +210,7 @@ x_\mu-x_{\mu-1}&=\frac{2\pi\mu}{M}-\frac{2\pi(\mu-1)}{M}
 &\leq\frac{2\pi}{M}(\mu-1)
 &&\left(\because\ 0\leq\mu-1\text{ with both sides multiplied by }2\pi/M\text{, which is positive}\right)\\
 &=x_{\mu-1}
-&&\left(\because\ x_\nu\text{: definition}\right),\\[4pt]
+&&\left(\because\ x_\nu\text{: definition, and }\blkref{inclusion_zz_to_rr_preserves_difference}\right),\\[4pt]
 x_\mu&=\frac{2\pi}{M}\mu
 &&\left(\because\ x_\nu\text{: definition}\right)\\
 &\leq\frac{2\pi}{M}M
@@ -228,6 +228,7 @@ x_\mu&=\frac{2\pi}{M}\mu
         math(String.raw`[0,2\pi]`),
         ", take ",
         math(String.raw`\eta_1 \in \mathbb{R}_{>0}`),
+        " (taking the positive number in the definition of uniform continuity to be 1; ", ref("real_zero_less_than_one"), ")",
         " such that, if ",
         math(String.raw`s',t' \in [0,2\pi]`),
         " and ",
@@ -279,6 +280,7 @@ x_\mu&=\frac{2\pi}{M}\mu
         math(String.raw`u_j := \left(1-\tfrac{j}{K}\right)s + \tfrac{j}{K}\,t \in \mathbb{R}`),
         ". With ",
         math(String.raw`0 \leq 1-\tfrac{j}{K}`),
+        " (by ", ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"), ")",
         " and ",
         math(String.raw`0 \leq \tfrac{j}{K}`),
         ", multiplying each side of ",
@@ -397,13 +399,13 @@ x_{\mu-1}
 &=\frac{2\pi(\mu-1)}{M}+\frac{2\pi}{M}(1-\delta)
 &&\left(\because\ x_\nu\text{: definition}\right)\\
 &=\frac{2\pi(\mu-\delta)}{M}
-&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\right)\\
+&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\text{. }\blkref{inclusion_zz_to_rr_preserves_difference}\text{, }\blkref{inclusion_zz_to_rr_of_one}\right)\\
 &=t^{(M)}_\mu
 &&\left(\because\ t^{(M)}_\mu\text{: definition}\right),\\[4pt]
 t^{(M)}_\mu&=\frac{2\pi(\mu-\delta)}{M}
 &&\left(\because\ t^{(M)}_\mu\text{: definition}\right)\\
 &=\frac{2\pi(\mu-1)}{M}+\frac{2\pi}{M}(1-\delta)
-&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\right)\\
+&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\text{. }\blkref{inclusion_zz_to_rr_preserves_difference}\text{, }\blkref{inclusion_zz_to_rr_of_one}\right)\\
 &=x_{\mu-1}+\frac{2\pi}{M}(1-\delta)
 &&\left(\because\ x_\nu\text{: definition}\right)\\
 &\leq x_{\mu-1}+\frac{2\pi}{M}
@@ -530,7 +532,7 @@ t^{(M)}_\mu&=\frac{2\pi(\mu-\delta)}{M}
 ={}&\frac{1}{2\pi}\left|\int_{0}^{2\pi} g(t)\,dt - \frac{2\pi}{M}\sum_{\mu=1}^{M} g\!\left(t^{(M)}_\mu\right)\right|
 &&\left(\because\ |-y|=|y|\right)\\
 \leq{}&\frac{1}{2\pi}\cdot2\pi\,\omega\!\left(\frac{2\pi}{M}\right)
-&&\left(\because\ \text{the estimate of Step 4 with both sides multiplied by }\tfrac{1}{2\pi}\text{, which is positive}\right)\\
+&&\left(\because\ \text{the estimate of Step 4 with both sides multiplied by }\tfrac{1}{2\pi}\text{, which is positive. }\blkref{real_inverse_of_positive_is_positive}\right)\\
 ={}&\omega\!\left(\frac{2\pi}{M}\right)
 &&\left(\because\ \mathbb{R}\text{: arithmetic operations}\right).
 \end{aligned}`,

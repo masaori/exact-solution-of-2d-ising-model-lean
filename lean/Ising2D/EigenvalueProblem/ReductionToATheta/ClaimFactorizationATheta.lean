@@ -100,6 +100,8 @@ Step 4・5 の ℂ の元とした版も `S` のまま述べ、人手の 9 行�
 
 具体的な数の計算で、主張に固有の構造は実数の像の演算・双曲線関数の公式・複素数の指数法則と Euler の表示だけなので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAntiperiodicExpSum
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimDualityC2StarEqS2StarC2
@@ -138,7 +140,7 @@ theorem factorization_prep_sq_add_sq (K1 : ℝ) :
     (Real.cosh K1 : ℂ) ^ 2 + (Real.sinh K1 : ℂ) ^ 2 = ((Real.cosh (2 * K1) : ℝ) : ℂ) :=
   calc (Real.cosh K1 : ℂ) ^ 2 + (Real.sinh K1 : ℂ) ^ 2
       = (Real.cosh K1 : ℂ) * (Real.cosh K1 : ℂ) + (Real.sinh K1 : ℂ) * (Real.sinh K1 : ℂ) := by
-        rw [sq, sq]                                                -- `a, b` の定義と二乗の記法
+        rw [square_of_complex_number_is_product, square_of_complex_number_is_product]                                                -- `a, b` の定義と二乗の記法
     _ = ((Real.cosh K1 * Real.cosh K1 : ℝ) : ℂ) + ((Real.sinh K1 * Real.sinh K1 : ℝ) : ℂ) := by
         rw [real_inclusion_mul, real_inclusion_mul]                -- `real_inclusion_preserves_product` を 2 箇所へ
     _ = ((Real.cosh K1 * Real.cosh K1 + Real.sinh K1 * Real.sinh K1 : ℝ) : ℂ) :=
@@ -176,7 +178,7 @@ theorem factorization_prep_sq_sub_sq (K1 : ℝ) :
     (Real.cosh K1 : ℂ) ^ 2 - (Real.sinh K1 : ℂ) ^ 2 = 1 :=
   calc (Real.cosh K1 : ℂ) ^ 2 - (Real.sinh K1 : ℂ) ^ 2
       = (Real.cosh K1 : ℂ) * (Real.cosh K1 : ℂ) - (Real.sinh K1 : ℂ) * (Real.sinh K1 : ℂ) := by
-        rw [sq, sq]                                                -- `a, b` の定義と二乗の記法
+        rw [square_of_complex_number_is_product, square_of_complex_number_is_product]                                                -- `a, b` の定義と二乗の記法
     _ = ((Real.cosh K1 * Real.cosh K1 : ℝ) : ℂ) - ((Real.sinh K1 * Real.sinh K1 : ℝ) : ℂ) := by
         rw [real_inclusion_mul, real_inclusion_mul]                -- `real_inclusion_preserves_product` を 2 箇所へ
     _ = ((Real.cosh K1 * Real.cosh K1 : ℝ) : ℂ) + (-1 : ℂ) * ((Real.sinh K1 * Real.sinh K1 : ℝ) : ℂ) := by
@@ -190,7 +192,8 @@ theorem factorization_prep_sq_sub_sq (K1 : ℝ) :
           (real_inclusion_of_finite_sum 2 (fun j : Fin 2 => if j = 0 then
             Real.cosh K1 * Real.cosh K1 else (-1) * (Real.sinh K1 * Real.sinh K1)))
     _ = ((Real.cosh K1 ^ 2 - Real.sinh K1 ^ 2 : ℝ) : ℂ) := by
-        rw [real_minus_one_times_is_negation, ← sub_eq_add_neg, ← sq, ← sq]             -- ℝ の差と二乗の記法
+        rw [real_minus_one_times_is_negation, ← sub_eq_add_neg, ← square_of_real_number_is_product,
+          ← square_of_real_number_is_product]             -- ℝ の差と二乗の記法
     _ = ((1 : ℝ) : ℂ) := by
         rw [cosh_sinh_basic_properties_2]                          -- `cosh_sinh_basic_properties` (2)
     _ = 1 := Complex.ofReal_one                                    -- `inclusion_rr_to_cc` の略記

@@ -36,6 +36,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -230,11 +231,11 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
     Real.log (2 * y) ≤ Real.arsinh y ∧ Real.arsinh y ≤ Real.log (2 * y) + 1 / (4 * y ^ 2) := by
   -- 準備: `s := √(y²+1)`、`2y > 0`、`y + s > 0`、`1 + 1/(4y²) > 0`
   set s := Real.sqrt (y ^ 2 + 1) with hs_def
-  have h2y : 0 < 2 * y := real_product_of_positives_is_positive _ _ two_pos hy
+  have h2y : 0 < 2 * y := real_product_of_positives_is_positive _ _ real_zero_less_than_two hy
   have h4y : 0 < 4 * y ^ 2 := real_product_of_positives_is_positive _ _ (by norm_num) (pow_pos hy 2)
   have hys : 0 < y + s := arcsinh_argument_is_positive y
                                         -- `arcsinh_argument_is_positive`
-  have h4 : 0 < 1 + 1 / (4 * y ^ 2) := add_pos one_pos (one_div_pos.2 h4y)
+  have h4 : 0 < 1 + 1 / (4 * y ^ 2) := add_pos real_zero_less_than_one (one_div_real_pos h4y)
   -- `arcsinh_argument_two_sided_bounds`: `2y ≤ y + s ≤ 2y + 1/(2y)`
   obtain ⟨hlow, hhigh⟩ := arcsinh_argument_two_sided_bounds hy
   refine ⟨?_, ?_⟩
@@ -248,7 +249,7 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
                                         -- `2y < y+s` なら `real_log_strictly_increasing`
             · rw [h]                    -- `2y = y+s` なら等号
   · -- 上からの評価
-    have h2y' : 0 < 2 * y + 1 / (2 * y) := add_pos h2y (one_div_pos.2 h2y)
+    have h2y' : 0 < 2 * y + 1 / (2 * y) := add_pos h2y (one_div_real_pos h2y)
     calc Real.arsinh y = Real.log (y + s) := arsinh_eq_log_form y
                                         -- `def_arcsinh`
       _ ≤ Real.log (2 * y + 1 / (2 * y)) := by
@@ -264,7 +265,7 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
             (real_log_of_product h2y h4).2
                                         -- `real_log_of_product`
       _ ≤ Real.log (2 * y) + 1 / (4 * y ^ 2) := by
-            have := (log_one_plus_at_most_argument (x := 1 / (4 * y ^ 2)) (one_div_pos.2 h4y).le).2
+            have := (log_one_plus_at_most_argument (x := 1 / (4 * y ^ 2)) (one_div_real_pos h4y).le).2
             linarith                    -- `log_one_plus_at_most_argument` を `x = 1/(4y²) ≥ 0` に
 
 /-- **人手証明 `log_integral_two_sided_bounds`**:

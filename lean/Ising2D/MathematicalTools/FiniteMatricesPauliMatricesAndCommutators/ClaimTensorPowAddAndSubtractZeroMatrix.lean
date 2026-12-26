@@ -1,7 +1,7 @@
 /-
 # `Mat(2^M, ℂ)` の行列に右から零行列を足す・引く（**具体版**）
 
-対応する人手証明のラベル: `matrix_plus_zero_matrix`, `matrix_minus_zero_matrix`
+対応する人手証明のラベル: `matrix_plus_zero_matrix`, `matrix_minus_zero_matrix`, `finite_sum_of_zero_matrices`
 （`structured-latex/content/002_linear_space_general.ts`）の、行列が `Mat(2^M, ℂ)` の場合。
 証明の中の `n` は `exists_inverse_of_kronecker_numbering` が与える数で、番号 `ν` が `𝓘_M` から `{1,…,n}` への全単射なので `2^M` に等しい（等しいことは証明に使わない）。
 
@@ -22,6 +22,8 @@
 `matrix_minus_zero_matrix` は、人手の 2 行 `X - O = X + O = X` と 1 対 1 である。1 行目（成分ごとの等式）は上と同じ順に、差の成分を
 `tensorPow_sub_apply`（`def_matrix_difference`）で番号の上の式へ移して `matrix_sub_zero_matrix_apply` を引き、2 行目は
 `matrix_plus_zero_matrix` の `Mat(2^M, ℂ)` の場合 `matrix_add_zero_matrix_tensorPow` を引く。
+
+`finite_sum_of_zero_matrices` の `Mat(2^M, ℂ)` の場合は、和の添字に番号を付け、行列の添字を番号で読んで、人手の主張を引く。
 
 `zero_matrix_plus_matrix` の `Mat(2^M, ℂ)` の場合は、具体版が使わないのでここに置かない（導出の `zero_matrix_add_matrix_tensorPow` だけがある）。
 -/
@@ -68,5 +70,21 @@ theorem matrix_sub_zero_matrix_tensorPow {M : ℕ} (X : TensorPow M) : X - 0 = X
           _ = X (σ i) (σ k) + (0 : TensorPow M) (σ i) (σ k) := by rw [tensorPow_zero_apply] -- `def_zero_matrix`
           _ = (X + 0) (σ i) (σ k) := (tensorPow_add_apply _ _ _ _).symm                    -- `def_matrix_sum`
     _ = X := matrix_add_zero_matrix_tensorPow X                                            -- `matrix_plus_zero_matrix`
+
+/-- **`finite_sum_of_zero_matrices`**（`Mat(2^M, ℂ)`、添字が有限型 `κ` で、各項が `O` に等しい和）。
+`κ` に固定した番号を付けて `Fin (r + 1)` の上の和へ移す。本文の和は項を一つ以上持つ。 -/
+theorem finite_sum_of_zero_matrices_tensorPow {M : ℕ} {κ : Type*} [Fintype κ] [Nonempty κ] (X : κ → TensorPow M)
+    (hX : ∀ j, X j = 0) : ∑ j, X j = 0 := by
+  have hm := (Nat.succ_pred_eq_of_ne_zero (Fintype.card_ne_zero (α := κ))).symm
+  let e : κ ≃ Fin ((Fintype.card κ).pred + 1) := (Fintype.equivFin κ).trans (finCongr hm)
+  let R : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ ≃+ TensorPow M :=
+    Matrix.reindexAddEquiv ℂ finFunctionFinEquiv.symm finFunctionFinEquiv.symm
+  calc ∑ j, X j = ∑ i : Fin ((Fintype.card κ).pred + 1), X (e.symm i) := (e.symm.sum_comp X).symm
+                                                                             -- `κ` に番号を付ける
+    _ = ∑ _i : Fin ((Fintype.card κ).pred + 1), R 0 :=
+        Finset.sum_congr rfl fun i _ => (hX _).trans R.map_zero.symm
+    _ = R (∑ _i : Fin ((Fintype.card κ).pred + 1), 0) := (map_sum R _ _).symm
+    _ = R 0 := by rw [finite_sum_of_zero_matrices]                           -- `finite_sum_of_zero_matrices`
+    _ = 0 := R.map_zero
 
 end Ising2D

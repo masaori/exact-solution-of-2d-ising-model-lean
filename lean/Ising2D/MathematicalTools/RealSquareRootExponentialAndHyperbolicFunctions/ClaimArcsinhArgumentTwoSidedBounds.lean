@@ -18,6 +18,7 @@
 必要十分版は置かない: `ℝ` の順序と四則だけを使い、取り除ける構造が無い。
 -/
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -43,7 +44,7 @@ theorem arcsinh_argument_two_sided_bounds {y : ℝ} (hy : 0 < y) :
         = 2 * y + (s - y) := by ring                    -- ℝ の四則
       _ = 2 * y + 1 / (y + s) := by rw [hsub]           -- 準備の鎖
       _ ≥ 2 * y := by
-            have : 0 < 1 / (y + s) := one_div_pos.2 hys
+            have : 0 < 1 / (y + s) := one_div_real_pos hys
             linarith                                    -- `y + s > 0` より `1/(y+s) > 0`
   -- 上からの評価（`y + s ≥ 2y > 0`）
   have h2y : 0 < 2 * y := by linarith
@@ -52,7 +53,7 @@ theorem arcsinh_argument_two_sided_bounds {y : ℝ} (hy : 0 < y) :
         = 2 * y * (1 / ((y + s) * (2 * y))) := by field_simp
                                                         -- ℝ の四則。`y+s ≠ 0`, `2y ≠ 0`
       _ ≤ (y + s) * (1 / ((y + s) * (2 * y))) :=
-            mul_le_mul_of_nonneg_right hlow (le_of_lt (one_div_pos.2 (real_product_of_positives_is_positive _ _ hys h2y)))
+            mul_le_mul_of_nonneg_right hlow (le_of_lt (one_div_real_pos (real_product_of_positives_is_positive _ _ hys h2y)))
                                                         -- `2y ≤ y+s` の両辺に正の数を掛ける（`real_product_of_positives_is_positive`）
       _ = 1 / (2 * y) := by field_simp                  -- 約分
   have hhigh : y + s ≤ 2 * y + 1 / (2 * y) :=

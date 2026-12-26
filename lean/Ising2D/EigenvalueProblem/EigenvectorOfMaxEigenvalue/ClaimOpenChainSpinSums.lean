@@ -81,7 +81,8 @@ variable {M : ℕ}
 /-- 人手の `{-1,1}` 上の有限和: `∑_{t∈{-1,1}} f(t) = f(1) + f(-1)`。 -/
 theorem sum_spinVal (f : SpinVal → ℝ) :
     ∑ x : SpinVal, f x = f ⟨1, Or.inl rfl⟩ + f ⟨-1, Or.inr rfl⟩ := by
-  rw [← spinIdxEquiv.symm.sum_comp, Fin.sum_univ_two]
+  rw [finset_sum_real_eq_finite_sum_over_numbering spinIdxEquiv.symm spinIdxEquiv.symm.bijective,
+    Fin.sum_univ_two]
   congr 2
 
 /-- 人手の `s(m)s(m) = 1`（`real_plus_or_minus_one_times_itself_is_one` の `σ → s(m)`。`s(m) ∈ {-1,1}` は `SpinVal` の条件）。 -/
@@ -222,15 +223,21 @@ theorem varsigmaWord_bijective :
 
 /-- 運ぶ段（人手の行は無い）: 人手の `{0,1}^{r}` の上の和（`def_sum_over_binary_words_of_real_numbers`、Lean の
 `binaryWordRealSum`）を、`Fin (r + 1) → Fin 2` の全体の上の `∑` で読む。人手の付け替えの行は値域の全体の上の和を
-引き移すので、Lean の付け替え（`Equiv.sum_comp`）はこの形の和で行い、この補題で人手の和へ戻す。 -/
+引き移すので、Lean の付け替え（有限集合の元に番号を付けて読む `finset_sum_real_eq_finite_sum_over_numbering`）はこの形の和で行い、この補題で人手の和へ戻す。 -/
 theorem binaryWordRealSum_eq_sum_univ :
     ∀ (r : ℕ) (x : (Fin (r + 1) → Fin 2) → ℝ), binaryWordRealSum r x = ∑ ε, x ε
   | 0, x => by
-    rw [binaryWordRealSum_zero, ← (Equiv.funUnique (Fin 1) (Fin 2)).symm.sum_comp x, Fin.sum_univ_two, add_comm]
+    rw [binaryWordRealSum_zero, finset_sum_real_eq_finite_sum_over_numbering (Equiv.funUnique (Fin 1) (Fin 2)).symm
+      (Equiv.funUnique (Fin 1) (Fin 2)).symm.bijective x, Fin.sum_univ_two, add_comm]
     rfl
   | r + 1, x => by
     rw [binaryWordRealSum_succ, binaryWordRealSum_eq_sum_univ r,
-      ← (Fin.snocEquiv (fun _ => Fin 2)).sum_comp x, Fintype.sum_prod_type_right]
+      show ∑ ε, x ε = ∑ p, x (Fin.snocEquiv (fun _ => Fin 2) p) from
+        (finset_sum_real_eq_finite_sum_over_numbering (fun k => Fin.snocEquiv (fun _ => Fin 2) ((Fintype.equivFin _).symm k))
+          ((Fin.snocEquiv (fun _ => Fin 2)).bijective.comp (Equiv.bijective _)) x).trans
+        (finset_sum_real_eq_finite_sum_over_numbering (Fintype.equivFin _).symm (Equiv.bijective _)
+          (fun p => x (Fin.snocEquiv (fun _ => Fin 2) p))).symm,
+      Fintype.sum_prod_type_right]
     refine Finset.sum_congr rfl fun ε' _ => ?_
     rw [Fin.sum_univ_two, add_comm]
     rfl
@@ -272,14 +279,21 @@ theorem open_chain_partition_sum (hM : 2 ≤ M) (K : ℝ) :
                                                         -- 人手 1: 準備の等式を各項へ
     _ = ∑ u : SpinVal, ∑ τ : Fin (n + 1) → SpinVal, ∏ m : Fin (n + 1), Real.exp (K * (τ m : ℝ)) := by
         rw [← Fintype.sum_prod_type']
-        exact openChainPhi_bijective.sum_comp (fun y => ∏ m : Fin (n + 1), Real.exp (K * (y.2 m : ℝ)))
+        exact (finset_sum_real_eq_finite_sum_over_numbering (Fintype.equivFin (SpinConf (n + 2))).symm (Equiv.bijective _) _).trans
+          (finset_sum_real_eq_finite_sum_over_numbering (fun k => openChainPhi ((Fintype.equivFin (SpinConf (n + 2))).symm k))
+            (openChainPhi_bijective.comp (Equiv.bijective _))
+            (fun y => ∏ m : Fin (n + 1), Real.exp (K * (y.2 m : ℝ)))).symm
                                                         -- 人手 2: Step 1 の全単射 `Φ` で和の添字を `s` から `(u; τ) = Φ(s)` へ付け替える
                                                         -- （`Fintype.sum_prod_type'` は組の上の和を `u` と `τ` の二重の和に読む運ぶ段）
     _ = ∑ u : SpinVal, binaryWordRealSum n
           (fun ε => ∏ m : Fin (n + 1), Real.exp (K * (varsigma (ε m) : ℝ))) := by
         refine Finset.sum_congr rfl fun u _ => ?_
         rw [binaryWordRealSum_eq_sum_univ]
-        exact (varsigmaWord_bijective.sum_comp (fun τ => ∏ m : Fin (n + 1), Real.exp (K * (τ m : ℝ)))).symm
+        exact (finset_sum_real_eq_finite_sum_over_numbering (fun k (m : Fin (n + 1)) => varsigma ((Fintype.equivFin (Fin (n + 1) → Fin 2)).symm k m))
+            (varsigmaWord_bijective.comp (Equiv.bijective _))
+            (fun τ => ∏ m : Fin (n + 1), Real.exp (K * (τ m : ℝ)))).trans
+          (finset_sum_real_eq_finite_sum_over_numbering (Fintype.equivFin (Fin (n + 1) → Fin 2)).symm (Equiv.bijective _)
+            (fun ε => ∏ m : Fin (n + 1), Real.exp (K * (varsigma (ε m) : ℝ)))).symm
                                                         -- 人手 3: Step 1 の全単射 `ε ↦ (ς(ε_1),…)` で内側の和の添字を付け替える
                                                         -- （`binaryWordRealSum_eq_sum_univ` は上の運ぶ段）
     _ = ∑ u : SpinVal, ∏ m : Fin (n + 1),
@@ -416,15 +430,21 @@ theorem open_chain_endpoint_product_sum (hM : 2 ≤ M) (K : ℝ) :
                                                         -- `lastSite`・`firstSite` で、`Fin.last (n + 1)`・`0` と定義で一致）
     _ = ∑ u : SpinVal, ∑ τ : Fin (n + 1) → SpinVal, ∏ m : Fin (n + 1), (τ m : ℝ) * Real.exp (K * (τ m : ℝ)) := by
         rw [← Fintype.sum_prod_type']
-        exact openChainPhi_bijective.sum_comp (fun y => ∏ m : Fin (n + 1), (y.2 m : ℝ) * Real.exp (K * (y.2 m : ℝ)))
+        exact (finset_sum_real_eq_finite_sum_over_numbering (Fintype.equivFin (SpinConf (n + 2))).symm (Equiv.bijective _) _).trans
+          (finset_sum_real_eq_finite_sum_over_numbering (fun k => openChainPhi ((Fintype.equivFin (SpinConf (n + 2))).symm k))
+            (openChainPhi_bijective.comp (Equiv.bijective _))
+            (fun y => ∏ m : Fin (n + 1), (y.2 m : ℝ) * Real.exp (K * (y.2 m : ℝ)))).symm
                                                         -- 人手 2: Step 1 の全単射 `Φ` で和の添字を `s` から `(u; τ) = Φ(s)` へ付け替える（`open_chain_partition_sum` の Step 1 の `openChainPhi_bijective`）
                                                         -- （`Fintype.sum_prod_type'` は組の上の和を `u` と `τ` の二重の和に読む運ぶ段）
     _ = ∑ u : SpinVal, binaryWordRealSum n
           (fun ε => ∏ m : Fin (n + 1), (varsigma (ε m) : ℝ) * Real.exp (K * (varsigma (ε m) : ℝ))) := by
         refine Finset.sum_congr rfl fun u _ => ?_
         rw [binaryWordRealSum_eq_sum_univ]
-        exact (varsigmaWord_bijective.sum_comp
-          (fun τ => ∏ m : Fin (n + 1), (τ m : ℝ) * Real.exp (K * (τ m : ℝ)))).symm
+        exact (finset_sum_real_eq_finite_sum_over_numbering (fun k (m : Fin (n + 1)) => varsigma ((Fintype.equivFin (Fin (n + 1) → Fin 2)).symm k m))
+            (varsigmaWord_bijective.comp (Equiv.bijective _))
+            (fun τ => ∏ m : Fin (n + 1), (τ m : ℝ) * Real.exp (K * (τ m : ℝ)))).trans
+          (finset_sum_real_eq_finite_sum_over_numbering (Fintype.equivFin (Fin (n + 1) → Fin 2)).symm (Equiv.bijective _)
+            (fun ε => ∏ m : Fin (n + 1), (varsigma (ε m) : ℝ) * Real.exp (K * (varsigma (ε m) : ℝ)))).symm
                                                         -- 人手 3: Step 1 の全単射 `ε ↦ (ς(ε_1),…)` で内側の和の添字を付け替える（`open_chain_partition_sum` の Step 1 の `varsigmaWord_bijective`）
                                                         -- （`binaryWordRealSum_eq_sum_univ` は運ぶ段）
     _ = ∑ u : SpinVal, ∏ m : Fin (n + 1),

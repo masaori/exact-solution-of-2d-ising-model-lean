@@ -4908,11 +4908,11 @@ E_K \check{Q}_\epsilon
         String.raw`\begin{aligned}
 2\cosh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right)
 &\ge 2\cdot 1
-   \quad \bigl(\because\ \blkref{cosh_at_least_one}\ (x \to \tfrac{\gamma(\tilde\theta_\mu)}{2})\ \text{の両辺に}\ 2 > 0\ \text{を掛ける}\bigr) \\
+   \quad \bigl(\because\ \blkref{cosh_at_least_one}\ (x \to \tfrac{\gamma(\tilde\theta_\mu)}{2})\ \text{の両辺に}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{を掛ける}\bigr) \\
 &= 2
    \quad (\because\ 2\cdot 1 = 2) \\
 &>0
-   \quad (\because 2>0)
+   \quad (\because \blkref{real_zero_less_than_two})
 \end{aligned}`,
       ),
       displayMath(
@@ -6845,6 +6845,7 @@ x &= Ix
         math(String.raw`\epsilon_\mu \in \{0,1\}`),
         " より ",
         math(String.raw`1 - \epsilon_\mu \in \{0,1\}`),
+        "（実数への包含による像として読む。", ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"), "、", ref("inclusion_zz_to_rr_of_one"), "）",
         " なので、正の実数と ",
         math(String.raw`0`),
         " 以上の実数の積として ",

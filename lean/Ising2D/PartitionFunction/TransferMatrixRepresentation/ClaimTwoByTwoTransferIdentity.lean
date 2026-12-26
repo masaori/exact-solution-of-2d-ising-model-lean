@@ -35,7 +35,7 @@
   `one_add_tanh_eq`・`one_sub_tanh_eq`（`1 ± t = exp(±K_2)/cosh K_2` の 3 行ずつ）。
 * 「前因子 `q/(2r) = cosh K_2`」→ `sqrt_two_s2_div_two_sqrt_tanh`。準備の `q > 0` は人手どおり
   `indexed_hyperbolic_abbreviations_positive`（`indexedHyperbolicAbbreviations_pos`）の `s_2 > 0` から出す。
-  最後の段の `cosh_sinh_basic_properties` (4)（正の数の二乗の一致から等号）は具体版が無いので mathlib の `pow_left_inj₀`。
+  最後の段（正の数の二乗の一致から等号）は `positive_real_square_injective`。
 * 「示すべき 2 つの等式」→ `sqrt_two_s2_mul_cosh_Kstar`・`sqrt_two_s2_mul_sinh_Kstar`（5 行ずつ）。
 
 人手と 1 対 1 でない段（Lean 独自の手順。状態台帳の残りの件）:
@@ -55,6 +55,8 @@
 残りの段（「`exp(±K_2^*)` を `r` で書く」・前因子・示すべき 2 つの等式・「`τ = K_2^*` として」・結論）は `Real.tanh`, `Real.sinh` の
 具体的な恒等式そのものであり、取り払える構造が無いので必要十分版を置かない。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
@@ -83,6 +85,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -273,7 +276,7 @@ theorem exp_real_smul_pauliX (τ : ℝ) :
       have heq : (E τ N + s * E (-τ) N) / 2 -
           (Real.exp τ + s * Real.exp (-τ)) / 2
             = ((E τ N - Real.exp τ) + s * (E (-τ) N - Real.exp (-τ))) / 2 := by ring
-      rw [heq, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      rw [heq, abs_div, abs_of_pos real_zero_less_than_two]
       have htri :
           |(E τ N - Real.exp τ) + s * (E (-τ) N - Real.exp (-τ))|
             ≤ |E τ N - Real.exp τ| + |s * (E (-τ) N - Real.exp (-τ))| :=
@@ -343,7 +346,7 @@ theorem exp_neg_Kstar {K2 : ℝ} (h : 0 < K2) :
   -- 2 本目の鎖: `(exp(-K_2^*))^2 = exp(-K_2^*)exp(-K_2^*) = exp(-2K_2^*) = t`
   have hsq : Real.exp (-(Kstar K2)) ^ 2 = Real.tanh K2 :=
     calc Real.exp (-(Kstar K2)) ^ 2
-        = Real.exp (-(Kstar K2)) * Real.exp (-(Kstar K2)) := sq _
+        = Real.exp (-(Kstar K2)) * Real.exp (-(Kstar K2)) := square_of_real_number_is_product _
                                                     -- 実数の二乗
       _ = Real.exp (-(Kstar K2) + -(Kstar K2)) := real_scalar_exp_product _ _
                                                     -- `scalar_exp_product`
@@ -391,12 +394,14 @@ theorem cosh_Kstar_eq {K2 : ℝ} (h : 0 < K2) :
       le_antisymm (le_of_not_gt hnot) hr0
     have ht0 : Real.tanh K2 = 0 := by rw [← hr2, hz]; norm_num
     exact (ne_of_gt ht) ht0
+  have hr' : Real.sqrt (Real.tanh K2) ≠ 0 := ne_of_gt hr
   calc Real.cosh (Kstar K2)
       = (Real.exp (Kstar K2) + Real.exp (-(Kstar K2))) / 2 := Real.cosh_eq _
                                                     -- `def_cosh_sinh`
     _ = (1 / Real.sqrt (Real.tanh K2) + Real.sqrt (Real.tanh K2)) / 2 := by
         rw [exp_Kstar h, exp_neg_Kstar h]           -- `exp(K_2^*) = 1/r`、`exp(-K_2^*) = r` を同時に代入
     _ = (1 + Real.sqrt (Real.tanh K2) ^ 2) / (2 * Real.sqrt (Real.tanh K2)) := by
+        generalize Real.sqrt (Real.tanh K2) = r at hr'
         field_simp                                  -- 分子・分母に `r` を掛ける
     _ = (1 + Real.tanh K2) / (2 * Real.sqrt (Real.tanh K2)) := by
         rw [hr2]                                    -- `r^2 = t`
@@ -415,12 +420,14 @@ theorem sinh_Kstar_eq {K2 : ℝ} (h : 0 < K2) :
       le_antisymm (le_of_not_gt hnot) hr0
     have ht0 : Real.tanh K2 = 0 := by rw [← hr2, hz]; norm_num
     exact (ne_of_gt ht) ht0
+  have hr' : Real.sqrt (Real.tanh K2) ≠ 0 := ne_of_gt hr
   calc Real.sinh (Kstar K2)
       = (Real.exp (Kstar K2) - Real.exp (-(Kstar K2))) / 2 := Real.sinh_eq _
                                                     -- `def_cosh_sinh`
     _ = (1 / Real.sqrt (Real.tanh K2) - Real.sqrt (Real.tanh K2)) / 2 := by
         rw [exp_Kstar h, exp_neg_Kstar h]           -- `exp(K_2^*) = 1/r`、`exp(-K_2^*) = r` を同時に代入
     _ = (1 - Real.sqrt (Real.tanh K2) ^ 2) / (2 * Real.sqrt (Real.tanh K2)) := by
+        generalize Real.sqrt (Real.tanh K2) = r at hr'
         field_simp                                  -- 分子・分母に `r` を掛ける
     _ = (1 - Real.tanh K2) / (2 * Real.sqrt (Real.tanh K2)) := by
         rw [hr2]                                    -- `r^2 = t`
@@ -457,8 +464,8 @@ theorem one_sub_tanh_eq {K2 : ℝ} (h : 0 < K2) :
 /-- 人手の中間目標「前因子 `q/(2r) = cosh K_2`」（`q := (2s_2)^{1/2}`、`r := (tanh K_2)^{1/2}`）。
 準備の `q > 0` は、人手どおり `K_2^* > 0`（`def_second_dual_coupling_constant`）から
 `indexed_hyperbolic_abbreviations_positive` を当てて得る `s_2 > 0` による。人手の 9 行の鎖は `hsq` の `calc`、
-最後の段（`q/(2r) > 0`・`cosh K_2 > 0` と二乗の一致から等号。人手 `cosh_sinh_basic_properties` (4)。具体版が無いので
-mathlib の `pow_left_inj₀`）は末尾の 1 行である。人手の `K_1` 側の略記はこの主張に現れないので、`K_1 := K_2` として当てる。 -/
+最後の段（`q/(2r) > 0`・`cosh K_2 > 0` と二乗の一致から等号。人手 `positive_real_square_injective`）は
+末尾の 1 行である。人手の `K_1` 側の略記はこの主張に現れないので、`K_1 := K_2` として当てる。 -/
 theorem sqrt_two_s2_div_two_sqrt_tanh {K2 : ℝ} (h : 0 < K2) :
     Real.sqrt (2 * Real.sinh (2 * K2)) / (2 * Real.sqrt (Real.tanh K2)) = Real.cosh K2 := by
   have hKs : 0 < Kstar K2 := Kstar_pos h            -- `def_second_dual_coupling_constant` の `K_2^* ∈ ℝ_{>0}`
@@ -466,7 +473,7 @@ theorem sqrt_two_s2_div_two_sqrt_tanh {K2 : ℝ} (h : 0 < K2) :
   have hs2 : 0 < Real.sinh (2 * K2) :=
     (indexedHyperbolicAbbreviations_pos h h hKs hKs).2.2.2.2.2.1
   have htwoS2 : 0 < 2 * Real.sinh (2 * K2) := 
-    real_product_of_positives_is_positive _ _ two_pos hs2  -- `real_product_of_positives_is_positive`
+    real_product_of_positives_is_positive _ _ real_zero_less_than_two hs2  -- `real_product_of_positives_is_positive`
   have hq0 : 0 ≤ Real.sqrt (2 * Real.sinh (2 * K2)) :=
     (real_sqrt_nonneg_and_sq _ htwoS2.le).1
   have hq2 : Real.sqrt (2 * Real.sinh (2 * K2)) ^ 2 = 2 * Real.sinh (2 * K2) :=
@@ -513,8 +520,10 @@ theorem sqrt_two_s2_div_two_sqrt_tanh {K2 : ℝ} (h : 0 < K2) :
           rw [show Real.sinh K2 * Real.cosh K2 * (Real.cosh K2 / Real.sinh K2)
               = Real.cosh K2 ^ 2 * (Real.sinh K2 / Real.sinh K2) by ring, div_self hs, mul_one]
                                                     -- `sinh K_2 ≠ 0` で約分
-  exact (pow_left_inj₀ (div_pos hq (by linarith)).le hc.le two_ne_zero).1 hsq
-                                                    -- `cosh_sinh_basic_properties` (4)
+  have h2r : 0 < 2 * Real.sqrt (Real.tanh K2) :=
+    real_product_of_positives_is_positive _ _ real_zero_less_than_two hr
+  exact (positive_real_square_injective (div_pos hq h2r) hc).1 hsq
+                                                    -- `positive_real_square_injective`
 
 /-- 人手の中間目標「示すべき 2 つの等式」の 1 つ目 `q cosh K_2^* = e^{K_2}`。人手の 5 行の鎖と 1 対 1 である。 -/
 theorem sqrt_two_s2_mul_cosh_Kstar {K2 : ℝ} (h : 0 < K2) :

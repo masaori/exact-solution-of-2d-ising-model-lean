@@ -404,7 +404,7 @@ theorem nOp_mulVec_generator_eq_zero {T : Finset (HatIdx M)} {μ : HatIdx M} (h�
                                                         -- `ε_μ = 0`
     _ = (0 : TensorPow M) *ᵥ q := by rw [zero_smul_tensorPow]
                                                         -- `zero_scalar_multiple_is_zero_matrix`
-    _ = 0 := Matrix.zero_mulVec q                       -- `zero_matrix_is_left_zero_of_mat_mult`
+    _ = 0 := zero_matrix_mulVec q                       -- `zero_matrix_is_left_zero_of_mat_mult`
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (2) Step 1** の `ψ̂_{μ̄}(ψ̂_μ^† q) = q` の 6 行の鎖。 -/
 theorem ann_mulVec_cre_mulVec_generator {μ : HatIdx M} {q : Conf M → ℂ} (hn : F.nOp μ *ᵥ q = 0) :

@@ -58,6 +58,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -806,7 +807,7 @@ theorem gamma1R_thetaTilde_sq_le_one_of_le_one (M : ℕ) (μ : ℤ)
 008 章（整数運動量）では `γ_1(θ_μ) ≥ 1` しか言えず、臨界点の `θ_μ = 0` で等号が起こる。 -/
 theorem one_lt_gamma1R_thetaTilde {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) := by
   have hg0 : 0 < gamma1R P.const (thetaTilde M μ) :=
-    lt_of_lt_of_le one_pos (gamma1_lower_bound_all_theta P (thetaTilde M μ)).2
+    lt_of_lt_of_le real_zero_less_than_one (gamma1_lower_bound_all_theta P (thetaTilde M μ)).2
       -- `gamma1_lower_bound_all_theta` を `θ = θ̃_μ` に適用し、`1 > 0` と推移律
   exact lt_of_not_ge fun hle =>
     lt_irrefl (1 : ℝ) (lt_of_lt_of_le (one_lt_gamma1R_sq_thetaTilde P hM μ)

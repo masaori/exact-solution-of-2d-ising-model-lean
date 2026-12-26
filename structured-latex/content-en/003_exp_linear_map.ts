@@ -129,7 +129,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \frac{a^{m+1}}{(m+1)!}
 &= \frac{a}{m+1}\cdot\frac{a^m}{m!}
-&&\bigl(\because\ (m+1)! = (m+1)\cdot m!\bigr)\\
+&&\bigl(\because\ (m+1)! = (m+1)\cdot m!\text{; }\blkref{inclusion_zz_to_rr_preserves_product}\bigr)\\
 &\le \frac{1}{2}\cdot\frac{a^m}{m!}
 &&\bigl(\because\ a/(m+1)\le 1/2 \text{ and } a^m/m!\ge 0\bigr)
 \end{aligned}`,
@@ -153,7 +153,9 @@ export default defineBlocks([
         math(String.raw`k+1`),
         ", apply the inequality above to ",
         math(String.raw`m=m_0+k\ (\ge m_0)`),
-        ".) Hence, for ",
+        " (",
+        ref("inclusion_zz_to_rr_preserves_sum_of_nonnegatives"),
+        ").) Hence, for ",
         math(String.raw`N\ge m_0`),
         ", by the formula for the sum of a geometric sequence,",
       ]),
@@ -1517,6 +1519,7 @@ AS_N - AE
         ref("matrix_norm_triangle_inequality"),
         " (1), ",
         math(String.raw`\|A\| + 1 \geq 1 > 0`),
+        " (", ref("real_zero_less_than_one"), ")",
         "). By ",
         math(String.raw`\|S_N - E\| \to 0`),
         " from the Preparation, there exists ",
@@ -1740,7 +1743,7 @@ AB^{m+1}
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
 &&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{are set, and the sums are combined}\text{. }\blkref{zero_scalar_multiple_is_zero_matrix}\text{, }\blkref{matrix_plus_zero_matrix}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
-&&(\because\ \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j))
+&&(\because\ \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j)\text{, }\blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives})
 \end{aligned}`,
       ),
       paragraph([
@@ -1792,6 +1795,8 @@ S_NT_N
         math(String.raw`\|I\|=\sqrt{n}^{\,(\mathbb{R}_{\ge 0})}`),
         " and ",
         math(String.raw`n\ge 1`),
+        " with ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         "). By ",
         ref("matrix_power_norm_bound"),
         " (",
@@ -2061,7 +2066,7 @@ S_NT_N
     labels: ["theorem_exp_zero"],
     lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
-      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1 (by ", ref("power_of_real_one_is_one"), ", ", math("1^m/m! = 1/m!"), ")."]),
+      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1 (by ", ref("power_of_real_one_is_one"), ", ", math("1^m/m! = 1/m!"), "; the image of the denominator ", math("0! = 1"), " of the 0-th term is 1 by ", ref("inclusion_zz_to_rr_of_one"), ")."]),
       paragraph(["Let ", math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " and ", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), "."]),
       paragraph([
         "When ",
@@ -3531,7 +3536,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 2\cosh x > 0
 &\Longrightarrow \cosh x > 0
-&&(\because\ \text{dividing both sides by}\ 2 > 0\ \text{})
+&&(\because\ \text{dividing both sides by}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{})
 \end{aligned}`,
       ),
       paragraph(["Proof of (2)."]),
@@ -3539,7 +3544,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 (\cosh x)^2 - (\sinh x)^2
 &= (\cosh x - \sinh x)(\cosh x + \sinh x)
-&&(\because\ \text{factoring a difference of squares})\\
+&&(\because\ \blkref{square_of_real_number_is_product}\ \text{and factoring a difference of squares})\\
 &= \exp(-x)\exp(x)
 &&(\because\ \text{the 2 equalities of (1)})\\
 &= \exp(-x + x)
@@ -3594,7 +3599,7 @@ x>0
 &= \frac{\exp(x) - \exp(-x)}{2}
 &&(\because\ \sinh\ \text{: definition})\\
 &> 0
-&&(\because\ \text{a positive real number divided by}\ 2 > 0\ \text{is positive})
+&&(\because\ \text{a positive real number divided by}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{is positive})
 \end{aligned}`,
       ),
       displayMath(
@@ -3623,7 +3628,7 @@ a=b
         String.raw`\begin{aligned}
 (a - b)(a + b)
 &= a^2 - b^2
-&&(\because\ \text{factoring a difference of squares})\\
+&&(\because\ \blkref{square_of_real_number_is_product}\ \text{and factoring a difference of squares})\\
 &= 0
 &&(\because\ a^2 = b^2)
 \end{aligned}`,

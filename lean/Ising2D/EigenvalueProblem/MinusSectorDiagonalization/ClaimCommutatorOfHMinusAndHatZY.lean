@@ -470,6 +470,7 @@ theorem commutator_H1minus_Y_site (hM : 2 ≤ M) (j : Fin M) :
 /-- 本文 (C): サイトごとの第一式を Fourier 和へ代入する。 -/
 theorem commutator_H2_integerHatZ (hM : 2 ≤ M) (μ : ℤ) :
     ⁅H2 M, integerHatZ M μ⁆ = (-2 : ℂ) • integerHatY M μ := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M (by omega)⟩
   calc
     ⁅H2 M, integerHatZ M μ⁆
         = ⁅H2 M, ∑ j : Fin M,
@@ -493,6 +494,7 @@ theorem commutator_H2_integerHatZ (hM : 2 ≤ M) (μ : ℤ) :
 /-- 本文 (D): サイトごとの第二式を Fourier 和へ代入する。 -/
 theorem commutator_H2_integerHatY (hM : 2 ≤ M) (μ : ℤ) :
     ⁅H2 M, integerHatY M μ⁆ = (2 : ℂ) • integerHatZ M μ := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M (by omega)⟩
   calc
     ⁅H2 M, integerHatY M μ⁆
         = ⁅H2 M, ∑ j : Fin M,
@@ -610,6 +612,7 @@ theorem commutator_H1minus_integerHatZ (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
     ⁅H1minus M, integerHatZ M μ⁆ =
       (2 * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) •
         integerHatY M μ := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M (by omega)⟩
   calc
     ⁅H1minus M, integerHatZ M μ⁆
         = ⁅H1minus M, ∑ j : Fin M, integerPhase M μ j • Z j⁆ := rfl
@@ -633,6 +636,7 @@ theorem commutator_H1minus_integerHatY (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
     ⁅H1minus M, integerHatY M μ⁆ =
       (-2 * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) •
         integerHatZ M μ := by
+  haveI : Nonempty (Fin M) := ⟨firstSite M (by omega)⟩
   calc
     ⁅H1minus M, integerHatY M μ⁆
         = ⁅H1minus M, ∑ j : Fin M, integerPhase M μ j • Y j⁆ := rfl

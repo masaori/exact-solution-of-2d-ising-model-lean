@@ -525,7 +525,7 @@ X - O
     kind: "claim",
     title: { text: "零行列の有限和は零行列" },
     labels: ["finite_sum_of_zero_matrices"],
-    lean: ["Ising2D.finite_sum_of_zero_matrices"],
+    lean: ["Ising2D.finite_sum_of_zero_matrices", "Ising2D.finite_sum_of_zero_matrices_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, r \in \mathbb{Z}_{\geq 1}`),
@@ -2560,7 +2560,7 @@ X - (-Y)
     kind: "claim",
     title: { text: "零行列を左から掛けると零行列" },
     labels: ["zero_matrix_is_left_zero_of_mat_mult"],
-    lean: ["Ising2D.zero_matrix_mul", "Ising2D.zero_matrix_mul_apply", "Ising2D.zero_matrix_mul_tensorPow"],
+    lean: ["Ising2D.zero_matrix_mul", "Ising2D.zero_matrix_mul_apply", "Ising2D.zero_matrix_mul_tensorPow", "Ising2D.zero_matrix_mulVec"],
     statement: [
       paragraph([
         math(String.raw`m, n, p \in \mathbb{Z}_{\geq 1}`),
@@ -7689,7 +7689,7 @@ W E_{KL}
 &= \left(\sum_{I,J} w_{IJ}E_{IJ}\right)E_{KL}
 &&(\because W \text{ の基底 } \mathcal{E} \text{ による展開}) \\
 &= \sum_{I,J} w_{IJ}(E_{IJ}E_{KL})
-&&(\because \text{積の双線型性}\text{。}\blkref{finite_sum_of_matrices_distributes_in_left_factor}) \\
+&&(\because \text{積の双線型性}\text{。}\blkref{finite_sum_of_matrices_distributes_in_left_factor}\text{・}\blkref{scalar_multiple_factors_out_of_left_factor}) \\
 &= \sum_{I,J} w_{IJ}\delta_{JK}E_{IL}
 &&(\because \text{Step 2 の積公式}) \\
 &= \sum_{I\in\{1,2\}^M} w_{IK}E_{IL}
@@ -7703,11 +7703,11 @@ E_{KL} W
 &= E_{KL}\left(\sum_{I,J} w_{IJ}E_{IJ}\right)
 &&(\because W \text{ の基底 } \mathcal{E} \text{ による展開}) \\
 &= \sum_{I,J} w_{IJ}(E_{KL}E_{IJ})
-&&(\because \text{積の双線型性}\text{。}\blkref{finite_sum_of_matrices_distributes_in_right_factor}) \\
+&&(\because \text{積の双線型性}\text{。}\blkref{finite_sum_of_matrices_distributes_in_right_factor}\text{・}\blkref{scalar_multiple_factors_out_of_right_factor}) \\
 &= \sum_{I,J} w_{IJ}\delta_{LI}E_{KJ}
 &&(\because \text{Step 2 の積公式}) \\
 &= \sum_{J\in\{1,2\}^M} w_{LJ}E_{KJ}
-&&(\because \delta_{LI} \text{ は } I=L \text{ でのみ非零}\text{。}\blkref{finite_sum_of_matrices_with_single_nonzero_term})
+&&(\because \delta_{LI} \text{ は } I=L \text{ でのみ非零で、}I \neq L\text{ の項は零行列の和なので }O\text{（}\blkref{finite_sum_of_zero_matrices}\text{）。}\blkref{finite_sum_of_matrices_with_single_nonzero_term})
 \end{aligned}`,
       ),
       paragraph([
@@ -7809,7 +7809,7 @@ W
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "数ベクトル・行列のノルムと収束" },
     labels: ["def_matrix_norm"],
-    lean: ["Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq", "Ising2D.vecNorm_eq_sqrt_sum_abs_sq", "Ising2D.real_sequence_tendsto_iff", "Ising2D.complex_sequence_tendsto_iff", "Ising2D.matrix_sequence_tendsto_iff", "Ising2D.tensorPow_sequence_tendsto_iff", "Ising2D.limUnder_matrix_eq_of_tendsto"],
+    lean: ["Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq", "Ising2D.vecNorm_eq_sqrt_sum_abs_sq", "Ising2D.vecNormSq_eq_sum", "Ising2D.real_sequence_tendsto_iff", "Ising2D.complex_sequence_tendsto_iff", "Ising2D.matrix_sequence_tendsto_iff", "Ising2D.tensorPow_sequence_tendsto_iff", "Ising2D.limUnder_matrix_eq_of_tendsto"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -7938,10 +7938,10 @@ W
     ],
     proof: [
       displayMath(String.raw`\begin{aligned}
-u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
+u^2&=u\cdot u &&(\because\ \blkref{square_of_real_number_is_product})\\
 &\le v\cdot u &&(\because\ u\le v,\ u\ge0)\\
 &\le v\cdot v &&(\because\ u\le v,\ v\ge0)\\
-&=v^2 &&(\because\ \text{平方の定義})
+&=v^2 &&(\because\ \blkref{square_of_real_number_is_product})
 \end{aligned}`),
     ],
     conversion: {
@@ -8148,7 +8148,7 @@ R^2
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "ノルムの基本性質（非退化性・斉次性・三角不等式）" },
     labels: ["matrix_norm_triangle_inequality"],
-    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
+    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.matrix_limit_unique_of_tendsto", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
     statement: [
       paragraph([
         ref("def_matrix_norm"),

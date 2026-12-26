@@ -46,6 +46,15 @@ theorem zero_matrix_mul_tensorPow {M : ℕ} (B : TensorPow M) : (0 : TensorPow M
     _ = 0 := matrix_zero_apply _ _                                                 -- `def_zero_matrix`
     _ = (0 : TensorPow M) (σ i) (σ k) := (tensorPow_zero_apply _ _).symm           -- `def_zero_matrix`
 
+/-- **`zero_matrix_is_left_zero_of_mat_mult`**（`O f = 0`。`f` を列にもつ行列へ `O B = O` を当てて成分を読む）。 -/
+theorem zero_matrix_mulVec {M : ℕ} (v : Conf M → ℂ) : Matrix.mulVec (0 : TensorPow M) v = 0 := by
+  let B : TensorPow M := fun i _ => v i
+  have h := zero_matrix_mul_tensorPow B
+  funext i
+  have hi := congrArg (fun C : TensorPow M => C i (fun _ => 0)) h
+  simpa only [Matrix.mul_apply, Matrix.mulVec, dotProduct, B, Matrix.zero_apply,
+    Pi.zero_apply] using hi
+
 /-- **`matrix_sum_with_itself_zero_implies_zero`**（`Mat(2^M, ℂ)`）: `X + X = O` なら `X = O`（`X ∈ TensorPow M`）。 -/
 theorem eq_zero_of_add_self_eq_zero_tensorPow {M : ℕ} (X : TensorPow M) (h : X + X = 0) : X = 0 := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M

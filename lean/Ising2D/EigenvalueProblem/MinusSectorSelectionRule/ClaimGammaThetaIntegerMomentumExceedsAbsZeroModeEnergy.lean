@@ -26,6 +26,7 @@
 必要十分版は置かない。証明が使うのは実数の順序体の演算と、`cos`・`cosh`・`arccosh` の個別の性質と、`ι_{ℤ→ℝ}` が積・差・順序を
 保つことだけで、取り除ける構造が無い。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfPositiveIsNegative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumFourier
@@ -35,6 +36,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -99,7 +101,7 @@ theorem cos_thetaInteger_lt_one (M : ℕ) (hM : 2 ≤ M) (μ : ℤ)
           _ ≤ 0 := inclusion_zz_to_rr_of_nonpositive_is_nonpositive (k * Mz) hkM
                                                     -- `inclusion_zz_to_rr_of_nonpositive_is_nonpositive`（`n → kM_col`）
       -- `0_ℝ < 1_ℝ` に反する
-      exact absurd hcontra (not_le.mpr zero_lt_one)
+      exact absurd hcontra (not_le.mpr real_zero_less_than_one)
     · -- `k ≥ 1` なら、`0 ≤ M_col ≤ kM_col` と `0 ≤ μ ≤ M_col − 1`
       have hk1' : 1 ≤ k := hk1
       have hMkM : Mz ≤ k * Mz := le_mul_of_one_le_left hMz0 hk1'
@@ -123,7 +125,7 @@ theorem cos_thetaInteger_lt_one (M : ℕ) (hM : 2 ≤ M) (μ : ℤ)
           _ ≤ (((Mz : ℤ) : ℝ) - 1) - ((Mz : ℤ) : ℝ) := sub_le_sub_right hchain _
           _ = -1 := sub_sub_cancel_left _ _
       -- `0_ℝ < 1_ℝ` に反する
-      exact absurd hcontra (not_le.mpr (neg_neg_of_pos zero_lt_one))
+      exact absurd hcontra (not_le.mpr (real_negation_of_positive_is_negative _ real_zero_less_than_one))
   -- `cos θ_μ ≠ 1` と `cos θ_μ ≤ 1` から `cos θ_μ < 1`
   exact lt_of_le_of_ne hle hne
 

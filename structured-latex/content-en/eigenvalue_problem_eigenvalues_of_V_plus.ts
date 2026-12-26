@@ -4952,11 +4952,11 @@ E_K \check{Q}_\epsilon
         String.raw`\begin{aligned}
 2\cosh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right)
 &\ge 2\cdot 1
-   \quad \bigl(\because\ \blkref{cosh_at_least_one}\ (x \to \tfrac{\gamma(\tilde\theta_\mu)}{2})\ \text{, multiplying both sides by}\ 2 > 0\ \text{}\bigr) \\
+   \quad \bigl(\because\ \blkref{cosh_at_least_one}\ (x \to \tfrac{\gamma(\tilde\theta_\mu)}{2})\ \text{, multiplying both sides by}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{}\bigr) \\
 &= 2
    \quad (\because\ 2\cdot 1 = 2) \\
 &>0
-   \quad (\because 2>0)
+   \quad (\because \blkref{real_zero_less_than_two})
 \end{aligned}`,
       ),
       displayMath(
@@ -6900,6 +6900,7 @@ x &= Ix
         ref("gamma_theta_tilde_mu_positive"),
         " and ",
         math(String.raw`1 - \epsilon_\mu \in \{0,1\}`),
+        " (read as images under the inclusion into the reals; ", ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"), ", ", ref("inclusion_zz_to_rr_of_one"), ")",
         " by ",
         math(String.raw`\epsilon_\mu \in \{0,1\}`),
         ", we have ",

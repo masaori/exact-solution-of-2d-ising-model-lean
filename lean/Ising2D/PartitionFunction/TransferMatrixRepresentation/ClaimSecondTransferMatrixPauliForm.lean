@@ -54,6 +54,7 @@
 突き合わせであり、一般的な部分（連続な環準同型と指数関数の可換性）は `Ising2D/NecSuf/ExpDiagonal.lean`
 が扱っている。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimConfigNumberingEqualsKroneckerNumbering
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimTwoByTwoTransferIdentity
@@ -197,7 +198,7 @@ theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
   have hR : Filter.Tendsto (matrixExpPartialSum (t • sigmaX m)) Filter.atTop
       (nhds (exp (t • sigmaX m))) :=
     matrix_exp_eq_limit_of_partial_sums (t • sigmaX m)
-  exact tendsto_nhds_unique hR hL
+  exact matrix_limit_unique_of_tendsto _ hR hL            -- `matrix_norm_triangle_inequality` (4)
 
 /-! ## 中間目標「積にまとめる」 -/
 

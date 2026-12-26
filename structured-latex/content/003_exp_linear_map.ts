@@ -127,7 +127,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \frac{a^{m+1}}{(m+1)!}
 &= \frac{a}{m+1}\cdot\frac{a^m}{m!}
-&&\bigl(\because\ (m+1)! = (m+1)\cdot m!\bigr)\\
+&&\bigl(\because\ (m+1)! = (m+1)\cdot m!\text{。}\blkref{inclusion_zz_to_rr_preserves_product}\bigr)\\
 &\le \frac{1}{2}\cdot\frac{a^m}{m!}
 &&\bigl(\because\ a/(m+1)\le 1/2 \text{ と } a^m/m!\ge 0\bigr)
 \end{aligned}`,
@@ -151,7 +151,9 @@ export default defineBlocks([
         math(String.raw`k+1`),
         " へは上の不等式を ",
         math(String.raw`m=m_0+k\ (\ge m_0)`),
-        " に適用する。）よって ",
+        "（",
+        ref("inclusion_zz_to_rr_preserves_sum_of_nonnegatives"),
+        "）に適用する。）よって ",
         math(String.raw`N\ge m_0`),
         " のとき等比数列の和の公式より",
       ]),
@@ -1500,6 +1502,7 @@ AS_N - AE
         ref("matrix_norm_triangle_inequality"),
         " (1) より ",
         math(String.raw`\|A\| + 1 \geq 1 > 0`),
+        "（", ref("real_zero_less_than_one"), "）",
         "）。準備の ",
         math(String.raw`\|S_N - E\| \to 0`),
         " より、",
@@ -1720,7 +1723,7 @@ AB^{m+1}
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
 &&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{として和をまとめた}\text{。}\blkref{zero_scalar_multiple_is_zero_matrix}\text{、}\blkref{matrix_plus_zero_matrix}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
-&&(\because\ \text{Pascal の関係式。}\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j))
+&&(\because\ \text{Pascal の関係式。}\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j)\text{、}\blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives})
 \end{aligned}`,
       ),
       paragraph([
@@ -1771,7 +1774,9 @@ S_NT_N
         math(String.raw`\|I\|=\sqrt{n}^{\,(\mathbb{R}_{\ge 0})}`),
         " であり ",
         math(String.raw`n\ge 1`),
-        "）。",
+        " であることと ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " による）。",
         ref("matrix_power_norm_bound"),
         "（",
         math(String.raw`m \to j`),
@@ -2036,7 +2041,7 @@ S_NT_N
     labels: ["theorem_exp_zero"],
     lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
-      paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する（", ref("power_of_real_one_is_one"), " より ", math("1^m/m! = 1/m!"), " である）。"]),
+      paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する（", ref("power_of_real_one_is_one"), " より ", math("1^m/m! = 1/m!"), " であり、第 0 項の分母の ", math("0! = 1"), " の像は ", ref("inclusion_zz_to_rr_of_one"), " より 1 である）。"]),
       paragraph([math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " とし、", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), " とする。"]),
       paragraph([
         math(String.raw`O`),
@@ -3489,7 +3494,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 2\cosh x > 0
 &\Longrightarrow \cosh x > 0
-&&(\because\ \text{両辺を}\ 2 > 0\ \text{で割る})
+&&(\because\ \text{両辺を}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{で割る})
 \end{aligned}`,
       ),
       paragraph(["(2) の証明。"]),
@@ -3497,7 +3502,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 (\cosh x)^2 - (\sinh x)^2
 &= (\cosh x - \sinh x)(\cosh x + \sinh x)
-&&(\because\ \text{2 乗の差の因数分解})\\
+&&(\because\ \blkref{square_of_real_number_is_product}\ \text{と 2 乗の差の因数分解})\\
 &= \exp(-x)\exp(x)
 &&(\because\ \text{(1) の 2 式})\\
 &= \exp(-x + x)
@@ -3552,7 +3557,7 @@ x>0
 &= \frac{\exp(x) - \exp(-x)}{2}
 &&(\because\ \sinh\ \text{の定義})\\
 &> 0
-&&(\because\ \text{正の実数を}\ 2 > 0\ \text{で割った値は正})
+&&(\because\ \text{正の実数を}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{で割った値は正})
 \end{aligned}`,
       ),
       displayMath(
@@ -3581,7 +3586,7 @@ a=b
         String.raw`\begin{aligned}
 (a - b)(a + b)
 &= a^2 - b^2
-&&(\because\ \text{2 乗の差の因数分解})\\
+&&(\because\ \blkref{square_of_real_number_is_product}\ \text{と 2 乗の差の因数分解})\\
 &= 0
 &&(\because\ a^2 = b^2)
 \end{aligned}`,

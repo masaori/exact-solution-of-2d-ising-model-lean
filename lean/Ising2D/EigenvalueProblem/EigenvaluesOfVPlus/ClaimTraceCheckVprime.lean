@@ -77,6 +77,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwiceQuotientByTwoIsOriginal
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -411,10 +412,10 @@ theorem trace_Vprime_inv (g : CheckIdx M → ℝ) :
 人手は鎖の前に `gamma_theta_tilde_mu_positive` で `γ(θ̃_μ) ∈ ℝ_{>0}` を述べるが、鎖はその正値性を使わない（`x` は任意の実数でよい）。 -/
 theorem two_cosh_half_step4 (x : ℝ) : 2 * Real.cosh (x / 2) > 0 :=
   calc 2 * Real.cosh (x / 2)
-      ≥ 2 * 1 := mul_le_mul_of_nonneg_left (cosh_at_least_one (x / 2)) two_pos.le
+      ≥ 2 * 1 := mul_le_mul_of_nonneg_left (cosh_at_least_one (x / 2)) real_zero_less_than_two.le
                                                         -- `cosh_at_least_one`（`x → γ(θ̃_μ)/2`）の両辺に `2 > 0` を掛ける
     _ = 2 := mul_one 2                                  -- `2·1 = 2`
-    _ > 0 := two_pos                                    -- `2 > 0`
+    _ > 0 := real_zero_less_than_two                                    -- `2 > 0`
 
 /-- **原文 `trace_of_check_Vprime` Step 5** の 3 行の鎖:
 `tr(V̌') = Σ_ε (exp(ǧ(ε)))_ℂ = (Σ_ε exp(ǧ(ε)))_ℂ = (Π_{μ=1}^{M_col} 2cosh(γ(θ̃_μ)/2))_ℂ`

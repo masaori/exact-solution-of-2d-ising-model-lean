@@ -46,8 +46,10 @@
 - 人手の「`k` 以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = k then _ else 0` に書き、
   「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`norm_of_standard_basis_vector` と同じ。
   本文に対応する主張は `finite_sum_with_single_nonzero_term`（係数 `ℂ`）で、`ℝ` の版は本文に無い）。
-- 人手の `ℝ` の冪の指数法則・平方の単調性は mathlib の `pow_mul`・`pow_succ'`・`pow_le_pow_left₀` で書く。
+- 人手の `ℝ` の冪の指数法則は mathlib の `pow_mul`・`pow_succ'` で、平方の単調性は `nonnegative_real_square_is_monotone` で書く。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimOperatorBound
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
@@ -290,8 +292,8 @@ theorem norm_sq_power_of_W_real_mulVec_standard_basis_le (a : ℕ) (k : Conf M) 
       ≤ rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ (2 * a) :=
   calc vecNorm ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ))) ^ 2
       ≤ (rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ a) ^ 2 :=
-        pow_le_pow_left₀ (vecNorm_nonneg _)
-          (norm_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k) 2
+        nonnegative_real_square_is_monotone (vecNorm_nonneg _) (pow_nonneg hcpos.le a)
+          (norm_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k)
                                                                             -- `0 ≤ ‖u‖ ≤ c^a` と `ℝ_{≥0}` の平方の単調性
     _ = rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ (2 * a) := by
         rw [← pow_mul, Nat.mul_comm]                                        -- `ℝ` の冪の指数法則
@@ -314,7 +316,7 @@ theorem diagonal_bound_even (n a : ℕ) (hn : n = 2 * a) (k : Conf M) :
     _ = ∑ l, u l * u l := by simp only [hul]                                -- `u_l = ((W_ℝ)^a)_lk`
     _ = ∑ l, |u l| ^ 2 :=
         Finset.sum_congr rfl fun l _ => by
-          rw [square_of_real_absolute_value, sq]                            -- `u_l ∈ ℝ` なので `u_lu_l = |u_l|^2`（`square_of_real_absolute_value`。人手は `def_real_absolute_value` を引く）
+          rw [square_of_real_absolute_value, square_of_real_number_is_product]                            -- `u_l ∈ ℝ` なので `u_lu_l = |u_l|^2`（`square_of_real_absolute_value`。人手は `def_real_absolute_value` を引く）
     _ = vecNorm u ^ 2 := (vecNorm_sq_eq_sum_abs_sq u).symm                  -- `def_matrix_norm` と `(√b)^2 = b`
     _ ≤ rayleighSup hd WR ^ (2 * a) :=
         norm_sq_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k  -- 【`(W_ℝ)^ae_k` の成分とノルム】の `‖u‖^2 ≤ c^{2a}`

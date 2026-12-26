@@ -16,6 +16,7 @@
 - `γ(θ~_μ) > 0` が狭義なので大小比較も狭義に（`TheoremMaxEigenvalueSimple.lean` の `checkBigLambda_lt_checkBigLambda_univ`）
 なる。狭義性は同じファイルの単純性の根拠である。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSector
@@ -236,7 +237,9 @@ theorem checkG_le_checkG_univ (P : IsingParam) (hM2 : 2 ≤ M)
       have hlt := (binOfMem T (CheckFermiSetup.checkIdxOfFin j)).isLt
       omega
     change 0 ≤ 1 - ((binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val : ℝ)
-    exact sub_nonneg.mpr (by exact_mod_cast hval)
+    have hvalR := inclusion_zz_to_rr_is_monotone_natCast _ _ hval
+    rw [inclusion_zz_to_rr_of_one] at hvalR
+    exact sub_nonneg.mpr hvalR
   have hr : ∀ j, 0 ≤ r j := fun j => mul_nonneg (hγ j) (hε j)
   let j₀ : Fin M := ⟨0, by omega⟩
   have hchain : 0 ≤ checkG P M hM2 Finset.univ - checkG P M hM2 T :=
@@ -271,7 +274,8 @@ theorem checkG_empty_le_checkG (P : IsingParam) (hM2 : 2 ≤ M)
   have hε : ∀ j, 0 ≤ ε j := by
     intro j
     change 0 ≤ ((binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val : ℝ)
-    exact_mod_cast Nat.zero_le _
+    have h := inclusion_zz_to_rr_is_monotone_natCast 0 (binOfMem T (CheckFermiSetup.checkIdxOfFin j)).val (Nat.zero_le _)
+    rwa [inclusion_zz_to_rr_zero] at h
   have hw : ∀ j, 0 ≤ w j := fun j => mul_nonneg (hγ j) (hε j)
   let j₀ : Fin M := ⟨0, by omega⟩
   have hchain : 0 ≤ checkG P M hM2 T - checkG P M hM2 ∅ :=

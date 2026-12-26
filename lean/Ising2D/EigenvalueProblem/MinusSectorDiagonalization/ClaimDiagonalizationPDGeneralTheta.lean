@@ -8,21 +8,24 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 open Matrix
 
 noncomputable def sqrtMInt (M : ℤ) : ℂ := ((Real.sqrt (M : ℝ) : ℝ) : ℂ)
 
-private theorem sqrtMInt_ne_zero {M : ℤ} (hM : 2 ≤ M) : sqrtMInt M ≠ 0 := by
+/-- 人手: `M_col ≥ 2 ≥ 1` より `ι(M_col) ≥ 1 > 0`。 -/
+private theorem intCast_pos_of_two_le {M : ℤ} (hM : 2 ≤ M) : (0 : ℝ) < (M : ℝ) := by
   have hMn : 1 ≤ M.toNat := by omega
   have hcast : ((M.toNat : ℕ) : ℝ) = (M : ℝ) := by
     exact_mod_cast Int.toNat_of_nonneg (by omega : 0 ≤ M)
-  have hpos : (0 : ℝ) < (M : ℝ) := by
-    rw [← hcast]
-    exact lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1)
-      (inclusion_zz_to_rr_of_positive_is_at_least_one M.toNat hMn)
-  simpa [sqrtMInt] using (sqrt_of_positive_real_is_positive _ hpos).ne'
+  rw [← hcast]
+  exact lt_of_lt_of_le real_zero_less_than_one
+    (inclusion_zz_to_rr_of_positive_is_at_least_one M.toNat hMn)
+
+private theorem sqrtMInt_ne_zero {M : ℤ} (hM : 2 ≤ M) : sqrtMInt M ≠ 0 := by
+  simpa [sqrtMInt] using (sqrt_of_positive_real_is_positive _ (intCast_pos_of_two_le hM)).ne'
 
 noncomputable def aGeneralC (K : IsingConst) (M : ℤ) (θ : ℝ) : ℂ :=
   1 / (2 * sqrtMInt M * gamma2 K (-θ))
@@ -158,7 +161,7 @@ private theorem aGeneralPmat_mul (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)
 
 private theorem sqrtMInt_mul_sqrtMInt (M : ℤ) (hM : 2 ≤ M) :
     sqrtMInt M * sqrtMInt M = (M : ℂ) := by
-  have hnonneg : (0 : ℝ) ≤ (M : ℝ) := by exact_mod_cast (le_trans (by norm_num : (0 : ℤ) ≤ 2) hM)
+  have hnonneg : (0 : ℝ) ≤ (M : ℝ) := (intCast_pos_of_two_le hM).le
   calc sqrtMInt M * sqrtMInt M
       = ((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ) := rfl
     _ = ((Real.sqrt (M : ℝ) * Real.sqrt (M : ℝ) : ℝ) : ℂ) :=

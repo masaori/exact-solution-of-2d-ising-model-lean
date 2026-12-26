@@ -1650,7 +1650,7 @@ x^\top W_{\mathbb{R}}x
 &=\sum_{k=1}^{d}|y_k|^2
 &&\bigl(\because\ \text{ノルムの定義 }\blkref{def_matrix_norm}\ (K = \mathbb{R},\ d \to d,\ w \to y)\ \text{と}\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ \bigl(\sqrt{a}\bigr)^2=a\bigr)\\
 &=\sum_{k=1}^{d}y_k\,y_k
-&&\bigl(\because\ y_k\in\mathbb{R}\ \text{なので}\ |y_k|^2=y_ky_k\bigr)\\
+&&\bigl(\because\ y_k\in\mathbb{R}\ \text{なので}\ |y_k|^2=y_ky_k\text{。}\blkref{square_of_real_number_is_product}\bigr)\\
 &=\sum_{k=1}^{d}y_k\sum_{l=1}^{d}(W_{\mathbb{R}})_{kl}\,x_l
 &&\bigl(\because\ y=W_{\mathbb{R}}x\ \text{の成分 }\blkref{def_real_matrix_vector_product}\ (m, n \to d,\ P \to W_{\mathbb{R}},\ x \to x)\bigr)\\
 &=\sum_{k=1}^{d}\sum_{l=1}^{d}y_k\,(W_{\mathbb{R}})_{kl}\,x_l
@@ -2096,7 +2096,7 @@ u_l
       displayMath(String.raw`\begin{aligned}
 \|u\|^2
 &\leq \bigl(c^a\bigr)^2
-&&\bigl(\because\ 0 \leq \|u\| \leq c^a\ \text{（上の式変形と}\ \blkref{def_matrix_norm}\ \text{の値が}\ \mathbb{R}_{\geq 0}\text{）と}\ \mathbb{R}_{\geq 0}\ \text{の平方の単調性}\bigr)\\
+&&\bigl(\because\ 0 \leq \|u\| \leq c^a\ \text{（上の式変形と}\ \blkref{def_matrix_norm}\ \text{の値が}\ \mathbb{R}_{\geq 0}\text{）と}\ \blkref{nonnegative_real_square_is_monotone}\bigr)\\
 &=c^{2a}
 &&\bigl(\because\ \mathbb{R}\ \text{の冪の指数法則}\bigr)
 \end{aligned}`),
@@ -2146,7 +2146,7 @@ e_k^\top (W_{\mathbb{R}})^{2a}e_k
 &=\sum_{l=1}^{d}u_l\,u_l
 &&\bigl(\because\ \text{【}(W_{\mathbb{R}})^ae_k\text{ の成分とノルム】の}\ u_l = ((W_{\mathbb{R}})^a)_{lk}\bigr)\\
 &=\sum_{l=1}^{d}|u_l|^2
-&&\bigl(\because\ u_l \in \mathbb{R}\ \text{なので}\ \blkref{square_of_real_absolute_value}\ (q \to u_l)\ \text{より}\ u_lu_l = |u_l|^2\bigr)\\
+&&\bigl(\because\ u_l \in \mathbb{R}\ \text{なので}\ \blkref{square_of_real_absolute_value}\ (q \to u_l)\ \text{と}\ \blkref{square_of_real_number_is_product}\ (r \to u_l)\ \text{より}\ u_lu_l = |u_l|^2\bigr)\\
 &=\|u\|^2
 &&\bigl(\because\ \blkref{def_matrix_norm}\ \text{と}\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ \bigl(\sqrt{b}\bigr)^2 = b\bigr)\\
 &\leq c^{2a}
@@ -3830,7 +3830,9 @@ m_n
         ref("def_power_of_real_number"),
         " で ",
         math(String.raw`s^0 = 1`),
-        "）である。",
+        "、係数の 1 は ",
+        ref("inclusion_zz_to_rr_of_one"),
+        " による）である。",
         math(String.raw`p`),
         " で (a)(b) が成り立つとすると、",
       ]),
@@ -3900,9 +3902,11 @@ s^{p+1} - r^{p+1}
         "（",
         math(String.raw`n = 1`),
         " なら ",
-        math(String.raw`c^0 = 1`),
+        math(String.raw`c^0 = 1 > 0`),
         "（",
         ref("def_power_of_real_number"),
+        "、",
+        ref("real_zero_less_than_one"),
         "）、",
         math(String.raw`n \geq 2`),
         " なら【正の実数の冪の比較】(a) を ",
@@ -3935,13 +3939,13 @@ s^{p+1} - r^{p+1}
 &=c^{n-1}c\,(n\,c^{n-1})^{-1}
 &&\bigl(\because\ \blkref{def_power_of_real_number}\ \text{で}\ c^{(n-1)+1} = c^{n-1}c\ \text{と}\ \mathbb{Z}\ \text{で}\ n = (n-1)+1\bigr)\\
 &=c^{n-1}c\,\bigl(n^{-1}(c^{n-1})^{-1}\bigr)
-&&\bigl(\because\ n \neq 0,\ c^{n-1} \neq 0\ \text{なので}\ (n\,c^{n-1})^{-1} = n^{-1}(c^{n-1})^{-1}\bigr)\\
+&&\bigl(\because\ n \neq 0,\ c^{n-1} \neq 0\ \text{なので}\ (n\,c^{n-1})^{-1} = n^{-1}(c^{n-1})^{-1}\text{。}\blkref{real_product_of_inverses_is_inverse_of_product}\bigr)\\
 &=c\,n^{-1}\bigl(c^{n-1}(c^{n-1})^{-1}\bigr)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律}\bigr)\\
 &=c\,n^{-1}
 &&\bigl(\because\ c^{n-1}(c^{n-1})^{-1} = 1\bigr)\\
 &\leq c
-&&\bigl(\because\ n \geq 1\ \text{なので}\ 0 < n^{-1} \leq 1\ \text{と}\ c > 0\bigr)
+&&\bigl(\because\ n \geq 1\ \text{なので}\ 0 < n^{-1} \leq 1\ \text{と}\ c > 0\text{。}\blkref{inclusion_zz_to_rr_of_positive_is_at_least_one}\bigr)
 \end{aligned}`),
       paragraph([
         "なので ",
@@ -4267,6 +4271,7 @@ Z(K_1,K_2)
         math(String.raw`a=c,\ n=N_{\mathrm{row}}`),
         " と ",
         math(String.raw`a=2,\ n=M_{\mathrm{col}}`),
+        "（", ref("real_zero_less_than_two"), "）",
         " で引くと ",
         math(String.raw`\mathbb{R}_{>0}`),
         " に住む。",
@@ -4293,6 +4298,7 @@ Z(K_1,K_2)
         math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}) \geq 1 > 0`),
         "、",
         math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(N_{\mathrm{row}}) \geq 1 > 0`),
+        "（", ref("real_zero_less_than_one"), "）",
         " であり、",
         ref("real_log_of_product"),
         " を ",

@@ -30,13 +30,17 @@ theorem spinBit_eq (s : SpinVal) : (spinBit s : ℝ) = (1 - (s : ℝ)) / 2 := by
   · rw [spinBit, if_pos h, h]; norm_num
   · rw [spinBit, if_neg (by rw [h]; norm_num), h]; norm_num
 
-/-- 人手 `row_configuration_numbering_bijective` の証明の `b_m(μ) = (1-μ(m))/2 ≥ 0`: `μ(m) ≤ 1` より `(1-μ(m))/2 ≥ 0`
+/-- 人手 `row_configuration_numbering_bijective` の証明の `b_m(μ) = (1-μ(m))/2 ≥ 0`: `μ(m) ∈ {-1,1}` より桁は `0` か `1`
 （桁は `spinBit_eq` で人手の `(1-μ(m))/2` に読み替える）。 -/
 theorem spinBit_nonneg (s : SpinVal) : 0 ≤ spinBit s := by
-  have h : (0 : ℝ) ≤ (spinBit s : ℝ) := by
-    rw [spinBit_eq]                                           -- `b_m(μ) = (1-μ(m))/2`
-    rcases s.2 with h | h <;> rw [h] <;> norm_num            -- `μ(m) ∈ {-1,1}`
-  exact_mod_cast h
+  rcases s.2 with h | h                                       -- `μ(m) ∈ {-1,1}`
+  · have h0 : (spinBit s : ℝ) = 0 := by
+      rw [spinBit_eq, h]; norm_num                            -- `μ(m) = 1` なら `(1-μ(m))/2 = 0`
+    exact (Int.cast_eq_zero.mp h0).ge
+  · have h1 : (spinBit s : ℝ) = 1 := by
+      rw [spinBit_eq, h]; norm_num                            -- `μ(m) = -1` なら `(1-μ(m))/2 = 1`
+    rw [Int.cast_eq_one.mp h1]
+    exact Int.one_nonneg
 
 /-- 人手 `row_configuration_numbering_bijective` の証明の `b_m(μ) = (1-μ(m))/2 ≤ 1`: `μ(m) = 1` なら桁は `0`、`μ(m) = -1` なら桁は `1`。 -/
 theorem spinBit_le_one (s : SpinVal) : spinBit s ≤ 1 := by

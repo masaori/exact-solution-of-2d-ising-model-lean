@@ -26,6 +26,7 @@
   その源は `gamma_2_theta_tilde_nonzero` である。
   008 章（整数運動量）では `γ(θ_μ) ≥ 0` しか言えない。
 -/
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
@@ -129,27 +130,9 @@ theorem sinh_gammaTilde {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
   -- Step 1 の正値: `t > 0 ⟹ cosh t > sinh t ∧ sinh t > 0`
   have hsinhpos : Real.sinh (gammaTilde P M μ) > 0 := (cosh_sinh_basic_properties_3 htpos).2
     -- `cosh_sinh_basic_properties` (3) を `x = t` に適用
-  -- `cosh_sinh_basic_properties` (4) の逆向き（`a := sinh t`、`b := r`、`a^2 = b^2`）
-  have hfactor : (Real.sinh (gammaTilde P M μ) - absGamma2 P.const (thetaTilde M μ))
-      * (Real.sinh (gammaTilde P M μ) + absGamma2 P.const (thetaTilde M μ)) = 0 :=
-    calc (Real.sinh (gammaTilde P M μ) - absGamma2 P.const (thetaTilde M μ))
-          * (Real.sinh (gammaTilde P M μ) + absGamma2 P.const (thetaTilde M μ))
-        = Real.sinh (gammaTilde P M μ) ^ 2 - absGamma2 P.const (thetaTilde M μ) ^ 2 := by
-          rw [sq, sq]; exact ((Commute.all _ _).mul_self_sub_mul_self_eq').symm
-          -- 2 乗の差の因数分解
-      _ = 0 := sub_eq_zero.mpr hsq
-          -- `a^2 = b^2`
-  have hsumpos : Real.sinh (gammaTilde P M μ) + absGamma2 P.const (thetaTilde M μ) > 0 :=
-    add_pos hsinhpos hrpos
-    -- 正の実数の和は正
-  have hsumne : Real.sinh (gammaTilde P M μ) + absGamma2 P.const (thetaTilde M μ) ≠ 0 :=
-    ne_of_gt hsumpos
-    -- 正の実数は `0` でない
-  have hdiff : Real.sinh (gammaTilde P M μ) - absGamma2 P.const (thetaTilde M μ) = 0 :=
-    (mul_eq_zero.mp hfactor).resolve_right hsumne
-    -- ℝ は整域
-  exact sub_eq_zero.mp hdiff
-    -- 両辺に `b` を加える
+  -- 二乗の一致から等号（`a := sinh t`、`b := r`）
+  exact (positive_real_square_injective hsinhpos hrpos).1 hsq
+    -- `positive_real_square_injective`
 
 /-- **人手証明 `lambda_eq_exp_gamma_theta_tilde` の Step 2**: `λ_{+,μ} = e^{+γ(θ~_μ)}`。
 人手の 5 行の鎖 `λ_+ = g + r = cosh t + r = cosh t + sinh t = exp(t) = exp(+t)` と 1 対 1 の `calc`

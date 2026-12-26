@@ -78,6 +78,7 @@ for M in range(2, 6):
             if j != k:
                 report(Z[j] * Z[k] == -Z[k] * Z[j] and Y[j] * Y[k] == -Y[k] * Y[j], f"M={M} j={j} k={k}: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j")
             report(Z[j] * Y[k] == -Y[k] * Z[j], f"M={M} j={j} k={k}: Z_jY_k = -Y_kZ_j")
+            report(Y[j] * Z[k] == -Z[k] * Y[j], f"M={M} j={j} k={k}: Y_jZ_k = -Z_kY_j")
         report(Z[j] * Z[j] == I and Y[j] * Y[j] == I, f"M={M} j={j}: Z_jZ_j = I、Y_jY_j = I")
     # 相異なる添字の項が消える 4 本の鎖
     for a in rng:

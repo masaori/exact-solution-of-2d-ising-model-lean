@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -89,7 +90,7 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
       inclusion_zz_to_rr_of_positive_is_at_least_one M
         (Nat.one_le_iff_ne_zero.mpr hM)
     have hM0 : (M : ℝ) ≠ 0 :=
-      ne_of_gt (lt_of_lt_of_le zero_lt_one hMone)
+      ne_of_gt (lt_of_lt_of_le real_zero_less_than_one hMone)
     have hargReal : ((2 : ℝ) * Real.pi * (((n : ℤ) * t : ℤ) : ℝ)) / (M : ℝ) =
         ((n : ℤ) : ℝ) * (((2 : ℝ) * Real.pi * (t : ℝ)) / (M : ℝ)) := by
       calc
@@ -125,14 +126,13 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
       inclusion_zz_to_rr_of_positive_is_at_least_one M
         (Nat.one_le_iff_ne_zero.mpr hM)
     have hM0 : (M : ℝ) ≠ 0 :=
-      ne_of_gt (lt_of_lt_of_le zero_lt_one hMone)
+      ne_of_gt (lt_of_lt_of_le real_zero_less_than_one hMone)
     have hreal : ((2 : ℝ) * Real.pi * (((M : ℤ) * l : ℤ) : ℝ)) / (M : ℝ) =
         (2 : ℝ) * Real.pi * (l : ℝ) := by
       calc
         ((2 : ℝ) * Real.pi * (((M : ℤ) * l : ℤ) : ℝ)) / (M : ℝ) =
             ((2 : ℝ) * Real.pi * ((M : ℝ) * (l : ℝ))) / (M : ℝ) := by
-              rw [inclusion_zz_to_rr_preserves_product]
-              norm_cast
+              rw [inclusion_zz_to_rr_preserves_product, inclusion_zz_to_rr_of_natCast]
         _ = ((2 : ℝ) * Real.pi * ((M : ℝ) * (l : ℝ))) * (M : ℝ)⁻¹ := by
               rw [real_div_eq_mul_inv _ _ hM0]
         _ = ((2 : ℝ) * Real.pi * (l : ℝ)) * ((M : ℝ) * (M : ℝ)⁻¹) := by ring
@@ -152,7 +152,7 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
       inclusion_zz_to_rr_of_positive_is_at_least_one M
         (Nat.one_le_iff_ne_zero.mpr hM)
     have hM0 : (M : ℝ) ≠ 0 :=
-      ne_of_gt (lt_of_lt_of_le zero_lt_one hMone)
+      ne_of_gt (lt_of_lt_of_le real_zero_less_than_one hMone)
     have hl' : k = l * (M : ℤ) := by calc
       k = (M : ℤ) * l := hl
       _ = l * (M : ℤ) := mul_comm _ _
@@ -170,8 +170,7 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
                 rw [inclusion_zz_to_rr_preserves_product]
           _ = ((2 : ℝ) * Real.pi *
               ((finIndexToZZ M j : ℝ) * ((l : ℝ) * (M : ℝ)))) / (M : ℝ) := by
-                rw [inclusion_zz_to_rr_preserves_product]
-                norm_cast
+                rw [inclusion_zz_to_rr_preserves_product, inclusion_zz_to_rr_of_natCast]
           _ = ((2 : ℝ) * Real.pi *
               ((finIndexToZZ M j : ℝ) * ((l : ℝ) * (M : ℝ)))) * (M : ℝ)⁻¹ := by
                 rw [real_div_eq_mul_inv _ _ hM0]
@@ -254,7 +253,7 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
           _ = 1 := hre'
       obtain ⟨m, hm⟩ := imported_real_cos_eq_one x hcos
       have hMpos : (0 : ℝ) < (M : ℝ) :=
-        lt_of_lt_of_le zero_lt_one
+        lt_of_lt_of_le real_zero_less_than_one
           (inclusion_zz_to_rr_of_positive_is_at_least_one M
             (Nat.one_le_iff_ne_zero.mpr hM))
       have hpi : (2 : ℝ) * Real.pi ≠ 0 :=

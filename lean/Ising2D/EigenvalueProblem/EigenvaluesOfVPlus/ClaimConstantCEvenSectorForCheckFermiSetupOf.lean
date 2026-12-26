@@ -106,7 +106,7 @@ theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam)
   have hca : c = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) :=
     constant_c_steps_four_five hcne
       (trace_VPlus_eq_tauPlus (P.K1 : ℂ) (Real.sinh (2 * P.K2)) (P.K2star : ℂ))
-      hT' (tauPlusPrime_eq_tauPlus (P.K1 : ℂ) (P.K2star : ℂ))
+      hT' (tauPlusPrime_eq_tauPlus hM (P.K1 : ℂ) (P.K2star : ℂ))
       (trace_VPlus_eq_c_mul (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1) hVeq ht)
       hT'c hr hapos hrpos htpos
   calc VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)

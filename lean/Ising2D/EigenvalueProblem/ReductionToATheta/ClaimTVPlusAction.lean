@@ -97,9 +97,9 @@ theorem TVPlus_apply_checkZ (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℝ) 
   have h1y : T1 (checkY M μ) = (rowMul (checkZ M μ, checkY M μ) (B1mat K1 θ)).2 :=
     (actsBy_TConj_V1plusHalf hM K1 μ).2
   have h2z : T2 (checkZ M μ) = (rowMul (checkZ M μ, checkY M μ) (B2mat (Kstar K2))).1 :=
-    (actsBy_TConj_V2_check hK2 μ).1
+    (actsBy_TConj_V2_check hM hK2 μ).1
   have h2y : T2 (checkY M μ) = (rowMul (checkZ M μ, checkY M μ) (B2mat (Kstar K2))).2 :=
-    (actsBy_TConj_V2_check hK2 μ).2
+    (actsBy_TConj_V2_check hM hK2 μ).2
   calc TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ)
       = TV hunit.unit (V2Units M hK2) (checkZ M μ) := by rw [hunit_eq]
     _ = T1 (T2 (T1 (checkZ M μ))) := by rw [hunit_eq]; rfl
@@ -150,9 +150,9 @@ theorem TVPlus_apply_checkY (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℝ) 
   have h1y : T1 (checkY M μ) = (rowMul (checkZ M μ, checkY M μ) (B1mat K1 θ)).2 :=
     (actsBy_TConj_V1plusHalf hM K1 μ).2
   have h2z : T2 (checkZ M μ) = (rowMul (checkZ M μ, checkY M μ) (B2mat (Kstar K2))).1 :=
-    (actsBy_TConj_V2_check hK2 μ).1
+    (actsBy_TConj_V2_check hM hK2 μ).1
   have h2y : T2 (checkY M μ) = (rowMul (checkZ M μ, checkY M μ) (B2mat (Kstar K2))).2 :=
-    (actsBy_TConj_V2_check hK2 μ).2
+    (actsBy_TConj_V2_check hM hK2 μ).2
   calc TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ)
       = T1 (T2 (T1 (checkY M μ))) := rfl
                     -- 1 行目: `def_T_V_plus`

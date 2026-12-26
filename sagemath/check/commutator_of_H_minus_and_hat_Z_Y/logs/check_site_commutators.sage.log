@@ -58,18 +58,22 @@ PASS: M=2 j=2 W=Y 両辺を 2 で割る: 「1I」=「I」
 PASS: M=2 j=1 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=2 j=1 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=2 j=1 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=2 j=1 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=2 j=1 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=2 j=1 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=2 j=1 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=2 j=1 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=2 j=1 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=2 j=1: Z_jZ_j = I、Y_jY_j = I
 PASS: M=2 j=2 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=2 j=2 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=2 j=2 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=2 j=2 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=2 j=2 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=2 j=2 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=2 j=2 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=2 j=2 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=2 j=2 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=2 j=2: Z_jZ_j = I、Y_jY_j = I
 PASS: M=2 a=1 j=2 [Z_aY_a, Z_j]: 「[Z_aY_a, Z_j]」=「(Z_aY_a)Z_j - Z_j(Z_aY_a)」
 PASS: M=2 a=1 j=2 [Z_aY_a, Z_j]: 「(Z_aY_a)Z_j - Z_j(Z_aY_a)」=「Z_a(Y_aZ_j) - Z_j(Z_aY_a)」
@@ -397,38 +401,47 @@ PASS: M=3 j=3 W=Y 両辺を 2 で割る: 「1I」=「I」
 PASS: M=3 j=1 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=1 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=1 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=1 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=1 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=1 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=1 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=3 j=1 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=1 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=1 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=1 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=1 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=3 j=1 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=1 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=1: Z_jZ_j = I、Y_jY_j = I
 PASS: M=3 j=2 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=2 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=2 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=3 j=2 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=2 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=2 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=2 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=2 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=2 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=2 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=2 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=2 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=3 j=2 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=2 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=2: Z_jZ_j = I、Y_jY_j = I
 PASS: M=3 j=3 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=3 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=3 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=3 j=3 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=3 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=3 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=3 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=3 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=3 j=3 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=3 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=3 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=3 j=3 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=3 j=3 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=3 j=3 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=3 j=3: Z_jZ_j = I、Y_jY_j = I
 PASS: M=3 a=1 j=2 [Z_aY_a, Z_j]: 「[Z_aY_a, Z_j]」=「(Z_aY_a)Z_j - Z_j(Z_aY_a)」
 PASS: M=3 a=1 j=2 [Z_aY_a, Z_j]: 「(Z_aY_a)Z_j - Z_j(Z_aY_a)」=「Z_a(Y_aZ_j) - Z_j(Z_aY_a)」
@@ -1162,66 +1175,82 @@ PASS: M=4 j=4 W=Y 両辺を 2 で割る: 「1I」=「I」
 PASS: M=4 j=1 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=1 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=1 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=1 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=1 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=1 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=1 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=1 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=1 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=1 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=1 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=1 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=1 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=1 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=1 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=1 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=1 k=4: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=1 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=1 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=1: Z_jZ_j = I、Y_jY_j = I
 PASS: M=4 j=2 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=2 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=2 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=2 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=2 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=2 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=2 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=2 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=2 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=2 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=2 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=2 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=2 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=2 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=2 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=2 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=2 k=4: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=2 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=2 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=2: Z_jZ_j = I、Y_jY_j = I
 PASS: M=4 j=3 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=3 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=3 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=3 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=3 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=3 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=3 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=3 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=3 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=3 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=3 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=3 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=3 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=3 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=3 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=3 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=3 k=4: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=3 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=3 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=3: Z_jZ_j = I、Y_jY_j = I
 PASS: M=4 j=4 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=4 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=4 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=4 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=4 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=4 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=4 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=4 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=4 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=4 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=4 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=4 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=4 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=4 j=4 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=4 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=4 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=4 j=4 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=4 j=4 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=4 j=4 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=4 j=4: Z_jZ_j = I、Y_jY_j = I
 PASS: M=4 a=1 j=2 [Z_aY_a, Z_j]: 「[Z_aY_a, Z_j]」=「(Z_aY_a)Z_j - Z_j(Z_aY_a)」
 PASS: M=4 a=1 j=2 [Z_aY_a, Z_j]: 「(Z_aY_a)Z_j - Z_j(Z_aY_a)」=「Z_a(Y_aZ_j) - Z_j(Z_aY_a)」
@@ -2661,102 +2690,127 @@ PASS: M=5 j=5 W=Y 両辺を 2 で割る: 「1I」=「I」
 PASS: M=5 j=1 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=1 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=1 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=1 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=1 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=1 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=1 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=1 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=1 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=1 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=1 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=1 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=1 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=1 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=1 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=1 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=1 k=4: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=1 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=1 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=1 k=5: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=1 k=5: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=1 k=5: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=1 k=5: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=1 k=5: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=1: Z_jZ_j = I、Y_jY_j = I
 PASS: M=5 j=2 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=2 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=2 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=2 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=2 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=2 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=2 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=2 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=2 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=2 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=2 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=2 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=2 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=2 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=2 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=2 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=2 k=4: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=2 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=2 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=2 k=5: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=2 k=5: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=2 k=5: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=2 k=5: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=2 k=5: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=2: Z_jZ_j = I、Y_jY_j = I
 PASS: M=5 j=3 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=3 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=3 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=3 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=3 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=3 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=3 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=3 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=3 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=3 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=3 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=3 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=3 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=3 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=3 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=3 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=3 k=4: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=3 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=3 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=3 k=5: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=3 k=5: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=3 k=5: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=3 k=5: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=3 k=5: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=3: Z_jZ_j = I、Y_jY_j = I
 PASS: M=5 j=4 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=4 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=4 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=4 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=4 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=4 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=4 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=4 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=4 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=4 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=4 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=4 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=4 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=4 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=4 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=4 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=4 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=4 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=4 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=4 k=5: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=4 k=5: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=4 k=5: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=4 k=5: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=4 k=5: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=4: Z_jZ_j = I、Y_jY_j = I
 PASS: M=5 j=5 k=1: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=5 k=1: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=5 k=1: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=5 k=1: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=5 k=1: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=5 k=2: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=5 k=2: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=5 k=2: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=5 k=2: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=5 k=2: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=5 k=3: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=5 k=3: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=5 k=3: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=5 k=3: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=5 k=3: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=5 k=4: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=5 k=4: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=5 k=4: Z_jZ_k = -Z_kZ_j、Y_jY_k = -Y_kY_j
 PASS: M=5 j=5 k=4: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=5 k=4: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=5 k=5: anticommutator_of_Z_and_Y の 3 式
 PASS: M=5 j=5 k=5: 1 ≤ j,k ≤ M では δ^(M)_(j,k) = δ_(j,k)
 PASS: M=5 j=5 k=5: Z_jY_k = -Y_kZ_j
+PASS: M=5 j=5 k=5: Y_jZ_k = -Z_kY_j
 PASS: M=5 j=5: Z_jZ_j = I、Y_jY_j = I
 PASS: M=5 a=1 j=2 [Z_aY_a, Z_j]: 「[Z_aY_a, Z_j]」=「(Z_aY_a)Z_j - Z_j(Z_aY_a)」
 PASS: M=5 a=1 j=2 [Z_aY_a, Z_j]: 「(Z_aY_a)Z_j - Z_j(Z_aY_a)」=「Z_a(Y_aZ_j) - Z_j(Z_aY_a)」

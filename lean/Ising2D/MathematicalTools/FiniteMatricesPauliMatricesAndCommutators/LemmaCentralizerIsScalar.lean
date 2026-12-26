@@ -26,6 +26,7 @@ Lean の添字 `Conf M` は本文の多重添字と同じで、`endBasisMat` は
 （係数は任意の半環）と `centralizer_is_scalar_commSemiring`（係数が可換な場合）。具体版がその特殊化として
 得られることは導出 `LemmaCentralizerIsScalarFromNecSuf.lean` だけが述べ、本ファイルは必要十分版を import しない。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
 import Mathlib.Data.Matrix.Basis
@@ -33,6 +34,7 @@ import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.TheoremTensorBasis
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndIsAlgebraIsomorphism
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 
 namespace Ising2D
 
@@ -70,7 +72,7 @@ theorem centralizer_is_scalar {M : ℕ} (W : TensorPow M)
           rw [tensorPow_sum_mul_conf]
           refine Finset.sum_congr rfl fun I _ => ?_
           rw [tensorPow_sum_mul_conf]
-          exact Finset.sum_congr rfl fun J _ => smul_mul_assoc _ _ _
+          exact Finset.sum_congr rfl fun J _ => smul_mul_matrix_tensorPow _ _ _
       _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (if J = K then endBasisMat I L else 0) := by
           simp_rw [end_iso_step3_basisMat_mul]
       _ = ∑ I : Conf M, W I K • endBasisMat I L := by
@@ -87,14 +89,16 @@ theorem centralizer_is_scalar {M : ℕ} (W : TensorPow M)
           rw [tensorPow_mul_sum_conf]
           refine Finset.sum_congr rfl fun I _ => ?_
           rw [tensorPow_mul_sum_conf]
-          exact Finset.sum_congr rfl fun J _ => mul_smul_comm _ _ _
+          exact Finset.sum_congr rfl fun J _ => mul_smul_matrix_tensorPow _ _ _
       _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (if L = I then endBasisMat K J else 0) := by
           simp_rw [end_iso_step3_basisMat_mul]
       _ = ∑ J : Conf M, W L J • endBasisMat K J := by
           rw [finite_sum_of_matrices_with_single_nonzero_term _ L]
           · exact Finset.sum_congr rfl fun J _ => by rw [if_pos rfl]
           · intro I hI
-            exact Finset.sum_eq_zero fun J _ => by rw [if_neg (Ne.symm hI), hzero]
+            have hzeroTerm : ∀ J : Conf M, W I J • (if L = I then endBasisMat K J else 0) = 0 := fun J => by
+              rw [if_neg (Ne.symm hI), hzero]
+            exact finite_sum_of_zero_matrices_tensorPow _ hzeroTerm          -- `finite_sum_of_zero_matrices`
   -- 係数の比較（E_{PQ} の係数は (P, Q) 成分）
   have hcoefL : ∀ (a : Conf M → ℂ) (L P Q : Conf M),
       (∑ I : Conf M, a I • endBasisMat I L) P Q = if L = Q then a P else 0 := by

@@ -339,7 +339,7 @@ theorem Sfun_pos_of_mem_rect {κ₁ κ : ℝ} (θ : ℝ) (h₁ : 0 < κ₁) (hκ
     rcases lt_or_eq_of_le hle with hlt | heq
     · exact (sinh_strictly_increasing hlt).le           -- `sinh_strictly_increasing`
     · rw [heq]                                          -- 等号のときは等しい
-  calc 0 < Real.sinh (κ₁ / 2) ^ 2 := by positivity     -- `sinh(κ₁/2) > 0`
+  calc 0 < Real.sinh (κ₁ / 2) ^ 2 := pow_pos hs₁ 2     -- `sinh(κ₁/2) > 0`
     _ ≤ Real.sinh (κ / 2) ^ 2 := by nlinarith           -- `sinh(κ/2) ≥ sinh(κ₁/2) > 0`
     _ ≤ Sfun θ κ := by                                  -- `S` の定義と実数の 2 乗は非負
         simp only [Sfun]; nlinarith [sq_nonneg (Real.sin (θ / 2))]

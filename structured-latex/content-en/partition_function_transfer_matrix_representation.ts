@@ -2290,6 +2290,7 @@ v
         math(String.raw`0<y`),
         " and ",
         math(String.raw`0<1`),
+        " (", ref("real_zero_less_than_one"), ")",
         " we have ",
         math(String.raw`y,1\in\mathbb{R}_{>0}`),
         ", and by ",
@@ -2761,6 +2762,8 @@ m\ \text{odd} & (b^{(m)})_{ij} = (\sigma^x)_{ij} = 0_{\mathbb{C}} = (0)_{\mathbb
         math(String.raw`2s_2 > 0`),
         " (by ",
         ref("real_product_of_positives_is_positive"),
+        ", ",
+        ref("real_zero_less_than_two"),
         "), and hence likewise ",
         math(String.raw`q > 0`),
         ". Finally, for ",
@@ -3147,7 +3150,7 @@ q\sinh K_2^* = \exp(-K_2)`,
         String.raw`\begin{aligned}
 \bigl(\exp(-K_2^*)\bigr)^2
 &= \exp(-K_2^*)\exp(-K_2^*)
-&&(\because \text{square of a real number}) \\
+&&(\because \blkref{square_of_real_number_is_product}\ (r \to \exp(-K_2^*))) \\
 &= \exp(-2K_2^*)
 &&(\because \blkref{scalar_exp_product}) \\
 &= t
@@ -3282,8 +3285,8 @@ q\sinh K_2^* = \exp(-K_2)`,
         "; also ",
         math(String.raw`\cosh K_2 > 0`),
         ", so by ",
-        ref("cosh_sinh_basic_properties"),
-        " (4), ",
+        ref("positive_real_square_injective"),
+        ", ",
         math(String.raw`q/(2r) = \cosh K_2`),
         ".",
       ]),
@@ -3554,7 +3557,7 @@ A
       displayMath(
         String.raw`\exp\!\left(K_2^*\sigma_m^x\right)
 = I\boxtimes\cdots\boxtimes\exp\!\left(K_2^*\sigma^x\right)\boxtimes\cdots\boxtimes I
-\quad (\because \text{applying the preceding equality of powers to the partial sums of the exponential series and taking the limit entrywise})`,
+\quad (\because \text{applying the preceding equality of powers to the partial sums of the exponential series and taking the limit entrywise; the limit is unique by }\blkref{matrix_norm_triangle_inequality}\ (4)\ \text{})`,
       ),
       paragraph([
         "Intermediate goal: combine into a product. For distinct ",

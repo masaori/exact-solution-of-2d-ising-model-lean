@@ -101,20 +101,18 @@ theorem epsilon_anticomm_checkY_succ (r : ℕ) (μ : ℤ) :
 
 /-- **人手証明 (2)**: `ε Ž_μ = -Ž_μ ε`。
 
-人手の主張は `M_col ≥ 2` で、それは `M = r + 1` の場合 `epsilon_anticomm_checkZ_succ` である。
-`M = 0` は人手の主張の外で、`Ž_μ` が空の和 `0` なので両辺とも `0` になる（下流の `CheckFermi M` が
-`M` を限らないので場合を埋めている）。 -/
-theorem epsilon_anticomm_checkZ (M : ℕ) (μ : ℤ) :
+人手の主張は `M_col ≥ 2` で、`M ≠ 0` から `M = r + 1` と読んで `epsilon_anticomm_checkZ_succ` を当てる。 -/
+theorem epsilon_anticomm_checkZ (M : ℕ) (hM : M ≠ 0) (μ : ℤ) :
     epsilon M * checkZ M μ = -(checkZ M μ * epsilon M) := by
   cases M with
-  | zero => simp [checkZ]
+  | zero => exact absurd rfl hM
   | succ r => exact epsilon_anticomm_checkZ_succ r μ
 
-/-- **人手証明 (2)**: `ε Y̌_μ = -Y̌_μ ε`（場合の分け方は `epsilon_anticomm_checkZ` と同じ）。 -/
-theorem epsilon_anticomm_checkY (M : ℕ) (μ : ℤ) :
+/-- **人手証明 (2)**: `ε Y̌_μ = -Y̌_μ ε`（`M = r + 1` の読み方は `epsilon_anticomm_checkZ` と同じ）。 -/
+theorem epsilon_anticomm_checkY (M : ℕ) (hM : M ≠ 0) (μ : ℤ) :
     epsilon M * checkY M μ = -(checkY M μ * epsilon M) := by
   cases M with
-  | zero => simp [checkY]
+  | zero => exact absurd rfl hM
   | succ r => exact epsilon_anticomm_checkY_succ r μ
 
 /-- **人手証明 (3) の鎖**。`(Ψ, p, q)` を `def_check_fermi` の二つの組
@@ -149,26 +147,26 @@ theorem epsilon_anticomm_two_term (p q : ℂ) (X Y : TensorPow M)
 calc の 1 段目と 3 段目は人手の鎖の 1 行目と 9 行目（`ψ̌_μ^†` の定義 `def_check_fermi`。
 Lean では `checkPsiDag`、係数は `p = checkP`、`q = checkQ`）、2 段目は人手の 2〜8 行目
 （`epsilon_anticomm_two_term`、仮定は (2) の `epsilon_anticomm_checkZ`・`epsilon_anticomm_checkY`）である。 -/
-theorem epsilon_anticomm_checkPsiDag (K : IsingConst) (M : ℕ) (μ : ℤ) :
+theorem epsilon_anticomm_checkPsiDag (K : IsingConst) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) :
     epsilon M * checkPsiDag K M μ = -(checkPsiDag K M μ * epsilon M) := by
   calc epsilon M * checkPsiDag K M μ
       = epsilon M * (checkP K M μ • checkZ M μ + checkQ M • checkY M μ) := rfl
                                                         -- `def_check_fermi`
     _ = -((checkP K M μ • checkZ M μ + checkQ M • checkY M μ) * epsilon M) :=
-        epsilon_anticomm_two_term _ _ _ _ (epsilon_anticomm_checkZ M μ) (epsilon_anticomm_checkY M μ)
+        epsilon_anticomm_two_term _ _ _ _ (epsilon_anticomm_checkZ M hM μ) (epsilon_anticomm_checkY M hM μ)
                                                         -- 人手の鎖の 2〜8 行目
     _ = -(checkPsiDag K M μ * epsilon M) := rfl
                                                         -- `def_check_fermi`
 
 /-- **人手証明 (3)**: `ε ψ̌_μ = −ψ̌_μ ε`（係数は `p = checkPPlus`（人手 `def_check_fermi` の `+r/(2√M b)`）、`q = checkQ`。段の対応は
 `epsilon_anticomm_checkPsiDag` と同じ）。 -/
-theorem epsilon_anticomm_checkPsi (K : IsingConst) (M : ℕ) (μ : ℤ) :
+theorem epsilon_anticomm_checkPsi (K : IsingConst) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) :
     epsilon M * checkPsi K M μ = -(checkPsi K M μ * epsilon M) := by
   calc epsilon M * checkPsi K M μ
       = epsilon M * (checkPPlus K M μ • checkZ M μ + checkQ M • checkY M μ) := rfl
                                                         -- `def_check_fermi`
     _ = -((checkPPlus K M μ • checkZ M μ + checkQ M • checkY M μ) * epsilon M) :=
-        epsilon_anticomm_two_term _ _ _ _ (epsilon_anticomm_checkZ M μ) (epsilon_anticomm_checkY M μ)
+        epsilon_anticomm_two_term _ _ _ _ (epsilon_anticomm_checkZ M hM μ) (epsilon_anticomm_checkY M hM μ)
                                                         -- 人手の鎖の 2〜8 行目
     _ = -(checkPsi K M μ * epsilon M) := rfl
                                                         -- `def_check_fermi`
@@ -181,10 +179,10 @@ def IsCheckMode (x : TensorPow M) : Prop :=
 
 /-- **人手証明 (3)** を `IsCheckMode` の元へ: `x` が `ψ̌_ν^†` なら `epsilon_anticomm_checkPsiDag`、`ψ̌_ν` なら
 `epsilon_anticomm_checkPsi` をそのまま当てる。 -/
-theorem epsilon_anticomm_of_isCheckMode {x : TensorPow M} (h : IsCheckMode x) :
+theorem epsilon_anticomm_of_isCheckMode (hM : M ≠ 0) {x : TensorPow M} (h : IsCheckMode x) :
     epsilon M * x = -(x * epsilon M) := by
   obtain ⟨K, ν, rfl | rfl⟩ := h
-  · exact epsilon_anticomm_checkPsiDag K M ν             -- (3) の `ε ψ̌_ν^† = −ψ̌_ν^† ε`
-  · exact epsilon_anticomm_checkPsi K M ν                -- (3) の `ε ψ̌_ν = −ψ̌_ν ε`
+  · exact epsilon_anticomm_checkPsiDag K M hM ν          -- (3) の `ε ψ̌_ν^† = −ψ̌_ν^† ε`
+  · exact epsilon_anticomm_checkPsi K M hM ν             -- (3) の `ε ψ̌_ν = −ψ̌_ν ε`
 
 end Ising2D

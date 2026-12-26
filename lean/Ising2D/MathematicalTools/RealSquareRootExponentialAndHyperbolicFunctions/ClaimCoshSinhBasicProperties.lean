@@ -33,11 +33,13 @@
 必要十分版は `Ising2D/NecSuf/HyperbolicBasicPropertiesFromMonotoneMap.lean`、具体版をその特殊化として得る導出は
 `ClaimCoshSinhBasicPropertiesFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwiceQuotientByTwoIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -99,7 +101,7 @@ theorem two_cosh_pos (x : ℝ) : 2 * Real.cosh x > 0 :=
 
 /-- **人手 `cosh_sinh_basic_properties` (1) の含意**: `2cosh x > 0 ⟹ cosh x > 0`。 -/
 theorem cosh_pos_of_two_cosh_pos (x : ℝ) : Real.cosh x > 0 :=
-  (mul_pos_iff_of_pos_left two_pos).mp (two_cosh_pos x) -- 両辺を `2 > 0` で割る
+  (mul_pos_iff_of_pos_left real_zero_less_than_two).mp (two_cosh_pos x) -- 両辺を `2 > 0` で割る
 
 /-- **人手 `cosh_sinh_basic_properties` (1)**: `cosh x − sinh x = exp(−x) > 0` かつ `cosh x + sinh x = exp(x) > 0`。
 特に `cosh x > 0` かつ `cosh x > sinh x`。 -/
@@ -116,7 +118,7 @@ mathlib の `Real.cosh_sq_sub_sinh_sq`・`Real.cosh_sq` は使わない。 -/
 theorem cosh_sinh_basic_properties_2 (x : ℝ) : Real.cosh x ^ 2 - Real.sinh x ^ 2 = 1 :=
   calc Real.cosh x ^ 2 - Real.sinh x ^ 2
       = (Real.cosh x - Real.sinh x) * (Real.cosh x + Real.sinh x) := by
-        rw [sq, sq]; exact (Commute.all _ _).mul_self_sub_mul_self_eq'
+        rw [square_of_real_number_is_product, square_of_real_number_is_product]; exact (Commute.all _ _).mul_self_sub_mul_self_eq'
                                                         -- 2 乗の差の因数分解（ℝ の乗法の可換律を使う）
     _ = Real.exp (-x) * Real.exp x := by
         rw [cosh_sub_sinh_eq_exp_neg, cosh_add_sinh_eq_exp]
@@ -166,7 +168,7 @@ theorem real_sinh_pos_of_pos {x : ℝ} (hx : x > 0) : Real.sinh x > 0 :=
   calc Real.sinh x
       = (Real.exp x - Real.exp (-x)) / 2 := (real_cosh_sinh_eq x).2
                                                         -- `sinh` の定義（`def_cosh_sinh`）
-    _ > 0 := div_pos (real_exp_sub_exp_neg_pos hx) two_pos   -- 正の実数を `2 > 0` で割った値は正
+    _ > 0 := div_pos (real_exp_sub_exp_neg_pos hx) real_zero_less_than_two   -- 正の実数を `2 > 0` で割った値は正
 
 /-- **人手 `cosh_sinh_basic_properties` (3)**: `x > 0` ならば `cosh x > sinh x > 0`。 -/
 theorem cosh_sinh_basic_properties_3 {x : ℝ} (hx : x > 0) :

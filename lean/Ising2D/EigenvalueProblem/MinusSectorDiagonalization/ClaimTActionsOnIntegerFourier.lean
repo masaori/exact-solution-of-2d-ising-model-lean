@@ -37,8 +37,8 @@ theorem TConj_V1minusHalf_integerHatZ (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
         = matExp X * integerHatZ M μ * matExp (-X) := by rw [hu]; rfl
     _ = linMapExpSum (fun Z => X * Z - Z * X) (integerHatZ M μ) :=
       (matrix_exp_conjugation X (integerHatZ M μ)).2.1
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow X n (integerHatZ M μ) :=
-      exp_X_Y_exp_neg_X_exp_ad_eq_tsum X (integerHatZ M μ)
+    _ = adSeriesSum X (integerHatZ M μ) :=
+      exp_X_Y_exp_neg_X_exp_ad_eq_adSeriesSum X (integerHatZ M μ)
     _ = Complex.cosh (K1 : ℂ) • integerHatZ M μ +
           (Complex.I * Complex.exp (-Complex.I * (thetaInteger M μ : ℂ)) *
             Complex.sinh (K1 : ℂ)) • integerHatY M μ := by
@@ -68,8 +68,8 @@ theorem TConj_V1minusHalf_integerHatY (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
         = matExp X * integerHatY M μ * matExp (-X) := by rw [hu]; rfl
     _ = linMapExpSum (fun Z => X * Z - Z * X) (integerHatY M μ) :=
       (matrix_exp_conjugation X (integerHatY M μ)).2.1
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow X n (integerHatY M μ) :=
-      exp_X_Y_exp_neg_X_exp_ad_eq_tsum X (integerHatY M μ)
+    _ = adSeriesSum X (integerHatY M μ) :=
+      exp_X_Y_exp_neg_X_exp_ad_eq_adSeriesSum X (integerHatY M μ)
     _ = (-Complex.I * Complex.exp (Complex.I * (thetaInteger M μ : ℂ)) *
           Complex.sinh (K1 : ℂ)) • integerHatZ M μ +
           Complex.cosh (K1 : ℂ) • integerHatY M μ := by
@@ -131,8 +131,8 @@ theorem TConj_V2_integerHatZ (M : ℕ) (hM : 2 ≤ M)
           TConj_V2_as_matExp_integer M hK2 _
     _ = linMapExpSum (fun Z => Y * Z - Z * Y) (integerHatZ M μ) :=
       (matrix_exp_conjugation Y (integerHatZ M μ)).2.1
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (integerHatZ M μ) :=
-      exp_X_Y_exp_neg_X_exp_ad_eq_tsum Y (integerHatZ M μ)
+    _ = adSeriesSum Y (integerHatZ M μ) :=
+      exp_X_Y_exp_neg_X_exp_ad_eq_adSeriesSum Y (integerHatZ M μ)
     _ = ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • integerHatZ M μ +
           (-Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • integerHatY M μ :=
       (extract_taylor_H2_hatZMinus_integer hM (Kstar K2) μ).2
@@ -150,8 +150,8 @@ theorem TConj_V2_integerHatY (M : ℕ) (hM : 2 ≤ M)
           TConj_V2_as_matExp_integer M hK2 _
     _ = linMapExpSum (fun Z => Y * Z - Z * Y) (integerHatY M μ) :=
       (matrix_exp_conjugation Y (integerHatY M μ)).2.1
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (integerHatY M μ) :=
-      exp_X_Y_exp_neg_X_exp_ad_eq_tsum Y (integerHatY M μ)
+    _ = adSeriesSum Y (integerHatY M μ) :=
+      exp_X_Y_exp_neg_X_exp_ad_eq_adSeriesSum Y (integerHatY M μ)
     _ = (Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • integerHatZ M μ +
           ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • integerHatY M μ :=
       (extract_taylor_H2_hatY_integer hM (Kstar K2) μ).2

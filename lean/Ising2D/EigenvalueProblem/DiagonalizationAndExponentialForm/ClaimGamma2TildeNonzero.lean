@@ -35,6 +35,7 @@
 * **人手証明は `μ ∈ 𝓜̌ = {1,…,M}` に限って述べているが、Lean の証明は `μ ∈ ℤ` 全体で通る**
   （`μ` の範囲はどこにも効かない）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfPositiveIsNegative
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -344,7 +345,7 @@ theorem gamma2_thetaTilde_ne_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
                                                   -- Step 0 の `s_1 > 0`、`c_2 > 0` と正数の積
                                                   -- `real_product_of_positives_is_positive`
         _ = -P.const.c1 := hchain                 -- 直前の鎖
-        _ < 0 := neg_neg_of_pos P.c1_pos          -- Step 0 の `c_1 > 0`
+        _ < 0 := real_negation_of_positive_is_negative _ P.c1_pos          -- Step 0 の `c_1 > 0`
     exact lt_irrefl 0 hlt
 
 /-- `γ_2(-θ~_μ) ≠ 0`（人手 `relation_of_gamma_2_theta_tilde` の負角の非零性）。

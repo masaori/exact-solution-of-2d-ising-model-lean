@@ -10,6 +10,7 @@
 - 一般の `t ∈ [0,π/2]` の評価は、本文が証明なしで持ち込む `imported_real_sin_near_zero` を `t = θ/2` に当てて引く。
 - `π` の数値評価は `imported_real_pi_bounds` を使う。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -39,9 +40,9 @@ theorem pi_squared_numerical_bounds : (9.8696 : ℝ) ≤ Real.pi ^ 2 ∧ Real.pi
                                                                   -- `3.141592 ≤ π` の両辺に `3.141592 > 0` を掛ける
       _ ≤ Real.pi * Real.pi := mul_le_mul_of_nonneg_right hl hpos.le
                                                                   -- `3.141592 ≤ π` の両辺に `π > 0` を掛ける
-      _ = Real.pi ^ 2 := (sq _).symm
+      _ = Real.pi ^ 2 := (square_of_real_number_is_product _).symm
   · calc Real.pi ^ 2
-        = Real.pi * Real.pi := sq _
+        = Real.pi * Real.pi := square_of_real_number_is_product _
       _ ≤ 3.141593 * Real.pi := mul_le_mul_of_nonneg_right hu hpos.le
                                                                   -- `π ≤ 3.141593` の両辺に `π > 0` を掛ける
       _ ≤ 3.141593 * 3.141593 := mul_le_mul_of_nonneg_left hu (by norm_num)
@@ -89,7 +90,7 @@ theorem elementary_sine_bounds_linear {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ R
                                         -- `def_real_quotient`（`y → π, z → 2`）を右辺から左辺へ
   have hsq : (θ / 2) ^ 2 ≤ Real.pi ^ 2 / 4 :=
     calc (θ / 2) ^ 2
-        = θ / 2 * (θ / 2) := sq _
+        = θ / 2 * (θ / 2) := square_of_real_number_is_product _
       _ ≤ θ / 2 * (Real.pi / 2) := mul_le_mul_of_nonneg_left hhπ hh
                                         -- `θ/2 ≤ π/2` の両辺に `θ/2 ≥ 0` を掛ける
       _ ≤ Real.pi / 2 * (Real.pi / 2) := mul_le_mul_of_nonneg_right hhπ hπhalf.le

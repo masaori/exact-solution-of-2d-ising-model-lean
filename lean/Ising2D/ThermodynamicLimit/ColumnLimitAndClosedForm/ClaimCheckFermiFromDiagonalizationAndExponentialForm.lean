@@ -34,6 +34,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfHermitianIsHermitian
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimIdentityMatrixIsPositiveDefinite
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -46,7 +47,7 @@ theorem checkU_ne_zero_from_def_check_P_mu {M : ℕ} (hM : M ≠ 0) :
     (2 : ℂ) * sqrtM M ≠ 0 := by
   have hM1 : 1 ≤ M := Nat.one_le_iff_ne_zero.2 hM
   have hMpos : (0 : ℝ) < M :=
-    lt_of_lt_of_le one_pos (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
+    lt_of_lt_of_le real_zero_less_than_one (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
   have hpos : 0 < Real.sqrt M := sqrt_of_positive_real_is_positive M hMpos
   have hsqrt : sqrtM M ≠ 0 := by
     intro h

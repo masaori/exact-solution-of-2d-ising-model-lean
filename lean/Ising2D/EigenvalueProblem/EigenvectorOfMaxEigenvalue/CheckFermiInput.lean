@@ -1005,11 +1005,11 @@ theorem trace_Qproj : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), ten
 
 theorem epsilon_anticomm_cre (i : Fin M) :
     epsilon M * F.cre i = -(F.cre i * epsilon M) :=
-  epsilon_anticomm_of_isCheckMode (F.hcre i)
+  epsilon_anticomm_of_isCheckMode (Nat.pos_iff_ne_zero.mp i.pos) (F.hcre i)
 
 theorem epsilon_anticomm_ann (i : Fin M) :
     epsilon M * F.ann i = -(F.ann i * epsilon M) :=
-  epsilon_anticomm_of_isCheckMode (F.hann i)
+  epsilon_anticomm_of_isCheckMode (Nat.pos_iff_ne_zero.mp i.pos) (F.hann i)
 
 /-- **原文 (4) 前半**: `ε ň_μ = ň_μ ε`。人手の 3 行の鎖と同じ calc である。
 人手の前置き「`def_check_index_set` (2) より `M_col+1−μ ∈ 𝓜̌` なので、(3) は `εψ̌_μ^† = −(ψ̌_μ^†ε)` と

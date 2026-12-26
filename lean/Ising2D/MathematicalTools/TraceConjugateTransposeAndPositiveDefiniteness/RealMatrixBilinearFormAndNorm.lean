@@ -30,6 +30,7 @@
 `W = V_1^{1/2} V_2 V_1^{1/2}` という具体形は
 `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionSymmetrizedTransferMatrix.lean` で扱う。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
@@ -86,7 +87,7 @@ def vecNormSq (x : n → ℝ) : ℝ := x ⬝ᵥ x
 noncomputable def vecNorm (x : n → ℝ) : ℝ := Real.sqrt (vecNormSq x)
 
 theorem vecNormSq_eq_sum (x : n → ℝ) : vecNormSq x = ∑ i, x i ^ 2 := by
-  simp [vecNormSq, dotProduct, sq]
+  simp only [vecNormSq, dotProduct, square_of_real_number_is_product]
 
 /-- Lean の `vecNorm x = √(x ⬝ᵥ x)` を、人手の `def_matrix_norm`（`K = ℝ`）の `‖w‖ = √(Σ_i|w_i|^2)` の形に書く（Lean だけの読み替え）。
 人手の鎖では `def_matrix_norm` を引く 1 行に当たる。各段は Lean の定義を 1 つ開くか、1 つの主張を全ての項へ同時に当てる。 -/

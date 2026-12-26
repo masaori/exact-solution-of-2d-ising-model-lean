@@ -20,6 +20,7 @@
 実数の順序は `K₂>0` から分母の非零性を得るためだけに使う。実対数と指数関数は
 `exp(log(tanh K₂))=tanh K₂` を与える箇所にだけ現れる。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimTwoByTwoTransferIdentity
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfNonzeroIsNonzero
@@ -141,7 +142,8 @@ theorem second_dual_coupling_relation {K2 : ℝ} (hK2 : 0 < K2) :
     _ = Real.sinh K2 * Real.cosh K2 *
         ((Real.cosh K2 ^ 2 - Real.sinh K2 ^ 2) /
           (Real.sinh K2 * Real.cosh K2)) := by
-            rw [div_sub_div _ _ hs hc, sq, sq]       -- 分数の通分
+            rw [div_sub_div _ _ hs hc, square_of_real_number_is_product,
+              square_of_real_number_is_product]       -- 分数の通分
     _ = (Real.sinh K2 * Real.cosh K2 *
         (Real.cosh K2 ^ 2 - Real.sinh K2 ^ 2)) /
           (Real.sinh K2 * Real.cosh K2) := by

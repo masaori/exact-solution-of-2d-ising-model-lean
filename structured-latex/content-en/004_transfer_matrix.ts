@@ -696,7 +696,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
       paragraph([
         "Since ",
         math(String.raw`(f_I)`),
-        " is a basis (reading off the ", math(String.raw`I`), "-th entry by ", ref("finite_sum_of_matrices_entrywise"), ", ", ref("finite_sum_with_single_nonzero_term"), " and ", ref("complex_numbers_form_a_field"), "), ",
+        " is a basis (reading off the ", math(String.raw`I`), "-th entry by ", ref("finite_sum_of_matrices_entrywise"), ", ", ref("finite_sum_with_single_nonzero_term"), ", ", ref("finite_sum_of_complex_zeros"), " and ", ref("complex_numbers_form_a_field"), "), ",
         math(String.raw`c_{I,K}=0`),
         " for all ",
         math(String.raw`I`),
@@ -1010,7 +1010,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{I,J\in\mathcal{I}}A_{\nu(I),\nu(J)}\,\delta_{I,K}\,\delta_{J,L}
 &&(\because\ \text{above:}\ (E_{I,J})_{\nu(K),\nu(L)}=\delta_{I,K}\delta_{J,L})\\
 &= A_{\nu(K),\nu(L)}
-&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{is nonzero only when}\ (I,J)=(K,L)\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0\text{. }\blkref{finite_sum_with_single_nonzero_term}\text{, }\blkref{complex_times_zero_is_zero}\text{, }\blkref{complex_numbers_form_a_field})
+&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{is nonzero only when}\ (I,J)=(K,L)\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0\text{. }\blkref{finite_sum_with_single_nonzero_term}\text{, }\blkref{finite_sum_of_complex_zeros}\text{, }\blkref{complex_times_zero_is_zero}\text{, }\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       paragraph([
