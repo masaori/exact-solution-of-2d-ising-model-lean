@@ -5099,7 +5099,7 @@ G(X - W)
 &= \prod_{k=1}^{M}\delta_{i_kj_k}
    &&(\because \boxtimes \text{: definition, and the entries of the identity matrix}) \\
 &= \begin{cases}1 & (I=J)\\ 0 & (I\neq J)\end{cases}
-   &&(\because \text{if } I=J \text{, every factor is } 1 \text{, so }\blkref{finite_product_of_complex_ones}\text{; if } I\neq J \text{, then } i_k\neq j_k \text{ for some } k \text{, whose factor is } 0 \text{, so }\blkref{finite_product_with_zero_factor_is_zero}) \\
+   &&(\because I=J \text{: every factor is } 1 \text{, so }\blkref{finite_product_of_complex_ones}\text{; }I\neq J \text{: } i_k\neq j_k \text{ for some } k \text{, whose factor is } 0 \text{, so }\blkref{finite_product_with_zero_factor_is_zero}) \\
 &= \left(I_{\mathrm{Mat}(2^M,\mathbb{C})}\right)_{\nu(I),\nu(J)}
    &&(\because \nu \text{ is injective, so } I=J \iff \nu(I)=\nu(J) \text{; and the entries of the identity matrix})
 \end{aligned}`,
