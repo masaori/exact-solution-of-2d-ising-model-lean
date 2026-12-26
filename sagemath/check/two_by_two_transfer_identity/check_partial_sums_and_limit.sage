@@ -1,10 +1,10 @@
 # 対象ラベル: two_by_two_transfer_identity
 # 証明の行:
-#   (a) 準備の x_C - y_C = (x - y)_C の鎖 6 行（QQ の点で、本文の定義どおり C = R² の成分の演算で）。
+#   (a) 準備の x_C - y_C = (x - y)_C の鎖 7 行（QQ の点で、本文の定義どおり C = R² の成分の演算で）。
 #       初めの 3 行は def_complex_difference・multiply_by_minus_one・inclusion_rr_to_cc の定義を展開しただけなので、
-#       同じ式になり独立には確かめない。実効があるのは積の像・和の像・実数の四則の 3 行である。
-#   (b) 中間目標「部分和の成分」: (S_N)_ij の鎖 各 4 行（対角と非対角）を N = 0..24 で厳密に。
-#   (c) 中間目標「部分和の成分の極限」: |(S_N)_ij - (cosh τ)_C| の鎖 6 行と |(S_N)_ij - (sinh τ)_C| の鎖 6 行のうち、
+#       同じ式になり独立には確かめない。実効があるのは積の像・和の像・(-1)y = -y・実数の四則の 4 行である。
+#   (b) 中間目標「部分和の成分」: (S_N)_ij の鎖 各 6 行（対角と非対角）を N = 0..24 で厳密に。
+#   (c) 中間目標「部分和の成分の極限」: |(S_N)_ij - (cosh τ)_C| の鎖 6 行と |(S_N)_ij - (sinh τ)_C| の鎖 8 行のうち、
 #       等号の行の中身（a_N - cosh τ = ((E_N(τ) - exp τ) + (E_N(-τ) - exp(-τ)))/2 など）を QQ(τ, X, Y)（X, Y は exp(±τ) の不定元）で、
 #       不等号の行と u_N, v_N → 0、極限の行列 exp(τσ^x) = [[cosh τ, sinh τ], [sinh τ, cosh τ]] を τ ∈ QQ の点でボールで。
 # 帰属: (a)(b) は厳密。(c) の極限は RealBallField(512) へ脱出する（理由: 極限）。exp(B_τ) は本文の部分和に尾の評価を
@@ -22,6 +22,7 @@ for (x, y) in [(QQ(3), QQ(5)), (QQ(-7)/3, QQ(1)/2), (QQ(0), QQ(-4)), (QQ(11)/7, 
              c_add(c_inc(x), c_mul(c_inc(-1), c_inc(y))),             # (-1_C) y_C、(-1)_C y_C（定義の展開）
              c_add(c_inc(x), c_inc((-1) * y)),                        # real_inclusion_preserves_product
              c_inc(x + (-1) * y),                                     # real_inclusion_preserves_finite_sum（2 項）
+             c_inc(x + (-y)),                                         # real_minus_one_times_is_negation
              c_inc(x - y)]
     for k in range(len(chain) - 1):
         assert chain[k] == chain[k + 1], (x, y, k)
@@ -40,12 +41,14 @@ for N in range(0, 25):
             sum(entry((QQ(1) / factorial(m)) * matrix_power_by_definition(B, m), i, j) for m in range(N + 1)),
             sum(inc(c) for c in terms),                                   # 各項の成分の中間目標
             inc(sum(terms)),                                              # real_inclusion_preserves_finite_sum（和を取ってから写す）
-            inc(split),                                                   # 実数の有限和の分配律
+            inc(sum(P(tr, m) / factorial(m) + sgn * (P(-tr, m) / factorial(m)) for m in range(N + 1)) / 2),
+                                                                          # finite_sum_of_real_scalar_multiples
+            inc(split),                                                   # finite_sum_of_real_sums / finite_sum_of_real_differences
             inc((E_partial(tr, N) + sgn * E_partial(-tr, N)) / 2),        # E_N の定義
         ]
         for k in range(len(chain) - 1):
             assert chain[k] == chain[k + 1], (N, i, j, k)
-print("N = 0..24 で部分和の成分の鎖（対角・非対角 各 5 行）が厳密に一致する")
+print("N = 0..24 で部分和の成分の鎖（対角・非対角 各 6 行）が厳密に一致する")
 
 # (c) 等号の行の中身を QQ(τ)(X, Y) で（X = exp(τ)、Y = exp(-τ) の不定元。cosh・sinh は本文の定義）
 F = FractionField(PolynomialRing(QQ, ['X', 'Y'])); X, Y = F.gens()
@@ -55,7 +58,7 @@ for N in range(0, 13):
         aN = (Ep + Em) / 2; bN = (Ep - Em) / 2
         coshv = cosh_by_definition(X, Y); sinhv = sinh_by_definition(X, Y)
         assert aN - coshv == ((Ep - X) + (Em - Y)) / 2
-        assert bN - sinhv == ((Ep - X) - (Em - Y)) / 2
+        assert bN - sinhv == ((Ep - X) + (-1) * (Em - Y)) / 2
 print("等号の行（a_N - cosh τ、b_N - sinh τ の書き換え）が exp(±τ) の不定元で一致する")
 
 TAU_POINTS = [QQ(1)/1000, QQ(1)/3, QQ(1), QQ(5)/2, QQ(7), -QQ(3)/2]
@@ -66,6 +69,9 @@ for t0 in TAU_POINTS:
         u = (RBF512(E_partial(t0, N)) - eP).abs(); v = (RBF512(E_partial(-t0, N)) - eM).abs()
         a = RBF512((E_partial(t0, N) + E_partial(-t0, N)) / 2); b = RBF512((E_partial(t0, N) - E_partial(-t0, N)) / 2)
         assert (a - cb).abs().lower() <= ((u + v) / 2).upper()        # 三角不等式の行
+        w = RBF512(E_partial(-t0, N)) - eM
+        assert (b - sb).abs().lower() <= ((u + (-w).abs()) / 2).upper()   # real_abs_triangle_inequality
+        assert (-w).abs().overlaps(RBF512(-1).abs() * v)                  # real_abs_of_product と |-1| = 1
         assert (b - sb).abs().lower() <= ((u + v) / 2).upper()
     assert ((RBF512(E_partial(t0, 200)) - eP).abs()).upper() < 2^-300  # u_N → 0（大きな N で小さい）
     assert ((RBF512(E_partial(-t0, 200)) - eM).abs()).upper() < 2^-300 # v_N → 0

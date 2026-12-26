@@ -12,6 +12,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 
@@ -607,7 +608,9 @@ theorem S1minus_eq_K1_smul_add (K1 : ℂ) (r : ℕ) :
           rw [complex_numbers_form_a_field_mul_comm K1 (-Complex.I)]
     _ = ((Complex.I * (-Complex.I)) * K1) • (D + G) := by
           rw [← complex_numbers_form_a_field_mul_assoc Complex.I (-Complex.I) K1]
-    _ = (1 * K1) • (D + G) := by rw [I_mul_neg_I]
+    _ = (((-Complex.I) * Complex.I) * K1) • (D + G) := by
+          rw [complex_numbers_form_a_field_mul_comm Complex.I (-Complex.I)]
+    _ = (1 * K1) • (D + G) := by rw [complex_neg_I_mul_I]
     _ = K1 • (D + G) := by rw [complex_numbers_form_a_field_one_mul]
     _ = K1 • D + K1 • G := smul_add_tensorPow _ _ _
 

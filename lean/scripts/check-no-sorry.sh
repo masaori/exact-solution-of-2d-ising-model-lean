@@ -919,7 +919,6 @@ targets=(
   Ising2D.epsilon_commute_V1
   Ising2D.epsilon_commute_V2PauliForm
   Ising2D.epsilon_commute_V2
-  Ising2D.commute_epsProj_of_commute_epsilon
   Ising2D.epsProj_eq_invProj
   Ising2D.commute_epsProj_of_commute_epsilon_of_necSuf
   Ising2D.sandwich_mul_epsProjPlus_eq_of_necSuf

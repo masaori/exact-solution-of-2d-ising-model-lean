@@ -39,5 +39,5 @@ PASS M=5: Step 3: G^⊤ = G
 PASS M=5: Step 3: G = (−1)(R^y⊠σ^x⊠…⊠σ^x⊠R^y)
 PASS M=5: Step 3: G・Σσ^zσ^z・iH_1^(−) の成分は実数
 PASS M=5: Step 3: iH_1^(−) は転置で不変でエルミート
--- iH_minus_is_real_symmetric: 78/78 PASS
+-- iH_minus_is_real_symmetric: 82/82 PASS
 RESULT: PASS

@@ -36,6 +36,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimPauliXTimesPauliZAndPauliYTimesPauliX
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 
 namespace Ising2D
 
@@ -324,10 +325,14 @@ theorem I_smul_Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
           if i = m then pauliZ
           else if i = nextSite m then pauliZ else 1) :=
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`
+    _ = ((-Complex.I) * Complex.I) • siteProd M (fun i =>
+          if i = m then pauliZ
+          else if i = nextSite m then pauliZ else 1) := by
+      rw [complex_numbers_form_a_field_mul_comm Complex.I] -- 積の可換律（`complex_numbers_form_a_field`）
     _ = (1 : ℂ) • siteProd M (fun i =>
           if i = m then pauliZ
           else if i = nextSite m then pauliZ else 1) := by
-      rw [I_mul_neg_I]                                  -- ℂ で `i·(-i) = 1_ℂ`（`definition_of_cc` の積）
+      rw [complex_neg_I_mul_I]                          -- `negative_i_times_i_is_one_in_cc`
     _ = siteProd M (fun i =>
           if i = m then pauliZ
           else if i = nextSite m then pauliZ else 1) :=

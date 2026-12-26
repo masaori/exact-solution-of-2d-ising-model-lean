@@ -880,7 +880,7 @@ K_2\in\mathbb{R}_{>0}
       displayMath(String.raw`\begin{aligned}
 \sinh K_2\ne0\ \land\ \cosh K_2\ne0
 &\Longrightarrow \sinh K_2\cosh K_2\ne0
-&&\left(\because\ \mathbb{R}\text{ は体である}\right)
+&&\left(\because\ \blkref{real_product_of_nonzero_is_nonzero}\right)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 K_2\in\mathbb{R}_{>0}
@@ -1022,9 +1022,9 @@ K_2^*&=-\frac12\log(\tanh K_2)
       ]),
       displayMath(String.raw`\begin{aligned}
 2K_i&>0
-&&\bigl(\because 2>0,\ K_i>0,\ \text{正数の積}\bigr),\\
+&&\bigl(\because 2>0,\ K_i>0,\ \blkref{real_product_of_positives_is_positive}\bigr),\\
 2K_i^*&>0
-&&\bigl(\because 2>0,\ K_i^*>0,\ \text{正数の積}\bigr).
+&&\bigl(\because 2>0,\ K_i^*>0,\ \blkref{real_product_of_positives_is_positive}\bigr).
 \end{aligned}`),
       paragraph([
         ref("cosh_sinh_basic_properties"),
@@ -1253,7 +1253,7 @@ c_i^*&>0
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & i\cdot1\end{pmatrix}
 &&(\because \blkref{complex_times_zero_is_zero}) \\
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & i\cdot\bigl((-1)\cdot(-1)\bigr)\end{pmatrix}
-&&(\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積}) \\
+&&(\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & \bigl(i\cdot(-1)\bigr)\cdot(-1)\end{pmatrix}
 &&(\because \text{積の結合律。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & \bigl((-1)\cdot i\bigr)\cdot(-1)\end{pmatrix}
@@ -1470,10 +1470,14 @@ Y_m Z_{m+1}
 &= -i\,\sigma_m^z\sigma_{m+1}^z
 && (\because \text{Step 1}) \\
 \sigma_m^z\sigma_{m+1}^z
+&= 1_{\mathbb{C}}\,\sigma_m^z\sigma_{m+1}^z
+&& (\because\ \blkref{scalar_multiple_by_one})\\
+&= \bigl((-i)\cdot i\bigr)\sigma_m^z\sigma_{m+1}^z
+&& (\because\ \blkref{negative_i_times_i_is_one_in_cc})\\
 &= \bigl(i\cdot(-i)\bigr)\sigma_m^z\sigma_{m+1}^z
-&& (\because\ i\cdot(-i)=1\text{（複素数の四則）})\\
+&& (\because\ \text{積の可換律。}\blkref{complex_numbers_form_a_field})\\
 &= i\bigl((-i)\sigma_m^z\sigma_{m+1}^z\bigr)
-&& (\because\ \text{複素数倍の結合律})\\
+&& (\because\ \blkref{scalar_multiple_is_associative})\\
 &= i\,Y_m Z_{m+1}
 && (\because\ \text{上の Step 2 の等式})
 \qquad (1\le m\le M_{\mathrm{col}}-1)
@@ -1507,8 +1511,20 @@ Y_m Z_{m+1}
    \boxtimes\overbrace{(\sigma^x\sigma^x I)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x I)}^{2\text{nd},\dots,(M_{\mathrm{col}}-1)\text{th}}
    \boxtimes\overbrace{(\sigma^x\sigma^y I)}^{M_{\mathrm{col}}\text{th}}
 && (\because \text{クロネッカー積の積の規則}) \\
+&= \overbrace{(I\sigma^z)}^{1\text{st}}
+   \boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{2\text{nd},\dots,(M_{\mathrm{col}}-1)\text{th}}
+   \boxtimes\overbrace{(\sigma^x\sigma^y I)}^{M_{\mathrm{col}}\text{th}}
+&& (\because \sigma^x\sigma^x = I\text{（Step 0）}) \\
+&= \overbrace{(I\sigma^z)}^{1\text{st}}
+   \boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{2\text{nd},\dots,(M_{\mathrm{col}}-1)\text{th}}
+   \boxtimes\overbrace{(\sigma^x\sigma^y)}^{M_{\mathrm{col}}\text{th}}
+&& (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{を第 2 因子から第 }M_{\mathrm{col}}\text{ 因子へ同時適用}) \\
+&= \overbrace{\sigma^z}^{1\text{st}}
+   \boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{2\text{nd},\dots,(M_{\mathrm{col}}-1)\text{th}}
+   \boxtimes\overbrace{(\sigma^x\sigma^y)}^{M_{\mathrm{col}}\text{th}}
+&& (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ \text{を第 1 因子へ適用}) \\
 &= \overbrace{\sigma^z}^{1\text{st}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-2}\boxtimes\overbrace{(i\,\sigma^z)}^{M_{\mathrm{col}}\text{th}}
-&& (\because \sigma^x\sigma^x = I,\ AI=A,\ \sigma^x\sigma^y = i\,\sigma^z \text{（Step 0）}) \\
+&& (\because \sigma^x\sigma^y = i\,\sigma^z \text{（Step 0）}) \\
 &= i\left(\overbrace{\sigma^z}^{1\text{st}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-2}\boxtimes\overbrace{\sigma^z}^{M_{\mathrm{col}}\text{th}}\right)
 && (\because \text{第 } M_{\mathrm{col}} \text{ 因子についての } \mathbb{C}\text{-線型性}) \\
 &= i\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z
@@ -1521,12 +1537,18 @@ Y_m Z_{m+1}
       displayMath(
         String.raw`\begin{aligned}
 \sigma_{M_{\mathrm{col}}}^z\sigma_1^z
-&= \bigl((-i)\cdot i\bigr)\sigma_{M_{\mathrm{col}}}^z\sigma_1^z
-&& (\because\ (-i)\cdot i=1\text{（複素数の四則）})\\
-&= (-i)\bigl(i\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z\bigr)
-&& (\because\ \text{複素数倍の結合律})\\
-&= -i\,\varepsilon\, Y_{M_{\mathrm{col}}} Z_1
-&& (\because\ \text{上の Step 3 の等式})
+&= -\bigl(-(\sigma_{M_{\mathrm{col}}}^z\sigma_1^z)\bigr)
+&& (\because\ \blkref{matrix_double_negation})\\
+&= -\bigl((-1_{\mathbb{C}})\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z\bigr)
+&& (\because\ \blkref{negation_is_scalar_multiple_by_minus_one})\\
+&= -\bigl((i\cdot i)\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z\bigr)
+&& (\because\ \blkref{i_times_i_is_minus_one_in_cc})\\
+&= -\Bigl(i\bigl(i\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z\bigr)\Bigr)
+&& (\because\ \blkref{scalar_multiple_is_associative})\\
+&= -\bigl(i\,(\varepsilon\, Y_{M_{\mathrm{col}}} Z_1)\bigr)
+&& (\because\ \text{上の Step 3 の等式})\\
+&= i\bigl(-(\varepsilon\, Y_{M_{\mathrm{col}}} Z_1)\bigr)
+&& (\because\ \blkref{scalar_multiple_of_negated_matrix})
 \end{aligned}`,
       ),
       paragraph([
@@ -1545,14 +1567,18 @@ Y_m Z_{m+1}
       displayMath(
         String.raw`\begin{aligned}
 K_1\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z
-&= K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\right) + K_1\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z
+&= K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + \sigma_{M_{\mathrm{col}}}^z\sigma_1^z\right)
 &&(\because\ \sigma_{M_{\mathrm{col}}+1}^z=\sigma_1^z\ \text{として有限和の最後の項を分ける}) \\
-&= K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1} i\,Y_m Z_{m+1}\right) + K_1\left(-i\,\varepsilon\,Y_{M_{\mathrm{col}}} Z_1\right)
+&= K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1} i\,(Y_m Z_{m+1}) + i\bigl(-(\varepsilon\,Y_{M_{\mathrm{col}}} Z_1)\bigr)\right)
 &&(\because \text{Step 2, Step 3}) \\
-&= i K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_m Z_{m+1} - \varepsilon\, Y_{M_{\mathrm{col}}} Z_1\right)
-&&(\because \mathbb{C}\text{-線型空間 } \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C}) \text{ でのスカラー倍の分配律}) \\
+&= K_1\left(i\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_m Z_{m+1} + \bigl(-(\varepsilon\, Y_{M_{\mathrm{col}}} Z_1)\bigr)\right)\right)
+&&(\because \blkref{finite_sum_of_scalar_multiples}\ \text{を}\ M_{\mathrm{col}}\ \text{個の項の和へ}) \\
+&= (K_1 i)\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_m Z_{m+1} + \bigl(-(\varepsilon\, Y_{M_{\mathrm{col}}} Z_1)\bigr)\right)
+&&(\because \blkref{scalar_multiple_is_associative}) \\
+&= (i K_1)\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_m Z_{m+1} + \bigl(-(\varepsilon\, Y_{M_{\mathrm{col}}} Z_1)\bigr)\right)
+&&(\because \text{積の可換律。}\blkref{complex_numbers_form_a_field}) \\
 &= i K_1\left(Y_1Z_2 + Y_2Z_3 + \cdots + Y_{M_{\mathrm{col}}-1}Z_{M_{\mathrm{col}}} - \varepsilon\,Y_{M_{\mathrm{col}}} Z_1\right)
-&&(\because\ \text{有限和を項ごとに書く})
+&&(\because\ \text{有限和を項ごとに書く。}-(\varepsilon\,Y_{M_{\mathrm{col}}} Z_1)\ \text{を足した和は、成分ごとに }\blkref{def_matrix_difference}\text{ の差である})
 \end{aligned}`,
       ),
       paragraph([
@@ -1730,10 +1756,14 @@ Z_mY_m
       displayMath(
         String.raw`\begin{aligned}
 \sigma_m^x
+&= 1_{\mathbb{C}}\,\sigma_m^x
+&& (\because \blkref{scalar_multiple_by_one}) \\
+&= \bigl((-i)\cdot i\bigr)\sigma_m^x
+&& (\because \blkref{negative_i_times_i_is_one_in_cc}) \\
 &= \bigl(i\cdot(-i)\bigr)\sigma_m^x
-&& (\because i\cdot(-i)=1) \\
+&& (\because \text{積の可換律。}\blkref{complex_numbers_form_a_field}) \\
 &= i\bigl((-i)\sigma_m^x\bigr)
-&& (\because \text{複素数倍の結合律}) \\
+&& (\because \blkref{scalar_multiple_is_associative}) \\
 &= i\,Z_mY_m
 && (\because \text{Step 2})
 \end{aligned}`,
@@ -1750,8 +1780,14 @@ K_2^*\left(\sigma_1^x+\cdots+\sigma_{M_{\mathrm{col}}}^x\right)
 && (\because \text{有限和を}\ \textstyle\sum\ \text{記法で書く}) \\
 &= K_2^*\sum_{m=1}^{M_{\mathrm{col}}}i\,Z_mY_m
 && (\because \text{Step 2 の直後の等式を各項へ適用}) \\
+&= K_2^*\left(i\sum_{m=1}^{M_{\mathrm{col}}}Z_mY_m\right)
+&& (\because \blkref{finite_sum_of_scalar_multiples}) \\
+&= (K_2^*i)\sum_{m=1}^{M_{\mathrm{col}}}Z_mY_m
+&& (\because \blkref{scalar_multiple_is_associative}) \\
+&= (iK_2^*)\sum_{m=1}^{M_{\mathrm{col}}}Z_mY_m
+&& (\because \text{積の可換律。}\blkref{complex_numbers_form_a_field}) \\
 &= iK_2^*\left(Z_1Y_1+\cdots+Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)
-&& (\because \text{スカラー倍の分配律と有限和を項ごとに書く})
+&& (\because \text{有限和を項ごとに書く})
 \end{aligned}`,
       ),
       paragraph([
@@ -2131,14 +2167,16 @@ G-G^{(+)}
 &&(\because\ \mathbf{end}\ \text{の線型性（差の像は像の差）})\\
 &= \left(\widehat{iK_1\left(-\varepsilon W+ W\right)}\right)f
 &&(\because\ \text{上で示した}\ G-G^{(+)}\ \text{の表示})\\
-&= i K_1\left(-\widehat{\varepsilon W} + \hat{W}\right)f
+&= \left(\widehat{iK_1\left((-1_{\mathbb{C}})(\varepsilon W)+ W\right)}\right)f
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one})\\
+&= i K_1\left((-1_{\mathbb{C}})\widehat{\varepsilon W} + \hat{W}\right)f
 &&(\because\ \mathbf{end}\ \text{の線型性})\\
-&= i K_1\left(-\hat{\varepsilon}\!\left(\hat{W}f\right) + \hat{W}f\right)
+&= i K_1\left((-1_{\mathbb{C}})\,\hat{\varepsilon}\!\left(\hat{W}f\right) + \hat{W}f\right)
 &&(\because\ \widehat{\varepsilon W} = \hat{\varepsilon}\circ\hat{W}\ \text{（}\mathbf{end}\ \text{が積を保つこと）と写像の値の書き下し})\\
-&= i K_1\left(-\hat{W}f + \hat{W}f\right)
+&= i K_1\left((-1_{\mathbb{C}})\,\hat{W}f + \hat{W}f\right)
 &&(\because\ \hat{W}f\in\mathcal{F}^{(+)}\ \text{より}\ \hat{\varepsilon}(\hat{W}f) = \hat{W}f\text{（Step 3、}\blkref{end_agrees_with_matrix_vector_product}\text{）})\\
 &= i K_1\cdot 0
-&&(\because\ -x + x = 0)\\
+&&(\because\ \text{ベクトル}\ x\ \text{について}\ (-1_{\mathbb{C}})x + x = 0)\\
 &= 0
 &&(\because\ \text{零ベクトルのスカラー倍は零ベクトル})
 \end{aligned}`,
@@ -2690,7 +2728,7 @@ V_2
 &= \tfrac{1}{4}\left(\left(I + \varepsilon\right) + \left(\varepsilon + I\right)\right)
    \quad (\because \varepsilon\varepsilon = \varepsilon^2 = I,\ \blkref{epsilon_square_and_eigenvalues}) \\
 &= \tfrac{1}{4}\left(\left(I + \varepsilon\right) + \left(I + \varepsilon\right)\right)
-   \quad (\because \blkref{def_matrix_sum}\ \text{による成分ごとの加法の可換性}) \\
+   \quad (\because \blkref{def_matrix_sum}\ \text{の成分ごとに、加法の可換律 }\blkref{complex_numbers_form_a_field}) \\
 &= \tfrac{1}{4}\left(2\left(I + \varepsilon\right)\right)
    \quad (\because \blkref{def_matrix_sum}\ \text{と}\ \blkref{def_matrix_scalar_multiple}\ \text{により成分ごとに}\ z + z = 2z) \\
 &= \left(\tfrac{1}{4}\cdot 2\right)\left(I + \varepsilon\right)
@@ -2754,7 +2792,7 @@ P^{(+)}y
 &= \tfrac{1}{2}\left(\left(\varepsilon + I\right) y\right)
    \quad (\because \varepsilon\varepsilon = \varepsilon^2 = I,\ \blkref{epsilon_square_and_eigenvalues}) \\
 &= \tfrac{1}{2}\left(\left(I + \varepsilon\right) y\right)
-   \quad (\because \blkref{def_matrix_sum}\ \text{による成分ごとの加法の可換性}) \\
+   \quad (\because \blkref{def_matrix_sum}\ \text{の成分ごとに、加法の可換律 }\blkref{complex_numbers_form_a_field}) \\
 &= \left(\tfrac{1}{2}\left(I + \varepsilon\right)\right) y
    \quad (\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
 &= P^{(+)}y

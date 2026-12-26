@@ -86,11 +86,11 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 (-i)\cdot i
 &= -(i\cdot i)
-&&(\because \mathbb{C} \text{ の乗法と符号の計算}) \\
+&&(\because \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to i)) \\
 &= -(-1)
-&&(\because i\cdot i=-1\text{。}\blkref{def_imaginary_unit}\text{ の } i = (0_{\mathbb{R}}, 1_{\mathbb{R}})\text{ と }\blkref{definition_of_cc}\text{ の積}) \\
+&&(\because \blkref{i_times_i_is_minus_one_in_cc}) \\
 &= 1
-&&(\because \mathbb{C} \text{ の符号の計算})
+&&(\because \blkref{double_negation_in_cc}\ (z \to 1))
 \end{aligned}`,
       ),
       paragraph(["続けて逆順の積を計算する。"]),
@@ -98,7 +98,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 i\cdot(-i)
 &= (-i)\cdot i
-&&(\because \mathbb{C} \text{ の乗法の可換律}) \\
+&&(\because \text{積の可換律。}\blkref{complex_numbers_form_a_field}) \\
 &= 1
 &&(\because \text{直前の鎖})
 \end{aligned}`,
@@ -111,8 +111,18 @@ i\cdot(-i)
 \sigma^x\sigma^z
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
+&= \begin{pmatrix}0\cdot 1+1\cdot 0&0\cdot 0+1\cdot (-1)\\1\cdot 1+0\cdot 0&1\cdot 0+0\cdot (-1)\end{pmatrix}
+&&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+1\cdot 0&0+1\cdot (-1)\\1\cdot 1+0&1\cdot 0+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&0+1\cdot (-1)\\1\cdot 1+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&0+(-1)\\1+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0&-1\\1+0&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
 &= \begin{pmatrix}0&-1\\1&0\end{pmatrix}
-&&(\because \blkref{mat_mult})
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       displayMath(
@@ -120,8 +130,18 @@ i\cdot(-i)
 \sigma^x\sigma^y
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
+&= \begin{pmatrix}0\cdot 0+1\cdot i&0\cdot (-i)+1\cdot 0\\1\cdot 0+0\cdot i&1\cdot (-i)+0\cdot 0\end{pmatrix}
+&&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+1\cdot i&0+1\cdot 0\\1\cdot 0+0&1\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+1\cdot i&0+0\\0+0&1\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+i&0+0\\0+0&(-i)+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}i&0\\0&(-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
 &= \begin{pmatrix}i&0\\0&-i\end{pmatrix}
-&&(\because \blkref{mat_mult})
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       displayMath(
@@ -129,8 +149,18 @@ i\cdot(-i)
 \sigma^z\sigma^y
 &= \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}0&-i\\(-1)\cdot i&0\end{pmatrix}
+&= \begin{pmatrix}1\cdot 0+0\cdot i&1\cdot (-i)+0\cdot 0\\0\cdot 0+(-1)\cdot i&0\cdot (-i)+(-1)\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}1\cdot 0+0&1\cdot (-i)+0\\0+(-1)\cdot i&0+(-1)\cdot 0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&1\cdot (-i)+0\\0+(-1)\cdot i&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&(-i)+0\\0+(-1)\cdot i&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}) \\
+&= \begin{pmatrix}0&(-i)+0\\(-1)\cdot i&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
+&= \begin{pmatrix}0&-i\\(-1)\cdot i&0\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}0&-i\\-i&0\end{pmatrix}
 &&(\because \blkref{multiply_by_minus_one})
 \end{aligned}`,
@@ -149,8 +179,18 @@ i\cdot(-i)
 \sigma^x\sigma^x
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}1&0\\0&1\end{pmatrix}
+&= \begin{pmatrix}0\cdot 0+1\cdot 1&0\cdot 1+1\cdot 0\\1\cdot 0+0\cdot 1&1\cdot 1+0\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+1\cdot 1&0+1\cdot 0\\1\cdot 0+0&1\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+1\cdot 1&0+0\\0+0&1\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+1&0+0\\0+0&1+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}1&0\\0&1+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
+&= \begin{pmatrix}1&0\\0&1\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}\delta_{11}&\delta_{12}\\\delta_{21}&\delta_{22}\end{pmatrix}
 &&(\because \blkref{def_kronecker_delta}) \\
 &= I
@@ -162,8 +202,16 @@ i\cdot(-i)
 \sigma^y\sigma^y
 &= \begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}(-i)\cdot i&0\\0&i\cdot(-i)\end{pmatrix}
+&= \begin{pmatrix}0\cdot 0+(-i)\cdot i&0\cdot (-i)+(-i)\cdot 0\\i\cdot 0+0\cdot i&i\cdot (-i)+0\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+(-i)\cdot i&0+(-i)\cdot 0\\i\cdot 0+0&i\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+(-i)\cdot i&0+0\\0+0&i\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}(-i)\cdot i&0\\0&i\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
+&= \begin{pmatrix}(-i)\cdot i&0\\0&i\cdot (-i)\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}1&0\\0&1\end{pmatrix}
 &&(\because \text{上の準備}) \\
 &= \begin{pmatrix}\delta_{11}&\delta_{12}\\\delta_{21}&\delta_{22}\end{pmatrix}
@@ -177,10 +225,20 @@ i\cdot(-i)
 \sigma^z\sigma^z
 &= \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}1&0\\0&(-1)\cdot(-1)\end{pmatrix}
+&= \begin{pmatrix}1\cdot 1+0\cdot 0&1\cdot 0+0\cdot (-1)\\0\cdot 1+(-1)\cdot 0&0\cdot 0+(-1)\cdot (-1)\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}1\cdot 1+0&1\cdot 0+0\\0+(-1)\cdot 0&0+(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}1\cdot 1+0&0+0\\0+0&0+(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}1+0&0+0\\0+0&0+(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}) \\
+&= \begin{pmatrix}1+0&0\\0&(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
+&= \begin{pmatrix}1&0\\0&(-1)\cdot (-1)\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}1&0\\0&1\end{pmatrix}
-&&(\because \mathbb{C} \text{ で } (-1)\cdot(-1)=1) \\
+&&(\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= \begin{pmatrix}\delta_{11}&\delta_{12}\\\delta_{21}&\delta_{22}\end{pmatrix}
 &&(\because \blkref{def_kronecker_delta}) \\
 &= I
@@ -193,12 +251,22 @@ i\cdot(-i)
 \sigma^z\sigma^x
 &= \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}0&1\\-1&0\end{pmatrix}
+&= \begin{pmatrix}1\cdot 0+0\cdot 1&1\cdot 1+0\cdot 0\\0\cdot 0+(-1)\cdot 1&0\cdot 1+(-1)\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}1\cdot 0+0&1\cdot 1+0\\0+(-1)\cdot 1&0+(-1)\cdot 0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&1\cdot 1+0\\0+(-1)\cdot 1&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&1+0\\0+(-1)&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0&1+0\\-1&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
+&= \begin{pmatrix}0&1\\-1&0\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}-0&1\\-1&-0\end{pmatrix}
 &&(\because \mathbb{C} \text{ で } 0=-0\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
 &= \begin{pmatrix}-0&-(-1)\\-1&-0\end{pmatrix}
-&&(\because \mathbb{C} \text{ で } 1=-(-1)\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to 1)\ \text{を右辺から左辺へ}) \\
 &= -\begin{pmatrix}0&-1\\1&0\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^x\sigma^z
@@ -210,12 +278,22 @@ i\cdot(-i)
 \sigma^y\sigma^x
 &= \begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}-i&0\\0&i\end{pmatrix}
+&= \begin{pmatrix}0\cdot 0+(-i)\cdot 1&0\cdot 1+(-i)\cdot 0\\i\cdot 0+0\cdot 1&i\cdot 1+0\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+(-i)\cdot 1&0+(-i)\cdot 0\\i\cdot 0+0&i\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+(-i)\cdot 1&0+0\\0+0&i\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+(-i)&0+0\\0+0&i+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}-i&0\\0&i+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
+&= \begin{pmatrix}-i&0\\0&i\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}-i&-0\\-0&i\end{pmatrix}
 &&(\because \mathbb{C} \text{ で } 0=-0\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
 &= \begin{pmatrix}-i&-0\\-0&-(-i)\end{pmatrix}
-&&(\because \mathbb{C} \text{ で } i=-(-i)\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)\ \text{を右辺から左辺へ}) \\
 &= -\begin{pmatrix}i&0\\0&-i\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^x\sigma^y
@@ -227,14 +305,28 @@ i\cdot(-i)
 \sigma^y\sigma^z
 &= \begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}0&(-i)\cdot(-1)\\i&0\end{pmatrix}
+&= \begin{pmatrix}0\cdot 1+(-i)\cdot 0&0\cdot 0+(-i)\cdot (-1)\\i\cdot 1+0\cdot 0&i\cdot 0+0\cdot (-1)\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+(-i)\cdot 0&0+(-i)\cdot (-1)\\i\cdot 1+0&i\cdot 0+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{を 4 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&0+(-i)\cdot (-1)\\i\cdot 1+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ同時適用}) \\
+&= \begin{pmatrix}0+0&0+(-i)\cdot (-1)\\i+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}) \\
+&= \begin{pmatrix}0&(-i)\cdot (-1)\\i+0&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{を 3 箇所へ同時適用}) \\
+&= \begin{pmatrix}0&(-i)\cdot (-1)\\i&0\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}0&(-1)\cdot (-i)\\i&0\end{pmatrix}
+&&(\because \text{積の可換律。}\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}0&-(-i)\\i&0\end{pmatrix}
+&&(\because \blkref{multiply_by_minus_one}) \\
 &= \begin{pmatrix}0&i\\i&0\end{pmatrix}
-&&(\because \mathbb{C} \text{ で } (-i)\cdot(-1)=i) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)) \\
 &= \begin{pmatrix}-0&i\\i&-0\end{pmatrix}
 &&(\because \mathbb{C} \text{ で } 0=-0\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
 &= \begin{pmatrix}-0&-(-i)\\-(-i)&-0\end{pmatrix}
-&&(\because \mathbb{C} \text{ で } i=-(-i)\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)\ \text{を右辺から左辺へ}) \\
 &= -\begin{pmatrix}0&-i\\-i&0\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^z\sigma^y
@@ -517,7 +609,7 @@ I^\top
 &= \begin{pmatrix}-0&i\\-i&-0\end{pmatrix}
 &&(\because \mathbb{C} \text{ で } 0=-0\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
 &= \begin{pmatrix}-0&-(-i)\\-i&-0\end{pmatrix}
-&&(\because \mathbb{C} \text{ で } i=-(-i)\text{。}-z\text{ は }\blkref{multiply_by_minus_one}\text{ の記号}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)\ \text{を右辺から左辺へ}) \\
 &= -\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^y

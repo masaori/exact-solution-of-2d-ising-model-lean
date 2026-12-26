@@ -30,13 +30,10 @@
 * Step 4（`V_1^{(+)}` と `(V_1^{(+)})^{1/2}`）→ `epsilon_commute_H1plus` から
   `epsilon_commute_V1plus` / `epsilon_commute_V1plusHalf`。
 * `epsilon_projector_commutes_with_epsilon_commuting_matrix`（`P^{(+)}`）→
-  `commute_epsProjPlus_of_commute_epsilon`（一般形 `commute_epsProj_of_commute_epsilon` の `η = 1`）と、
+  `commute_epsProjPlus_of_commute_epsilon` と、
   その `V_2, (V_1^{(+)})^{1/2}` への適用 `commute_V2_epsProjPlus` / `commute_V1plusHalf_epsProjPlus`
   （人手の `epsilon_projector_commutes_with_V2` / `_V1_plus_square_root`）。
-  人手の一般の主張は 9 行の鎖（分配律・単位行列・スカラー倍の出し入れを 1 行ずつ）である。
-  `commute_epsProjPlus_of_commute_epsilon` は一般形 `commute_epsProj_of_commute_epsilon` の `η = 1` で、
-  一般形はその鎖を `ε` を `ηε` に替えて同じ順に辿り、`η` を出し入れする 2 行だけが鎖に無い。
-  `P^{(+)} = (1/2)(I + 1ε)` と読む段（`scalar_multiple_by_one`）も鎖に無い。
+  人手の 9 行の鎖（分配律・単位行列・スカラー倍の出し入れを 1 行ずつ）と 1 対 1 である。
 
 `(−)` セクターの `ε`・`P^{(-)}` の可換性（本文 `epsilon_commutes_with_H1_minus`・
 `epsilon_minus_projector_commutes_with_epsilon_commuting_matrix` ほか）の具体版は
@@ -237,14 +234,18 @@ theorem epsilon_commute_V2 {K2 : ℝ} (hK2 : 0 < K2) : Commute (epsilon M) (V2 M
 反可換性を一回ずつ使う）。 -/
 theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
   cases M with
-  | zero => simp [H1plus]
+  | zero => exact Commute.zero_right _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
   | succ n =>
     cases n with
     | zero =>
-      rw [H1plus]
-      refine Commute.sum_right _ _ _ fun m _ => ?_
-      exact (commute_of_two_anticomm (epsilon_anticomm_Y m)
-        (epsilon_anticomm_Z (nextSite m))).smul_right _
+      -- 本文の範囲外の `M = 1`: 和は境界項 `-Y_1Z_1` だけなので、零行列との差として読む
+      have hone : H1plus (0 + 1) = 0 - Y 0 * Z (nextSite 0) := by
+        ext i j
+        rw [H1plus, Fin.sum_univ_one, lastSign_of_last rfl, tensorPow_smul_apply, neg_one_mul,
+          Matrix.sub_apply, Matrix.zero_apply, zero_sub]
+      rw [hone]
+      exact mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ (Commute.zero_right _).eq
+        (commute_of_two_anticomm (epsilon_anticomm_Y 0) (epsilon_anticomm_Z (nextSite 0))).eq
     | succ r =>
       rw [H1plus_eq_sub r]
       have hsum : epsilon (r + 2) *
@@ -274,43 +275,29 @@ theorem epsilon_commute_V1plusHalf (K1 : ℂ) : Commute (epsilon M) (V1plusHalf 
 
 /-! ## 射影子との可換性 -/
 
-/-- 補助: `ε` と可換な行列は一般形 `epsProj M η` とも可換。
-本文 `epsilon_projector_commutes_with_epsilon_commuting_matrix` の鎖を `ε` を `ηε` に替えて辿る
-（`η` を出し入れする 2 行だけが増え、そこでも本文が引く `scalar_multiple_factors_out_of_left_factor`・
-`scalar_multiple_factors_out_of_right_factor` を使う）。 -/
-theorem commute_epsProj_of_commute_epsilon {a : TensorPow M} (η : ℂ)
-    (h : Commute a (epsilon M)) : Commute a (epsProj M η) := by
-  show a * epsProj M η = epsProj M η * a
-  symm
-  calc epsProj M η * a
-      = ((1 / 2 : ℂ) • (1 + η • epsilon M)) * a := rfl      -- `def_epsilon_projectors`
-    _ = (1 / 2 : ℂ) • ((1 + η • epsilon M) * a) :=
-          smul_mul_matrix_tensorPow _ _ _                   -- `scalar_multiple_factors_out_of_left_factor`
-    _ = (1 / 2 : ℂ) • (1 * a + (η • epsilon M) * a) := by
-          rw [add_mul_matrix_tensorPow]                     -- `mat_mult_distributes_over_sum_in_left_factor`
-    _ = (1 / 2 : ℂ) • (a + (η • epsilon M) * a) := by
-          rw [identity_matrix_mul_tensorPow]                -- `identity_matrix_is_left_unit_of_mat_mult`
-    _ = (1 / 2 : ℂ) • (a + η • (epsilon M * a)) := by
-          rw [smul_mul_matrix_tensorPow]                    -- `scalar_multiple_factors_out_of_left_factor`（`η` の出し入れ）
-    _ = (1 / 2 : ℂ) • (a + η • (a * epsilon M)) := by
-          rw [h.eq]                                         -- 仮定 `εX = Xε`
-    _ = (1 / 2 : ℂ) • (a + a * (η • epsilon M)) := by
-          rw [mul_smul_matrix_tensorPow]                    -- `scalar_multiple_factors_out_of_right_factor`（`η` の出し入れ）
-    _ = (1 / 2 : ℂ) • (a * 1 + a * (η • epsilon M)) := by
-          rw [mul_identity_matrix_tensorPow]                -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = (1 / 2 : ℂ) • (a * (1 + η • epsilon M)) := by
-          rw [mul_add_matrix_tensorPow]                     -- `mat_mult_distributes_over_sum_in_right_factor`
-    _ = a * ((1 / 2 : ℂ) • (1 + η • epsilon M)) :=
-          (mul_smul_matrix_tensorPow _ _ _).symm            -- `scalar_multiple_factors_out_of_right_factor`
-    _ = a * epsProj M η := rfl                              -- `def_epsilon_projectors`
-
 /-- **人手 `epsilon_projector_commutes_with_epsilon_commuting_matrix`**:
-`εX = Xε` なら `P^{(+)} X = X P^{(+)}`（一般形 `commute_epsProj_of_commute_epsilon` の `η = 1`。
-一般形が本文の 9 行の鎖を辿り、`η` を出し入れする 2 行と `1ε = ε` の段だけが本文に無い）。 -/
+`εX = Xε` なら `P^{(+)} X = X P^{(+)}`。人手の 9 行の鎖と 1 対 1 である。 -/
 theorem commute_epsProjPlus_of_commute_epsilon {a : TensorPow M}
     (h : Commute a (epsilon M)) : Commute a (epsProjPlus M) := by
-  rw [epsProjPlus_eq_epsProj]
-  exact commute_epsProj_of_commute_epsilon 1 h
+  show a * epsProjPlus M = epsProjPlus M * a
+  symm
+  calc epsProjPlus M * a
+      = ((1 / 2 : ℂ) • (1 + epsilon M)) * a := rfl          -- `def_epsilon_projectors`
+    _ = (1 / 2 : ℂ) • ((1 + epsilon M) * a) :=
+          smul_mul_matrix_tensorPow _ _ _                   -- `scalar_multiple_factors_out_of_left_factor`
+    _ = (1 / 2 : ℂ) • (1 * a + epsilon M * a) := by
+          rw [add_mul_matrix_tensorPow]                     -- `mat_mult_distributes_over_sum_in_left_factor`
+    _ = (1 / 2 : ℂ) • (a + epsilon M * a) := by
+          rw [identity_matrix_mul_tensorPow]                -- `identity_matrix_is_left_unit_of_mat_mult`
+    _ = (1 / 2 : ℂ) • (a + a * epsilon M) := by
+          rw [h.eq]                                         -- 仮定 `εX = Xε`
+    _ = (1 / 2 : ℂ) • (a * 1 + a * epsilon M) := by
+          rw [mul_identity_matrix_tensorPow]                -- `identity_matrix_is_right_unit_of_mat_mult`
+    _ = (1 / 2 : ℂ) • (a * (1 + epsilon M)) := by
+          rw [mul_add_matrix_tensorPow]                     -- `mat_mult_distributes_over_sum_in_right_factor`
+    _ = a * ((1 / 2 : ℂ) • (1 + epsilon M)) :=
+          (mul_smul_matrix_tensorPow _ _ _).symm            -- `scalar_multiple_factors_out_of_right_factor`
+    _ = a * epsProjPlus M := rfl                            -- `def_epsilon_projectors`
 
 /-- **人手 `epsilon_projector_commutes_with_V2`**: `V_2 P^{(+)} = P^{(+)} V_2`
 （`K_2 > 0`）。 -/

@@ -14,7 +14,7 @@
 |---|---|---|
 | 準備 1 の (k)、Z_m・Y_m の表示、Y_m・Z_{m+1}、σ_m^zσ_{m+1}^z の各行（(+) の側の H1_plus_in_sigma_z_form と同じ行） | `check_chain.sage` | 厳密（QQ(i)） |
 | 準備 2 の Y_M・Z_1・ε・σ_M^zσ_1^z の各行 | `check_chain.sage` | 厳密 |
-| 準備 3 の 11 行（i(Y_mZ_{m+1}) から σ_m^zσ_{m+1}^z まで） | `check_chain.sage` | 厳密 |
+| 準備 3 の 12 行（i(Y_mZ_{m+1}) から σ_m^zσ_{m+1}^z まで） | `check_chain.sage` | 厳密 |
 | 準備 4 の 17 行（−(i(Y_MZ_1)) から εG まで） | `check_chain.sage` | 厳密 |
 | 最後の鎖の 8 行（iH_1^{(−)} から、def_H1_minus、scalar_multiple_distributes_over_matrix_sum、finite_sum_of_scalar_multiples、準備 3、def_D0_open_chain_operator、matrix_double_negation、準備 4、matrix_difference_is_sum_with_negation を経て D_0 − εG まで） | `check_chain.sage` | 厳密 |
 | 引いた 1 サイトの積 σ^yσ^x = (−i)σ^z・σ^xσ^z = (−i)σ^y | `../pauli_y_times_pauli_x/`・`../pauli_x_times_pauli_z/` | 厳密 |
@@ -38,7 +38,7 @@ M_col = 2..5、準備 1 の表示は全ての m ∈ {1,…,M_col}、準備 1 の
 
 | ファイル | 検査内容 | ステータス | 結果 |
 |---|---|---|---|
-| `check_chain.sage` | 準備 1〜4 と最後の鎖の全ての行、主張（M_col = 2..5） | 実行済み | PASS（等号・主張 490 件、否定コントロール 30 件） |
+| `check_chain.sage` | 準備 1〜4 と最後の鎖の全ての行、主張（M_col = 2..5） | 実行済み | PASS（等号・主張 500 件、否定コントロール 30 件） |
 
 ## 実行方法
 

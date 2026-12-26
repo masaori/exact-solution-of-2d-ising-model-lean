@@ -10,17 +10,14 @@
     (2) `im P^{(+)} = 𝓕^{(+)}`（`epsilon_projector_properties_image`。二つの包含は
     `epsProjPlus_mulVec_mem` と `epsProjPlus_mulVec_eq_self`）
 
-## 符号引数つきの一般形（補助）
-
-`epsProj M η := (1/2)(I + ηε)` は符号引数つきの補助の一般形で、`P^{(+)}` は `η = 1`
-（`epsProjPlus_eq_epsProj`）。`P^{(-)}` の性質（本文 `epsilon_minus_projector_properties`・
-`epsilon_projectors_sum_to_identity`）の具体版は、一般形を使わずに
+`P^{(-)}` の性質（本文 `epsilon_minus_projector_properties`・
+`epsilon_projectors_sum_to_identity`）の具体版は
 `EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean`（`epsProjMinus`）と
 `EigenvalueProblem/MinusSectorDiagonalization/ClaimEpsilonProjectorsSumToIdentity.lean` にある。
 
 (1) は本文の 15 行の鎖（スカラー倍の出し入れ・分配律・単位行列・`ε² = I`・成分ごとの加法）を
 `TensorPow M` の具体版の主張で一行ずつ辿る（`epsProjPlus_sq`）。
-必要十分版は `Ising2D/NecSuf/Projector.lean`（同じラベル）。一般形がその特殊化であることは
+必要十分版は `Ising2D/NecSuf/Projector.lean`（同じラベル）。`P^{(+)}` がその特殊化であることは
 導出 `ClaimEpsilonProjectorsFromNecSuf.lean` だけが述べる。
 
 (2)（`im P^{(+)} = 𝓕^{(+)}`）は「行列がベクトルに作用する」という具体的な文脈が要るので、
@@ -34,6 +31,8 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -43,10 +42,6 @@ variable {M : ℕ}
 
 /-! ## 射影子の定義 -/
 
-/-- 補助: 符号引数つきの一般形 `(I + ηε)/2`（`η = 1` が人手の `P^{(+)}`）。 -/
-noncomputable def epsProj (M : ℕ) (η : ℂ) : TensorPow M :=
-  (1 / 2 : ℂ) • (1 + η • epsilon M)
-
 /-- `ε² = I`（人手 `epsilon_square_and_eigenvalues`。既存の `Ising2D.epsilon_mul_self` の言い換え）。 -/
 theorem epsilon_sq : epsilon M * epsilon M = 1 := epsilon_mul_self
 
@@ -55,10 +50,6 @@ theorem epsilon_sq : epsilon M * epsilon M = 1 := epsilon_mul_self
 /-- **人手本文 `def_epsilon_projectors`**: `P^{(+)} := (1/2)(I + ε)`。 -/
 noncomputable def epsProjPlus (M : ℕ) : TensorPow M :=
   (1 / 2 : ℂ) • (1 + epsilon M)
-
-/-- `P^{(+)}` は一般形 `epsProj` の `η = 1`。 -/
-theorem epsProjPlus_eq_epsProj : epsProjPlus M = epsProj M 1 := by
-  rw [epsProjPlus, epsProj, one_smul]
 
 /-- **人手本文 `epsilon_projector_properties` (1)**: `(P^{(+)})^2 = P^{(+)}`。
 本文の鎖の各行と 1 対 1 に対応する（`scalar_multiple_is_associative` は `TensorPow M` の具体版 `scalar_multiple_is_associative_tensorPow`）。 -/
@@ -102,7 +93,7 @@ theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
           rw [epsilon_mul_self]                         -- `εε = I`（`epsilon_square_and_eigenvalues`）
     _ = (1 / 4 : ℂ) • ((1 + epsilon M) + (1 + epsilon M)) :=
           congrArg (fun Y : TensorPow M => (1 / 4 : ℂ) • ((1 + epsilon M) + Y))
-            (Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_add_apply, add_comm])
+            (Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_add_apply, complex_numbers_form_a_field_add_comm])
                                                         -- `def_matrix_sum` による成分ごとの加法の可換性
     _ = (1 / 4 : ℂ) • ((2 : ℂ) • (1 + epsilon M)) :=
           congrArg (fun Y : TensorPow M => (1 / 4 : ℂ) • Y)
@@ -148,7 +139,7 @@ theorem epsProjPlus_mulVec_mem (x : Conf M → ℂ) :
           rw [epsilon_mul_self]                                   -- `εε = I`（`epsilon_square_and_eigenvalues`）
     _ = (1 / 2 : ℂ) • ((1 + epsilon M) *ᵥ y) := by
           rw [show epsilon M + 1 = 1 + epsilon M from
-            Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_add_apply, add_comm]]
+            Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_add_apply, complex_numbers_form_a_field_add_comm]]
                                                                   -- `def_matrix_sum` による成分ごとの加法の可換性
     _ = ((1 / 2 : ℂ) • (1 + epsilon M)) *ᵥ y := by
           rw [Matrix.smul_mulVec]                                 -- `scalar_multiple_factors_out_of_left_factor`

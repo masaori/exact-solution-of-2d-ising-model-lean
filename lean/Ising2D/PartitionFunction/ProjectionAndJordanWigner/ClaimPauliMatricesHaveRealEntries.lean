@@ -100,7 +100,7 @@ theorem pauliY_eq_I_smul_pauliYReal : pauliY = Complex.I • pauliYReal :=
   calc pauliY
       = !![0, -Complex.I; Complex.I, 0] := rfl                         -- `def_pauli_matrices` の `σ^y`
     _ = !![0, (-1) * Complex.I; Complex.I, 0] := by
-        simpa using (complex_neg_eq_ofReal_neg_one_mul Complex.I)       -- `multiply_by_minus_one`（`z → i`）
+        rw [neg_one_mul]                                                   -- `multiply_by_minus_one`（`z → i`）
     _ = !![0, Complex.I * (-1); Complex.I, 0] := by
         rw [complex_numbers_form_a_field_mul_comm (-1) Complex.I]       -- 積の可換律（`complex_numbers_form_a_field`）
     _ = !![0, Complex.I * (-1); Complex.I * 1, 0] := by

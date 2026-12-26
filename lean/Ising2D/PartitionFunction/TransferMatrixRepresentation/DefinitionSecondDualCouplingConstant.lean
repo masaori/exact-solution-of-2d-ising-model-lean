@@ -43,7 +43,7 @@ theorem positive_coupling_tanh_lt_one (K : ℝ) : Real.tanh K < 1 := by
   have hc : 0 < Real.cosh K := cosh_pos_of_two_cosh_pos K
   calc
     Real.tanh K = Real.sinh K / Real.cosh K := Real.tanh_eq_sinh_div_cosh K
-    _ < Real.cosh K / Real.cosh K := div_lt_div_of_pos_right (Real.sinh_lt_cosh K) hc
+    _ < Real.cosh K / Real.cosh K := div_lt_div_of_pos_right (real_cosh_gt_sinh K) hc
     _ = 1 := div_self (ne_of_gt hc)
 
 /-- **人手 `def_second_dual_coupling_constant` の正値性** `K_2^* > 0`（`K_2 > 0`）。

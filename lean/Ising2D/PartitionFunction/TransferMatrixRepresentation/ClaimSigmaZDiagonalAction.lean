@@ -201,7 +201,7 @@ theorem basisVec_apply_self (I : Conf M) : basisVec I I = 1 :=
       · exact finite_product_of_complex_ones M hM           -- `finite_product_of_complex_ones`
       · have hzero : M = 0 := by omega
         subst M
-        simp
+        rw [Finset.univ_eq_empty, Finset.prod_empty]         -- 本文の範囲外の `M = 0`: 項の無い積
 
 /-- **人手 `sigma_z_diagonal_action`** を `I := ι(μ)` の番号で述べた形: `σ^z_m f_I = sgn(i_m)_ℂ f_I`。
 

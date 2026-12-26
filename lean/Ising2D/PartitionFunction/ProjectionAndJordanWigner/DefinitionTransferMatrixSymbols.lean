@@ -73,6 +73,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 
 namespace Ising2D
@@ -93,23 +94,23 @@ def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
 section PauliRelations
 
 /-! 以下は人手 `pauli_matrix_products`（`structured-latex/content/006_Z_Y_anticommutation.ts`）の証明を 1 段ずつ辿る。
-`calc` の各段の根拠は人手の行末の根拠と同じである。行列の積の段（`mat_mult`）だけは成分の計算を `simp` に任せる。 -/
+`calc` の各段の根拠は人手の行末の根拠と同じである。 -/
 
 /-- 人手の準備の鎖 `(-i)·i = -(i·i) = -(-1) = 1`。 -/
 theorem neg_I_mul_I : (-Complex.I) * Complex.I = 1 := by
   calc
-    -- ℂ の乗法と符号の計算
-    (-Complex.I) * Complex.I = -(Complex.I * Complex.I) := neg_mul _ _
-    -- `i·i = -1`
-    _ = -(-1) := by rw [Complex.I_mul_I]
-    -- ℂ の符号の計算
-    _ = 1 := neg_neg 1
+    -- `negative_i_times_complex_is_negation_of_i_times`（`z → i`）
+    (-Complex.I) * Complex.I = -(Complex.I * Complex.I) := neg_I_mul_eq_neg_of_I_mul _
+    -- `i_times_i_is_minus_one_in_cc`
+    _ = -(-1) := by rw [complex_I_mul_I, Complex.ofReal_neg, Complex.ofReal_one]
+    -- `double_negation_in_cc`（`z → 1`）
+    _ = 1 := complex_double_negation 1
 
 /-- 人手の準備の鎖 `i·(-i) = (-i)·i = 1`。 -/
 theorem I_mul_neg_I : Complex.I * (-Complex.I) = 1 := by
   calc
     -- `complex_numbers_form_a_field` の積の可換律
-    Complex.I * (-Complex.I) = (-Complex.I) * Complex.I := mul_comm _ _
+    Complex.I * (-Complex.I) = (-Complex.I) * Complex.I := complex_numbers_form_a_field_mul_comm _ _
     -- 直前の鎖
     _ = 1 := neg_I_mul_I
 
@@ -138,9 +139,24 @@ theorem pauliX_mul_pauliX : pauliX * pauliX = 1 := by
     -- `def_pauli_matrices`
     pauliX * pauliX = !![0, 1; 1, 0] * !![0, 1; 1, 0] := rfl
     -- `mat_mult`
-    _ = !![1, 0; 0, 1] := by
+    _ = !![0 * 0 + 1 * 1, 0 * 1 + 1 * 0; 1 * 0 + 0 * 1, 1 * 1 + 0 * 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![0 + 1 * 1, 0 + 1 * 0; 1 * 0 + 0, 1 * 1 + 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + 1 * 1, 0 + 0; 0 + 0, 1 * 1 + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`（2 か所へ同時に適用）
+    _ = !![0 + 1, 0 + 0; 0 + 0, 1 + 0] := by
+      simp only [complex_one_is_multiplicative_identity_right]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![1, 0; 0, 1 + 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![1, 0; 0, 1] := by
+      simp only [complex_numbers_form_a_field_add_zero]
     -- `def_kronecker_delta`
     _ = _ := twoByTwo_one_eq_kroneckerDelta
     -- `def_identity_matrix`
@@ -153,9 +169,23 @@ theorem pauliY_mul_pauliY : pauliY * pauliY = 1 := by
     -- `def_pauli_matrices`
     pauliY * pauliY = !![0, -Complex.I; Complex.I, 0] * !![0, -Complex.I; Complex.I, 0] := rfl
     -- `mat_mult`
-    _ = !![(-Complex.I) * Complex.I, 0; 0, Complex.I * (-Complex.I)] := by
+    _ = !![0 * 0 + (-Complex.I) * Complex.I, 0 * (-Complex.I) + (-Complex.I) * 0;
+          Complex.I * 0 + 0 * Complex.I, Complex.I * (-Complex.I) + 0 * 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![0 + (-Complex.I) * Complex.I, 0 + (-Complex.I) * 0;
+          Complex.I * 0 + 0, Complex.I * (-Complex.I) + 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + (-Complex.I) * Complex.I, 0 + 0; 0 + 0, Complex.I * (-Complex.I) + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![(-Complex.I) * Complex.I, 0; 0, Complex.I * (-Complex.I) + 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![(-Complex.I) * Complex.I, 0; 0, Complex.I * (-Complex.I)] := by
+      simp only [complex_numbers_form_a_field_add_zero]
     -- 上の準備
     _ = !![1, 0; 0, 1] := by rw [neg_I_mul_I, I_mul_neg_I]
     -- `def_kronecker_delta`
@@ -170,11 +200,29 @@ theorem pauliZ_mul_pauliZ : pauliZ * pauliZ = 1 := by
     -- `def_pauli_matrices`
     pauliZ * pauliZ = !![1, 0; 0, -1] * !![1, 0; 0, -1] := rfl
     -- `mat_mult`
-    _ = !![1, 0; 0, (-1) * (-1)] := by
+    _ = !![1 * 1 + 0 * 0, 1 * 0 + 0 * (-1); 0 * 1 + (-1) * 0, 0 * 0 + (-1) * (-1)] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-    -- ℂ で `(-1)·(-1) = 1`
-    _ = !![1, 0; 0, 1] := by rw [mul_neg_one, neg_neg]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![1 * 1 + 0, 1 * 0 + 0; 0 + (-1) * 0, 0 + (-1) * (-1)] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![1 * 1 + 0, 0 + 0; 0 + 0, 0 + (-1) * (-1)] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`
+    _ = !![1 + 0, 0 + 0; 0 + 0, 0 + (-1) * (-1)] := by
+      simp only [complex_one_is_multiplicative_identity_right]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![1 + 0, 0; 0, (-1) * (-1)] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![1, 0; 0, (-1) * (-1)] := by
+      simp only [complex_numbers_form_a_field_add_zero]
+    -- `minus_one_times_minus_one_is_one_in_cc`
+    _ = !![1, 0; 0, 1] := by
+      have h : (-1 : ℂ) * (-1) = 1 := by
+        simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
+      rw [h]
     -- `def_kronecker_delta`
     _ = _ := twoByTwo_one_eq_kroneckerDelta
     -- `def_identity_matrix`
@@ -186,9 +234,24 @@ theorem pauliX_mul_pauliZ_entries : pauliX * pauliZ = !![0, -1; 1, 0] := by
     -- `def_pauli_matrices`
     pauliX * pauliZ = !![0, 1; 1, 0] * !![1, 0; 0, -1] := rfl
     -- `mat_mult`
-    _ = !![0, -1; 1, 0] := by
+    _ = !![0 * 1 + 1 * 0, 0 * 0 + 1 * (-1); 1 * 1 + 0 * 0, 1 * 0 + 0 * (-1)] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![0 + 1 * 0, 0 + 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + 0, 0 + 1 * (-1); 1 * 1 + 0, 0 + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`（2 か所へ同時に適用）
+    _ = !![0 + 0, 0 + (-1); 1 + 0, 0 + 0] := by
+      simp only [complex_one_is_multiplicative_identity_left, complex_one_is_multiplicative_identity_right]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![0, -1; 1 + 0, 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![0, -1; 1, 0] := by
+      simp only [complex_numbers_form_a_field_add_zero]
 
 /-- 人手の反可換性の準備 `σ^x σ^y = (i 0; 0 -i)`。 -/
 theorem pauliX_mul_pauliY_entries : pauliX * pauliY = !![Complex.I, 0; 0, -Complex.I] := by
@@ -196,9 +259,25 @@ theorem pauliX_mul_pauliY_entries : pauliX * pauliY = !![Complex.I, 0; 0, -Compl
     -- `def_pauli_matrices`
     pauliX * pauliY = !![0, 1; 1, 0] * !![0, -Complex.I; Complex.I, 0] := rfl
     -- `mat_mult`
-    _ = !![Complex.I, 0; 0, -Complex.I] := by
+    _ = !![0 * 0 + 1 * Complex.I, 0 * (-Complex.I) + 1 * 0;
+          1 * 0 + 0 * Complex.I, 1 * (-Complex.I) + 0 * 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![0 + 1 * Complex.I, 0 + 1 * 0; 1 * 0 + 0, 1 * (-Complex.I) + 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + 1 * Complex.I, 0 + 0; 0 + 0, 1 * (-Complex.I) + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`（2 か所へ同時に適用）
+    _ = !![0 + Complex.I, 0 + 0; 0 + 0, (-Complex.I) + 0] := by
+      simp only [complex_one_is_multiplicative_identity_left]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![Complex.I, 0; 0, (-Complex.I) + 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![Complex.I, 0; 0, -Complex.I] := by
+      simp only [complex_numbers_form_a_field_add_zero]
 
 /-- 人手の反可換性の準備 `σ^z σ^y = (0 -i; -i 0)`。 -/
 theorem pauliZ_mul_pauliY_entries : pauliZ * pauliY = !![0, -Complex.I; -Complex.I, 0] := by
@@ -206,9 +285,25 @@ theorem pauliZ_mul_pauliY_entries : pauliZ * pauliY = !![0, -Complex.I; -Complex
     -- `def_pauli_matrices`
     pauliZ * pauliY = !![1, 0; 0, -1] * !![0, -Complex.I; Complex.I, 0] := rfl
     -- `mat_mult`
-    _ = !![0, -Complex.I; (-1) * Complex.I, 0] := by
+    _ = !![1 * 0 + 0 * Complex.I, 1 * (-Complex.I) + 0 * 0;
+          0 * 0 + (-1) * Complex.I, 0 * (-Complex.I) + (-1) * 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![1 * 0 + 0, 1 * (-Complex.I) + 0; 0 + (-1) * Complex.I, 0 + (-1) * 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + 0, 1 * (-Complex.I) + 0; 0 + (-1) * Complex.I, 0 + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`
+    _ = !![0 + 0, (-Complex.I) + 0; 0 + (-1) * Complex.I, 0 + 0] := by
+      simp only [complex_one_is_multiplicative_identity_left]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![0, (-Complex.I) + 0; (-1) * Complex.I, 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![0, -Complex.I; (-1) * Complex.I, 0] := by
+      simp only [complex_numbers_form_a_field_add_zero]
     -- `multiply_by_minus_one`（`-z := (-1)·z`）
     _ = !![0, -Complex.I; -Complex.I, 0] := by rw [neg_one_mul]
 
@@ -218,13 +313,28 @@ theorem pauliZ_mul_pauliX : pauliZ * pauliX = -(pauliX * pauliZ) := by
     -- `def_pauli_matrices`
     pauliZ * pauliX = !![1, 0; 0, -1] * !![0, 1; 1, 0] := rfl
     -- `mat_mult`
-    _ = !![0, 1; -1, 0] := by
+    _ = !![1 * 0 + 0 * 1, 1 * 1 + 0 * 0; 0 * 0 + (-1) * 1, 0 * 1 + (-1) * 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![1 * 0 + 0, 1 * 1 + 0; 0 + (-1) * 1, 0 + (-1) * 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + 0, 1 * 1 + 0; 0 + (-1) * 1, 0 + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`（2 か所へ同時に適用）
+    _ = !![0 + 0, 1 + 0; 0 + (-1), 0 + 0] := by
+      simp only [complex_one_is_multiplicative_identity_right]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![0, 1 + 0; -1, 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![0, 1; -1, 0] := by
+      simp only [complex_numbers_form_a_field_add_zero]
     -- ℂ で `0 = -0`（`-z` は `multiply_by_minus_one` の記号）
     _ = !![-0, 1; -1, -0] := by rw [neg_zero]
-    -- ℂ で `1 = -(-1)`
-    _ = !![-0, -(-1); -1, -0] := by rw [neg_neg]
+    -- `double_negation_in_cc`（`z → 1`）を右辺から左辺へ
+    _ = !![-0, -(-1); -1, -0] := by rw [complex_double_negation 1]
     -- `def_matrix_negation`
     _ = -!![0, -1; 1, 0] := by
       ext i j
@@ -239,13 +349,29 @@ theorem pauliY_mul_pauliX : pauliY * pauliX = -(pauliX * pauliY) := by
     -- `def_pauli_matrices`
     pauliY * pauliX = !![0, -Complex.I; Complex.I, 0] * !![0, 1; 1, 0] := rfl
     -- `mat_mult`
-    _ = !![-Complex.I, 0; 0, Complex.I] := by
+    _ = !![0 * 0 + (-Complex.I) * 1, 0 * 1 + (-Complex.I) * 0;
+          Complex.I * 0 + 0 * 1, Complex.I * 1 + 0 * 0] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![0 + (-Complex.I) * 1, 0 + (-Complex.I) * 0; Complex.I * 0 + 0, Complex.I * 1 + 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + (-Complex.I) * 1, 0 + 0; 0 + 0, Complex.I * 1 + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`（2 か所へ同時に適用）
+    _ = !![0 + (-Complex.I), 0 + 0; 0 + 0, Complex.I + 0] := by
+      simp only [complex_one_is_multiplicative_identity_right]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![-Complex.I, 0; 0, Complex.I + 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![-Complex.I, 0; 0, Complex.I] := by
+      simp only [complex_numbers_form_a_field_add_zero]
     -- ℂ で `0 = -0`
     _ = !![-Complex.I, -0; -0, Complex.I] := by rw [neg_zero]
-    -- ℂ で `i = -(-i)`
-    _ = !![-Complex.I, -0; -0, -(-Complex.I)] := by rw [neg_neg]
+    -- `double_negation_in_cc`（`z → i`）を右辺から左辺へ
+    _ = !![-Complex.I, -0; -0, -(-Complex.I)] := by rw [complex_double_negation Complex.I]
     -- `def_matrix_negation`
     _ = -!![Complex.I, 0; 0, -Complex.I] := by
       ext i j
@@ -260,15 +386,36 @@ theorem pauliY_mul_pauliZ_anticomm : pauliY * pauliZ = -(pauliZ * pauliY) := by
     -- `def_pauli_matrices`
     pauliY * pauliZ = !![0, -Complex.I; Complex.I, 0] * !![1, 0; 0, -1] := rfl
     -- `mat_mult`
-    _ = !![0, (-Complex.I) * (-1); Complex.I, 0] := by
+    _ = !![0 * 1 + (-Complex.I) * 0, 0 * 0 + (-Complex.I) * (-1);
+          Complex.I * 1 + 0 * 0, Complex.I * 0 + 0 * (-1)] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-    -- ℂ で `(-i)·(-1) = i`
-    _ = !![0, Complex.I; Complex.I, 0] := by rw [mul_neg_one, neg_neg]
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
+    _ = !![0 + (-Complex.I) * 0, 0 + (-Complex.I) * (-1); Complex.I * 1 + 0, Complex.I * 0 + 0] := by
+      simp only [complex_zero_times_is_zero]
+    -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
+    _ = !![0 + 0, 0 + (-Complex.I) * (-1); Complex.I * 1 + 0, 0 + 0] := by
+      simp only [complex_times_zero_is_zero]
+    -- `complex_one_is_multiplicative_identity`
+    _ = !![0 + 0, 0 + (-Complex.I) * (-1); Complex.I + 0, 0 + 0] := by
+      simp only [complex_one_is_multiplicative_identity_right]
+    -- `complex_zero_plus_is_original`（3 か所へ同時に適用）
+    _ = !![0, (-Complex.I) * (-1); Complex.I + 0, 0] := by
+      simp only [complex_zero_plus_is_original]
+    -- 加法の単位元（`complex_numbers_form_a_field`）
+    _ = !![0, (-Complex.I) * (-1); Complex.I, 0] := by
+      simp only [complex_numbers_form_a_field_add_zero]
+    -- 積の可換律（`complex_numbers_form_a_field`）
+    _ = !![0, (-1) * (-Complex.I); Complex.I, 0] := by
+      rw [complex_numbers_form_a_field_mul_comm (-Complex.I) (-1)]
+    -- `multiply_by_minus_one`（`-z := (-1)·z`）
+    _ = !![0, -(-Complex.I); Complex.I, 0] := by rw [neg_one_mul]
+    -- `double_negation_in_cc`（`z → i`）
+    _ = !![0, Complex.I; Complex.I, 0] := by rw [complex_double_negation Complex.I]
     -- ℂ で `0 = -0`
     _ = !![-0, Complex.I; Complex.I, -0] := by rw [neg_zero]
-    -- ℂ で `i = -(-i)`
-    _ = !![-0, -(-Complex.I); -(-Complex.I), -0] := by rw [neg_neg]
+    -- `double_negation_in_cc`（`z → i`）を右辺から左辺へ
+    _ = !![-0, -(-Complex.I); -(-Complex.I), -0] := by rw [complex_double_negation Complex.I]
     -- `def_matrix_negation`
     _ = -!![0, -Complex.I; -Complex.I, 0] := by
       ext i j
@@ -448,8 +595,8 @@ theorem pauliY_transpose : pauliYᵀ = -pauliY := by
     _ = !![0, Complex.I; -Complex.I, 0] := rfl
     -- ℂ で `0 = -0`（`-z` は `multiply_by_minus_one` の記号）
     _ = !![-0, Complex.I; -Complex.I, -0] := by rw [neg_zero]
-    -- ℂ で `i = -(-i)`（`-z` は `multiply_by_minus_one` の記号）
-    _ = !![-0, -(-Complex.I); -Complex.I, -0] := by rw [neg_neg]
+    -- `double_negation_in_cc`（`z → i`）を右辺から左辺へ
+    _ = !![-0, -(-Complex.I); -Complex.I, -0] := by rw [complex_double_negation Complex.I]
     -- `def_matrix_negation`
     _ = -!![0, -Complex.I; Complex.I, 0] := by
       ext i j

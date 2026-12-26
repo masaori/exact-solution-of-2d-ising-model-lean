@@ -63,6 +63,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 
 namespace Ising2D
 
@@ -94,30 +95,14 @@ noncomputable def adjacentSpinProductSum (μ : SpinConf M) : ℝ :=
 
 /-! ## 中間目標「`D` は対角行列」 -/
 
-/-- `Conf M` の添字を有限番号へ付け替え、本文の `finite_sum_of_matrices_entrywise` を適用する。 -/
+/-- `finite_sum_of_matrices_entrywise` を `D = ∑_m σ^z_mσ^z_{m+1}` へ当てた形（人手の `M_col` は Lean の `n + 1`）。
+Lean の主張は本文の範囲外の `M = 0`（項の無い和）も含む。 -/
 theorem sum_sigmaZ_sigmaZ_apply_entry (p q : Conf M) :
     (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q
       = ∑ m : Fin M, (sigmaZ m * sigmaZ (nextSite m)) p q := by
   cases M with
-  | zero => simp
-  | succ n =>
-    let e := Fintype.equivFin (Conf (n + 1))
-    let L (A : Matrix (Conf (n + 1)) (Conf (n + 1)) ℂ) := Matrix.reindex e e A
-    have hsum := finite_sum_of_matrices_entrywise n
-      (fun m : Fin (n + 1) => L (sigmaZ m * sigmaZ (nextSite m))) (e p) (e q)
-    have hmap : L (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m))
-        = ∑ m : Fin (n + 1), L (sigmaZ m * sigmaZ (nextSite m)) := by
-      ext i j
-      simp [L, Matrix.sum_apply]
-    calc (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m)) p q
-        = (L (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m))) (e p) (e q) := by
-            simp only [L, Matrix.reindex_apply,
-              Matrix.submatrix_apply, e.symm_apply_apply]
-      _ = (∑ m : Fin (n + 1), L (sigmaZ m * sigmaZ (nextSite m))) (e p) (e q) := by rw [hmap]
-      _ = ∑ m : Fin (n + 1), (L (sigmaZ m * sigmaZ (nextSite m))) (e p) (e q) := hsum
-      _ = ∑ m : Fin (n + 1), (sigmaZ m * sigmaZ (nextSite m)) p q := by
-            simp only [L, Matrix.reindex_apply,
-              Matrix.submatrix_apply, e.symm_apply_apply]
+  | zero => rfl                                              -- 本文の範囲外の `M = 0`: 項の無い和の成分は `0`
+  | succ n => exact finite_sum_of_matrices_entrywise n _ p q -- `finite_sum_of_matrices_entrywise`
 
 /-- **人手の中間目標「`D` は対角行列」の鎖**（`p ≠ q`）: `D = ∑_m σ^z_mσ^z_{m+1}` について `D_{pq} = 0_ℂ`。
 
@@ -231,8 +216,8 @@ theorem V1PauliForm_apply_configBasisIso (K1 : ℝ) (μ μ' : SpinConf M) :
         by_cases h : μ = μ'
         · rw [if_pos (congrArg (configBasisIso M) h), if_pos h, one_mul]
           rfl                                                 -- `d(μ)` の定義
-        · rw [if_neg (fun hc => h (configBasisIso_injective_via_numbering hc)), if_neg h, zero_mul,
-            Complex.ofReal_zero]                              -- `0_ℂ = (0)_ℂ`（`inclusion_rr_to_cc` の略記）
+        · rw [if_neg (fun hc => h (configBasisIso_injective_via_numbering hc)), if_neg h, real_zero_times_is_zero,
+            Complex.ofReal_zero]                              -- `real_zero_times_is_zero` と `0_ℂ = (0)_ℂ`（`inclusion_rr_to_cc` の略記）
 
 /-- **人手 `first_transfer_matrix_pauli_form`: `V_1 = exp(K_1 ∑_{m=1}^{M_col} σ^z_m σ^z_{m+1})`。** -/
 theorem first_transfer_matrix_pauli_form (K1 : ℝ) : V1 M K1 = V1PauliForm M (K1 : ℂ) := by

@@ -602,11 +602,13 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
 &&(\because\ \blkref{def_transfer_matrix}) \\
 &= \exp\!\left(K_1\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu(m+1)\right)
    \exp\!\left(K_2\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu'(m)\right)
-&&(\because\ \delta_{\mu=\nu}\ \text{: only when}\ \nu=\mu\ \text{is it}\ 1\ \text{; otherwise it is}\ 0) \\
+&&(\because\ \blkref{finite_sum_with_single_nonzero_term}\text{: }\delta_{\mu=\nu}\ \text{is, only for}\ \nu=\mu\ \text{, equal to}\ 1\ \text{and otherwise equal to}\ 0\ \text{, and for }\nu\neq\mu\ \text{the terms are, by}\ \blkref{real_zero_times_is_zero}\ \text{and}\ \blkref{complex_zero_times_is_zero}\ \text{, equal to}\ 0) \\
 &= \exp\!\left(K_1\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu(m+1) + K_2\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu'(m)\right)
 &&(\because\ \blkref{theorem_exp_product}\ \text{applied with}\ n=1,\ K=\mathbb{R}\ \text{substituted; gathering the product in}\ \mathbb{C}\ \text{into the inclusion of the product of real numbers is done by}\ \blkref{real_inclusion_preserves_product}) \\
+&= \exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} K_1\,\mu(m)\mu(m+1) + \sum_{m=1}^{M_{\mathrm{col}}} K_2\,\mu(m)\mu'(m)\right)
+&&(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ \text{applied to the two sums}) \\
 &= \exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} \bigl(K_1\,\mu(m)\mu(m+1) + K_2\,\mu(m)\mu'(m)\bigr)\right)
-&&(\because\ \mathbb{R}\ \text{: its distributivity, and termwise addition of finite sums})
+&&(\because\ \blkref{finite_sum_of_real_sums})
 \end{aligned}`,
       ),
       paragraph(["Intermediate goal: the entries of the powers of the matrix."]),
@@ -662,7 +664,7 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
 &&(\because\ \text{induction hypothesis}\ (\ast)) \\
 &= \sum_{\mu^{(r+1)} \in \mathfrak{M}} \ \sum_{(\mu^{(2)},\dots,\mu^{(r)}) \in \mathfrak{M}^{r-1}}
    \left( \prod_{k=1}^{r} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})} \right) A_{\mathrm{ord}(\mu^{(r+1)}),\mathrm{ord}(\mu^{(r+2)})}
-&&(\because\ \text{distributivity for finite sums}\ \left(\textstyle\sum_\lambda x_\lambda\right) y = \textstyle\sum_\lambda x_\lambda y) \\
+&&(\because\ \blkref{finite_sum_of_complex_numbers_times_complex_number}\ \text{:}\ \left(\textstyle\sum_\lambda x_\lambda\right) y = \textstyle\sum_\lambda x_\lambda y) \\
 &= \sum_{(\mu^{(2)},\dots,\mu^{(r+1)}) \in \mathfrak{M}^{r}} \ \prod_{k=1}^{r+1} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})}
 &&(\because\ \mathfrak{M} \times \mathfrak{M}^{r-1} \to \mathfrak{M}^{r}\ \text{: reindexing by this bijection, and putting the last factor into the finite product})
 \end{aligned}`,
@@ -2023,7 +2025,7 @@ D_{kk}
 \end{cases}
   &&(\because \blkref{config_numbering_equals_kronecker_numbering}) \\
 &= \delta_{\mu=\mu'}\exp\!\left(K_1\sum_{m=1}^{M_{\mathrm{col}}}\mu(m)\mu(m+1)\right)
-  &&(\because \blkref{row_configuration_numbering_bijective}\text{: by injectivity, }\mathrm{ord}(\mu)=\mathrm{ord}(\mu')\iff\mu=\mu') \\
+  &&(\because \blkref{row_configuration_numbering_bijective}\text{: by injectivity, }\mathrm{ord}(\mu)=\mathrm{ord}(\mu')\iff\mu=\mu'\text{. For }\mu\neq\mu'\text{, the equality }0\cdot\exp(\cdots)=0\text{ is }\blkref{real_zero_times_is_zero}) \\
 &= (V_1)_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
   &&(\because \blkref{def_transfer_matrix})
 \end{aligned}`,
@@ -2225,8 +2227,8 @@ v
       paragraph([
         "This is incompatible with ",
         math(String.raw`u<v`),
-        " (asymmetry of the order of ",
-        math(String.raw`\mathbb{R}`),
+        " (",
+        ref("real_less_than_is_asymmetric"),
         ").",
       ]),
       paragraph(["The case ", math(String.raw`\log v=\log u`), "."]),
@@ -2755,7 +2757,11 @@ m\ \text{odd} & (b^{(m)})_{ij} = (\sigma^x)_{ij} = 0_{\mathbb{C}} = (0)_{\mathbb
         ref("indexed_hyperbolic_abbreviations_positive"),
         " applies, and from ",
         math(String.raw`s_2 > 0`),
-        " we likewise get ",
+        " we get ",
+        math(String.raw`2s_2 > 0`),
+        " (by ",
+        ref("real_product_of_positives_is_positive"),
+        "), and hence likewise ",
         math(String.raw`q > 0`),
         ". Finally, for ",
         math(String.raw`x, y \in \mathbb{R}`),
@@ -2774,6 +2780,8 @@ x_{\mathbb{C}} - y_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_product}) \\
 &= \bigl(x + (-1)\,y\bigr)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}\ \text{applied to 2 terms}) \\
+&= \bigl(x + (-y)\bigr)_{\mathbb{C}}
+&&(\because \blkref{real_minus_one_times_is_negation}) \\
 &= (x - y)_{\mathbb{C}}
 &&(\because \text{the arithmetic operations of real numbers})
 \end{aligned}`,
@@ -2945,8 +2953,10 @@ B_\tau^{\,2p+2}
 &&(\because \text{the intermediate goal on the entries of each term}) \\
 &= \Bigl(\sum_{m=0}^{N}\frac{\tau^m + (-\tau)^m}{2\cdot m!}\Bigr)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}) \\
+&= \Bigl(\frac{1}{2}\sum_{m=0}^{N}\Bigl(\frac{\tau^m}{m!} + \frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
+&&(\because \text{writing each term as}\ \tfrac{1}{2}(\cdots)\ \text{,}\ \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \Bigl(\frac{1}{2}\Bigl(\sum_{m=0}^{N}\frac{\tau^m}{m!} + \sum_{m=0}^{N}\frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
-&&(\because \text{distributivity of finite sums of real numbers}) \\
+&&(\because \blkref{finite_sum_of_real_sums}) \\
 &= \Bigl(\frac{E_N(\tau) + E_N(-\tau)}{2}\Bigr)_{\mathbb{C}}
 &&(\because E_N\ \text{by definition})
 \end{aligned}`,
@@ -2965,8 +2975,10 @@ B_\tau^{\,2p+2}
 &&(\because \text{the intermediate goal on the entries of each term}) \\
 &= \Bigl(\sum_{m=0}^{N}\frac{\tau^m - (-\tau)^m}{2\cdot m!}\Bigr)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}) \\
+&= \Bigl(\frac{1}{2}\sum_{m=0}^{N}\Bigl(\frac{\tau^m}{m!} - \frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
+&&(\because \text{writing each term as}\ \tfrac{1}{2}(\cdots)\ \text{,}\ \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \Bigl(\frac{1}{2}\Bigl(\sum_{m=0}^{N}\frac{\tau^m}{m!} - \sum_{m=0}^{N}\frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
-&&(\because \text{distributivity of finite sums of real numbers}) \\
+&&(\because \blkref{finite_sum_of_real_differences}) \\
 &= \Bigl(\frac{E_N(\tau) - E_N(-\tau)}{2}\Bigr)_{\mathbb{C}}
 &&(\because E_N\ \text{by definition})
 \end{aligned}`,
@@ -2999,7 +3011,7 @@ B_\tau^{\,2p+2}
 &= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) + \bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|
 &&(\because \text{the arithmetic operations of real numbers}) \\
 &\le \frac{u_N + v_N}{2}
-&&(\because \text{triangle inequality for the absolute value of real numbers})
+&&(\because \blkref{real_abs_triangle_inequality})
 \end{aligned}`,
       ),
       paragraph([
@@ -3018,10 +3030,14 @@ B_\tau^{\,2p+2}
 &&(\because \blkref{abs_basic_properties}\ (5)) \\
 &= \Bigl|\frac{E_N(\tau) - E_N(-\tau)}{2} - \frac{\exp(\tau) - \exp(-\tau)}{2}\Bigr|
 &&(\because \blkref{def_cosh_sinh}) \\
-&= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) - \bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|
+&= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) + (-1)\bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|
 &&(\because \text{the arithmetic operations of real numbers}) \\
-&\le \frac{u_N + v_N}{2}
-&&(\because \text{triangle inequality for the absolute value of real numbers})
+&\le \frac{u_N + \bigl|(-1)\bigl(E_N(-\tau) - \exp(-\tau)\bigr)\bigr|}{2}
+&&(\because \blkref{real_abs_triangle_inequality}) \\
+&= \frac{u_N + |-1|\,v_N}{2}
+&&(\because \blkref{real_abs_of_product}) \\
+&= \frac{u_N + v_N}{2}
+&&(\because |-1| = 1)
 \end{aligned}`,
       ),
       paragraph([
@@ -3470,7 +3486,7 @@ A
 &= \left(\exp\!\left(K_2\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu'(m)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{def_transfer_matrix}) \\
 &= \left(\exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
-   &&(\because \mathbb{R}\text{: distributivity}) \\
+   &&(\because \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \left(\prod_{m=1}^{M_{\mathrm{col}}}\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{theorem_exp_product}\text{ with }n=1,\ K=\mathbb{R}\text{ applied repeatedly to the finite sum}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
@@ -3558,10 +3574,39 @@ A
         " and the others are ",
         math(String.raw`I`),
         "\").",
+        " Hence, applying ",
+        ref("commuting_with_scalar_multiple"),
+        " twice, ",
+        math(String.raw`K_2^*\sigma_m^x`),
+        " and ",
+        math(String.raw`K_2^*\sigma_{m'}^x`),
+        " also commute. For commuting ",
+        math(String.raw`A, B`),
+        " we have ",
+        math(String.raw`\exp(A)\exp(B)=\exp(A+B)=\exp(B+A)=\exp(B)\exp(A)`),
+        " (by ",
+        ref("theorem_exp_product"),
+        " and ",
+        ref("matrix_sum_is_commutative"),
+        "), so their exponentials also commute with each other, and the product ",
+        math(String.raw`\prod_{m=1}^{M_{\mathrm{col}}}`),
+        " below does not depend on the order of its factors. Turning the exponential of the finite sum into a product is done by induction, starting from ",
+        math(String.raw`\exp(O)=I`),
+        " for the sum ",
+        math(String.raw`O`),
+        " with no terms (",
+        ref("theorem_exp_zero"),
+        ") and adding one term at a time. The added term commutes with each of the terms added so far, hence with their sum (",
+        ref("commuting_with_finite_sum"),
+        "), so ",
+        ref("theorem_exp_product"),
+        " applies.",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
+&= \exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}}K_2^*\sigma_m^x\right)
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\exp\!\left(K_2^*\sigma_m^x\right)
    &&(\because \blkref{theorem_exp_product}\text{ applied repeatedly to the finite sum of the mutually commuting }K_2^*\sigma_m^x\text{}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(I\boxtimes\cdots\boxtimes\exp\!\left(K_2^*\sigma^x\right)\boxtimes\cdots\boxtimes I\right)

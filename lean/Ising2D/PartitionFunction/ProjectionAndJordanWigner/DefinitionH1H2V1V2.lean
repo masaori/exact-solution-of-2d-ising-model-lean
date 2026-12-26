@@ -87,6 +87,15 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 
 namespace Ising2D
 
@@ -187,18 +196,21 @@ Lean の `H1plus` は境界項の係数 `-1` を `lastSign (-1)` に持たせた
 theorem H1plus_eq_sub (r : ℕ) :
     H1plus (r + 2)
       = (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) - Y (Fin.last (r + 1)) * Z 0 := by
-  rw [H1plus, Fin.sum_univ_castSucc, sub_eq_add_neg]
+  have hsplit := linear_combination_splits_off_last_term
+    (fun m : Fin (r + 2) => lastSign (-1) m) (fun m : Fin (r + 2) => Y m * Z (nextSite m))
+  simp only [matLinComb] at hsplit
+  rw [H1plus, hsplit, sub_eq_add_neg_tensorPow]
   congr 1
   · refine Finset.sum_congr rfl fun m _ => ?_
     have hlt : ((Fin.castSucc m : Fin (r + 2)) : ℕ) + 1 < r + 2 := by
       simp only [Fin.val_castSucc]; omega
     have hnext : nextSite (Fin.castSucc m) = Fin.succ m :=
       Fin.ext (by rw [nextSite_val_of_lt hlt]; simp)
-    rw [lastSign_of_not_last (Nat.ne_of_lt hlt), one_smul, hnext]
+    rw [lastSign_of_not_last (Nat.ne_of_lt hlt), one_smul_tensorPow, hnext]
   · have hlast : ((Fin.last (r + 1) : Fin (r + 2)) : ℕ) + 1 = r + 2 := by simp
     have hnext : nextSite (Fin.last (r + 1)) = 0 :=
       Fin.ext (by rw [nextSite_val_of_last hlast]; rfl)
-    rw [lastSign_of_last hlast, hnext, neg_one_smul]
+    rw [lastSign_of_last hlast, hnext, ← neg_eq_neg_one_smul_tensorPow]
 
 /-- **人手本文 `def_H2` の `H_2 = Z_1 Y_1 + Z_2 Y_2 + ⋯ + Z_M Y_M`**。 -/
 noncomputable def H2 (M : ℕ) : TensorPow M := ∑ m : Fin M, Z m * Y m
@@ -215,16 +227,27 @@ Step 0–2 の単一サイト計算とクロネッカー積への持ち上げは
 `Z_m Y_m = -√-1 σ^x_m`（`Ising2D.Z_mul_Y_same`）より `√-1 H_2 = ∑_m σ^x_m`。 -/
 theorem I_smul_H2_eq_sum_sigmaX :
     (Complex.I • H2 M) = ∑ m : Fin M, sigmaX m := by
-  rw [H2, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  have hsite : Z m * Y m = (-Complex.I) • sigmaX m :=
-    calc Z m * Y m
-        = siteProd M (jwFamily m pauliZ) * siteProd M (jwFamily m pauliY) := by
-          rw [Z_prefix_kronecker_form, Y_prefix_kronecker_form]
-      _ = (-Complex.I) • sigmaX m := by
-        simpa only [Z_eq_siteProd, Y_eq_siteProd] using Z_mul_Y_same m
-  rw [hsite, smul_smul]
-  norm_num [Complex.I_mul_I]
+  -- 人手 Step 2 の直後の鎖 `σ^x_m = i Z_m Y_m`
+  have hterm : ∀ m : Fin M, sigmaX m = Complex.I • (Z m * Y m) := fun m => by
+    have hsite : Z m * Y m = (-Complex.I) • sigmaX m :=
+      calc Z m * Y m
+          = siteProd M (jwFamily m pauliZ) * siteProd M (jwFamily m pauliY) := by
+            rw [Z_prefix_kronecker_form, Y_prefix_kronecker_form]
+        _ = (-Complex.I) • sigmaX m := by
+          simpa only [Z_eq_siteProd, Y_eq_siteProd] using Z_mul_Y_same m
+    calc sigmaX m
+        = (1 : ℂ) • sigmaX m := (one_smul_tensorPow _).symm    -- `scalar_multiple_by_one`
+      _ = ((-Complex.I) * Complex.I) • sigmaX m := by
+          rw [complex_neg_I_mul_I]                             -- `negative_i_times_i_is_one_in_cc`
+      _ = (Complex.I * (-Complex.I)) • sigmaX m := by
+          rw [complex_numbers_form_a_field_mul_comm Complex.I] -- 積の可換律（`complex_numbers_form_a_field`）
+      _ = Complex.I • ((-Complex.I) • sigmaX m) :=
+          (scalar_multiple_is_associative_tensorPow _ _ _).symm -- `scalar_multiple_is_associative`
+      _ = Complex.I • (Z m * Y m) := by rw [hsite]             -- Step 2
+  rw [H2, Finset.sum_congr rfl fun m _ => hterm m]
+  cases M with
+  | zero => ext I J; exact complex_times_zero_is_zero _      -- 本文の範囲外の `M = 0`: 項の無い和の成分は `0`
+  | succ r => exact (finite_sum_smul_tensorPow Complex.I r _).symm -- `finite_sum_of_scalar_multiples`
 
 /-! ## 双曲線関数の添字つき略記 -/
 
@@ -269,10 +292,10 @@ theorem indexedHyperbolicAbbreviations_pos
       0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).c2star ∧
       0 < (indexedHyperbolicAbbreviations K1 K2 K1star K2star).s2star := by
   -- 人手本文の第1段: 正の結合定数を二倍しても正である。
-  have h2K1 : 0 < 2 * K1 := mul_pos (by norm_num) hK1
-  have h2K1star : 0 < 2 * K1star := mul_pos (by norm_num) hK1star
-  have h2K2 : 0 < 2 * K2 := mul_pos (by norm_num) hK2
-  have h2K2star : 0 < 2 * K2star := mul_pos (by norm_num) hK2star
+  have h2K1 : 0 < 2 * K1 := real_product_of_positives_is_positive _ _ (by norm_num) hK1
+  have h2K1star : 0 < 2 * K1star := real_product_of_positives_is_positive _ _ (by norm_num) hK1star
+  have h2K2 : 0 < 2 * K2 := real_product_of_positives_is_positive _ _ (by norm_num) hK2
+  have h2K2star : 0 < 2 * K2star := real_product_of_positives_is_positive _ _ (by norm_num) hK2star
   -- 人手本文の第2段: 各正の引数で `cosh x > sinh x > 0` を得る（`cosh_sinh_basic_properties` (3)）。
   have h3K1 := cosh_sinh_basic_properties_3 h2K1
   have h3K1star := cosh_sinh_basic_properties_3 h2K1star

@@ -17,7 +17,7 @@
 | 準備 1 の Y_m・Z_{m+1} の各 1 行（準備 1 の表示を m ≤ M_col−1・m → m+1 で引く） | `check_chain.sage` | 厳密 |
 | 準備 1 の σ_m^zσ_{m+1}^z の 4 行（def_site_pauli_matrices、kronecker_product_rule (1)、右単位、左単位） | `check_chain.sage` | 厳密 |
 | 準備 2 の Y_M の 1 行（準備 1 の Y_m の表示を m → M）・Z_1 の 2 行、ε の 1 行、σ_M^zσ_1^z の 4 行 | `check_chain.sage` | 厳密 |
-| 準備 3 の 11 行（i(Y_mZ_{m+1}) から σ_m^zσ_{m+1}^z まで） | `check_chain.sage` | 厳密 |
+| 準備 3 の 12 行（i(Y_mZ_{m+1}) から σ_m^zσ_{m+1}^z まで） | `check_chain.sage` | 厳密 |
 | 準備 4 の 17 行（−(i(Y_MZ_1)) から εG まで） | `check_chain.sage` | 厳密 |
 | 最後の鎖の 7 行（iH_1^{(+)} から D_0 + εG まで） | `check_chain.sage` | 厳密 |
 | 引いた 1 サイトの積 σ^yσ^x = (−i)σ^z・σ^xσ^z = (−i)σ^y | `../pauli_y_times_pauli_x/`・`../pauli_x_times_pauli_z/` | 厳密 |
@@ -46,7 +46,7 @@
 
 | ファイル | 検査内容 | ステータス | 結果 |
 |---|---|---|---|
-| `check_chain.sage` | 準備 1〜4 と最後の鎖の全ての行、主張（M_col = 2..5） | 実行済み | PASS（等号・主張 486 件、否定コントロール 30 件） |
+| `check_chain.sage` | 準備 1〜4 と最後の鎖の全ての行、主張（M_col = 2..5） | 実行済み | PASS（等号・主張 496 件、否定コントロール 30 件） |
 
 旧い浮動小数点の検算 `../053_claim_even_sector_closing/check_03` は対象ラベルを宣言していない（M = 2..5 で残差 0）。
 

@@ -27,6 +27,8 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionSymmetrized
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 
 namespace Ising2D
 
@@ -93,9 +95,12 @@ theorem physicalV1halfC_eq_map (K1 : ℝ) :
 theorem physicalV2C_eq_map (K2 : ℝ) :
     V2 M K2 = (physicalV2R M K2).map Complex.ofRealHom := by
   ext I J
-  rw [V2_apply, physicalV2R, Matrix.map_apply, Matrix.of_apply, Complex.ofRealHom_eq_coe,
-    Finset.mul_sum]
+  rw [V2_apply, physicalV2R, Matrix.map_apply, Matrix.of_apply, Complex.ofRealHom_eq_coe]
   simp only [mul_assoc]
+  cases M with
+  | zero => rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty, real_times_zero_is_zero]
+                                                    -- 本文の範囲外の `M = 0`: 項の無い和
+  | succ n => rw [finite_sum_of_real_scalar_multiples_succ]
 
 /-- **章 011 の実行列 `W` と複素 `TensorPow` 上の対称化転送行列は同じ成分を持つ。**
 

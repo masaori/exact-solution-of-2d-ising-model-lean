@@ -37,6 +37,7 @@ import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndCon
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.EvenEigenvectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 
 namespace Ising2D
 
@@ -157,7 +158,7 @@ theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
   -- Step 2: `ε` は `G^{(+)}` の括弧の中（境界符号を一般の `ηsign` にした `Σ lastSign ηsign m • Y_mZ_{m+1}`）とも可換
   have hH1 : Commute (epsilon M) (H1 M ηsign) := by
     cases M with
-    | zero => simp [H1]
+    | zero => exact Commute.zero_right _          -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
     | succ r =>
       rw [H1]
       exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) _ fun m =>
@@ -198,14 +199,16 @@ theorem H1JordanWigner_mulVec_eq_H1 {ηsign η : ℂ} (hM : 2 ≤ M) (hηsign : 
     calc
       endMap (-(epsilon M * Y m * Z (nextSite m))) f
           = endMap ((-1 : ℂ) • (epsilon M * (Y m * Z (nextSite m)))) f := by
-              rw [neg_one_smul, mul_assoc]
+              rw [neg_eq_neg_one_smul_tensorPow, mat_mult_associative_tensorPow]
+                                                        -- `negation_is_scalar_multiple_by_minus_one`・`mat_mult_associative`
       _ = (-1 : ℂ) • endMap (epsilon M) (endMap (Y m * Z (nextSite m)) f) := by
               rw [V1_restriction_endMap_smul_apply, V1_restriction_endMap_mul_apply]  -- `end` の線型性と積の保存
       _ = (-1 : ℂ) • (η • endMap (Y m * Z (nextSite m)) f) := by rw [hWf]          -- Step 3
       _ = (-η) • endMap (Y m * Z (nextSite m)) f := by rw [smul_smul, neg_one_mul]
       _ = endMap ((-η) • (Y m * Z (nextSite m))) f :=
               (V1_restriction_endMap_smul_apply _ _ _).symm                          -- `end` の線型性
-  · rw [if_neg hm, lastSign_of_not_last hm, one_smul]
+  · -- 境界でない項は両辺で同じ。係数 `lastSign ηsign m = 1` は Lean だけの書き方で、`end` の線型性で外へ出して消す
+    rw [if_neg hm, lastSign_of_not_last hm, V1_restriction_endMap_smul_apply, one_smul]
 
 /-- 人手本文 Step 4: 二つの指数生成子は `η`-固有ベクトルへの作用が一致する（`\hat{G}f = \hat{G}^{(+)}f`）。 -/
 theorem V1_generators_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M) (hηsign : ηsign = -η)

@@ -22,6 +22,7 @@
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimTwoByTwoTransferIdentity
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfNonzeroIsNonzero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 
 namespace Ising2D
@@ -118,7 +119,8 @@ theorem second_dual_coupling_relation {K2 : ℝ} (hK2 : 0 < K2) :
   have h3 := cosh_sinh_basic_properties_3 hK2
   have hs : Real.sinh K2 ≠ 0 := ne_of_gt h3.2
   have hc : Real.cosh K2 ≠ 0 := ne_of_gt (h3.2.trans h3.1)
-  have hsc : Real.sinh K2 * Real.cosh K2 ≠ 0 := mul_ne_zero hs hc
+  have hsc : Real.sinh K2 * Real.cosh K2 ≠ 0 := 
+    real_product_of_nonzero_is_nonzero _ _ hs hc     -- `real_product_of_nonzero_is_nonzero`
   calc
     Real.sinh (2 * K2) * Real.sinh (2 * Kstar K2) =
         (2 * Real.sinh K2 * Real.cosh K2) * Real.sinh (2 * Kstar K2) := by
@@ -135,13 +137,11 @@ theorem second_dual_coupling_relation {K2 : ℝ} (hK2 : 0 < K2) :
     _ = Real.sinh K2 * Real.cosh K2 *
         (Real.cosh K2 / Real.sinh K2 -
           Real.sinh K2 / Real.cosh K2) := by
-            congr 1
-            field_simp
+            rw [one_div_div]
     _ = Real.sinh K2 * Real.cosh K2 *
         ((Real.cosh K2 ^ 2 - Real.sinh K2 ^ 2) /
           (Real.sinh K2 * Real.cosh K2)) := by
-            congr 1
-            field_simp
+            rw [div_sub_div _ _ hs hc, sq, sq]       -- 分数の通分
     _ = (Real.sinh K2 * Real.cosh K2 *
         (Real.cosh K2 ^ 2 - Real.sinh K2 ^ 2)) /
           (Real.sinh K2 * Real.cosh K2) := by

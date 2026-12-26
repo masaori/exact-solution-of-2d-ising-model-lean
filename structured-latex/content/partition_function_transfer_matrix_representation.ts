@@ -592,11 +592,13 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
 &&(\because\ \blkref{def_transfer_matrix}) \\
 &= \exp\!\left(K_1\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu(m+1)\right)
    \exp\!\left(K_2\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu'(m)\right)
-&&(\because\ \delta_{\mu=\nu}\ \text{は}\ \nu=\mu\ \text{のときだけ}\ 1\ \text{で他は}\ 0) \\
+&&(\because\ \blkref{finite_sum_with_single_nonzero_term}\text{。}\delta_{\mu=\nu}\ \text{は}\ \nu=\mu\ \text{のときだけ}\ 1\ \text{で他は}\ 0\ \text{であり、}\nu\neq\mu\ \text{の項は}\ \blkref{real_zero_times_is_zero}\ \text{と}\ \blkref{complex_zero_times_is_zero}\ \text{より}\ 0) \\
 &= \exp\!\left(K_1\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu(m+1) + K_2\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu'(m)\right)
 &&(\because\ \blkref{theorem_exp_product}\ \text{を}\ n=1,\ K=\mathbb{R}\ \text{へ適用する。}\ \mathbb{C}\ \text{の積を実数の積の包含へまとめるのは}\ \blkref{real_inclusion_preserves_product}) \\
+&= \exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} K_1\,\mu(m)\mu(m+1) + \sum_{m=1}^{M_{\mathrm{col}}} K_2\,\mu(m)\mu'(m)\right)
+&&(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ \text{を二つの和へ}) \\
 &= \exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} \bigl(K_1\,\mu(m)\mu(m+1) + K_2\,\mu(m)\mu'(m)\bigr)\right)
-&&(\because\ \mathbb{R}\ \text{の分配律と有限和の項別加法})
+&&(\because\ \blkref{finite_sum_of_real_sums})
 \end{aligned}`,
       ),
       paragraph(["中間目標: 行列の冪の成分。"]),
@@ -650,7 +652,7 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
 &&(\because\ \text{帰納法の仮定}\ (\ast)) \\
 &= \sum_{\mu^{(r+1)} \in \mathfrak{M}} \ \sum_{(\mu^{(2)},\dots,\mu^{(r)}) \in \mathfrak{M}^{r-1}}
    \left( \prod_{k=1}^{r} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})} \right) A_{\mathrm{ord}(\mu^{(r+1)}),\mathrm{ord}(\mu^{(r+2)})}
-&&(\because\ \text{有限和に対する分配律}\ \left(\textstyle\sum_\lambda x_\lambda\right) y = \textstyle\sum_\lambda x_\lambda y) \\
+&&(\because\ \blkref{finite_sum_of_complex_numbers_times_complex_number}\ \text{の}\ \left(\textstyle\sum_\lambda x_\lambda\right) y = \textstyle\sum_\lambda x_\lambda y) \\
 &= \sum_{(\mu^{(2)},\dots,\mu^{(r+1)}) \in \mathfrak{M}^{r}} \ \prod_{k=1}^{r+1} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})}
 &&(\because\ \mathfrak{M} \times \mathfrak{M}^{r-1} \to \mathfrak{M}^{r}\ \text{の全単射による添え字の付け替えと、末尾の因子を有限積へ入れること})
 \end{aligned}`,
@@ -1991,7 +1993,7 @@ D_{kk}
 \end{cases}
   &&(\because \blkref{config_numbering_equals_kronecker_numbering}) \\
 &= \delta_{\mu=\mu'}\exp\!\left(K_1\sum_{m=1}^{M_{\mathrm{col}}}\mu(m)\mu(m+1)\right)
-  &&(\because \blkref{row_configuration_numbering_bijective}\text{ の単射性より }\mathrm{ord}(\mu)=\mathrm{ord}(\mu')\iff\mu=\mu') \\
+  &&(\because \blkref{row_configuration_numbering_bijective}\text{ の単射性より }\mathrm{ord}(\mu)=\mathrm{ord}(\mu')\iff\mu=\mu'\text{。}\mu\neq\mu'\text{ のときの }0\cdot\exp(\cdots)=0\text{ は }\blkref{real_zero_times_is_zero}) \\
 &= (V_1)_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
   &&(\because \blkref{def_transfer_matrix})
 \end{aligned}`,
@@ -2190,8 +2192,8 @@ v
         "これは ",
         math(String.raw`u<v`),
         " と両立しない（",
-        math(String.raw`\mathbb{R}`),
-        " の順序の非対称性）。",
+        ref("real_less_than_is_asymmetric"),
+        "）。",
       ]),
       paragraph([math(String.raw`\log v=\log u`), " の場合。"]),
       displayMath(String.raw`\begin{aligned}
@@ -2713,7 +2715,11 @@ m\ \text{奇数} & (b^{(m)})_{ij} = (\sigma^x)_{ij} = 0_{\mathbb{C}} = (0)_{\mat
         ref("indexed_hyperbolic_abbreviations_positive"),
         " が当てはまり、",
         math(String.raw`s_2 > 0`),
-        " から同じく ",
+        " より ",
+        math(String.raw`2s_2 > 0`),
+        "（",
+        ref("real_product_of_positives_is_positive"),
+        "）、よって同じく ",
         math(String.raw`q > 0`),
         " である。最後に、",
         math(String.raw`x, y \in \mathbb{R}`),
@@ -2732,6 +2738,8 @@ x_{\mathbb{C}} - y_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_product}) \\
 &= \bigl(x + (-1)\,y\bigr)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}\ \text{を 2 項へ当てた}) \\
+&= \bigl(x + (-y)\bigr)_{\mathbb{C}}
+&&(\because \blkref{real_minus_one_times_is_negation}) \\
 &= (x - y)_{\mathbb{C}}
 &&(\because \text{実数の四則})
 \end{aligned}`,
@@ -2903,8 +2911,10 @@ B_\tau^{\,2p+2}
 &&(\because \text{各項の成分の中間目標}) \\
 &= \Bigl(\sum_{m=0}^{N}\frac{\tau^m + (-\tau)^m}{2\cdot m!}\Bigr)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}) \\
+&= \Bigl(\frac{1}{2}\sum_{m=0}^{N}\Bigl(\frac{\tau^m}{m!} + \frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
+&&(\because \text{各項を}\ \tfrac{1}{2}(\cdots)\ \text{と書いて}\ \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \Bigl(\frac{1}{2}\Bigl(\sum_{m=0}^{N}\frac{\tau^m}{m!} + \sum_{m=0}^{N}\frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
-&&(\because \text{実数の有限和の分配律}) \\
+&&(\because \blkref{finite_sum_of_real_sums}) \\
 &= \Bigl(\frac{E_N(\tau) + E_N(-\tau)}{2}\Bigr)_{\mathbb{C}}
 &&(\because E_N\ \text{の定義})
 \end{aligned}`,
@@ -2923,8 +2933,10 @@ B_\tau^{\,2p+2}
 &&(\because \text{各項の成分の中間目標}) \\
 &= \Bigl(\sum_{m=0}^{N}\frac{\tau^m - (-\tau)^m}{2\cdot m!}\Bigr)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}) \\
+&= \Bigl(\frac{1}{2}\sum_{m=0}^{N}\Bigl(\frac{\tau^m}{m!} - \frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
+&&(\because \text{各項を}\ \tfrac{1}{2}(\cdots)\ \text{と書いて}\ \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \Bigl(\frac{1}{2}\Bigl(\sum_{m=0}^{N}\frac{\tau^m}{m!} - \sum_{m=0}^{N}\frac{(-\tau)^m}{m!}\Bigr)\Bigr)_{\mathbb{C}}
-&&(\because \text{実数の有限和の分配律}) \\
+&&(\because \blkref{finite_sum_of_real_differences}) \\
 &= \Bigl(\frac{E_N(\tau) - E_N(-\tau)}{2}\Bigr)_{\mathbb{C}}
 &&(\because E_N\ \text{の定義})
 \end{aligned}`,
@@ -2957,7 +2969,7 @@ B_\tau^{\,2p+2}
 &= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) + \bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|
 &&(\because \text{実数の四則}) \\
 &\le \frac{u_N + v_N}{2}
-&&(\because \text{実数の絶対値の三角不等式})
+&&(\because \blkref{real_abs_triangle_inequality})
 \end{aligned}`,
       ),
       paragraph([
@@ -2976,10 +2988,14 @@ B_\tau^{\,2p+2}
 &&(\because \blkref{abs_basic_properties}\ (5)) \\
 &= \Bigl|\frac{E_N(\tau) - E_N(-\tau)}{2} - \frac{\exp(\tau) - \exp(-\tau)}{2}\Bigr|
 &&(\because \blkref{def_cosh_sinh}) \\
-&= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) - \bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|
+&= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) + (-1)\bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|
 &&(\because \text{実数の四則}) \\
-&\le \frac{u_N + v_N}{2}
-&&(\because \text{実数の絶対値の三角不等式})
+&\le \frac{u_N + \bigl|(-1)\bigl(E_N(-\tau) - \exp(-\tau)\bigr)\bigr|}{2}
+&&(\because \blkref{real_abs_triangle_inequality}) \\
+&= \frac{u_N + |-1|\,v_N}{2}
+&&(\because \blkref{real_abs_of_product}) \\
+&= \frac{u_N + v_N}{2}
+&&(\because |-1| = 1)
 \end{aligned}`,
       ),
       paragraph([
@@ -3424,7 +3440,7 @@ A
 &= \left(\exp\!\left(K_2\sum_{m=1}^{M_{\mathrm{col}}} \mu(m)\mu'(m)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{def_transfer_matrix}) \\
 &= \left(\exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
-   &&(\because \mathbb{R}\text{ の分配律}) \\
+   &&(\because \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \left(\prod_{m=1}^{M_{\mathrm{col}}}\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{theorem_exp_product}\text{ を }n=1,\ K=\mathbb{R}\text{ で有限和へ繰り返し適用}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
@@ -3511,10 +3527,39 @@ A
         "、他が ",
         math(String.raw`I`),
         "」になる）。",
+        "したがって ",
+        ref("commuting_with_scalar_multiple"),
+        " を二度使うと ",
+        math(String.raw`K_2^*\sigma_m^x`),
+        " と ",
+        math(String.raw`K_2^*\sigma_{m'}^x`),
+        " も可換である。可換な ",
+        math(String.raw`A, B`),
+        " について ",
+        math(String.raw`\exp(A)\exp(B)=\exp(A+B)=\exp(B+A)=\exp(B)\exp(A)`),
+        " なので（",
+        ref("theorem_exp_product"),
+        " と ",
+        ref("matrix_sum_is_commutative"),
+        "）、これらの exp も互いに可換で、下の積 ",
+        math(String.raw`\prod_{m=1}^{M_{\mathrm{col}}}`),
+        " は因子の順によらない。有限和の exp を積にする段は、項の無い和 ",
+        math(String.raw`O`),
+        " の ",
+        math(String.raw`\exp(O)=I`),
+        "（",
+        ref("theorem_exp_zero"),
+        "）から始め、項を 1 つずつ足す帰納法による。足す項は、それまでに足した項のそれぞれと可換なので、それらの和とも可換であり（",
+        ref("commuting_with_finite_sum"),
+        "）、",
+        ref("theorem_exp_product"),
+        " が使える。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
+&= \exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}}K_2^*\sigma_m^x\right)
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\exp\!\left(K_2^*\sigma_m^x\right)
    &&(\because \blkref{theorem_exp_product}\text{ を互いに可換な }K_2^*\sigma_m^x\text{ の有限和へ繰り返し適用}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(I\boxtimes\cdots\boxtimes\exp\!\left(K_2^*\sigma^x\right)\boxtimes\cdots\boxtimes I\right)

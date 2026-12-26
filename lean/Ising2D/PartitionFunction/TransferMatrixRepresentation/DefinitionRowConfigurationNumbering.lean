@@ -38,13 +38,11 @@ theorem spinBit_nonneg (s : SpinVal) : 0 ≤ spinBit s := by
     rcases s.2 with h | h <;> rw [h] <;> norm_num            -- `μ(m) ∈ {-1,1}`
   exact_mod_cast h
 
-/-- 人手 `row_configuration_numbering_bijective` の証明の `b_m(μ) = (1-μ(m))/2 ≤ 1`: `μ(m) ≥ -1` より `(1-μ(m))/2 ≤ 1`
-（桁は `spinBit_eq` で人手の `(1-μ(m))/2` に読み替える）。 -/
+/-- 人手 `row_configuration_numbering_bijective` の証明の `b_m(μ) = (1-μ(m))/2 ≤ 1`: `μ(m) = 1` なら桁は `0`、`μ(m) = -1` なら桁は `1`。 -/
 theorem spinBit_le_one (s : SpinVal) : spinBit s ≤ 1 := by
-  have h : (spinBit s : ℝ) ≤ 1 := by
-    rw [spinBit_eq]                                           -- `b_m(μ) = (1-μ(m))/2`
-    rcases s.2 with h | h <;> rw [h] <;> norm_num            -- `μ(m) ∈ {-1,1}`
-  exact_mod_cast h
+  rcases s.2 with h | h
+  · rw [spinBit, if_pos h]; exact zero_le_one                 -- `μ(m) = 1`
+  · rw [spinBit, if_neg (by rw [h]; norm_num)]                -- `μ(m) = -1`
 
 /-- **人手 `def_row_configuration_numbering` の `ord`。** -/
 noncomputable def rowConfigOrd {M : ℕ} (μ : SpinConf M) : ℤ :=

@@ -37,6 +37,14 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
 
 namespace Ising2D
 
@@ -50,22 +58,14 @@ private theorem epsilon_eq_siteProd_for_jordanWigner :
   | 0 => epsilon_eq_siteProd_pauliX_by_induction
   | n + 1 => global_spin_flip_kronecker_form n
 
-private theorem siteProd_smul_at_for_jordanWigner (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ)
-    (j : Fin M) (c : ℂ) :
-    siteProd M (fun i => (Function.update (fun _ : Fin M => (1 : ℂ)) j c) i • x i) =
-      c • siteProd M x := by
-  -- 人手 Step 1 の「第 j 因子についての ℂ-線型性」を、スカラーが付く唯一の因子に適用する。
-  convert siteProd_update_smul x j c (x j) using 1
-  · congr 1
-    funext i
-    by_cases h : i = j <;> simp [h]
-  · simp
-
 /-! ## 単一サイトの Pauli 行列の積 -/
 
 /-- 人手証明 Step 0 の `σʸσˣ = -iσᶻ`。人手 `iH_is_real_symmetric` の Step 0 の第 2 の鎖（`eigenvalue_problem_eigenvalues_of_V_plus.ts`）も同じ鎖で、
 どちらの鎖の各段とも 1 対 1 に対応する。 -/
 theorem pauliY_mul_pauliX_eq : pauliY * pauliX = (-Complex.I) • pauliZ := by
+  -- `minus_one_times_minus_one_is_one_in_cc`（`-1_ℂ` は実数 `-1` の像）
+  have hminus : (-1 : ℂ) * (-1) = 1 := by
+    simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
   calc
     -- `def_pauli_matrices`（Pauli 行列）
     pauliY * pauliX = !![0, -Complex.I; Complex.I, 0] * !![0, 1; 1, 0] := rfl
@@ -88,10 +88,10 @@ theorem pauliY_mul_pauliX_eq : pauliY * pauliX = (-Complex.I) • pauliZ := by
     -- `complex_times_zero_is_zero`（右辺の `(-i)·0` へ）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0; (-Complex.I) * 0, Complex.I * 1] := by
       rw [complex_times_zero_is_zero (-Complex.I)]
-    -- ℂ で `(-1)·(-1) = 1`（`definition_of_cc` の積。Lean では `(-1)·z = -z` と `-(-1) = 1` の 2 補題で閉じる）
+    -- `minus_one_times_minus_one_is_one_in_cc`
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
           (-Complex.I) * 0, Complex.I * ((-1) * (-1))] := by
-      rw [neg_one_mul, neg_neg]
+      rw [hminus]
     -- 積の結合律（`complex_numbers_form_a_field`）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
           (-Complex.I) * 0, (Complex.I * (-1)) * (-1)] := by
@@ -164,12 +164,11 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
   have hinj := (finIndexToZZ_bijective_onto_index_set M).1
   rw [Y_eq_siteProd m, Z_eq_siteProd (nextSite m), ← siteProd_mul,
     sigmaZ, sigmaZ, siteOp_apply, siteOp_apply, ← siteProd_mul]
-  let c : Fin M → ℂ := Function.update 1 m (-Complex.I)
   let base : Fin M → Matrix (Fin 2) (Fin 2) ℂ :=
     Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) m pauliZ *
       Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (nextSite m) pauliZ
   have hfamily : jwFamily m pauliY * jwFamily (nextSite m) pauliZ =
-      fun i => c i • base i := by
+      Function.update base m ((-Complex.I) • base m) := by
     funext i
     simp only [Pi.mul_apply]
     -- 人手の Step 2 の因子ごとの計算: 人手の添字 `finIndexToZZ M i` を ℤ の順序で `finIndexToZZ M m`・`finIndexToZZ M m + 1` と比べ、
@@ -179,30 +178,30 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
       have hin : i ≠ nextSite m := fun h => by rw [h, hnext] at hi; omega
       rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i m).1 hi),
         jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i (nextSite m)).1 (by omega))]
-      simp [c, base, him, hin]
+      simp [base, him, hin]
     · have hieq : i = m := hinj i m hi
       subst i
       have hmn : m ≠ nextSite m := fun h => by
         have := congrArg (finIndexToZZ M) h
         omega
       rw [jwFamily_self, jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M m (nextSite m)).1 (by omega))]
-      simp [c, base, hmn, pauliY_mul_pauliX_eq]
+      rw [Function.update_self, pauliY_mul_pauliX_eq]
+      simp only [base, Pi.mul_apply, Function.update_self, Function.update_of_ne hmn, Pi.one_apply,
+        mul_identity_matrix]
     · rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M (nextSite m)) with hin | hin | hin
       · omega
       · have hieq : i = nextSite m := hinj i (nextSite m) hin
         subst i
         have hnm : nextSite m ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
         rw [jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M m (nextSite m)).1 hi), jwFamily_self]
-        simp [c, base, hnm]
+        simp [base, hnm]
       · have him : i ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
         have hin' : i ≠ nextSite m := fun h => by rw [h] at hin; exact lt_irrefl _ hin
         rw [jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M m i).1 hi),
           jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) i).1 hin), one_mul]
-        simp [c, base, him, hin']
-  rw [hfamily]
-  change siteProd M (fun i => (Function.update (fun _ : Fin M => (1 : ℂ)) m (-Complex.I)) i • base i) =
-    (-Complex.I) • siteProd M base
-  exact siteProd_smul_at_for_jordanWigner base m (-Complex.I)
+        simp [base, him, hin']
+  -- 第 `m` 因子についての ℂ-線型性（`kronecker_multilinear`）
+  rw [hfamily, siteProd_update_smul, Function.update_eq_self]
 
 /-- 人手証明 Step 3 の `ε Y_M Z_1 = i σᶻ_M σᶻ_1`。
 `ε` を掛けると、周期境界で一周した Jordan--Wigner 文字列が全サイトで消え、
@@ -220,12 +219,12 @@ theorem epsilon_mul_Y_mul_Z_next_of_last (hM : 2 ≤ M) (m : Fin M)
   rw [epsilon_eq_siteProd_for_jordanWigner, Y_eq_siteProd m,
     Z_eq_siteProd (nextSite m), ← siteProd_mul, ← siteProd_mul,
     sigmaZ, sigmaZ, siteOp_apply, siteOp_apply, ← siteProd_mul]
-  let c : Fin M → ℂ := Function.update 1 m Complex.I
   let base : Fin M → Matrix (Fin 2) (Fin 2) ℂ :=
     Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) m pauliZ *
       Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (nextSite m) pauliZ
   have hfamily : (fun _ : Fin M => pauliX) * jwFamily m pauliY *
-      jwFamily (nextSite m) pauliZ = fun i => c i • base i := by
+      jwFamily (nextSite m) pauliZ =
+      Function.update base m (Complex.I • base m) := by
     funext i
     simp only [Pi.mul_apply]
     -- 人手の Step 3 の因子ごとの計算: 人手の添字 `finIndexToZZ M i ∈ {1,…,M}` が `1` で `σ^xσ^xσ^z`、
@@ -235,8 +234,9 @@ theorem epsilon_mul_Y_mul_Z_next_of_last (hM : 2 ≤ M) (m : Fin M)
       · have hieq : i = nextSite m := hinj i (nextSite m) (by rw [hi1, hnext])
         subst i
         have hnm : nextSite m ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
-        rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) m).1 hi), jwFamily_self]
-        simp [c, base, hnm]
+        rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) m).1 hi), jwFamily_self,
+          pauliX_mul_pauliX, identity_matrix_mul]            -- `σ^xσ^x = I` と `identity_matrix_is_left_unit_of_mat_mult`
+        simp [base, hnm]
       · have hin_gt : finIndexToZZ M (nextSite m) < finIndexToZZ M i := by
           have := (hrange i).1
           omega
@@ -244,21 +244,21 @@ theorem epsilon_mul_Y_mul_Z_next_of_last (hM : 2 ≤ M) (m : Fin M)
         have hin : i ≠ nextSite m := fun h => by rw [h] at hin_gt; exact lt_irrefl _ hin_gt
         rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i m).1 hi),
           jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) i).1 hin_gt)]
-        simp [c, base, him, hin]
+        simp [base, him, hin]
     · have hieq : i = m := hinj i m hi
       subst i
       have hmn : m ≠ nextSite m := fun h => by
         have := congrArg (finIndexToZZ M) h
         omega
       rw [jwFamily_self, jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) m).1 (by omega))]
-      simp [c, base, hmn, pauliX_mul_pauliY_eq]
+      rw [Function.update_self, pauliX_mul_pauliY_eq]
+      simp only [base, Pi.mul_apply, Function.update_self, Function.update_of_ne hmn, Pi.one_apply,
+        mul_identity_matrix]
     · -- 人手の添字は `M` を超えない（`finIndexToZZ_bijective_onto_index_set` の値の範囲）
       have := (hrange i).2
       omega
-  rw [hfamily]
-  change siteProd M (fun i => (Function.update (fun _ : Fin M => (1 : ℂ)) m Complex.I) i • base i) =
-    Complex.I • siteProd M base
-  exact siteProd_smul_at_for_jordanWigner base m Complex.I
+  -- 第 `M_col` 因子についての ℂ-線型性（`kronecker_multilinear`）
+  rw [hfamily, siteProd_update_smul, Function.update_eq_self]
 
 /-! ## 指数の肩と `V_1` の行列等式 -/
 
@@ -278,23 +278,48 @@ theorem sigmaZ_mul_sigmaZ_next_eq_jordanWignerBond (hM : 2 ≤ M) (m : Fin M) :
         then -(epsilon M * Y m * Z (nextSite m))
         else Y m * Z (nextSite m)) := by
   by_cases hm : (m : ℕ) + 1 = M
-  · rw [if_pos hm, epsilon_mul_Y_mul_Z_next_of_last hM m hm, smul_neg, smul_smul]
-    norm_num [Complex.I_mul_I]
-  · rw [if_neg hm, Y_mul_Z_next_of_not_last m hm, smul_smul]
-    norm_num [Complex.I_mul_I]
+  · -- 人手 Step 3 の後半の鎖
+    rw [if_pos hm]
+    calc sigmaZ m * sigmaZ (nextSite m)
+        = -(-(sigmaZ m * sigmaZ (nextSite m))) := (neg_neg_tensorPow _).symm -- `matrix_double_negation`
+      _ = -((-1 : ℂ) • (sigmaZ m * sigmaZ (nextSite m))) := by
+          rw [neg_eq_neg_one_smul_tensorPow (sigmaZ m * sigmaZ (nextSite m))]
+                                                        -- `negation_is_scalar_multiple_by_minus_one`
+      _ = -((Complex.I * Complex.I) • (sigmaZ m * sigmaZ (nextSite m))) := by
+          rw [complex_I_mul_I, Complex.ofReal_neg, Complex.ofReal_one] -- `i_times_i_is_minus_one_in_cc`
+      _ = -(Complex.I • (Complex.I • (sigmaZ m * sigmaZ (nextSite m)))) := by
+          rw [scalar_multiple_is_associative_tensorPow] -- `scalar_multiple_is_associative`
+      _ = -(Complex.I • (epsilon M * Y m * Z (nextSite m))) := by
+          rw [epsilon_mul_Y_mul_Z_next_of_last hM m hm] -- Step 3 の等式
+      _ = Complex.I • (-(epsilon M * Y m * Z (nextSite m))) :=
+          (smul_neg_matrix_tensorPow _ _).symm          -- `scalar_multiple_of_negated_matrix`
+  · -- 人手 Step 2 の後半の鎖
+    rw [if_neg hm]
+    calc sigmaZ m * sigmaZ (nextSite m)
+        = (1 : ℂ) • (sigmaZ m * sigmaZ (nextSite m)) := (one_smul_tensorPow _).symm -- `scalar_multiple_by_one`
+      _ = ((-Complex.I) * Complex.I) • (sigmaZ m * sigmaZ (nextSite m)) := by
+          rw [complex_neg_I_mul_I]                      -- `negative_i_times_i_is_one_in_cc`
+      _ = (Complex.I * (-Complex.I)) • (sigmaZ m * sigmaZ (nextSite m)) := by
+          rw [complex_numbers_form_a_field_mul_comm Complex.I] -- 積の可換律（`complex_numbers_form_a_field`）
+      _ = Complex.I • ((-Complex.I) • (sigmaZ m * sigmaZ (nextSite m))) :=
+          (scalar_multiple_is_associative_tensorPow _ _ _).symm -- `scalar_multiple_is_associative`
+      _ = Complex.I • (Y m * Z (nextSite m)) := by
+          rw [Y_mul_Z_next_of_not_last m hm]            -- Step 2 の等式
 
 /-- 人手証明 Step 4 の指数の肩の等式。 -/
 theorem sum_sigmaZ_sigmaZ_eq_jordanWigner (hM : 2 ≤ M) :
     (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) =
       Complex.I • H1JordanWigner M := by
-  rw [H1JordanWigner, Finset.smul_sum]
-  exact Finset.sum_congr rfl fun m _ => sigmaZ_mul_sigmaZ_next_eq_jordanWignerBond hM m
+  rw [H1JordanWigner, Finset.sum_congr rfl fun m _ => sigmaZ_mul_sigmaZ_next_eq_jordanWignerBond hM m]
+                                                        -- Step 2・Step 3 の等式を各項へ
+  obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
+  exact finite_sum_smul_tensorPow Complex.I r _         -- `finite_sum_of_scalar_multiples`
 
 /-- 人手 Step 4 の最終の式変形の第 2 行（指数の肩の等式を `exp` に代入する段）を、
 右辺の式 `V1PauliForm`（`K1 : ℂ` の一般の値）について述べたもの。 -/
 theorem V1PauliForm_eq_jordanWigner (hM : 2 ≤ M) (K1 : ℂ) :
     V1PauliForm M K1 = matExp ((Complex.I * K1) • H1JordanWigner M) := by
-  rw [V1PauliForm, sum_sigmaZ_sigmaZ_eq_jordanWigner hM, smul_smul]
+  rw [V1PauliForm, sum_sigmaZ_sigmaZ_eq_jordanWigner hM, scalar_multiple_is_associative_tensorPow]
   rw [complex_numbers_form_a_field_mul_comm K1 Complex.I]
 
 /-- **人手本文 `V1_in_Z_Y_epsilon` の行列等式**:

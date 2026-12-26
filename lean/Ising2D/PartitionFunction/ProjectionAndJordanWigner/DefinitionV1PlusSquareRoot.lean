@@ -127,7 +127,7 @@ theorem V1_plus_square_root_property (K1 : ℂ) :
     _ = matExp (c • H1plus M + c • H1plus M) := by
         rw [hX]                                         -- `X` の定義を 2 箇所へ
     _ = matExp (∑ j : Fin 2, (![c, c] j) • H1plus M) := by
-        rw [Fin.sum_univ_castSucc, Fin.sum_univ_one]; rfl
+        rw [Fin.sum_univ_two]; rfl
                                                         -- `c_1 = c_2 = c` と `def_finite_sum_of_matrices`（`r → 1`、`X_j → c_jH_1^{(+)}`）の `r = 1` と `r + 1 = 2` の段
     _ = matExp ((∑ j : Fin 2, ![c, c] j) • H1plus M) := by
         rw [finite_sum_smul_one_tensorPow 1]            -- `finite_sum_of_scalar_multiples_of_one_matrix`（`m, n → 2^{M_col}`、`r → 2`、`A → H_1^{(+)}`）

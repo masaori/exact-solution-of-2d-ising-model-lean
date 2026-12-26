@@ -47,6 +47,11 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionPartitionFunction
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 
 namespace Ising2D
 
@@ -64,6 +69,25 @@ theorem sum_index_eq_sum_ordIndex (g : Conf M → ℂ) : ∑ I : Conf M, g I = �
       obtain ⟨μ, -, hμ⟩ := (row_configuration_numbering_bijective (M := M)).surjOn (kroneckerNumbering_mem_Icc I)
       exact ⟨μ, kronecker_numbering_injective _ _ (by rw [kroneckerNumbering_ordIndex, hμ])⟩
   exact (Fintype.sum_bijective _ hbij (fun μ => g (ordIndex μ)) g fun _ => rfl).symm
+
+/-- `finite_sum_of_real_scalar_multiples`（人手の `M_col` は Lean の `r + 1`）を、Lean の主張が含む本文の範囲外の
+`M = 0`（項の無い和）も込めて述べた形。 -/
+theorem real_scalar_multiple_of_row_sum (c : ℝ) (x : Fin M → ℝ) : ∑ m, c * x m = c * ∑ m, x m := by
+  cases M with
+  | zero => rw [Fin.sum_univ_zero, Fin.sum_univ_zero]; ring  -- 本文の範囲外の `M = 0`: 項の無い和
+  | succ r => exact finite_sum_of_real_scalar_multiples_succ r c x
+
+/-- `finite_sum_of_complex_numbers_times_complex_number` を、`𝔐^r` の元に番号を付けて `𝔐^r` の上の和へ当てた形。 -/
+theorem sum_over_row_configuration_tuples_mul {r : ℕ} (y : (Fin r → SpinConf M) → ℂ) (w : ℂ) :
+    ∑ p, y p * w = (∑ p, y p) * w := by
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card (Fin r → SpinConf M) = m + 1 :=
+    Nat.exists_eq_succ_of_ne_zero (Fintype.card_ne_zero (α := Fin r → SpinConf M))
+  let e := Fintype.equivFinOfCardEq hm
+  calc ∑ p, y p * w
+      = ∑ j : Fin (m + 1), y (e.symm j) * w := (e.symm.sum_comp (fun p => y p * w)).symm   -- `𝔐^r` の元に番号を付ける
+    _ = (∑ j : Fin (m + 1), y (e.symm j)) * w :=
+        finite_sum_of_complex_numbers_times_complex_number m (fun j => y (e.symm j)) w
+    _ = (∑ p, y p) * w := by rw [e.symm.sum_comp y]                                         -- 番号を外す
 
 /-- **人手の中間目標「転送行列の積の成分」**:
 `(V_1V_2)_{ord(μ),ord(μ')} = exp(∑_m (K_1 μ(m)μ(m+1) + K_2 μ(m)μ'(m)))`。 -/
@@ -84,17 +108,18 @@ theorem V1_mul_V2_apply (K1 K2 : ℝ) (μ μ' : SpinConf M) :
     _ = ((Real.exp (K1 * ∑ m : Fin M, (μ m : ℝ) * (μ (nextSite m) : ℝ)) : ℝ) : ℂ)
           * ((Real.exp (K2 * ∑ m : Fin M, (μ m : ℝ) * (μ' m : ℝ)) : ℝ) : ℂ) := by
         -- `δ_{μ=ν}` は `ν = μ` のときだけ `1` で他は `0`
-        rw [Finset.sum_eq_single μ (fun ν _ hν => by
-            rw [if_neg (Ne.symm hν), zero_mul, Complex.ofReal_zero, zero_mul])
-          (fun h => absurd (Finset.mem_univ μ) h), if_pos rfl, one_mul]
+        -- （`real_zero_times_is_zero`・`complex_zero_times_is_zero`・`finite_sum_with_single_nonzero_term`）
+        rw [finite_sum_with_single_nonzero_term_fintype _ μ (fun ν hν => by
+            rw [if_neg (Ne.symm hν), real_zero_times_is_zero, Complex.ofReal_zero,
+              complex_zero_times_is_zero]), if_pos rfl, one_mul]
     _ = ((Real.exp (K1 * ∑ m : Fin M, (μ m : ℝ) * (μ (nextSite m) : ℝ)
           + K2 * ∑ m : Fin M, (μ m : ℝ) * (μ' m : ℝ)) : ℝ) : ℂ) := by
         rw [real_inclusion_mul,                                             -- `real_inclusion_preserves_product`
           ← real_exp_add_of_exp_product]                                    -- `theorem_exp_product`（`n = 1`、`K = ℝ`）
     _ = ((Real.exp (∑ m : Fin M,
           (K1 * (μ m : ℝ) * (μ (nextSite m) : ℝ) + K2 * (μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) := by
-        -- `ℝ` の分配律と有限和の項別加法
-        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+        -- `finite_sum_of_real_scalar_multiples` を二つの和へ、続けて `finite_sum_of_real_sums`
+        rw [← real_scalar_multiple_of_row_sum, ← real_scalar_multiple_of_row_sum, ← finite_sum_of_real_sums_fintype]
         congr 2
         exact Finset.sum_congr rfl fun m _ => by ring
 
@@ -153,7 +178,8 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
               A (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) ν : Fin (r + 2) → SpinConf M) k.castSucc))
                 (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) ν : Fin (r + 2) → SpinConf M) k.succ)))
               * A (ordIndex ν) (ordIndex μ') :=
-              Finset.sum_congr rfl fun ν _ => Finset.sum_mul _ _ _       -- 有限和に対する分配律
+              Finset.sum_congr rfl fun ν _ =>
+                (sum_over_row_configuration_tuples_mul _ _).symm         -- `finite_sum_of_complex_numbers_times_complex_number`
         _ = ∑ q : Fin (r + 1) → SpinConf M, ∏ k : Fin (r + 1 + 1),
               A (ordIndex ((Fin.snoc (Fin.cons μ q : Fin (r + 2) → SpinConf M) μ' : Fin (r + 3) → SpinConf M) k.castSucc))
                 (ordIndex ((Fin.snoc (Fin.cons μ q : Fin (r + 2) → SpinConf M) μ' : Fin (r + 3) → SpinConf M) k.succ)) := by

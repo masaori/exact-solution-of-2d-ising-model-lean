@@ -23,6 +23,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionRealLogarithmPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealLessThanIsAsymmetric
 
 namespace Ising2D
 
@@ -40,8 +41,8 @@ theorem real_log_strictly_increasing {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (huv 
                                         -- `log v < log u` と `real_exp_strictly_increasing`
         _ = u := real_exp_log_and_log_exp.1 u hu
                                         -- `def_real_logarithm_positive` の `exp(log y) = y`
-    exact lt_asymm huv hvu
-                                        -- `u < v` と両立しない（ℝ の順序の非対称性）
+    exact real_less_than_is_asymmetric _ _ huv hvu
+                                        -- `u < v` と両立しない（`real_less_than_is_asymmetric`）
   · -- `log v = log u` の場合
     have hvu : v = u :=
       calc v = Real.exp (Real.log v) := (real_exp_log_and_log_exp.1 v hv).symm

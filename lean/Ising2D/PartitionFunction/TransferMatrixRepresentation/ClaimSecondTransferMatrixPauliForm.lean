@@ -64,6 +64,14 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithScalarMultiple
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithFiniteSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpZero
 
 namespace Ising2D
 
@@ -105,6 +113,13 @@ noncomputable def V2PauliForm (M : ℕ) (s2 : ℝ) (K2star : ℂ) : TensorPow M 
 
 /-! ## 中間目標「`V_2` を `A` のクロネッカー冪で書く」 -/
 
+/-- `finite_sum_of_real_scalar_multiples`（人手の `M_col` は Lean の `r + 1`）を、Lean の主張が含む本文の範囲外の
+`M = 0`（項の無い和）も込めて述べた形。 -/
+theorem real_scalar_multiple_of_site_sum (c : ℝ) (x : Fin M → ℝ) : ∑ m, c * x m = c * ∑ m, x m := by
+  cases M with
+  | zero => rw [Fin.sum_univ_zero, Fin.sum_univ_zero]; ring  -- 本文の範囲外の `M = 0`: 項の無い和
+  | succ r => exact finite_sum_of_real_scalar_multiples_succ r c x
+
 /-- 人手の式変形 `(V_2)_{ord(μ),ord(μ')} = ∏_m A_{i_m j_m} = (A ⊠ ⋯ ⊠ A)_{ord(μ),ord(μ')}` の 7 行。
 
 1〜6 行目は `calc` の 6 段と 1 対 1 である（4 行目 `real_inclusion_preserves_finite_product` は `M_col = 0` も含む Lean の版
@@ -119,7 +134,7 @@ theorem V2_apply_configBasisIso_eq_siteProd (K2 : ℝ) (hK2 : 0 < K2) (μ μ' : 
       = ((Real.exp (K2 * ∑ m : Fin M, (μ m : ℝ) * (μ' m : ℝ)) : ℝ) : ℂ) :=
         V2_apply_configBasisIso K2 μ μ'                                     -- `def_transfer_matrix`
     _ = ((Real.exp (∑ m : Fin M, K2 * ((μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) := by
-        rw [Finset.mul_sum]                                                 -- `ℝ` の分配律
+        rw [← real_scalar_multiple_of_site_sum]                             -- `finite_sum_of_real_scalar_multiples`
     _ = ((∏ m : Fin M, Real.exp (K2 * ((μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) := by
         rw [real_exp_finset_sum_of_exp_product]                             -- `theorem_exp_product` を有限和へ繰り返し適用
     _ = ∏ m : Fin M, ((Real.exp (K2 * ((μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) :=
@@ -246,17 +261,19 @@ theorem commute_smul_sigmaX (t : ℂ) {a b : Fin M} (hab : a ≠ b) :
             * siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) a pauliX) :=
           siteProd_mul M _ _                                  -- `kronecker_product_rule` (1)
       _ = sigmaX b * sigmaX a := rfl                          -- `def_site_pauli_matrices`
-  exact ((show Commute (sigmaX a) (sigmaX b) from h).smul_left t).smul_right t
+  -- `commuting_with_scalar_multiple` を二度使う
+  exact mul_smul_comm_of_commute_tensorPow t (t • sigmaX a) (sigmaX b)
+    (mul_smul_comm_of_commute_tensorPow t (sigmaX b) (sigmaX a) h.symm).symm
 
 /-- 互いに可換な二つの行列の `exp` も可換: `exp(A)exp(B) = exp(A+B) = exp(B+A) = exp(B)exp(A)`（`theorem_exp_product` を 2 回）。 -/
 theorem commute_matExp_of_exp_product (A B : TensorPow M) (h : A * B = B * A) : Commute (exp A) (exp B) :=
   calc exp A * exp B
       = exp (A + B) := matrix_exp_product A B h                 -- `theorem_exp_product`
-    _ = exp (B + A) := by rw [add_comm]                        -- 行列の和の可換律
+    _ = exp (B + A) := by rw [add_comm_tensorPow]              -- `matrix_sum_is_commutative`
     _ = exp B * exp A := (matrix_exp_product B A h.symm).symm  -- `theorem_exp_product`
 
 /-- `theorem_exp_product` を互いに可換な行列の有限和へ繰り返し当てる: `exp(Σ_{i∈s} f_i) = Π_{i∈s} exp(f_i)`
-（`s` の元の数についての帰納法。空の和は `exp(O) = I`）。 -/
+（`s` の元の数についての帰納法。空の和は `theorem_exp_zero` の `exp(O) = I`、足す項とそれまでの和の可換は `commuting_with_finite_sum`）。 -/
 theorem matExp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (f : ι → TensorPow M)
     (h : (s : Set ι).Pairwise (fun a b => f a * f b = f b * f a)) :
     exp (∑ i ∈ s, f i)
@@ -264,14 +281,23 @@ theorem matExp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (f : ι �
           (fun a ha b hb hab => commute_matExp_of_exp_product (f a) (f b) (h ha hb hab)) := by
   classical
   induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.noncommProd_empty]; exact NormedSpace.exp_zero
+  | empty => rw [Finset.sum_empty, Finset.noncommProd_empty]; exact matrix_exp_zero  -- `theorem_exp_zero`
   | insert a s ha ih =>
     -- `f_a` と `Σ_{i∈s} f_i` は可換（各項と可換）
     have hcomm : f a * ∑ i ∈ s, f i = (∑ i ∈ s, f i) * f a := by
-      rw [Finset.mul_sum, Finset.sum_mul]
-      exact Finset.sum_congr rfl fun i hi =>
+      have hterm : ∀ i ∈ s, f a * f i = f i * f a := fun i hi =>
         h (Finset.mem_coe.2 (Finset.mem_insert_self a s)) (Finset.mem_coe.2 (Finset.mem_insert_of_mem hi))
           (fun hai => ha (hai ▸ hi))
+      rcases hs : s.card with _ | r
+      · rw [Finset.card_eq_zero.1 hs, Finset.sum_empty]
+        exact Commute.zero_right _                     -- `s` が空: 項の無い和は零行列
+      · -- `s` の元に番号を付けて `commuting_with_finite_sum` を当てる
+        let e := s.equivFinOfCardEq hs
+        have hsum : ∑ i ∈ s, f i = ∑ j : Fin (r + 1), f (e.symm j) := by
+          rw [← Finset.sum_coe_sort s f, ← e.symm.sum_comp (fun i : s => f i)]
+        rw [hsum]
+        exact commuting_with_finite_sum_tensorPow r (f a) (fun j => f (e.symm j))
+          (fun j => hterm _ (e.symm j).2)
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ ha, Finset.sum_insert ha,
       ← matrix_exp_product (f a) (∑ i ∈ s, f i) hcomm,
       ih (h.mono (Finset.coe_subset.2 (Finset.subset_insert a s)))]
@@ -282,7 +308,14 @@ theorem exp_smul_sum_sigmaX (t : ℂ) :
   have hpair : ((Finset.univ : Finset (Fin M)) : Set (Fin M)).Pairwise
       (fun a b => (t • sigmaX a) * (t • sigmaX b) = (t • sigmaX b) * (t • sigmaX a)) := fun a _ b _ hab =>
         commute_smul_sigmaX t hab
-  rw [Finset.smul_sum,
+  have hsmul : t • ∑ m : Fin M, sigmaX m = ∑ m : Fin M, t • sigmaX m := by
+    cases M with
+    | zero =>
+      ext I J
+      show t * 0 = 0
+      ring                                                  -- 本文の範囲外の `M = 0`: 項の無い和の成分は `0`
+    | succ r => exact (finite_sum_smul_tensorPow t r _).symm -- `finite_sum_of_scalar_multiples`
+  rw [hsmul,
     -- `theorem_exp_product` を互いに可換な `t σ^x_m` の有限和へ繰り返し適用
     matExp_finset_sum_of_exp_product _ _ hpair,
     -- 直前の中間目標の等式を全因子へ同時適用
@@ -341,9 +374,8 @@ theorem second_transfer_matrix_pauli_form {K2 : ℝ} (h : 0 < K2) :
 theorem V2PauliForm_eq_V2H2Form (s2 : ℝ) (K2star : ℂ) :
     V2PauliForm M s2 K2star = V2H2Form M s2 K2star := by
   have h : (Complex.I * K2star) • H2 M = K2star • (Complex.I • H2 M) := by
-    rw [smul_smul]
-    congr 1
-    ring
+    rw [scalar_multiple_is_associative_tensorPow,           -- `scalar_multiple_is_associative`
+      complex_numbers_form_a_field_mul_comm]                -- `complex_numbers_form_a_field`
   rw [V2H2Form, V2PauliForm, ← I_smul_H2_eq_sum_sigmaX, ← h, matExp]
 
 end Ising2D

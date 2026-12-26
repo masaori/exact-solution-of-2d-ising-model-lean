@@ -38,14 +38,18 @@ for M_col in range(1, 4):
     # (R): 任意の g で Σ_k g(k) = Σ_ν g(ord ν)。g を成分の列にとる
     for g in [A.column(0), V2.row(0), vector(L, [x1 ** k for k in range(2 ** M_col)])]:
         ok = ok and (sum(g) == sum(g[o[nu]] for nu in cfg))
-    # 積の成分の 4 段
+    # 積の成分の 6 段
     for mu in cfg:
         for mup in cfg:
             chain = [A[o[mu], o[mup]],
                      sum(V1[o[mu], k] * V2[k, o[mup]] for k in range(2 ** M_col)),
                      sum(V1[o[mu], o[nu]] * V2[o[nu], o[mup]] for nu in cfg),
                      sum((x1 ** row_bond(mu) if mu == nu else L(0)) * x2 ** inter_bond(nu, mup) for nu in cfg),
-                     x1 ** row_bond(mu) * x2 ** inter_bond(mu, mup)]
+                     x1 ** row_bond(mu) * x2 ** inter_bond(mu, mup),
+                     # 指数の肩: Σ_m K_1 μ(m)μ(m+1) + Σ_m K_2 μ(m)μ'(m)（finite_sum_of_real_scalar_multiples）
+                     x1 ** sum(1 * (mu[m] * mu[(m + 1) % M_col]) for m in range(M_col)) * x2 ** sum(1 * (mu[m] * mup[m]) for m in range(M_col)),
+                     # 指数の肩を一つの和 Σ_m (K_1 μ(m)μ(m+1) + K_2 μ(m)μ'(m)) へ（finite_sum_of_real_sums）
+                     prod([x1 ** (mu[m] * mu[(m + 1) % M_col]) * x2 ** (mu[m] * mup[m]) for m in range(M_col)], L(1))]
             ok = ok and all(c == chain[0] for c in chain)
     # (*) for r = 1, 2, 3
     for r in range(1, 4):

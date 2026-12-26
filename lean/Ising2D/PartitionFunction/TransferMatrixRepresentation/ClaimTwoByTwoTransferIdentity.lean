@@ -79,6 +79,10 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 
 namespace Ising2D
 
@@ -141,18 +145,65 @@ theorem real_smul_pauliX_pow (τ : ℝ) (p : ℕ) :
 noncomputable def pauliXPowerCoefficient (m : ℕ) (i j : Fin 2) : ℝ :=
   if i = j then (1 + (-1) ^ m) / 2 else (1 - (-1) ^ m) / 2
 
-/-- 人手の中間目標「指数級数の各項の成分」: `((m!)^{-1} B_τ^m)_{ij} = (τ^m/m! · β^{(m)}_{ij})_ℂ`
-（`B_τ^m = (τ^m)_ℂ b^{(m)}` と `(b^{(m)})_{ij} = (β^{(m)}_{ij})_ℂ`）。 -/
+/-- 人手の `β^{(2p)}_{ij}` の値: `i = j` なら `1`、`i ≠ j` なら `0`（`(-1)^{2p} = 1`）。 -/
+theorem pauliXPowerCoefficient_even (p : ℕ) (i j : Fin 2) :
+    pauliXPowerCoefficient (2 * p) i j = if i = j then 1 else 0 := by
+  rw [pauliXPowerCoefficient, (even_two_mul p).neg_one_pow]
+  split_ifs <;> norm_num
+
+/-- 人手の `β^{(2p+1)}_{ij}` の値: `i = j` なら `0`、`i ≠ j` なら `1`（`(-1)^{2p+1} = -1`）。 -/
+theorem pauliXPowerCoefficient_odd (p : ℕ) (i j : Fin 2) :
+    pauliXPowerCoefficient (2 * p + 1) i j = if i = j then 0 else 1 := by
+  rw [pauliXPowerCoefficient, (odd_two_mul_add_one p).neg_one_pow]
+  split_ifs <;> norm_num
+
+/-- 冪の中間目標を成分で読んだ形: `(B_τ^m)_{ij} = (τ^m)_ℂ (b^{(m)})_{ij} = (τ^m)_ℂ (β^{(m)}_{ij})_ℂ`
+（人手の `(b^{(m)})_{ij} = (β^{(m)}_{ij})_ℂ` の 4 通りの表は、`m` の偶奇と `i = j` か否かの場合分け）。 -/
+theorem real_smul_pauliX_pow_apply (τ : ℝ) (m : ℕ) (i j : Fin 2) :
+    (((τ : ℂ) • pauliX) ^ m) i j = ((τ ^ m : ℝ) : ℂ) * ((pauliXPowerCoefficient m i j : ℝ) : ℂ) := by
+  obtain ⟨p, rfl | rfl⟩ := Nat.even_or_odd' m
+  · rw [(real_smul_pauliX_pow τ p).1, Matrix.smul_apply, smul_eq_mul, pauliXPowerCoefficient_even]
+                                                     -- 冪の中間目標（偶数）と `def_matrix_scalar_multiple`
+    congr 1
+    fin_cases i <;> fin_cases j <;> first | exact Complex.ofReal_one.symm | exact Complex.ofReal_zero.symm
+  · rw [(real_smul_pauliX_pow τ p).2, Matrix.smul_apply, smul_eq_mul, pauliXPowerCoefficient_odd]
+                                                     -- 冪の中間目標（奇数）と `def_matrix_scalar_multiple`
+    congr 1
+    fin_cases i <;> fin_cases j <;> first | exact Complex.ofReal_one.symm | exact Complex.ofReal_zero.symm
+
+/-- 人手の `(1/m!)_ℂ` の読み: `ℂ` の `(m!)^{-1}` は実数 `1/m!` の像である（`(1/m!)_ℂ (m!)_ℂ = (1/m! · m!)_ℂ = 1_ℂ`）。 -/
+theorem inv_factorial_eq_real_inclusion (m : ℕ) :
+    ((m.factorial : ℂ))⁻¹ = ((1 / (m.factorial : ℝ) : ℝ) : ℂ) := by
+  have h : ((1 / (m.factorial : ℝ) : ℝ) : ℂ) * (m.factorial : ℂ) = 1 := by
+    rw [← Complex.ofReal_natCast, real_inclusion_mul,
+      one_div_mul_cancel (Nat.cast_ne_zero.2 m.factorial_ne_zero), Complex.ofReal_one]
+  exact (eq_inv_of_mul_eq_one_left h).symm
+
+/-- 人手の中間目標「指数級数の各項の成分」: `((m!)^{-1} B_τ^m)_{ij} = (1/m! · τ^m · β^{(m)}_{ij})_ℂ`。人手の 6 行の鎖と同じ順で、
+2〜4 行目は `real_smul_pauliX_pow_apply` にまとめてある。最後の行は実数の `1/m! · τ^m = τ^m/m!` である。 -/
 theorem real_smul_pauliX_exp_term_apply (τ : ℝ) (m : ℕ) (i j : Fin 2) :
     (((m.factorial : ℂ))⁻¹ • ((τ : ℂ) • pauliX) ^ m) i j
-      = ((τ ^ m / (m.factorial : ℝ) * pauliXPowerCoefficient m i j : ℝ) : ℂ) := by
-  obtain ⟨p, rfl | rfl⟩ := Nat.even_or_odd' m
-  · rw [(real_smul_pauliX_pow τ p).1]                -- 冪の中間目標（偶数）
-    fin_cases i <;> fin_cases j <;>
-      simp [pauliXPowerCoefficient, pow_mul, div_eq_inv_mul] <;> ring
-  · rw [(real_smul_pauliX_pow τ p).2]                -- 冪の中間目標（奇数）
-    fin_cases i <;> fin_cases j <;>
-      simp [pauliXPowerCoefficient, pauliX, pow_succ, pow_mul, div_eq_inv_mul] <;> ring
+      = ((τ ^ m / (m.factorial : ℝ) * pauliXPowerCoefficient m i j : ℝ) : ℂ) :=
+  calc (((m.factorial : ℂ))⁻¹ • ((τ : ℂ) • pauliX) ^ m) i j
+      = ((1 / (m.factorial : ℝ) : ℝ) : ℂ) * (((τ : ℂ) • pauliX) ^ m) i j := by
+        rw [Matrix.smul_apply, smul_eq_mul, inv_factorial_eq_real_inclusion]
+                                                     -- `def_matrix_scalar_multiple`
+    _ = ((1 / (m.factorial : ℝ) : ℝ) : ℂ) * (((τ ^ m : ℝ) : ℂ) * ((pauliXPowerCoefficient m i j : ℝ) : ℂ)) := by
+        rw [real_smul_pauliX_pow_apply]              -- 冪の中間目標と `(b^{(m)})_{ij} = (β^{(m)}_{ij})_ℂ`
+    _ = ((1 / (m.factorial : ℝ) : ℝ) : ℂ) * ((τ ^ m * pauliXPowerCoefficient m i j : ℝ) : ℂ) := by
+        rw [real_inclusion_mul (τ ^ m)]              -- `real_inclusion_preserves_product`
+    _ = ((1 / (m.factorial : ℝ) * (τ ^ m * pauliXPowerCoefficient m i j) : ℝ) : ℂ) := by
+        rw [real_inclusion_mul]                      -- `real_inclusion_preserves_product`
+    _ = ((τ ^ m / (m.factorial : ℝ) * pauliXPowerCoefficient m i j : ℝ) : ℂ) := by
+        congr 1; ring                                -- 実数の四則
+
+/-- 人手の「その実数は」の 2 本の鎖: `τ^m/m! · β^{(m)}_{ij} = (1/2)(τ^m/m! ± (-τ)^m/m!)`（`(-1)^mτ^m = (-τ)^m`）。 -/
+theorem pow_div_factorial_mul_pauliXPowerCoefficient (τ : ℝ) (m : ℕ) (i j : Fin 2) :
+    τ ^ m / (m.factorial : ℝ) * pauliXPowerCoefficient m i j
+      = 1 / 2 * (if i = j then τ ^ m / (m.factorial : ℝ) + (-τ) ^ m / (m.factorial : ℝ)
+          else τ ^ m / (m.factorial : ℝ) - (-τ) ^ m / (m.factorial : ℝ)) := by
+  rw [neg_pow, pauliXPowerCoefficient]
+  split_ifs <;> ring
 
 /-- 人手の中間目標「部分和の成分」: `S_N := Σ_{m=0}^{N} (m!)^{-1} B_τ^m` の成分は、`E_N(x) := Σ_{m=0}^{N} x^m/m!` について
 `(S_N)_{11} = (S_N)_{22} = ((E_N(τ) + E_N(-τ))/2)_ℂ`、`(S_N)_{12} = (S_N)_{21} = ((E_N(τ) - E_N(-τ))/2)_ℂ`
@@ -175,12 +226,17 @@ theorem real_smul_pauliX_partial_sum_apply (τ : ℝ) (N : ℕ) (i j : Fin 2) :
     _ = ((((∑ m ∈ Finset.range (N + 1), τ ^ m / (m.factorial : ℝ))
           + (if i = j then 1 else -1) * (∑ m ∈ Finset.range (N + 1), (-τ) ^ m / (m.factorial : ℝ))) / 2 : ℝ) : ℂ) := by
       congr 1
-      rw [Fin.sum_univ_eq_sum_range (fun m : ℕ =>
-        τ ^ m / (m.factorial : ℝ) * pauliXPowerCoefficient m i j) (N + 1),
-        Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_div]
-      refine Finset.sum_congr rfl fun m _ => ?_
-      rw [neg_pow]
-      by_cases h : i = j <;> simp [pauliXPowerCoefficient, h] <;> ring
+      rw [Finset.sum_range, Finset.sum_range]
+      simp_rw [pow_div_factorial_mul_pauliXPowerCoefficient]
+      by_cases h : i = j
+      · -- `(1,1), (2,2)`: `finite_sum_of_real_scalar_multiples`・`finite_sum_of_real_sums`
+        simp only [if_pos h]
+        rw [finite_sum_of_real_scalar_multiples_succ, finite_sum_of_real_sums_succ]
+        ring
+      · -- `(1,2), (2,1)`: `finite_sum_of_real_scalar_multiples`・`finite_sum_of_real_differences`
+        simp only [if_neg h]
+        rw [finite_sum_of_real_scalar_multiples_succ, finite_sum_of_real_differences_succ]
+        ring
 
 /-- 人手の中間目標「部分和の成分の極限」の結論: `exp(τσ^x) = !![(cosh τ)_ℂ, (sinh τ)_ℂ; (sinh τ)_ℂ, (cosh τ)_ℂ]`（`τ ∈ ℝ`）。
 部分和の成分は `scalar_exp_is_limit_of_partial_sums`（`K = ℝ`、`x = τ` と `x = -τ`）により
@@ -221,8 +277,8 @@ theorem exp_real_smul_pauliX (τ : ℝ) :
       have htri :
           |(E τ N - Real.exp τ) + s * (E (-τ) N - Real.exp (-τ))|
             ≤ |E τ N - Real.exp τ| + |s * (E (-τ) N - Real.exp (-τ))| :=
-        abs_add_le _ _                                -- 実数の絶対値の三角不等式
-      rw [abs_mul, hs, one_mul] at htri
+        real_abs_triangle_inequality _ _              -- `real_abs_triangle_inequality`
+      rw [real_abs_of_product, hs, one_mul] at htri   -- `real_abs_of_product`（`|±1| = 1`）
       exact div_le_div_of_nonneg_right htri (by norm_num)
     have hsmall : (|E τ N - Real.exp τ| + |E (-τ) N - Real.exp (-τ)|) / 2 < ε := by
       linarith
@@ -242,7 +298,8 @@ theorem exp_real_smul_pauliX (τ : ℝ) :
             simpa only [Fin.sum_univ_two, if_pos rfl, if_true,
               if_neg (show (1 : Fin 2) ≠ 0 by decide)] using hsum
                                                      -- `real_inclusion_preserves_finite_sum` を二項へ
-        _ = ((x + -y : ℝ) : ℂ) := by rw [neg_one_mul] -- 実数の四則
+        _ = ((x + -y : ℝ) : ℂ) := by rw [real_minus_one_times_is_negation]
+                                                     -- `real_minus_one_times_is_negation`
         _ = ((x - y : ℝ) : ℂ) := by rw [← sub_eq_add_neg] -- `def_real_difference`
     calc dist (matrixExpPartialSum ((τ : ℂ) • pauliX) N i j)
           (((Real.exp τ + s * Real.exp (-τ)) / 2 : ℝ) : ℂ)
@@ -257,8 +314,15 @@ theorem exp_real_smul_pauliX (τ : ℝ) :
   have h := complex_scalar_limit_is_unique ((exp_converges ((τ : ℂ) • pauliX)).2.1 i j) hlim
                                                      -- `exp_converges` (1b) と `scalar_limit_is_unique`
   rw [h]
-  fin_cases i <;> fin_cases j <;>
-    simp [Real.cosh_eq, Real.sinh_eq, sub_eq_add_neg]  -- `def_cosh_sinh`
+  have hcosh : (Real.exp τ + 1 * Real.exp (-τ)) / 2 = Real.cosh τ := by
+    rw [(real_cosh_sinh_eq τ).1, one_mul]            -- `def_cosh_sinh`
+  have hsinh : (Real.exp τ + (-1) * Real.exp (-τ)) / 2 = Real.sinh τ := by
+    rw [(real_cosh_sinh_eq τ).2]; ring               -- `def_cosh_sinh`
+  fin_cases i <;> fin_cases j
+  · exact congrArg Complex.ofReal hcosh
+  · exact congrArg Complex.ofReal hsinh
+  · exact congrArg Complex.ofReal hsinh
+  · exact congrArg Complex.ofReal hcosh
 
 /-! ## `cosh K_2^*, sinh K_2^*` を `K_2` で書く -/
 
@@ -371,7 +435,7 @@ theorem one_add_tanh_eq {K2 : ℝ} (h : 0 < K2) :
       = 1 + Real.sinh K2 / Real.cosh K2 := by rw [Real.tanh_eq_sinh_div_cosh]
                                                     -- `def_positive_coupling_tanh`
     _ = (Real.cosh K2 + Real.sinh K2) / Real.cosh K2 := by
-        field_simp                                  -- 通分
+        rw [add_div, div_self hc]                   -- 通分
     _ = Real.exp K2 / Real.cosh K2 := by
         rw [(cosh_sinh_basic_properties_1 K2).2.1.1] -- `cosh_sinh_basic_properties` (1)
 
@@ -384,7 +448,7 @@ theorem one_sub_tanh_eq {K2 : ℝ} (h : 0 < K2) :
       = 1 - Real.sinh K2 / Real.cosh K2 := by rw [Real.tanh_eq_sinh_div_cosh]
                                                     -- `def_positive_coupling_tanh`
     _ = (Real.cosh K2 - Real.sinh K2) / Real.cosh K2 := by
-        field_simp                                  -- 通分
+        rw [sub_div, div_self hc]                   -- 通分
     _ = Real.exp (-K2) / Real.cosh K2 := by
         rw [(cosh_sinh_basic_properties_1 K2).1.1]  -- `cosh_sinh_basic_properties` (1)
 
@@ -401,7 +465,8 @@ theorem sqrt_two_s2_div_two_sqrt_tanh {K2 : ℝ} (h : 0 < K2) :
   -- `indexed_hyperbolic_abbreviations_positive` より `s_2 > 0`
   have hs2 : 0 < Real.sinh (2 * K2) :=
     (indexedHyperbolicAbbreviations_pos h h hKs hKs).2.2.2.2.2.1
-  have htwoS2 : 0 < 2 * Real.sinh (2 * K2) := mul_pos two_pos hs2
+  have htwoS2 : 0 < 2 * Real.sinh (2 * K2) := 
+    real_product_of_positives_is_positive _ _ two_pos hs2  -- `real_product_of_positives_is_positive`
   have hq0 : 0 ≤ Real.sqrt (2 * Real.sinh (2 * K2)) :=
     (real_sqrt_nonneg_and_sq _ htwoS2.le).1
   have hq2 : Real.sqrt (2 * Real.sinh (2 * K2)) ^ 2 = 2 * Real.sinh (2 * K2) :=
@@ -445,7 +510,9 @@ theorem sqrt_two_s2_div_two_sqrt_tanh {K2 : ℝ} (h : 0 < K2) :
           rw [Real.tanh_eq_sinh_div_cosh, div_div_eq_mul_div, mul_div_assoc]
                                                     -- `def_positive_coupling_tanh` の `t = sinh K_2/cosh K_2`
       _ = Real.cosh K2 ^ 2 := by
-          field_simp                                -- `sinh K_2 ≠ 0` で約分
+          rw [show Real.sinh K2 * Real.cosh K2 * (Real.cosh K2 / Real.sinh K2)
+              = Real.cosh K2 ^ 2 * (Real.sinh K2 / Real.sinh K2) by ring, div_self hs, mul_one]
+                                                    -- `sinh K_2 ≠ 0` で約分
   exact (pow_left_inj₀ (div_pos hq (by linarith)).le hc.le two_ne_zero).1 hsq
                                                     -- `cosh_sinh_basic_properties` (4)
 
@@ -464,7 +531,9 @@ theorem sqrt_two_s2_mul_cosh_Kstar {K2 : ℝ} (h : 0 < K2) :
     _ = Real.cosh K2 * (Real.exp K2 / Real.cosh K2) := by
         rw [one_add_tanh_eq h]                      -- `1+t = exp(K_2)/cosh K_2`
     _ = Real.exp K2 := by
-        field_simp                                  -- `cosh K_2 ≠ 0` で約分
+        rw [show Real.cosh K2 * (Real.exp K2 / Real.cosh K2)
+            = Real.exp K2 * (Real.cosh K2 / Real.cosh K2) by ring, div_self hc, mul_one]
+                                                    -- `cosh K_2 ≠ 0` で約分
 
 /-- 人手の中間目標「示すべき 2 つの等式」の 2 つ目 `q sinh K_2^* = e^{-K_2}`。人手の 5 行の鎖と 1 対 1 である。 -/
 theorem sqrt_two_s2_mul_sinh_Kstar {K2 : ℝ} (h : 0 < K2) :
@@ -481,7 +550,9 @@ theorem sqrt_two_s2_mul_sinh_Kstar {K2 : ℝ} (h : 0 < K2) :
     _ = Real.cosh K2 * (Real.exp (-K2) / Real.cosh K2) := by
         rw [one_sub_tanh_eq h]                      -- `1-t = exp(-K_2)/cosh K_2`
     _ = Real.exp (-K2) := by
-        field_simp                                  -- `cosh K_2 ≠ 0` で約分
+        rw [show Real.cosh K2 * (Real.exp (-K2) / Real.cosh K2)
+            = Real.exp (-K2) * (Real.cosh K2 / Real.cosh K2) by ring, div_self hc, mul_one]
+                                                    -- `cosh K_2 ≠ 0` で約分
 
 /-! ## 2×2 の転送行列 -/
 
@@ -502,7 +573,15 @@ theorem twoByTwo_eq_real_inclusion (K2 : ℝ) (hK2 : 0 < K2) :
            ((Real.exp (-K2) : ℝ) : ℂ), ((Real.exp K2 : ℝ) : ℂ)] := by
   ext i j
   rw [twoByTwo_apply_eq_real_inclusion]
-  fin_cases i <;> fin_cases j <;> simp [sgn]
+  have h11 : K2 * (1 * 1) = K2 := by ring             -- `ς_1ς_1 = 1`
+  have h12 : K2 * (1 * (-1)) = -K2 := by ring         -- `ς_1ς_2 = -1`
+  have h21 : K2 * ((-1) * 1) = -K2 := by ring         -- `ς_2ς_1 = -1`
+  have h22 : K2 * ((-1) * (-1)) = K2 := by ring       -- `ς_2ς_2 = 1`
+  fin_cases i <;> fin_cases j
+  · exact congrArg (fun x : ℝ => ((Real.exp x : ℝ) : ℂ)) h11
+  · exact congrArg (fun x : ℝ => ((Real.exp x : ℝ) : ℂ)) h12
+  · exact congrArg (fun x : ℝ => ((Real.exp x : ℝ) : ℂ)) h21
+  · exact congrArg (fun x : ℝ => ((Real.exp x : ℝ) : ℂ)) h22
 
 /-- 人手の「`τ = K_2^*` として」の 4 行の鎖:
 `(2s_2)^{1/2} exp(K_2^*σ^x) = q_ℂ exp(B_{K_2^*}) = q_ℂ !![(cosh K_2^*)_ℂ, …] = !![q_ℂ(cosh K_2^*)_ℂ, …]

@@ -88,11 +88,11 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 (-i)\cdot i
 &= -(i\cdot i)
-&&(\because \mathbb{C} \text{: multiplication and sign computation}) \\
+&&(\because \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to i)) \\
 &= -(-1)
-&&(\because i\cdot i=-1\text{, by }\blkref{def_imaginary_unit}\text{, where } i = (0_{\mathbb{R}}, 1_{\mathbb{R}})\text{, and the product of }\blkref{definition_of_cc}\text{}) \\
+&&(\because \blkref{i_times_i_is_minus_one_in_cc}) \\
 &= 1
-&&(\because \mathbb{C} \text{: sign computation})
+&&(\because \blkref{double_negation_in_cc}\ (z \to 1))
 \end{aligned}`,
       ),
       paragraph(["Next we compute the product in the reverse order."]),
@@ -100,7 +100,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 i\cdot(-i)
 &= (-i)\cdot i
-&&(\because \mathbb{C} \text{: commutativity of multiplication}) \\
+&&(\because \text{commutativity of multiplication; }\blkref{complex_numbers_form_a_field}) \\
 &= 1
 &&(\because \text{the preceding chain})
 \end{aligned}`,
@@ -113,8 +113,18 @@ i\cdot(-i)
 \sigma^x\sigma^z
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
+&= \begin{pmatrix}0\cdot 1+1\cdot 0&0\cdot 0+1\cdot (-1)\\1\cdot 1+0\cdot 0&1\cdot 0+0\cdot (-1)\end{pmatrix}
+&&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+1\cdot 0&0+1\cdot (-1)\\1\cdot 1+0&1\cdot 0+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+0&0+1\cdot (-1)\\1\cdot 1+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0+0&0+(-1)\\1+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0&-1\\1+0&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
 &= \begin{pmatrix}0&-1\\1&0\end{pmatrix}
-&&(\because \blkref{mat_mult})
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       displayMath(
@@ -122,8 +132,18 @@ i\cdot(-i)
 \sigma^x\sigma^y
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
+&= \begin{pmatrix}0\cdot 0+1\cdot i&0\cdot (-i)+1\cdot 0\\1\cdot 0+0\cdot i&1\cdot (-i)+0\cdot 0\end{pmatrix}
+&&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+1\cdot i&0+1\cdot 0\\1\cdot 0+0&1\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+1\cdot i&0+0\\0+0&1\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0+i&0+0\\0+0&(-i)+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}i&0\\0&(-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
 &= \begin{pmatrix}i&0\\0&-i\end{pmatrix}
-&&(\because \blkref{mat_mult})
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       displayMath(
@@ -131,8 +151,18 @@ i\cdot(-i)
 \sigma^z\sigma^y
 &= \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}0&-i\\(-1)\cdot i&0\end{pmatrix}
+&= \begin{pmatrix}1\cdot 0+0\cdot i&1\cdot (-i)+0\cdot 0\\0\cdot 0+(-1)\cdot i&0\cdot (-i)+(-1)\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}1\cdot 0+0&1\cdot (-i)+0\\0+(-1)\cdot i&0+(-1)\cdot 0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+0&1\cdot (-i)+0\\0+(-1)\cdot i&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0+0&(-i)+0\\0+(-1)\cdot i&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}) \\
+&= \begin{pmatrix}0&(-i)+0\\(-1)\cdot i&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
+&= \begin{pmatrix}0&-i\\(-1)\cdot i&0\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}0&-i\\-i&0\end{pmatrix}
 &&(\because \blkref{multiply_by_minus_one})
 \end{aligned}`,
@@ -151,8 +181,18 @@ i\cdot(-i)
 \sigma^x\sigma^x
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}1&0\\0&1\end{pmatrix}
+&= \begin{pmatrix}0\cdot 0+1\cdot 1&0\cdot 1+1\cdot 0\\1\cdot 0+0\cdot 1&1\cdot 1+0\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+1\cdot 1&0+1\cdot 0\\1\cdot 0+0&1\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+1\cdot 1&0+0\\0+0&1\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0+1&0+0\\0+0&1+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}1&0\\0&1+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
+&= \begin{pmatrix}1&0\\0&1\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}\delta_{11}&\delta_{12}\\\delta_{21}&\delta_{22}\end{pmatrix}
 &&(\because \blkref{def_kronecker_delta}) \\
 &= I
@@ -164,8 +204,16 @@ i\cdot(-i)
 \sigma^y\sigma^y
 &= \begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}(-i)\cdot i&0\\0&i\cdot(-i)\end{pmatrix}
+&= \begin{pmatrix}0\cdot 0+(-i)\cdot i&0\cdot (-i)+(-i)\cdot 0\\i\cdot 0+0\cdot i&i\cdot (-i)+0\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+(-i)\cdot i&0+(-i)\cdot 0\\i\cdot 0+0&i\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+(-i)\cdot i&0+0\\0+0&i\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}(-i)\cdot i&0\\0&i\cdot (-i)+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
+&= \begin{pmatrix}(-i)\cdot i&0\\0&i\cdot (-i)\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}1&0\\0&1\end{pmatrix}
 &&(\because \text{the preparation above}) \\
 &= \begin{pmatrix}\delta_{11}&\delta_{12}\\\delta_{21}&\delta_{22}\end{pmatrix}
@@ -179,10 +227,20 @@ i\cdot(-i)
 \sigma^z\sigma^z
 &= \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}1&0\\0&(-1)\cdot(-1)\end{pmatrix}
+&= \begin{pmatrix}1\cdot 1+0\cdot 0&1\cdot 0+0\cdot (-1)\\0\cdot 1+(-1)\cdot 0&0\cdot 0+(-1)\cdot (-1)\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}1\cdot 1+0&1\cdot 0+0\\0+(-1)\cdot 0&0+(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}1\cdot 1+0&0+0\\0+0&0+(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}1+0&0+0\\0+0&0+(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}) \\
+&= \begin{pmatrix}1+0&0\\0&(-1)\cdot (-1)\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
+&= \begin{pmatrix}1&0\\0&(-1)\cdot (-1)\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}1&0\\0&1\end{pmatrix}
-&&(\because \mathbb{C} \text{ satisfies } (-1)\cdot(-1)=1) \\
+&&(\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= \begin{pmatrix}\delta_{11}&\delta_{12}\\\delta_{21}&\delta_{22}\end{pmatrix}
 &&(\because \blkref{def_kronecker_delta}) \\
 &= I
@@ -195,12 +253,22 @@ i\cdot(-i)
 \sigma^z\sigma^x
 &= \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}0&1\\-1&0\end{pmatrix}
+&= \begin{pmatrix}1\cdot 0+0\cdot 1&1\cdot 1+0\cdot 0\\0\cdot 0+(-1)\cdot 1&0\cdot 1+(-1)\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}1\cdot 0+0&1\cdot 1+0\\0+(-1)\cdot 1&0+(-1)\cdot 0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+0&1\cdot 1+0\\0+(-1)\cdot 1&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0+0&1+0\\0+(-1)&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0&1+0\\-1&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
+&= \begin{pmatrix}0&1\\-1&0\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}-0&1\\-1&-0\end{pmatrix}
 &&(\because \mathbb{C} \text{ satisfies } 0=-0\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
 &= \begin{pmatrix}-0&-(-1)\\-1&-0\end{pmatrix}
-&&(\because \mathbb{C} \text{ satisfies } 1=-(-1)\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to 1)\ \text{applied from the right-hand side to the left-hand side}) \\
 &= -\begin{pmatrix}0&-1\\1&0\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^x\sigma^z
@@ -212,12 +280,22 @@ i\cdot(-i)
 \sigma^y\sigma^x
 &= \begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}-i&0\\0&i\end{pmatrix}
+&= \begin{pmatrix}0\cdot 0+(-i)\cdot 1&0\cdot 1+(-i)\cdot 0\\i\cdot 0+0\cdot 1&i\cdot 1+0\cdot 0\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+(-i)\cdot 1&0+(-i)\cdot 0\\i\cdot 0+0&i\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+(-i)\cdot 1&0+0\\0+0&i\cdot 1+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0+(-i)&0+0\\0+0&i+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}-i&0\\0&i+0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
+&= \begin{pmatrix}-i&0\\0&i\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}-i&-0\\-0&i\end{pmatrix}
 &&(\because \mathbb{C} \text{ satisfies } 0=-0\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
 &= \begin{pmatrix}-i&-0\\-0&-(-i)\end{pmatrix}
-&&(\because \mathbb{C} \text{ satisfies } i=-(-i)\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)\ \text{applied from the right-hand side to the left-hand side}) \\
 &= -\begin{pmatrix}i&0\\0&-i\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^x\sigma^y
@@ -229,14 +307,28 @@ i\cdot(-i)
 \sigma^y\sigma^z
 &= \begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
-&= \begin{pmatrix}0&(-i)\cdot(-1)\\i&0\end{pmatrix}
+&= \begin{pmatrix}0\cdot 1+(-i)\cdot 0&0\cdot 0+(-i)\cdot (-1)\\i\cdot 1+0\cdot 0&i\cdot 0+0\cdot (-1)\end{pmatrix}
 &&(\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+(-i)\cdot 0&0+(-i)\cdot (-1)\\i\cdot 1+0&i\cdot 0+0\end{pmatrix}
+&&(\because \blkref{complex_zero_times_is_zero}\ \text{applied at 4 places simultaneously}) \\
+&= \begin{pmatrix}0+0&0+(-i)\cdot (-1)\\i\cdot 1+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously}) \\
+&= \begin{pmatrix}0+0&0+(-i)\cdot (-1)\\i+0&0+0\end{pmatrix}
+&&(\because \blkref{complex_one_is_multiplicative_identity}) \\
+&= \begin{pmatrix}0&(-i)\cdot (-1)\\i+0&0\end{pmatrix}
+&&(\because \blkref{complex_zero_plus_is_original}\ \text{applied at 3 places simultaneously}) \\
+&= \begin{pmatrix}0&(-i)\cdot (-1)\\i&0\end{pmatrix}
+&&(\because 0_{\mathbb{C}}\ \text{is the identity element for addition; }\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}0&(-1)\cdot (-i)\\i&0\end{pmatrix}
+&&(\because \text{commutativity of multiplication; }\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}0&-(-i)\\i&0\end{pmatrix}
+&&(\because \blkref{multiply_by_minus_one}) \\
 &= \begin{pmatrix}0&i\\i&0\end{pmatrix}
-&&(\because \mathbb{C} \text{ satisfies } (-i)\cdot(-1)=i) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)) \\
 &= \begin{pmatrix}-0&i\\i&-0\end{pmatrix}
 &&(\because \mathbb{C} \text{ satisfies } 0=-0\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
 &= \begin{pmatrix}-0&-(-i)\\-(-i)&-0\end{pmatrix}
-&&(\because \mathbb{C} \text{ satisfies } i=-(-i)\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)\ \text{applied from the right-hand side to the left-hand side}) \\
 &= -\begin{pmatrix}0&-i\\-i&0\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^z\sigma^y
@@ -525,7 +617,7 @@ I^\top
 &= \begin{pmatrix}-0&i\\-i&-0\end{pmatrix}
 &&(\because \mathbb{C} \text{ satisfies } 0=-0\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
 &= \begin{pmatrix}-0&-(-i)\\-i&-0\end{pmatrix}
-&&(\because \mathbb{C} \text{ satisfies } i=-(-i)\text{; the notation }-z\text{ of }\blkref{multiply_by_minus_one}\text{ is used}) \\
+&&(\because \blkref{double_negation_in_cc}\ (z \to i)\ \text{applied from the right-hand side to the left-hand side}) \\
 &= -\begin{pmatrix}0&-i\\i&0\end{pmatrix}
 &&(\because \blkref{def_matrix_negation}) \\
 &= -\,\sigma^y

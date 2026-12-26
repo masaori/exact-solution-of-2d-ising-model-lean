@@ -32,6 +32,17 @@ for M in [2,3,4,5]:
         # 行列としては V_1 != V_1^{(+)}（F^{(+)} への制限をしてはじめて一致する）
         rep.truth(np.max(np.abs(V1 - V1p)) > 1e-6,
                   f"M={M} K1={K1}: 行列としては V_1 != V_1^(+)")
+    # Step 4 の鎖: G - G^(+) = iK_1(-(εW) + W) = iK_1((-1_C)(εW) + W)、F^(+) の上では iK_1((-1_C)Wf + Wf) = 0
+    W = Yop(M, M) @ Zop(1, M)
+    for p in OP_TEST_PARAMS[:3]:
+        K1 = p['K1']
+        rep.close(1j * K1 * (-(E @ W) + W), 1j * K1 * ((-1.0) * (E @ W) + W), f"M={M} K1={K1}: -(εW) = (-1_C)(εW)")
+        chain = [(1j * K1 * ((-1.0) * (E @ W) + W)) @ B,
+                 1j * K1 * ((-1.0) * (E @ (W @ B)) + W @ B),
+                 1j * K1 * ((-1.0) * (W @ B) + W @ B),
+                 np.zeros(B.shape)]
+        for k in range(len(chain) - 1):
+            rep.close(chain[k], chain[k + 1], f"M={M} K1={K1}: Step 4 の鎖の {k + 1} 段目")
     # eps は H_1^{(+)} と可換（制限が意味をもつ根拠）
     rep.close(comm(E, H1_op(M, '+')), np.zeros((2**M,2**M)), f"M={M}: [eps, H_1^(+)] = 0")
 rep.finish()

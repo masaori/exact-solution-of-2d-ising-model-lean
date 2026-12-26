@@ -55,6 +55,7 @@ for M in range(2, 6):
              ("i(I…((−i)σ^z)σ^zI…)", S_(i, kron([I] * (m - 1) + [S_(minus_i, Z), Z] + [I] * (M - m - 1)))),
              ("i((−i)(I…σ^zσ^zI…))", S_(i, S_(minus_i, zz))),
              ("(i·(−i))(I…σ^zσ^zI…)", S_(cc_mul(i, minus_i), zz)),
+             ("((−i)·i)(I…σ^zσ^zI…)", S_(cc_mul(minus_i, i), zz)),
              ("1_C(I…σ^zσ^zI…)", S_(KG(1), zz)),
              ("I…σ^zσ^zI…", zz),
              ("σ_m^zσ_{m+1}^z", P_(site(M, m, 'z'), site(M, m + 1, 'z')))]

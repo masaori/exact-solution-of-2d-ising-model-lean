@@ -30,6 +30,7 @@ for M in [2, 3, 4, 5]:
     G = G * site(M, M, 'y')
     rep.check(G == kron([SY] + [SX] * (M - 2) + [SY]), f"M={M}: Step 2: G = σ^y⊠σ^x⊠…⊠σ^x⊠σ^y")
     rep.check(Y[M] * Z[1] == mi * G, f"M={M}: Step 2: Y_MZ_1 = (−i)G")
+    rep.check((i_K * mi) * G == (mi * i_K) * G == G, f"M={M}: Step 2: i(−i) = (−i)i = 1_C（係数の段）", quiet=True)
     H1m = body_finite_sum([body_product(Y[m], Z[m + 1]) for m in range(1, M)])
     H1m = body_sum(H1m, body_product(Y[M], Z[1]))
     Szz = body_finite_sum([zz[m] for m in range(1, M)])

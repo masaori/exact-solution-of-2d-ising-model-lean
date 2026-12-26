@@ -88,6 +88,6 @@ theorem finset_sum_spinConf_real_eq_finite_sum_over_row_configurations (M : ℕ)
     obtain ⟨k, hk⟩ := hord μ
     exact ⟨k, (row_configuration_numbering_bijective (M := M)).injOn (Set.mem_univ _) (Set.mem_univ _)
       (by rw [hσ, hk])⟩
-  exact (Fintype.sum_bijective σ hbij (fun k => a (σ k)) a (fun _ => rfl)).symm
+  exact ((Equiv.ofBijective σ hbij).sum_comp a).symm     -- `𝔐` の元に番号 `k` を `σ` で付ける
 
 end Ising2D

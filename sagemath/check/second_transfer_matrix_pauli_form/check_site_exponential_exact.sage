@@ -3,7 +3,8 @@
 #   (σ_m^x)^p = I⊠…⊠(σ^x)^p⊠…⊠I                     （p = 0..4）
 #   exp(K_2^* σ_m^x) = I⊠…⊠exp(K_2^* σ^x)⊠…⊠I
 #   σ_m^x σ_{m'}^x = σ_{m'}^x σ_m^x
-#   exp(K_2^* Σ_m σ_m^x) = Π_m exp(K_2^* σ_m^x) = exp(K_2^*σ^x)^{⊠M}
+#   exp(O) = I、exp(K_2^*σ_m^x) と exp(K_2^*σ_{m'}^x)、および exp(K_2^*σ_{m+1}^x) の肩と、それまでの和の可換性
+#   exp(K_2^* Σ_m σ_m^x) = exp(Σ_m K_2^* σ_m^x) = Π_m exp(K_2^* σ_m^x) = exp(K_2^*σ^x)^{⊠M}
 # 対象ラベル: second_transfer_matrix_pauli_form
 # 帰属: K_2 = log x（x ∈ QQ, x > 1）と選ぶ。exp(K_2^* λ) = (√tanh K_2)^{-λ} ∈ AA。
 #       行列の exp はスペクトル射影（_shared/row_configurations.sage の説明）で厳密に計算する。
@@ -30,6 +31,15 @@ for M_col in range(1, 6):
             Em = exp_by_spectral_projectors(sx[m], f, AA)
             ok = ok and (Em == kron_by_definition([E2 if j == m else ID_2 for j in range(1, M_col + 1)], AA))
             prod_site = prod_site * Em
+        ok = ok and (exp_by_spectral_projectors(matrix(ZZ, 2 ** M_col, 2 ** M_col, 0), f, AA) == identity_matrix(AA, 2 ** M_col))  # theorem_exp_zero
+        Es = [exp_by_spectral_projectors(sx[m], f, AA) for m in range(1, M_col + 1)]
+        ok = ok and all(P * Q == Q * P for P in Es for Q in Es)                        # exp どうしの可換性
+        # commuting_with_scalar_multiple・commuting_with_finite_sum・finite_sum_of_scalar_multiples（c は任意の有理数）
+        c = x
+        for m in range(1, M_col + 1):
+            partial = sum([c * sx[j] for j in range(1, m)], matrix(QQ, 2 ** M_col, 2 ** M_col, 0))
+            ok = ok and ((c * sx[m]) * partial == partial * (c * sx[m]))
+        ok = ok and (c * sigma_x_sum(M_col) == sum([c * sx[m] for m in range(1, M_col + 1)], matrix(QQ, 2 ** M_col, 2 ** M_col, 0)))
         E_sum = exp_by_spectral_projectors(sigma_x_sum(M_col), f, AA)
         ok = ok and (E_sum == prod_site) and (prod_site == kron_by_definition([E2] * M_col, AA))
         print(f"  M_col={M_col}, exp(K_2)={x}: 冪・サイトごとの exp・可換性・積へのまとめ -> {'PASS' if ok else 'FAIL'}")

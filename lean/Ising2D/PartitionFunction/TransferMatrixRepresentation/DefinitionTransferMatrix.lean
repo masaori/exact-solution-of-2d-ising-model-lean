@@ -37,6 +37,7 @@ Lean の `TensorPow M = Matrix (Conf M) (Conf M) ℂ` は `Mat(2^{M_col}, ℂ)` 
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 
 namespace Ising2D
 
@@ -85,7 +86,7 @@ theorem V1_apply (K1 : ℝ) (I J : Conf M) :
     (configBasisIso M).symm.apply_eq_iff_eq]
   by_cases h : I = J
   · rw [if_pos h, if_pos h, one_mul]
-  · rw [if_neg h, if_neg h, zero_mul, Complex.ofReal_zero]
+  · rw [if_neg h, if_neg h, real_zero_times_is_zero, Complex.ofReal_zero]  -- `real_zero_times_is_zero`
 
 /-- `V_2` の成分を添字 `I, J : Conf M` のまま書いた形（以降の章で使う）。 -/
 theorem V2_apply (K2 : ℝ) (I J : Conf M) :
