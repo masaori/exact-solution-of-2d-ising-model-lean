@@ -162,13 +162,11 @@ theorem norm_vectorAsFirstColumn (w : n → 𝕂) (j₀ : n) :
 theorem matrix_norm_vector_bound (A : Matrix n n 𝕂) (w : n → 𝕂) :
     ‖WithLp.toLp 2 (A *ᵥ w)‖ ≤ ‖A‖ * ‖WithLp.toLp 2 w‖ := by
   rcases isEmpty_or_nonempty n with hn | ⟨⟨j₀⟩⟩
-  · -- 添字が一つも無いときは `‖Aw‖ = 0`
-    have h : 0 ≤ ‖A‖ * ‖WithLp.toLp 2 w‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
-    rw [vector_norm_eq_sqrt_sum_sq, Finset.univ_eq_empty, Finset.sum_empty]
+  · -- 添字が一つも無いときは `‖Aw‖ = 0 = ‖A‖ ‖w‖`
+    rw [vector_norm_eq_sqrt_sum_sq, vector_norm_eq_sqrt_sum_sq w, Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty]
     -- `√0` は、二乗して `0` になる非負の数（`definition_of_sqrt_r_positive`）
     have hs : Real.sqrt 0 = 0 := pow_eq_zero_iff (two_ne_zero) |>.1 (real_sqrt_nonneg_and_sq 0 le_rfl).2
-    rw [hs]
-    exact h
+    rw [hs, real_times_zero_is_zero]
   calc ‖WithLp.toLp 2 (A *ᵥ w)‖
       = ‖A * vectorAsFirstColumn w j₀‖ := (norm_mul_vectorAsFirstColumn A w j₀).symm  -- 第 1 の等式
     _ ≤ ‖A‖ * ‖vectorAsFirstColumn w j₀‖ := matrix_norm_submultiplicativity _ _

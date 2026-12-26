@@ -324,7 +324,7 @@ export default defineBlocks([
 &\le \|A^m\|\cdot\|A\|
 &&\bigl(\because\ \text{ノルムの劣乗法性}\bigr) \\
 &\le \|A\|^m\cdot\|A\|
-&&\bigl(\because\ \text{帰納法の仮定}\bigr) \\
+&&\bigl(\because\ \text{帰納法の仮定と}\ \|A\| \ge 0\text{。}\blkref{matrix_norm_triangle_inequality}\ (1)\bigr) \\
 &= \|A\|^{m+1}
 &&\bigl(\because\ \text{冪の定義}\bigr)
 \end{aligned}`,
@@ -410,8 +410,9 @@ export default defineBlocks([
         math(String.raw`\left\|\frac{1}{m!}A^m\right\|=\frac{1}{m!}\|A^m\|`),
         "（",
         math(String.raw`1/m!>0`),
-        " なので ",
+        "（", ref("real_inverse_of_positive_is_positive"), "）なので ",
         math(String.raw`|1/m!|=1/m!`),
+        "（", ref("abs_basic_properties"), " (5)）",
         "）であるから、Step 1 より",
       ]),
       displayMath(
@@ -980,8 +981,9 @@ s_i
         ref("matrix_norm_triangle_inequality"),
         " (2)（",
         math(String.raw`1/m!>0`),
-        " なので ",
+        "（", ref("real_inverse_of_positive_is_positive"), "）なので ",
         math(String.raw`|1/m!|=1/m!`),
+        "（", ref("abs_basic_properties"), " (5)）",
         "）と (2b) より",
       ]),
       displayMath(
@@ -1731,7 +1733,7 @@ AB^{m+1}
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
 &&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{として和をまとめた}\text{。}\blkref{zero_scalar_multiple_is_zero_matrix}\text{、}\blkref{matrix_plus_zero_matrix}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
-&&(\because\ \text{Pascal の関係式。}\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j)\text{、}\blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives})
+&&(\because\ \text{Pascal の関係式。}\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j)\text{、}\blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives}\text{、}\blkref{real_inclusion_preserves_sum})
 \end{aligned}`,
       ),
       paragraph([
@@ -1745,7 +1747,7 @@ C_N
 &= \sum_{k=0}^{N}\frac{1}{k!}\sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}
 &&(\because\ \text{Step 2 を各}\ k\ \text{へ当てる})\\
 &= \sum_{k=0}^{N}\sum_{j=0}^{k}\frac{1}{j!\,(k-j)!}A^jB^{k-j}
-&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\text{。}\blkref{finite_sum_of_scalar_multiples}\text{、}\blkref{scalar_multiple_is_associative}\right)\\
+&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\text{。}\blkref{real_inclusion_preserves_product}\text{、}\blkref{finite_sum_of_scalar_multiples}\text{、}\blkref{scalar_multiple_is_associative}\right)\\
 &= \sum_{(j,l)\in D_N}\frac{1}{j!\,l!}A^jB^{l}
 &&(\because\ l:=k-j\ \text{と置くと添字は}\ D_N:=\{(j,l)\in\mathbb{Z}_{\ge 0}^2 \mid j+l\le N\}\ \text{を走る})
 \end{aligned}`,
@@ -1831,7 +1833,7 @@ S_NT_N
         String.raw`\begin{aligned}
 \left\|\frac{1}{j!\,l!}A^jB^{l}\right\|
 &= \frac{\|A^jB^l\|}{j!\,l!}
-&&(\because\ \text{ノルムのスカラー倍についての等式と}\ 1/(j!\,l!)>0\text{。}\blkref{absolute_value_of_real_or_complex_basic_properties})\\
+&&(\because\ \text{ノルムのスカラー倍についての等式と}\ 1/(j!\,l!)>0\text{。}\blkref{absolute_value_of_real_or_complex_basic_properties}\text{、}\blkref{abs_basic_properties}\text{、}\blkref{real_inverse_of_positive_is_positive})\\
 &\le \frac{\|A^j\|\,\|B^l\|}{j!\,l!}
 &&(\because\ \text{行列ノルムの劣乗法性と}\ 1/(j!\,l!)>0\text{。}\blkref{real_product_of_positives_is_positive})\\
 &\le \|I\|^2\cdot\frac{a^j}{j!}\cdot\frac{b^l}{l!}
@@ -1894,7 +1896,7 @@ S_NT_N
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=0}^{N}\frac{b^l}{l!}\right)
 +\left(\sum_{j=0}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
 \right)
-&&(\because\ \text{上の添字集合の包含と、非負項を付け加えても和は増えるだけであること})\\
+&&(\because\ \text{上の添字集合の包含と、非負項を付け加えても和は増えるだけであること。長方形の添字集合にわたる和は積に分ける。}\blkref{finite_sum_of_real_scalar_multiples})\\
 &= \|I\|^2\left(
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)E_N(b)
 +E_N(a)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
@@ -2109,7 +2111,7 @@ O^k
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ 0! = 1\text{。}\blkref{scalar_multiple_by_one})\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
-&&(\because\ \text{収束級数のスカラー倍は各項のスカラー倍の和である。実数の係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の記法}\ r_{\mathbb{C}}\ \text{で}\ \mathbb{C}\ \text{へ移す})\\
+&&(\because\ \text{収束級数のスカラー倍は各項のスカラー倍の和である。実数の係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の記法}\ r_{\mathbb{C}}\ \text{で}\ \mathbb{C}\ \text{へ移す。部分和の差のノルムが 0 に収束することは、係数が正であること（}\blkref{real_inverse_of_positive_is_positive}\text{）とノルムの非負性（}\blkref{matrix_norm_triangle_inequality}\ (1)\text{）で挟む})\\
 &= I + O
 &&(\because\ \blkref{scalar_multiple_of_zero_matrix}\ \bigl(a = \bigl(\textstyle\sum_{n=1}^{\infty} 1/n!\bigr)_{\mathbb{C}}\bigr))\\
 &= I

@@ -8779,7 +8779,7 @@ R^2
 &\le \sum_{i=1}^{n}\sum_{j=1}^{n}
 \left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{Step 2}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}) \\
 &= \left(\sum_{i=1}^{n}\sum_{k=1}^{n}|a_{ik}|^2\right)
-   \left(\sum_{j=1}^{n}\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{distributivity of finite sums}) \\
+   \left(\sum_{j=1}^{n}\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{distributivity of finite sums. }\blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \|A\|^2\,\|B\|^2 &&(\because\ \|\cdot\| \text{: definition, and } \left(\sqrt{a}^{(\mathbb{R}_{\ge 0})}\right)^2=a\text{. }\blkref{finite_double_sum_of_real_numbers_interchange}) \\
 &= \left(\|A\|\cdot\|B\|\right)^2 &&(\because\ \text{square of a product of nonnegative real numbers, } (xy)^2=x^2y^2\text{. }\blkref{product_of_real_powers_is_power_of_product})
 \end{aligned}`,
@@ -9407,7 +9407,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
 &\leq \|A_N - A\| \cdot \|B\|
 &&(\because\ \text{submultiplicativity of the matrix norm, }\blkref{matrix_norm_submultiplicativity})\\
 &\to 0
-&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant}\text{. }\blkref{real_zero_times_is_zero})
+&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant; since the left-hand side is nonnegative, by squeezing with the estimate above}\text{. }\blkref{real_zero_times_is_zero}\text{, }\blkref{matrix_norm_triangle_inequality}\ (1))
 \end{aligned}`,
       ),
     ],
@@ -9452,7 +9452,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
 &\leq \|B\| \cdot \|A_N - A\|
 &&(\because\ \blkref{matrix_norm_submultiplicativity}\ (K \to \mathbb{C},\ A \to B,\ B \to A_N - A))\\
 &\to 0
-&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant; since the left-hand side is nonnegative, by squeezing with the estimate above}\text{. }\blkref{real_times_zero_is_zero})
+&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant; since the left-hand side is nonnegative, by squeezing with the estimate above}\text{. }\blkref{real_times_zero_is_zero}\text{, }\blkref{matrix_norm_triangle_inequality}\ (1))
 \end{aligned}`,
       ),
     ],

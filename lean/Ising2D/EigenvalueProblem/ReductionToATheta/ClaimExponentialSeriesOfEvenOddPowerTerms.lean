@@ -394,7 +394,7 @@ theorem evenOddAlpha_sub_cosh_abs_le (x : ℝ) (N : ℕ) :
     _ = |((expPartialSumReal x N - Real.exp x) + (expPartialSumReal (-x) N - Real.exp (-x))) / 2| := by
         congr 1; ring                                         -- 人手 3: 実数の四則
     _ = |(expPartialSumReal x N - Real.exp x) + (expPartialSumReal (-x) N - Real.exp (-x))| / 2 := by
-        rw [abs_div, abs_two]                                 -- 人手 4: 実数の絶対値は正の数で割ることと交換する
+        rw [real_abs_div_of_pos _ real_zero_less_than_two]    -- 人手 4: `real_abs_of_product`（`b → 1/2`）
     _ ≤ (evenOddErrPlus x N + evenOddErrMinus x N) / 2 := by
         gcongr; exact real_abs_triangle_inequality _ _                          -- 人手 5: 実数の絶対値の三角不等式（人手が添えた `|−y| = |y|` はこの段では使わない）
 
@@ -409,9 +409,11 @@ theorem evenOddBeta_sub_sinh_abs_le (x : ℝ) (N : ℕ) :
     _ = |((expPartialSumReal x N - Real.exp x) - (expPartialSumReal (-x) N - Real.exp (-x))) / 2| := by
         congr 1; ring                                         -- 人手 3: 実数の四則
     _ = |(expPartialSumReal x N - Real.exp x) - (expPartialSumReal (-x) N - Real.exp (-x))| / 2 := by
-        rw [abs_div, abs_two]                                 -- 人手 4: 実数の絶対値は正の数で割ることと交換する
+        rw [real_abs_div_of_pos _ real_zero_less_than_two]    -- 人手 4: `real_abs_of_product`（`b → 1/2`）
     _ ≤ (evenOddErrPlus x N + evenOddErrMinus x N) / 2 := by
-        gcongr; exact abs_sub _ _                             -- 人手 5: 実数の絶対値の三角不等式と `|−y| = |y|`
+        gcongr                                                -- 人手 5: 実数の絶対値の三角不等式と `|−y| = |y|`
+        exact (congrArg abs (sub_eq_add_neg _ _)).trans_le
+          ((real_abs_triangle_inequality _ _).trans_eq (congrArg _ (abs_neg _)))
 
 /-! ## 中間目標「ノルムの評価」以降
 

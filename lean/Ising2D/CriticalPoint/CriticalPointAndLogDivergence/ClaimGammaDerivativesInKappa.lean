@@ -300,7 +300,7 @@ theorem abs_dgammaK_le_one {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : |dgammaK θ 
         _ = |Real.sinh κ| ^ 2 := by ring
         _ = Real.sinh κ ^ 2 := square_of_real_absolute_value (Real.sinh κ)
     exact absurd hle (not_le.2 hgt)
-  rw [dgammaK, abs_div, abs_of_pos hpos, div_le_one hpos]
+  rw [dgammaK, real_abs_div_of_pos _ hpos, div_le_one hpos]
   exact habs
 
 /-! ## 原文 (4): 連続性 -/

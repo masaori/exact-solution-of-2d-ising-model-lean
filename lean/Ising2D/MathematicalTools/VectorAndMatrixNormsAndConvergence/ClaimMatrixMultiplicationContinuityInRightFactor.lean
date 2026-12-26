@@ -41,6 +41,6 @@ theorem matrix_mul_left_tendsto {n : ℕ} (B : Matrix (Fin n) (Fin n) ℂ) (A : 
   have h0 : Tendsto (fun N => ‖B‖ * ‖A N - Alim‖) atTop (𝓝 0) := by
     have h1 := h.const_mul ‖B‖
     rwa [real_times_zero_is_zero] at h1
-  exact squeeze_zero (fun _ => norm_nonneg _) hle h0
+  exact squeeze_zero (fun _ => matrix_norm_nonneg _) hle h0
 
 end Ising2D

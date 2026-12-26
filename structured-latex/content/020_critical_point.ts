@@ -2721,7 +2721,7 @@ y + s
         math(String.raw`W(\theta) > 0`),
         " である。",
         math(String.raw`\tfrac{W(\theta)}{\delta} \geq 0`),
-        " であり",
+        "（", ref("real_inverse_of_positive_is_positive"), "）であり",
       ]),
       displayMath(String.raw`\begin{aligned}
 \left(\frac{W(\theta)}{\delta}\right)^2

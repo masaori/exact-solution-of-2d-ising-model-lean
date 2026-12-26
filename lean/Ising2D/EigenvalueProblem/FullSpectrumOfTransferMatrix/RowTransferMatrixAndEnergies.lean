@@ -48,13 +48,37 @@ noncomputable def oddEnergy (K1 K2 : ℝ) (μ : Fin M) : ℝ :=
 
 /-! ## 配位の付け替え `Fin M → ℤˣ` と `Conf M` -/
 
+/-- `-1 ∈ ℤ` の像は `-1 ∈ ℝ` である。 -/
+private theorem intCast_neg_one : ((-1 : ℤ) : ℝ) = -1 :=
+  (inclusion_zz_to_rr_preserves_negation 1).trans
+    (congrArg (fun x : ℝ => -x) inclusion_zz_to_rr_of_one_intCast)
+
+/-- 添字 `μ + 1` の像は、`μ` の像と `1` の和である。 -/
+private theorem intCast_index_add_one (μ : ℕ) : (((μ : ℤ) + 1 : ℤ) : ℝ) = (μ : ℝ) + 1 := by
+  rw [inclusion_zz_to_rr_preserves_sum, inclusion_zz_to_rr_of_natCast,
+    inclusion_zz_to_rr_of_one_intCast]
+
 /-- `ℤˣ = {1, -1}` の元を `ℝ` の元として読む全単射。 -/
 noncomputable def unitSpinEquiv : ℤˣ ≃ SpinVal where
-  toFun u := ⟨((u : ℤ) : ℝ), by rcases Int.units_eq_one_or u with rfl | rfl <;> simp⟩
+  toFun u := ⟨((u : ℤ) : ℝ), by
+    rcases Int.units_eq_one_or u with rfl | rfl
+    · exact Or.inl inclusion_zz_to_rr_of_one_intCast
+    · exact Or.inr intCast_neg_one⟩
   invFun r := if (r : ℝ) = 1 then 1 else -1
-  left_inv u := by rcases Int.units_eq_one_or u with rfl | rfl <;> norm_num
+  left_inv u := by
+    rcases Int.units_eq_one_or u with rfl | rfl
+    · exact if_pos inclusion_zz_to_rr_of_one_intCast
+    · exact if_neg fun h => absurd (intCast_neg_one.symm.trans h) (by norm_num)
   right_inv r := by
-    obtain ⟨r, rfl | rfl⟩ := r <;> norm_num
+    obtain ⟨r, rfl | rfl⟩ := r
+    · refine Subtype.ext ?_
+      change (((if (1 : ℝ) = 1 then (1 : ℤˣ) else -1 : ℤˣ) : ℤ) : ℝ) = 1
+      rw [if_pos rfl]
+      exact inclusion_zz_to_rr_of_one_intCast
+    · refine Subtype.ext ?_
+      change (((if (-1 : ℝ) = 1 then (1 : ℤˣ) else -1 : ℤˣ) : ℤ) : ℝ) = -1
+      rw [if_neg (by norm_num)]
+      exact intCast_neg_one
 
 /-- 行の配位の付け替え。 -/
 noncomputable def unitConfEquiv (M : ℕ) : (Fin M → ℤˣ) ≃ Conf M :=
@@ -71,7 +95,7 @@ theorem rowTransferMatrix_eq_submatrix [NeZero M] (K1 K2 : ℝ) :
   refine Eq.trans ?_ (physicalSymTransferC_apply_configBasisIso K1 K2
     (fun m => unitSpinEquiv (s m)) (fun m => unitSpinEquiv (t m))).symm
   simp only [rowTransferMatrix, squareRootV1DiagonalEntry, secondTransferEntry,
-    adjacentSpinProductSum, sameSiteSpinProductSum, hnext, ← Real.exp_add]
+    adjacentSpinProductSum, sameSiteSpinProductSum, hnext, ← real_exp_add_of_exp_product]
   congr 2
 
 /-- 分配関数は `W` の冪のトレースに等しい。
@@ -95,8 +119,8 @@ theorem checkGam_eq_evenEnergy (P : IsingParam) (μ : Fin M) :
     checkGam P M μ = evenEnergy P.K1 P.K2 μ := by
   change gammaEnergy P.K1 P.K2 (thetaTilde M (finIndexToZZ M μ)) = _
   rw [evenEnergy, thetaTilde, finIndexToZZ, inclusionNNtoZZ_eq_natCast, inclusionNNtoZZ_eq_natCast]
+  rw [intCast_index_add_one, inclusion_zz_to_rr_of_natCast]
   congr 2
-  push_cast
   ring
 
 theorem hatEpsilon_eq_oddEnergy (P : IsingParam) (μ : Fin M) :
@@ -108,8 +132,7 @@ theorem hatEpsilon_eq_oddEnergy (P : IsingParam) (μ : Fin M) :
   · rw [if_pos h, if_pos (by exact_mod_cast h)]
     rfl
   · rw [if_neg h, if_neg (by exact_mod_cast h)]
-    push_cast
-    rfl
+    rw [intCast_index_add_one, inclusion_zz_to_rr_of_natCast]
 
 /-! ## 4 項の式 -/
 
@@ -127,13 +150,11 @@ theorem partitionFunction_eq_four_products (hM : 2 ≤ M) {N : ℕ} (hN : 1 ≤ 
           - ∏ μ : Fin M, 2 * Real.sinh (N * oddEnergy K1 K2 μ / 2)) := by
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
   let P : IsingParam := ⟨K1, K2, hK1, hK2⟩
-  have hbase : 0 ≤ 2 * Real.sinh (2 * K2) :=
-    mul_nonneg zero_le_two (Real.sinh_nonneg_iff.2 (by linarith))
+  have hbase : 0 ≤ 2 * Real.sinh (2 * K2) := (two_sinh_pos P).le
   have hpow : ((2 * Real.sinh (2 * K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)) ^ N =
       (2 * Real.sinh (2 * K2)) ^ (((r + 2 : ℕ) : ℝ) * N / 2) := by
-    rw [← Real.rpow_natCast, ← Real.rpow_mul hbase]
-    congr 1
-    ring
+    rw [rpow_half_pow _ hbase, ← pow_mul, ← rpow_half_pow _ hbase,
+      inclusion_zz_to_rr_preserves_product_natCast]
   refine (partition_function_four_term_formula r N P hN).trans ?_
   simp only [fourTermValue, checkGam_eq_evenEnergy, hatEpsilon_eq_oddEnergy]
   rw [← hpow]

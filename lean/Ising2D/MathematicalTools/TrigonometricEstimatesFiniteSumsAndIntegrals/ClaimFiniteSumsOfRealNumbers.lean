@@ -603,4 +603,20 @@ theorem finite_sum_of_real_numbers_with_single_nonzero_term_succ :
         _ = r (Fin.castSucc k') + 0 := by rw [hlast]                               -- `r_{m+1} = 0`
         _ = r (Fin.castSucc k') := add_zero _                                      -- `0` は `ℝ` の和の単位元
 
+/-- `finite_sum_of_real_scalar_multiples` を、有限集合 `s` の番号にわたる和で述べたもの。 -/
+theorem finite_sum_of_real_scalar_multiples_finset {κ : Type*} (s : Finset κ) (c : ℝ) (x : κ → ℝ) :
+    ∑ i ∈ s, c * x i = c * ∑ i ∈ s, x i := by
+  rw [← Finset.sum_coe_sort s, ← Finset.sum_coe_sort s x]
+  exact finite_sum_of_real_scalar_multiples_fintype c _
+
+/-- 有限和どうしの積を、番号の組にわたる和に書く（`finite_sum_of_real_scalar_multiples` を 2 回使う）。 -/
+theorem real_product_of_finite_sums {κ κ' : Type*} (s : Finset κ) (t : Finset κ') (x : κ → ℝ) (y : κ' → ℝ) :
+    (∑ i ∈ s, x i) * ∑ j ∈ t, y j = ∑ i ∈ s, ∑ j ∈ t, x i * y j :=
+  calc (∑ i ∈ s, x i) * ∑ j ∈ t, y j
+      = (∑ j ∈ t, y j) * ∑ i ∈ s, x i := mul_comm _ _
+    _ = ∑ i ∈ s, (∑ j ∈ t, y j) * x i := (finite_sum_of_real_scalar_multiples_finset s _ _).symm
+    _ = ∑ i ∈ s, x i * ∑ j ∈ t, y j := Finset.sum_congr rfl fun _ _ => mul_comm _ _
+    _ = ∑ i ∈ s, ∑ j ∈ t, x i * y j :=
+        Finset.sum_congr rfl fun _ _ => (finite_sum_of_real_scalar_multiples_finset t _ _).symm
+
 end Ising2D

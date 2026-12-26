@@ -45,6 +45,7 @@
 
 本文 Step 2 の「`‖C_N‖` は有界だから右辺は 0 に収束する」は、`‖C_N‖ ≤ ‖C‖ + ‖C_N − C‖` の右辺の列の収束で受ける。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
@@ -134,13 +135,6 @@ private theorem finite_sum_smul_range_tensorPow (c : ℂ) (N : ℕ) (X : ℕ →
       = ∑ p : Fin (N + 1), c • X p := (Fin.sum_univ_eq_sum_range (fun p => c • X p) (N + 1)).symm
     _ = c • ∑ p : Fin (N + 1), X p := finite_sum_smul_tensorPow c N _
     _ = c • ∑ p ∈ Finset.range (N + 1), X p := by rw [Fin.sum_univ_eq_sum_range]
-
-/-- `finite_sum_of_real_scalar_multiples` を、有限集合の元に番号を付けて述べたもの。 -/
-private theorem finite_sum_of_real_scalar_multiples_finset {α : Type*} (s : Finset α) (c : ℝ) (x : α → ℝ) :
-    ∑ i ∈ s, c * x i = c * ∑ i ∈ s, x i := by
-  rw [← Finset.sum_coe_sort s, ← Finset.sum_coe_sort s x, finset_sum_real_eq_finite_sum_over_numbering _ s.equivFin.symm.bijective,
-    finset_sum_real_eq_finite_sum_over_numbering _ s.equivFin.symm.bijective (fun i : s => x i)]
-  exact finite_sum_of_real_scalar_multiples _ c _
 
 /-- 本文 `<ad_binomial>` の証明の準備 `(-X)^l X = -(-X)^{l+1}`。 -/
 theorem neg_pow_mul_self (X : TensorPow M) (l : ℕ) : (-X) ^ l * X = -((-X) ^ (l + 1)) := by
@@ -337,13 +331,14 @@ theorem tendsto_norm_mul_sub_of_tendsto (C D : TensorPow M) (CN DN : ℕ → Ten
         _ ≤ ‖CN N‖ * ‖DN N - D‖ + ‖CN N - C‖ * ‖D‖ :=
             add_le_add (matrix_norm_submultiplicativity _ _) (matrix_norm_submultiplicativity _ _)
                                                              -- 劣乗法性（`matrix_norm_submultiplicativity`）
-        _ ≤ (‖C‖ + ‖CN N - C‖) * ‖DN N - D‖ + ‖CN N - C‖ * ‖D‖ := by gcongr
+        _ ≤ (‖C‖ + ‖CN N - C‖) * ‖DN N - D‖ + ‖CN N - C‖ * ‖D‖ :=
+            add_le_add (mul_le_mul_of_nonneg_right hCN (matrix_norm_nonneg _)) le_rfl
   -- `‖C_N‖` を抑える列は有界で、`‖D_N − D‖ → 0`、`‖C_N − C‖ → 0` なので右辺は `0` に収束する
   have hlim : Tendsto (fun N => (‖C‖ + ‖CN N - C‖) * ‖DN N - D‖ + ‖CN N - C‖ * ‖D‖) atTop (𝓝 0) := by
     have h := (((tendsto_const_nhds (x := ‖C‖)).add hC).mul hD).add (hC.mul_const ‖D‖)
     rw [real_times_zero_is_zero, real_zero_times_is_zero, add_zero] at h
     exact h
-  exact squeeze_zero (fun N => norm_nonneg _) hbound hlim
+  exact squeeze_zero (fun N => matrix_norm_nonneg _) hbound hlim
 
 /-- 本文 Step 2: `Q_N := S_N(X) Y S_N(-X) → exp(X) Y exp(-X)`（積の同時収束を 2 回）。 -/
 theorem matExpPartialSum_conj_tendsto_of_series (X Y : TensorPow M)
@@ -449,21 +444,21 @@ theorem norm_pow_mul_le (X Z : TensorPow M) (p : ℕ) : ‖X ^ p * Z‖ ≤ ‖X
   rcases Nat.eq_zero_or_pos p with rfl | hp
   · rw [pow_zero, identity_matrix_mul_tensorPow, pow_zero, one_mul]
   · calc ‖X ^ p * Z‖ ≤ ‖X ^ p‖ * ‖Z‖ := matrix_norm_submultiplicativity _ _   -- 劣乗法性
-      _ ≤ ‖X‖ ^ p * ‖Z‖ := mul_le_mul_of_nonneg_right (norm_matrix_pow_le X p hp) (norm_nonneg _)
+      _ ≤ ‖X‖ ^ p * ‖Z‖ := mul_le_mul_of_nonneg_right (norm_matrix_pow_le X p hp) (matrix_norm_nonneg _)
 
 /-- 本文 Step 4 の `q = 0` と `q ≥ 1` の場合: `‖Z (-X)^q‖ ≤ ‖Z‖ ‖X‖^q`。 -/
 theorem norm_mul_neg_pow_le (X Z : TensorPow M) (q : ℕ) : ‖Z * (-X) ^ q‖ ≤ ‖Z‖ * ‖X‖ ^ q := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
   · rw [pow_zero, mul_identity_matrix_tensorPow, pow_zero, mul_one]
   · calc ‖Z * (-X) ^ q‖ ≤ ‖Z‖ * ‖(-X) ^ q‖ := matrix_norm_submultiplicativity _ _  -- 劣乗法性
-      _ ≤ ‖Z‖ * ‖X‖ ^ q := mul_le_mul_of_nonneg_left (norm_neg_pow_le X q hq) (norm_nonneg _)
+      _ ≤ ‖Z‖ * ‖X‖ ^ q := mul_le_mul_of_nonneg_left (norm_neg_pow_le X q hq) (matrix_norm_nonneg _)
 
 /-- 本文 Step 4: `‖X^p Y (-X)^q‖ ≤ a^p a^q ‖Y‖`（`a = ‖X‖`）。 -/
 theorem norm_pow_mul_mul_neg_pow_le (X Y : TensorPow M) (p q : ℕ) :
     ‖X ^ p * Y * (-X) ^ q‖ ≤ ‖X‖ ^ p * ‖X‖ ^ q * ‖Y‖ := by
   calc ‖X ^ p * Y * (-X) ^ q‖ ≤ ‖X ^ p * Y‖ * ‖X‖ ^ q := norm_mul_neg_pow_le X _ q
     _ ≤ (‖X‖ ^ p * ‖Y‖) * ‖X‖ ^ q :=
-        mul_le_mul_of_nonneg_right (norm_pow_mul_le X Y p) (pow_nonneg (norm_nonneg _) _)
+        mul_le_mul_of_nonneg_right (norm_pow_mul_le X Y p) (pow_nonneg (matrix_norm_nonneg _) _)
     _ = ‖X‖ ^ p * ‖X‖ ^ q * ‖Y‖ := by ring
 
 /-- 本文 Step 5 の三角不等式を有限個の項に繰り返し用いたもの: `‖Σ_k B_k‖ ≤ Σ_k ‖B_k‖`。 -/
@@ -523,7 +518,7 @@ theorem sum_corner_le (a : ℝ) (ha : 0 ≤ a) (N : ℕ) :
         rw [← Finset.sum_union_inter]
         exact le_add_of_nonneg_right (Finset.sum_nonneg fun pq _ => hnn pq)
     _ = (∑ p ∈ RL, e p) * (∑ q ∈ R, e q) + (∑ p ∈ R, e p) * (∑ q ∈ RL, e q) := by
-        rw [Finset.sum_mul_sum, Finset.sum_mul_sum, Finset.sum_product, Finset.sum_product]
+        rw [real_product_of_finite_sums, real_product_of_finite_sums, Finset.sum_product, Finset.sum_product]
                                                              -- 長方形の添字集合にわたる有限和の、積への分解
     _ ≤ (E - realExpPartialSum a L) * E + E * (E - realExpPartialSum a L) := by
         gcongr
@@ -543,7 +538,7 @@ theorem matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail (X Y : Tenso
     have h := (((htail.comp hhalf).const_mul (2 * realExpSeriesSum ‖X‖)).const_mul ‖Y‖)
     rw [real_times_zero_is_zero, real_times_zero_is_zero] at h
     exact h
-  refine squeeze_zero (fun N => norm_nonneg _) (fun N => ?_) hbound
+  refine squeeze_zero (fun N => matrix_norm_nonneg _) (fun N => ?_) hbound
   rw [matExpPartialSum_conj_sub_adPartialSum]
   calc _ ≤ ∑ pq ∈ (Finset.range (N + 1) ×ˢ Finset.range (N + 1)).filter (fun pq => ¬ pq.1 + pq.2 ≤ N),
           ‖(((pq.1 ! : ℂ))⁻¹ * ((pq.2 ! : ℂ))⁻¹) • (X ^ pq.1 * Y * (-X) ^ pq.2)‖ :=
@@ -557,18 +552,18 @@ theorem matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail (X Y : Tenso
         have hc : ‖((pq.1 ! : ℂ))⁻¹ * ((pq.2 ! : ℂ))⁻¹‖ = ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ := by
           rw [abs_basic_properties_mul, complex_natCast_inv _ (Nat.factorial_ne_zero _),
             complex_natCast_inv _ (Nat.factorial_ne_zero _), abs_basic_properties_ofReal, abs_basic_properties_ofReal,
-            abs_of_nonneg (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))),
-            abs_of_nonneg (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _))))]
+            (real_abs_of_nonneg_and_of_neg _).1 (real_inverse_of_positive_is_positive _ (Nat.cast_pos'.2 (Nat.factorial_pos _))).le,
+            (real_abs_of_nonneg_and_of_neg _).1 (real_inverse_of_positive_is_positive _ (Nat.cast_pos'.2 (Nat.factorial_pos _))).le]
         rw [hc]
         calc ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ * ‖X ^ pq.1 * Y * (-X) ^ pq.2‖
             ≤ ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ * (‖X‖ ^ pq.1 * ‖X‖ ^ pq.2 * ‖Y‖) :=
               mul_le_mul_of_nonneg_left (norm_pow_mul_mul_neg_pow_le X Y _ _)
-                (mul_nonneg (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))) (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))))  -- Step 4
+                (mul_nonneg (real_inverse_of_positive_is_positive _ (Nat.cast_pos'.2 (Nat.factorial_pos _))).le (real_inverse_of_positive_is_positive _ (Nat.cast_pos'.2 (Nat.factorial_pos _))).le)  -- Step 4
           _ = ‖Y‖ * (‖X‖ ^ pq.1 / (pq.1 ! : ℝ) * (‖X‖ ^ pq.2 / (pq.2 ! : ℝ))) := by ring
     _ = ‖Y‖ * ∑ pq ∈ (Finset.range (N + 1) ×ˢ Finset.range (N + 1)).filter
           (fun pq => ¬ pq.1 + pq.2 ≤ N), ‖X‖ ^ pq.1 / (pq.1 ! : ℝ) * (‖X‖ ^ pq.2 / (pq.2 ! : ℝ)) := by
         rw [finite_sum_of_real_scalar_multiples_finset]
-    _ ≤ _ := mul_le_mul_of_nonneg_left (sum_corner_le ‖X‖ (norm_nonneg X) N) (norm_nonneg Y)
+    _ ≤ _ := mul_le_mul_of_nonneg_left (sum_corner_le ‖X‖ (matrix_norm_nonneg X) N) (matrix_norm_nonneg Y)
 
 /-- 本文 Step 6: `P_N → exp(X) Y exp(-X)`（`‖P_N − e‖ ≤ ‖Q_N − P_N‖ + ‖Q_N − e‖`、Step 5 と Step 2）。 -/
 theorem adPartialSum_tendsto_of_series (X Y : TensorPow M)
@@ -600,14 +595,14 @@ theorem adPartialSum_tendsto_of_series (X Y : TensorPow M)
             matrix_norm_smul, complex_abs_neg_one, one_mul]   -- ノルムの斉次性を `c = -1` に取る
   have hsum := h5.add h2
   rw [add_zero] at hsum
-  exact squeeze_zero (fun N => norm_nonneg _) hbound hsum    -- 左辺は非負
+  exact squeeze_zero (fun N => matrix_norm_nonneg _) hbound hsum    -- 左辺は非負
 
 theorem adPartialSum_tendsto (X Y : TensorPow M) :
     Tendsto (fun N => ‖adPartialSum X Y N - NormedSpace.exp X * Y * NormedSpace.exp (-X)‖)
       atTop (𝓝 0) :=
   adPartialSum_tendsto_of_series X Y
     (matExpPartialSum_tendsto X) (matExpPartialSum_tendsto (-X))
-    (real_exp_series_converges (norm_nonneg X)).2.2.2.1
+    (real_exp_series_converges (matrix_norm_nonneg X)).2.2.2.1
 
 /-- 本文 Step 7: `X` と `-X` は交換し、`exp(X) exp(-X) = I`、`exp(-X) exp(X) = I`
 （`theorem_exp_product` と `theorem_exp_zero`）。 -/

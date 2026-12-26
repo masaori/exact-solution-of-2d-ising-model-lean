@@ -329,7 +329,7 @@ export default defineBlocks([
 &\le \|A^m\|\cdot\|A\|
 &&\bigl(\because\ \text{submultiplicativity of the norm}\bigr) \\
 &\le \|A\|^m\cdot\|A\|
-&&\bigl(\because\ \text{induction hypothesis}\bigr) \\
+&&\bigl(\because\ \text{induction hypothesis and}\ \|A\| \ge 0\text{. }\blkref{matrix_norm_triangle_inequality}\ (1)\bigr) \\
 &= \|A\|^{m+1}
 &&\bigl(\because\ \text{definition of powers}\bigr)
 \end{aligned}`,
@@ -416,8 +416,9 @@ export default defineBlocks([
         math(String.raw`\left\|\frac{1}{m!}A^m\right\|=\frac{1}{m!}\|A^m\|`),
         " (since ",
         math(String.raw`1/m!>0`),
-        ", ",
+        " (", ref("real_inverse_of_positive_is_positive"), "), ",
         math(String.raw`|1/m!|=1/m!`),
+        " (", ref("abs_basic_properties"), " (5))",
         "), so by Step 1,",
       ]),
       displayMath(
@@ -990,8 +991,9 @@ s_i
         ref("matrix_norm_triangle_inequality"),
         " (2) (since ",
         math(String.raw`1/m!>0`),
-        ", ",
+        " (", ref("real_inverse_of_positive_is_positive"), "), ",
         math(String.raw`|1/m!|=1/m!`),
+        " (", ref("abs_basic_properties"), " (5))",
         ") and (2b),",
       ]),
       displayMath(
@@ -1751,7 +1753,7 @@ AB^{m+1}
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
 &&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{are set, and the sums are combined}\text{. }\blkref{zero_scalar_multiple_is_zero_matrix}\text{, }\blkref{matrix_plus_zero_matrix}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
-&&(\because\ \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j)\text{, }\blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives})
+&&(\because\ \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j)\text{, }\blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives}\text{, }\blkref{real_inclusion_preserves_sum})
 \end{aligned}`,
       ),
       paragraph([
@@ -1765,7 +1767,7 @@ C_N
 &= \sum_{k=0}^{N}\frac{1}{k!}\sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}
 &&(\because\ \text{applying Step 2 to each}\ k\ \text{})\\
 &= \sum_{k=0}^{N}\sum_{j=0}^{k}\frac{1}{j!\,(k-j)!}A^jB^{k-j}
-&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\text{. }\blkref{finite_sum_of_scalar_multiples}\text{, }\blkref{scalar_multiple_is_associative}\right)\\
+&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\text{. }\blkref{real_inclusion_preserves_product}\text{, }\blkref{finite_sum_of_scalar_multiples}\text{, }\blkref{scalar_multiple_is_associative}\right)\\
 &= \sum_{(j,l)\in D_N}\frac{1}{j!\,l!}A^jB^{l}
 &&(\because\ l:=k-j\ \text{: with this, the index runs over}\ D_N:=\{(j,l)\in\mathbb{Z}_{\ge 0}^2 \mid j+l\le N\}\ \text{})
 \end{aligned}`,
@@ -1853,7 +1855,7 @@ S_NT_N
         String.raw`\begin{aligned}
 \left\|\frac{1}{j!\,l!}A^jB^{l}\right\|
 &= \frac{\|A^jB^l\|}{j!\,l!}
-&&(\because\ \text{the equality for the norm of a scalar multiple and}\ 1/(j!\,l!)>0\text{. }\blkref{absolute_value_of_real_or_complex_basic_properties})\\
+&&(\because\ \text{the equality for the norm of a scalar multiple and}\ 1/(j!\,l!)>0\text{. }\blkref{absolute_value_of_real_or_complex_basic_properties}\text{, }\blkref{abs_basic_properties}\text{, }\blkref{real_inverse_of_positive_is_positive})\\
 &\le \frac{\|A^j\|\,\|B^l\|}{j!\,l!}
 &&(\because\ \text{submultiplicativity of the matrix norm and}\ 1/(j!\,l!)>0\text{. }\blkref{real_product_of_positives_is_positive})\\
 &\le \|I\|^2\cdot\frac{a^j}{j!}\cdot\frac{b^l}{l!}
@@ -1916,7 +1918,7 @@ S_NT_N
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=0}^{N}\frac{b^l}{l!}\right)
 +\left(\sum_{j=0}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
 \right)
-&&(\because\ \text{the inclusion of index sets above, and the fact that adding nonnegative terms can only increase a sum})\\
+&&(\because\ \text{the inclusion of index sets above, and the fact that adding nonnegative terms can only increase a sum. The sums over rectangular index sets factor into products. }\blkref{finite_sum_of_real_scalar_multiples})\\
 &= \|I\|^2\left(
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)E_N(b)
 +E_N(a)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
@@ -2135,7 +2137,7 @@ O^k
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ 0! = 1\text{. }\blkref{scalar_multiple_by_one})\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
-&&(\because\ \text{a scalar multiple of a convergent series is the sum of the scalar multiples of its terms. The real coefficient is moved, by}\ \blkref{inclusion_rr_to_cc}\ \text{with the notation}\ r_{\mathbb{C}}\ \text{, into}\ \mathbb{C}\ \text{})\\
+&&(\because\ \text{a scalar multiple of a convergent series is the sum of the scalar multiples of its terms. The real coefficient is moved, by}\ \blkref{inclusion_rr_to_cc}\ \text{with the notation}\ r_{\mathbb{C}}\ \text{, into}\ \mathbb{C}\ \text{. The norm of the difference of the partial sums tends to 0 by squeezing, since the coefficients are positive (}\blkref{real_inverse_of_positive_is_positive}\text{) and the norm is nonnegative (}\blkref{matrix_norm_triangle_inequality}\ (1)\text{)})\\
 &= I + O
 &&(\because\ \blkref{scalar_multiple_of_zero_matrix}\ \bigl(a = \bigl(\textstyle\sum_{n=1}^{\infty} 1/n!\bigr)_{\mathbb{C}}\bigr))\\
 &= I

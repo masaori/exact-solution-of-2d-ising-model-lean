@@ -1611,18 +1611,14 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-26: 複素数・数ベクトル・行列の計算に使っていた mathlib の補題を、本文の主張の具体版か、成分と実数の公理だけで書いた補助補題（`ComplexScalarVectorMatrixCalculationsByComponents.lean`）に替えた。
 
-査定の材料（この三つの種類で、一覧に足さなかった補題と、残った使用）:
+2026-12-26: 具体版が使う Ising2D の外の補題の全てについて、補題と対象の型ごとに、使ってよい理由を表 `lean/scripts/no-mathlib-bypass/assessed-mathlib-lemmas.tsv` に書いた。`lean/scripts/no-mathlib-bypass/check.sh` は、表に無い補題の使用、使われていない表の行、理由の種類と対象の型の食い違いを落とす。理由の書けなかった使用は、本文の主張の具体版の引用か、本文の段どおりの鎖に直した。
 
-- 本文の一つの主張と結論が同じでない: `neg_neg_of_pos`（残る使用は `linarith` などの中だけ）、`abs_of_neg`（絶対値の定義の式）、`Real.exp_neg`、実数への `Nat.cast_pos`・`Nat.cast_pos'`（自然数が 1 以上であることと 0 < 1 の組み合わせ）、行列への `neg_smul`・`add_sub_cancel_right`、`dotProduct_smul`・`Matrix.dotProduct_mulVec`。証明の文に書いた使用のうち、行列への `neg_smul`・`add_sub_cancel_right` と `dotProduct_smul`・`Matrix.dotProduct_mulVec` は直した。
-- 本文に主張が無い（本文の側の穴の候補）: 実数の `log(x^r) = r log x`（`Real.log_rpow`。`onsager_free_energy_expression` の行に根拠が無い。具体版は `log_LambdaM`）、自然数から実数への包含の単射性（`finrank_range_Qproj` の `exact_mod_cast` 3 か所）と狭義の単調性（`Nat.cast_lt`）、複素数の積の逆数（`mul_inv`。`adPartialSum_eq`）、複素数への `mul_sub`・`sub_mul`、`1 < 2`（`one_lt_two`。使用は 0 < 1 と順序の公理に直した）、複素数の二重の有限和の交換（`Finset.sum_comm`）。
-- 本文の主張に当たる見込みで、まだ一覧に無い: 複素数の有限和への定数の分配（`Finset.mul_sum`。一覧に在るのは `Finset.sum_mul` だけ）、行列のノルムの `norm_zero`・`norm_nonneg`（`matrix_norm_triangle_inequality` の (1)）。
-- 型を直に書いた使用だけを直した: `Nat.cast_one` は、実数の 208 宣言と複素数の 58 宣言が戦術の中の数の字の処理である。整数への 11 宣言（明示の使用は `DefinitionBinarySetZeroOne`）と有理数への 2 宣言は未査定。
-- 一か所だけ残る: `Real.sqrt_sq`（`DefinitionSqrtOfNonnegativeReal`。mathlib の平方根と本文の一意な非負の数を同じと読む段）、`Real.exp_ne_zero`（`real_exp_finset_sum_of_exp_product` の空の和）、`NormedSpace.map_exp`（`numberedMatrix_matExp` の番号の読み替え）、`Finset.sum_ite_eq'`（`endTheta_sum` の `simp` の中）。`norm_sub_le` の使用は、採らない経路の宣言だけにある。
+- 本文が証明せずに用いるものとして、ℝ の順序の公理・完備性・実数の列の極限の性質を `set_and_algebra_notation` に書き足した。極限の一意性は `scalar_limit_is_unique` が証明しているので、書き足したものに入れない。
+- `onsager_free_energy_expression` の前係数の対数は、`log(x^r) = r log x` に頼らず、平方根の定義と冪の対数の鎖で書いた。
+- 実数の商の絶対値、二つの有限和の積、行列のノルムの非負性、実数の列の極限の一意性、自然数の像の非負性は、本文の主張の具体版を引く。
+- 査定が型だけでは区別しないもの: 理由が「定義の展開」の行は、対象が複素数でも通る。行を足すときは、本文の証明付きの主張と同じ内容でないことを人が確かめる。
 
-| ゴール | 行 | 状態 | 依存 | 備考 |
-|---|---|---|---|---|
-| 迂回しない | 実数の補題を、使ってよい理由ごとに査定し、理由の書けないものを直す | 未着手 | なし | 型が実数であることは、使ってよい理由にならない。具体版が使う実数の補題と型の組は 559 で、次のどれに当たるかを一件ずつ書く: 実数の公理と順序の公理からの計算、有限和・有限積の定義、定義の展開、本文が持ち込むと明示した性質（どのブロックの断りかを書く。`real_cos_sin_and_pi_used_without_proof`、`remark_real_analysis_escape_point` の (R0)〜(R2)、`remark_real_analysis_facts_R3_R4`、臨界点の章の冒頭の (R5)(R6) と数値の評価、`def_real_logarithm_positive` の逆写像）。実数の完備性と数列の極限の補題 39 組は、本文のどの断りに当たるかを確かめ、断りが無ければ本文の側の穴とする。本文の主張に近いか、本文に根拠が見つからない 71 組（`Finset.sum_nonneg`・`Finset.sum_mul_sum`・`neg_neg_of_pos`・`abs_neg`・`abs_div`・`Real.exp_neg`・`Real.sin_sq_le_one` など）は、本文と突き合わせて決める。複素数・行列の計算が残る `finset_sum_fin_matrix_succ`・`exp_zero_norm_of_zero_matrix`・`matrix_exp_zero`・`weighted_eigen_term_fixes` も、この行で直す |
-| 迂回しない | 具体版が使う mathlib の補題を全件査定した表を `lean/scripts/no-mathlib-bypass/` に置き、表に無い補題の使用を検査が落とすようにする | 未着手 | 上の行（検査のスクリプトと負テストは先に作れる） | 表の理由の欄は、上の行の理由を補題ごとに書く。「実数」「型クラス」のようなまとまりの名前だけを理由にしない。いまの検査は一覧に載せた補題しか見ないので、台帳が空でも達成と判定できない。表の列は、補題・型・使ってよい理由とする。使ってよい理由は、ゴール台帳の「mathlib の補題で証明してよいのは、本文が証明せずに用いるもの（前提）だけ」に従い、前提（実数の公理、本文が持ち込むと明示した性質、集合・写像・有限集合・自然数の扱い）か、定義の展開・論理・型の変換かのどちらかに限る。どちらでもない補題は、本文の主張に当たれば一覧へ足して直し、当たる主張が本文に無ければ本文の側の穴として直す。型を決められない使用も、落とす側に数える。戦術が中で使う補題も同じに扱う: 実数への `ring`・`linarith` の実数の公理だけの計算は前提、複素数・行列への `ring`・`norm_num`・`field_simp` は、演算律を本文が証明するので前提にならない。2026-12-26 の `e7b8b267` の時点で、具体版が使う補題は 1,794 件。例えば `exists_even_unit_real_max_eigenvector` の共役と符号の計算の `ring` と、q = 0 を出す `linear_combination` がここに入る。負テスト（表に無い補題を使う宣言を落とすこと）を付ける。上の「査定の材料」に、種類ごとに直したときの査定と、残った使用を書いた |
+「次の一歩」の表に残る行は無い。ゴールの状態と検査は [ゴール台帳](../ゴール台帳.md) にある。
 
 
 2026-12-20: 実数の包含の有限積の存在主張と、既に与えた実数列の有限積を包含へ移す等式は異なる。後者の mathlib の補題を前者と同内容の候補から外し、査定理由を記録した。具体版の迂回検査は引き続き未完である。

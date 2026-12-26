@@ -103,7 +103,7 @@ theorem rpow_half_pow (x : ℝ) (hx : 0 ≤ x) (M : ℕ) :
   | zero => rw [Nat.cast_zero, zero_div, Real.rpow_zero, pow_zero]
   | succ n ih =>
     rw [pow_succ, ← ih, Real.sqrt_eq_rpow, Nat.cast_succ, show ((n : ℝ) + 1) / 2 = (n : ℝ) / 2 + 1 / 2 by ring,
-      Real.rpow_add_of_nonneg hx (hnonneg n) one_half_pos.le]
+      Real.rpow_add_of_nonneg hx (hnonneg n) (by norm_num)]
 
 /-- **人手 `def_second_transfer_matrix_prefactor` の「平方根は正の実数であり、その `M_col` 乗も正の実数である」。**
 底 `x > 0` の `x^{M/2} = (√x)^M`（`rpow_half_pow`）について述べる。`√x > 0` は `sqrt_of_positive_real_is_positive`、

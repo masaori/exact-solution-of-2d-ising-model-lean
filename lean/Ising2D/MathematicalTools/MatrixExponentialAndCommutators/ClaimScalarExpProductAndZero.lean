@@ -44,7 +44,6 @@
   `matrix_smul_zero_matrix`・`matrix_add_zero_matrix`・`finite_sum_of_zero_matrices` を引く。`finite_sum_of_zero_matrices` は
   和の添字を `Fin (r + 1)` に取るので、`Finset.range` の上の和を `Finset.sum_range` で `Fin` の上の和に読んでから引く。
 -/
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -279,9 +278,9 @@ theorem real_exp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (x : ι 
       rw [← real_exp_add_of_exp_product, add_zero, mul_one]
     rw [Finset.sum_empty, Finset.prod_empty]
     have h0 : Real.exp 0 ≠ 0 := fun h0 => by
-      have h1 := Real.exp_log real_zero_less_than_one        -- `exp(log 1) = 1`（`def_real_logarithm_positive`）
-      rw [← add_zero (Real.log 1), real_exp_add_of_exp_product, h0, mul_zero] at h1
-      exact zero_ne_one h1
+      have h1 := Real.exp_log (show (0 : ℝ) < 1 by norm_num)   -- `exp(log 1) = 1`（`def_real_logarithm_positive`）
+      rw [← add_zero (Real.log 1), real_exp_add_of_exp_product, h0] at h1
+      linarith
     exact mul_left_cancel₀ h0 h                -- 本文の範囲外（項の無い和）
   · induction hs using Finset.Nonempty.cons_induction with
     | singleton a => rw [Finset.sum_singleton, Finset.prod_singleton]   -- 1 項の和は両辺とも `exp(x_a)`

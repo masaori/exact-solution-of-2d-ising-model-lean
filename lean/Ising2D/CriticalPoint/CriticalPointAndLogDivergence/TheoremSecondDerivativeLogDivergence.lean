@@ -53,6 +53,10 @@ open scoped Topology
 noncomputable def Gfun (κ : ℝ) : ℝ :=
   (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaK θ κ
 
+/-- `exp(-x)` は `exp x` の逆数である（`real_exp_positive` の `exp x · exp(-x) = 1`）。数値の評価で使う。 -/
+private theorem exp_neg_eq_inv (x : ℝ) : Real.exp (-x) = (Real.exp x)⁻¹ :=
+  eq_inv_of_mul_eq_one_right (real_exp_mul_exp_neg x)
+
 /-- **人手定義 `def_integral_of_gamma_G`** の `G(κ) := (1/4π)∫_0^{2π} γ(θ,κ) dθ`。 -/
 theorem Gfun_eq_integral_gammaK (κ : ℝ) :
     Gfun κ = (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaK θ κ :=
@@ -620,7 +624,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     norm_num [Finset.sum_range_succ, Nat.factorial] at h
     linarith
   have hcosh14' : Real.cosh (1/4) ≤ 1.03142 := by
-    rw [Real.cosh_eq, Real.exp_neg]
+    rw [Real.cosh_eq, exp_neg_eq_inv]
     have : (Real.exp (1/4))⁻¹ ≤ 0.778806 := by
       rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.778806:ℝ)⁻¹ ≤ 1.2840169 by norm_num) hE14l
@@ -640,7 +644,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       have h := Real.sum_le_exp_of_nonneg (x := 1/2) (by norm_num) 7
       norm_num [Finset.sum_range_succ, Nat.factorial] at h
       linarith
-    rw [Real.cosh_eq, Real.exp_neg]
+    rw [Real.cosh_eq, exp_neg_eq_inv]
     have : (Real.exp (1/2))⁻¹ ≤ 0.6065314 := by
       rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.6065314:ℝ)⁻¹ ≤ 1.6487196 by norm_num) hE12l
@@ -845,13 +849,13 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     norm_num [Finset.sum_range_succ, Nat.factorial] at h
     linarith
   have hcosh14 : Real.cosh (1/4) ≤ 1.0315 := by
-    rw [Real.cosh_eq, Real.exp_neg]
+    rw [Real.cosh_eq, exp_neg_eq_inv]
     have : (Real.exp (1/4))⁻¹ ≤ 0.778806 := by
       rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.778806:ℝ)⁻¹ ≤ 1.2840169 by norm_num) hE14l
     linarith
   have hsinh14 : Real.sinh (1/4) ≤ 0.2527 := by
-    rw [Real.sinh_eq, Real.exp_neg]
+    rw [Real.sinh_eq, exp_neg_eq_inv]
     have : 0.7787991 ≤ (Real.exp (1/4))⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) (real_exp_positive _)]
       exact le_trans hE14u (show (1.2840267:ℝ) ≤ 0.7787991⁻¹ by norm_num)
@@ -865,7 +869,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
       have h := Real.exp_bound' (x := 1/2) (by norm_num) (by norm_num) (n := 7) (by norm_num)
       norm_num [Finset.sum_range_succ, Nat.factorial] at h
       linarith
-    rw [Real.cosh_eq, Real.exp_neg]
+    rw [Real.cosh_eq, exp_neg_eq_inv]
     have : (Real.exp (1/2))⁻¹ ≤ 0.6065314 := by
       rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.6065314:ℝ)⁻¹ ≤ 1.6487196 by norm_num) hE12l

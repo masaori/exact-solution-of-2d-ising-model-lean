@@ -41,6 +41,9 @@
   `real_exp_add_of_exp_product`・`complex_exp_add_of_exp_product` として出す。有限和へ繰り返し当てる形は
   `real_exp_finset_sum_of_exp_product`（`ClaimScalarExpProductAndZero.lean`。1 項の和から始める、項の数についての帰納法）である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
@@ -367,12 +370,28 @@ theorem matrix_mul_pow_comm_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B *
       _ = (B ^ p * B) * A := (real_or_complex_matrix_mul_assoc _ _ _).symm                      -- 積の結合律
       _ = B ^ (p + 1) * A := by rw [pow_succ]                                  -- `B^pB = B^{p+1}`
 
+/-- 実数の和と積の `K`（`ℝ` または `ℂ`）での値は、値の和と積である（`K = ℂ` は `real_inclusion_preserves_sum`・
+`real_inclusion_preserves_product` を写したもの）。 -/
+private theorem real_or_complex_ofReal_add_and_mul (x y : ℝ) :
+    ((x + y : ℝ) : 𝕂) = (x : 𝕂) + (y : 𝕂) ∧ ((x * y : ℝ) : 𝕂) = (x : 𝕂) * (y : 𝕂) := by
+  obtain ⟨inc, hinc, h⟩ : ∃ inc : 𝕂 →+* ℂ, Function.Injective inc ∧ ∀ r : ℝ, inc (r : 𝕂) = (r : ℂ) := by
+    rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hR | hC
+    · exact ⟨Complex.ofRealHom.comp (RCLike.realRingEquiv hR).toRingHom,
+        fun _ _ h => (RCLike.realRingEquiv hR).injective (inclusion_rr_to_cc_is_injective h),
+        fun r => congrArg (fun t : ℝ => (t : ℂ)) (RCLike.ofReal_re r)⟩
+    · refine ⟨(RCLike.complexRingEquiv hC).toRingHom, (RCLike.complexRingEquiv hC).injective, fun r => ?_⟩
+      refine (Complex.mk_eq_add_mul_I _ _).symm.trans ?_
+      rw [RCLike.ofReal_re, RCLike.ofReal_im]
+      exact (complex_ofReal_eq_mk r).symm
+  exact ⟨hinc (by rw [map_add, h, h, h]; exact (real_inclusion_add x y).symm),
+    hinc (by rw [map_mul, h, h, h]; exact (real_inclusion_mul x y).symm)⟩
+
 /-- `K`（`ℝ` または `ℂ`）の中で、非負整数 `a`・`b` の和の像は像の和である: `ℝ` の中の式
 （`inclusion_zz_to_rr_preserves_sum_of_nonnegatives`）を `K` へ移したもの。 -/
 theorem natCast_add_real_or_complex (a b : ℕ) : ((a + b : ℕ) : 𝕂) = (a : 𝕂) + (b : 𝕂) := by
   have h : (((a + b : ℕ) : ℝ) : 𝕂) = (((a : ℝ) + (b : ℝ) : ℝ) : 𝕂) :=
     congrArg _ (inclusion_zz_to_rr_preserves_sum_of_nonnegatives a b)
-  rwa [RCLike.ofReal_add, RCLike.ofReal_natCast, RCLike.ofReal_natCast, RCLike.ofReal_natCast] at h
+  rwa [(real_or_complex_ofReal_add_and_mul _ _).1, RCLike.ofReal_natCast, RCLike.ofReal_natCast, RCLike.ofReal_natCast] at h
 
 /-- 人手の Step 2（二項定理）: `AB = BA` なら `(A+B)^k = Σ_{j=0}^{k} C(k,j) A^jB^{k-j}`。 -/
 theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (k : ℕ) :
@@ -491,7 +510,7 @@ theorem inv_factorial_mul_choose (k j : ℕ) (hjk : j ≤ k) :
   have hR := congrArg (fun q : ℚ => (q : ℝ)) hq
   push_cast at hR
   have hK := congrArg (fun x : ℝ => (x : 𝕂)) hR
-  simpa only [RCLike.ofReal_mul, RCLike.ofReal_inv, RCLike.ofReal_natCast] using hK
+  simpa only [(real_or_complex_ofReal_add_and_mul _ _).2, RCLike.ofReal_inv, RCLike.ofReal_natCast] using hK
 
 /-- 人手の Step 3 の 3 行の鎖: `C_N = Σ_{(j,l) ∈ D_N} (1/(j! l!)) A^jB^l`。 -/
 theorem matrix_exp_partial_sum_add_eq_sum_triangle (A B : Matrix m m 𝕂) (h : A * B = B * A) (N : ℕ) :
@@ -570,8 +589,7 @@ theorem matrix_exp_partial_sums_sub_eq_sum_sdiff (A B : Matrix m m 𝕂) (h : A 
 theorem one_le_norm_one_matrix [Nonempty m] : 1 ≤ ‖(1 : Matrix m m 𝕂)‖ := by
   obtain ⟨k, hk⟩ : ∃ k, Fintype.card m = k + 1 := Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
   let e : m ≃ Fin (k + 1) := (Fintype.equivFin m).trans (finCongr hk)         -- `m` に番号を付ける
-  have h1 : ‖(1 : 𝕂)‖ = 1 := by
-    rw [← RCLike.ofReal_one, RCLike.norm_ofReal]; norm_num
+  have h1 : ‖(1 : 𝕂)‖ = 1 := real_or_complex_norm_one
   have h0 : ‖(0 : 𝕂)‖ = 0 := (absolute_value_of_real_or_complex_basic_properties (0 : 𝕂) 0).2.2.2 rfl
   -- `Σ_j |δ_{ij}|² = 1`
   have hrow : ∀ i : m, ∑ j, ‖(1 : Matrix m m 𝕂) i j‖ ^ 2 = 1 := by
@@ -588,7 +606,7 @@ theorem one_le_norm_one_matrix [Nonempty m] : 1 ≤ ‖(1 : Matrix m m 𝕂)‖ 
       mul_one, hk]
   -- `‖I‖² = n ≥ 1` と `‖I‖ ≥ 0`
   have hn : (1 : ℝ) ≤ (Fintype.card m : ℝ) := inclusion_zz_to_rr_of_positive_is_at_least_one _ Fintype.card_pos
-  have hI0 : 0 ≤ ‖(1 : Matrix m m 𝕂)‖ := norm_nonneg _
+  have hI0 : 0 ≤ ‖(1 : Matrix m m 𝕂)‖ := matrix_norm_nonneg _
   by_contra hlt
   nlinarith
 
@@ -601,7 +619,7 @@ theorem norm_matrix_pow_le_norm_one_mul [Nonempty m] (A : Matrix m m 𝕂) (j : 
         ≤ ‖A‖ ^ j := norm_matrix_pow_le A j hj                              -- `matrix_exp_series_converges` の Step 1
       _ = 1 * ‖A‖ ^ j := (one_mul _).symm
       _ ≤ ‖(1 : Matrix m m 𝕂)‖ * ‖A‖ ^ j :=
-          mul_le_mul_of_nonneg_right one_le_norm_one_matrix (pow_nonneg (norm_nonneg A) j)  -- `‖I‖ ≥ 1`
+          mul_le_mul_of_nonneg_right one_le_norm_one_matrix (pow_nonneg (matrix_norm_nonneg A) j)  -- `‖I‖ ≥ 1`
 
 /-- 人手の Step 4 の 3 行の鎖: `‖(1/(j! l!)) A^jB^l‖ ≤ ‖I‖² (a^j/j!)(b^l/l!)`。 -/
 theorem norm_expProductTerm_le [Nonempty m] (A B : Matrix m m 𝕂) (p : ℕ × ℕ) :
@@ -624,8 +642,8 @@ theorem norm_expProductTerm_le [Nonempty m] (A B : Matrix m m 𝕂) (p : ℕ × 
           / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
         -- `‖A^j‖ ≤ ‖I‖ a^j` と `‖B^l‖ ≤ ‖I‖ b^l`
         exact div_le_div_of_nonneg_right
-          (mul_le_mul (norm_matrix_pow_le_norm_one_mul A p.1) (norm_matrix_pow_le_norm_one_mul B p.2) (norm_nonneg _)
-            (mul_nonneg (norm_nonneg _) (pow_nonneg (norm_nonneg _) _)))
+          (mul_le_mul (norm_matrix_pow_le_norm_one_mul A p.1) (norm_matrix_pow_le_norm_one_mul B p.2) (matrix_norm_nonneg _)
+            (mul_nonneg (matrix_norm_nonneg _) (pow_nonneg (matrix_norm_nonneg _) _)))
           (real_product_of_positives_is_positive _ _ hj hl).le
     _ = ‖(1 : Matrix m m 𝕂)‖ ^ 2 * ((‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ))) := by
         -- 因子を並べ替えた
@@ -674,7 +692,7 @@ theorem sum_sdiff_triangle_le (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (N : ℕ
     _ = (∑ j ∈ Icc (N / 2 + 1) N, a ^ j / (j ! : ℝ)) * (∑ l ∈ range (N + 1), b ^ l / (l ! : ℝ))
         + (∑ j ∈ range (N + 1), a ^ j / (j ! : ℝ)) * (∑ l ∈ Icc (N / 2 + 1) N, b ^ l / (l ! : ℝ)) := by
         -- 長方形の上の和は二つの有限和の積（積の分配律）
-        rw [sum_mul_sum, sum_mul_sum, sum_product, sum_product]
+        rw [real_product_of_finite_sums, real_product_of_finite_sums, sum_product, sum_product]
 
 /-- 人手の Step 5 の 6 行の鎖: `‖S_NT_N - C_N‖ ≤ ‖I‖²(R_{P_N-1}(a)E(b) + E(a)R_{P_N-1}(b))`。 -/
 theorem norm_matrix_exp_partial_sums_sub_le [Nonempty m] (A B : Matrix m m 𝕂) (h : A * B = B * A)
@@ -683,12 +701,12 @@ theorem norm_matrix_exp_partial_sums_sub_le [Nonempty m] (A B : Matrix m m 𝕂)
       ≤ ‖(1 : Matrix m m 𝕂)‖ ^ 2 *
         ((realExpSeriesSum ‖A‖ - realExpPartialSum ‖A‖ (N / 2 + 1 - 1)) * realExpSeriesSum ‖B‖
           + realExpSeriesSum ‖A‖ * (realExpSeriesSum ‖B‖ - realExpPartialSum ‖B‖ (N / 2 + 1 - 1))) := by
-  have hA := real_exp_series_converges (norm_nonneg A)                     -- `real_exp_series_converges`（`a → ‖A‖`）
-  have hB := real_exp_series_converges (norm_nonneg B)                     -- `real_exp_series_converges`（`a → ‖B‖`）
-  have hI : 0 ≤ ‖(1 : Matrix m m 𝕂)‖ ^ 2 := pow_nonneg (norm_nonneg _) 2
+  have hA := real_exp_series_converges (matrix_norm_nonneg A)                     -- `real_exp_series_converges`（`a → ‖A‖`）
+  have hB := real_exp_series_converges (matrix_norm_nonneg B)                     -- `real_exp_series_converges`（`a → ‖B‖`）
+  have hI : 0 ≤ ‖(1 : Matrix m m 𝕂)‖ ^ 2 := pow_nonneg (matrix_norm_nonneg _) 2
   -- `E_N(·)` は非負の項の和で `≥ 0`
-  have hENA : 0 ≤ realExpPartialSum ‖A‖ N := sum_nonneg fun j _ => real_exp_term_nonneg (norm_nonneg A) j
-  have hENB : 0 ≤ realExpPartialSum ‖B‖ N := sum_nonneg fun l _ => real_exp_term_nonneg (norm_nonneg B) l
+  have hENA : 0 ≤ realExpPartialSum ‖A‖ N := sum_nonneg fun j _ => real_exp_term_nonneg (matrix_norm_nonneg A) j
+  have hENB : 0 ≤ realExpPartialSum ‖B‖ N := sum_nonneg fun l _ => real_exp_term_nonneg (matrix_norm_nonneg B) l
   -- `R_{P_N-1}(·) ≥ 0`（(3)）
   have hRA := hA.2.2.1 (N / 2 + 1 - 1)
   have hRB := hB.2.2.1 (N / 2 + 1 - 1)
@@ -725,7 +743,7 @@ theorem norm_matrix_exp_partial_sums_sub_le [Nonempty m] (A B : Matrix m m 𝕂)
           ((∑ j ∈ Icc (N / 2 + 1) N, ‖A‖ ^ j / (j ! : ℝ)) * (∑ l ∈ range (N + 1), ‖B‖ ^ l / (l ! : ℝ))
             + (∑ j ∈ range (N + 1), ‖A‖ ^ j / (j ! : ℝ)) * (∑ l ∈ Icc (N / 2 + 1) N, ‖B‖ ^ l / (l ! : ℝ))) :=
         -- 上の添字集合の包含と、非負項を付け加えても和は増えるだけであること
-        mul_le_mul_of_nonneg_left (sum_sdiff_triangle_le _ _ (norm_nonneg A) (norm_nonneg B) N) hI
+        mul_le_mul_of_nonneg_left (sum_sdiff_triangle_le _ _ (matrix_norm_nonneg A) (matrix_norm_nonneg B) N) hI
     _ = ‖(1 : Matrix m m 𝕂)‖ ^ 2 *
           ((∑ j ∈ Icc (N / 2 + 1) N, ‖A‖ ^ j / (j ! : ℝ)) * realExpPartialSum ‖B‖ N
             + realExpPartialSum ‖A‖ N * (∑ l ∈ Icc (N / 2 + 1) N, ‖B‖ ^ l / (l ! : ℝ))) :=
@@ -735,8 +753,8 @@ theorem norm_matrix_exp_partial_sums_sub_le [Nonempty m] (A B : Matrix m m 𝕂)
             + realExpPartialSum ‖A‖ N * (realExpSeriesSum ‖B‖ - realExpPartialSum ‖B‖ (N / 2 + 1 - 1))) :=
         -- (3) で `Σ_{P_N}^{N}` を `R_{P_N-1}` に替える。掛かる `E_N(·) ≥ 0`、`‖I‖² ≥ 0`
         mul_le_mul_of_nonneg_left
-          (add_le_add (mul_le_mul_of_nonneg_right (hIcc _ (norm_nonneg A)) hENB)
-            (mul_le_mul_of_nonneg_left (hIcc _ (norm_nonneg B)) hENA)) hI
+          (add_le_add (mul_le_mul_of_nonneg_right (hIcc _ (matrix_norm_nonneg A)) hENB)
+            (mul_le_mul_of_nonneg_left (hIcc _ (matrix_norm_nonneg B)) hENA)) hI
     _ ≤ ‖(1 : Matrix m m 𝕂)‖ ^ 2 *
           ((realExpSeriesSum ‖A‖ - realExpPartialSum ‖A‖ (N / 2 + 1 - 1)) * realExpSeriesSum ‖B‖
             + realExpSeriesSum ‖A‖ * (realExpSeriesSum ‖B‖ - realExpPartialSum ‖B‖ (N / 2 + 1 - 1))) :=
@@ -753,14 +771,14 @@ theorem tendsto_norm_matrix_exp_partial_sums_sub [Nonempty m] (A B : Matrix m m 
   have hP : Tendsto (fun N : ℕ => N / 2 + 1 - 1) atTop atTop :=
     tendsto_atTop_atTop.mpr fun b => ⟨2 * b, fun N hN => by omega⟩
   -- `real_exp_series_converges` (3) より `R_{P_N-1}(a) → 0`、`R_{P_N-1}(b) → 0`
-  have hRA := (real_exp_series_converges (norm_nonneg A)).2.2.2.1.comp hP
-  have hRB := (real_exp_series_converges (norm_nonneg B)).2.2.2.1.comp hP
+  have hRA := (real_exp_series_converges (matrix_norm_nonneg A)).2.2.2.1.comp hP
+  have hRB := (real_exp_series_converges (matrix_norm_nonneg B)).2.2.2.1.comp hP
   -- `‖I‖²`、`E(a)`、`E(b)` は `N` によらない定数
   have hbound := (tendsto_const_nhds (x := ‖(1 : Matrix m m 𝕂)‖ ^ 2)).mul
     ((hRA.mul (tendsto_const_nhds (x := realExpSeriesSum ‖B‖))).add
       ((tendsto_const_nhds (x := realExpSeriesSum ‖A‖)).mul hRB))
   rw [real_zero_times_is_zero, real_times_zero_is_zero, add_zero, real_times_zero_is_zero] at hbound
-  exact squeeze_zero (fun _ => norm_nonneg _) (norm_matrix_exp_partial_sums_sub_le A B h) hbound
+  exact squeeze_zero (fun _ => matrix_norm_nonneg _) (norm_matrix_exp_partial_sums_sub_le A B h) hbound
 
 /-- 人手の Step 6 の 4 行の鎖: `‖S_NT_N - exp(A)exp(B)‖ ≤ M_A‖T_N - exp(B)‖ + M_B‖S_N - exp(A)‖`
 （`M_A := ‖I‖ + E(‖A‖)`、`M_B := ‖I‖ + E(‖B‖)`）。 -/
@@ -785,8 +803,8 @@ theorem norm_matrix_exp_partial_sums_mul_sub_le (A B : Matrix m m 𝕂) (N : ℕ
         + (‖(1 : Matrix m m 𝕂)‖ + realExpSeriesSum ‖B‖) * ‖matrixExpPartialSum A N - NormedSpace.exp A‖ := by
         -- `‖S_N‖ ≤ M_A` と `‖exp(B)‖ ≤ M_B`
         rw [mul_comm ‖matrixExpPartialSum A N - NormedSpace.exp A‖]
-        exact add_le_add (mul_le_mul_of_nonneg_right hS (norm_nonneg _))
-          (mul_le_mul_of_nonneg_right hE (norm_nonneg _))
+        exact add_le_add (mul_le_mul_of_nonneg_right hS (matrix_norm_nonneg _))
+          (mul_le_mul_of_nonneg_right hE (matrix_norm_nonneg _))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- 人手の Step 6 の結論: `‖S_NT_N - exp(A)exp(B)‖ → 0`（`matrix_exp_series_converges` (1) より
@@ -802,7 +820,7 @@ theorem tendsto_norm_matrix_exp_partial_sums_mul_sub (A B : Matrix m m 𝕂) :
   have hbound := ((tendsto_const_nhds (x := ‖(1 : Matrix m m 𝕂)‖ + realExpSeriesSum ‖A‖)).mul hTB).add
     ((tendsto_const_nhds (x := ‖(1 : Matrix m m 𝕂)‖ + realExpSeriesSum ‖B‖)).mul hSA)
   rw [real_times_zero_is_zero, real_times_zero_is_zero, add_zero] at hbound
-  exact squeeze_zero (fun _ => norm_nonneg _) (norm_matrix_exp_partial_sums_mul_sub_le A B) hbound
+  exact squeeze_zero (fun _ => matrix_norm_nonneg _) (norm_matrix_exp_partial_sums_mul_sub_le A B) hbound
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **人手 `theorem_exp_product`**（`K = ℝ` または `ℂ`）: `AB = BA` なら `exp(A)exp(B) = exp(A+B)`。 -/
@@ -841,7 +859,7 @@ theorem matrix_exp_product (A B : Matrix m m 𝕂) (h : A * B = B * A) :
   rw [add_zero, add_zero] at hlim
   -- 左辺は `N` によらない非負定数なので `0`
   have hzero : ‖NormedSpace.exp A * NormedSpace.exp B - NormedSpace.exp (A + B)‖ = 0 :=
-    le_antisymm (ge_of_tendsto' hlim h8) (norm_nonneg _)
+    le_antisymm (ge_of_tendsto' hlim h8) (matrix_norm_nonneg _)
   -- `matrix_norm_triangle_inequality` (1)（`‖X‖ = 0 ⟺ X = O`）
   exact real_or_complex_matrix_eq_of_sub_eq_zero ((matrix_norm_nonneg_and_eq_zero_iff _).2.mp hzero)
 

@@ -79,8 +79,8 @@ theorem matrix_norm_submultiplicativity (A B : Matrix n n 𝕂) : ‖A * B‖ �
           finite_sum_of_real_numbers_is_monotone_fintype _ _ fun i =>
             finite_sum_of_real_numbers_is_monotone_fintype _ _ fun j => matrix_mul_entry_norm_sq_le A B i j
                                                            -- Step 2
-      _ = (∑ i, ∑ k, ‖A i k‖ ^ 2) * (∑ j, ∑ l, ‖B l j‖ ^ 2) := by   -- 有限和の分配律
-          rw [Finset.sum_mul_sum]
+      _ = (∑ i, ∑ k, ‖A i k‖ ^ 2) * (∑ j, ∑ l, ‖B l j‖ ^ 2) := by   -- `finite_sum_of_real_scalar_multiples` を 2 回
+          rw [real_product_of_finite_sums]
       _ = ‖A‖ ^ 2 * ‖B‖ ^ 2 := by                          -- ノルムの定義と `(√a)² = a`
           rw [matrix_norm_sq_eq_sum_sq A, matrix_norm_sq_eq_sum_sq B, 
             finite_double_sum_of_real_numbers_interchange_fintype (fun j l => ‖B l j‖ ^ 2)]

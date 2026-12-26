@@ -35,6 +35,8 @@
 必要十分版は置かない。主張は完備なノルム空間での絶対収束判定と劣乗法的なノルムの評価で、
 `Mat(n, K)` から取り払ってよい構造（行列であること）を外しても、証明の手順は変わらず新しい情報を与えない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -109,15 +111,26 @@ theorem norm_matrix_pow_le (A : Matrix n n 𝕂) : ∀ m : ℕ, 1 ≤ m → ‖A
         = ‖A ^ (m + 1) * A‖ := by rw [pow_succ A (m + 1)]  -- `A^{m+1} = A^mA`
       _ ≤ ‖A ^ (m + 1)‖ * ‖A‖ := matrix_norm_submultiplicativity _ _  -- ノルムの劣乗法性（`matrix_norm_submultiplicativity`）
       _ ≤ ‖A‖ ^ (m + 1) * ‖A‖ :=
-          mul_le_mul_of_nonneg_right (norm_matrix_pow_le A (m + 1) (by omega)) (norm_nonneg _)  -- 帰納法の仮定
+          mul_le_mul_of_nonneg_right (norm_matrix_pow_le A (m + 1) (by omega)) (matrix_norm_nonneg _)  -- 帰納法の仮定
       _ = ‖A‖ ^ (m + 2) := (pow_succ _ _).symm               -- 冪の定義
+
+/-- 実数 `x` の `K`（`ℝ` または `ℂ`）での値の絶対値は `|x|` である（`K = ℂ` は `abs_basic_properties` (5)）。 -/
+private theorem real_or_complex_norm_of_real (x : ℝ) : ‖(x : 𝕂)‖ = |x| := by
+  rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
+  · exact RCLike.norm_ofReal x
+  · calc ‖(x : 𝕂)‖ = ‖RCLike.complexRingEquiv hI (x : 𝕂)‖ := (RCLike.norm_to_complex (x : 𝕂)).symm
+      _ = ‖(x : ℂ)‖ := by
+          refine congrArg norm ((Complex.mk_eq_add_mul_I _ _).symm.trans ?_)
+          rw [RCLike.ofReal_re, RCLike.ofReal_im]
+          exact (complex_ofReal_eq_mk x).symm
+      _ = |x| := abs_basic_properties_ofReal x
 
 /-- `|(1/m!)_K| = 1/m!`（`(1/m!)_K` は実数 `1/m! ≥ 0` の `K` での値）。 -/
 theorem real_or_complex_norm_inv_factorial (m : ℕ) : ‖((Nat.factorial m : 𝕂))⁻¹‖ = ((Nat.factorial m : ℝ))⁻¹ := by
-  have h0 : (0 : ℝ) ≤ (Nat.factorial m : ℝ) :=
-    inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _))
-  rw [← RCLike.ofReal_natCast, ← RCLike.ofReal_inv, RCLike.norm_ofReal,
-    (real_abs_of_nonneg_and_of_neg _).1 (inv_nonneg.2 h0)]
+  have h0 : 0 < ((Nat.factorial m : ℝ))⁻¹ :=
+    real_inverse_of_positive_is_positive _ (Nat.cast_pos'.2 (Nat.factorial_pos m))
+  rw [← RCLike.ofReal_natCast, ← RCLike.ofReal_inv, real_or_complex_norm_of_real,
+    (real_abs_of_nonneg_and_of_neg _).1 h0.le]
 
 /-- 人手 Step 2 の項の等式: `‖(1/m!)A^m‖ = (1/m!)‖A^m‖`（`matrix_norm_triangle_inequality` (2)、`|1/m!| = 1/m!`）。 -/
 theorem norm_matrix_exp_term (A : Matrix n n 𝕂) (m : ℕ) :
@@ -128,7 +141,7 @@ theorem norm_matrix_exp_term (A : Matrix n n 𝕂) (m : ℕ) :
 theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
     ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
       ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := by
-  have hE := (real_exp_series_converges (norm_nonneg A)).2.1 N  -- `real_exp_series_converges` (2)（`a → ‖A‖`）
+  have hE := (real_exp_series_converges (matrix_norm_nonneg A)).2.1 N  -- `real_exp_series_converges` (2)（`a → ‖A‖`）
   change realExpPartialSum ‖A‖ N ≤ realExpSeriesSum ‖A‖ at hE
   -- `E_N(‖A‖)` の `m = 0` の項は `‖A‖^0/0! = 1`
   have hEN : realExpPartialSum ‖A‖ N
@@ -155,11 +168,11 @@ theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
 theorem summable_norm_matrix_exp_term (A : Matrix n n 𝕂) :
     Summable fun m : ℕ => ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by
   refine summable_of_sum_range_le (c := ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖)
-    (fun _ => norm_nonneg _) fun k => ?_
+    (fun _ => matrix_norm_nonneg _) fun k => ?_
   calc ∑ m ∈ Finset.range k, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
       ≤ ∑ m ∈ Finset.range (k + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
-          fun _ _ _ => norm_nonneg _
+          fun _ _ _ => matrix_norm_nonneg _
     _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := sum_norm_matrix_exp_term_le A k
 
 /-- **`matrix_exp_series_converges`**（`K = ℝ` または `ℂ`、添字の有限集合 `n`）:
@@ -201,7 +214,7 @@ theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
       _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ :=
           le_of_tendsto' hnorm.hasSum.tendsto_sum_nat fun k =>
             (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
-              fun _ _ _ => norm_nonneg _).trans (sum_norm_matrix_exp_term_le A k)
+              fun _ _ _ => matrix_norm_nonneg _).trans (sum_norm_matrix_exp_term_le A k)
 
 /-- `def_exp` (1) の級数 `exp(A) = Σ_{m=0}^{∞} (1/m!)A^m` を Lean の収束する和で述べた形（`matrix_completeness` (2) を
 `matrix_exp_series_converges` の Step 2 の級数へ当てる）。 -/

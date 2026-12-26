@@ -209,7 +209,7 @@ theorem matrix_completeness_entry_le (A : Matrix n n 𝕂) (i j : n) : ‖A i j�
             (fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) i
                                                             -- `finite_sum_of_nonnegative_reals_is_at_least_each_term`
       _ = ‖A‖ ^ 2 := (matrix_norm_sq_eq_sum_sq A).symm       -- 行列ノルムの定義
-  exact nonnegative_real_order_from_squares (norm_nonneg _) (norm_nonneg _) hsq
+  exact nonnegative_real_order_from_squares (norm_nonneg _) (matrix_norm_nonneg _) hsq
                                                             -- `matrix_norm_triangle_inequality` の Step 0
 
 /-- 人手 Step 3（`matrix_completeness` (1)）: `Mat(n, K)` の Cauchy 列は収束する。 -/
@@ -227,7 +227,7 @@ theorem matrix_completeness_cauchy (A : ℕ → Matrix n n 𝕂)
       _ ≤ ‖A N - A M‖ := matrix_completeness_entry_le _ i j -- Step 1
       _ < ε := hN₀ N hN M hM
   choose a ha using hent                                     -- Step 2 で成分ごとの極限 `a_{ij}`
-  refine ⟨Matrix.of a, matrix_completeness_tendsto_zero_of_sq _ (fun N => norm_nonneg _) ?_⟩
+  refine ⟨Matrix.of a, matrix_completeness_tendsto_zero_of_sq _ (fun N => matrix_norm_nonneg _) ?_⟩
   have hsq : ∀ N, ‖A N - Matrix.of a‖ ^ 2 = ∑ i, ∑ j, ‖A N i j - a i j‖ ^ 2 := fun N => by
     rw [matrix_norm_sq_eq_sum_sq]; rfl                       -- 行列ノルムの定義
   simp only [hsq]
@@ -273,11 +273,11 @@ private theorem matrix_completeness_hasSum (B : ℕ → Matrix n n 𝕂) (hB : S
   refine ⟨Finset.range (max N₁ N₂ + 1), fun s hs => ?_⟩
   have h₁' := h₁ (max N₁ N₂) (le_max_left _ _)
   have h₂' := h₂ (max N₁ N₂) (le_max_right _ _)
-  rw [Real.dist_eq, real_minus_zero_is_self, abs_of_nonneg (norm_nonneg _)] at h₁' ⊢
+  rw [Real.dist_eq, real_minus_zero_is_self, abs_of_nonneg (matrix_norm_nonneg _)] at h₁' ⊢
   rw [Real.dist_eq] at h₂'
   have hsplit : ∑ m ∈ s \ Finset.range (max N₁ N₂ + 1), ‖B m‖ + ∑ m ∈ Finset.range (max N₁ N₂ + 1), ‖B m‖
       = ∑ m ∈ s, ‖B m‖ := Finset.sum_sdiff hs
-  have htotal : ∑ m ∈ s, ‖B m‖ ≤ ∑' m, ‖B m‖ := hB.sum_le_tsum _ fun m _ => norm_nonneg _
+  have htotal : ∑ m ∈ s, ‖B m‖ ≤ ∑' m, ‖B m‖ := hB.sum_le_tsum _ fun m _ => matrix_norm_nonneg _
   have habs := (abs_lt.1 h₂').1
   calc ‖∑ m ∈ s, B m - S₀‖
       = ‖∑ m ∈ s \ Finset.range (max N₁ N₂ + 1), B m
@@ -345,7 +345,7 @@ theorem matrix_completeness_series (B : ℕ → Matrix n n 𝕂) (hB : Summable 
       _ ≤ (T N - T 0) + T 0 := add_le_add (hdiff N 0 (Nat.zero_le N)) (by simp [hS, hT])
                                                             -- 行列ノルムの三角不等式を有限回適用
       _ = T N := by ring
-      _ ≤ ∑' m, ‖B m‖ := hB.sum_le_tsum _ fun m _ => norm_nonneg _
+      _ ≤ ∑' m, ‖B m‖ := hB.sum_le_tsum _ fun m _ => matrix_norm_nonneg _
                                                             -- 非負項の級数の部分和はその極限以下
   -- `‖S‖ ≤ ‖S − S_N‖ + ‖S_N‖ ≤ ‖S − S_N‖ + T` で、右辺第 1 項は `0` に収束し `‖S‖` は `N` によらない
   have hSle : ∀ N, ‖S₀‖ ≤ ‖S N - S₀‖ + ∑' m, ‖B m‖ := by

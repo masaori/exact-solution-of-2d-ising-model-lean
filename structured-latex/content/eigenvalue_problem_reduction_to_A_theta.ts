@@ -6083,7 +6083,7 @@ b_n
 &= \Bigl|\frac{\bigl(E_N(x) - \exp(x)\bigr) + \bigl(E_N(-x) - \exp(-x)\bigr)}{2}\Bigr|
 &&(\because \text{実数の四則}) \\
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) + \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
-&&(\because \text{実数の絶対値は正の数で割ることと交換する}) \\
+&&(\because \text{実数の絶対値は正の数で割ることと交換する。}\blkref{real_zero_less_than_two},\ \blkref{real_abs_of_product}) \\
 &\leq \frac{u_N + v_N}{2}
 &&(\because \blkref{real_abs_triangle_inequality}\ \text{と}\ |{-y}| = |y|),
 \\[4pt]
@@ -6095,7 +6095,7 @@ b_n
 &= \Bigl|\frac{\bigl(E_N(x) - \exp(x)\bigr) - \bigl(E_N(-x) - \exp(-x)\bigr)}{2}\Bigr|
 &&(\because \text{実数の四則}) \\
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) - \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
-&&(\because \text{実数の絶対値は正の数で割ることと交換する}) \\
+&&(\because \text{実数の絶対値は正の数で割ることと交換する。}\blkref{real_zero_less_than_two},\ \blkref{real_abs_of_product}) \\
 &\leq \frac{u_N + v_N}{2}
 &&(\because \blkref{real_abs_triangle_inequality}\ \text{と}\ |{-y}| = |y|)
 \end{aligned}`,

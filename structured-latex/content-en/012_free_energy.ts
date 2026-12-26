@@ -328,7 +328,7 @@ u_j&=\left(1-\tfrac{j}{K}\right)s+\tfrac{j}{K}\,t
 |u_{j+1}-u_j|&=\left|\frac{t-s}{K}\right|
 &&\left(\because\ u_j\text{: definition, and }\mathbb{R}\text{: arithmetic operations}\right)\\
 &=\frac{|t-s|}{K}
-&&\left(\because\ K>0\text{, absolute value of a quotient}\right)\\
+&&\left(\because\ K>0\text{, absolute value of a quotient. }\blkref{real_abs_of_product}\right)\\
 &\leq\frac{2\pi}{K}
 &&\left(\because\ |t-s|\leq2\pi\text{ with both sides divided by }K\text{, which is positive}\right)\\
 &\leq\eta_1

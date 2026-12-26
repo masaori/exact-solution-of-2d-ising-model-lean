@@ -282,7 +282,7 @@ theorem exp_real_smul_pauliX (τ : ℝ) :
       have heq : (E τ N + s * E (-τ) N) / 2 -
           (Real.exp τ + s * Real.exp (-τ)) / 2
             = ((E τ N - Real.exp τ) + s * (E (-τ) N - Real.exp (-τ))) / 2 := by ring
-      rw [heq, abs_div, abs_of_pos real_zero_less_than_two]
+      rw [heq, real_abs_div_of_pos _ real_zero_less_than_two]
       have htri :
           |(E τ N - Real.exp τ) + s * (E (-τ) N - Real.exp (-τ))|
             ≤ |E τ N - Real.exp τ| + |s * (E (-τ) N - Real.exp (-τ))| :=

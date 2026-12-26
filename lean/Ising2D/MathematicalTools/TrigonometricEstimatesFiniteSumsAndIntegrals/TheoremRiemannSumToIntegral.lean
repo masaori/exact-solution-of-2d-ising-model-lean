@@ -116,7 +116,8 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
     have hjK : (j : ℝ) ≤ K := inclusion_zz_to_rr_is_monotone_natCast _ _ hj
     have ha : 0 ≤ 1 - (j : ℝ) / K := by
       rw [sub_nonneg, div_le_one hKpos]; exact hjK
-    have hb : 0 ≤ (j : ℝ) / K := by positivity
+    have hb : 0 ≤ (j : ℝ) / K :=
+      div_nonneg (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 j (Nat.zero_le _))) hKpos.le
     -- 準備: 各辺に非負の数を掛ける
     have p1l : (1 - (j : ℝ) / K) * 0 ≤ (1 - (j : ℝ) / K) * s := mul_le_mul_of_nonneg_left hs.1 ha
     have p1r : (1 - (j : ℝ) / K) * s ≤ (1 - (j : ℝ) / K) * (2 * Real.pi) :=
@@ -139,7 +140,7 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
     have hKne : (K : ℝ) ≠ 0 := ne_of_gt hKpos
     calc |u (j + 1) - u j| = |(t - s) / K| := by
             congr 1; simp only [hu]; rw [inclusion_zz_to_rr_succ]; field_simp; ring  -- `u_j` の定義と `ℝ` の四則
-      _ = |t - s| / K := by rw [abs_div, abs_of_pos hKpos]        -- `K > 0` による絶対値の商
+      _ = |t - s| / K := real_abs_div_of_pos _ hKpos          -- `real_abs_of_product`（`b → 1/K`、`K > 0`）
       _ ≤ 2 * Real.pi / K := div_le_div_of_nonneg_right hts hKpos.le  -- `|t-s| ≤ 2π` を `K` で割る
       _ ≤ η₁ := by rw [div_le_iff₀ hKpos]; linarith                -- `2π ≤ K η_1` を `K` で割る
   have hu0 : u 0 = s := by

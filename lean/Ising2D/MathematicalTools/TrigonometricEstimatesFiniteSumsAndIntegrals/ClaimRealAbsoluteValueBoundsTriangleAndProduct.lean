@@ -24,6 +24,7 @@
   `-(ab) = a(-b)` は `real_times_negation_is_negation_of_product` を、`ab = (-a)(-b)` は `real_negation_times_negation_is_product` を、
   前置きの `ab = -(-(ab))` は `real_double_negation` の文字を `p` に替えた `-(-p) = p` を、それぞれ右辺から左辺へ当てる。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
@@ -143,5 +144,9 @@ theorem real_abs_of_product (a b : ℝ) : |a * b| = |a| * |b| := by
       _ = (-a) * (-b) := (real_negation_times_negation_is_product a b).symm   -- `real_negation_times_negation_is_product`（`a → a`、`b → b`）を右辺から左辺へ
       _ = |a| * (-b) := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 ha]        -- `def_real_absolute_value`（`a < 0`）
       _ = |a| * |b| := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 hb]         -- `def_real_absolute_value`（`b < 0`）
+
+/-- 正の数 `c` で割ることと絶対値は交換する（`real_abs_of_product` を `b → c⁻¹` で使う。`real_inverse_of_positive_is_positive` より `c⁻¹ > 0` なので `|c⁻¹| = c⁻¹`）。 -/
+theorem real_abs_div_of_pos (a : ℝ) {c : ℝ} (hc : 0 < c) : |a / c| = |a| / c := by
+  rw [div_eq_mul_inv, real_abs_of_product, (real_abs_of_nonneg_and_of_neg _).1 (real_inverse_of_positive_is_positive c hc).le, ← div_eq_mul_inv]
 
 end Ising2D

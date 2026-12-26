@@ -1123,7 +1123,7 @@ x^\top P x
 &= \Bigl(\frac{1}{\|v\|}\,\frac{1}{\|v\|}\Bigr)\,\bigl(v^\top Pv\bigr)
   &&\bigl(\because\ \blkref{real_bilinear_value_of_scalar_multiple_vector}\ (n \to n,\ P \to P,\ c \to 1/\|v\|,\ u \to v,\ w \to \hat{v}.\ \text{仮定}\ w_k = c\,u_k\ \text{は上の式})\bigr)\\
 &= \frac{1}{\|v\|\,\|v\|}\,\bigl(v^\top Pv\bigr)
-  &&\bigl(\because\ \mathbb{R}\ \text{の四則演算}\ (1/b)\,(1/b) = 1/(b\,b)\ (b \to \|v\| \neq 0)\bigr)\\
+  &&\bigl(\because\ \mathbb{R}\ \text{の四則演算}\ (1/b)\,(1/b) = 1/(b\,b)\ (b \to \|v\| \neq 0)\text{。}\blkref{real_product_of_inverses_is_inverse_of_product}\bigr)\\
 &= \frac{1}{\|v\|^2}\,\bigl(v^\top Pv\bigr)
   &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \|v\|)\ \text{を右辺から左辺へ}\bigr)\\
 &= \frac{v^\top Pv}{\|v\|^2}

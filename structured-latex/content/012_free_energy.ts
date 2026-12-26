@@ -324,7 +324,7 @@ u_j&=\left(1-\tfrac{j}{K}\right)s+\tfrac{j}{K}\,t
 |u_{j+1}-u_j|&=\left|\frac{t-s}{K}\right|
 &&\left(\because\ u_j\text{ の定義と }\mathbb{R}\text{ の四則}\right)\\
 &=\frac{|t-s|}{K}
-&&\left(\because\ K>0\text{ による絶対値の商}\right)\\
+&&\left(\because\ K>0\text{ による絶対値の商。}\blkref{real_abs_of_product}\right)\\
 &\leq\frac{2\pi}{K}
 &&\left(\because\ |t-s|\leq2\pi\text{ の両辺を正の }K\text{ で割る}\right)\\
 &\leq\eta_1

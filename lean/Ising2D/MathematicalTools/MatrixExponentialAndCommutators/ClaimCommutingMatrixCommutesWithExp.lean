@@ -145,8 +145,8 @@ theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B)
     refine ⟨N₀, fun N hN => ?_⟩
     have hN' : ‖matrixExpPartialSumComplex B N - matExp B‖ < η / (‖A‖ + 1) := by
       have h := hN₀ N hN
-      rwa [Real.dist_eq, hsub, abs_of_nonneg (norm_nonneg _)] at h
-    rw [Real.dist_eq, hsub, abs_of_nonneg (norm_nonneg _)]
+      rwa [Real.dist_eq, hsub, abs_of_nonneg (matrix_norm_nonneg _)] at h
+    rw [Real.dist_eq, hsub, abs_of_nonneg (matrix_norm_nonneg _)]
     calc ‖A * matrixExpPartialSumComplex B N - A * matExp B‖
         ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ := hle N   -- 上の鎖と `matrix_norm_submultiplicativity`
       _ ≤ (‖A‖ + 1) * ‖matrixExpPartialSumComplex B N - matExp B‖ :=

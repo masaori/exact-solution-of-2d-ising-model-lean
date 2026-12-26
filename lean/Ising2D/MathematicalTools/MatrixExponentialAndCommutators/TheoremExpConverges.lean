@@ -87,7 +87,7 @@ theorem exp_converges_entry_norm_le (B : Matrix n n 𝕂) (i j : n) : ‖B i j�
             (fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) i
       _ = ‖B‖ ^ 2 := hdef.symm                        -- ノルムの定義と `(√a)² = a`
   -- `nonnegative_real_order_from_squares` を平方の評価へ適用する
-  exact nonnegative_real_order_from_squares (norm_nonneg _) (norm_nonneg _) hsq
+  exact nonnegative_real_order_from_squares (norm_nonneg _) (matrix_norm_nonneg _) hsq
 
 /-- 人手 `exp_converges` Step 2 の (1b)。`S` は部分和 `S_N` の極限（`matrix_exp_series_converges` (1) が与える `S`）として仮定に置く:
 `(S_N)_{ij} → S_{ij}`（すなわち `|(S_N)_{ij} − S_{ij}| → 0`）。 -/
@@ -113,7 +113,7 @@ theorem exp_converges_mulVec_of_tendsto (A S : Matrix n n 𝕂)
     matrix_norm_vector_bound B v
   have hlim : Tendsto (fun N => ‖matrixExpPartialSum A N - S‖ * ‖WithLp.toLp 2 v‖) atTop (𝓝 0) := by
     simpa only [real_zero_times_is_zero] using hnorm.mul_const ‖WithLp.toLp 2 v‖         -- `‖v‖` は `N` によらない非負定数
-  refine squeeze_zero (fun N => norm_nonneg _) (fun N => ?_) hlim
+  refine squeeze_zero (fun N => (vector_norm_nonneg_and_eq_zero_iff _).1) (fun N => ?_) hlim
   calc ‖WithLp.toLp 2 (matrixExpPartialSum A N *ᵥ v - S *ᵥ v)‖
       = ‖WithLp.toLp 2 ((matrixExpPartialSum A N - S) *ᵥ v)‖ := by
         congr 2                                           -- 行列と数ベクトルの積の分配律
@@ -260,8 +260,8 @@ private theorem exp_converges_linear_map_bound_of_expansion
       _ = (expConvergesConstant Φ * ‖Y‖) ^ 2 := by ring  -- 非負実数の積の平方
   -- `matrix_norm_triangle_inequality` の Step 0
   have hle : ∑ p : n × n, u p * w p ≤ expConvergesConstant Φ * ‖Y‖ :=
-    (nonneg_real_le_iff_sq_le (Finset.sum_nonneg fun p _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
-      (mul_nonneg hc0 (norm_nonneg _))).2 hCS
+    (nonneg_real_le_iff_sq_le (Finset.sum_nonneg fun p _ => mul_nonneg (norm_nonneg _) (matrix_norm_nonneg _))
+      (mul_nonneg hc0 (matrix_norm_nonneg _))).2 hCS
   calc ‖Φ Y‖
       = ‖∑ k : n, ∑ l : n, Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ := by rw [← hexpand]  -- 直前の等式
     _ ≤ ∑ k : n, ∑ l : n, ‖Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ :=
@@ -336,13 +336,13 @@ theorem exp_converges_linear_map_series_tendsto (Φ : Matrix n n 𝕂 → Matrix
           rw [realExpPartialSum, Finset.sum_range, Finset.sum_range]
           exact finite_sum_of_real_scalar_multiples_succ N ‖Y‖ _
       _ ≤ ‖Y‖ * realExpSeriesSum c :=
-          mul_le_mul_of_nonneg_left ((real_exp_series_converges hc0).2.1 N) (norm_nonneg _)
+          mul_le_mul_of_nonneg_left ((real_exp_series_converges hc0).2.1 N) (matrix_norm_nonneg _)
                                                           -- `real_exp_series_converges` (2) を `a = c_Φ` に適用し、`‖Y‖ ≥ 0`
   -- 非負項の実数級数の部分和は単調非減少で上に有界なので収束する
   have hnorm : Summable fun m : ℕ => ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖ := by
-    refine summable_of_sum_range_le (c := ‖Y‖ * realExpSeriesSum c) (fun _ => norm_nonneg _) fun k => ?_
+    refine summable_of_sum_range_le (c := ‖Y‖ * realExpSeriesSum c) (fun _ => matrix_norm_nonneg _) fun k => ?_
     exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
-      fun _ _ _ => norm_nonneg _).trans (hpart k)
+      fun _ _ _ => matrix_norm_nonneg _).trans (hpart k)
   -- `matrix_completeness` (2)（絶対収束判定）
   exact tendsto_iff_norm_sub_tendsto_zero.2 ((matrix_completeness (𝕂 := 𝕂) (n := n)).2 _ hnorm).2.1
 
@@ -366,7 +366,7 @@ theorem exp_converges_linear_map_series_add (Φ : Matrix n n 𝕂 → Matrix n n
         simp only [Matrix.add_apply]
         real_or_complex_by_components
   have hlim : Tendsto (linMapExpPartialSum Φ (Y + Z)) atTop (𝓝 (linMapExpSum Φ Y + linMapExpSum Φ Z)) := by
-    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => norm_nonneg _) (fun N => ?_)
+    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => matrix_norm_nonneg _) (fun N => ?_)
       (by simpa using (tendsto_iff_norm_sub_tendsto_zero.1 hY).add (tendsto_iff_norm_sub_tendsto_zero.1 hZ)))
     calc ‖linMapExpPartialSum Φ (Y + Z) N - (linMapExpSum Φ Y + linMapExpSum Φ Z)‖
         = ‖(linMapExpPartialSum Φ Y N - linMapExpSum Φ Y) + (linMapExpPartialSum Φ Z N - linMapExpSum Φ Z)‖ := by
@@ -397,7 +397,7 @@ theorem exp_converges_linear_map_series_smul (Φ : Matrix n n 𝕂 → Matrix n 
       simp only [Matrix.smul_apply, smul_eq_mul]
       real_or_complex_by_components
   have hlim : Tendsto (linMapExpPartialSum Φ (c • Y)) atTop (𝓝 (c • linMapExpSum Φ Y)) := by
-    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => norm_nonneg _) (fun N => le_of_eq ?_)
+    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => matrix_norm_nonneg _) (fun N => le_of_eq ?_)
       (by simpa only [real_times_zero_is_zero] using (tendsto_iff_norm_sub_tendsto_zero.1 hY).const_mul ‖c‖))
     calc ‖linMapExpPartialSum Φ (c • Y) N - c • linMapExpSum Φ Y‖
         = ‖c • (linMapExpPartialSum Φ Y N - linMapExpSum Φ Y)‖ := by rw [hTN, real_or_complex_matrix_smul_sub]  -- `T_N` の線型性

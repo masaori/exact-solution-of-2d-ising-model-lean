@@ -71,14 +71,14 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
   have hδne : δ ≠ 0 := fun h => hδ'.2 h.symm
                                         -- 論理積の後半と、等号の対称律（`x → δ, y → 0`）の対偶
   -- 準備の `0 ≤ δ⁻¹` の鎖
-  have hδinv : 0 ≤ δ⁻¹ := inv_nonneg.mpr hδ.le
+  have hδinv : 0 ≤ δ⁻¹ := (real_inverse_of_positive_is_positive δ hδ).le   -- `real_inverse_of_positive_is_positive`（`a → δ`）
   -- 準備の `4 ≠ 0` と `0 ≤ 4⁻¹` の鎖
   have h4 : (0 : ℝ) < 4 := by norm_num  -- 有理数の大小比較の `0 < 4`
   have h4' : 0 ≤ (4 : ℝ) ∧ (0 : ℝ) ≠ 4 := (real_lt_iff_le_and_ne 0 4).mp h4
                                         -- `def_real_strict_order`（`x → 0, y → 4`）
   have h4ne : (4 : ℝ) ≠ 0 := fun h => h4'.2 h.symm
                                         -- 論理積の後半と、等号の対称律（`x → 4, y → 0`）の対偶
-  have h4inv : 0 ≤ (4 : ℝ)⁻¹ := inv_nonneg.mpr h4.le
+  have h4inv : 0 ≤ (4 : ℝ)⁻¹ := (real_inverse_of_positive_is_positive 4 h4).le   -- `real_inverse_of_positive_is_positive`（`a → 4`）
   -- 準備の `0 ≤ θ²/4` の鎖
   have hθ4 : ∀ θ : ℝ, 0 ≤ θ ^ 2 / 4 := fun θ => by
     have h : 0 ≤ θ ^ 2 * (4 : ℝ)⁻¹ := mul_nonneg (sq_nonneg θ) h4inv

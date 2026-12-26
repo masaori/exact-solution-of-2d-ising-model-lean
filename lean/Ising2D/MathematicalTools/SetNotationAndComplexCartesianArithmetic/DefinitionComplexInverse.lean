@@ -44,7 +44,13 @@ theorem complex_sum_of_squares_ne_zero (z : ℂ) (hz : z ≠ 0) : z.re * z.re + 
   intro h
   have hre : z.re * z.re = 0 := by linarith [mul_self_nonneg z.re, mul_self_nonneg z.im]
   have him : z.im * z.im = 0 := by linarith [mul_self_nonneg z.re, mul_self_nonneg z.im]
-  exact hz (Complex.ext (mul_self_eq_zero.mp hre) (mul_self_eq_zero.mp him))
+  -- `x ≠ 0` なら `x = (x x) x⁻¹` なので、`x x = 0` から `x = 0` となる
+  have key : ∀ x : ℝ, x * x = 0 → x = 0 := fun x hx => by
+    by_contra h
+    refine h ?_
+    calc x = x * x * x⁻¹ := by rw [mul_assoc, mul_inv_cancel₀ h, mul_one]
+      _ = 0 := by rw [hx]; ring
+  exact hz (Complex.ext (key _ hre) (key _ him))
 
 /-- 本文にブロックの無い補助（複素数の逆数の定義式）: `z ≠ 0` のとき `z z^{-1} = 1_ℂ`（`z ∈ ℂ`）。
 成分は `a·(aN⁻¹) − b·(−bN⁻¹) = (a²+b²)N⁻¹ = 1` と `a·(−bN⁻¹) + b·(aN⁻¹) = 0`（`N = a²+b²`）。 -/

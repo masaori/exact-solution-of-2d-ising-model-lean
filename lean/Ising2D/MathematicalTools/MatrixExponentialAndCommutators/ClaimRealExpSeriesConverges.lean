@@ -80,7 +80,9 @@ theorem realExpPartialSum_monotone {a : ℝ} (ha : 0 ≤ a) : Monotone (realExpP
 theorem real_exp_term_succ_le_half {a : ℝ} (ha : 0 ≤ a) {m : ℕ} (hm : 2 * a ≤ (m : ℝ) + 1) :
     a ^ (m + 1) / (Nat.factorial (m + 1) : ℝ) ≤ 1 / 2 * (a ^ m / (Nat.factorial m : ℝ)) := by
   have hfac : (0 : ℝ) < Nat.factorial m := Nat.cast_pos.mpr (Nat.factorial_pos m)
-  have hm1 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+  have hm1 : (0 : ℝ) < (m : ℝ) + 1 := by
+    rw [← inclusion_zz_to_rr_succ]
+    exact Nat.cast_pos.mpr (Nat.succ_pos m)
   have hratio : a / ((m : ℝ) + 1) ≤ 1 / 2 := by
     rw [div_le_iff₀ hm1]; linarith
   calc a ^ (m + 1) / (Nat.factorial (m + 1) : ℝ)
@@ -97,7 +99,12 @@ theorem real_exp_term_le_geometric {a : ℝ} (ha : 0 ≤ a) {m₀ : ℕ} (hm₀ 
   | 0 => by simp                                            -- `k = 0` は等号
   | k + 1 => by
     have hm : 2 * a ≤ ((m₀ + k : ℕ) : ℝ) + 1 := by
-      rw [inclusion_zz_to_rr_preserves_sum_of_nonnegatives]; linarith [(inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 k (Nat.zero_le _)))]
+      rw [inclusion_zz_to_rr_preserves_sum_of_nonnegatives]
+      have hk : (0 : ℝ) ≤ (k : ℝ) :=
+        inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 k (Nat.zero_le _))
+      generalize (k : ℝ) = y at hk ⊢
+      generalize (m₀ : ℝ) = z at hm₀ ⊢
+      linarith
     calc a ^ (m₀ + (k + 1)) / (Nat.factorial (m₀ + (k + 1)) : ℝ)
         = a ^ ((m₀ + k) + 1) / (Nat.factorial ((m₀ + k) + 1) : ℝ) := by rw [Nat.add_assoc]
       _ ≤ 1 / 2 * (a ^ (m₀ + k) / (Nat.factorial (m₀ + k) : ℝ)) :=

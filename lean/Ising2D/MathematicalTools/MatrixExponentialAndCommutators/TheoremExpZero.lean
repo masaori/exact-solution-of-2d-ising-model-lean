@@ -22,6 +22,7 @@
 - 零行列の積は添字 `m` を `Fin (Fintype.card m)` へ読み替えて `matrix_mul_zero_matrix` を引く。
   スカラー倍と和は、各成分で `matrix_smul_zero_matrix_apply`・`matrix_add_zero_matrix_apply` を引く。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -60,7 +61,7 @@ theorem zero_matrix_pow_succ (j : ℕ) : (0 : Matrix m m ℂ) ^ (j + 1) = 0 :=
 theorem summable_inv_factorial_succ : Summable fun n : ℕ => (((n + 1) ! : ℝ))⁻¹ := by
   have hE := (real_exp_series_converges real_zero_less_than_one.le).2.1           -- `real_exp_series_converges` (2)（`a → 1`）
   refine summable_of_sum_range_le (c := realExpSeriesSum 1)
-    (fun n => inv_nonneg.mpr (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))) fun k => ?_
+    (fun n => (real_inverse_of_positive_is_positive _ (Nat.cast_pos'.2 (Nat.factorial_pos _))).le) fun k => ?_
   calc ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹
       ≤ ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹ + 1 := le_add_of_nonneg_right real_zero_less_than_one.le
     _ = realExpPartialSum 1 k := by
@@ -124,7 +125,7 @@ private theorem exp_zero_hasSum_smul_zero (hsmul : ∀ a : ℂ, a • (0 : Matri
       ext i k
       rw [Matrix.add_apply, Matrix.smul_apply, Matrix.smul_apply, Matrix.smul_apply, smul_eq_mul, smul_eq_mul, smul_eq_mul]
       complex_by_components
-  refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun s => norm_nonneg _) (fun s => ?_)
+  refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun s => matrix_norm_nonneg _) (fun s => ?_)
     (tendsto_iff_norm_sub_tendsto_zero.1 hr))
   have hd : ((∑ n ∈ s, r n : ℝ) : ℂ) • (0 : Matrix m m ℂ) - (R : ℂ) • 0 = ((∑ n ∈ s, r n - R : ℝ) : ℂ) • 0 := by
     ext i k

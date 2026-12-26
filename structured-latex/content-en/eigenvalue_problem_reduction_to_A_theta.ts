@@ -6162,7 +6162,7 @@ b_n
 &= \Bigl|\frac{\bigl(E_N(x) - \exp(x)\bigr) + \bigl(E_N(-x) - \exp(-x)\bigr)}{2}\Bigr|
 &&(\because \text{arithmetic operations of real numbers}) \\
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) + \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
-&&(\because \text{the absolute value of real numbers commutes with division by a positive number}) \\
+&&(\because \text{the absolute value of real numbers commutes with division by a positive number. }\blkref{real_zero_less_than_two},\ \blkref{real_abs_of_product}) \\
 &\leq \frac{u_N + v_N}{2}
 &&(\because \blkref{real_abs_triangle_inequality}\ \text{and}\ |{-y}| = |y|),
 \\[4pt]
@@ -6174,7 +6174,7 @@ b_n
 &= \Bigl|\frac{\bigl(E_N(x) - \exp(x)\bigr) - \bigl(E_N(-x) - \exp(-x)\bigr)}{2}\Bigr|
 &&(\because \text{arithmetic operations of real numbers}) \\
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) - \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
-&&(\because \text{the absolute value of real numbers commutes with division by a positive number}) \\
+&&(\because \text{the absolute value of real numbers commutes with division by a positive number. }\blkref{real_zero_less_than_two},\ \blkref{real_abs_of_product}) \\
 &\leq \frac{u_N + v_N}{2}
 &&(\because \blkref{real_abs_triangle_inequality}\ \text{and}\ |{-y}| = |y|)
 \end{aligned}`,

@@ -67,12 +67,11 @@ theorem real_supremum_is_least_upper_bound (S : Set ℝ) (hne : S.Nonempty) (hbd
   ⟨fun _ hs => le_csSup hbdd hs, fun _ hu => csSup_le hne hu⟩
 
 /-- **`set_and_algebra_notation`**: 実数の列の極限の性質。本文の一覧の順に、アルキメデスの原理と `c/N → 0`、
-極限の一意性と収束する列の有界性、和・差・積・定数の列、極限と順序、はさみうち、単調非減少で上に有界な列の収束、
+収束する列の有界性、和・差・積・定数の列、極限と順序、はさみうち、単調非減少で上に有界な列の収束、
 コーシー列の収束、部分列の収束。 -/
 theorem real_sequence_limit_properties :
     (∀ c : ℝ, (∃ N : ℕ, c ≤ N) ∧ Tendsto (fun N : ℕ => c / (N : ℝ)) atTop (𝓝 0)) ∧
-      ((∀ (a : ℕ → ℝ) (x y : ℝ), Tendsto a atTop (𝓝 x) → Tendsto a atTop (𝓝 y) → x = y) ∧
-        ∀ (a : ℕ → ℝ) (x : ℝ), Tendsto a atTop (𝓝 x) → ∃ C : ℝ, ∀ N, |a N| ≤ C) ∧
+      (∀ (a : ℕ → ℝ) (x : ℝ), Tendsto a atTop (𝓝 x) → ∃ C : ℝ, ∀ N, |a N| ≤ C) ∧
       ((∀ (a b : ℕ → ℝ) (x y : ℝ), Tendsto a atTop (𝓝 x) → Tendsto b atTop (𝓝 y) →
           Tendsto (fun N => a N + b N) atTop (𝓝 (x + y)) ∧
             Tendsto (fun N => a N - b N) atTop (𝓝 (x - y)) ∧
@@ -87,9 +86,9 @@ theorem real_sequence_limit_properties :
       ∀ (a : ℕ → ℝ) (x : ℝ) (k : ℕ → ℕ), Tendsto a atTop (𝓝 x) → Tendsto k atTop atTop →
         Tendsto (fun j => a (k j)) atTop (𝓝 x) :=
   ⟨fun c => ⟨exists_nat_ge c, tendsto_const_div_atTop_nhds_zero_nat c⟩,
-    ⟨fun _ _ _ => tendsto_nhds_unique, fun _ _ h =>
+    fun _ _ h =>
       let ⟨C, hC⟩ := (Metric.isBounded_iff_subset_closedBall 0).1 (Metric.isBounded_range_of_tendsto _ h)
-      ⟨C, fun N => (Real.dist_0_eq_abs _).symm.trans_le (hC ⟨N, rfl⟩)⟩⟩,
+      ⟨C, fun N => (Real.dist_0_eq_abs _).symm.trans_le (hC ⟨N, rfl⟩)⟩,
     ⟨fun _ _ _ _ ha hb => ⟨ha.add hb, ha.sub hb, ha.mul hb⟩, fun _ => tendsto_const_nhds⟩,
     fun _ _ _ _ => le_of_tendsto_of_tendsto,
     fun _ _ _ _ => tendsto_of_tendsto_of_tendsto_of_le_of_le',

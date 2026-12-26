@@ -92,6 +92,9 @@ theorem matrix_norm_nonneg_and_eq_zero_iff (A : Matrix n n 𝕂) : 0 ≤ ‖A‖
           (absolute_value_of_real_or_complex_basic_properties (A i j) (0 : 𝕂)).2.2
     _ ↔ A = 0 := ⟨fun h => Matrix.ext h, fun h i j => by rw [h]; rfl⟩
 
+/-- 人手 Step 2 の (1) の前半: `‖A‖ ≥ 0`。 -/
+theorem matrix_norm_nonneg (A : Matrix n n 𝕂) : 0 ≤ ‖A‖ := (matrix_norm_nonneg_and_eq_zero_iff A).1
+
 /-- 人手 Step 3 の (2): `‖cA‖ = |c| ‖A‖`。 -/
 theorem matrix_norm_smul (c : 𝕂) (A : Matrix n n 𝕂) : ‖c • A‖ = ‖c‖ * ‖A‖ := by
   have hsq : ‖c • A‖ ^ 2 = (‖c‖ * ‖A‖) ^ 2 :=
@@ -192,12 +195,24 @@ private theorem real_or_complex_matrix_eq_of_difference_eq_zero {A A' : Matrix n
     have hij := congrFun (congrFun hmat (f i)) (f j)
     simpa only [Matrix.of_apply, Equiv.symm_apply_apply] using hij
 
-/-- `|−1| = 1`（`K = ℝ`・`K = ℂ` のそれぞれで読む）。 -/
+/-- `|1| = 1`: `|1| |1| = |1 · 1| = |1|` と `|1| ≠ 0`（`absolute_value_of_real_or_complex_basic_properties`）による。 -/
+theorem real_or_complex_norm_one : ‖(1 : 𝕂)‖ = 1 := by
+  have habs := absolute_value_of_real_or_complex_basic_properties (1 : 𝕂) 1
+  have hne : ‖(1 : 𝕂)‖ ≠ 0 := fun h => by
+    have hre : (1 : ℝ) = 0 := by simpa only [RCLike.one_re, map_zero] using congrArg RCLike.re (habs.2.2.1 h)
+    exact one_ne_zero hre
+  have hsq : ‖(1 : 𝕂)‖ * ‖(1 : 𝕂)‖ = ‖(1 : 𝕂)‖ := by
+    rw [← habs.1, show (1 : 𝕂) * 1 = 1 by real_or_complex_by_components]
+  calc ‖(1 : 𝕂)‖ = ‖(1 : 𝕂)‖ * ‖(1 : 𝕂)‖ * ‖(1 : 𝕂)‖⁻¹ := by rw [mul_assoc, mul_inv_cancel₀ hne, mul_one]
+    _ = 1 := by rw [hsq, mul_inv_cancel₀ hne]
+
+/-- `|−1| = 1`: `|−1| |−1| = |(−1)(−1)| = |1| = 1` と `|−1| ≥ 0` による。 -/
 theorem real_or_complex_norm_neg_one : ‖(-1 : 𝕂)‖ = 1 := by
-  calc ‖(-1 : 𝕂)‖
-      = ‖((-1 : ℝ) : 𝕂)‖ := by rw [RCLike.ofReal_neg, RCLike.ofReal_one]
-    _ = |(-1 : ℝ)| := RCLike.norm_ofReal _
-    _ = 1 := by norm_num
+  have hsq : ‖(-1 : 𝕂)‖ * ‖(-1 : 𝕂)‖ = 1 := by
+    rw [← (absolute_value_of_real_or_complex_basic_properties (-1 : 𝕂) (-1)).1,
+      show (-1 : 𝕂) * -1 = 1 by real_or_complex_by_components, real_or_complex_norm_one]
+  have h0 : 0 ≤ ‖(-1 : 𝕂)‖ := norm_nonneg _
+  exact le_antisymm (by nlinarith) (by nlinarith)
 
 /-- `|a − b| = |b − a|`（`K = ℝ`・`K = ℂ` のそれぞれで、絶対値の定義の平方和は符号を変えても同じ）。 -/
 theorem real_or_complex_norm_reversed_difference (a b : 𝕂) : ‖a - b‖ = ‖b - a‖ := by

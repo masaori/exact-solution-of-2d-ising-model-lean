@@ -1342,7 +1342,7 @@ P_N
 &= \sum_{m=0}^{N}\sum_{k=0}^{m}\left(\frac{1}{m!}\binom{m}{k}\right)X^{k}\,Y\,(-X)^{m-k}
    \quad (\because \blkref{scalar_multiple_is_associative}) \\
 &= \sum_{m=0}^{N}\sum_{k=0}^{m}\frac{1}{k!\,(m-k)!}\,X^{k}\,Y\,(-X)^{m-k}
-   \quad (\because \tfrac{1}{m!}\tbinom{m}{k}=\tfrac{1}{k!\,(m-k)!}) \\
+   \quad (\because \tfrac{1}{m!}\tbinom{m}{k}=\tfrac{1}{k!\,(m-k)!}\text{。}\blkref{real_inclusion_preserves_product}) \\
 &= \sum_{(p,q)\in T_N}\frac{1}{p!\,q!}\,X^{p}\,Y\,(-X)^{q},
 \qquad T_N:=\left\{(p,q)\in\mathbb{Z}_{\ge 0}^{2} \;\middle|\; p+q\le N\right\}
    \quad (\because \text{添字の全単射 } (m,k)\mapsto(k,\ m-k))
@@ -1554,7 +1554,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
         String.raw`\begin{aligned}
 \left\|Q_N-P_N\right\|
 &\le \sum_{(p,q)\in D_N}\frac{1}{p!\,q!}\left\|X^{p}Y(-X)^{q}\right\|
-   \quad (\because \text{三角不等式・斉次性。}\blkref{matrix_norm_triangle_inequality}) \\
+   \quad (\because \text{三角不等式・斉次性。}\blkref{matrix_norm_triangle_inequality}\text{。}\tfrac{1}{p!\,q!}>0\text{。}\blkref{real_inverse_of_positive_is_positive}) \\
 &\le \sum_{(p,q)\in D_N}\|Y\|\left(\frac{a^{p}}{p!}\cdot\frac{a^{q}}{q!}\right)
    \quad (\because \text{Step 4 の各項の評価と }\blkref{finite_sum_of_real_numbers_is_monotone}) \\
 &= \|Y\|\sum_{(p,q)\in D_N}\frac{a^{p}}{p!}\cdot\frac{a^{q}}{q!}
@@ -1577,7 +1577,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
         String.raw`\begin{aligned}
 \sum_{(p,q)\in A_N}\frac{a^{p}}{p!}\frac{a^{q}}{q!}
 &= \left(\sum_{p=L+1}^{N}\frac{a^{p}}{p!}\right)\left(\sum_{q=0}^{N}\frac{a^{q}}{q!}\right)
-   &&(\because\ \text{長方形の添字集合にわたる有限和の、積への分解（分配律）}) \\
+   &&(\because\ \text{長方形の添字集合にわたる有限和の、積への分解（分配律）。}\blkref{finite_sum_of_real_scalar_multiples}) \\
 &\le R_{L}(a)\left(\sum_{q=0}^{N}\frac{a^{q}}{q!}\right)
    &&(\because\ \sum_{p=L+1}^{N}\tfrac{a^{p}}{p!}\le R_{L}(a)\ \text{と}\ \sum_{q=0}^{N}\tfrac{a^{q}}{q!}\ge 0\text{。}\blkref{real_exp_series_converges}) \\
 &= R_{L}(a)\,E_N(a)
@@ -1591,7 +1591,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
         String.raw`\begin{aligned}
 \sum_{(p,q)\in B_N}\frac{a^{p}}{p!}\frac{a^{q}}{q!}
 &= \left(\sum_{p=0}^{N}\frac{a^{p}}{p!}\right)\left(\sum_{q=L+1}^{N}\frac{a^{q}}{q!}\right)
-   &&(\because\ \text{長方形の添字集合にわたる有限和の、積への分解（分配律）}) \\
+   &&(\because\ \text{長方形の添字集合にわたる有限和の、積への分解（分配律）。}\blkref{finite_sum_of_real_scalar_multiples}) \\
 &\le \left(\sum_{p=0}^{N}\frac{a^{p}}{p!}\right)R_{L}(a)
    &&(\because\ \sum_{q=L+1}^{N}\tfrac{a^{q}}{q!}\le R_{L}(a)\ \text{と}\ \sum_{p=0}^{N}\tfrac{a^{p}}{p!}\ge 0\text{。}\blkref{real_exp_series_converges}) \\
 &= E_N(a)\,R_{L}(a)

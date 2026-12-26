@@ -19,12 +19,13 @@
 - 人手は `ℝ^n` の元の実数倍を定めず、`v̂` を成分の等式 `v̂_k = v_k/‖v‖` で与える。Lean も同じく仮定 `hvhat` に置く。
 - 人手の「`ℝ` の四則演算」の 3 つ（`a/b = (1/b)a`、`(1/b)(1/b) = 1/(bb)`、`(1/c)a = a/c`）のうち、人手が分母の `≠ 0` を添えて引く
   `a/b = (1/b)a`（`b → ‖v‖ ≠ 0`）と `(1/c)a = a/c`（`c → ‖v‖^2 ≠ 0`）は、`hN`・`hN2` を仮定に取る `div_eq_iff`・`eq_div_iff` と
-  `one_div_mul_cancel` で両辺に分母を掛けて確かめる。`(1/b)(1/b) = 1/(bb)` は `one_div_mul_one_div` で埋める。
+  `one_div_mul_cancel` で両辺に分母を掛けて確かめる。`(1/b)(1/b) = 1/(bb)` は `real_product_of_inverses_is_inverse_of_product` による。
 
 必要十分版は置かない。主張は `real_bilinear_value_of_scalar_multiple_vector`（必要十分版は
 `NecSuf/BilinearValueNonnegativeAndScalarMultiple.lean`）を `c → 1/‖v‖` で 1 回当て、`ℝ` の四則演算で整えることに尽きる。
 ノルムであることは効いていない（`v̂` が `v` の実数倍であることと、分母 `‖v‖` が 0 でないことだけを使う）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfInversesIsInverseOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealBilinearValueWithNonnegativeEntriesAndScalarMultiple
@@ -58,7 +59,8 @@ theorem real_bilinear_value_of_normalized_vector (hd : 1 ≤ Fintype.card n) (P 
         real_bilinear_value_of_scalar_multiple_vector hd
           P (1 / vecNorm v) v vhat hscal                            -- `real_bilinear_value_of_scalar_multiple_vector`（`c → 1/‖v‖`, `u → v`, `w → v̂`）
     _ = 1 / (vecNorm v * vecNorm v) * (realBilinearValue hd v P v) := by
-        rw [one_div_mul_one_div]                                    -- `ℝ` の四則演算 `(1/b)(1/b) = 1/(bb)`（`b → ‖v‖`）
+        rw [one_div, real_product_of_inverses_is_inverse_of_product _ _ hN hN, one_div]
+                                                                    -- `real_product_of_inverses_is_inverse_of_product`（`a, b → ‖v‖`）
     _ = 1 / vecNorm v ^ 2 * (realBilinearValue hd v P v) := by
         rw [← square_of_real_number_is_product (vecNorm v)]         -- `square_of_real_number_is_product`（`r → ‖v‖`）を右辺から左辺へ
     _ = (realBilinearValue hd v P v) / vecNorm v ^ 2 := by

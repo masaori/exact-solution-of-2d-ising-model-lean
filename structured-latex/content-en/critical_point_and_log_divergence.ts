@@ -2299,7 +2299,7 @@ S > 0
 &= \left|\frac{\sinh\kappa}{\sinh\gamma}\right|
    &&(\because\ \text{(2) of this claim}) \\
 &= \frac{|\sinh\kappa|}{\sinh\gamma}
-   &&(\because\ |a/b| = |a|/|b|,\ \sinh\gamma > 0) \\
+   &&(\because\ |a/b| = |a|/|b|,\ \sinh\gamma > 0\text{. }\blkref{real_abs_of_product}\text{, }\blkref{real_inverse_of_positive_is_positive}) \\
 &\leq \frac{\sinh\gamma}{\sinh\gamma}
    &&(\because\ |\sinh\kappa| \leq \sinh\gamma,\ \sinh\gamma > 0) \\
 &= 1
