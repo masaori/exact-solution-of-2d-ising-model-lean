@@ -21,8 +21,11 @@ theorem matExp_hasSum {M : ℕ} (X : TensorPow M) :
     HasSum (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • X ^ k) (matExp X) := by
   have h : matExp X = ∑' k : ℕ, ((k.factorial : ℂ))⁻¹ • X ^ k := matrix_exp_eq_tsum X   -- `def_exp` (1)
   rw [h]
-  haveI : CompleteSpace (TensorPow M) := inferInstanceAs (CompleteSpace (Conf M → Conf M → ℂ))   -- 行列の完備性（成分ごと）
-  exact (summable_norm_matrix_exp_term X).of_norm.hasSum          -- `matrix_exp_series_converges` (1)
+  refine (@Summable.of_norm _ _ _ ?_ _ (summable_norm_matrix_exp_term X)).hasSum   -- `matrix_exp_series_converges` (1)
+  -- 行列の完備性は、成分の `ℂ` の完備性から成分ごとに出る
+  haveI : CompleteSpace ℂ := Complex.instCompleteSpace
+  haveI : CompleteSpace (Conf M → ℂ) := Pi.complete _
+  exact Pi.complete (fun _ : Conf M => Conf M → ℂ)
 
 end Frobenius
 
