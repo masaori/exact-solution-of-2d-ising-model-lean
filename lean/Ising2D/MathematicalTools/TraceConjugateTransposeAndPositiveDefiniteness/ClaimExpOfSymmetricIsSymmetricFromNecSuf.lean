@@ -5,6 +5,7 @@
 係数 `α := ℂ`、添字 `Conf M`、係数の列 `c m := (m!)^{-1}`（`K := ℂ`）、極限 `L := exp(S)` の特殊化として得る。
 人手のラベルは `exp_of_symmetric_is_symmetric`。
 -/
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.MatExpAsSeriesSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfSymmetricIsSymmetric
 import Ising2D.NecSuf.SeriesOfSymmetricIsSymmetric
 

@@ -4987,7 +4987,7 @@ G(X - W)
 &= \prod_{k=1}^{M}\delta_{i_kj_k}
    &&(\because \boxtimes \text{ の定義と単位行列の成分}) \\
 &= \begin{cases}1 & (I=J)\\ 0 & (I\neq J)\end{cases}
-   &&(\because \text{積が } 1 \text{ になるのは全ての } k \text{ で } i_k=j_k \text{、すなわち } I=J \text{ のときに限り、そうでなければ因子に } 0 \text{ が現れる}) \\
+   &&(\because I=J \text{ なら全ての因子が } 1 \text{ で }\blkref{finite_product_of_complex_ones}\text{、}I\neq J \text{ なら } i_k\neq j_k \text{ となる } k \text{ の因子が } 0 \text{ で }\blkref{finite_product_with_zero_factor_is_zero}) \\
 &= \left(I_{\mathrm{Mat}(2^M,\mathbb{C})}\right)_{\nu(I),\nu(J)}
    &&(\because \nu \text{ は単射なので } I=J \iff \nu(I)=\nu(J) \text{、および単位行列の成分})
 \end{aligned}`,

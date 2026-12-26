@@ -12,6 +12,7 @@
 人手 `complex_conjugate_of_real_inclusion` の具体版（`h0`・`h1`、係数の `hc` は `star_inv_factorial`）を渡す。
 部分和と極限の段の `h0` は必要十分版の中で `hsumRange` から作るので、そこでは渡さない。
 -/
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.MatExpAsSeriesSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfHermitianIsHermitian
 import Ising2D.NecSuf.SeriesOfHermitianIsHermitian
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimStarPreservesNormAndLimitsFromNecSuf

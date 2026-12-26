@@ -539,3 +539,4 @@ real_zero_less_than_one	変更	913f2319d8f62dac	引用	負の一同士の積が�
 real_inverse_of_positive_is_positive	変更	71da4a35609b0fec	引用	正数と負の逆数の積が正である段に、正の実数の積の正値性の主張を引用した。
 finite_product_of_positive_reals_is_positive	変更	48c62b64060b5c7b	引用	有限積の帰納段で、二つの正の実数の積の正値性の主張を引用した。
 def_real_strict_order	追加	96faa3a17160a328	欠け	生きた証明が引用する実数の狭義順序の定義を本文に戻した。
+kronecker_product_rule	変更	5ab64c464a22763b	欠け	(2) の鎖で、全ての因子が 1 の積と 0 の因子を含む積の値に、本文で証明した主張の引用が欠けていたため補った。

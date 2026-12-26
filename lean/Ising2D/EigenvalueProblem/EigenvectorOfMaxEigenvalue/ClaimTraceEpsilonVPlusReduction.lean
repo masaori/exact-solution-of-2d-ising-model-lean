@@ -48,6 +48,7 @@ Step 2 の真ん中の鎖は、人手どおり `exponential_series_of_even_odd_p
 必要十分版の要件 1 に反する。`ClaimExponentialSeriesOfEvenOddPowerTerms.lean` の冒頭と同じ理由。そのノルムの評価の
 必要十分版は `NecSuf/EvenOddSeriesNormEstimate.lean` にある）。
 -/
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.MatExpAsSeriesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimH1PlusInSigmaZForm
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonD0GCommuteAndDiagonalAction

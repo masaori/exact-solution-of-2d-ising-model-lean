@@ -11,6 +11,7 @@
 部分和の極限は人手 `def_exp`（`matExp_hasSum`）から、`X ↦ UXU^{-1}` の連続性は
 行列の積の連続性から与える（具体版はこれをノルム評価 `‖U(X-W)U^{-1}‖ ≤ ‖U‖‖U^{-1}‖‖X-W‖` から出す）。
 -/
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.MatExpAsSeriesSum
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimSignFlipConjugation
 import Ising2D.NecSuf.ConjugationOfExpSeries
 
