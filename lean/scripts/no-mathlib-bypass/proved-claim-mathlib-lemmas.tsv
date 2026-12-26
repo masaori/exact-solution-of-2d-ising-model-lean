@@ -3,6 +3,7 @@ linearly_independent_family_has_no_zero_element	LinearIndependent.ne_zero	1:Comp
 linearly_independent_family_is_no_longer_than_spanning_family	linearIndependent_le_span'	0:Complex,1:MatrixComplex
 matrix_of_basis_columns_has_inverse	Module.Basis.toMatrix_mul_toMatrix_flip	2:Complex
 matrix_units_form_basis	Matrix.stdBasis	0:Complex
+matrix_units_form_basis	Matrix.stdBasis_eq_single	0:Complex
 bases_of_subspace_have_same_number_of_elements	mk_eq_mk_of_basis	0:Complex
 extending_independent_family_by_element_outside_span	LinearIndependent.finSnoc_of_not_mem_span_over	0:Complex,1:Complex,2:MatrixComplex
 homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution	LinearMap.ker_ne_bot_of_finrank_lt	0:Complex
@@ -115,7 +116,7 @@ finite_product_of_identity_matrices	List.prod_eq_one	0:MatrixComplex
 cosh_addition_formula	Real.cosh_add	-
 cosh_addition_formula	Real.cosh_sub	-
 log_one_plus_at_most_argument	Real.log_le_sub_one_of_pos	-
-conjugate_transpose_of_identity_matrix_of_order_two	Matrix.conjTranspose_one	1:Complex
+conjugate_transpose_of_identity_matrix_of_order_two	Matrix.conjTranspose_one	0:FinTwoIndex,1:Complex
 exp_of_hermitian_is_hermitian	Matrix.IsHermitian.exp	1:Complex
 exp_of_symmetric_is_symmetric	Matrix.IsSymm.exp	1:Complex
 exp_of_negative_is_left_inverse	Matrix.exp_neg	1:Complex
@@ -154,7 +155,7 @@ scalar_multiple_by_one	one_smul	1:MatrixComplex
 real_zero_less_than_two	zero_lt_two	0:Real
 real_negation_of_sum_is_sum_of_negations	neg_add	0:Real
 real_sum_of_two_equal_terms_is_twice	two_mul	0:Real
-transpose_of_identity_matrix_of_order_two	Matrix.transpose_one	1:Complex
+transpose_of_identity_matrix_of_order_two	Matrix.transpose_one	0:FinTwoIndex,1:Complex
 sinh_addition_formula	Real.sinh_add	-
 sinh_addition_formula	Real.sinh_sub	-
 real_log_of_product	Real.log_mul	-
@@ -192,7 +193,10 @@ negative_absolute_value_is_at_most_real_number	neg_abs_le	0:Real
 real_absolute_value_of_nonpositive	abs_of_nonpos	0:Real
 real_abs_triangle_inequality	abs_add_le	0:Real
 real_abs_of_product	abs_mul	0:Real
-finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex
+finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex,3:FinIndex
+finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex,3:BinaryWordIndex
+finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex,3:OtherIndex
+finite_sum_of_matrices_entrywise	Matrix.sum_apply	2:Complex,3:FiniteTypeParam
 mat_mult_distributes_over_sum_in_right_factor	Matrix.mul_add	3:Complex
 mat_mult_distributes_over_sum_in_left_factor	Matrix.add_mul	3:Complex
 zero_matrix_is_left_zero_of_mat_mult	Matrix.zero_mul	3:Complex
@@ -331,7 +335,7 @@ matrix_norm_submultiplicativity	Matrix.frobenius_norm_mul	3:Complex
 matrix_sum_with_itself_zero_implies_zero	two_nsmul_eq_zero	0:MatrixComplex
 exp_of_negative_i_two_pi_integer_is_one	Complex.exp_int_mul_two_pi_mul_I	-
 product_of_sums_of_two_squares_identity	sq_add_sq_mul_sq_add_sq	0:Real
-sum_over_binary_words_entrywise	Matrix.sum_apply	2:Complex
+sum_over_binary_words_entrywise	Matrix.sum_apply	2:Complex,3:BinaryWordIndex
 sum_over_binary_words_with_one_nonzero_term	Finset.sum_eq_single_of_mem	1:MatrixComplex
 V1_plus_half_invertible	Matrix.isUnit_exp	1:Complex
 V1_minus_half_invertible	Matrix.isUnit_exp	1:Complex

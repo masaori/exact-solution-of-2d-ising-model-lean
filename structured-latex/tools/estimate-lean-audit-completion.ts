@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Lean の点検の直しの件数の記録（docs/tasks/lean-audit-research-management-log.md）の表「件数」から、
- * 四つの観点（分離・繋がり・一般論・一対一）ごとの一日の減りと、いまの減りで件数が零になる日を出す。
+ * 五つの観点（分離・繋がり・一般論・一対一・迂回しない）ごとの一日の減りと、いまの減りで件数が零になる日を出す。
  * 加えて、記録の表「終わらせる日の宣言」の最新の宣言の日に零にするのに要る一日の減りと、いまの減りとの比を出す。
  *
  * 記録の表「終わる見込み」には、この出力をそのまま使う。見込みを回ごとに別の数え方で出すと、
@@ -17,7 +17,9 @@
  * - 観点の零になる日: 今回の記録の時刻に「残り ÷ 一日の減り」の日数を足した日（日本時間）。
  *   残りが零なら、今回まで零が続いている記録のうち最も古いものの日（零になった日。後の記録の日にすると、
  *   済んだ観点の日が記録のたびに遅れて見える）。一日の減りが零以下か測れないなら、日を出さない。
- * - 全体の零になる日: 四つの観点の零になる日のうち最も遅い日。ゴールラインは四つが全て零になることなので、
+ * - 数えていない観点: 件数の欄が「—」の記録では、その観点を数えていない。その記録の全体の日は、数えた観点だけで決める。
+ *   数え始めた記録は表「数え方の変更」に載せる（それより前の記録を基準にしないため）。
+ * - 全体の零になる日: 観点の零になる日のうち最も遅い日。ゴールラインは五つが全て零になることなので、
  *   最も遅い観点が全体を決める。一つでも日を出さない観点があれば、全体の日も出さない。
  * - 前回からの変化: 一つ前の記録で同じ計算をした全体の零になる日との差。
  * - 宣言した日: 表「終わらせる日の宣言」の行のうち、宣言した日時が今回の記録の時刻以前で最も新しいものの
@@ -35,10 +37,10 @@ import { structuredLatexDir } from "./content-modules.ts";
 
 const logPath = join(structuredLatexDir, "..", "docs", "tasks", "lean-audit-research-management-log.md");
 
-const ASPECTS = ["分離", "繋がり", "一般論", "一対一"] as const;
+const ASPECTS = ["分離", "繋がり", "一般論", "一対一", "迂回しない"] as const;
 type Aspect = (typeof ASPECTS)[number];
 
-type MeasurementRecord = { label: string; at: number; counts: Record<Aspect, number> };
+type MeasurementRecord = { label: string; at: number; counts: Record<Aspect, number | null> };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -72,14 +74,15 @@ function parseMinute(cell: string, what: string): number {
 function readRecords(): MeasurementRecord[] {
   const records: MeasurementRecord[] = [];
   for (const line of sectionRows("件数")) {
-    // 列は 日付・読解終点のコミット・分離・繋がり・一般論・一対一・和・差 の順。
-    const [dateCell, , separation, connection, generalTheory, oneToOne] = line.split("|").slice(1, -1);
+    // 列は 日付・読解終点のコミット・分離・繋がり・一般論・一対一・迂回しない・和・差 の順。
+    const [dateCell, , separation, connection, generalTheory, oneToOne, bypass] = line.split("|").slice(1, -1);
     if (
       dateCell === undefined ||
       separation === undefined ||
       connection === undefined ||
       generalTheory === undefined ||
-      oneToOne === undefined
+      oneToOne === undefined ||
+      bypass === undefined
     ) {
       throw new Error(`表「件数」の行の欄が足りない: ${line}`);
     }
@@ -100,6 +103,7 @@ function readRecords(): MeasurementRecord[] {
         繋がり: leadingInteger(connection),
         一般論: leadingInteger(generalTheory),
         一対一: leadingInteger(oneToOne),
+        迂回しない: bypass.trim() === "—" ? null : leadingInteger(bypass),
       },
     });
   }
@@ -147,7 +151,8 @@ type AspectEstimate = { remaining: number; perDay: number | null; completion: st
 type Estimate = {
   record: MeasurementRecord;
   base: MeasurementRecord;
-  aspects: Record<Aspect, AspectEstimate>;
+  /** 今回の記録で数えていない観点は null。 */
+  aspects: Record<Aspect, AspectEstimate | null>;
   completion: string | null;
   slowest: Aspect[];
 };
@@ -172,13 +177,19 @@ function estimateAt(records: MeasurementRecord[], index: number): Estimate | nul
   const b = baseIndex(records, index);
   if (b === null) return null;
   const before = records[b]!;
-  const aspects = {} as Record<Aspect, AspectEstimate>;
+  const aspects = {} as Record<Aspect, AspectEstimate | null>;
   for (const aspect of ASPECTS) {
     const remaining = now.counts[aspect];
+    if (remaining === null) {
+      aspects[aspect] = null;
+      continue;
+    }
     const changedAt = Math.max(-Infinity, ...scopeChanges.filter((c) => c.aspect === aspect && c.at <= now.at).map((c) => c.at));
     const base = before.at >= changedAt ? before : records.find((record) => record.at >= changedAt)!;
     const span = (now.at - base.at) / DAY_MS;
-    const perDay = span > 0 ? (base.counts[aspect] - remaining) / span : null;
+    const baseCount = base.counts[aspect];
+    if (baseCount === null) throw new Error(`観点「${aspect}」を数え始めた記録が表「数え方の変更」に無い: ${base.label}`);
+    const perDay = span > 0 ? (baseCount - remaining) / span : null;
     const completion =
       remaining === 0
         ? jstDate(records[firstZeroIndex(records, index, aspect)]!.at)
@@ -187,14 +198,15 @@ function estimateAt(records: MeasurementRecord[], index: number): Estimate | nul
           : null;
     aspects[aspect] = { remaining, perDay, completion };
   }
-  const completions = ASPECTS.map((aspect) => aspects[aspect].completion);
+  const counted = ASPECTS.flatMap((aspect) => (aspects[aspect] === null ? [] : [{ aspect, completion: aspects[aspect].completion }]));
+  const completions = counted.map(({ completion }) => completion);
   const completion = completions.includes(null)
     ? null
     : (completions as string[]).reduce((latest, date) => (date > latest ? date : latest));
   const slowest =
     completion === null
-      ? ASPECTS.filter((aspect) => aspects[aspect].completion === null)
-      : ASPECTS.filter((aspect) => aspects[aspect].completion === completion);
+      ? counted.filter((c) => c.completion === null).map((c) => c.aspect)
+      : counted.filter((c) => c.completion === completion).map((c) => c.aspect);
   return { record: now, base: before, aspects, completion, slowest };
 }
 
@@ -231,7 +243,7 @@ function notReaching(perDay: number | null): string {
 
 /** 全体の零になる日を出さないときの、決めている観点と理由。 */
 function notReachingOverall(estimate: Estimate): string {
-  return estimate.slowest.map((aspect) => `${aspect}が${notReaching(estimate.aspects[aspect].perDay)}`).join("・");
+  return estimate.slowest.map((aspect) => `${aspect}が${notReaching(estimate.aspects[aspect]!.perDay)}`).join("・");
 }
 
 const records = readRecords();
@@ -251,7 +263,9 @@ if (process.argv.includes("--table")) {
     if (current === null) continue;
     const today = jstDate(current.record.at);
     const cells = ASPECTS.map((aspect) => {
-      const { perDay, completion } = current.aspects[aspect];
+      const estimate = current.aspects[aspect];
+      if (estimate === null) return "—";
+      const { perDay, completion } = estimate;
       if (completion === null) return perDay === null ? "数え方を変えた最初の記録（一日の減りを測れない）" : `${notReaching(perDay)}（一日 ${formatPerDay(perDay)}）`;
       return `${formatDate(completion, today)}（一日 ${formatPerDay(perDay)}）`;
     });
@@ -276,7 +290,12 @@ if (process.argv.includes("--table")) {
     const goalName = target === undefined ? "宣言した日" : "目標";
     const targetDays = goal === undefined ? null : (Date.parse(`${goal}T24:00:00+09:00`) - current.record.at) / DAY_MS;
     for (const aspect of ASPECTS) {
-      const { remaining, perDay, completion } = current.aspects[aspect];
+      const estimate = current.aspects[aspect];
+      if (estimate === null) {
+        console.log(`${aspect}: 数えていない`);
+        continue;
+      }
+      const { remaining, perDay, completion } = estimate;
       const required =
         targetDays === null
           ? ""

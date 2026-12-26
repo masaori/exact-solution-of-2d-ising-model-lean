@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Lean の点検の四つの観点の件数を、四つの台帳の行から数え、件数の記録（docs/tasks/lean-audit-research-management-log.md）の表「件数」の
- * 日付と差の欄を除いた欄（読解終点のコミット・分離・繋がり・一般論・一対一・和）を出す。
+ * Lean の点検の五つの観点の件数を、五つの台帳の行から数え、件数の記録（docs/tasks/lean-audit-research-management-log.md）の表「件数」の
+ * 日付と差の欄を除いた欄（読解終点のコミット・分離・繋がり・一般論・一対一・迂回しない・和）を出す。
  *
- * 四つの検査（分離・繋がり・一般論・一対一）は、台帳が検査の結果と行ごとに一致しなければ落ちる。
+ * 五つの検査（分離・繋がり・一般論・一対一・迂回しない）は、台帳が検査の結果と行ごとに一致しなければ落ちる。
  * 台帳を変える変更は検査を通してから main へ入れるので、main の台帳の行は検査の件数と同じである。
  * これで数えれば、lake build を待たずに数えられる（ビルドは一回に約一時間の CPU を使う）。
  *
@@ -14,6 +14,7 @@
  * - 一対一: 具体版の無いブロック（NO_CONCRETE_DECLARATION）／欄 lean の無いブロック（台帳はこれを
  *   NO_CONCRETE_DECLARATION と区別しないので 0）／本文に無いラベル（UNKNOWN_LABEL_IN_DOCSTRING）／
  *   本文だけが引く組（CITED_ONLY_IN_TEXT）／具体版だけが使う組（USED_ONLY_IN_LEAN）。
+ * - 迂回しない: 台帳の行の数（主張のラベル・mathlib の補題・その補題を直接使う宣言・型の組）。
  *
  * 使い方（リポジトリ直下から）: node structured-latex/tools/count-lean-audit-ledgers.ts
  *   数えるのは作業ツリーの台帳である。main の件数を数えるときは、origin/main に合わせてから打つ。
@@ -64,9 +65,11 @@ const oneToOneParts = oneToOneKinds.map((kind) =>
 const unknownOneToOne = oneToOne.length - oneToOneParts.reduce((a, b) => a + b, 0);
 if (unknownOneToOne !== 0) throw new Error(`一対一の台帳に分類できない行が ${unknownOneToOne} 行ある`);
 
+const bypass = ledgerLines("mathlib-bypass-ledger.txt").length;
+
 const separationTotal = separation.length;
 const oneToOneTotal = oneToOne.length;
-const total = separationTotal + connection + generalTheory + oneToOneTotal;
+const total = separationTotal + connection + generalTheory + oneToOneTotal + bypass;
 const commit = execFileSync("git", ["rev-parse", "--short=9", "HEAD"], { cwd: projectDir, encoding: "utf8" }).trim();
 
 console.log(
@@ -76,6 +79,7 @@ console.log(
     fmt(connection),
     fmt(generalTheory),
     `${fmt(oneToOneTotal)}（${oneToOneParts.map(fmt).join("／")}）`,
+    fmt(bypass),
     fmt(total),
   ].join(" | "),
 );

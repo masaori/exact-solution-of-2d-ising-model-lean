@@ -137,6 +137,7 @@
 │   ├── README.md          # セットアップ・人手証明との対応規約
 │   ├── concrete-necsuf-separation-ledger.txt # 具体版と必要十分版の分離の既知の違反（新規は置かない＝違反零）
 │   ├── concrete-general-theory-ledger.txt # 具体版が mathlib の一般論を使う既知の箇所（新規は置かない）
+│   ├── mathlib-bypass-ledger.txt # 本文に証明がある主張を具体版が mathlib の同じ内容の補題で済ませている既知の箇所（新規は置かない）
 │   ├── declared-general-theory.txt # 本文が定義せずに用いると明示した一般論（任意）
 │   └── Ising2D/<章名>/    # 人手証明の章に対応（章名で対応させる）
 ├── scripts/               # Lean の分離・一般論の検査（上の「共通ツール」）
@@ -207,6 +208,10 @@ git submodule update --init structured-latex-system  # システム（初回の�
   Lean の検査を通ってしまう。**本文が一般論として定義せずに用いると明示したものだけは使ってよい**: 主張に「定義せずに用いる」と
   書いたブロックのラベルを `lean/declared-general-theory.txt` に「接頭辞<TAB>ラベル」で書く（検査がラベルと文言を確かめる）。
   既知の違反は `lean/concrete-general-theory-ledger.txt` に載せ、**行は減らすだけにする**。
+- `lean/` で `bash scripts/no-mathlib-bypass/check.sh`（一対一の検査 `scripts/text-and-concrete-one-to-one/check.sh` の最後でも打つ） —
+  **本文に証明がある主張を、具体版が mathlib の同じ内容の補題で済ませていないこと**を判定する。本文に証明付きの主張を足したら、
+  同じ内容の mathlib の補題（`proved-claim-mathlib-lemmas.tsv`）か、対応する補題が無いこと（`no-mathlib-equivalent.tsv`）を査定して載せる。
+  既知の箇所は `lean/mathlib-bypass-ledger.txt` に載せ、**行は減らすだけにする**。
 
 ## MEMORY.md の運用
 

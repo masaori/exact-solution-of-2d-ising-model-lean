@@ -24,6 +24,7 @@
   - **繋がり**: 具体版の宣言（`Ising2D/RoutesNotAdopted/` を除く）が全て、二つの最終定理（`Ising2D.onsager_exact_solution_end_to_end`・`Ising2D.transfer_matrix_full_spectrum_end_to_end`）のどちらかの依存に入っている。判定は `lean/` で `lake build` の後に `bash scripts/connection-to-final-theorem/check.sh` を通し、台帳 `lean/unconnected-concrete-declarations-ledger.txt` が空であることで行う。
   - **一般論**: リポジトリ直下から `bash scripts/lean-concrete-general-theory/check.sh lean` を通し、台帳 `lean/concrete-general-theory-ledger.txt` が空である。見る一般論は `scripts/lean-concrete-general-theory/general-theory-prefixes.txt` の接頭辞である。
   - **一対一**: 本文の定義・主張・定理の全てに、対応する具体版の宣言が機械で読める形で書かれ、本文の証明が根拠として引く主張と、具体版の証明が使う対応先が一致する。比べない主張・比べない引用は置かない（2026-12-05 に承認された演算律の章を比べない範囲は、2026-12-13 に外した。本文が演算律の主張を引く箇所では、具体版もその主張の具体版を使う）。判定は `lean/` で `lake build` の後に `bash scripts/text-and-concrete-one-to-one/check.sh` を通し、台帳 `lean/text-and-concrete-one-to-one-ledger.txt` が空であることで行う（対応の正本は本文のブロックの欄 `lean`（具体版の宣言の完全な名前の列。主の宣言を先頭に置く）である。欄の無いブロックは具体版の宣言を持たないとみなし、台帳の `NO_CONCRETE_DECLARATION` の行に出る。docstring の先頭の太字は対応を決めず、欄と食い違わないことだけを確かめる。読み方と突き合わせの規則は `lean/scripts/text-and-concrete-one-to-one/compare.ts`）。
+  - **迂回しない**（2026-12-13 に足した）: 本文に証明がある主張を、具体版が mathlib の同じ内容の補題で済ませていない。判定は `lean/` で `lake build` の後に `bash scripts/no-mathlib-bypass/check.sh` を通し、台帳 `lean/mathlib-bypass-ledger.txt` が空であることで行う。
 
 ## 作業の順序
 

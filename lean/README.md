@@ -77,6 +77,7 @@ bash ../scripts/lean-concrete-necsuf-separation/check.sh .   # 具体版と必�
 bash ../scripts/lean-concrete-general-theory/check.sh .   # 具体版が mathlib の線型代数の一般論（線型写像・多重線型写像・代数の準同型と部分代数・抽象テンソル積を含む）を使っていないこと（本文が「定義せずに用いる」と明示したものは declared-general-theory.txt で許す。既知の違反は concrete-general-theory-ledger.txt。行は減らすだけ）
 bash scripts/connection-to-final-theorem/check.sh   # 具体版の宣言（必要十分版・導出・RoutesNotAdopted を除く）が最終定理 onsager_exact_solution_end_to_end の依存に入っていること（既知の例外は unconnected-concrete-declarations-ledger.txt。行は減らすだけ）
 bash scripts/text-and-concrete-one-to-one/check.sh   # 本文の定義・主張・定理に対応する具体版の宣言（本文のブロックの欄 lean だけで決める。docstring の先頭の太字は欄と食い違わないことだけを確かめる）があり、本文の証明が引く主張と具体版の証明が使う主張が一致すること（演算律の章（計算公式・線型空間の一般論）の主張も比べる。主張・定理の欄には定理だけを置く）（既知の食い違いは text-and-concrete-one-to-one-ledger.txt。行は減らすだけ）
+bash scripts/no-mathlib-bypass/check.sh   # 本文の証明付き主張を全て査定し、具体版が補助宣言を介しても同じ内容の mathlib 補題を使わないこと（既知の箇所は mathlib-bypass-ledger.txt。行は減らすだけ）
 ```
 
 ソース中の `sorry` / `admit` の有無と、主要定理の `#print axioms` に `sorryAx` が

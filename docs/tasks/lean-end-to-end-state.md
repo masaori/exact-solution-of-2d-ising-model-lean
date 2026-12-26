@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-26: 本文に証明がある主張を具体版が mathlib の同じ内容の補題で済ませていないことの検査 `lean/scripts/no-mathlib-bypass/check.sh` を main に入れた。本文の証明付き 648 主張を全て査定してある（未査定と型未判定は 0）。既知の 1,307 か所は台帳 `lean/mathlib-bypass-ledger.txt` に載せ、行は減らすだけにする。「次の一歩」の表の行を章ごとに分けた。残りは、台帳を空にすることである。
+
 2026-12-26: 一対一の台帳の残り3行を消し、四つの台帳は全て0行になった。等方ガンマの κ 表示では、証明の記号の帰属にあった正弦の持ち込みの引用を主張の記号の説明へ移した。θ̃ の γ₁>1 では、性質を使わずに余弦の名前を出すだけだった引用を除いた。有限の格子の分配関数の4項の式では、実数へ戻す段を本文が引く `inclusion_rr_to_cc_is_injective` の具体版で示した。主張の型は不変。論文と Lean 全体・八つの検査、独立レビューを通過した。一対一の行は表から消し、残る行は「迂回しない」だけである。
 
 2026-12-22: 正セクターの共役添字で係数の絶対値が等しい証明について、本文の十三段と利用側の等号を厳密値で検算した。検算の対応は673件で、証明のある本文の未検算は0件になった。正セクターの一対一の行は残る食い違いがないため、次の一歩から除いた。
@@ -1594,7 +1596,11 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
-| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 進行中（本文の証明付き647主張を、同内容の候補357組がある279主張と対応なしの368主張として査定した。負セクターの交換関係で交換子の加法性を有限和へ帰納した証明・スカラー倍の結合律・V̂′ の左右の固有値計算・一般角のガンマ係数の正値性に使う実数の零倍と二次元転送行列の平方根計算、熱力学極限のエルミート性で随伴の積と差、臨界点のガンマ係数の微分評価で絶対値の二乗と熱力学極限の作用素ノルム評価と臨界条件の証明で積の二乗を本文の具体補題へ接続した。2026-12-26 の main に検査の候補（ブランチ `wip/bypass-check-rebased-20261226`）を載せて測ると、迂回は 1,310 組、直接の使用は 1,130 件で、613 の宣言にある。未査定と型未判定は 0。一覧は `~/.local/state/exact-solution-of-2d-ising-model-lean/bypass-1310-20261226.log`（検査の出力そのまま）。具体版を直して 0 にし、検査を main に入れるまで未完） | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
+| 迂回しない | 固有値問題の章の (+) セクターと最大固有値の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 505。`ReductionToATheta` 238、`DiagonalizationAndExponentialForm` 98、`EigenvectorOfMaxEigenvalue` 87、`EigenvaluesOfVPlus` 82。多いファイルは `ClaimCommutatorHCheckZY` 69、`ClaimIHPauliForm` 38、`ClaimAntiperiodicExpSum` 38、`ClaimFactorizationATheta` 27。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
+| 迂回しない | 分配関数の章の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 170。`ProjectionAndJordanWigner` 119、`TransferMatrixRepresentation` 51。多いファイルは `DefinitionTransferMatrixSymbols` 75、`ClaimTwoByTwoTransferIdentity` 29。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
+| 迂回しない | 固有値問題の章の (−) セクターと全固有値の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 176。`MinusSectorDiagonalization` 103、`FullSpectrumOfTransferMatrix` 46、`MinusSectorSelectionRule` 27。多いファイルは `ClaimCommutatorOfHMinusAndHatZY` 42、`TraceFormula` 25。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
+| 迂回しない | 熱力学極限と臨界点の章の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 76。`CriticalPoint` 46、`ThermodynamicLimit` 30。多いファイルは `TheoremSecondDerivativeLogDivergence` 23。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
+| 迂回しない | 数学的道具立ての章と `Ising2D/Representation.lean` の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 380（うち `Representation.lean` 10）。`MatrixExponentialAndCommutators` 97、`FiniteMatricesPauliMatricesAndCommutators` 66、`TrigonometricEstimatesFiniteSumsAndIntegrals` 47、`VectorAndMatrixNormsAndConvergence` 45、`InvertibleMatricesLinearMapCorrespondenceAndConjugation` 37。多くのファイルが読み込む上流なので、一つの組にまとめて直す。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
 
 
 2026-12-20: 実数の包含の有限積の存在主張と、既に与えた実数列の有限積を包含へ移す等式は異なる。後者の mathlib の補題を前者と同内容の候補から外し、査定理由を記録した。具体版の迂回検査は引き続き未完である。
