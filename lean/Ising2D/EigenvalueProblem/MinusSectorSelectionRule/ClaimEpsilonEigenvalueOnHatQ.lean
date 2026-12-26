@@ -25,6 +25,8 @@
 | (3) `k := M_col − |ε|` の帰納法 | `eta_eq_neg_eta_insert`・`eta_eq_eta_univ_mul_of_sub_card`・`eta_eq_eta_univ_mul` |
 | 主張の全部 | `Ising2D.HatFermiSetup.epsilon_eigenvalue_on_hat_Q`（主の宣言） |
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimIndexSkippingMapProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEpsilonAnticommutesWithHatZY
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonSquareAndEigenvaluesKroneckerForm
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimHatQHasNonzeroFixedColumn
@@ -599,8 +601,8 @@ theorem cre_mul_omittingCoefFactor {r : ℕ} (F : HatFermiSetup (r + 2)) (T : Fi
     F.cre (hatIdxOfFin j) * finiteMatrixProductOmitting_tensorPow r j (fun k => F.coefFactor T (hatIdxOfFin k))
       = finiteMatrixProductOmitting_tensorPow r j (fun k => F.coefFactor T (hatIdxOfFin k)) * F.cre (hatIdxOfFin j) :=
   matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r (F.cre (hatIdxOfFin j))
-    (fun k => F.coefFactor T (hatIdxOfFin (j.succAbove k)))
-    (fun k => F.cre_mul_coefFactor_of_ne T (fun h => Fin.succAbove_ne j k (hatIdxOfFin_injective h)))
+    (fun k => F.coefFactor T (hatIdxOfFin (skipIndex j k)))
+    (fun k => F.cre_mul_coefFactor_of_ne T (fun h => skipIndex_ne j k (hatIdxOfFin_injective h)))
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (2) Step 2** の `A_μ^{ε}q = q` の 5 行の鎖（`ε_μ = 0`、すなわち `μ ∉ T`）。 -/
 theorem coefFactor_mulVec_generator_of_notMem {T : Finset (HatIdx M)} {μ : HatIdx M} (hμ : μ ∉ T)
@@ -640,7 +642,7 @@ theorem omittingCoefFactor_insert {r : ℕ} (F : HatFermiSetup (r + 2)) (T : Fin
       = finiteMatrixProductOmitting_tensorPow r j (fun k => F.coefFactor T (hatIdxOfFin k)) := by
   rw [finiteMatrixProductOmitting_def_tensorPow, finiteMatrixProductOmitting_def_tensorPow]
   exact congrArg (finiteMatrixProduct r) (funext fun k =>
-    F.coefFactor_insert_of_ne T (fun h => Fin.succAbove_ne j k (hatIdxOfFin_injective h)))
+    F.coefFactor_insert_of_ne T (fun h => skipIndex_ne j k (hatIdxOfFin_injective h)))
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (2) Step 2** の `Q̂_{ε'}(ψ̂_μ^† q) = ψ̂_μ^† q` の 10 行の鎖（`ε' := ε[μ→1]` は `insert μ T`、
 人手の `μ` が `hatIdxOfFin j`）。 -/
@@ -736,7 +738,7 @@ theorem eta_insert {T : Finset (HatIdx M)} {μ : HatIdx M} (hμ : μ ∉ T) :
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (3)** の帰納法の段の 1 行目の根拠: (2) の両辺に `−1` を掛けた `η̂_ε = −η̂_{ε'}`。 -/
 theorem eta_eq_neg_eta_insert {T : Finset (HatIdx M)} {μ : HatIdx M} (hμ : μ ∉ T) :
     F.eta T = -F.eta (insert μ T) :=
-  calc F.eta T = -(-F.eta T) := (neg_neg _).symm        -- 符号反転を二回すると元に戻る
+  calc F.eta T = -(-F.eta T) := (complex_double_negation _).symm -- 符号反転を二回すると元に戻る
     _ = -F.eta (insert μ T) := by rw [F.eta_insert hμ]  -- (2)
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (3) の `k := M_col − |ε|` についての帰納法**。`|ε| ≤ M_col` なので、

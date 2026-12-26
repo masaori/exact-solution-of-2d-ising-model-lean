@@ -22,6 +22,7 @@
 | (2) の 5 本の鎖 | `HatFermiSetup.gammaFn_thetaInteger_half_pos`・`sinh_gammaFn_thetaInteger_half_pos`・`two_sinh_gammaFn_thetaInteger_half_pos`・`prod_two_sinh_gammaFn_thetaInteger_half_pos`・`hatTraceFactorNonzero_pos_step2` |
 | 主張の全部（`M_col` を一般に取る形） | `HatFermiSetup.hat_varkappa_factorizes_through_zero_mode`（主の宣言） |
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimTraceOfEpsilonVMinusViaHatEigenvalues
 
 namespace Ising2D
@@ -114,7 +115,7 @@ theorem gammaFn_thetaInteger_half_pos {r : ℕ} (F : HatFermiSetup (r + 2)) (j :
   calc gammaFn F.P (thetaInteger (r + 2) (finIndexToZZ (r + 1) j)) / 2
       = gammaFn F.P (thetaInteger (r + 2) (finIndexToZZ (r + 1) j)) * 2⁻¹ := real_div_eq_mul_inv _ _ h2
                                                         -- `def_real_quotient`（`y → γ(θ_μ)`、`z → 2`）
-    _ > 0 := mul_pos hγ h2inv
+    _ > 0 := real_product_of_positives_is_positive _ _ hγ h2inv
                                                         -- ℝ で正の数どうしの積は正（`set_and_algebra_notation`）に、
                                                         -- `γ(θ_μ) > 0` と `0 < 2^{−1}` を当てる
 
@@ -127,7 +128,7 @@ theorem sinh_gammaFn_thetaInteger_half_pos {r : ℕ} (F : HatFermiSetup (r + 2))
 /-- 原文 (2) の 3 本目の鎖: `2 sinh(γ(θ_μ)/2) > 0`。 -/
 theorem two_sinh_gammaFn_thetaInteger_half_pos {r : ℕ} (F : HatFermiSetup (r + 2)) (j : Fin (r + 1)) :
     2 * Real.sinh (gammaFn F.P (thetaInteger (r + 2) (finIndexToZZ (r + 1) j)) / 2) > 0 :=
-  mul_pos real_zero_less_than_two (F.sinh_gammaFn_thetaInteger_half_pos j)
+  real_product_of_positives_is_positive _ _ real_zero_less_than_two (F.sinh_gammaFn_thetaInteger_half_pos j)
                                                         -- ℝ で正の数どうしの積は正（`set_and_algebra_notation`）に、
                                                         -- `real_zero_less_than_two` の `0 < 2` と直前の鎖を当てる
 
@@ -150,7 +151,7 @@ theorem hatTraceFactorNonzero_pos_step2 {r : ℕ} (F : HatFermiSetup (r + 2)) :
       = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
           * ∏ j : Fin (r + 1), 2 * Real.sinh (gammaFn F.P (thetaInteger (r + 2) (finIndexToZZ (r + 1) j)) / 2) := rfl
                                                         -- `ϰ̂°` の置き方
-    _ > 0 := mul_pos hP F.prod_two_sinh_gammaFn_thetaInteger_half_pos
+    _ > 0 := real_product_of_positives_is_positive _ _ hP F.prod_two_sinh_gammaFn_thetaInteger_half_pos
                                                         -- ℝ で正の数どうしの積は正（`set_and_algebra_notation`）に、
                                                         -- `(2 sinh 2K_2)^{M_col/2} > 0` と直前の鎖を当てる
 

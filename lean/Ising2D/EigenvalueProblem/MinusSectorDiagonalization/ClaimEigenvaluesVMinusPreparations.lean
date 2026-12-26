@@ -1,4 +1,5 @@
 /- 本文 `eigenvalues_of_V_minus` の、定数を決めた後の左右の固有値の鎖。 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEigenvaluesHatVprime
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -20,8 +21,9 @@ private theorem minusLambda_eq_gval_for_prefactor (K2 : ℝ) (T : Finset (HatIdx
     F.minusLambda K2 T = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) * Real.exp (F.gval T) := by
   rw [minusLambda, gval]
   congr 2
-  exact (Fintype.sum_bijective hatIdxOfFin
-    ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _ _ (fun _ => rfl))
+  exact (finset_sum_real_eq_finite_sum_over_numbering hatIdxOfFin
+    ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩
+    (fun i => hatEpsilon F.P M i.1 * ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2))).symm
 
 /-- **人手定義 `def_hat_Lambda_epsilon`** を `μ=1,…,M_col` の添字で書いた等式。 -/
 theorem minusLambda_eq_explicit_sum (K2 : ℝ) (T : Finset (HatIdx M)) :

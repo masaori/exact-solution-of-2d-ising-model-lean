@@ -33,6 +33,7 @@
 
 必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.DefinitionOddSectorEigenvaluesOfVMinus
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEachHatLambdaIsEigenvalueOfVMinus
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.TheoremSelectionRuleOfVMinusOffCriticalPoint
@@ -58,14 +59,14 @@ theorem complex_eq_of_smul_vec_eq_of_ne_zero {M : ℕ} {y : Conf M → ℂ} (hy 
     simpa only [Pi.smul_apply, smul_eq_mul] using this  -- `def_matrix_scalar_multiple` の第 `i` 成分
   calc a = a * 1 := (complex_numbers_form_a_field_mul_one a).symm
                                                         -- `1_ℂ` は乗法の単位元（`complex_numbers_form_a_field`）を右辺から左辺へ
-    _ = a * (y i * (y i)⁻¹) := by rw [mul_inv_cancel₀ hi]
+    _ = a * (y i * (y i)⁻¹) := by rw [complex_mul_inv_cancel _ hi]
                                                         -- `y_i` の乗法の逆元 `y_iy_i^{-1} = 1_ℂ` を右辺から左辺へ
     _ = (a * y i) * (y i)⁻¹ := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                                                         -- `ℂ` の乗法の結合律（`complex_numbers_form_a_field`）
     _ = (b * y i) * (y i)⁻¹ := by rw [hab]               -- `ay_i = by_i`
     _ = b * (y i * (y i)⁻¹) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                         -- `ℂ` の乗法の結合律（`complex_numbers_form_a_field`）
-    _ = b * 1 := by rw [mul_inv_cancel₀ hi]             -- `y_i` の乗法の逆元 `y_iy_i^{-1} = 1_ℂ`
+    _ = b * 1 := by rw [complex_mul_inv_cancel _ hi]             -- `y_i` の乗法の逆元 `y_iy_i^{-1} = 1_ℂ`
     _ = b := complex_numbers_form_a_field_mul_one b     -- `1_ℂ` は乗法の単位元（`complex_numbers_form_a_field`）
 
 namespace HatFermiSetup

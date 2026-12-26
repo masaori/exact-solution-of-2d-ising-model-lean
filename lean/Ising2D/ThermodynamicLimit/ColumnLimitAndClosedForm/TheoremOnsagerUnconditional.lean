@@ -41,6 +41,8 @@ Step 1 で `log c(M)` を定めるための `c(M) > 0` は、人手 `limit_of_lo
 `c_+(M)` を経る挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` が引く `c_+(M) = Λ^{(1/2)}_M`（`c_plus_eq_LambdaM_half_physical`）も、
 同じ具体的な `W` について述べる。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimPhysicalWHasPositiveEntries
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonCommutesWithW
@@ -345,6 +347,15 @@ private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
     _ = (∑ ε, A *ᵥ v ε) i :=
       (sum_binaryWords_vector_apply (fun ε => A *ᵥ v ε) i).symm
 
+/-- 本文にブロックの無い補助（二進語と `Finset (Fin (r + 1))` の添字の付け替え）: 二つの添字の集合の元に同じ番号を付け、
+実数の和をどちらも番号の上の和として読む（`finset_sum_real_eq_finite_sum_over_numbering`）。 -/
+private theorem finset_sum_real_over_words_eq_sum_over_finsets (r : ℕ) (f : Finset (Fin (r + 1)) → ℝ) :
+    ∑ ε : Fin (r + 1) → Fin 2, f (CheckFermi.wordFinset ε) = ∑ T, f T := by
+  have e := (Fintype.equivFin (Fin (r + 1) → Fin 2)).symm
+  exact (finset_sum_real_eq_finite_sum_over_numbering e e.bijective (fun ε => f (CheckFermi.wordFinset ε))).trans
+    (finset_sum_real_eq_finite_sum_over_numbering (fun k => CheckFermi.wordFinset (e k))
+      (CheckFermi.wordFinset_bijective.comp e.bijective) f).symm
+
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 1**: `x ∈ ℝ^{2^{M_col}}`, `ε_ℝx = x`, `‖x‖ = 1` なら
 `x^⊤W_ℝx ≤ Λ̌_max`（`x^⊤W_ℝx` は `def_real_bilinear_value` の具体版 `realBilinearValue`。前提は人手の準備 1 の `card_conf_is_at_least_one`）。 -/
 theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 ≤ r + 1)
@@ -449,7 +460,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
                 rw [binaryWordRealSum_eq_sum_univ]
           _ = ((∑ T, f T : ℝ) : ℂ) := by
                 congr 1
-                exact Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
+                exact finset_sum_real_over_words_eq_sum_over_finsets r f
       rw [← hsumcast]
       calc ∑ T : Finset (Fin (r + 1)), ((∑ k, ‖((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k‖ ^ 2 : ℝ) : ℂ)
           = ∑ T : Finset (Fin (r + 1)), star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) :=
@@ -535,7 +546,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
                       rw [binaryWordRealSum_eq_sum_univ]
                 _ = ((∑ T, f T : ℝ) : ℂ) := by
                       congr 1
-                      exact Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
+                      exact finset_sum_real_over_words_eq_sum_over_finsets r f
                                       -- `real_inclusion_preserves_sum_over_binary_words`
     exact inclusion_rr_to_cc_is_injective hC
   rw [hquad]
@@ -557,7 +568,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
             exact hb
           exact mul_le_mul_of_nonneg_right hb'
             (Finset.sum_nonneg fun k _ => sq_nonneg _)
-    _ = Lmax := by rw [← Finset.mul_sum, hsum, hn, mul_one]
+    _ = Lmax := by rw [finite_sum_of_real_scalar_multiples_fintype, hsum, hn, mul_one]
 
 private theorem scalar_multiple_stays_in_matrix_image {M : ℕ} (A : TensorPow M)
     (c : ℂ) {w : Conf M → ℂ} (hw : ∃ z, w = A *ᵥ z) :
@@ -645,7 +656,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     have hconjI : star Complex.I = -Complex.I := by
       calc star Complex.I = star (⟨0, 1⟩ : ℂ) := rfl
         _ = (⟨0, -1⟩ : ℂ) := complex_star_mk _ _
-        _ = -Complex.I := Complex.ext (by norm_num) (by norm_num)
+        _ = -Complex.I := Complex.ext real_negation_of_zero_is_zero.symm rfl
     funext k
     show star (Complex.I * (q k - star (q k))) = Complex.I * (q k - star (q k))
     rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, star_star, hconjI]

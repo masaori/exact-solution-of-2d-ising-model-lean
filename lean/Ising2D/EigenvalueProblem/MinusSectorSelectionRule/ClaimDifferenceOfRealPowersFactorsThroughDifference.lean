@@ -20,12 +20,13 @@
   `0 : Fin 1`・`Fin.last` であることは `finIndexToZZ_one_zero_of_real_powers`・`finIndexToZZ_last_of_real_powers`
   （`finite_product_of_positive_reals_is_positive` の同名の補題と同じ）。
 - 人手が引く `finite_product_of_positive_reals_is_positive`（`r_j → b`）は同じ名前の具体版で引く。
-- 「正の数どうしの積は正」「正の数どうしの和は正」（順序体 `ℝ` の性質、`set_and_algebra_notation`）は `mul_pos`・`add_pos` で引く。
+- 「正の数どうしの積は正」「正の数どうしの和は正」（順序体 `ℝ` の性質、`set_and_algebra_notation`）は `real_product_of_positives_is_positive`・`add_pos` で引く。
 - 分配律・交換律の行（`set_and_algebra_notation`）は、一行ずつ `ring` で閉じる。
 
 必要十分版は置かない。帰納の段は具体的な実数の積と差の計算で、使う性質は順序体 `ℝ` の演算律と正の数の積・和の正値性だけであり、
 ほどく構造が無い。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 
 namespace Ising2D
@@ -72,7 +73,7 @@ theorem difference_of_real_powers_factors_through_difference (a b : ℝ) (ha : 0
     obtain ⟨B, hB⟩ : ∃ B : ℝ, B = ∏ _j : Fin (m + 1), b := ⟨_, rfl⟩
     have hAB : A - B = (a - b) * Sm := by rw [hA, hB]; exact hS
     -- `S_{m+1} := aS_m + B > 0`
-    have haS : 0 < a * Sm := mul_pos ha hSm             -- ℝ で正の数どうしの積は正
+    have haS : 0 < a * Sm := real_product_of_positives_is_positive _ _ ha hSm             -- ℝ で正の数どうしの積は正
     have hBpos : 0 < B := by
       rw [hB]
       exact finite_product_of_positive_reals_is_positive m (fun _ => b) (fun _ => hb)

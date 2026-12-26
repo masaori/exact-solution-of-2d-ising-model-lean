@@ -2,6 +2,7 @@
 本文 `V1_restriction_to_odd_eigenspace` の具体版。
 境界項の固有値による置換、生成子の一致、冪、指数級数の部分和と極限を順に示す。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionOddEigenvectors
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1Minus
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEpsilonCommutesWithH1Minus
@@ -71,7 +72,7 @@ theorem H1JordanWigner_eq_sub (r : ℕ) :
     H1JordanWigner (r + 2) =
       (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) -
         epsilon (r + 2) * (Y (Fin.last (r + 1)) * Z 0) := by
-  rw [H1JordanWigner, Fin.sum_univ_castSucc, sub_eq_add_neg]
+  rw [H1JordanWigner, finset_sum_fin_matrix_succ r, sub_eq_add_neg_tensorPow]
   congr 1
   · refine Finset.sum_congr rfl fun m _ => ?_
     have hlt : ((Fin.castSucc m : Fin (r + 2)) : ℕ) + 1 < r + 2 := by

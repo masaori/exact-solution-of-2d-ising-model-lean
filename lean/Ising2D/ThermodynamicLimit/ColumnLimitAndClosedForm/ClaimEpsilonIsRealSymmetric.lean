@@ -41,6 +41,11 @@
 にあり、`epsilonR_isSymm`・`epsilonR_mul_self`・`epsilonR_mulVec_apply`・`epsilonR_mulVec_single` がその特殊化として
 得られることは導出 `ClaimEpsilonIsRealSymmetricFromNecSuf.lean` に書く。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormVectorBound
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
@@ -145,12 +150,10 @@ theorem epsilonR_apply (l k : Conf M) :
 /-- **人手証明 (3) `(εx)_k = x_{π(k)}`**（和のうち `l = π(k)` の項だけが残る）。 -/
 theorem epsilonR_mulVec_apply (x : Conf M → ℝ) (k : Conf M) :
     (epsilonR M *ᵥ x) k = x (flipConf k) := by
-  rw [Matrix.mulVec, dotProduct, Finset.sum_eq_single (flipConf k)]
+  rw [Matrix.mulVec, dotProduct, sum_over_index_with_single_nonzero_term _ (flipConf k)]
   · rw [epsilonR_apply, if_pos rfl, one_mul]
-  · intro l _ hl
-    rw [epsilonR_apply, if_neg hl, zero_mul]
-  · intro h
-    exact absurd (Finset.mem_univ _) h
+  · intro l hl
+    rw [epsilonR_apply, if_neg hl, real_zero_times_is_zero]
 
 /-- `σ_m^x f_I = f_{I'}`（`I'` は `I` の第 `m` 成分だけを入れ替えた多重添字）。人手 `trace_of_epsilon_V_plus` の
 Step 3 (b) の理由「`kronecker_product_rule` より `σ_m^x` は第 `m` 因子にだけ `σ^x` を作用させ、`σ^xe_1 = e_2`、
@@ -159,8 +162,8 @@ Step 3 (b) の理由「`kronecker_product_rule` より `σ_m^x` は第 `m` 因�
 theorem sigmaX_mulVec_basisVec (m : Fin M) (I : Conf M) :
     sigmaX m *ᵥ basisVec I = basisVec (Function.update I m (flipIdx (I m))) := by
   funext l
-  rw [Matrix.mulVec, dotProduct, basisVec, Finset.sum_eq_single I]
-  · rw [Pi.single_eq_same, mul_one, sigmaX, siteOp_apply, siteProd_apply, basisVec, Pi.single_apply]
+  rw [Matrix.mulVec, dotProduct, basisVec, finite_sum_with_single_nonzero_term_fintype _ I]
+  · rw [Pi.single_eq_same, complex_numbers_form_a_field_mul_one, sigmaX, siteOp_apply, siteProd_apply, basisVec, Pi.single_apply]
     -- 因子ごとに: 第 `m` 因子は `σ^x`（`e_1 ↦ e_2`、`e_2 ↦ e_1`）、ほかの因子は `I`
     have hf : ∀ i : Fin M, Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) m pauliX i (l i) (I i)
         = if l i = Function.update I m (flipIdx (I m)) i then 1 else 0 := by
@@ -174,10 +177,8 @@ theorem sigmaX_mulVec_basisVec (m : Fin M) (I : Conf M) :
       · rw [Function.update_of_ne him, Function.update_of_ne him, Pi.one_apply, Matrix.one_apply]
     rw [Finset.prod_congr rfl fun i _ => hf i, Finset.prod_boole]
     simp only [Finset.mem_univ, true_implies, funext_iff]
-  · intro j _ hj
-    rw [Pi.single_eq_of_ne hj, mul_zero]
-  · intro h
-    exact absurd (Finset.mem_univ _) h
+  · intro j hj
+    rw [Pi.single_eq_of_ne hj, complex_times_zero_is_zero]
 
 /-- 多重添字 `I` の第 `1, …, k` 成分（Lean の添字 `0, …, k − 1`）だけを入れ替えたもの。 -/
 def flipBelow (k : ℕ) (I : Conf M) : Conf M := fun m => if (m : ℕ) < k then flipIdx (I m) else I m

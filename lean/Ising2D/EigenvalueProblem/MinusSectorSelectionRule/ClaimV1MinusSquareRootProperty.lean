@@ -19,7 +19,7 @@
   `V1minusHalf_coeff_eq` を通す（`i/2 = i·2_ℂ^{-1}` は `def_complex_quotient`（`z→i, w→2_ℂ`）の具体版 `complex_div_eq_mul_inv`、
   `2_ℂ := (2_ℝ)_ℂ` は `def_V1_plus_square_root` の定めで Lean の `complex_two_eq_ofReal_two`、`2_ℂ ∈ ℂ^×` は `real_inclusion_two_ne_zero`）。
 - `theorem_exp_product` はその具体版 `matrix_exp_product` を引く。
-- `def_finite_sum_of_matrices` の `r = 1` と `r + 1 = 2` の段は `Fin.sum_univ_castSucc`・`Fin.sum_univ_one` で、
+- `def_finite_sum_of_matrices` の `r = 1` と `r + 1 = 2` の段は `finset_sum_fin_matrix_succ`・`Fin.sum_univ_one` で、
   `finite_sum_of_scalar_multiples_of_one_matrix`（`r → 2`）は `Mat(2^M, ℂ)` の場合の具体版 `finite_sum_smul_one_tensorPow`（人手の `r` は Lean の `r + 1`）で、
   `def_finite_sum_of_complex_numbers` の `m = 1` と `m + 1 = 2` の段は `finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` で出す
   （人手の添字 `1, 2` は Lean の `0, 1`）。いずれも (+) の側の `V1_plus_square_root_property` と同じ段の書き方である。
@@ -29,6 +29,7 @@
 必要十分版は置かない（(+) の側の `V1_plus_square_root_property` と同じ判断。核の「可換な `X, X` について `exp X exp X = exp(X+X)`」は
 `theorem_exp_product` の具体版 `matrix_exp_product` そのものであり、残りは具体的な二つの数 `c + c` の計算と二項の有限和の展開で、ほどく構造が無い）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionV1PlusSquareRoot
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1Minus
@@ -107,7 +108,7 @@ theorem V1_minus_square_root_property (K1 : ℝ) :
     _ = matExp (c • H1minus M + c • H1minus M) := by
         rw [hX]                                         -- `X` の定義を 2 箇所へ
     _ = matExp (∑ j : Fin 2, (![c, c] j) • H1minus M) := by
-        rw [Fin.sum_univ_castSucc, Fin.sum_univ_one]; rfl
+        rw [finset_sum_fin_matrix_succ 0, Fin.sum_univ_one]; rfl
                                                         -- `c_1 = c_2 = c` と `def_finite_sum_of_matrices`（`r → 1`、`X_j → c_jH_1^{(-)}`）の `r = 1` と `r + 1 = 2` の段
     _ = matExp ((∑ j : Fin 2, ![c, c] j) • H1minus M) := by
         rw [finite_sum_smul_one_tensorPow 1]            -- `finite_sum_of_scalar_multiples_of_one_matrix`（`m, n → 2^{M_col}`、`r → 2`、`A → H_1^{(-)}`）

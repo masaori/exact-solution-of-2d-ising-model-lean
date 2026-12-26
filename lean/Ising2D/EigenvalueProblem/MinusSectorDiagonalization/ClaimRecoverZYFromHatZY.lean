@@ -35,6 +35,7 @@
   `finite_sum_smul_tensorPow`・`finite_sum_smul_one_tensorPow` を使う。添字 `Fin M` は `M ≠ 0` から
   `M = r + 1` と読んで、本文の有限和の形へ合わせる。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumFourier
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
@@ -255,7 +256,7 @@ theorem Z_eq_inverse_dft_integer (hM : 2 ≤ M) (m : Fin M) :
         integerHatZ M (finIndexToZZ M μ)
       = Z m := by
   rw [recover_integerHatZ hM, scalar_multiple_is_associative_tensorPow,
-    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
+    complex_inv_mul_cancel _ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-- **`recover_Z_Y_from_hat_Z_Y` の第 2 式**:
@@ -266,7 +267,7 @@ theorem Y_eq_inverse_dft_integer (hM : 2 ≤ M) (m : Fin M) :
         integerHatY M (finIndexToZZ M μ)
       = Y m := by
   rw [recover_integerHatY hM, scalar_multiple_is_associative_tensorPow,
-    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
+    complex_inv_mul_cancel _ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 end Ising2D

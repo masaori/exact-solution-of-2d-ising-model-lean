@@ -37,11 +37,7 @@ theorem two_ne_zero_complex_of_real : (2 : ℂ) ≠ 0 := by
   intro h
   apply real_two_is_nonzero
   apply inclusion_rr_to_cc_is_injective
-  have htwo : (2 : ℂ) = ((2 : ℝ) : ℂ) := calc
-    (2 : ℂ) = (1 : ℂ) + 1 := by norm_num
-    _ = (((1 : ℝ) + 1 : ℝ) : ℂ) := real_inclusion_add 1 1
-    _ = ((2 : ℝ) : ℂ) := by norm_num
-  simpa only [Complex.ofReal_zero] using htwo.symm.trans h
+  simpa only [Complex.ofReal_zero] using complex_two_eq_ofReal_two.symm.trans h
 
 /-- **本文 `hat_Q_image_sector_by_eta`** の「`𝓕^{(+)} ∩ 𝓕^{(−)}` の元 `y` は零ベクトル」。各成分で `y_i = −y_i`
 （`def_matrix_negation`）、`2_ℂ y_i = y_i + y_i = (−y_i) + y_i = 0_ℂ`、`2_ℂ ≠ 0_ℂ` と体 `ℂ` で `y_i = 0_ℂ`。 -/
@@ -53,7 +49,7 @@ theorem eq_zero_of_mem_even_of_mem_odd {M : ℕ} (hM : 1 ≤ M) {y : Conf M → 
   have hi : y i = -y i := congrFun hy i                 -- `def_matrix_negation` の第 `i` 成分
   have h2 : (2 : ℂ) * y i = 0 :=
     calc (2 : ℂ) * y i
-        = (1 + 1) * y i := by rw [one_add_one_eq_two]   -- `2_ℂ := 1_ℂ + 1_ℂ`
+        = (1 + 1) * y i := by rw [complex_one_add_one]  -- `one_plus_one_is_two_in_cc` を右辺から左辺へ
       _ = 1 * y i + 1 * y i := complex_numbers_form_a_field_add_mul _ _ _
                                                         -- `complex_numbers_form_a_field` の分配律
       _ = y i + y i := by rw [complex_numbers_form_a_field_one_mul]

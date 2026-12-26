@@ -31,6 +31,7 @@
 必要十分版は置かない。主張は具体的な実数の関数 `cosh`・`sinh`・`exp`・`log` の値の等式であり、
 鍵の `exp(−2K_2^*) = tanh K_2` は `K_2^*` の定義そのもので、ほどく構造が無い。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeEnergy
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
@@ -116,7 +117,7 @@ theorem difference_of_trace_bases_via_zero_mode_energy (P : IsingParam) :
         = 2 * c * n - 2 * s * p :=
     calc 4 * Real.cosh P.K2 * Real.exp (-P.K2star) * Real.sinh (zeroModeEnergy P / 2)
         = 4 * c * Real.exp (-P.K2star) * Real.sinh (P.K2star - P.K1) := by
-          rw [← hcdef, zeroModeEnergy, mul_div_cancel_left₀ _ (two_ne_zero : (2 : ℝ) ≠ 0)]
+          rw [← hcdef, zeroModeEnergy, mul_div_cancel_left₀ _ real_two_is_nonzero]
                                                         -- `def_zero_mode_energy` の `e(0) = 2(K_2^* − K_1)` と `2b/2 = b`
       _ = 4 * c * Real.exp (-P.K2star)
             * ((Real.exp (P.K2star - P.K1) - Real.exp (-(P.K2star - P.K1))) / 2) := by

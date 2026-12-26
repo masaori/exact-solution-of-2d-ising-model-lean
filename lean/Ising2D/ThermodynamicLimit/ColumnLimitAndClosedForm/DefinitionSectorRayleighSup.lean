@@ -61,6 +61,9 @@ Lean の `evenSectorSet W ε` は実数の行列 `W`・`ε` を受け取り、Is
 同じ式・同じ手順の `NecSuf.evenSectorSet'`・`evenSectorRayleighSup'` とその性質を `NecSuf/RayleighSupAndSectorRayleighSup.lean` に置いた。
 一致は導出 `DefinitionSectorRayleighSupFromNecSuf.lean` が述べる。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.DefinitionRayleighSup
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
@@ -134,7 +137,17 @@ theorem pauliX_mulVec_cvec_aPlus : pauliX *ᵥ cvec aPlus = cvec aPlus := by
   funext i
   calc (pauliX *ᵥ cvec aPlus) i
       = ![cvec aPlus 1, cvec aPlus 0] i := by
-        fin_cases i <;> simp [pauliX, mulVec, dotProduct, Fin.sum_univ_two]
+        fin_cases i
+        · calc (pauliX *ᵥ cvec aPlus) 0
+              = 0 * cvec aPlus 0 + 1 * cvec aPlus 1 := by rw [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
+            _ = 0 + 1 * cvec aPlus 1 := by rw [complex_zero_times_is_zero]
+            _ = 1 * cvec aPlus 1 := complex_zero_plus_is_original _
+            _ = cvec aPlus 1 := complex_numbers_form_a_field_one_mul _
+        · calc (pauliX *ᵥ cvec aPlus) 1
+              = 1 * cvec aPlus 0 + 0 * cvec aPlus 1 := by rw [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
+            _ = 1 * cvec aPlus 0 + 0 := by rw [complex_zero_times_is_zero]
+            _ = 1 * cvec aPlus 0 := complex_numbers_form_a_field_add_zero _
+            _ = cvec aPlus 0 := complex_numbers_form_a_field_one_mul _
                                             -- `mat_mult` の行列と数ベクトルの積と `σ^x` の成分
     _ = ![cvec aPlus 0, cvec aPlus 1] i := rfl
                                             -- `(b_+)_1 = (1/√2)_ℂ = (b_+)_2`（`def_real_vector_inclusion`）
@@ -204,10 +217,14 @@ theorem epsilonR_zero_mulVec_evenUnit : epsilonR 0 *ᵥ evenUnit 0 = evenUnit 0 
 /-- 人手の `‖x^{(+)}‖² = 1` の 20 行の鎖（人手の `M_col` は `n + 1`、`ν(I)` は `I : Conf (n + 1)`）。 -/
 theorem vecNorm_sq_evenUnit_succ (n : ℕ) : vecNorm (evenUnit (n + 1)) ^ 2 = 1 := by
   obtain ⟨d, τ, hord, hτ⟩ := exists_inverse_of_kronecker_numbering (n + 1)   -- `def_inverse_of_kronecker_numbering`
-  have hd : d = 2 ^ (n + 1) := by                                 -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
-    have h := finset_sum_conf_real_eq_finite_sum_over_multi_indices (n + 1) d hord τ hτ (fun _ => (1 : ℝ))
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
-    exact_mod_cast h.symm
+  have hd : d = 2 ^ (n + 1) := by                                 -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 全単射 `ν^{-1}` の両側の元の個数を比べる）
+    have hbij : Function.Bijective τ := by
+      refine ⟨fun a b hab => (finIndexToZZ_bijective_onto_index_set d).1 a b ?_, fun I => ?_⟩
+      · rw [← hτ a, ← hτ b, hab]
+      · obtain ⟨k, hk⟩ := hord I
+        exact ⟨k, kronecker_numbering_injective _ _ (by rw [hτ, hk])⟩
+    have h := Fintype.card_of_bijective hbij
+    rwa [Fintype.card_fin, card_conf_nat] at h
   have h2 : (0 : ℝ) ≤ 2 := (lt_iff_le_and_ne.mp real_zero_less_than_two).1
                           -- `real_zero_less_than_two` の `0 < 2_ℝ` と `<` の意味の前半（`x → 0, y → 2_ℝ`）で `2_ℝ ∈ ℝ_{≥0}`
   have h2ne : (2 : ℝ) ≠ 0 := real_two_is_nonzero
@@ -322,7 +339,7 @@ theorem vecNorm_evenUnit : vecNorm (evenUnit M) = 1 := by
   cases M with
   | zero =>
     rw [vecNorm, vecNormSq_eq_sum]
-    have hsum : (∑ k : Conf 0, (1 : ℝ) ^ 2) = 1 := by simp
+    have hsum : (∑ k : Conf 0, (1 : ℝ) ^ 2) = 1 := (Fintype.sum_unique _).trans (power_of_real_one_is_one 2)
     simp only [evenUnit_apply, pow_zero, hsum, sqrt_of_real_one_is_one]
   | succ n => exact vecNorm_evenUnit_succ n
 

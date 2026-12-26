@@ -11,6 +11,7 @@
 `𝓜̂ = {1,…,M_col}` は零モードを含むので、`k` は `M_col` まで走る。
 人手の証明は積の順序の入れ替えを使わない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimHatNumberOperatorsCommute
@@ -73,21 +74,25 @@ Lean の和の添字は `𝓘_{M_col}`（Lean の `Conf M`）なので、有限�
 人手の前置きの `2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）は、後者の仮定 `1 ≤ n` に渡す。後者は `ι(n)` の形で返すので、`ν^{-1}` の定義域の大きさ `n` が `2_ℤ^{M_col}` であること（`hn`）と、`ι` の `Int.cast` の形を `Nat.cast` の形へ移す段を足す。 -/
 theorem trace_identity_base_case : (1 : TensorPow M).trace = (2 : ℂ) ^ (M - 0) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
-  have hn : n = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^M}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
-    have h := finset_sum_conf_real_eq_finite_sum_over_multi_indices M n hord σ hσ (fun _ => (1 : ℝ))
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
-    exact_mod_cast h.symm
+  have hn : n = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^M}`（Lean だけの段: 全単射 `ν^{-1}` の両側の元の個数を比べる）
+    have hbij : Function.Bijective σ := by
+      refine ⟨fun a b hab => (finIndexToZZ_bijective_onto_index_set n).1 a b ?_, fun I => ?_⟩
+      · rw [← hσ a, ← hσ b, hab]
+      · obtain ⟨k, hk⟩ := hord I
+        exact ⟨k, kronecker_numbering_injective _ _ (by rw [hσ, hk])⟩
+    have h := Fintype.card_of_bijective hbij
+    rwa [Fintype.card_fin, card_conf_nat] at h
   calc (1 : TensorPow M).trace
       = ∑ _l : Conf M, (1 : ℂ) := tensorPow_trace_identity_eq_sum_one M (card_conf_is_at_least_one M)  -- `trace_basic_properties` (3)（`n → 2_ℤ^{M_col}`、添字 `k → l`）
     _ = ∑ _l : Conf M, ((1 : ℝ) : ℂ) :=
-        Finset.sum_congr rfl fun _ _ => Complex.ofReal_one.symm      -- `1_ℂ` は `(1_ℝ)_ℂ` の略記を `2_ℤ^{M_col}` 個の項へ同時に
+        Finset.sum_congr rfl fun _ _ => complex_one_eq_ofReal_one      -- `1_ℂ` は `(1_ℝ)_ℂ` の略記を `2_ℤ^{M_col}` 個の項へ同時に
     _ = ((∑ _l : Conf M, (1 : ℝ) : ℝ) : ℂ) := real_inclusion_of_finite_sum_over_multi_indices _
                                                                      -- `real_inclusion_preserves_finite_sum`（`m → 2_ℤ^{M_col}`、添字 `j → l`、`r_j → 1_ℝ`）
     _ = (((((n : ℤ)) : ℝ) * 1 : ℝ) : ℂ) := by
         rw [finite_sum_over_multi_indices_of_constant_real_number n hord σ hσ (hn ▸ power_of_two_in_integers_is_at_least_one M)]
                                                                      -- `finite_sum_of_constant_real_number`（`m → 2_ℤ^{M_col}`、`r → 1_ℝ`）
     _ = ((((((2 ^ M : ℕ) : ℤ)) : ℝ) * 1 : ℝ) : ℂ) := by rw [hn]       -- `n = 2_ℤ^{M_col}`（Lean だけの読み替えの段）
-    _ = ((((2 : ℤ) ^ M : ℤ) : ℝ) * 1 : ℝ) := by norm_cast
+    _ = (((((2 : ℤ) ^ M : ℤ) : ℝ) * 1 : ℝ) : ℂ) := by rw [Nat.cast_pow, Nat.cast_ofNat]
                                                                      -- `ℕ` の冪を `ℤ` の冪へ（Lean だけの読み替えの段）
     _ = ((((2 : ℤ) ^ M : ℤ) : ℝ) : ℂ) := by rw [mul_one]                -- `1_ℝ` は `ℝ` の乗法の単位元
     _ = (((2 : ℝ) ^ M : ℝ) : ℂ) := by rw [inclusion_zz_to_rr_of_power_of_two]
@@ -170,7 +175,7 @@ theorem trace_mul_nOp_chain (P : TensorPow M) (ν : HatIdx M) (hP : F.ann ν * P
 theorem inv_two_mul_two_prep4 : (2 : ℂ)⁻¹ * 2 = 1 :=
   calc (2 : ℂ)⁻¹ * 2
       = 2 * (2 : ℂ)⁻¹ := complex_numbers_form_a_field_mul_comm _ _                                -- `complex_numbers_form_a_field` の積の可換律
-    _ = 1 := mul_inv_cancel₀ real_inclusion_two_ne_zero               -- `real_inclusion_of_one_half_is_inverse_of_two` の前置きにある非零性
+    _ = 1 := complex_mul_inv_cancel 2 real_inclusion_two_ne_zero               -- `real_inclusion_of_one_half_is_inverse_of_two` の前置きにある非零性
 
 /-- **人手の準備 4** の第 2 の鎖（3 行）: `2_ℂ w = (1_ℂ + 1_ℂ) w = 1_ℂ w + 1_ℂ w = w + w`。 -/
 theorem two_mul_eq_add_prep4 (w : ℂ) : 2 * w = w + w :=

@@ -33,11 +33,11 @@ for S in all_sel():
     rep.check(ok_back, f"{S.tag()}: (1)(2) の ⟸: im Q̂_ϵ の元は εy = η̂_ϵ y（η̂ = −1 なら F^(−)、+1 なら F^(+)）")
     rep.check(ok_fwd, f"{S.tag()}: (1)(2) の ⟹: Q̂_ϵ の零でない列 q は Q̂_ϵq = q で、 εq = η̂_ϵq で εq ≠ −η̂_ϵq")
     rep.check(ok_neg, f"{S.tag()}: 否定コントロール: εQ̂_ϵ ≠ −η̂_ϵQ̂_ϵ")
-# F^(+) ∩ F^(−) = {0} の鎖。成分の鎖 y_i = (εy)_i = (−y)_i = −y_i、2_C = 1_C + 1_C = (1 + 1)_C = (2)_C、
+# F^(+) ∩ F^(−) = {0} の鎖。成分の鎖 y_i = (εy)_i = (−y)_i = −y_i、2_C := (2)_C ≠ 0、
 # y_i = 1·y_i = (2^{−1}2)y_i = 2^{−1}(2y_i) = 2^{−1}((1 + 1)y_i) = 2^{−1}(y_i + y_i) までは任意の y_i で恒等式、
 # そこから先は y_i = −y_i を使うので y_i = 0 だけで成り立つ。y_i ≠ 0 では y_i + y_i ≠ (−y_i) + y_i（否定コントロール）。
-two = QQbar(1) + QQbar(1)
-ok_c = two == QQbar(2) and two != 0
+two = QQbar(2)
+ok_c = two == QQbar(1) + QQbar(1) and two != 0
 for z in [QQbar(0), QQbar(3) - QQbar.zeta(8), QQbar(-5) / 7]:
     rows = [z, 1 * z, (two**-1 * two) * z, two**-1 * (two * z), two**-1 * ((1 + 1) * z), two**-1 * (z + z)]
     ok_c = ok_c and chain_ok(rows)

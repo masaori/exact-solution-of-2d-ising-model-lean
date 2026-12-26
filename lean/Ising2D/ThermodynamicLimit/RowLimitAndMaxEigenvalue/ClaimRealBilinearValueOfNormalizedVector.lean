@@ -25,6 +25,7 @@
 `NecSuf/BilinearValueNonnegativeAndScalarMultiple.lean`）を `c → 1/‖v‖` で 1 回当て、`ℝ` の四則演算で整えることに尽きる。
 ノルムであることは効いていない（`v̂` が `v` の実数倍であることと、分母 `‖v‖` が 0 でないことだけを使う）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealBilinearValueWithNonnegativeEntriesAndScalarMultiple
 
@@ -45,7 +46,7 @@ theorem real_bilinear_value_of_normalized_vector (hd : 1 ≤ Fintype.card n) (P 
   have hN : vecNorm v ≠ 0 := (vecNorm_pos_of_ne_zero hv0).ne'
   have hN2 : vecNorm v ^ 2 ≠ 0 := by
     rw [square_of_real_number_is_product (vecNorm v)]               -- `‖v‖^2 = ‖v‖‖v‖`（`square_of_real_number_is_product`, `r → ‖v‖`）
-    exact (mul_pos (vecNorm_pos_of_ne_zero hv0) (vecNorm_pos_of_ne_zero hv0)).ne'
+    exact (real_product_of_positives_is_positive _ _ (vecNorm_pos_of_ne_zero hv0) (vecNorm_pos_of_ne_zero hv0)).ne'
   have hscal : ∀ k, vhat k = 1 / vecNorm v * v k := fun k =>
     calc vhat k
         = v k / vecNorm v := hvhat k                                -- `v̂` の定義

@@ -1,4 +1,5 @@
 /- 本文 `constant_c_value_odd_sector` の Step 3。 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimConstantCOddSectorPreparations
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimTraceHatVprime
 
@@ -26,7 +27,7 @@ theorem VMinus_mul_constantCWOdd (F : HatFermiSetup M) (K1 : ℝ) (hc : c ≠ 0)
     _ = (c * c⁻¹) • ((u : TensorPow M) * ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M)) := by
           rw [scalar_multiple_is_associative_tensorPow]
     _ = (1 : ℂ) • ((u : TensorPow M) * ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M)) := by
-          rw [mul_inv_cancel₀ hc]
+          rw [complex_mul_inv_cancel _ hc]
     _ = (1 : ℂ) • (1 : TensorPow M) := by rw [Units.mul_inv]
     _ = 1 := one_smul_tensorPow _
 
@@ -45,7 +46,7 @@ theorem constantCWOdd_mul_VMinus (F : HatFermiSetup M) (K1 : ℝ) (hc : c ≠ 0)
     _ = (c⁻¹ * c) • (((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (u : TensorPow M)) := by
           rw [scalar_multiple_is_associative_tensorPow]
     _ = (1 : ℂ) • (((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (u : TensorPow M)) := by
-          rw [inv_mul_cancel₀ hc]
+          rw [complex_inv_mul_cancel _ hc]
     _ = (1 : ℂ) • (1 : TensorPow M) := by rw [Units.inv_mul]
     _ = 1 := one_smul_tensorPow _
 

@@ -40,6 +40,8 @@
 `e_1` を取る段の「添字 `1` がある」は `hd` から得る（`Fintype.card_pos_iff`）。
 有限和の主張は、添字が有限型 `n` の和に当てる `_fintype` 版（`ClaimFiniteSumsOfRealNumbers.lean`）を引く。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPsdCauchySchwarz
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
@@ -160,10 +162,17 @@ theorem le_rayleighSup {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ} {x : n �
 theorem quad_le_rayleighSup_mul {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ} (x : n → ℝ) :
     realBilinearValue hd x W x ≤ rayleighSup hd W * vecNormSq x := by
   rcases eq_or_ne x 0 with rfl | hx
-  · simp [vecNormSq, realBilinearValue]
+  · -- `x = 0` なら両辺は零（`0 = 0·0` と書き、`(tx)^⊤W_ℝ(tx) = t^2x^⊤W_ℝx`・`‖tx‖^2 = t^2‖x‖^2` を `t → 0` で使う）
+    have hz : (0 : ℝ) ^ 2 = 0 := by rw [square_of_real_number_is_product, real_times_zero_is_zero]
+    have h0 : (0 : n → ℝ) = (0 : ℝ) • (0 : n → ℝ) := funext fun _ => (real_times_zero_is_zero 0).symm
+    have hl : realBilinearValue hd 0 W 0 = 0 := by
+      rw [h0, quad_smul, hz, mul_comm, real_times_zero_is_zero]
+    have hr : vecNormSq (0 : n → ℝ) = 0 := by
+      rw [h0, vecNormSq_smul, hz, mul_comm, real_times_zero_is_zero]
+    rw [hl, hr, real_times_zero_is_zero]
   · have ha : 0 < vecNormSq x := by
       rw [← vecNorm_sq, square_of_real_number_is_product]
-      exact mul_pos (vecNorm_pos_of_ne_zero hx) (vecNorm_pos_of_ne_zero hx)
+      exact real_product_of_positives_is_positive _ _ (vecNorm_pos_of_ne_zero hx) (vecNorm_pos_of_ne_zero hx)
     set a := vecNormSq x with hadef
     set c : ℝ := (Real.sqrt a)⁻¹ with hcdef
     have hsq : Real.sqrt a ^ 2 = a := (real_sqrt_nonneg_and_sq a ha.le).2

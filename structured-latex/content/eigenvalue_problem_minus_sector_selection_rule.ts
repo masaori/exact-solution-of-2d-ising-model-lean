@@ -1145,7 +1145,11 @@ V_1^{(-)}
         math(String.raw`\sigma^xe_1 = e_2`),
         "、",
         math(String.raw`\sigma^xe_2 = e_1`),
-        " なので ",
+        "（",
+        ref("complex_zero_times_is_zero"),
+        "、",
+        ref("complex_zero_plus_is_original"),
+        "）なので ",
         math(String.raw`\sigma_m^xf_I`),
         " は第 ",
         math(String.raw`m`),
@@ -1363,7 +1367,7 @@ V_1^{(-)}
 &&(\because \blkref{real_exp_of_finite_sum}) \\
 &= \Bigl(\prod_{j=1}^{M_{\mathrm{col}}}\exp(-K_2)\Bigr)\Bigl(\prod_{j=1}^{M_{\mathrm{col}}}2\cosh K_1\Bigr)
  - \Bigl(\prod_{j=1}^{M_{\mathrm{col}}}\exp(K_2)\Bigr)\Bigl(\prod_{j=1}^{M_{\mathrm{col}}}2\sinh K_1\Bigr)
-&&(\because \text{冪の定義}\ x^{n} := \textstyle\prod_{j=1}^{n}x) \\
+&&(\because \text{冪の定義}\ x^{n} := \textstyle\prod_{j=1}^{n}x\text{。}\blkref{finite_product_of_constant_real_is_power}) \\
 &= \prod_{j=1}^{M_{\mathrm{col}}}\bigl(\exp(-K_2)\cdot 2\cosh K_1\bigr)
  - \prod_{j=1}^{M_{\mathrm{col}}}\bigl(\exp(K_2)\cdot 2\sinh K_1\bigr)
 &&(\because \blkref{finite_product_of_real_products}) \\
@@ -2611,6 +2615,11 @@ XA_\nu^{\delta}
         math(String.raw`\Pi' = \prod_{j=1}^{M_{\mathrm{col}}-1}A_{s(j)}`),
         " で ",
         math(String.raw`s(j) \neq \mu`),
+        "（",
+        ref("index_skipping_map_never_takes_skipped_index"),
+        "。",
+        math(String.raw`m \to M_{\mathrm{col}}-1,\ k \to \mu`),
+        "）",
         "）とおくと、",
         ref("matrix_commuting_with_each_factor_commutes_with_finite_product"),
         " より ",
@@ -2767,7 +2776,9 @@ A_\mu^{\epsilon}q
         math(String.raw`-1`),
         " を掛けると ",
         math(String.raw`\hat\eta_\epsilon = -\hat\eta_{\epsilon'}`),
-        " であり、",
+        "（",
+        ref("double_negation_in_cc"),
+        "）であり、",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -2963,7 +2974,7 @@ A_\mu^{\epsilon}q
         " の元 ",
         math(String.raw`y`),
         " は零ベクトルであることを示す。",
-        math(String.raw`2_{\mathbb{C}} := 1_{\mathbb{C}} + 1_{\mathbb{C}}`),
+        math(String.raw`2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}`),
         " とおく。",
         math(String.raw`y`),
         " の各成分を ",
@@ -2989,17 +3000,6 @@ y_i
 &&(\because\ \varepsilon y = -y) \\
 &= -y_i
 &&(\because\ \blkref{def_matrix_negation})
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-2_{\mathbb{C}}
-&= 1_{\mathbb{C}} + 1_{\mathbb{C}}
-&&(\because\ 2_{\mathbb{C}}\ \text{の置き方}) \\
-&= (1 + 1)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to 1,\ b \to 1)) \\
-&= (2)_{\mathbb{C}}
-&&(\because\ \blkref{def_real_two}\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
       paragraph([
@@ -3030,7 +3030,7 @@ y_i
 &= 2_{\mathbb{C}}^{-1}\left(2_{\mathbb{C}}\,y_i\right)
 &&(\because\ \mathbb{C}\ \text{の乗法の結合律。}\blkref{complex_numbers_form_a_field}) \\
 &= 2_{\mathbb{C}}^{-1}\left(\left(1_{\mathbb{C}} + 1_{\mathbb{C}}\right)y_i\right)
-&&(\because\ 2_{\mathbb{C}}\ \text{の置き方}) \\
+&&(\because\ \blkref{one_plus_one_is_two_in_cc}\ \text{を右辺から左辺へ}) \\
 &= 2_{\mathbb{C}}^{-1}\left(1_{\mathbb{C}}\,y_i + 1_{\mathbb{C}}\,y_i\right)
 &&(\because\ \mathbb{C}\ \text{の分配律。}\blkref{complex_numbers_form_a_field}) \\
 &= 2_{\mathbb{C}}^{-1}\left(y_i + y_i\right)
@@ -3714,7 +3714,7 @@ y_i
 &= \gamma(\theta_\mu)\cdot 2^{-1}
 &&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \gamma(\theta_\mu),\ z \to 2)\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）に、}\gamma(\theta_\mu) > 0\ \text{と}\ 0 < 2^{-1}\ \text{を当てる}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{に、}\gamma(\theta_\mu) > 0\ \text{と}\ 0 < 2^{-1}\ \text{を当てる}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -3728,7 +3728,7 @@ y_i
         String.raw`\begin{aligned}
 2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right)
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）に、}\blkref{real_zero_less_than_two}\ \text{の}\ 0 < 2\ \text{と直前の鎖を当てる}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{に、}\blkref{real_zero_less_than_two}\ \text{の}\ 0 < 2\ \text{と直前の鎖を当てる}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -3744,7 +3744,7 @@ y_i
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}-1}2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right)
 &&\bigl(\because\ \blkref{def_hat_varkappa_circ}\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）に、}\blkref{def_second_transfer_matrix_prefactor}\ \text{の}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{と直前の鎖を当てる}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{に、}\blkref{def_second_transfer_matrix_prefactor}\ \text{の}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{と直前の鎖を当てる}\bigr)
 \end{aligned}`,
       ),
     ],
@@ -3916,7 +3916,7 @@ ct
 &= 4c\exp(-K_2^*)\sinh\!\left(\frac{2(K_2^* - K_1)}{2}\right)
 &&\bigl(\because\ \text{Step 3}\ (x \to K_2^* - K_1)\ \text{を右辺から左辺へ}\bigr)\\
 &= 4c\exp(-K_2^*)\sinh\!\left(\frac{e(0)}{2}\right)
-&&\bigl(\because\ \blkref{def_zero_mode_energy}\ \text{の}\ e(0) = 2(K_2^* - K_1)\ \text{を右辺から左辺へ}\bigr)\\
+&&\bigl(\because\ \blkref{def_zero_mode_energy}\ \text{の}\ e(0) = 2(K_2^* - K_1)\ \text{を右辺から左辺へ。}\blkref{real_two_is_nonzero}\bigr)\\
 &= 4\cosh K_2\,\exp(-K_2^*)\,\sinh\!\left(\frac{e(0)}{2}\right)
 &&\bigl(\because\ c\ \text{の置き方}\bigr)
 \end{aligned}`,
@@ -4023,7 +4023,7 @@ ct
       displayMath(
         String.raw`\begin{aligned}
 &a S_m > 0
-&&\bigl(\because\ a > 0\ \text{と}\ S_m > 0\ \text{に、順序体}\ \mathbb{R}\ \text{で正の数どうしの積は正であること（}\blkref{set_and_algebra_notation}\text{）を当てる}\bigr)\\
+&&\bigl(\because\ a > 0\ \text{と}\ S_m > 0\ \text{に、順序体}\ \mathbb{R}\ \text{で正の数どうしの積は正であること（}\blkref{real_product_of_positives_is_positive}\text{）を当てる}\bigr)\\
 &B > 0
 &&\bigl(\because\ \blkref{finite_product_of_positive_reals_is_positive}\ (r_j \to b)\ \text{に}\ b > 0\ \text{を当てる}\bigr)\\
 &S_{m+1} = a S_m + B > 0
@@ -4132,6 +4132,8 @@ ct
         math(String.raw`\mathbb{R}`),
         " は順序体 ",
         ref("set_and_algebra_notation"),
+        "、",
+        ref("real_product_of_positives_is_positive"),
         "）なので ",
         math(String.raw`A > 0`),
         "、",
@@ -4160,7 +4162,9 @@ ct
         ref("real_exp_positive"),
         "）、",
         math(String.raw`S > 0`),
-        " なので、同じく正の数どうしの積は正であることから ",
+        " なので、同じく正の数どうしの積は正であること（",
+        ref("real_product_of_positives_is_positive"),
+        "）から ",
         math(String.raw`q > 0`),
         " である。",
         ref("hat_varkappa_factorizes_through_zero_mode"),
@@ -4248,7 +4252,7 @@ e(0)
 &= \Bigl(\prod_{j=1}^{M_{\mathrm{col}}} A - \prod_{j=1}^{M_{\mathrm{col}}} B\Bigr)_{\mathbb{C}}
 &&\bigl(\because\ \text{Step 2 を右辺から左辺へ}\bigr)\\
 &= \bigl(A^{M_{\mathrm{col}}} - B^{M_{\mathrm{col}}}\bigr)_{\mathbb{C}}
-&&\bigl(\because\ \blkref{trace_of_epsilon_V_minus}\ \text{の記法}\ x^{n} = \textstyle\prod_{j=1}^{n}x\ \text{を右辺から左辺へ、2 か所へ同時に}\bigr)\\
+&&\bigl(\because\ \blkref{trace_of_epsilon_V_minus}\ \text{の記法}\ x^{n} = \textstyle\prod_{j=1}^{n}x\ \text{を右辺から左辺へ、2 か所へ同時に。}\blkref{finite_product_of_constant_real_is_power}\bigr)\\
 &= \bigl(\left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} - \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}}\bigr)_{\mathbb{C}}
 &&\bigl(\because\ A, B\ \text{の置き方}\bigr)\\
 &= \mathrm{tr}\!\left(\varepsilon V^{(-)}\right)
@@ -4330,7 +4334,7 @@ q
 &0 < 2
 &&\bigl(\because\ \blkref{real_zero_less_than_two}\bigr)\\
 &2\hat\varkappa^{\circ} > 0
-&&\bigl(\because\ 0 < 2\ \text{と}\ \hat\varkappa^{\circ} > 0\ \text{に、順序体}\ \mathbb{R}\ \text{で正の数どうしの積は正であること（}\blkref{set_and_algebra_notation}\text{）を当てる}\bigr)
+&&\bigl(\because\ 0 < 2\ \text{と}\ \hat\varkappa^{\circ} > 0\ \text{に、順序体}\ \mathbb{R}\ \text{で正の数どうしの積は正であること（}\blkref{real_product_of_positives_is_positive}\text{）を当てる}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -4864,6 +4868,8 @@ g(\epsilon^\sharp)
         math(String.raw`\mathbb{R}`),
         " は順序体 ",
         ref("set_and_algebra_notation"),
+        "、",
+        ref("real_product_of_positives_is_positive"),
         "）なので ",
         math(String.raw`s_1s_2^* > 0`),
         " である。",
@@ -5769,7 +5775,7 @@ x &= Ix
 &= S^{\circ} + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
    &&(\because\ a_\mu,\ S^{\circ}\ \text{の置き方}) \\
 &= S^{\circ} + \left(-\left(e(0)\,\epsilon_{M_{\mathrm{col}}}\right)\right)
-   &&(\because\ \mathbb{R}\ \text{で}\ e(0)(0 - p) = -(e(0)p)\ (p \to \epsilon_{M_{\mathrm{col}}})\text{。}\blkref{set_and_algebra_notation}) \\
+   &&(\because\ \mathbb{R}\ \text{で}\ e(0)(0 - p) = -(e(0)p)\ (p \to \epsilon_{M_{\mathrm{col}}})\text{。}\blkref{real_times_negation_is_negation_of_product}) \\
 &= S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}
    &&(\because\ \blkref{def_real_difference}\ (y \to S^{\circ},\ z \to e(0)\epsilon_{M_{\mathrm{col}}})\ \text{を右辺から左辺へ})
 \end{aligned}`,

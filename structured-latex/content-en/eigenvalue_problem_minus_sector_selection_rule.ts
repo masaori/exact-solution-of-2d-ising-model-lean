@@ -1151,7 +1151,11 @@ V_1^{(-)}
         math(String.raw`\sigma^xe_1 = e_2`),
         " and ",
         math(String.raw`\sigma^xe_2 = e_1`),
+        " (",
+        ref("complex_zero_times_is_zero"),
         ", ",
+        ref("complex_zero_plus_is_original"),
+        "), ",
         math(String.raw`\sigma_m^xf_I`),
         " swaps only the ",
         math(String.raw`m`),
@@ -1369,7 +1373,7 @@ V_1^{(-)}
 &&(\because \blkref{real_exp_of_finite_sum}) \\
 &= \Bigl(\prod_{j=1}^{M_{\mathrm{col}}}\exp(-K_2)\Bigr)\Bigl(\prod_{j=1}^{M_{\mathrm{col}}}2\cosh K_1\Bigr)
  - \Bigl(\prod_{j=1}^{M_{\mathrm{col}}}\exp(K_2)\Bigr)\Bigl(\prod_{j=1}^{M_{\mathrm{col}}}2\sinh K_1\Bigr)
-&&(\because \text{definition of powers}\ x^{n} := \textstyle\prod_{j=1}^{n}x) \\
+&&(\because \text{definition of powers}\ x^{n} := \textstyle\prod_{j=1}^{n}x\text{. }\blkref{finite_product_of_constant_real_is_power}) \\
 &= \prod_{j=1}^{M_{\mathrm{col}}}\bigl(\exp(-K_2)\cdot 2\cosh K_1\bigr)
  - \prod_{j=1}^{M_{\mathrm{col}}}\bigl(\exp(K_2)\cdot 2\sinh K_1\bigr)
 &&(\because \blkref{finite_product_of_real_products}) \\
@@ -2627,6 +2631,11 @@ XA_\nu^{\delta}
         math(String.raw`\Pi' = \prod_{j=1}^{M_{\mathrm{col}}-1}A_{s(j)}`),
         " with ",
         math(String.raw`s(j) \neq \mu`),
+        " (",
+        ref("index_skipping_map_never_takes_skipped_index"),
+        "; ",
+        math(String.raw`m \to M_{\mathrm{col}}-1,\ k \to \mu`),
+        ")",
         "), we have ",
         math(String.raw`\hat\psi_\mu^\dagger\Pi' = \Pi'\hat\psi_\mu^\dagger`),
         " by ",
@@ -2783,7 +2792,9 @@ A_\mu^{\epsilon}q
         math(String.raw`-1`),
         " gives ",
         math(String.raw`\hat\eta_\epsilon = -\hat\eta_{\epsilon'}`),
-        ", and",
+        " (",
+        ref("double_negation_in_cc"),
+        "), and",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -2982,7 +2993,7 @@ A_\mu^{\epsilon}q
         " of ",
         math(String.raw`\mathcal{F}^{(+)} \cap \mathcal{F}^{(-)}`),
         " is the zero vector. Set ",
-        math(String.raw`2_{\mathbb{C}} := 1_{\mathbb{C}} + 1_{\mathbb{C}}`),
+        math(String.raw`2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}`),
         ". Write the entries of ",
         math(String.raw`y`),
         " as ",
@@ -3008,17 +3019,6 @@ y_i
 &&(\because\ \varepsilon y = -y) \\
 &= -y_i
 &&(\because\ \blkref{def_matrix_negation})
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-2_{\mathbb{C}}
-&= 1_{\mathbb{C}} + 1_{\mathbb{C}}
-&&(\because\ 2_{\mathbb{C}}\ \text{as set}) \\
-&= (1 + 1)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to 1,\ b \to 1)) \\
-&= (2)_{\mathbb{C}}
-&&(\because\ \blkref{def_real_two}\ \text{from the right-hand side to the left-hand side})
 \end{aligned}`,
       ),
       paragraph([
@@ -3050,7 +3050,7 @@ y_i
 &= 2_{\mathbb{C}}^{-1}\left(2_{\mathbb{C}}\,y_i\right)
 &&(\because\ \mathbb{C}\ \text{: associativity of multiplication; }\blkref{complex_numbers_form_a_field}) \\
 &= 2_{\mathbb{C}}^{-1}\left(\left(1_{\mathbb{C}} + 1_{\mathbb{C}}\right)y_i\right)
-&&(\because\ 2_{\mathbb{C}}\ \text{as set}) \\
+&&(\because\ \blkref{one_plus_one_is_two_in_cc}\ \text{from the right-hand side to the left-hand side}) \\
 &= 2_{\mathbb{C}}^{-1}\left(1_{\mathbb{C}}\,y_i + 1_{\mathbb{C}}\,y_i\right)
 &&(\because\ \mathbb{C}\ \text{: distributivity; }\blkref{complex_numbers_form_a_field}) \\
 &= 2_{\mathbb{C}}^{-1}\left(y_i + y_i\right)
@@ -3741,7 +3741,7 @@ y_i
 &= \gamma(\theta_\mu)\cdot 2^{-1}
 &&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \gamma(\theta_\mu),\ z \to 2)\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{: a product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{), applied to }\gamma(\theta_\mu) > 0\ \text{and}\ 0 < 2^{-1}\ \text{}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{applied to }\gamma(\theta_\mu) > 0\ \text{and}\ 0 < 2^{-1}\ \text{}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -3755,7 +3755,7 @@ y_i
         String.raw`\begin{aligned}
 2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right)
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{: a product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{), applied to }\blkref{real_zero_less_than_two}\ \text{:}\ 0 < 2\ \text{and the preceding chain}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{applied to }\blkref{real_zero_less_than_two}\ \text{:}\ 0 < 2\ \text{and the preceding chain}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -3771,7 +3771,7 @@ y_i
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}-1}2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right)
 &&\bigl(\because\ \blkref{def_hat_varkappa_circ}\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{: a product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{), applied to }\blkref{def_second_transfer_matrix_prefactor}\ \text{:}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{and the preceding chain}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{applied to }\blkref{def_second_transfer_matrix_prefactor}\ \text{:}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{and the preceding chain}\bigr)
 \end{aligned}`,
       ),
     ],
@@ -3945,7 +3945,7 @@ ct
 &= 4c\exp(-K_2^*)\sinh\!\left(\frac{2(K_2^* - K_1)}{2}\right)
 &&\bigl(\because\ \text{Step 3}\ (x \to K_2^* - K_1)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= 4c\exp(-K_2^*)\sinh\!\left(\frac{e(0)}{2}\right)
-&&\bigl(\because\ \blkref{def_zero_mode_energy}\ \text{:}\ e(0) = 2(K_2^* - K_1)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&&\bigl(\because\ \blkref{def_zero_mode_energy}\ \text{:}\ e(0) = 2(K_2^* - K_1)\ \text{from the right-hand side to the left-hand side. }\blkref{real_two_is_nonzero}\bigr)\\
 &= 4\cosh K_2\,\exp(-K_2^*)\,\sinh\!\left(\frac{e(0)}{2}\right)
 &&\bigl(\because\ c\ \text{as set}\bigr)
 \end{aligned}`,
@@ -4055,7 +4055,7 @@ ct
       displayMath(
         String.raw`\begin{aligned}
 &a S_m > 0
-&&\bigl(\because\ a > 0\ \text{and}\ S_m > 0\ \text{, with the fact that in the ordered field}\ \mathbb{R}\ \text{a product of positive numbers is positive (}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
+&&\bigl(\because\ a > 0\ \text{and}\ S_m > 0\ \text{, with the fact that in the ordered field}\ \mathbb{R}\ \text{a product of positive numbers is positive (}\blkref{real_product_of_positives_is_positive}\text{)}\bigr)\\
 &B > 0
 &&\bigl(\because\ \blkref{finite_product_of_positive_reals_is_positive}\ (r_j \to b)\ \text{applied to}\ b > 0\ \text{}\bigr)\\
 &S_{m+1} = a S_m + B > 0
@@ -4165,6 +4165,8 @@ ct
         math(String.raw`\mathbb{R}`),
         " is an ordered field, ",
         ref("set_and_algebra_notation"),
+        ", ",
+        ref("real_product_of_positives_is_positive"),
         "), we have ",
         math(String.raw`A > 0`),
         " and ",
@@ -4193,7 +4195,9 @@ ct
         ref("real_exp_positive"),
         "), and ",
         math(String.raw`S > 0`),
-        ", again because a product of positive numbers is positive, we have ",
+        ", again because a product of positive numbers is positive (",
+        ref("real_product_of_positives_is_positive"),
+        "), we have ",
         math(String.raw`q > 0`),
         ". We use ",
         math(String.raw`\hat\varkappa^{\circ} > 0`),
@@ -4281,7 +4285,7 @@ e(0)
 &= \Bigl(\prod_{j=1}^{M_{\mathrm{col}}} A - \prod_{j=1}^{M_{\mathrm{col}}} B\Bigr)_{\mathbb{C}}
 &&\bigl(\because\ \text{Step 2, from the right-hand side to the left-hand side}\bigr)\\
 &= \bigl(A^{M_{\mathrm{col}}} - B^{M_{\mathrm{col}}}\bigr)_{\mathbb{C}}
-&&\bigl(\because\ \blkref{trace_of_epsilon_V_minus}\ \text{: the notation}\ x^{n} = \textstyle\prod_{j=1}^{n}x\ \text{from the right-hand side to the left-hand side, applied at 2 places simultaneously}\bigr)\\
+&&\bigl(\because\ \blkref{trace_of_epsilon_V_minus}\ \text{: the notation}\ x^{n} = \textstyle\prod_{j=1}^{n}x\ \text{from the right-hand side to the left-hand side, applied at 2 places simultaneously. }\blkref{finite_product_of_constant_real_is_power}\bigr)\\
 &= \bigl(\left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} - \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}}\bigr)_{\mathbb{C}}
 &&\bigl(\because\ A, B\ \text{as set}\bigr)\\
 &= \mathrm{tr}\!\left(\varepsilon V^{(-)}\right)
@@ -4363,7 +4367,7 @@ q
 &0 < 2
 &&\bigl(\because\ \blkref{real_zero_less_than_two}\bigr)\\
 &2\hat\varkappa^{\circ} > 0
-&&\bigl(\because\ 0 < 2\ \text{and}\ \hat\varkappa^{\circ} > 0\ \text{, with the fact that in the ordered field}\ \mathbb{R}\ \text{a product of positive numbers is positive (}\blkref{set_and_algebra_notation}\text{)}\bigr)
+&&\bigl(\because\ 0 < 2\ \text{and}\ \hat\varkappa^{\circ} > 0\ \text{, with the fact that in the ordered field}\ \mathbb{R}\ \text{a product of positive numbers is positive (}\blkref{real_product_of_positives_is_positive}\text{)}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -4901,6 +4905,8 @@ g(\epsilon^\sharp)
         math(String.raw`\mathbb{R}`),
         " is an ordered field, ",
         ref("set_and_algebra_notation"),
+        ", ",
+        ref("real_product_of_positives_is_positive"),
         "), ",
         math(String.raw`s_1s_2^* > 0`),
         ". By ",
@@ -5812,7 +5818,7 @@ x &= Ix
 &= S^{\circ} + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
    &&(\because\ a_\mu,\ S^{\circ}\ \text{as set}) \\
 &= S^{\circ} + \left(-\left(e(0)\,\epsilon_{M_{\mathrm{col}}}\right)\right)
-   &&(\because\ \mathbb{R}\ \text{:}\ e(0)(0 - p) = -(e(0)p)\ (p \to \epsilon_{M_{\mathrm{col}}})\text{. }\blkref{set_and_algebra_notation}) \\
+   &&(\because\ \mathbb{R}\ \text{:}\ e(0)(0 - p) = -(e(0)p)\ (p \to \epsilon_{M_{\mathrm{col}}})\text{. }\blkref{real_times_negation_is_negation_of_product}) \\
 &= S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}
    &&(\because\ \blkref{def_real_difference}\ (y \to S^{\circ},\ z \to e(0)\epsilon_{M_{\mathrm{col}}})\ \text{from the right-hand side to the left-hand side})
 \end{aligned}`,

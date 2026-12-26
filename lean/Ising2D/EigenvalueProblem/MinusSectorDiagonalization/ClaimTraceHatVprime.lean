@@ -2,6 +2,7 @@
 本文 `trace_of_hat_Vprime` の具体版。
 `𝓜̂ = {1,…,M_col}` には符号つきの零モードも含める。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEigenvaluesHatVprime
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
@@ -77,7 +78,8 @@ theorem exp_gval_step2_product {r : ℕ} (F : HatFermiSetup (r + 1))
     _ = Real.exp (∑ j : Fin (r + 1),
           hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * (((ε j : ℕ) : ℝ) - 1 / 2)) :=
           congrArg Real.exp
-            (Fintype.sum_bijective hatIdxOfFin ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _ _ hterm).symm
+            ((finset_sum_real_eq_finite_sum_over_numbering hatIdxOfFin ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _).trans
+              (Finset.sum_congr rfl fun j _ => (hterm j).symm))
     _ = ∏ j : Fin (r + 1), Real.exp
           (hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * (((ε j : ℕ) : ℝ) - 1 / 2)) :=
           real_exp_of_finite_sum r _
@@ -245,7 +247,8 @@ theorem exp_neg_gval_step3_product {r : ℕ} (F : HatFermiSetup (r + 1))
     _ = Real.exp (-(∑ j : Fin (r + 1), hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 *
           (((ε j : ℕ) : ℝ) - 1 / 2))) :=
           congrArg (fun s : ℝ => Real.exp (-s))
-            (Fintype.sum_bijective hatIdxOfFin ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _ _ hterm).symm
+            ((finset_sum_real_eq_finite_sum_over_numbering hatIdxOfFin ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _).trans
+              (Finset.sum_congr rfl fun j _ => (hterm j).symm))
     _ = Real.exp (∑ j : Fin (r + 1),
           -(hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * (((ε j : ℕ) : ℝ) - 1 / 2))) := by
           rw [finite_sum_of_negated_real_numbers (r + 1)]

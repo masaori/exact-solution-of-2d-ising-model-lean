@@ -26,6 +26,7 @@
 必要十分版は置かない。証明が使うのは実数の順序体の演算と、`cos`・`cosh`・`arccosh` の個別の性質と、`ι_{ℤ→ℝ}` が積・差・順序を
 保つことだけで、取り除ける構造が無い。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumFourier
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumIndexSet
@@ -50,7 +51,7 @@ theorem cos_thetaInteger_lt_one (M : ℕ) (hM : 2 ≤ M) (μ : ℤ)
     rw [hMz]
     exact_mod_cast (show M ≠ 0 by omega)
   -- `2π > 0`（`pi_is_positive` と `real_zero_less_than_two`）
-  have h2pi : (0 : ℝ) < 2 * Real.pi := mul_pos real_zero_less_than_two pi_is_positive
+  have h2pi : (0 : ℝ) < 2 * Real.pi := real_product_of_positives_is_positive _ _ real_zero_less_than_two pi_is_positive
   -- `real_cos_sin_and_pi_used_without_proof` の上界より `cos θ_μ ≤ 1`
   have hle : Real.cos (thetaInteger M μ) ≤ 1 := imported_real_cos_le_one _
   have hne : Real.cos (thetaInteger M μ) ≠ 1 := by
@@ -140,7 +141,7 @@ theorem cosh_abs_zeroModeEnergy_lt_cosh_gammaFn_thetaInteger (P : IsingParam) (M
   have hs1 : 0 < P.const.s1 := hpos.2.1
   have hs2 : 0 < P.const.s2star := hpos.2.2.2.2.2.2.2
   -- 準備: 正の数どうしの積は正（`ℝ` は順序体 `set_and_algebra_notation`）なので `s_1s_2^* > 0`
-  have hs : 0 < P.const.s1 * P.const.s2star := mul_pos hs1 hs2
+  have hs : 0 < P.const.s1 * P.const.s2star := real_product_of_positives_is_positive _ _ hs1 hs2
   -- 準備: `gamma1_lower_bound_all_theta`（`θ → 0`、`θ → θ_μ`）より `γ_1(0) ≥ 1`、`γ_1(θ_μ) ≥ 1`
   have h0 : 1 ≤ gamma1R P.const 0 := one_le_gamma1R P 0
   have hθ : 1 ≤ gamma1R P.const (thetaInteger M μ) := one_le_gamma1R P (thetaInteger M μ)

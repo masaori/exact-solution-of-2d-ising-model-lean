@@ -44,6 +44,7 @@
 - 人手の「上限は最小の上界なので `r` は `𝓡` の上界でない」は mathlib の `exists_lt_of_lt_csSup` で書く（`c` は Lean の `sSup` で、
   `def_rayleigh_sup` の上限と同じものである）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerSandwichUnitVectorBound
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
@@ -79,7 +80,7 @@ theorem power_comparison_of_positive_reals {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
           _ < s ^ p * s := mul_lt_mul_of_pos_left hrs hsp                   -- `r < s` と、(a) から `s^p > r^p > 0`
           _ = s ^ (p + 1) := ((real_pow_zero_and_succ s).2 p).symm                            -- `def_power_of_real_number` で `s^{p+1} = s^ps`
       have hpos : 0 < r ^ (p + 1) := by
-        rw [(real_pow_zero_and_succ _).2]; exact mul_pos hrp hr                                 -- `r^{p+1} = r^pr > 0`（`def_power_of_real_number`、`r^p > 0`、`r > 0`）
+        rw [(real_pow_zero_and_succ _).2]; exact real_product_of_positives_is_positive _ _ hrp hr                                 -- `r^{p+1} = r^pr > 0`（`def_power_of_real_number`、`r^p > 0`、`r > 0`）
       refine ⟨⟨hpos, ha⟩, ?_⟩
       have hsr : 0 < s - r := sub_pos.mpr hrs
       have hss : s * s ^ (p - 1) = s ^ p := by                              -- `s s^{p−1} = s^{p−1}s = s^p`（乗法の交換律と、`def_power_of_real_number` で `s^{(p−1)+1} = s^{p−1}s`、`ℤ` で `(p−1)+1 = p`）
@@ -145,12 +146,12 @@ theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup hd (realMatri
   have hgt : T < c ^ n := lt_of_not_ge hcon                                 -- `c^n > T` と仮定する
   have hcn1 : 0 < c ^ (n - 1) := pow_pred_pos_of_pos hc hn                  -- `c^{n-1} > 0`
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
-  have hncn : 0 < (n : ℝ) * c ^ (n - 1) := mul_pos hn0 hcn1                 -- `n c^{n-1} > 0`
+  have hncn : 0 < (n : ℝ) * c ^ (n - 1) := real_product_of_positives_is_positive _ _ hn0 hcn1                 -- `n c^{n-1} > 0`
   have hinvpos : 0 < ((n : ℝ) * c ^ (n - 1))⁻¹ :=
     real_inverse_of_positive_is_positive _ hncn
   set δ : ℝ := (c ^ n - T) * ((n : ℝ) * c ^ (n - 1))⁻¹ with hδ
   set r : ℝ := c - δ with hr
-  have hδpos : 0 < δ := mul_pos (sub_pos.mpr hgt) hinvpos        -- `δ ∈ ℝ_{>0}`
+  have hδpos : 0 < δ := real_product_of_positives_is_positive _ _ (sub_pos.mpr hgt) hinvpos        -- `δ ∈ ℝ_{>0}`
   have hrc : r < c := by rw [hr]; linarith                                  -- `r < c`
   have hδc : δ < c :=
     calc δ

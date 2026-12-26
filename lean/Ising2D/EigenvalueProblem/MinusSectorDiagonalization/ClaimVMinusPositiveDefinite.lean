@@ -3,6 +3,7 @@
 `trace_V_minus_is_positive` の具体版。
 正本: `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts`。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusPositiveDefinite
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimSumsOfRealEntryMatricesHaveRealEntries
@@ -23,20 +24,10 @@ open Matrix
 /-- 本文の `iH_minus_is_real_symmetric` で使う `σʸσˣ = (-i)σᶻ` の成分計算。 -/
 theorem pauliY_mul_pauliX_eq_minus : pauliY * pauliX = (-Complex.I) • pauliZ := by
   have hminusOneSquare : (-1 : ℂ) * (-1 : ℂ) = 1 := by
-    have hminusOne : (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) := by
-      apply Complex.ext <;> simp
-    calc
-      (-1 : ℂ) * (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) * ⟨-1, 0⟩ := by rw [hminusOne]
-      _ = ⟨(-1 : ℝ) * (-1) - 0 * 0, (-1) * 0 + 0 * (-1)⟩ :=
-        complex_mk_mul_mk (-1) 0 (-1) 0
-      _ = (⟨1, 0⟩ : ℂ) := by congr 1 <;> norm_num
-      _ = 1 := by apply Complex.ext <;> simp
+    simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
   have hnegI : (-1 : ℂ) * Complex.I = -Complex.I := by
-    calc
-      (-1 : ℂ) * Complex.I = (((-1 : ℝ) : ℂ)) * Complex.I := by
-        congr 1
-        apply Complex.ext <;> simp
-      _ = -Complex.I := (complex_neg_eq_ofReal_neg_one_mul Complex.I).symm
+    simpa only [Complex.ofReal_neg, Complex.ofReal_one] using
+      (complex_neg_eq_ofReal_neg_one_mul Complex.I).symm
   calc
     pauliY * pauliX = !![0, -Complex.I; Complex.I, 0] * !![0, 1; 1, 0] := rfl
     _ = !![0 * 0 + (-Complex.I) * 1, 0 * 1 + (-Complex.I) * 0;
@@ -328,7 +319,9 @@ theorem boundaryYXY_transpose_minus (r : ℕ) :
     _ = ((-1 : ℂ) * (-1)) • siteProd (r + 2) (F pauliY pauliY) :=
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → -1_ℂ`）
     _ = (1 : ℂ) • siteProd (r + 2) (F pauliY pauliY) := by
-      rw [mul_neg_one, neg_neg]                         -- ℂ で `(-1)·(-1) = 1`（`definition_of_cc` の積）
+      have h : (-1 : ℂ) * (-1 : ℂ) = 1 := by
+        simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
+      rw [h]                                             -- `minus_one_times_minus_one_is_one_in_cc`
     _ = siteProd (r + 2) (F pauliY pauliY) :=
       one_smul_tensorPow _                              -- `scalar_multiple_by_one`（`TensorPow M` の具体版 `one_smul_tensorPow`）
     _ = siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)) := by

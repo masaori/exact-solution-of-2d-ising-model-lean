@@ -24,53 +24,52 @@ private theorem one_mul_column {M : ℕ} (x : Matrix (Conf M) (Fin 1) ℂ) :
   fin_cases j
   exact h
 
-private theorem binaryWordMatrixSum_mul_tensorPow {M : ℕ} (r : ℕ)
-    (X : (Fin (r + 1) → Fin 2) → TensorPow M) (C : TensorPow M) :
-    binaryWordMatrixSum_tensorPow r X * C =
-      binaryWordMatrixSum_tensorPow r (fun ε => X ε * C) := by
+/-- 本文にブロックの無い補助: 行列と 1 列の行列の積を番号で読む。 -/
+private theorem numberedColumn_mul {M n : ℕ} {σ : Fin n → Conf M}
+    (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
+    (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k)
+    (A : TensorPow M) (x : Matrix (Conf M) (Fin 1) ℂ) :
+    numberedColumn σ (A * x) = numberedMatrix σ A * numberedColumn σ x := by
+  apply Matrix.ext
+  intro i k
+  fin_cases k
+  calc (numberedColumn σ (A * x)) i 0
+      = (A *ᵥ fun I => x I 0) (σ i) := rfl
+    _ = ∑ j : Fin n, A (σ i) (σ j) * x (σ j) 0 :=
+      tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ A _ i
+    _ = (numberedMatrix σ A * numberedColumn σ x) i 0 := by
+      rw [matrix_mul_apply_sum]
+      rfl
+
+/-- 本文にブロックの無い補助: 語の上の行列の和を番号で読む。 -/
+private theorem numberedMatrix_sum_binary {M n r : ℕ} (σ : Fin n → Conf M)
+    (B : (Fin (r + 1) → Fin 2) → TensorPow M) :
+    numberedMatrix σ (∑ ε, B ε) = ∑ ε, numberedMatrix σ (B ε) := by
+  have hsum (s : Finset (Fin (r + 1) → Fin 2)) :
+      numberedMatrix σ (s.sum B) = s.sum fun ε => numberedMatrix σ (B ε) := by
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty]; rfl
+    | @insert ε s hε ih => rw [Finset.sum_insert hε, Finset.sum_insert hε, ← ih]; rfl
+  exact hsum Finset.univ
+
+/-- 一列行列についての `sum_over_binary_words_distributes_in_left_factor`。両辺を番号で読み、有限行列の具体版
+`binaryWordMatrixSum_mul`（`m,n → 2^{M_col}`、`p → 1`）を引く。 -/
+private theorem binaryWordSum_mul_column {M : ℕ} (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M)
+    (x : Matrix (Conf M) (Fin 1) ℂ) :
+    binaryWordMatrixSum_tensorPow r B * x = ∑ ε, B ε * x := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  apply numberedMatrix_injective hord hσ
-  calc
-    numberedMatrix σ (binaryWordMatrixSum_tensorPow r X * C) =
-        binaryWordMatrixSum r (fun ε => numberedMatrix σ (X ε)) * numberedMatrix σ C := by
-          rw [numberedMatrix_mul hord hσ, numberedMatrix_binaryWordMatrixSum]
-    _ = binaryWordMatrixSum r (fun ε => numberedMatrix σ (X ε) * numberedMatrix σ C) :=
-      binaryWordMatrixSum_mul r _ _
-    _ = numberedMatrix σ (binaryWordMatrixSum_tensorPow r (fun ε => X ε * C)) := by
-      rw [numberedMatrix_binaryWordMatrixSum]
-      simp only [numberedMatrix_mul hord hσ]
-
-private def constantColumns {M : ℕ} (v : Conf M → ℂ) : TensorPow M :=
-  fun i _ => v i
-
-/-- 一列行列についての `sum_over_binary_words_distributes_in_left_factor`。 -/
-private theorem binaryWordSum_mul_column {M : ℕ} :
-    ∀ (n : ℕ) (B : (Fin (n + 1) → Fin 2) → TensorPow M)
-      (x : Matrix (Conf M) (Fin 1) ℂ),
-      binaryWordMatrixSum_tensorPow n B * x =
-        ∑ ε, B ε * x
-  | n, B, x => by
-      let v : Conf M → ℂ := fun i => x i 0
-      have hx : x = Matrix.of (fun i (_ : Fin 1) => v i) := by
-        ext i j
-        fin_cases j
-        rfl
-      rw [binaryWordMatrixSum_tensorPow_eq_sum]
-      ext i j
-      fin_cases j
-      have h := binaryWordMatrixSum_mul_tensorPow n B (constantColumns v)
-      calc
-        ((∑ ε, B ε) * x) i 0 = (binaryWordMatrixSum_tensorPow n B * constantColumns v) i default := by
-          rw [← binaryWordMatrixSum_tensorPow_eq_sum]
-          simp only [Matrix.mul_apply, constantColumns, hx, Matrix.of_apply]
-        _ = (binaryWordMatrixSum_tensorPow n (fun ε => B ε * constantColumns v)) i default :=
-          congrArg (fun A : TensorPow M => A i default) h
-        _ = ∑ ε, (B ε * x) i 0 := by
-          rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
-          apply Finset.sum_congr rfl
-          intro ε _
-          simp only [Matrix.mul_apply, constantColumns, hx, Matrix.of_apply]
-        _ = (∑ ε, B ε * x) i 0 := by rw [Matrix.sum_apply]
+  rw [binaryWordMatrixSum_tensorPow_eq_sum]
+  apply numberedColumn_injective hord hσ
+  calc numberedColumn σ ((∑ ε, B ε) * x)
+      = numberedMatrix σ (∑ ε, B ε) * numberedColumn σ x := numberedColumn_mul hord hσ _ _
+    _ = binaryWordMatrixSum r (fun ε => numberedMatrix σ (B ε)) * numberedColumn σ x := by
+        rw [numberedMatrix_sum_binary, binaryWordMatrixSum_eq_sum]
+    _ = binaryWordMatrixSum r (fun ε => numberedMatrix σ (B ε) * numberedColumn σ x) :=
+        binaryWordMatrixSum_mul r _ _
+    _ = ∑ ε, numberedColumn σ (B ε * x) := by
+        rw [binaryWordMatrixSum_eq_sum]
+        exact Finset.sum_congr rfl fun ε _ => (numberedColumn_mul hord hσ (B ε) x).symm
+    _ = numberedColumn σ (∑ ε, B ε * x) := (numberedColumn_sum σ _).symm
 
 /-- `Mat(2^M,1,ℂ)` の `difference_of_scalar_multiples_of_one_matrix`。 -/
 private theorem colVec_sub_smul {M : ℕ} (a b : ℂ) (v : Conf M → ℂ) :
@@ -179,7 +178,7 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K
         simpa only [vν, vecToColumn, Matrix.sub_apply, Pi.sub_apply,
           Pi.zero_apply, matrix_zero_apply, Equiv.symm_apply_apply] using hi
   calc v = (1 : ℂ) • v := (colVec_one_smul v).symm
-    _ = (d⁻¹ * d) • v := by rw [inv_mul_cancel₀ hd]
+    _ = (d⁻¹ * d) • v := by rw [complex_inv_mul_cancel _ hd]
     _ = d⁻¹ • (d • v) := colVec_smul_assoc d⁻¹ d v
     _ = d⁻¹ • (0 : Conf (r + 2) → ℂ) := by rw [hdv]
     _ = 0 := colVec_smul_zero d⁻¹
@@ -201,21 +200,13 @@ theorem colVec_eq_Qproj_mul_of_zero
           rw [binaryWordMatrixSum_tensorPow_eq_sum] at h
           exact h
     _ = F.Qproj (finsetOfBinWord (fun _ => 1)) * x := by
-          let e := Fintype.equivFin (Conf (r + 2))
-          let B : (Fin (r + 2) → Fin 2) →
-              Matrix (Fin (Fintype.card (Conf (r + 2)))) (Fin 1) ℂ :=
-            fun ε i j => (F.Qproj (finsetOfBinWord ε) * x) (e.symm i) j
-          have hB : ∀ ε, ε ≠ (fun _ => 1) → B ε = 0 := by
-            intro ε hε
-            ext i j
-            simpa [B] using congrArg (fun A : Matrix (Conf (r + 2)) (Fin 1) ℂ =>
-              A (e.symm i) j) (hzero ε hε)
-          have hsingle := binaryWordMatrixSum_eq_of_eq_zero (r + 1) (fun _ => 1) B hB
-          ext i j
-          have hi := congrArg
-            (fun A : Matrix (Fin (Fintype.card (Conf (r + 2)))) (Fin 1) ℂ => A (e i) j) hsingle
-          simpa only [binaryWordMatrixSum_eq_sum, Matrix.sum_apply, B,
-            Equiv.symm_apply_apply] using hi
+          obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering (r + 2)
+          apply numberedColumn_injective hord hσ
+          calc numberedColumn σ (∑ ε : Fin (r + 2) → Fin 2, F.Qproj (finsetOfBinWord ε) * x)
+              = binaryWordMatrixSum (r + 1) (fun ε => numberedColumn σ (F.Qproj (finsetOfBinWord ε) * x)) := by
+                rw [numberedColumn_sum, binaryWordMatrixSum_eq_sum]
+            _ = numberedColumn σ (F.Qproj (finsetOfBinWord (fun _ => 1)) * x) :=
+                binaryWordMatrixSum_eq_of_eq_zero (r + 1) (fun _ => 1) _ (fun ε h => by rw [hzero ε h]; rfl)
 
 /-- 本文の、固有値がすべてある二進語の値に等しいこと。 -/
 theorem exists_minusLambda_eq_of_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)

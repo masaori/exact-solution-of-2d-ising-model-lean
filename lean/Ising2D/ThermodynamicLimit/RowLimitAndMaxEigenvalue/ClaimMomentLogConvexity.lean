@@ -364,10 +364,14 @@ theorem real_bilinear_value_eq_zero_of_mulVec_eq_zero (u : Conf M → ℝ)
     realBilinearValue hd u (realMatrixOfRealEntries W hW.1) u = 0 := by
   set WR := realMatrixOfRealEntries W hW.1
   obtain ⟨d, τ, hord, hτ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
-  have hdPow : d = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
-    have h := finset_sum_conf_real_eq_finite_sum_over_multi_indices M d hord τ hτ (fun _ => (1 : ℝ))
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
-    exact_mod_cast h.symm
+  have hdPow : d = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 全単射 `ν^{-1}` の両側の元の個数を比べる）
+    have hbij : Function.Bijective τ := by
+      refine ⟨fun a b hab => (finIndexToZZ_bijective_onto_index_set d).1 a b ?_, fun I => ?_⟩
+      · rw [← hτ a, ← hτ b, hab]
+      · obtain ⟨k, hk⟩ := hord I
+        exact ⟨k, kronecker_numbering_injective _ _ (by rw [hτ, hk])⟩
+    have h := Fintype.card_of_bijective hbij
+    rwa [Fintype.card_fin, card_conf_nat] at h
   calc realBilinearValue hd u WR u
       = ∑ k, ∑ l, u k * WR k l * u l := realMatrix_conf_bilinear_value_apply u u WR
                                                                             -- `def_real_bilinear_value`

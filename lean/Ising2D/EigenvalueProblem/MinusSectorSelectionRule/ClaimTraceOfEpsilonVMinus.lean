@@ -27,6 +27,10 @@ Lean は `K_1, K_2 > 0` を仮定しない（本文の仮定より弱い仮定�
 
 必要十分版は置かない（(+) の側の `trace_of_epsilon_V_plus` も置いていない。理由は (+) の側の `ClaimTraceEpsilonVPlusClosedForm.lean` の冒頭と同じ）。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfConstantRealIsPower
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusClosedForm
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimTraceOfEpsilonVMinusReduction
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
@@ -86,11 +90,26 @@ private theorem mulVec_basisVec_configBasisIso_apply_minus
     _ = X (configBasisIso M s') (configBasisIso M s) :=
       complex_numbers_form_a_field_mul_one _
 
+/-- `σ^x` は 2 成分のベクトルの成分を入れ替える（`σ^x` の成分は `def_pauli_matrices`）。 -/
+private theorem pauliX_mulVec_eq_swap (v : Fin 2 → ℂ) : pauliX *ᵥ v = ![v 1, v 0] := by
+  funext i
+  fin_cases i
+  · calc (pauliX *ᵥ v) 0
+        = 0 * v 0 + 1 * v 1 := by rw [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
+      _ = 0 + 1 * v 1 := by rw [complex_zero_times_is_zero]
+      _ = 1 * v 1 := complex_zero_plus_is_original _
+      _ = v 1 := complex_numbers_form_a_field_one_mul _
+  · calc (pauliX *ᵥ v) 1
+        = 1 * v 0 + 0 * v 1 := by rw [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; rfl
+      _ = 1 * v 0 + 0 := by rw [complex_zero_times_is_zero]
+      _ = 1 * v 0 := complex_numbers_form_a_field_add_zero _
+      _ = v 0 := complex_numbers_form_a_field_one_mul _
+
 private theorem pauliX_mulVec_single (b : Fin 2) :
     pauliX *ᵥ (Pi.single b (1 : ℂ)) = Pi.single (flipIdx b) 1 := by
+  rw [pauliX_mulVec_eq_swap]
   funext i
-  fin_cases b <;> fin_cases i <;>
-    simp [pauliX, Matrix.mulVec, dotProduct, Fin.sum_univ_two, flipIdx, Pi.single]
+  fin_cases b <;> fin_cases i <;> rfl
 
 private theorem epsilon_mulVec_basisVec_minus (hM : 2 ≤ M) (I : Conf M) :
     epsilon M *ᵥ basisVec I = basisVec (flipConf I) := by
@@ -350,7 +369,7 @@ theorem trace_epsilon_VMinusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ)
   = (2exp(-K_2)cosh K_1)^{M_col} - (2exp(K_2)sinh K_1)^{M_col}`。
 (+) の側の `spin_sums_combination_eq_closed_form` と同じ 8 段で、二項の和が差に替わる。
 人手の `M_col` は Lean の `n + 1`（`M_col - 1 ≥ 1` は `1 ≤ n`）。人手の冪 `x^n := ∏_{j=1}^{n} x` は Lean の `x ^ n` で、
-両者を行き来する段は `Fin.prod_const` を引く。人手 3 の根拠 `def_finite_product_of_real_numbers` の帰納の式は、
+両者を行き来する段は `finite_product_of_constant_real_is_power` を引く。人手 3 の根拠 `def_finite_product_of_real_numbers` の帰納の式は、
 冪へ移した形 `x^{n+1} = x^n x`（Lean の `pow_succ`）で読む。 -/
 theorem spin_sums_difference_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : ℝ) :
     Real.cosh K1 * (Real.exp (-(K2 * ((n + 1 : ℕ) : ℝ)))
@@ -391,7 +410,7 @@ theorem spin_sums_difference_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
     _ = (∏ _j : Fin (n + 1), Real.exp (-K2)) * (∏ _j : Fin (n + 1), 2 * Real.cosh K1)
         - (∏ _j : Fin (n + 1), Real.exp K2) * (∏ _j : Fin (n + 1), 2 * Real.sinh K1) := by
         -- 人手 6: 冪の定義 `x^n := ∏_{j=1}^{n} x`（2 か所へ同時に、右辺から左辺へ）
-        rw [Fin.prod_const (n + 1) (2 * Real.cosh K1), Fin.prod_const (n + 1) (2 * Real.sinh K1)]
+        rw [finite_product_of_constant_real_is_power n (2 * Real.cosh K1), finite_product_of_constant_real_is_power n (2 * Real.sinh K1)]
     _ = (∏ _j : Fin (n + 1), Real.exp (-K2) * (2 * Real.cosh K1))
         - (∏ _j : Fin (n + 1), Real.exp K2 * (2 * Real.sinh K1)) := by
         -- 人手 7: `finite_product_of_real_products`（2 か所へ同時に、右辺から左辺へ）
@@ -399,7 +418,7 @@ theorem spin_sums_difference_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
           finite_product_of_real_products n (fun _ => Real.exp K2) (fun _ => 2 * Real.sinh K1)]
     _ = (2 * Real.exp (-K2) * Real.cosh K1) ^ (n + 1) - (2 * Real.exp K2 * Real.sinh K1) ^ (n + 1) := by
         -- 人手 8: ℝ の積の可換律・結合律と冪の定義
-        rw [Fin.prod_const, Fin.prod_const]
+        rw [finite_product_of_constant_real_is_power n, finite_product_of_constant_real_is_power n]
         ac_rfl
 
 /-- **人手 `trace_of_epsilon_V_minus`**:

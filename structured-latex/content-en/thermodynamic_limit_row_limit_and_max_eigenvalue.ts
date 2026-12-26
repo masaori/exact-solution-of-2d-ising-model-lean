@@ -1465,7 +1465,9 @@ a
         math(String.raw`\|x\|>0`),
         "; by ",
         ref("square_of_real_number_is_product"),
-        " and positivity of a product of positive reals, ",
+        " and positivity of a product of positive reals (",
+        ref("real_product_of_positives_is_positive"),
+        "), ",
         math(String.raw`a=\|x\|^2>0`),
         ". Since ",
         math(String.raw`\|x\|>0`),
@@ -1644,7 +1646,7 @@ x^\top W_{\mathbb{R}}x
 &=\sum_{k=1}^{d}y_k\sum_{l=1}^{d}(W_{\mathbb{R}})_{kl}\,x_l
 &&\bigl(\because\ y=W_{\mathbb{R}}x\ \text{: its entries, }\blkref{def_real_matrix_vector_product}\ (m, n \to d,\ P \to W_{\mathbb{R}},\ x \to x)\bigr)\\
 &=\sum_{k=1}^{d}\sum_{l=1}^{d}y_k\,(W_{\mathbb{R}})_{kl}\,x_l
-&&\bigl(\because\ \mathbb{R}\ \text{: distributivity and associativity of multiplication,}\ y_k((W_{\mathbb{R}})_{kl}x_l)=(y_k(W_{\mathbb{R}})_{kl})x_l\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{: distributivity and associativity of multiplication,}\ y_k((W_{\mathbb{R}})_{kl}x_l)=(y_k(W_{\mathbb{R}})_{kl})x_l\text{. }\blkref{finite_sum_of_real_scalar_multiples}\bigr)\\
 &=y^\top W_{\mathbb{R}}x
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to d,\ P \to W_{\mathbb{R}},\ x \to y,\ y \to x)\bigr)
 \end{aligned}`),
@@ -3373,7 +3375,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=|z_{j_0}|\,|z_{j_0}|
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to |z_{j_0}|)\bigr)\\
 &>0
-&&\bigl(\because\ \text{the above}\ |z_{j_0}| > 0\ \text{and }\mathbb{R}\ \text{as an ordered field (}\blkref{set_and_algebra_notation}\text{): a product of positive reals is positive}\bigr)
+&&\bigl(\because\ \text{the above}\ |z_{j_0}| > 0\ \text{and }\mathbb{R}\ \text{as an ordered field: a product of positive reals is positive (}\blkref{real_product_of_positives_is_positive}\text{)}\bigr)
 \end{aligned}`),
       paragraph([
         "holds. Assuming ",
@@ -3491,7 +3493,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=\|z\|^2\,\bigl(w^\top (W_{\mathbb{R}})^nw\bigr)
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &>0
-&&\bigl(\because\ \text{the above}\ \|z\|^2 > 0\ \text{and}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{and }\mathbb{R}\ \text{as an ordered field (}\blkref{set_and_algebra_notation}\text{): a product of positive reals is positive}\bigr)
+&&\bigl(\because\ \text{the above}\ \|z\|^2 > 0\ \text{and}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{and }\mathbb{R}\ \text{as an ordered field: a product of positive reals is positive (}\blkref{real_product_of_positives_is_positive}\text{)}\bigr)
 \end{aligned}`),
       paragraph([
         "holds. In either case ",
@@ -3855,6 +3857,8 @@ r^{p+1}
         math(String.raw`r^p > 0`),
         ", ",
         math(String.raw`r > 0`),
+        ", ",
+        ref("real_product_of_positives_is_positive"),
         "), so (a) holds for ",
         math(String.raw`p+1`),
         ", and",
@@ -3908,6 +3912,9 @@ s^{p+1} - r^{p+1}
         math(String.raw`r \to c,\ s \to c+1,\ p \to n-1`),
         "), we have ",
         math(String.raw`n\,c^{n-1} > 0`),
+        " (",
+        ref("real_product_of_positives_is_positive"),
+        ")",
         ", ",
         "by ",
         ref("real_inverse_of_positive_is_positive"),

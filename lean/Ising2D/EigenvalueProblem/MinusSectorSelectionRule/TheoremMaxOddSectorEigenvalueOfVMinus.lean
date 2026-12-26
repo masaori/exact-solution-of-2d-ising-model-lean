@@ -37,6 +37,8 @@
 
 必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimOddSectorEigenvaluesOfVMinus
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGammaIntegerMomentumPositive
@@ -146,7 +148,7 @@ variable {M : ℕ} (F : HatFermiSetup M)
 theorem hatGval_eq_sum_fin (T : Finset (HatIdx M)) :
     F.gval T = ∑ j : Fin M, hatEpsilon F.P M (hatIdxOfFin j).1 * ((if hatIdxOfFin j ∈ T then (1 : ℝ) else 0) - 1 / 2) := by
   rw [gval]                                             -- `eigenvalues_of_hat_Vprime` の `ĝ` の定義
-  exact (Fintype.sum_bijective hatIdxOfFin ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _ _ (fun _ => rfl)).symm
+  exact finset_sum_real_eq_finite_sum_over_numbering hatIdxOfFin ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _
                                                         -- 和の添字 `μ ∈ 𝓜̂` を `μ = 1,…,M_col` と読む（`def_hat_index_set`）
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の準備: `ĝ`（`eigenvalues_of_hat_Vprime`）と `Λ̂_δ`（`def_hat_Lambda_epsilon`）の定義より、
@@ -237,7 +239,7 @@ theorem gval_hatOddSectorMaxWord_sub_gval (T : Finset (HatIdx (r + 2))) :
     _ = (∑ j : Fin (r + 1), gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1)
             * (1 - b T (Fin.castSucc j)))
           + (-(zeroModeEnergy F.P * b T (Fin.last (r + 1)))) := by
-          rw [zero_sub, mul_neg]                        -- ℝ で `e(0)(0 − p) = −(e(0)p)`（`p → ε_{M_col}`。`set_and_algebra_notation`）
+          rw [zero_sub, real_times_negation_is_negation_of_product] -- ℝ で `e(0)(0 − p) = −(e(0)p)`（`p → ε_{M_col}`。`set_and_algebra_notation`）
     _ = (∑ j : Fin (r + 1), gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1)
             * (1 - b T (Fin.castSucc j)))
           - zeroModeEnergy F.P * b T (Fin.last (r + 1)) := (sub_eq_add_neg _ _).symm
@@ -306,7 +308,7 @@ theorem gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one {T : Finset (HatIdx (
                 - zeroModeEnergy F.P := by rw [mul_one]
                                                         -- `1` は ℝ の乗法の単位元（`set_and_algebra_notation`）を右辺から左辺へ
           _ = gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j0) : HatIdx (r + 2)).1) * (1 - 0)
-                - zeroModeEnergy F.P := by rw [sub_zero]
+                - zeroModeEnergy F.P := by rw [real_minus_zero_is_self]
                                                         -- `real_minus_zero_is_self`（`a → 1`）を右辺から左辺へ
           _ = gammaFn F.P (thetaInteger (r + 2) (hatIdxOfFin (Fin.castSucc j0) : HatIdx (r + 2)).1)
                 * (1 - (if hatIdxOfFin (Fin.castSucc j0) ∈ T then (1 : ℝ) else 0)) - zeroModeEnergy F.P := by

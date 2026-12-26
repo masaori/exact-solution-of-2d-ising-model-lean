@@ -1447,7 +1447,9 @@ a
         math(String.raw`\|x\|>0`),
         " であり、",
         ref("square_of_real_number_is_product"),
-        " と正の実数どうしの積の正値性から ",
+        " と正の実数どうしの積の正値性（",
+        ref("real_product_of_positives_is_positive"),
+        "）から ",
         math(String.raw`a=\|x\|^2>0`),
         " である。",
         math(String.raw`\|x\|>0`),
@@ -1623,7 +1625,7 @@ x^\top W_{\mathbb{R}}x
 &=\sum_{k=1}^{d}y_k\sum_{l=1}^{d}(W_{\mathbb{R}})_{kl}\,x_l
 &&\bigl(\because\ y=W_{\mathbb{R}}x\ \text{の成分 }\blkref{def_real_matrix_vector_product}\ (m, n \to d,\ P \to W_{\mathbb{R}},\ x \to x)\bigr)\\
 &=\sum_{k=1}^{d}\sum_{l=1}^{d}y_k\,(W_{\mathbb{R}})_{kl}\,x_l
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\ y_k((W_{\mathbb{R}})_{kl}x_l)=(y_k(W_{\mathbb{R}})_{kl})x_l\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\ y_k((W_{\mathbb{R}})_{kl}x_l)=(y_k(W_{\mathbb{R}})_{kl})x_l\text{。}\blkref{finite_sum_of_real_scalar_multiples}\bigr)\\
 &=y^\top W_{\mathbb{R}}x
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to d,\ P \to W_{\mathbb{R}},\ x \to y,\ y \to x)\bigr)
 \end{aligned}`),
@@ -3341,7 +3343,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=|z_{j_0}|\,|z_{j_0}|
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to |z_{j_0}|)\bigr)\\
 &>0
-&&\bigl(\because\ \text{上の}\ |z_{j_0}| > 0\ \text{と、}\mathbb{R}\ \text{の順序体の公理（}\blkref{set_and_algebra_notation}\text{）より正数の積は正}\bigr)
+&&\bigl(\because\ \text{上の}\ |z_{j_0}| > 0\ \text{と、}\mathbb{R}\ \text{の順序体の公理より正数の積は正（}\blkref{real_product_of_positives_is_positive}\text{）}\bigr)
 \end{aligned}`),
       paragraph([
         "である。",
@@ -3459,7 +3461,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=\|z\|^2\,\bigl(w^\top (W_{\mathbb{R}})^nw\bigr)
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &>0
-&&\bigl(\because\ \text{上の}\ \|z\|^2 > 0\ \text{と}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{で、}\mathbb{R}\ \text{の順序体の公理（}\blkref{set_and_algebra_notation}\text{）より正数の積は正}\bigr)
+&&\bigl(\because\ \text{上の}\ \|z\|^2 > 0\ \text{と}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{で、}\mathbb{R}\ \text{の順序体の公理より正数の積は正（}\blkref{real_product_of_positives_is_positive}\text{）}\bigr)
 \end{aligned}`),
       paragraph([
         "である。いずれの場合も ",
@@ -3823,6 +3825,8 @@ r^{p+1}
         math(String.raw`r^p > 0`),
         "、",
         math(String.raw`r > 0`),
+        "、",
+        ref("real_product_of_positives_is_positive"),
         "）なので (a) が ",
         math(String.raw`p+1`),
         " で成り立ち、",
@@ -3876,6 +3880,9 @@ s^{p+1} - r^{p+1}
         math(String.raw`r \to c,\ s \to c+1,\ p \to n-1`),
         " に当てる）なので ",
         math(String.raw`n\,c^{n-1} > 0`),
+        "（",
+        ref("real_product_of_positives_is_positive"),
+        "）",
         "、",
         ref("real_inverse_of_positive_is_positive"),
         "（",
