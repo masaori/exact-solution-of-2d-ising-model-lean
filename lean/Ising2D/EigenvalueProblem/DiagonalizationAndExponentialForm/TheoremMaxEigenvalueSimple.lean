@@ -297,7 +297,7 @@ theorem checkBigLambda_lt_max_of_gammaFn (F : CheckFermiSetup M) (P : IsingParam
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の固有方程式に左から `Q̌_{ε'}` を掛ける鎖**:
 `V^{(+)}x = Λ̌_max x` なら `Λ̌_{ε'}(Q̌_{ε'}x) = Λ̌_max(Q̌_{ε'}x)`。人手の 5 行と 1 対 1 の calc。
 Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、`q → 1`・`p → 1` で引く人手の主張は
-左因子のスカラー倍は `Matrix.smul_mulVec`、右因子のスカラー倍は有限行列の具体版から得た
+左因子のスカラー倍は具体版 `smul_mulVec_tensorPow`、右因子のスカラー倍は有限行列の具体版から得た
 `mulVec_smul_confVec_max` を引き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。
 必要十分版 `NecSuf.eq_proj_of_eigen` の中の `hchain` が同じ 5 段の calc である。 -/
 theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
@@ -312,7 +312,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
       = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • (F.Qproj T).mulVec x :=
   calc ((checkBigLambda F g s2 T : ℝ) : ℂ) • (F.Qproj T).mulVec x
       = (((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T).mulVec x :=
-        (Matrix.smul_mulVec _ _ _).symm
+        (smul_mulVec_tensorPow _ _ _).symm
                                                         -- `scalar_multiple_factors_out_of_left_factor`（`p → 1`）を右辺から左辺へ
     _ = (F.Qproj T * VPlus M s2 K1 K2star).mulVec x := by
         rw [hL T]

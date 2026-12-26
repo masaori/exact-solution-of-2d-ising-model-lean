@@ -1408,7 +1408,7 @@ x^\top W_{\mathbb{R}} x
 &= \sqrt{1 + 0 + \cdots + 0}^{\,(\mathbb{R}_{\ge 0})}
   &&\bigl(\because\ \text{the above}\ |(e_1)_1|^2 = 1\ \text{and}\ |(e_1)_i|^2 = 0\ (i \geq 2)\ \text{applied to each term; the sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left}\bigr)\\
 &= \sqrt{1}^{\,(\mathbb{R}_{\ge 0})}
-  &&\bigl(\because\ \mathbb{R}\ \text{:}\ 1 + 0 = 1\ \text{applied from the left}\bigr)\\
+  &&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &= 1
   &&\bigl(\because\ \blkref{sqrt_of_real_one_is_one}\bigr)
 \end{aligned}`),
@@ -1922,11 +1922,11 @@ x^\top W_{\mathbb{R}}x
 &=\sqrt{0 + \cdots + 0 + |(e_k)_k|^2 + 0 + \cdots + 0}^{\,(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \text{the above}\ |(e_k)_i|^2 = 0\ (i \neq k)\ \text{applied to each term other than the}\ k\ \text{-th; the sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left; around}\ |(e_k)_k|^2\ \text{the number of terms equal to}\ 0\ \text{is}\ k-1\ \text{before it and}\ d-k\ \text{after it (none is written when the count is }0\ \text{)}\bigr)\\
 &=\sqrt{|(e_k)_k|^2}^{\,(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + a = a\ \text{and}\ a + 0 = a\ (a \in \mathbb{R})\ \text{applied from the left}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\sqrt{|1|^2}^{\,(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\sqrt{1^2}^{\,(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{: in the case}\ 1 \geq 0\ \text{,}\ |1| = 1\bigr)\\
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{: in the case}\ 1 \geq 0\ (\blkref{real_zero_less_than_one})\ \text{,}\ |1| = 1\bigr)\\
 &=\sqrt{1}^{\,(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{power_of_real_one_is_one}\ (m \to 2)\bigr)\\
 &=1
@@ -2056,7 +2056,7 @@ e_k^\top (W_{\mathbb{R}})^p e_k
 &=0 + \cdots + 0 + \sum_{j=1}^{d}(e_k)_k\,\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j + 0 + \cdots + 0
 &&\bigl(\because\ \text{the above fact that, for}\ i \neq k\ \text{, the inner sum is}\ 0\ \text{, applied to each term other than the}\ k\ \text{-th; the sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left; around the term with}\ i = k\ \text{the number of terms equal to}\ 0\ \text{is}\ k-1\ \text{before it and}\ d-k\ \text{after it (none is written when the count is }0\ \text{)}\bigr)\\
 &=\sum_{j=1}^{d}(e_k)_k\,\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\sum_{j=1}^{d}1\cdot\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j
@@ -2064,7 +2064,7 @@ e_k^\top (W_{\mathbb{R}})^p e_k
 &=0 + \cdots + 0 + \bigl((W_{\mathbb{R}})^p\bigr)_{kk}\,(e_k)_k + 0 + \cdots + 0
 &&\bigl(\because\ \text{the above, for}\ j \neq k\ \text{,}\ \bigl((W_{\mathbb{R}})^p\bigr)_{kj}(e_k)_j = 0\ \text{applied to each term other than the}\ k\ \text{-th; the number of terms equal to}\ 0\ \text{is}\ k-1\ \text{before it and}\ d-k\ \text{after it}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^p\bigr)_{kk}\,(e_k)_k
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^p\bigr)_{kk}\cdot 1
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\bigl((W_{\mathbb{R}})^p\bigr)_{kk}
@@ -2102,7 +2102,7 @@ u_l
 &=0 + \cdots + 0 + \bigl((W_{\mathbb{R}})^a\bigr)_{lk}\,(e_k)_k + 0 + \cdots + 0
 &&\bigl(\because\ \text{the above, for}\ j \neq k\ \text{,}\ \bigl((W_{\mathbb{R}})^a\bigr)_{lj}(e_k)_j = 0\ \text{applied to each term other than the}\ k\ \text{-th; the sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left; the number of terms equal to}\ 0\ \text{is}\ k-1\ \text{before it and}\ d-k\ \text{after it}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^a\bigr)_{lk}\,(e_k)_k
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^a\bigr)_{lk}\cdot 1
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\bigl((W_{\mathbb{R}})^a\bigr)_{lk}
@@ -2689,7 +2689,7 @@ y^\top I_{\mathbb{R}}y
 &=\sum_{k=1}^{d}\bigl(0 + \cdots + 0 + y_k\,(I_{\mathbb{R}})_{kk}\,y_k + 0 + \cdots + 0\bigr)
 &&\bigl(\because\ \text{the above}\ l \neq k\ \text{case}\ \bigl(y_k(I_{\mathbb{R}})_{kl}\bigr)y_l = 0\ \text{applied, for each}\ k\ \text{, to each term with}\ l \neq k\ \text{of the inner sum. The sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left. Before the term}\ l = k\ \text{the summand}\ 0\ \text{appears}\ k-1\ \text{times, and after it}\ d-k\ \text{times (when there are }0\ \text{such terms, none is written)}\bigr)\\
 &=\sum_{k=1}^{d}y_k\,(I_{\mathbb{R}})_{kk}\,y_k
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left, for each}\ k\ \text{simultaneously}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\ \text{, for each}\ k\ \text{simultaneously}\bigr)\\
 &=\sum_{k=1}^{d}y_k\,y_k
 &&\bigl(\because\ (I_{\mathbb{R}})_{kk} = 1\ \text{(}\blkref{def_real_identity_matrix}\text{)}\bigr)
 \end{aligned}`),
@@ -2796,7 +2796,7 @@ u^{(0)}_l
 &=0 + \cdots + 0 + (I_{\mathbb{R}})_{ll}\,x_l + 0 + \cdots + 0
 &&\bigl(\because\ \text{the above}\ m \neq l\ \text{case}\ (I_{\mathbb{R}})_{lm}x_m = 0\ \text{applied to each term other than term}\ l\ \text{. The sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left. Before it the summand}\ 0\ \text{appears}\ l-1\ \text{times, and after it}\ d-l\ \text{times (when there are }0\ \text{such terms, none is written)}\bigr)\\
 &=(I_{\mathbb{R}})_{ll}\,x_l
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=x_l
 &&\bigl(\because\ (I_{\mathbb{R}})_{ll} = 1\ \text{(}\blkref{def_real_identity_matrix}\text{)}\bigr)
 \end{aligned}`),
@@ -3605,13 +3605,13 @@ z^\top (W_{\mathbb{R}})^nz
 &=0 + \cdots + 0 + \sum_{j=1}^{d}(e_g)_g\,\bigl((W_{\mathbb{R}})^n\bigr)_{gj}\,(e_h)_j + 0 + \cdots + 0
 &&\bigl(\because\ \text{the above fact that for}\ i \neq g\ \text{the inner sum is}\ 0\ \text{, applied to each term other than term}\ g\ \text{. The sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left. Before the term}\ i = g\ \text{the summand}\ 0\ \text{appears}\ g-1\ \text{times, and after it}\ d-g\ \text{times (when there are }0\ \text{such terms, none is written)}\bigr)\\
 &=\sum_{j=1}^{d}(e_g)_g\,\bigl((W_{\mathbb{R}})^n\bigr)_{gj}\,(e_h)_j
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^n\bigr)_{gj}\,(e_h)_j
 &&\bigl(\because\ (e_g)_g = 1\bigr)\\
 &=0 + \cdots + 0 + \bigl((W_{\mathbb{R}})^n\bigr)_{gh}\,(e_h)_h + 0 + \cdots + 0
 &&\bigl(\because\ \text{the above}\ j \neq h\ \text{case}\ \bigl((W_{\mathbb{R}})^n\bigr)_{gj}(e_h)_j = 0\ \text{applied to each term other than}\ h\ \text{. Before it the summand}\ 0\ \text{appears}\ h-1\ \text{times, and after it}\ d-h\ \text{times}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^n\bigr)_{gh}\,(e_h)_h
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^n\bigr)_{gh}
 &&\bigl(\because\ (e_h)_h = 1\bigr)
 \end{aligned}`),
@@ -3708,7 +3708,7 @@ m_0
 &=\sum_{k=1}^{d}\bigl(0 + \cdots + 0 + x_k\,(I_{\mathbb{R}})_{kk}\,x_k + 0 + \cdots + 0\bigr)
 &&\bigl(\because\ \text{the above}\ l \neq k\ \text{case}\ \bigl(x_k(I_{\mathbb{R}})_{kl}\bigr)x_l = 0\ \text{applied, for each}\ k\ \text{, to each term with}\ l \neq k\ \text{of the inner sum. The sum is that of}\ \blkref{def_finite_sum_of_real_numbers}\ \text{, added from the left. Before the term}\ l = k\ \text{the summand}\ 0\ \text{appears}\ k-1\ \text{times, and after it}\ d-k\ \text{times (when there are }0\ \text{such terms, none is written)}\bigr)\\
 &=\sum_{k=1}^{d}x_k\,(I_{\mathbb{R}})_{kk}\,x_k
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ 0 + r = r\ \text{and}\ r + 0 = r\ (r \in \mathbb{R})\ \text{applied from the left, for each}\ k\ \text{simultaneously}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\ \text{, for each}\ k\ \text{simultaneously}\bigr)\\
 &=\sum_{k=1}^{d}x_kx_k
 &&\bigl(\because\ (I_{\mathbb{R}})_{kk} = 1\ \text{(}\blkref{def_real_identity_matrix}\text{)}\bigr)\\
 &=\sum_{k=1}^{d}x_k^2
@@ -4394,7 +4394,7 @@ Z(K_1,K_2)
         String.raw`\begin{aligned}
 \frac{\log 2}{\varepsilon}
 &> 0
-&&\left(\because\ \text{the preparation's }\log 2 > 0\text{ and }\varepsilon > 0\text{. Dividing a positive number by a positive number}\right).
+&&\left(\because\ \text{the preparation's }\log 2 > 0\text{ and }\varepsilon > 0\text{. Dividing a positive number by a positive number; }\blkref{real_inverse_of_positive_is_positive}\text{, }\blkref{real_product_of_positives_is_positive}\right).
 \end{aligned}`,
       ),
       paragraph([

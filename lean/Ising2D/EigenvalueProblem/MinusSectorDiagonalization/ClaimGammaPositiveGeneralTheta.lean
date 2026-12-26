@@ -32,7 +32,7 @@ private theorem gamma1R_sq_lt_of_le_one_general_theta (P : IsingParam) (θ : ℝ
   calc gamma1R P.const θ ^ 2
       = gamma1R P.const θ * gamma1R P.const θ := square_of_real_number_is_product _
     _ ≤ 1 * gamma1R P.const θ := mul_le_mul_of_nonneg_right hle hg0.le
-    _ ≤ 1 * 1 := mul_le_mul_of_nonneg_left hle zero_le_one
+    _ ≤ 1 * 1 := mul_le_mul_of_nonneg_left hle real_zero_less_than_one.le
     _ = 1 := mul_one 1
 
 /-- 本文 `gamma1_gt_1_general_theta`。 -/

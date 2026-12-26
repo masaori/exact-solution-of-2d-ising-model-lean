@@ -239,7 +239,7 @@ T_B(I)
 [ab, c]
 &= (ab)c - c(ab) &&\bigl(\because\ \blkref{def_matrix_commutator}\bigr) \\
 &= abc - cab &&\bigl(\because \text{associativity of matrix multiplication: }\blkref{mat_mult_associative}\bigr) \\
-&= abc + acb - acb - cab &&\bigl(\because\ acb - acb = O\bigr) \\
+&= abc + acb - acb - cab &&\bigl(\because\ acb - acb = O\text{, entrywise by }\blkref{complex_numbers_form_a_field}\text{ and }\blkref{def_complex_difference}\bigr) \\
 &= a(bc + cb) - acb - cab &&\bigl(\because \text{distributivity of matrix multiplication: }\blkref{mat_mult_distributes_over_sum_in_right_factor}\bigr) \\
 &= a(bc + cb) - (ac + ca)b &&\bigl(\because \text{distributivity of matrix multiplication: }\blkref{mat_mult_distributes_over_sum_in_left_factor}\bigr) \\
 &= a[b, c]_+ - [a, c]_+ b &&\bigl(\because\ \blkref{def_matrix_anticommutator}\bigr)
@@ -454,7 +454,7 @@ T_B(I)
 &= \sum_{j=1}^{n} \left(A_{ij}\,v_j - B_{ij}\,v_j\right)
    &&\bigl(\because \text{a difference of finite sums is the sum of the termwise differences}\bigr) \\
 &= \sum_{j=1}^{n} \left(A_{ij} - B_{ij}\right) v_j
-   &&\bigl(\because \text{distributivity}\bigr) \\
+   &&\bigl(\because \blkref{complex_numbers_form_a_field}\ \text{(distributivity) with}\ \blkref{def_complex_difference}\text{ and }\blkref{negation_times_complex_is_negation_of_product_in_cc}\bigr) \\
 &= \sum_{j=1}^{n} (A - B)_{ij}\,v_j
    &&\bigl(\because \blkref{def_matrix_difference}\bigr) \\
 &= ((A - B) v)_i
@@ -509,7 +509,7 @@ T_B(I)
 &= \sum_{j=1}^{n} A_{ij}\,(u_j - w_j)
    &&\bigl(\because \blkref{def_matrix_difference}\bigr) \\
 &= \sum_{j=1}^{n} \left(A_{ij}\,u_j - A_{ij}\,w_j\right)
-   &&\bigl(\because \text{distributivity}\bigr) \\
+   &&\bigl(\because \blkref{complex_numbers_form_a_field}\ \text{(distributivity) with}\ \blkref{def_complex_difference}\text{ and }\blkref{complex_times_negation_is_negation_of_product_in_cc}\bigr) \\
 &= \sum_{j=1}^{n} A_{ij}\,u_j - \sum_{j=1}^{n} A_{ij}\,w_j
    &&\bigl(\because \text{a difference of finite sums is the sum of the termwise differences}\bigr) \\
 &= (Au)_i - (Aw)_i

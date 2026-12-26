@@ -25,7 +25,7 @@
 - ノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス `Matrix.frobeniusNormedAddCommGroup`）。
   収束は `def_matrix_norm` の収束で、Lean の `Tendsto … atTop (𝓝 …)` の行列の位相は Frobenius ノルムの与える位相と定義として同じ
   （`tensorPow_sequence_tendsto_iff`）。劣乗法性 `matrix_norm_submultiplicativity` は具体版 `matrix_norm_submultiplicativity`、
-  `matrix_norm_triangle_inequality` (2)(3) は `norm_smul`・`norm_sum_le`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
+  `matrix_norm_triangle_inequality` (2)(3) は `matrix_norm_smul`・`matrix_norm_add_le`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
 - 人手の (1) は「極限が存在する」で、`def_exp` (1) はその極限を `exp(A)` と定める。Lean の `exp(A)` は mathlib の
   `NormedSpace.exp A`（級数 `∑' (m!)⁻¹A^m` の和。`def_exp` の具体版 `matrix_exp_eq_tsum`。`TensorPow M` の `matExp A` はこれの名前）なので、
   (1) を「`S_N(A) → exp(A)`」の形で述べる。
@@ -114,7 +114,7 @@ theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
         refine add_le_add ?_ le_rfl                         -- Step 1
         rw [Finset.sum_range, Finset.sum_range]
         exact finite_sum_of_real_numbers_is_monotone _ _ _ fun m =>
-          div_le_div_of_nonneg_right (norm_matrix_pow_le A (m + 1) (by omega)) (Nat.cast_nonneg _)
+          div_le_div_of_nonneg_right (norm_matrix_pow_le A (m + 1) (by omega)) (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))
     _ = ‖(1 : Matrix n n 𝕂)‖ + (realExpPartialSum ‖A‖ N - 1) := by
         rw [hEN]; ring                                      -- `real_exp_series_converges` の `E_N(a)` の定義（`a → ‖A‖`）
     _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpPartialSum ‖A‖ N := by linarith  -- `1 ≥ 0`

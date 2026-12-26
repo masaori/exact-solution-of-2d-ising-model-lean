@@ -14,6 +14,9 @@
 必要十分版は置かない。理由は章 011 の `ThermodynamicLimit/RowLimitAndMaxEigenvalue/DefinitionRayleighSup.lean` と同じで、
 `sSup` は ℝ の完備性そのものであり、ほどく余地がないこと。
 -/
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.DefinitionSectorRayleighSup
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealVectorInclusion
@@ -106,6 +109,24 @@ theorem vecMul_conjTranspose_star {n : Type*} [Fintype n] (A : Matrix n n ℂ) (
     _ = star (∑ k, A m k * w k) := (star_finset_sum_of_complex _ _).symm
     _ = star (A *ᵥ w) m := rfl
 
+/-- `∑_i u_i (∑_k B_{ik}w_k) = ∑_k (∑_i u_iB_{ik}) w_k`（分配律・積の結合律・二重和の順序の入れ替え）。 -/
+private theorem dotProduct_mulVec_eq_vecMul_dotProduct {n : Type*} [Fintype n] [Nonempty n] (B : Matrix n n ℂ) (u w : n → ℂ) :
+    u ⬝ᵥ (B *ᵥ w) = (u ᵥ* B) ⬝ᵥ w :=
+  calc u ⬝ᵥ (B *ᵥ w)
+      = ∑ i, u i * ∑ k, B i k * w k := rfl
+    _ = ∑ i, ∑ k, u i * (B i k * w k) := Finset.sum_congr rfl fun i _ => Finset.mul_sum _ _ _
+    _ = ∑ i, ∑ k, (u i * B i k) * w k :=
+        Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ =>
+          (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+    _ = ∑ k, ∑ i, (u i * B i k) * w k := Finset.sum_comm
+    _ = ∑ k, (∑ i, u i * B i k) * w k := Finset.sum_congr rfl fun k _ => by
+        obtain ⟨m, hm⟩ : ∃ m, Fintype.card n = m + 1 :=
+          Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+        let e : n ≃ Fin (m + 1) := (Fintype.equivFin n).trans (finCongr hm)             -- 添字に番号を付けて `finite_sum_of_complex_numbers_times_complex_number` を当てる
+        rw [← e.symm.sum_comp fun i => (u i * B i k) * w k, ← e.symm.sum_comp fun i => u i * B i k]
+        exact finite_sum_of_complex_numbers_times_complex_number _ _ _
+    _ = (u ᵥ* B) ⬝ᵥ w := rfl
+
 /-- **人手 `check_number_operator_is_hermitian` の主張の最後の式**: `x^* Q̌_ε x = ‖Q̌_ε x‖²`（`x ∈ ℂ^{2^{M_col}}`）。
 人手の `ε ∈ {0,1}^{M̌}` は Lean では `T := {μ ∈ M̌ ∣ ε(μ) = 1} : Finset (Fin M)` で表す。 -/
 theorem CheckFermi.star_dotProduct_Qproj_mulVec (F : CheckFermi M) (T : Finset (Fin M)) (v : Conf M → ℂ) :
@@ -116,7 +137,7 @@ theorem CheckFermi.star_dotProduct_Qproj_mulVec (F : CheckFermi M) (T : Finset (
     _ = star v ⬝ᵥ (((F.Qproj T)ᴴ * F.Qproj T) *ᵥ v) := by rw [F.Qproj_conjTranspose]
                                       -- 2 行目: (4) の `Q̌_ε^* = Q̌_ε`
     _ = (star v ᵥ* (F.Qproj T)ᴴ) ⬝ᵥ (F.Qproj T *ᵥ v) := by
-        rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec]
+        rw [mat_mult_associative_mulVec_tensorPow, dotProduct_mulVec_eq_vecMul_dotProduct]
                                       -- 3〜5 行目: `def_conjugate_bilinear_value`・`mat_mult`・分配律と和の並べ替え
     _ = star (F.Qproj T *ᵥ v) ⬝ᵥ (F.Qproj T *ᵥ v) := by rw [vecMul_conjTranspose_star]
                                       -- 6〜8 行目: `complex_conjugate_of_product`・`complex_conjugate_of_sum` と `w = Q̌_ε x` の置き方

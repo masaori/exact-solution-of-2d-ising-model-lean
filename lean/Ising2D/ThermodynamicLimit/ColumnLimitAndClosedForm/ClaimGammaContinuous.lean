@@ -66,7 +66,7 @@ theorem gamma_is_continuous (P : IsingParam) : Continuous (gammaFn P) := by
   -- `def_arccosh` の右辺が定まることの鎖の二行目: `y ≥ 1`, `√(y²−1) ≥ 0` から `y + √(y²−1) ≥ 1 > 0`。
   -- 値は `ℝ_{>0}` に入る
   have hpos : ∀ y ∈ Set.Ici (1 : ℝ), 0 < y + √(y ^ 2 - 1) := fun y hy =>
-    lt_of_lt_of_le real_zero_less_than_one (le_add_of_le_of_nonneg hy (Real.sqrt_nonneg _))
+    lt_of_lt_of_le real_zero_less_than_one (le_add_of_le_of_nonneg hy (real_sqrt_nonneg_and_sq _ (hsq_nonneg y hy)).1)
   -- `arccosh : [1,∞) → ℝ` は連続（前の写像の値が `log : ℝ_{>0} → ℝ` の定義域に入るので、その連続性と合成）
   have hstep2 : ContinuousOn Real.arcosh (Set.Ici 1) := by
     show ContinuousOn (fun y : ℝ => Real.log (y + √(y ^ 2 - 1))) (Set.Ici 1)

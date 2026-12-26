@@ -278,7 +278,7 @@ theorem integral_inv_sqrt_pi_bounds {δ : ℝ} (hδ : 0 < δ) :
   have hpine : Real.pi ≠ 0 := ne_of_gt hpi
   have hδne : δ ≠ 0 := ne_of_gt hδ
   have hy : (0:ℝ) < Real.pi / (2 * δ) :=
-    div_pos hpi (real_product_of_positives_is_positive _ _ (by norm_num) hδ)
+    div_real_pos hpi (real_product_of_positives_is_positive _ _ (by norm_num) hδ)
   obtain ⟨hlo, hhi⟩ := arsinh_log_bounds hy
   have hlog : Real.log (2 * (Real.pi / (2 * δ))) = Real.log (Real.pi / δ) := by
     congr 1; field_simp

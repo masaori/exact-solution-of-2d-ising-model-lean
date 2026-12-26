@@ -24,8 +24,8 @@ private theorem intCast_pos_of_two_le {M : ℤ} (hM : 2 ≤ M) : (0 : ℝ) < (M 
   exact lt_of_lt_of_le real_zero_less_than_one
     (inclusion_zz_to_rr_of_positive_is_at_least_one M.toNat hMn)
 
-private theorem sqrtMInt_ne_zero {M : ℤ} (hM : 2 ≤ M) : sqrtMInt M ≠ 0 := by
-  simpa [sqrtMInt] using (sqrt_of_positive_real_is_positive _ (intCast_pos_of_two_le hM)).ne'
+private theorem sqrtMInt_ne_zero {M : ℤ} (hM : 2 ≤ M) : sqrtMInt M ≠ 0 := fun h =>
+    (sqrt_of_positive_real_is_positive _ (intCast_pos_of_two_le hM)).ne' (congrArg Complex.re h)
 
 noncomputable def aGeneralC (K : IsingConst) (M : ℤ) (θ : ℝ) : ℂ :=
   1 / (2 * sqrtMInt M * gamma2 K (-θ))

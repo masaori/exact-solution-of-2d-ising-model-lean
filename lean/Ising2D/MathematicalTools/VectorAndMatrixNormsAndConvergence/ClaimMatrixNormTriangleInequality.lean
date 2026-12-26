@@ -71,7 +71,8 @@ theorem matrix_norm_sq_eq_sum_sq (A : Matrix n n 𝕂) : ‖A‖ ^ 2 = ∑ i, �
 /-- 人手 Step 2 の (1): `‖A‖ ≥ 0`、`‖A‖ = 0 ⟺ A = O`。 -/
 theorem matrix_norm_nonneg_and_eq_zero_iff (A : Matrix n n 𝕂) : 0 ≤ ‖A‖ ∧ (‖A‖ = 0 ↔ A = 0) := by
   have h0 : 0 ≤ ‖A‖ := by
-    rw [matrix_norm_eq_sqrt_sum_sq]; exact Real.sqrt_nonneg _   -- `definition_of_sqrt_r_positive`
+    rw [matrix_norm_eq_sqrt_sum_sq]
+    exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).1   -- `definition_of_sqrt_r_positive`
   refine ⟨h0, ?_⟩
   calc ‖A‖ = 0
       ↔ ‖A‖ ^ 2 = 0 := ⟨fun h => by rw [h]; norm_num, fun h => pow_eq_zero_iff two_ne_zero |>.1 h⟩
@@ -236,7 +237,8 @@ theorem vector_norm_sq_eq_sum_sq (w : n → 𝕂) : ‖WithLp.toLp 2 w‖ ^ 2 = 
 theorem vector_norm_nonneg_and_eq_zero_iff (w : n → 𝕂) :
     0 ≤ ‖WithLp.toLp 2 w‖ ∧ (‖WithLp.toLp 2 w‖ = 0 ↔ w = 0) := by
   have h0 : 0 ≤ ‖WithLp.toLp 2 w‖ := by
-    rw [vector_norm_eq_sqrt_sum_sq]; exact Real.sqrt_nonneg _   -- `definition_of_sqrt_r_positive`
+    rw [vector_norm_eq_sqrt_sum_sq]
+    exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => sq_nonneg _)).1   -- `definition_of_sqrt_r_positive`
   refine ⟨h0, ?_⟩
   calc ‖WithLp.toLp 2 w‖ = 0
       ↔ ‖WithLp.toLp 2 w‖ ^ 2 = 0 :=

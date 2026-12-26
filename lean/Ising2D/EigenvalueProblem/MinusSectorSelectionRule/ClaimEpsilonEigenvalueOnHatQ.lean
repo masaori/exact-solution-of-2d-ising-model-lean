@@ -259,7 +259,7 @@ theorem epsilon_mul_Qproj_mulVec {T : Finset (HatIdx M)} {q : Conf M → ℂ} {�
       = epsilon M *ᵥ (F.Qproj T *ᵥ x) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = epsilon M *ᵥ (c • q) := by rw [hc]              -- `Q̂_ε x = cq` の置き方
-    _ = c • (epsilon M *ᵥ q) := Matrix.mulVec_smul _ _ _
+    _ = c • (epsilon M *ᵥ q) := mulVec_smul_from_matrix _ _ _
                                                         -- `scalar_multiple_factors_out_of_right_factor`
     _ = c • (η • q) := by rw [hεq]                      -- `εq = η̂q` の置き方
     _ = (c * η) • q := scalar_multiple_is_associative_confVec _ _ _

@@ -54,7 +54,7 @@
 - 人手の `def_real_matrix_product`・`def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*`・`*ᵥ`（成分は和で `rfl`）、
   `def_real_bilinear_value` は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`。`𝓘_M` の外で述べる補題は `card_conf_is_at_least_one M`）で、定義を開いて `realMatrix_conf_bilinear_value_apply` で `𝓘_M` の上の二重の和にする。`‖·‖` は `vecNorm` である。
 - 人手の「`k` 以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = k then _ else 0` に書き、
-  「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
+  一つの項だけが残る行は `finite_sum_of_real_numbers_with_single_nonzero_term` を `real_sum_of_single_term` で当てる（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
   「各項は 0 以上なので和は 0 以上」「正の項があるので和は正」は mathlib の `Finset.sum_nonneg`・`Finset.sum_pos'` で書く
   （人手のこの 2 か所には参照が無い）。有限和から共通の因子をくくり出す・和へ配る行（人手の「`ℝ` の分配律」）は `finite_sum_of_real_scalar_multiples` を `𝓘_M` の上の和へ当てた
   `finite_sum_over_multi_indices_of_real_scalar_multiples`（掛ける数が右なら `_on_the_right`。`ClaimFiniteSumsOverMultiIndices.lean`）で書き、
@@ -95,8 +95,8 @@ theorem real_bilinear_value_of_real_identity_matrix (y : Conf M → ℝ) :
         · rw [if_neg h, hterm k l h]                                       -- 上の `l ≠ k` の項が `0` を各 `k` の内側の和の `l ≠ k` の各項へ
     _ = ∑ k, y k * I k k * y k := by
         refine Finset.sum_congr rfl fun k _ => ?_
-        rw [Finset.sum_ite_eq' Finset.univ k, if_pos (Finset.mem_univ k)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に、各 `k` へ同時に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に、各 `k` へ同時に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = ∑ k, y k * y k := by simp only [hI, Matrix.one_apply_eq, mul_one]   -- `(I_ℝ)_kk = 1`（`def_real_identity_matrix`）
 
 /-- 人手【`I_ℝ` と `W_ℝ` の正値性】の `y^⊤I_ℝy ≥ 0`（各項 `y_ky_k` は `0` 以上）。 -/
@@ -305,8 +305,8 @@ theorem power_zero_of_W_real_mulVec_apply (x : Conf M → ℝ) (l : Conf M) :
         · rw [if_pos h, h]
         · rw [if_neg h, hterm m h]                                         -- 上の `m ≠ l` の項が `0` を `l` 以外の各項へ
     _ = (1 : Matrix (Conf M) (Conf M) ℝ) l l * x l := by
-        rw [Finset.sum_ite_eq' Finset.univ l, if_pos (Finset.mem_univ l)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = x l := by rw [realMatrix_conf_one_apply.1 l, one_mul]               -- `(I_ℝ)_ll = 1`（`def_real_identity_matrix`）
 
 /-- 人手【`(W_ℝ)^ax` は零でない】の 7 行: `(W_ℝ)^{a+1} = W_ℝ(W_ℝ)^a`。 -/

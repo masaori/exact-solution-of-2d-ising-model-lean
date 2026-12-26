@@ -2773,7 +2773,7 @@ S_{M_{\mathrm{col}},k}
 &=2_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}-1_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ 1_{\mathbb C}\text{ is the multiplicative identity}\ (\blkref{complex_numbers_form_a_field})\bigr)\\
 &=(2_{\mathbb C}-1_{\mathbb C})(M_{\mathrm{col}})_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: distributivity}\bigr)\\
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: distributivity, with }\blkref{def_complex_difference}\text{ and }\blkref{negation_times_complex_is_negation_of_product_in_cc}\bigr)\\
 &=1_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ \blkref{inclusion_rr_to_cc},\ \blkref{definition_of_cc}\text{ and }\blkref{def_complex_difference}\text{ give }2_{\mathbb C}-1_{\mathbb C}=(2_{\mathbb R}-1_{\mathbb R},0_{\mathbb R})=(1_{\mathbb R},0_{\mathbb R})=1_{\mathbb C}\bigr)\\
 &=(M_{\mathrm{col}})_{\mathbb C}\cdot1_{\mathbb C}
@@ -6221,7 +6221,8 @@ b_n
         math(String.raw`\mathbb{R}`),
         ": limit). For ",
         math(String.raw`\varepsilon \in \mathbb{R}_{>0}`),
-        ", take ",
+        ", we have ",
+        math(String.raw`\varepsilon/(\kappa+1) > 0`), " (", ref("real_zero_less_than_one"), ", ", ref("real_inverse_of_positive_is_positive"), ", ", ref("real_product_of_positives_is_positive"), "); take ",
         math(String.raw`N_1, N_2 \in \mathbb{Z}_{\geq 0}`),
         " such that ",
         math(String.raw`u_N < \varepsilon/(\kappa+1)`),

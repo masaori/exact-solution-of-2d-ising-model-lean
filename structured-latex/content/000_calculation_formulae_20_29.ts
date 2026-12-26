@@ -3214,7 +3214,7 @@ a^{m+1}\, b^{m+1}
         math(String.raw`1 \ge 0`),
         " は ",
         math(String.raw`\mathbb{R}`),
-        " の順序で成り立つので ",
+        " の順序で成り立つ（", ref("real_zero_less_than_one"), "）ので ",
         math(String.raw`1 \in \mathbb{R}_{\ge 0}`),
         " であり、",
         ref("definition_of_sqrt_r_positive"),

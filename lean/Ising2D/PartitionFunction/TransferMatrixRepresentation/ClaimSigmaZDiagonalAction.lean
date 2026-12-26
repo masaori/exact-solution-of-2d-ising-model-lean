@@ -173,7 +173,7 @@ theorem pauliZ_mulVec_single (i : Fin 2) :
         funext j
         exact congrArg (fun A : Matrix (Fin 2) (Fin 1) ℂ => A j 0)
           (neg_eq_neg_one_smul_matrix (vecToColumn e)))
-    simpa [sgnC, sgn, e] using hv
+    simpa [-neg_smul, sgnC, sgn, e] using hv
 
 /-- `f_I = e_{i_1} ⊠ ⋯ ⊠ e_{i_M}`（`def_end_iso` と `def_kronecker` (1)）。Lean の `basisVec I` は `Pi.single I 1` で
 定義してあるので、これは Lean の定義を人手の定義の形へ読み替える段である。 -/

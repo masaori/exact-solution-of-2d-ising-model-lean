@@ -653,17 +653,17 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     rw [div_le_iff₀ hδpos]; linarith
   -- `−log cosh(κ/2) ≤ log(κ/δ) − log 2 ≤ 0`
   have hlog2c : Real.log 2 = Real.log (2 / Real.cosh (κ / 2)) + Real.log (Real.cosh (κ / 2)) := by
-    have h := (real_log_of_product (div_pos real_zero_less_than_two hcpos) hcpos).2
+    have h := (real_log_of_product (div_real_pos real_zero_less_than_two hcpos) hcpos).2
     rwa [div_mul_cancel₀ (2:ℝ) hcpos.ne'] at h
   have hρlb : -Real.log (Real.cosh (κ / 2)) ≤ Real.log (κ / δ) - Real.log 2 :=
     calc -Real.log (Real.cosh (κ / 2))
         = Real.log (2 / Real.cosh (κ / 2)) - Real.log 2 := by rw [hlog2c]; ring  -- real_log_of_product
       _ ≤ Real.log (κ / δ) - Real.log 2 := by
-          have := hlogle _ _ (div_pos real_zero_less_than_two hcpos) hratio_lb; linarith  -- real_log_strictly_increasing
+          have := hlogle _ _ (div_real_pos real_zero_less_than_two hcpos) hratio_lb; linarith  -- real_log_strictly_increasing
   have hρub : Real.log (κ / δ) - Real.log 2 ≤ 0 :=
     calc Real.log (κ / δ) - Real.log 2
         ≤ Real.log 2 - Real.log 2 := by
-          have := hlogle _ _ (div_pos h0 hδpos) hratio_ub; linarith  -- real_log_strictly_increasing
+          have := hlogle _ _ (div_real_pos h0 hδpos) hratio_ub; linarith  -- real_log_strictly_increasing
       _ = 0 := sub_self _
   set ρ : ℝ := Real.log (κ / δ) - Real.log 2 with hρdef
   -- `log(π/δ) = log(1/κ) + log(2π) + ρ`
@@ -673,7 +673,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       calc Real.pi / δ = (κ⁻¹ * κ) * (Real.pi / δ) := by rw [hκκ, one_mul]
         _ = (1 / κ * Real.pi) * (κ / δ) := by ring
     have hA := (real_log_of_product
-      (real_product_of_positives_is_positive _ _ (one_div_real_pos h0) hpi) (div_pos h0 hδpos)).2
+      (real_product_of_positives_is_positive _ _ (one_div_real_pos h0) hpi) (div_real_pos h0 hδpos)).2
     have hB := (real_log_of_product (one_div_real_pos h0) hpi).2
     have hC := (real_log_of_product real_zero_less_than_two hpi).2
     calc Real.log (Real.pi / δ)
@@ -1016,7 +1016,7 @@ private theorem Gsecond_neg_of_pos {κ : ℝ} (hκ : 0 < κ) :
   have hcomp := ((hpos.comp (-κ) (hasDerivAt_neg (-κ))).neg)
   have hfun : -(Gfirst ∘ Neg.neg) = Gfirst :=
     funext fun x => (Gfirst_eq_neg_Gfirst_neg x).symm
-  rw [hfun, mul_neg_one, real_double_negation] at hcomp
+  rw [hfun, real_times_negation_is_negation_of_product, mul_one, real_double_negation] at hcomp
   exact hcomp.deriv
 
 /-- Step 0 の合成関数の微分から得る `G''` の偶性。 -/
@@ -1038,7 +1038,7 @@ theorem hasDerivAt_Gfun {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfun (Gfirst κ
       (hasDerivAt_Gfun_pos (neg_pos.mpr hneg)).comp κ (hasDerivAt_neg κ)
     -- G(κ) = G(−κ)（Step 0 の鎖）なので、同じ関数 G の κ での微分
     have hfun : Gfun ∘ Neg.neg = Gfun := funext Gfun_neg
-    rw [hfun, mul_neg_one, ← Gfirst_eq_neg_Gfirst_neg] at hcomp
+    rw [hfun, real_times_negation_is_negation_of_product, mul_one, ← Gfirst_eq_neg_Gfirst_neg] at hcomp
     exact hcomp
   · exact hasDerivAt_Gfun_pos hpos
 
@@ -1054,7 +1054,7 @@ theorem hasDerivAt_Gfirst {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfirst (Gseco
       ((hasDerivAt_Gfirst_pos (neg_pos.mpr hneg)).comp κ (hasDerivAt_neg κ)).neg
     have hfun : (fun x => -(Gfirst ∘ Neg.neg) x) = Gfirst :=
       funext fun x => (Gfirst_eq_neg_Gfirst_neg x).symm
-    rw [hfun, mul_neg_one, real_double_negation, ← Gsecond_eq_Gsecond_neg _ hκ] at hcomp
+    rw [hfun, real_times_negation_is_negation_of_product, mul_one, real_double_negation, ← Gsecond_eq_Gsecond_neg _ hκ] at hcomp
     exact hcomp
   · exact hasDerivAt_Gfirst_pos hpos
 

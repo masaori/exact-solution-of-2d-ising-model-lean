@@ -21,6 +21,9 @@
 
 これは同じ具体的な行列の二つの係数体での表示を突き合わせる主張なので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimFirstTransferMatrixPauliForm
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToEigenspaces
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionSymmetrizedTransferMatrix
@@ -102,6 +105,23 @@ theorem physicalV2C_eq_map (K2 : ℝ) :
                                                     -- 本文の範囲外の `M = 0`: 項の無い和
   | succ n => rw [finite_sum_of_real_scalar_multiples_succ]
 
+/-- 実行列の積を成分ごとに `ℂ` へ埋め込む: `(AB)_ℂ = A_ℂ B_ℂ`。
+`real_matrix_of_real_entry_matrix_preserves_product` を、成分が全て実数の複素行列 `A_ℂ`, `B_ℂ` へ使う。 -/
+private theorem map_ofReal_of_product (A B : Matrix (Conf M) (Conf M) ℝ) :
+    (A * B).map Complex.ofRealHom = A.map Complex.ofRealHom * B.map Complex.ofRealHom := by
+  have hd : 1 ≤ Fintype.card (Conf M) := card_conf_is_at_least_one M
+  have hreal : ∀ C : Matrix (Conf M) (Conf M) ℝ,
+      MatrixHasRealEntries hd hd (C.map Complex.ofRealHom) := fun C I J => ⟨C I J, rfl⟩
+  have hback : ∀ C : Matrix (Conf M) (Conf M) ℝ,
+      realMatrixOfRealEntries (C.map Complex.ofRealHom) (hreal C) = C := fun C => by
+    ext I J
+    exact inclusion_rr_to_cc_is_injective (ofReal_realMatrixOfRealEntries_apply _ (hreal C) I J)
+  have hprod := real_matrix_of_real_entry_matrix_preserves_product_tensorPow
+    (A.map Complex.ofRealHom) (B.map Complex.ofRealHom) (hreal A) (hreal B)
+  rw [hback A, hback B] at hprod
+  ext I J
+  rw [← hprod, Matrix.map_apply, Complex.ofRealHom_eq_coe, ofReal_realMatrixOfRealEntries_apply]
+
 /-- **章 011 の実行列 `W` と複素 `TensorPow` 上の対称化転送行列は同じ成分を持つ。**
 
 左辺は人手の `V_1^{1/2}`, `V_2` から作る行列、右辺は章 011 の
@@ -110,7 +130,7 @@ theorem physicalSymTransferC_eq_map (K1 K2 : ℝ) :
     physicalSymTransferC M K1 K2 =
       (physicalSymTransferR M K1 K2).map Complex.ofRealHom := by
   rw [physicalSymTransferC, physicalSymTransferR, symTransfer,
-    Matrix.map_mul, Matrix.map_mul, ← physicalV1halfC_eq_map K1,
+    map_ofReal_of_product, map_ofReal_of_product, ← physicalV1halfC_eq_map K1,
     ← physicalV2C_eq_map K2]
 
 /-! ## セクター射影後の表示 -/

@@ -31,8 +31,8 @@ namespace Ising2D
 /-- **人手 `sqrt_of_real_one_is_one`**: `√1 = 1`。 -/
 theorem sqrt_of_real_one_is_one : Real.sqrt 1 = 1 := by
   have h1 : (1 : ℝ) ^ 2 = 1 := power_of_real_one_is_one 2                    -- `power_of_real_one_is_one`（`m → 2`）
-  have hs := real_sqrt_nonneg_and_sq 1 zero_le_one                                   -- `definition_of_sqrt_r_positive`（`x → 1`）: `√1 ≥ 0` と `(√1)^2 = 1`
-  exact (sqrt_nonnegative_existence_uniqueness 1 zero_le_one).unique ⟨hs.1, hs.2⟩ ⟨zero_le_one, h1⟩
+  have hs := real_sqrt_nonneg_and_sq 1 real_zero_less_than_one.le                                   -- `definition_of_sqrt_r_positive`（`x → 1`）: `√1 ≥ 0` と `(√1)^2 = 1`
+  exact (sqrt_nonnegative_existence_uniqueness 1 real_zero_less_than_one.le).unique ⟨hs.1, hs.2⟩ ⟨real_zero_less_than_one.le, h1⟩
                                                                               -- `y → 1` も `1 ≥ 0` と `1^2 = 1` を満たし、そのような `y` はただ一つ（`sqrt_nonnegative_existence_uniqueness`（`x → 1`））
 
 end Ising2D

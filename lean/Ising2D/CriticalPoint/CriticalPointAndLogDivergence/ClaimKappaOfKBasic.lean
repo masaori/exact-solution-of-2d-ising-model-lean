@@ -36,6 +36,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -499,7 +500,7 @@ theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.
         rfl
     _ = 4 * Real.cosh (2 * K) / Real.sinh (2 * K) ^ 2 := by
         -- `cosh 2K > 0`（`cosh_sinh_basic_properties` (1)）、`sinh² 2K > 0`
-        rw [neg_div, abs_neg, abs_of_pos (div_pos
+        rw [neg_div, abs_neg, abs_of_pos (div_real_pos
           (real_product_of_positives_is_positive _ _ (by norm_num) hc) (pow_pos hs 2))]
     _ = 4 * hCoshOverSinhSq (2 * K) := by
         -- `h` の定義
@@ -572,7 +573,7 @@ theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
       intro t ht
       have hs : 0 < Real.sinh (2 * t) :=
         real_sinh_pos_of_pos (by linarith [pos_of_mem_Dnbhd (hmem t ht)])
-      have : (0 : ℝ) ≤ 2 / Real.sinh (2 * t) := by positivity
+      have : (0 : ℝ) ≤ 2 / Real.sinh (2 * t) := (div_real_pos real_zero_less_than_two hs).le
       simp only [kappaDeriv]
       linarith
     rw [hconst, hFTC] at h2

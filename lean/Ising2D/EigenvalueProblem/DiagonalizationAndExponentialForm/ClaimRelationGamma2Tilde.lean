@@ -41,7 +41,8 @@ variable (K : IsingConst) (θ : ℝ)
 noncomputable def absGamma2 : ℝ := Real.sqrt (Complex.normSq (gamma2 K θ))
 
 /-- `|γ_2(θ)| ≥ 0`。 -/
-theorem absGamma2_nonneg : 0 ≤ absGamma2 K θ := Real.sqrt_nonneg _
+theorem absGamma2_nonneg : 0 ≤ absGamma2 K θ :=
+  (real_sqrt_nonneg_and_sq _ (Complex.normSq_nonneg _)).1
 
 /-- **人手証明 (1)**: `γ_2(-θ~_μ) = -\overline{γ_2(θ~_μ)}`（既存の定理の特殊化）。 -/
 theorem gamma2_neg_thetaTilde_eq (M : ℕ) (μ : ℤ) :

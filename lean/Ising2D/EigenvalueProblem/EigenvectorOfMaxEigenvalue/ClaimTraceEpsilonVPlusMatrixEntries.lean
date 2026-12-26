@@ -43,6 +43,9 @@ Lean も `negSpinConf_twice`（`def_negated_row_configuration` を 2 回と `−
 一般化できるのは、行列の列の読み取りと「行の成分が 1 つを除いて `0` なら積の成分は 1 項になる」（どちらも任意の半環・任意の有限添字の行列で成り立つ自明な事実）と、
 `{±1}` の符号反転の組合せだけである。必要十分版にしても何が本質的かについて情報を与えないので、置かない。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -393,7 +396,7 @@ private theorem sigmaX_mulVec_basisVec_kronecker (n : ℕ) (m : Fin (n + 1))
         simp only [Function.update_self]
         exact pauliX_mulVec_single_plus (I m)
       · rw [Function.update_of_ne h, Function.update_of_ne h]
-        exact Matrix.one_mulVec _
+        exact identity_matrix_mulVec _
     _ = basisVec (Function.update I m (flipIdx (I m))) := by
       rw [basisVec_eq_vecKron]
 
@@ -402,11 +405,11 @@ private theorem sigmaXPrefixProduct_mulVec_basisVec_kronecker (n : ℕ) :
     ∀ k, k ≤ n + 1 → ∀ I : Conf (n + 1),
       sigmaXPrefixProduct (n + 1) k *ᵥ basisVec I = basisVec (flipBelow k I)
   | 0, _, I => by
-      rw [sigmaXPrefixProduct, Matrix.one_mulVec]
+      rw [sigmaXPrefixProduct, identity_matrix_mulVec_tensorPow]
       exact congrArg basisVec (funext fun m => by simp [flipBelow])
   | k + 1, hk, I => by
       have hkM : k < n + 1 := by omega
-      rw [sigmaXPrefixProduct, dif_pos hkM, ← Matrix.mulVec_mulVec,
+      rw [sigmaXPrefixProduct, dif_pos hkM, mat_mult_associative_mulVec_tensorPow,
         sigmaX_mulVec_basisVec_kronecker n, sigmaXPrefixProduct_mulVec_basisVec_kronecker n k (by omega)]
       congr 1
       funext m

@@ -320,6 +320,15 @@ theorem lie_YZ_Y_of_ne {a j : Fin M} (b : Fin M) (h : a ≠ j) : ⁅Y a * Z b, Y
 
 /-! ## Step 1: 同じ添字を含む項 -/
 
+/-- 本文の「同類項をまとめる」「スカラー倍の符号の整理」の段の `(−c)X = −(cX)`（`multiply_by_minus_one`・
+`scalar_multiple_is_associative`・`negation_is_scalar_multiple_by_minus_one`）。 -/
+theorem negated_scalar_smul_tensorPow (c : ℂ) (X : TensorPow M) : (-c) • X = -(c • X) :=
+  calc (-c) • X
+      = ((-1) * c) • X := by
+        rw [show (-c) = (-1) * c by simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_neg_eq_ofReal_neg_one_mul c]
+    _ = (-1 : ℂ) • (c • X) := (scalar_multiple_is_associative_tensorPow _ _ _).symm
+    _ = -(c • X) := (neg_eq_neg_one_smul_tensorPow _).symm
+
 /-- `[Z_j Y_j, Z_j] = -2 Y_j`。 -/
 theorem lie_ZY_Z_self (j : Fin M) : ⁅Z j * Y j, Z j⁆ = (-2 : ℂ) • Y j := by
   calc ⁅Z j * Y j, Z j⁆
@@ -331,7 +340,7 @@ theorem lie_ZY_Z_self (j : Fin M) : ⁅Z j * Y j, Z j⁆ = (-2 : ℂ) • Y j :=
     _ = -Y j - Y j := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = -Y j + -Y j := sub_eq_add_neg_tensorPow _ _
     _ = -(Y j + Y j) := (neg_add_tensorPow _ _).symm
-    _ = (-2 : ℂ) • Y j := by rw [neg_smul, two_smul]
+    _ = (-2 : ℂ) • Y j := by rw [negated_scalar_smul_tensorPow, two_smul]
 
 /-- `[Z_j Y_j, Y_j] = 2 Z_j`。 -/
 theorem lie_ZY_Y_self (j : Fin M) : ⁅Z j * Y j, Y j⁆ = (2 : ℂ) • Z j := by
@@ -370,7 +379,7 @@ theorem lie_YZ_Y_left (a b : Fin M) : ⁅Y a * Z b, Y a⁆ = (-2 : ℂ) • Z b 
     _ = -Z b - Z b := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = -Z b + -Z b := sub_eq_add_neg_tensorPow _ _
     _ = -(Z b + Z b) := (neg_add_tensorPow _ _).symm
-    _ = (-2 : ℂ) • Z b := by rw [neg_smul, two_smul]
+    _ = (-2 : ℂ) • Z b := by rw [negated_scalar_smul_tensorPow, two_smul]
 
 /-! ## Step 1: 反周期的な延長 `Y♭_l`, `Z♭_l` -/
 
@@ -620,7 +629,7 @@ theorem lie_H1Plus_Z (k : Fin M) : ⁅H1plus M, Z k⁆ = (2 : ℂ) • Yflat M (
                 zero_matrix_plus_matrix_tensorPow _
         _ = (2 : ℂ) • Yflat M (k : ℕ) := by
                 rw [lastSign_of_last hlast, hnext, lie_YZ_Z_right, hk0, Yflat_zero hM.ne',
-                  scalar_multiple_is_associative_tensorPow, smul_neg_matrix_tensorPow, ← neg_smul]
+                  scalar_multiple_is_associative_tensorPow, smul_neg_matrix_tensorPow, ← negated_scalar_smul_tensorPow]
                 congr 1
                 norm_num
     · have hM2 : 2 ≤ M := by omega
@@ -772,7 +781,7 @@ theorem lie_H1Plus_Y (k : Fin M) : ⁅H1plus M, Y k⁆ = (-2 : ℂ) • Zflat M 
         _ = (-2 : ℂ) • Zflat M ((k : ℕ) + 2) := by
                 rw [lastSign_of_last hk, lie_YZ_Y_left, scalar_multiple_is_associative_tensorPow,
                   show (k : ℕ) + 2 = M + 1 by omega, Zflat_last hM.ne', smul_neg_matrix_tensorPow,
-                  ← neg_smul, hnext]
+                  ← negated_scalar_smul_tensorPow, hnext]
                 congr 1
                 norm_num
     · have hM2 : 2 ≤ M := by omega
@@ -920,7 +929,7 @@ theorem checkPhase_smul_Zflat_boundary (hM : M ≠ 0) (ν : ℤ) :
     _ = (checkPhase M (inclusionNNtoZZ M) ν * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [Zflat_last hM]
     _ = ((-1) * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [checkPhase_antiperiodic hM]
     _ = checkPhase M 1 ν • Z (firstSite M hM) := by
-          rw [smul_neg_matrix_tensorPow, ← neg_smul]; congr 1; ring
+          rw [smul_neg_matrix_tensorPow, ← negated_scalar_smul_tensorPow]; congr 1; ring
     _ = checkPhase M 1 ν • Zflat M 1 := by
           rw [show (1 : ℕ) = ((firstSite M hM : Fin M) : ℕ) + 1 from rfl, Zflat_succ]
 

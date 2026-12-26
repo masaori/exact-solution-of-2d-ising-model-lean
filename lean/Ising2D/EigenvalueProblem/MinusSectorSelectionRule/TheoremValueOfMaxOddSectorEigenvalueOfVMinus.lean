@@ -150,7 +150,7 @@ theorem zeroModeEnergy_add_abs_eq_zero_of_nonpos (P : IsingParam) (h : zeroModeE
     zeroModeEnergy P + |zeroModeEnergy P| = 0 := by
   rcases lt_or_eq_of_le h with hlt | heq
   · calc zeroModeEnergy P + |zeroModeEnergy P|
-        = zeroModeEnergy P + (-zeroModeEnergy P) := by rw [abs_of_neg hlt]
+        = zeroModeEnergy P + (-zeroModeEnergy P) := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 hlt]
                                                         -- `def_real_absolute_value`（`q < 0`）（`q → e(0)`）
       _ = 0 := add_neg_cancel _                         -- ℝ の加法の逆元（`set_and_algebra_notation`）
   · calc zeroModeEnergy P + |zeroModeEnergy P|

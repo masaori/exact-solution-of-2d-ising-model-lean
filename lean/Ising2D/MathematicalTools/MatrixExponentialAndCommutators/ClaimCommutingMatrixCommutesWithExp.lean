@@ -41,6 +41,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -138,7 +139,7 @@ theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B)
     refine Metric.tendsto_atTop.2 fun η hη => ?_
     have hA : 0 < ‖A‖ + 1 := add_pos_of_nonneg_of_pos (matrix_norm_nonneg_and_eq_zero_iff A).1 real_zero_less_than_one
                                                                       -- `matrix_norm_triangle_inequality` (1)
-    obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.1 hSE0 (η / (‖A‖ + 1)) (div_pos hη hA)
+    obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.1 hSE0 (η / (‖A‖ + 1)) (div_real_pos hη hA)
                                                                       -- `η' := η/(‖A‖ + 1)` に対する番号
     refine ⟨N₀, fun N hN => ?_⟩
     have hN' : ‖matrixExpPartialSumComplex B N - matExp B‖ < η / (‖A‖ + 1) := by
@@ -147,7 +148,7 @@ theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B)
     calc ‖A * matrixExpPartialSumComplex B N - A * matExp B‖
         ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ := hle N   -- 上の鎖と `matrix_norm_submultiplicativity`
       _ ≤ (‖A‖ + 1) * ‖matrixExpPartialSumComplex B N - matExp B‖ :=
-          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right real_zero_less_than_one.le)
             (matrix_norm_nonneg_and_eq_zero_iff _).1                  -- `matrix_norm_triangle_inequality` (1)
       _ < (‖A‖ + 1) * (η / (‖A‖ + 1)) := mul_lt_mul_of_pos_left hN' hA
       _ = η := by rw [mul_comm, div_mul_cancel₀ η hA.ne']                         -- `η'` の定義

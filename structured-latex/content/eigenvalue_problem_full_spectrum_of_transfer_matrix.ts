@@ -634,7 +634,7 @@ export default defineBlocks([
 &= \prod_{j=1}^{r} \left(v_j^{(1)} + v_j^{(0)}\right)
 &&(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (a_j^{(e)} \to v_j^{(e)})\ \text{を右辺から左辺へ}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + \exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
-&&(\because\ v_j^{(e)}\ \text{の置き方}\ (e \to 1,\ e \to 0)\ \text{を各因子へ同時に}) \\
+&&(\because\ v_j^{(e)}\ \text{の置き方}\ (e \to 1,\ e \to 0)\ \text{を各因子へ同時に}\text{。}\blkref{inclusion_zz_to_rr_of_one}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\cdot\tfrac12\right) + \exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
 &&(\because\ \blkref{real_one_minus_half_is_half}\ \text{を各因子へ同時に}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\cdot\tfrac12\right) + \exp\!\left(a_j\left(-\tfrac12\right)\right)\right)
@@ -730,7 +730,7 @@ export default defineBlocks([
 &= \prod_{j=1}^{r} \left(w_j^{(1)} + w_j^{(0)}\right)
 &&(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (a_j^{(e)} \to w_j^{(e)})\ \text{を右辺から左辺へ}) \\
 &= \prod_{j=1}^{r} \left(u^{(1)}\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + u^{(0)}\exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
-&&(\because\ w_j^{(e)}\ \text{の置き方}\ (e \to 1,\ e \to 0)\ \text{を各因子へ同時に}) \\
+&&(\because\ w_j^{(e)}\ \text{の置き方}\ (e \to 1,\ e \to 0)\ \text{を各因子へ同時に}\text{。}\blkref{inclusion_zz_to_rr_of_one}) \\
 &= \prod_{j=1}^{r} \left(1\cdot\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + (-1)\exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
 &&(\because\ u^{(e)}\ \text{の置き方}\ (e \to 1,\ e \to 0)\ \text{を各因子へ同時に}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + (-1)\exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
@@ -933,7 +933,7 @@ QP^{(+)}
 &= \tfrac12 1_{\mathbb{C}} - \tfrac12\eta
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元を右辺から左辺へ}) \\
 &= \tfrac12\left(1_{\mathbb{C}} - \eta\right)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律を右辺から左辺へ})
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律と}\ \blkref{def_complex_difference}\text{・}\blkref{complex_times_negation_is_negation_of_product_in_cc}\ \text{を右辺から左辺へ})
 \end{aligned}`),
       paragraph(["準備 2（左から掛けた和）。"]),
       displayMath(String.raw`\begin{aligned}

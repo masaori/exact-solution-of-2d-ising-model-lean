@@ -649,7 +649,7 @@ export default defineBlocks([
 &= \prod_{j=1}^{r} \left(v_j^{(1)} + v_j^{(0)}\right)
 &&(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (a_j^{(e)} \to v_j^{(e)})\ \text{from the right-hand side to the left-hand side}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + \exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
-&&(\because\ v_j^{(e)}\ \text{as set}\ (e \to 1,\ e \to 0)\ \text{, applied to each factor simultaneously}) \\
+&&(\because\ v_j^{(e)}\ \text{as set}\ (e \to 1,\ e \to 0)\ \text{, applied to each factor simultaneously}\text{. }\blkref{inclusion_zz_to_rr_of_one}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\cdot\tfrac12\right) + \exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
 &&(\because\ \blkref{real_one_minus_half_is_half}\ \text{applied to each factor simultaneously}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\cdot\tfrac12\right) + \exp\!\left(a_j\left(-\tfrac12\right)\right)\right)
@@ -747,7 +747,7 @@ export default defineBlocks([
 &= \prod_{j=1}^{r} \left(w_j^{(1)} + w_j^{(0)}\right)
 &&(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (a_j^{(e)} \to w_j^{(e)})\ \text{from the right-hand side to the left-hand side}) \\
 &= \prod_{j=1}^{r} \left(u^{(1)}\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + u^{(0)}\exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
-&&(\because\ w_j^{(e)}\ \text{as set}\ (e \to 1,\ e \to 0)\ \text{, applied to each factor simultaneously}) \\
+&&(\because\ w_j^{(e)}\ \text{as set}\ (e \to 1,\ e \to 0)\ \text{, applied to each factor simultaneously}\text{. }\blkref{inclusion_zz_to_rr_of_one}) \\
 &= \prod_{j=1}^{r} \left(1\cdot\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + (-1)\exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
 &&(\because\ u^{(e)}\ \text{as set}\ (e \to 1,\ e \to 0)\ \text{, applied to each factor simultaneously}) \\
 &= \prod_{j=1}^{r} \left(\exp\!\left(a_j\left(1 - \tfrac12\right)\right) + (-1)\exp\!\left(a_j\left(0 - \tfrac12\right)\right)\right)
@@ -954,7 +954,7 @@ QP^{(+)}
 &= \tfrac12 1_{\mathbb{C}} - \tfrac12\eta
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, from the right-hand side to the left-hand side}) \\
 &= \tfrac12\left(1_{\mathbb{C}} - \eta\right)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, from the right-hand side to the left-hand side})
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, with}\ \blkref{def_complex_difference}\text{ and }\blkref{complex_times_negation_is_negation_of_product_in_cc}\ \text{from the right-hand side to the left-hand side})
 \end{aligned}`),
       paragraph(["Preparation 2 (the sum of the products from the left)."]),
       displayMath(String.raw`\begin{aligned}

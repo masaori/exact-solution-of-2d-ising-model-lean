@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPos
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -168,7 +169,7 @@ theorem real_sinh_pos_of_pos {x : ℝ} (hx : x > 0) : Real.sinh x > 0 :=
   calc Real.sinh x
       = (Real.exp x - Real.exp (-x)) / 2 := (real_cosh_sinh_eq x).2
                                                         -- `sinh` の定義（`def_cosh_sinh`）
-    _ > 0 := div_pos (real_exp_sub_exp_neg_pos hx) real_zero_less_than_two   -- 正の実数を `2 > 0` で割った値は正
+    _ > 0 := div_real_pos (real_exp_sub_exp_neg_pos hx) real_zero_less_than_two   -- 正の実数を `2 > 0` で割った値は正
 
 /-- **人手 `cosh_sinh_basic_properties` (3)**: `x > 0` ならば `cosh x > sinh x > 0`。 -/
 theorem cosh_sinh_basic_properties_3 {x : ℝ} (hx : x > 0) :

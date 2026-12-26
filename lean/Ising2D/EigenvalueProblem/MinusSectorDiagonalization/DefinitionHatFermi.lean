@@ -103,7 +103,8 @@ theorem hatFermi_r_pos (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}
 theorem hatFermi_two_sqrt_ne_zero {M : ℕ} (hM : 2 ≤ M) :
     (2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ) ≠ 0 := by
   have hMZ : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
-  simpa [sqrtMInt] using (aGeneralU_ne_zero hMZ)
+  have h := aGeneralU_ne_zero hMZ
+  rwa [sqrtMInt, inclusion_zz_to_rr_of_natCast] at h
 
 /-- 本文 `def_hat_fermi` の「この定義は意味をもつ」: `μ ∈ 𝓜̂°` で分母 `2√M_col b ∈ ℂ^×`（`b = γ_2(-θ_μ)`）。 -/
 theorem hatFermi_two_sqrt_mul_b_ne_zero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}

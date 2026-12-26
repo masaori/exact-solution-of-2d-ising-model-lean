@@ -175,7 +175,7 @@ theorem oneByOne_zero_partial_exp_sum_real (N : ℕ) :
                                                       -- 1 項だけの和はその項
       _ = ((Nat.factorial 0 : ℝ))⁻¹ • (1 : Matrix (Fin 1) (Fin 1) ℝ) := by rw [pow_zero]
                                                       -- 行列の冪の定義 `A^0 := I`（`def_exp`）
-      _ = 1 := by rw [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul]
+      _ = 1 := by rw [Nat.factorial_zero, inclusion_zz_to_rr_of_one, inv_one, one_smul]
                                                       -- `0! = 1`
       _ = oneByOneReal 1 := one_eq_oneByOneReal_one
                                                       -- `I = [I_{11}]_ℝ = [1]_ℝ`
@@ -191,7 +191,7 @@ theorem oneByOne_zero_partial_exp_sum_real (N : ℕ) :
           rw [pow_zero]                               -- 行列の冪の定義 `A^0 := I`（`def_exp`）
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℝ))⁻¹ • (oneByOneReal (0 : ℝ)) ^ (m + 1) := by
-          rw [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul]
+          rw [Nat.factorial_zero, inclusion_zz_to_rr_of_one, inv_one, one_smul]
                                                       -- `0! = 1`
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℝ))⁻¹ • (0 : Matrix (Fin 1) (Fin 1) ℝ) := by
@@ -362,7 +362,8 @@ theorem oneByOne_zero_partial_exp_sum_complex (N : ℕ) :
                                                       -- 1 項だけの和はその項
       _ = ((Nat.factorial 0 : ℂ))⁻¹ • (1 : Matrix (Fin 1) (Fin 1) ℂ) := by rw [pow_zero]
                                                       -- 行列の冪の定義 `A^0 := I`（`def_exp`）
-      _ = 1 := by rw [Nat.factorial_zero, Nat.cast_one, inv_one, matrix_one_smul]
+      _ = 1 := by rw [Nat.factorial_zero, ← Complex.ofReal_natCast 1, inclusion_zz_to_rr_of_one, ← complex_one_eq_ofReal_one,
+            inv_one, matrix_one_smul]
                                                       -- `0! = 1`
       _ = oneByOneComplex 1 := one_eq_oneByOneComplex_one
                                                       -- `I = [I_{11}]_ℂ = [1]_ℂ`
@@ -379,7 +380,8 @@ theorem oneByOne_zero_partial_exp_sum_complex (N : ℕ) :
           rw [pow_zero]                               -- 行列の冪の定義 `A^0 := I`（`def_exp`）
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (oneByOneComplex (0 : ℂ)) ^ (m + 1) := by
-          rw [Nat.factorial_zero, Nat.cast_one, inv_one, matrix_one_smul]
+          rw [Nat.factorial_zero, ← Complex.ofReal_natCast 1, inclusion_zz_to_rr_of_one, ← complex_one_eq_ofReal_one,
+            inv_one, matrix_one_smul]
                                                       -- `0! = 1`
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (0 : Matrix (Fin 1) (Fin 1) ℂ) := by

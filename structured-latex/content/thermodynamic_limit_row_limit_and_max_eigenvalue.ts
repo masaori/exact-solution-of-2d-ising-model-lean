@@ -1390,7 +1390,7 @@ x^\top W_{\mathbb{R}} x
 &= \sqrt{1 + 0 + \cdots + 0}^{\,(\mathbb{R}_{\ge 0})}
   &&\bigl(\because\ \text{上の}\ |(e_1)_1|^2 = 1\ \text{と}\ |(e_1)_i|^2 = 0\ (i \geq 2)\ \text{を各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの}\bigr)\\
 &= \sqrt{1}^{\,(\mathbb{R}_{\ge 0})}
-  &&\bigl(\because\ \mathbb{R}\ \text{で}\ 1 + 0 = 1\ \text{を左から順に}\bigr)\\
+  &&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &= 1
   &&\bigl(\because\ \blkref{sqrt_of_real_one_is_one}\bigr)
 \end{aligned}`),
@@ -1896,11 +1896,11 @@ x^\top W_{\mathbb{R}}x
 &=\sqrt{0 + \cdots + 0 + |(e_k)_k|^2 + 0 + \cdots + 0}^{\,(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \text{上の}\ |(e_k)_i|^2 = 0\ (i \neq k)\ \text{を}\ k\ \text{以外の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。}\ |(e_k)_k|^2\ \text{の前に}\ 0\ \text{が}\ k-1\ \text{個、後に}\ d-k\ \text{個（}0\ \text{個のときは書かない）}\bigr)\\
 &=\sqrt{|(e_k)_k|^2}^{\,(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + a = a\ \text{と}\ a + 0 = a\ (a \in \mathbb{R})\ \text{を左から順に}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\sqrt{|1|^2}^{\,(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\sqrt{1^2}^{\,(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ 1 \geq 0\ \text{の場合}\ |1| = 1\bigr)\\
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ 1 \geq 0\ (\blkref{real_zero_less_than_one})\ \text{の場合}\ |1| = 1\bigr)\\
 &=\sqrt{1}^{\,(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{power_of_real_one_is_one}\ (m \to 2)\bigr)\\
 &=1
@@ -2030,7 +2030,7 @@ e_k^\top (W_{\mathbb{R}})^p e_k
 &=0 + \cdots + 0 + \sum_{j=1}^{d}(e_k)_k\,\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j + 0 + \cdots + 0
 &&\bigl(\because\ \text{上の}\ i \neq k\ \text{の内側の和が}\ 0\ \text{を}\ k\ \text{以外の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。}\ i = k\ \text{の項の前に}\ 0\ \text{が}\ k-1\ \text{個、後に}\ d-k\ \text{個（}0\ \text{個のときは書かない）}\bigr)\\
 &=\sum_{j=1}^{d}(e_k)_k\,\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\sum_{j=1}^{d}1\cdot\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^p\bigr)_{kj}\,(e_k)_j
@@ -2038,7 +2038,7 @@ e_k^\top (W_{\mathbb{R}})^p e_k
 &=0 + \cdots + 0 + \bigl((W_{\mathbb{R}})^p\bigr)_{kk}\,(e_k)_k + 0 + \cdots + 0
 &&\bigl(\because\ \text{上の}\ j \neq k\ \text{の}\ \bigl((W_{\mathbb{R}})^p\bigr)_{kj}(e_k)_j = 0\ \text{を}\ k\ \text{以外の各項へ。前に}\ 0\ \text{が}\ k-1\ \text{個、後に}\ d-k\ \text{個}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^p\bigr)_{kk}\,(e_k)_k
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^p\bigr)_{kk}\cdot 1
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\bigl((W_{\mathbb{R}})^p\bigr)_{kk}
@@ -2076,7 +2076,7 @@ u_l
 &=0 + \cdots + 0 + \bigl((W_{\mathbb{R}})^a\bigr)_{lk}\,(e_k)_k + 0 + \cdots + 0
 &&\bigl(\because\ \text{上の}\ j \neq k\ \text{の}\ \bigl((W_{\mathbb{R}})^a\bigr)_{lj}(e_k)_j = 0\ \text{を}\ k\ \text{以外の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。前に}\ 0\ \text{が}\ k-1\ \text{個、後に}\ d-k\ \text{個}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^a\bigr)_{lk}\,(e_k)_k
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^a\bigr)_{lk}\cdot 1
 &&\bigl(\because\ (e_k)_k = 1\bigr)\\
 &=\bigl((W_{\mathbb{R}})^a\bigr)_{lk}
@@ -2661,7 +2661,7 @@ y^\top I_{\mathbb{R}}y
 &=\sum_{k=1}^{d}\bigl(0 + \cdots + 0 + y_k\,(I_{\mathbb{R}})_{kk}\,y_k + 0 + \cdots + 0\bigr)
 &&\bigl(\because\ \text{上の}\ l \neq k\ \text{の}\ \bigl(y_k(I_{\mathbb{R}})_{kl}\bigr)y_l = 0\ \text{を各}\ k\ \text{の内側の和の}\ l \neq k\ \text{の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。}\ l = k\ \text{の項の前に}\ 0\ \text{が}\ k-1\ \text{個、後に}\ d-k\ \text{個（}0\ \text{個のときは書かない）}\bigr)\\
 &=\sum_{k=1}^{d}y_k\,(I_{\mathbb{R}})_{kk}\,y_k
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に、各}\ k\ \text{へ同時に適用}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\ \text{を各}\ k\ \text{へ同時に適用}\bigr)\\
 &=\sum_{k=1}^{d}y_k\,y_k
 &&\bigl(\because\ (I_{\mathbb{R}})_{kk} = 1\ \text{（}\blkref{def_real_identity_matrix}\text{）}\bigr)
 \end{aligned}`),
@@ -2768,7 +2768,7 @@ u^{(0)}_l
 &=0 + \cdots + 0 + (I_{\mathbb{R}})_{ll}\,x_l + 0 + \cdots + 0
 &&\bigl(\because\ \text{上の}\ m \neq l\ \text{の}\ (I_{\mathbb{R}})_{lm}x_m = 0\ \text{を}\ l\ \text{以外の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。前に}\ 0\ \text{が}\ l-1\ \text{個、後に}\ d-l\ \text{個（}0\ \text{個のときは書かない）}\bigr)\\
 &=(I_{\mathbb{R}})_{ll}\,x_l
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=x_l
 &&\bigl(\because\ (I_{\mathbb{R}})_{ll} = 1\ \text{（}\blkref{def_real_identity_matrix}\text{）}\bigr)
 \end{aligned}`),
@@ -3573,13 +3573,13 @@ z^\top (W_{\mathbb{R}})^nz
 &=0 + \cdots + 0 + \sum_{j=1}^{d}(e_g)_g\,\bigl((W_{\mathbb{R}})^n\bigr)_{gj}\,(e_h)_j + 0 + \cdots + 0
 &&\bigl(\because\ \text{上の}\ i \neq g\ \text{の内側の和が}\ 0\ \text{を}\ g\ \text{以外の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。}\ i = g\ \text{の項の前に}\ 0\ \text{が}\ g-1\ \text{個、後に}\ d-g\ \text{個（}0\ \text{個のときは書かない）}\bigr)\\
 &=\sum_{j=1}^{d}(e_g)_g\,\bigl((W_{\mathbb{R}})^n\bigr)_{gj}\,(e_h)_j
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^n\bigr)_{gj}\,(e_h)_j
 &&\bigl(\because\ (e_g)_g = 1\bigr)\\
 &=0 + \cdots + 0 + \bigl((W_{\mathbb{R}})^n\bigr)_{gh}\,(e_h)_h + 0 + \cdots + 0
 &&\bigl(\because\ \text{上の}\ j \neq h\ \text{の}\ \bigl((W_{\mathbb{R}})^n\bigr)_{gj}(e_h)_j = 0\ \text{を}\ h\ \text{以外の各項へ。前に}\ 0\ \text{が}\ h-1\ \text{個、後に}\ d-h\ \text{個}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^n\bigr)_{gh}\,(e_h)_h
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\bigr)\\
 &=\bigl((W_{\mathbb{R}})^n\bigr)_{gh}
 &&\bigl(\because\ (e_h)_h = 1\bigr)
 \end{aligned}`),
@@ -3676,7 +3676,7 @@ m_0
 &=\sum_{k=1}^{d}\bigl(0 + \cdots + 0 + x_k\,(I_{\mathbb{R}})_{kk}\,x_k + 0 + \cdots + 0\bigr)
 &&\bigl(\because\ \text{上の}\ l \neq k\ \text{の}\ \bigl(x_k(I_{\mathbb{R}})_{kl}\bigr)x_l = 0\ \text{を各}\ k\ \text{の内側の和の}\ l \neq k\ \text{の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。}\ l = k\ \text{の項の前に}\ 0\ \text{が}\ k-1\ \text{個、後に}\ d-k\ \text{個（}0\ \text{個のときは書かない）}\bigr)\\
 &=\sum_{k=1}^{d}x_k\,(I_{\mathbb{R}})_{kk}\,x_k
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 + r = r\ \text{と}\ r + 0 = r\ (r \in \mathbb{R})\ \text{を左から順に、各}\ k\ \text{へ同時に適用}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\ \text{を各}\ k\ \text{へ同時に適用}\bigr)\\
 &=\sum_{k=1}^{d}x_kx_k
 &&\bigl(\because\ (I_{\mathbb{R}})_{kk} = 1\ \text{（}\blkref{def_real_identity_matrix}\text{）}\bigr)\\
 &=\sum_{k=1}^{d}x_k^2
@@ -4356,7 +4356,7 @@ Z(K_1,K_2)
         String.raw`\begin{aligned}
 \frac{\log 2}{\varepsilon}
 &> 0
-&&\left(\because\ \text{準備の }\log 2 > 0\text{ と }\varepsilon > 0\text{。正の数を正の数で割る}\right).
+&&\left(\because\ \text{準備の }\log 2 > 0\text{ と }\varepsilon > 0\text{。正の数を正の数で割る。}\blkref{real_inverse_of_positive_is_positive}\text{、}\blkref{real_product_of_positives_is_positive}\right).
 \end{aligned}`,
       ),
       paragraph([

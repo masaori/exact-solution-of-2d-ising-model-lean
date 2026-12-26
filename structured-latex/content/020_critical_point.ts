@@ -711,7 +711,7 @@ x < y
 &= \frac{\left(\exp(y)-\exp(x)\right)+\left(\exp(-x)-\exp(-y)\right)}{2}
 &&(\because\ \text{分子の項の並べ替え})\\
 &> 0
-&&(\because\ \text{上の分子の正値性と、正の数を }2>0\ (\blkref{real_zero_less_than_two})\text{ で割ると正})
+&&(\because\ \text{上の分子の正値性と、正の数を }2>0\ (\blkref{real_zero_less_than_two})\text{ で割ると正。}\blkref{real_inverse_of_positive_is_positive}\text{、}\blkref{real_product_of_positives_is_positive})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \sinh y - \sinh x > 0
@@ -926,7 +926,7 @@ y^2+1
 &= 1
 &&(\because\ \mathbb{R}\ \text{の四則})\\
 &> 0
-&&(\because\ \mathbb{R}\ \text{の順序})
+&&(\because\ \blkref{real_zero_less_than_one})
 \end{aligned}`),
       paragraph([
         "とくに ",
@@ -1305,7 +1305,7 @@ s'(y)
 &= \frac{1}{2\sqrt{y^2+1}}\cdot 2y
 &&(\because\ r\ \text{の置き方と、上の }r'\text{ の鎖})\\
 &= \frac{y}{\sqrt{y^2+1}}
-&&(\because\ \text{約分})
+&&(\because\ \text{約分。}\blkref{real_two_is_nonzero})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \mathrm{arcsinh}'(y)
@@ -2849,7 +2849,7 @@ F(0)
         math(String.raw`\pi > 0`),
         " である。",
         math(String.raw`y := \dfrac{\pi}{2\delta} \in \mathbb{R}_{>0}`),
-        "（", ref("real_product_of_positives_is_positive"), "）",
+        "（", ref("real_inverse_of_positive_is_positive"), "、", ref("real_product_of_positives_is_positive"), "）",
         " と置くと、",
         math(String.raw`\mathbb{R}`),
         " の四則より ",

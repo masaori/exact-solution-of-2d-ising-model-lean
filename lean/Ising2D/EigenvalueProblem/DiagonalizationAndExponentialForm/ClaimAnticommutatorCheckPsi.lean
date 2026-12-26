@@ -152,7 +152,7 @@ private theorem checkPsi_t_sq (M : ℕ) :
   _ = (((4 : ℝ) : ℂ)) * (((Real.sqrt M ^ 2 : ℝ) : ℂ)) := by
         rw [square_of_real_number_is_product]
   _ = (((4 : ℝ) : ℂ)) * ((M : ℝ) : ℂ) := by
-        rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
+        rw [(real_sqrt_nonneg_and_sq _ (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 M (Nat.zero_le _)))).2]
   _ = 4 * (M : ℂ) := by rw [Complex.ofReal_ofNat, Complex.ofReal_natCast]
 
 /-- 準備 5 の `a_μb_μ = -(ρ_μρ_μ)`。実数の平方を積へ戻してから包含を使う。 -/

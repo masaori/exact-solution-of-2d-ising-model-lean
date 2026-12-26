@@ -2071,7 +2071,7 @@ K\in\mathbb{R}
 &=\frac{\sinh K}{\cosh K}
 &&(\because\ \tanh\ \text{の定義})\\
 &>0
-&&(\because\ \sinh K>0\ \text{かつ}\ \cosh K>0)
+&&(\because\ \sinh K>0\ \text{かつ}\ \cosh K>0\text{。}\blkref{real_inverse_of_positive_is_positive}\text{、}\blkref{real_product_of_positives_is_positive})
 \end{aligned}`),
       paragraph(["上側の評価は"]),
       displayMath(String.raw`\begin{aligned}
@@ -3239,6 +3239,7 @@ q\sinh K_2^* = \exp(-K_2)`,
         math(String.raw`r > 0`),
         " より ",
         math(String.raw`q/(2r) > 0`),
+        "（", ref("real_zero_less_than_two"), "、", ref("real_inverse_of_positive_is_positive"), "、", ref("real_product_of_positives_is_positive"), "）",
         "、また ",
         math(String.raw`\cosh K_2 > 0`),
         " なので、",

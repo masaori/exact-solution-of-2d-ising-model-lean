@@ -33,7 +33,7 @@
 - 有限列に対する Cauchy--Schwarz の不等式（`matrix_norm_triangle_inequality` の Step 4）は mathlib の
   `real_finite_sum_cauchy_schwarz`、二重和の 1 重の和への並べ替え（人手の全単射 `σ`）は添字の組 `n × n` の上の和
   （`Fintype.sum_prod_type'`）である。三角不等式・スカラー倍のノルム・極限の一意性（`matrix_norm_triangle_inequality` (2)(3)(4)）は
-  `norm_sum_le`・`norm_smul`・`matrix_limit_unique`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
+  `exp_converges_norm_finite_sum_le`（`matrix_norm_add_le` の繰り返し）・`matrix_norm_smul`・`matrix_limit_unique`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
@@ -205,6 +205,16 @@ theorem exp_converges_matrix_unit_expansion (Y : Matrix n n 𝕂) :
     simp only [RingEquiv.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.single_apply, smul_eq_mul,
       map_mul, apply_ite e, map_one, map_zero]
 
+/-- `matrix_norm_triangle_inequality` (3) を有限個の項に繰り返し用いる: `‖Σ_{i∈s} F_i‖ ≤ Σ_{i∈s} ‖F_i‖`。 -/
+private theorem exp_converges_norm_finite_sum_le {ι : Type*} (s : Finset ι) (F : ι → Matrix n n 𝕂) :
+    ‖∑ i ∈ s, F i‖ ≤ ∑ i ∈ s, ‖F i‖ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, norm_zero]
+  | @insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha]
+    exact (matrix_norm_add_le _ _).trans (by linarith)
+
 /-- 人手 `exp_converges` Step 5 の (2a): `‖Φ(Y)‖ ≤ c_Φ ‖Y‖`。 -/
 private theorem exp_converges_linear_map_bound_of_expansion
     (hexp : ∀ Y : Matrix n n 𝕂, Y = ∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂))
@@ -227,7 +237,8 @@ private theorem exp_converges_linear_map_bound_of_expansion
   have hcsq : ∑ p : n × n, w p ^ 2 = expConvergesConstant Φ ^ 2 := by
     rw [Fintype.sum_prod_type, expConvergesConstant]
     exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).2.symm
-  have hc0 : 0 ≤ expConvergesConstant Φ := Real.sqrt_nonneg _
+  have hc0 : 0 ≤ expConvergesConstant Φ := by
+    unfold expConvergesConstant; exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).1
   -- Cauchy--Schwarz の鎖
   have hCS : (∑ p : n × n, u p * w p) ^ 2 ≤ (expConvergesConstant Φ * ‖Y‖) ^ 2 :=
     calc (∑ p : n × n, u p * w p) ^ 2
@@ -242,9 +253,10 @@ private theorem exp_converges_linear_map_bound_of_expansion
   calc ‖Φ Y‖
       = ‖∑ k : n, ∑ l : n, Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ := by rw [← hexpand]  -- 直前の等式
     _ ≤ ∑ k : n, ∑ l : n, ‖Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ :=
-        (norm_sum_le _ _).trans (finite_sum_of_real_numbers_is_monotone_fintype _ _ fun k => norm_sum_le _ _)  -- 三角不等式を有限個の項に繰り返し用いる
+        (exp_converges_norm_finite_sum_le _ _).trans
+          (finite_sum_of_real_numbers_is_monotone_fintype _ _ fun k => exp_converges_norm_finite_sum_le _ _)  -- 三角不等式を有限個の項に繰り返し用いる
     _ = ∑ k : n, ∑ l : n, ‖Y k l‖ * ‖Φ (Matrix.single k l (1 : 𝕂))‖ := by
-        simp only [norm_smul]                             -- スカラー倍のノルム
+        simp only [matrix_norm_smul]                             -- スカラー倍のノルム
     _ = ∑ p : n × n, u p * w p := (Fintype.sum_prod_type' _).symm  -- 二重和を添字の組の上の 1 重の和へ並べ替える
     _ ≤ expConvergesConstant Φ * ‖Y‖ := hle
 
@@ -284,7 +296,8 @@ theorem exp_converges_linear_map_iterate (Φ : Matrix n n 𝕂 → Matrix n n �
         _ ≤ expConvergesConstant Φ * ‖Φ^[m] Y‖ :=
             exp_converges_linear_map_bound Φ hadd hsmul _  -- Step 5 を `Y = Φ^m(Y)` に適用する
         _ ≤ expConvergesConstant Φ * (expConvergesConstant Φ ^ m * ‖Y‖) :=
-            mul_le_mul_of_nonneg_left (ihnorm Y) (Real.sqrt_nonneg _)  -- 帰納法の仮定と `c_Φ ≥ 0`
+            mul_le_mul_of_nonneg_left (ihnorm Y) (by
+              unfold expConvergesConstant; exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).1)  -- 帰納法の仮定と `c_Φ ≥ 0`
         _ = expConvergesConstant Φ ^ (m + 1) * ‖Y‖ := by ring  -- 非負実数の冪の指数法則
 
 /-- 人手 `exp_converges` Step 7 の (2c): 部分和 `T_N(Y)` は `T(Y)` へ収束する。 -/
@@ -292,19 +305,21 @@ theorem exp_converges_linear_map_series_tendsto (Φ : Matrix n n 𝕂 → Matrix
     (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y : Matrix n n 𝕂) :
     Tendsto (linMapExpPartialSum Φ Y) atTop (𝓝 (linMapExpSum Φ Y)) := by
   set c := expConvergesConstant Φ
-  have hc0 : 0 ≤ c := Real.sqrt_nonneg _
+  have hc0 : 0 ≤ c := by
+    show 0 ≤ expConvergesConstant Φ
+    unfold expConvergesConstant; exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).1
   have hpart : ∀ N, ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖
       ≤ ‖Y‖ * realExpSeriesSum c := fun N =>
     calc ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖
         = ∑ m ∈ Finset.range (N + 1), ‖Φ^[m] Y‖ / (Nat.factorial m : ℝ) := by
           refine Finset.sum_congr rfl fun m _ => ?_
-          rw [norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]  -- スカラー倍のノルムと `|1/m!| = 1/m!`
+          rw [matrix_norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]  -- スカラー倍のノルムと `|1/m!| = 1/m!`
       _ ≤ ∑ m ∈ Finset.range (N + 1), ‖Y‖ * (c ^ m / (Nat.factorial m : ℝ)) := by
           rw [Finset.sum_range, Finset.sum_range]
           refine finite_sum_of_real_numbers_is_monotone _ _ _ fun m => ?_
           rw [mul_div_assoc', mul_comm ‖Y‖]
           exact div_le_div_of_nonneg_right
-            ((exp_converges_linear_map_iterate Φ hadd hsmul m).2.2 Y) (Nat.cast_nonneg _)  -- (2b) を各項に適用する
+            ((exp_converges_linear_map_iterate Φ hadd hsmul m).2.2 Y) (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))  -- (2b) を各項に適用する
       _ = ‖Y‖ * realExpPartialSum c N := by
           rw [realExpPartialSum, Finset.sum_range, Finset.sum_range]
           exact finite_sum_of_real_scalar_multiples_succ N ‖Y‖ _
@@ -339,7 +354,7 @@ theorem exp_converges_linear_map_series_add (Φ : Matrix n n 𝕂 → Matrix n n
         = ‖(linMapExpPartialSum Φ Y N - linMapExpSum Φ Y) + (linMapExpPartialSum Φ Z N - linMapExpSum Φ Z)‖ := by
           rw [hTN, add_sub_add_comm]                       -- `T_N` の線型性
       _ ≤ ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ + ‖linMapExpPartialSum Φ Z N - linMapExpSum Φ Z‖ :=
-          norm_add_le _ _                                 -- 三角不等式
+          matrix_norm_add_le _ _                                 -- 三角不等式
   -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
   exact matrix_limit_unique _ _ _
     (tendsto_iff_norm_sub_tendsto_zero.1 (exp_converges_linear_map_series_tendsto Φ hadd hsmul (Y + Z)))
@@ -361,7 +376,7 @@ theorem exp_converges_linear_map_series_smul (Φ : Matrix n n 𝕂 → Matrix n 
       (by simpa only [real_times_zero_is_zero] using (tendsto_iff_norm_sub_tendsto_zero.1 hY).const_mul ‖c‖))
     calc ‖linMapExpPartialSum Φ (c • Y) N - c • linMapExpSum Φ Y‖
         = ‖c • (linMapExpPartialSum Φ Y N - linMapExpSum Φ Y)‖ := by rw [hTN, real_or_complex_matrix_smul_sub]  -- `T_N` の線型性
-      _ = ‖c‖ * ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ := norm_smul _ _  -- スカラー倍のノルム
+      _ = ‖c‖ * ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ := matrix_norm_smul _ _  -- スカラー倍のノルム
   -- 極限の一意性
   exact matrix_limit_unique _ _ _
     (tendsto_iff_norm_sub_tendsto_zero.1 (exp_converges_linear_map_series_tendsto Φ hadd hsmul (c • Y)))

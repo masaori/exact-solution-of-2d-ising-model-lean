@@ -276,7 +276,7 @@ theorem hatPsiCar_prep3 {M : ℕ} {μ ν : ℤ} (h : ¬ ν = integerMomentumConj
 /-- 本文の準備 5 の `t t = 4_ℂ (M_col)_ℂ`（場合 (a) の仮定を使わない）。 -/
 theorem hatPsiCar_t_mul_t (M : ℕ) : hatPsiCarT M * hatPsiCarT M = 4 * (M : ℂ) := by
   have hs : Real.sqrt (M : ℝ) ^ 2 = (M : ℝ) :=
-    (real_sqrt_nonneg_and_sq (M : ℝ) (Nat.cast_nonneg M)).2
+    (real_sqrt_nonneg_and_sq (M : ℝ) (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 M (Nat.zero_le _)))).2
   have hss : ((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ) = (M : ℂ) := by
     calc ((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)
         = ((Real.sqrt (M : ℝ) * Real.sqrt (M : ℝ) : ℝ) : ℂ) := real_inclusion_mul _ _
@@ -363,7 +363,8 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
   set t := hatPsiCarT M with htdef
   set ρ := hatPsiCarRho P.const M μ with hρdef
   have ht : t ≠ 0 := hatPsiCar_t_ne_zero hM         -- 準備: t ≠ 0_ℂ
-  have hρ : ρ ≠ 0 := Complex.ofReal_ne_zero.mpr (hatFermi_r_pos P hM hμ).ne'
+  have hρ : ρ ≠ 0 := fun h =>
+      (hatFermi_r_pos P hM hμ).ne' (congrArg Complex.re h)
                                                       -- r ≠ 0_ℝ より ρ = (r, 0_ℝ) ≠ 0_ℂ（inclusion_rr_to_cc。r > 0 は def_hat_fermi）
   have hρν : hatPsiCarRho P.const M ν = ρ := by
     rw [hρdef, hatPsiCarRho, hatPsiCarRho, hatPsiCar_r_conj P hM hμI]   -- r_ν = r_μ

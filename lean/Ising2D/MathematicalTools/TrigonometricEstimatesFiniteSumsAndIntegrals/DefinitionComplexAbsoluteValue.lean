@@ -9,6 +9,7 @@ Lean では `Complex` のノルムをこれに当て、成分表示と値の非�
 平方根の引数 `x²+y²` が非負であることも定義の前提に合わせて示す。
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Mathlib.Analysis.Complex.Basic
 
 namespace Ising2D
@@ -29,6 +30,6 @@ theorem complex_norm_mk_eq_sqrt_sq_add_sq (x y : ℝ) :
   have hnorm : ‖(⟨x, y⟩ : ℂ)‖ = Real.sqrt (x ^ 2 + y ^ 2) := by
     rw [Complex.norm_def, Complex.normSq_mk, ← square_of_real_number_is_product,
       ← square_of_real_number_is_product]
-  exact ⟨hsum, hnorm, hnorm.symm ▸ Real.sqrt_nonneg _⟩
+  exact ⟨hsum, hnorm, hnorm.symm ▸ (real_sqrt_nonneg_and_sq _ hsum).1⟩
 
 end Ising2D

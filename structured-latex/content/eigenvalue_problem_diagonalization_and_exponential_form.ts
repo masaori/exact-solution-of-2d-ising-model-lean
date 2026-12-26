@@ -3791,7 +3791,7 @@ s_1c_2
         String.raw`\begin{aligned}
 A(\theta)(cv)
 &= c\,A(\theta)v
-   \quad (\because \text{行列とベクトルの積の各成分の分配律（スカラー倍は積の外へ出る）}) \\
+   \quad (\because \blkref{scalar_multiple_factors_out_of_right_factor}\text{ を }2\times1\text{ の列行列へ}) \\
 &= c(\lambda v)
    \quad (\because \text{上で示した } A(\theta)v = \lambda v \text{ の代入}) \\
 &= \lambda(cv)
@@ -4448,7 +4448,7 @@ s\,s
 &= \Bigl(\bigl(\sqrt{M_{\mathrm{col}}}\bigr)^2\Bigr)_{\mathbb{C}}
    &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \sqrt{M_{\mathrm{col}}})\ \text{を右辺から左辺へ}\bigr)\\
 &= \bigl(\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}})\bigr)_{\mathbb{C}}
-   &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ (x \to \iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}))\ \text{の}\ y^2 = x\bigr)\\
+   &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ (x \to \iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}})\text{。}x\ge 0\text{ の根拠は }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives})\ \text{の}\ y^2 = x\bigr)\\
 &= \ell
    &&(\because\ \ell\ \text{の定義})
 \end{aligned}`,
@@ -6892,7 +6892,7 @@ t\,t
 &= (4_{\mathbb R})_{\mathbb C}\,\bigl(s^2\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to s)\ \text{を右辺から左辺へ}\bigr)\\
 &= (4_{\mathbb R})_{\mathbb C}\,\bigl((M_{\mathrm{col}})_{\mathbb R}\bigr)_{\mathbb C}
-&&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ y^2 = x\ (x \to (M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}_{\ge 0})\bigr)\\
+&&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ y^2 = x\ (x \to (M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}_{\ge 0}\text{ の根拠は }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives})\bigr)\\
 &= 4_{\mathbb C}\,(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ 4_{\mathbb C} := (4_{\mathbb R})_{\mathbb C}\text{、}\blkref{def_theta_tilde}\text{ の像の記号}\bigr),\\[4pt]
 d_\mu d_\nu

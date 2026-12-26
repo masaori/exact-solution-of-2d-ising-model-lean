@@ -174,7 +174,7 @@ theorem abs_logTerm_second_le {K : ℝ} (hK : K ∈ Dnbhd) :
   have hinv : 1 / (Real.sinh (2 * K) ^ 2) ≤ 1 / ((0.7353:ℝ) ^ 2) :=
     one_div_le_one_div_of_le (by norm_num) hsq
   have hneg : -(2 / Real.sinh (2 * K) ^ 2) < 0 :=
-    real_negation_of_positive_is_negative _ (div_pos (by norm_num) (pow_pos hs _))
+    real_negation_of_positive_is_negative _ (div_real_pos (by norm_num) (pow_pos hs _))
   rw [(real_abs_of_nonneg_and_of_neg _).2.1 hneg, real_double_negation]
   calc 2 / Real.sinh (2 * K) ^ 2
       = 2 * (1 / Real.sinh (2 * K) ^ 2) := by ring
@@ -397,7 +397,7 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
     have hfactor : (1 / |kappaK K|) * (|kappaK K| / |K - Kc|)
         = (1 : ℝ) / |K - Kc| := by
       field_simp
-    have hprod := (real_log_of_product (one_div_real_pos hkpos) (div_pos hkpos ht)).2
+    have hprod := (real_log_of_product (one_div_real_pos hkpos) (div_real_pos hkpos ht)).2
     rw [hfactor] at hprod
     linarith
   rw [hratio]
@@ -435,7 +435,7 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
   have hcoef : (8:ℝ) / Real.pi ≤ 2.5465 := by
     rw [div_le_iff₀ hpi]; nlinarith [hpil]
   have hcoefnn : (0:ℝ) ≤ 8 / Real.pi :=
-    (div_pos (by norm_num : (0 : ℝ) < 8) hpi).le
+    (div_real_pos (by norm_num : (0 : ℝ) < 8) hpi).le
   have hmid : |(8 / Real.pi) * Real.log (1 / |kappaK K|)
       - (8 / Real.pi) * Real.log (1 / |K - Kc|)|
       = (8 / Real.pi) * |Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)| := by

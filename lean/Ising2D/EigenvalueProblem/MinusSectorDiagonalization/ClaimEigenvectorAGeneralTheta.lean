@@ -42,7 +42,7 @@ private theorem vector_two_scalar_multiple_is_associative (a b : ℂ) (v : Fin 2
 private theorem two_by_two_mulVec_smul (A : Matrix (Fin 2) (Fin 2) ℂ)
     (c : ℂ) (v : Fin 2 → ℂ) : A *ᵥ (c • v) = c • (A *ᵥ v) := by
   funext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+  exact congrFun (congrFun (mul_smul_matrix c A (vecToColumn v)) i) 0
 
 private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ : ℝ) :
     AMat P.const (θ) *ᵥ ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]

@@ -130,7 +130,7 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
       calc
         zeroModeEnergy P = -(-zeroModeEnergy P) :=
           (real_double_negation (zeroModeEnergy P)).symm
-        _ = -|zeroModeEnergy P| := by rw [abs_of_neg he_neg]
+        _ = -|zeroModeEnergy P| := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 he_neg]
         _ = -(0 : ℝ) := by rw [he_abs_zero]
         _ = 0 := real_negation_of_zero_is_zero
   exact not_congr ⟨h_from_gamma2, h_from_energy⟩

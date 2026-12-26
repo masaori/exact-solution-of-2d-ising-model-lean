@@ -19,6 +19,7 @@
 （`ClaimAnticommutatorHatZHatY.lean` など）が使うのでこのファイルに置く。必要十分版の側の同じ式
 `NecSuf.acomm'` との一致は導出 `ClaimCommutatorViaAnticommutatorsFromNecSuf.lean` が述べる。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -235,7 +236,15 @@ theorem matComm_mul_eq_matAcomm_sub_matAcomm (hn : 1 ≤ n)
     _ = a * (b * c) - c * a * b := by
         rw [mat_mult_associative a b c, ← mat_mult_associative c a b]        -- 行列の積の結合律
     _ = a * (b * c) + a * (c * b) - a * (c * b) - c * a * b := by
-        rw [add_sub_cancel_right]                                            -- acb - acb = O
+        congr 1
+        ext i j                                                              -- acb - acb = O（成分ごと）
+        calc (a * (b * c)) i j
+            = (a * (b * c)) i j + 0 := (complex_numbers_form_a_field_add_zero _).symm
+          _ = (a * (b * c)) i j + ((a * (c * b)) i j + -(a * (c * b)) i j) := by
+              rw [complex_numbers_form_a_field_add_neg]
+          _ = ((a * (b * c)) i j + (a * (c * b)) i j) + -(a * (c * b)) i j :=
+              (complex_numbers_form_a_field_add_assoc _ _ _).symm
+          _ = (a * (b * c) + a * (c * b) - a * (c * b)) i j := rfl
     _ = a * (b * c + c * b) - a * (c * b) - c * a * b := by
         rw [mul_add_matrix]                                                  -- 行列の積の分配律
     _ = a * (b * c + c * b) - (a * c + c * a) * b := by

@@ -594,6 +594,16 @@ private theorem scalar_multiple_stays_in_matrix_image {M : ℕ} (A : TensorPow M
   simpa only [wcol, Matrix.of_apply, Matrix.smul_apply, Pi.smul_apply,
     Matrix.mul_apply, Matrix.mulVec_apply_eq_sum] using hi
 
+/-- `u^*(cw) = c(u^*w)`: 各項の `\bar u_i(cw_i) = c(\bar u_iw_i)`（積の結合律・可換律）と分配律。 -/
+private theorem dotProduct_smul_eq_mul_dotProduct {n : Type*} [Fintype n] (c : ℂ) (u w : n → ℂ) :
+    u ⬝ᵥ (c • w) = c * (u ⬝ᵥ w) :=
+  calc u ⬝ᵥ (c • w)
+      = ∑ i, u i * (c * w i) := rfl
+    _ = ∑ i, c * (u i * w i) := Finset.sum_congr rfl fun i _ => by
+        rw [← complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm (u i) c,
+          complex_numbers_form_a_field_mul_assoc]
+    _ = c * (u ⬝ᵥ w) := (Finset.mul_sum _ _ _).symm
+
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 2 と Step 3**: `ε_ℝx_0 = x_0`、`‖x_0‖ = 1`、
 `x_0^⊤W_ℝx_0 = Λ̌_max` を満たす実ベクトル `x_0` がある（`x_0^⊤W_ℝx_0` は `def_real_bilinear_value` の具体版 `realBilinearValue`。
 前提は人手の準備 1 の `card_conf_is_at_least_one`）。 -/
@@ -760,7 +770,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
   have hC : ((realBilinearValue (card_conf_is_at_least_one (r + 1)) (c • v) (physicalSymTransferR (r + 1) P.K1 P.K2) (c • v) : ℝ) : ℂ)
       = ((L : ℝ) : ℂ) := by
     rw [ofReal_quad_physicalSymTransferR P (c • v), physicalSymTransferC_mulVec_eq_VPlus_mulVec P hM2 hx0ε,
-      hEig _ hx0Im, dotProduct_smul, smul_eq_mul, star_dotProduct_self]
+      hEig _ hx0Im, dotProduct_smul_eq_mul_dotProduct, star_dotProduct_self]
     have hn : ∑ k, ‖cvec (c • v) k‖ ^ 2 = 1 := by
       rw [← hunit]
       exact cvec_normSq_eq_vecNormSq (c • v)
@@ -770,7 +780,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
         congrArg (((L : ℝ) : ℂ) * ·) complex_one_eq_ofReal_one
       _ = ((L * 1 : ℝ) : ℂ) := real_inclusion_mul L 1
       _ = ((L : ℝ) : ℂ) := congrArg (fun r : ℝ => (r : ℂ)) (mul_one L)
-  exact_mod_cast hC
+  exact inclusion_rr_to_cc_is_injective hC
 
 /-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_between_Lambda_half_and_twice_Lambda_half` の Step 1 が引く）:
 `c_+(M_col) = Λ^{(1/2)}_{M_col}`。仮定は `M_col ≥ 2` だけ。`Λ̌_max` は `Λ̌_{(1,…,1)}`（`checkBigLambda … Finset.univ`）。 -/

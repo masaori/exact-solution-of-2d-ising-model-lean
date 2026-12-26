@@ -153,7 +153,8 @@ theorem adPow_eq_sum_choose (X Y : TensorPow M) :
     ∀ m : ℕ, adPow X m Y
       = ∑ k ∈ Finset.range (m + 1), ((m.choose k : ℕ) : ℂ) • (X ^ k * Y * (-X) ^ (m - k))
   | 0 => by
-      rw [Finset.sum_range_one, Nat.choose_self, Nat.cast_one, one_smul_tensorPow, Nat.sub_zero, pow_zero, pow_zero,
+      rw [Finset.sum_range_one, Nat.choose_self, ← Complex.ofReal_natCast 1, inclusion_zz_to_rr_of_one, ← complex_one_eq_ofReal_one,
+        one_smul_tensorPow, Nat.sub_zero, pow_zero, pow_zero,
         one_mul, mul_one]
       rfl
   | m + 1 => by
@@ -228,7 +229,11 @@ theorem tendsto_norm_mul_sub_of_tendsto (C D : TensorPow M) (CN DN : ℕ → Ten
       calc ‖CN N * DN N - C * D‖
           = ‖CN N * DN N - CN N * D + (CN N * D - C * D)‖ := by rw [sub_add_sub_cancel]
                                                              -- 中間項 `C_N D` を引いて足した
-        _ = ‖CN N * (DN N - D) + (CN N - C) * D‖ := by rw [mul_sub, sub_mul]  -- 行列の積の分配律
+        _ = ‖CN N * (DN N - D) + (CN N - C) * D‖ := by
+            rw [sub_eq_add_neg_tensorPow (DN N) D, sub_eq_add_neg_tensorPow (CN N) C,
+              mul_add_matrix_tensorPow, add_mul_matrix_tensorPow, mul_neg_matrix_tensorPow,
+              neg_mul_matrix_tensorPow, ← sub_eq_add_neg_tensorPow, ← sub_eq_add_neg_tensorPow]
+                                                             -- 行列の積の分配律（差を `A − B = A + (−B)` で書く）
         _ ≤ ‖CN N * (DN N - D)‖ + ‖(CN N - C) * D‖ := matrix_norm_add_le _ _
                                                              -- 三角不等式（`matrix_norm_triangle_inequality`）
         _ ≤ ‖CN N‖ * ‖DN N - D‖ + ‖CN N - C‖ * ‖D‖ :=
@@ -395,7 +400,7 @@ theorem sum_corner_le (a : ℝ) (ha : 0 ≤ a) (N : ℕ) :
         a ^ pq.1 / (pq.1 ! : ℝ) * (a ^ pq.2 / (pq.2 ! : ℝ))
       ≤ 2 * realExpSeriesSum a * (realExpSeriesSum a - realExpPartialSum a (N / 2)) := by
   have hconv := real_exp_series_converges ha
-  have he0 : ∀ n : ℕ, 0 ≤ a ^ n / (n ! : ℝ) := fun n => div_nonneg (pow_nonneg ha n) (Nat.cast_nonneg _)
+  have he0 : ∀ n : ℕ, 0 ≤ a ^ n / (n ! : ℝ) := fun n => div_nonneg (pow_nonneg ha n) (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))
   set e : ℕ → ℝ := fun n => a ^ n / (n ! : ℝ) with he
   set E := realExpSeriesSum a
   set L := N / 2
@@ -468,7 +473,7 @@ theorem matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail (X Y : Tenso
         calc ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ * ‖X ^ pq.1 * Y * (-X) ^ pq.2‖
             ≤ ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ * (‖X‖ ^ pq.1 * ‖X‖ ^ pq.2 * ‖Y‖) :=
               mul_le_mul_of_nonneg_left (norm_pow_mul_mul_neg_pow_le X Y _ _)
-                (mul_nonneg (inv_nonneg.2 (Nat.cast_nonneg _)) (inv_nonneg.2 (Nat.cast_nonneg _)))  -- Step 4
+                (mul_nonneg (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))) (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))))  -- Step 4
           _ = ‖Y‖ * (‖X‖ ^ pq.1 / (pq.1 ! : ℝ) * (‖X‖ ^ pq.2 / (pq.2 ! : ℝ))) := by ring
     _ = ‖Y‖ * ∑ pq ∈ (Finset.range (N + 1) ×ˢ Finset.range (N + 1)).filter
           (fun pq => ¬ pq.1 + pq.2 ≤ N), ‖X‖ ^ pq.1 / (pq.1 ! : ℝ) * (‖X‖ ^ pq.2 / (pq.2 ! : ℝ)) := by

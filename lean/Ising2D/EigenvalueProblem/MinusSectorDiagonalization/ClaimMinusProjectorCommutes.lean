@@ -58,6 +58,14 @@ private theorem projectorMulVecSmul {M : ℕ} (A : TensorPow M) (c : ℂ)
   simpa only [projectorColumns, Matrix.mul_apply, Matrix.smul_apply,
     Matrix.mulVec, dotProduct, Pi.smul_apply] using h
 
+private theorem projectorNegMulVec {M : ℕ} (A : TensorPow M) (v : Conf M → ℂ) :
+    (-A) *ᵥ v = -(A *ᵥ v) := by
+  funext i
+  have h := congrArg (fun X : TensorPow M => X i default)
+    (neg_mul_matrix_tensorPow A (projectorColumns v))
+  simpa only [projectorColumns, Matrix.mul_apply, Matrix.neg_apply,
+    Matrix.mulVec, dotProduct, Pi.neg_apply] using h
+
 /-- **本文 `epsilon_minus_projector_properties` (1)**。
 本文の `J := I+(-ε)` による鎖を一段ずつ辿る。 -/
 theorem epsProjMinus_sq : epsProjMinus M * epsProjMinus M = epsProjMinus M := by
@@ -157,7 +165,7 @@ theorem epsProjMinus_mulVec_mem (x : Conf M → ℂ) :
           rw [neg_add_tensorPow]
     _ = (1 / 2 : ℂ) • (-(J *ᵥ y)) := by
           rw [show J = (1 : TensorPow M) + -epsilon M from rfl,
-            Matrix.neg_mulVec]
+            projectorNegMulVec]
     _ = -((1 / 2 : ℂ) • (J *ᵥ y)) := projectorVecSmulNeg _ _
     _ = -(((1 / 2 : ℂ) • J) *ᵥ y) := by rw [smul_mulVec_tensorPow]
     _ = -(epsProjMinus M *ᵥ y) := by rw [epsProjMinus, hJ]

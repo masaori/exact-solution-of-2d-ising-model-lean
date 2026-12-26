@@ -1344,9 +1344,9 @@ K_2^*
 &= 2+\frac{2}{\sinh 2K}
 &&\bigl(\because\ \text{上の }\kappa'(K)\text{ の表示}\bigr) \\
 &> 2
-&&\bigl(\because\ \sinh 2K > 0\text{。}\blkref{cosh_sinh_basic_properties}\text{ (3) を }x = 2K > 0\text{ で}\bigr) \\
+&&\bigl(\because\ \sinh 2K > 0\text{。}\blkref{cosh_sinh_basic_properties}\text{ (3) を }x = 2K > 0\text{ で。}2/\sinh 2K > 0\text{ は }\blkref{real_inverse_of_positive_is_positive}\text{、}\blkref{real_product_of_positives_is_positive}\bigr) \\
 &> 0
-&&\bigl(\because\ \mathbb{Q}\text{ の大小}\bigr)
+&&\bigl(\because\ \blkref{real_zero_less_than_two}\bigr)
 \end{aligned}`),
       paragraph([
         math(String.raw`\kappa' = 2 + 2/(\sinh\circ(2\,\mathrm{id}))`),
@@ -2651,7 +2651,8 @@ G(-\kappa)
         " は ",
         math(String.raw`\kappa`),
         " でも微分可能で ",
-        math(String.raw`G'(\kappa) = -G'(-\kappa)`),
+        math(String.raw`G'(\kappa) = G'(-\kappa)\cdot(-1) = -G'(-\kappa)`),
+        "（", ref("real_times_negation_is_negation_of_product"), "）",
         "。この等式の右辺をもう一度 ",
         math(String.raw`\kappa`),
         " で微分すると、同じく合成関数の微分より ",

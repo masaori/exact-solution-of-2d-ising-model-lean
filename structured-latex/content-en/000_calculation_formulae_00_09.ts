@@ -613,6 +613,7 @@ s^2
           math(String.raw`x-y^2>0`),
           ", ",
           math(String.raw`\varepsilon>0`),
+          " (", ref("real_zero_less_than_one"), ", ", ref("real_inverse_of_positive_is_positive"), ", ", ref("real_product_of_positives_is_positive"), ")",
           ").",
       ]),
       displayMath(String.raw`\begin{aligned}
@@ -672,6 +673,7 @@ y^2>x\ \land\ x>0
           math(String.raw`\delta:=\dfrac{y^2-x}{2y}\in\mathbb{R}_{>0}`),
           ", we have ",
           math(String.raw`\delta>0`),
+          " (", ref("real_inverse_of_positive_is_positive"), ", ", ref("real_product_of_positives_is_positive"), ")",
           ". Moreover,",
       ]),
       displayMath(String.raw`\begin{aligned}
@@ -2069,7 +2071,7 @@ T_B(X - W)
 &\geq 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}
   &&\bigl(\because\ \text{induction hypothesis}\ \iota_{\mathbb{Z}\to\mathbb{R}}(n) \geq 1_{\mathbb{R}}\ \text{, adding}\ 1_{\mathbb{R}}\ \text{to both sides}\bigr)\\
 &\geq 1_{\mathbb{R}} +_{\mathbb{R}} 0_{\mathbb{R}}
-  &&\bigl(\because\ 1_{\mathbb{R}} \geq 0_{\mathbb{R}}\ \text{, adding}\ 1_{\mathbb{R}}\ \text{to both sides}\bigr)\\
+  &&\bigl(\because\ 1_{\mathbb{R}} \geq 0_{\mathbb{R}}\ (\blkref{real_zero_less_than_one})\ \text{, adding}\ 1_{\mathbb{R}}\ \text{to both sides}\bigr)\\
 &= 1_{\mathbb{R}}
   &&\bigl(\because\ 0_{\mathbb{R}}\ \text{is the additive identity of}\ \mathbb{R}\ \text{}\bigr)
 \end{aligned}`),
@@ -2136,7 +2138,7 @@ T_B(X - W)
 &\leq -1_{\mathbb{R}}
   &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_positive_is_at_least_one}\ (n \to m)\ \text{gives}\ \iota_{\mathbb{Z}\to\mathbb{R}}(m) \geq 1_{\mathbb{R}}\ \text{; negating both sides reverses the direction of the inequality}\bigr)\\
 &\leq -0_{\mathbb{R}}
-  &&\bigl(\because\ 1_{\mathbb{R}} \geq 0_{\mathbb{R}}\ \text{, negating both sides}\bigr)\\
+  &&\bigl(\because\ 1_{\mathbb{R}} \geq 0_{\mathbb{R}}\ (\blkref{real_zero_less_than_one})\ \text{, negating both sides}\bigr)\\
 &= 0_{\mathbb{R}}
   &&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\bigr)
 \end{aligned}`),
@@ -2210,7 +2212,7 @@ T_B(X - W)
 &\geq 1_{\mathbb{R}}
   &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_positive_is_at_least_one}\ (n \to k)\bigr)\\
 &\geq 0_{\mathbb{R}}
-  &&\bigl(\because\ 1_{\mathbb{R}} \geq 0_{\mathbb{R}}\bigr)
+  &&\bigl(\because\ 1_{\mathbb{R}} \geq 0_{\mathbb{R}}\text{; }\blkref{real_zero_less_than_one}\bigr)
 \end{aligned}`),
       paragraph(["Hence"]),
       displayMath(String.raw`\begin{aligned}

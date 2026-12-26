@@ -40,6 +40,8 @@
   `k` 列目を 1 列だけにしたものである）。
 * 人手の `n, m, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Complex.Basic
@@ -198,7 +200,9 @@ theorem sub_mulVec_eq_apply {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ) (v : 
     _ = ∑ j, A i j * v j - ∑ j, B i j * v j := by
         rw [mulVec_apply_sum, mulVec_apply_sum]                            -- `mat_mult`
     _ = ∑ j, (A i j * v j - B i j * v j) := (Finset.sum_sub_distrib _ _).symm  -- 有限和の差は項ごとの差の和
-    _ = ∑ j, (A i j - B i j) * v j := by simp only [sub_mul]               -- 分配律
+    _ = ∑ j, (A i j - B i j) * v j := by
+        simp only [complex_sub_eq_add_neg, complex_numbers_form_a_field_add_mul,
+          neg_mul_eq_neg_mul_complex]                                      -- 分配律（`def_complex_difference` の `z - w = z + (-w)` へ）
     _ = ∑ j, (A - B) i j * v j := by simp only [matrix_sub_apply]          -- `def_matrix_difference`
     _ = ((A - B) *ᵥ v) i := (mulVec_apply_sum _ _ _).symm                  -- `mat_mult`
 

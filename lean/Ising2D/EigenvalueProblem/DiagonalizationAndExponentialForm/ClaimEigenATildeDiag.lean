@@ -228,13 +228,18 @@ theorem eigenvector_neg_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : 
   intro h
   exact gamma2_neg_thetaTilde_ne_zero P hM μ (by simpa using congrFun h 1)
 
+/-- `scalar_multiple_factors_out_of_right_factor`（`p → 1`。数ベクトルを 1 列の行列と読む）。 -/
+private theorem AMat_mulVec_scalar_multiple (A : Matrix (Fin 2) (Fin 2) ℂ) (c : ℂ) (v : Fin 2 → ℂ) :
+    A *ᵥ (c • v) = c • (A *ᵥ v) :=
+  funext fun i => congrFun (congrFun (mul_smul_matrix c A (vecToColumn v)) i) 0
+
 /-- **人手証明 Step 2**: `c` 倍しても固有ベクトルである（`v_{+,μ}` の側）。 -/
 theorem AMat_mulVec_smul_eigen_pos (M : ℕ) (μ : ℤ) (c : ℂ) :
     AMat K (thetaTilde M μ) *ᵥ (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)])
       = ((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
   calc AMat K (thetaTilde M μ) *ᵥ (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)])
       = c • (AMat K (thetaTilde M μ) *ᵥ ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
-        Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
+        AMat_mulVec_scalar_multiple _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`（`p → 1`）
     _ = c • (((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) := by
         rw [AMat_mulVec_eigen_pos K M μ]                     -- `A(θ)v = λv` の代入
     _ = ((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
@@ -246,7 +251,7 @@ theorem AMat_mulVec_smul_eigen_neg (M : ℕ) (μ : ℤ) (c : ℂ) :
       = ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
   calc AMat K (thetaTilde M μ) *ᵥ (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)])
       = c • (AMat K (thetaTilde M μ) *ᵥ ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
-        Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
+        AMat_mulVec_scalar_multiple _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`（`p → 1`）
     _ = c • (((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) := by
         rw [AMat_mulVec_eigen_neg K M μ]                     -- `A(θ)v = λv` の代入
     _ = ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
@@ -516,7 +521,7 @@ theorem sqrtM_mul_sqrtM (M : ℕ) : sqrtM M * sqrtM M = (M : ℂ) := by
                                         -- 2 行目: `real_inclusion_preserves_product`（`a, b → √M`）
     _ = ((Real.sqrt M ^ 2 : ℝ) : ℂ) := by rw [square_of_real_number_is_product]
                                         -- 3 行目: `square_of_real_number_is_product`（`r → √M`）を右辺から左辺へ
-    _ = (((M : ℝ)) : ℂ) := by rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
+    _ = (((M : ℝ)) : ℂ) := by rw [(real_sqrt_nonneg_and_sq _ (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 M (Nat.zero_le _)))).2]
                                         -- 4 行目: `definition_of_sqrt_r_positive` の `y^2 = x`
     _ = (M : ℂ) := Complex.ofReal_natCast M
                                         -- 5 行目: `ℓ` の定義（`ι_{ℤ→ℝ}` と `inclusion_rr_to_cc` の合成）

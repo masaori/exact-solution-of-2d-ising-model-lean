@@ -88,6 +88,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 
 namespace Ising2D
 
@@ -489,7 +490,7 @@ theorem inclusion_zz_to_rr_of_positive_is_at_least_one (n : ℕ) (hn : 1 ≤ n) 
       _ = ((1 : ℕ) : ℝ) := inclusion_zz_to_rr_of_one.symm                  -- `inclusion_zz_to_rr_of_one`
   | succ n _ ih =>
     calc (1 : ℝ) = 1 + 0 := (add_zero 1).symm                              -- `0_ℝ` は `ℝ` の和の単位元
-      _ ≤ 1 + 1 := add_le_add (le_refl 1) zero_le_one                         -- `1_ℝ ≥ 0_ℝ` の両辺に `1_ℝ` を足す
+      _ ≤ 1 + 1 := add_le_add (le_refl 1) real_zero_less_than_one.le                         -- `1_ℝ ≥ 0_ℝ` の両辺に `1_ℝ` を足す
       _ ≤ (n : ℝ) + 1 := add_le_add ih (le_refl 1)                           -- 帰納法の仮定 `ι(n) ≥ 1_ℝ` の両辺に `1_ℝ` を足す
       _ = ((n + 1 : ℕ) : ℝ) := (inclusion_zz_to_rr_succ n).symm            -- `inclusion_zz_to_rr` の `ι(n + 1) := ι(n) + 1`
 
@@ -510,7 +511,7 @@ theorem inclusion_zz_to_rr_of_nonpositive_is_nonpositive (n : ℤ) (hn : n ≤ 0
       _ = -(k : ℝ) := by rw [inclusion_zz_to_rr_of_natCast]                -- `m ∈ ℤ_{≥0}` の `ι(m)` を `ℕ` の埋め込みで
       _ ≤ -1 := neg_le_neg (inclusion_zz_to_rr_of_positive_is_at_least_one k hk1)
                                                                            -- `inclusion_zz_to_rr_of_positive_is_at_least_one`（`n → m`）の両辺の符号を反転する
-      _ ≤ -0 := neg_le_neg zero_le_one                                     -- `1_ℝ ≥ 0_ℝ` の両辺の符号を反転する
+      _ ≤ -0 := neg_le_neg real_zero_less_than_one.le                                     -- `1_ℝ ≥ 0_ℝ` の両辺の符号を反転する
       _ = 0 := real_negation_of_zero_is_zero                               -- `real_negation_of_zero_is_zero`
   · -- `n = 0` のとき
     calc ((n : ℤ) : ℝ) = (((0 : ℕ) : ℤ) : ℝ) := by rw [hzero]; rfl
@@ -535,7 +536,7 @@ theorem inclusion_zz_to_rr_is_monotone_on_nonnegatives (a b : ℤ) (ha : 0 ≤ a
     · calc (0 : ℝ) ≤ 0 := le_refl 0                                        -- `≤_ℝ` の反射律
         _ = ((0 : ℤ) : ℝ) := inclusion_zz_to_rr_zero_intCast.symm          -- `inclusion_zz_to_rr` の `ι(0) := 0`
         _ = ((k : ℤ) : ℝ) := by rw [← hm, h0]; rfl                        -- `k = 0_ℤ`
-    · calc (0 : ℝ) ≤ 1 := zero_le_one                                      -- `1_ℝ ≥ 0_ℝ`
+    · calc (0 : ℝ) ≤ 1 := real_zero_less_than_one.le                                      -- `1_ℝ ≥ 0_ℝ`
         _ ≤ (m : ℝ) := inclusion_zz_to_rr_of_positive_is_at_least_one m h1 -- `inclusion_zz_to_rr_of_positive_is_at_least_one`（`n → k`）
         _ = ((k : ℤ) : ℝ) := by rw [← hm, inclusion_zz_to_rr_of_natCast]   -- `ℤ_{≥0}` の上で `Int.cast` と `Nat.cast` は一致する（Lean だけの段）
   calc ((a : ℤ) : ℝ) = ((a : ℤ) : ℝ) + 0 := (add_zero _).symm              -- `0_ℝ` は `ℝ` の和の単位元

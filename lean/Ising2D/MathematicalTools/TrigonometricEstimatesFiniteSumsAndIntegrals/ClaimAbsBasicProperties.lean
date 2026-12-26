@@ -18,6 +18,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimProductOfSumsOfTwoSquaresIdentity
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 
 namespace Ising2D
 
@@ -171,7 +172,7 @@ theorem abs_basic_properties_add_le (z₁ z₂ : ℂ) : ‖z₁ + z₂‖ ≤ �
           rw [← abs_basic_properties_sq z₁.re z₁.im, ← abs_basic_properties_sq z₂.re z₂.im]
                                                             -- (2) を 2 箇所へ
       _ ≤ ‖z₁‖ ^ 2 + ‖z₂‖ ^ 2 + 2 * (‖z₁‖ * ‖z₂‖) :=
-          add_le_add le_rfl (mul_le_mul_of_nonneg_left (abs_basic_properties_cauchy_schwarz z₁ z₂) zero_le_two)
+          add_le_add le_rfl (mul_le_mul_of_nonneg_left (abs_basic_properties_cauchy_schwarz z₁ z₂) real_zero_less_than_two.le)
                                                             -- Cauchy--Schwarz の不等式と、和が順序を保つこと
       _ = (‖z₁‖ + ‖z₂‖) ^ 2 := by ring                     -- `ℝ` の分配律
   exact abs_basic_properties_nonneg_le_of_sq_le (complex_abs_nonneg _)

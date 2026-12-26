@@ -99,7 +99,11 @@ export default defineBlocks([
       paragraph([
         "Step 1: 単調非減少性。",
         math(String.raw`a\ge 0`),
-        " より各項 ",
+        " と ",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(m!)\ge 0`),
+        "（",
+        ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"),
+        "）より各項 ",
         math(String.raw`a^m/m!\ge 0`),
         " であるから、",
         ref("def_real_exp_series"),
@@ -165,7 +169,7 @@ export default defineBlocks([
 &= \frac{a^{m_0}}{m_0!}\left(2-\left(\frac{1}{2}\right)^{N-m_0}\right)
 &&\bigl(\because\ \text{等比数列の和の公式}\bigr)\\
 &\le \frac{2a^{m_0}}{m_0!}
-&&\bigl(\because\ (1/2)^{N-m_0}\ge 0\bigr)
+&&\bigl(\because\ (1/2)^{N-m_0}\ge 0\text{。}1/2>0\text{ は }\blkref{real_zero_less_than_two}\text{、}\blkref{real_inverse_of_positive_is_positive}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -414,7 +418,7 @@ export default defineBlocks([
 &= \|I\| + \sum_{m=1}^{N}\frac{\|A^m\|}{m!}
 &&\bigl(\because\ m=0 \text{ の項は } \|A^0\|=\|I\| \text{、他の項は上の等式}\bigr) \\
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
-&&\bigl(\because\ \text{Step 1}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone}\bigr) \\
+&&\bigl(\because\ \text{Step 1}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone}\text{、}\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\ (a \to 0,\ b \to m!)\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
 &&\bigl(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
@@ -984,7 +988,7 @@ s_i
 &= \sum_{m=0}^{N}\frac{\left\|\Phi^m(Y)\right\|}{m!}
 &&(\because\ \text{スカラー倍のノルムと}\ |1/m!|=1/m!)\\
 &\le \|Y\|\sum_{m=0}^{N}\frac{c_{\Phi}^{\,m}}{m!}
-&&(\because\ \text{(2b) を各項に適用する}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone}\text{、}\blkref{finite_sum_of_real_scalar_multiples})\\
+&&(\because\ \text{(2b) を各項に適用する}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone}\text{、}\blkref{finite_sum_of_real_scalar_multiples}\text{、}\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\ (a \to 0,\ b \to m!))\\
 &\le \|Y\|\,E(c_{\Phi})
 &&(\because\ \blkref{real_exp_series_converges}\ \text{(2) を}\ a=c_{\Phi}\ \text{に適用し（}E\ \text{は}\ \blkref{def_real_exp_series}\ \text{の極限）、}\ \|Y\|\ge 0)
 \end{aligned}`,
@@ -1502,7 +1506,7 @@ AS_N - AE
         ref("matrix_norm_triangle_inequality"),
         " (1) より ",
         math(String.raw`\|A\| + 1 \geq 1 > 0`),
-        "（", ref("real_zero_less_than_one"), "）",
+        "、", ref("real_zero_less_than_one"), "。正の数の逆数と積は正: ", ref("real_inverse_of_positive_is_positive"), "、", ref("real_product_of_positives_is_positive"),
         "）。準備の ",
         math(String.raw`\|S_N - E\| \to 0`),
         " より、",
@@ -1700,6 +1704,8 @@ AB^{m+1}
         math(String.raw`I`),
         "（",
         ref("scalar_multiple_by_one"),
+        " と ",
+        ref("inclusion_zz_to_rr_of_one"),
         "）。",
         math(String.raw`k`),
         " で成り立つとすると、",
@@ -1760,7 +1766,13 @@ S_NT_N
         math(String.raw`l\le N`),
         " であるから ",
         math(String.raw`D_N\subseteq Q_N`),
-        "。よって",
+        "。よって、成分ごとに ",
+        math(String.raw`(z+w)-w=z`),
+        "（",
+        ref("def_complex_difference"),
+        "・",
+        ref("complex_numbers_form_a_field"),
+        "）を用いて",
       ]),
       displayMath(
         String.raw`S_NT_N-C_N=\sum_{(j,l)\in Q_N\setminus D_N}\frac{1}{j!\,l!}A^jB^{l}`,
@@ -1873,7 +1885,7 @@ S_NT_N
 \right)
 &&(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(b),\ E_N(a)\ \text{の定義（和の変数}\ m\ \text{を}\ l,\ j\ \text{と書いた。次の行からの}\ R_N(\cdot),\ E(\cdot)\ \text{も同じ定義のもの）})\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E_N(b)+E_N(a)\,R_{P_N-1}(b)\right)
-&&(\because\ N\ge 1\ \text{なら}\ N\ge (N+1)/2\ \text{と}\ P_N\ \text{の最小性より}\ P_N\le N\ \text{で、}\blkref{real_exp_series_converges}\ \text{(3)}\ (p\to P_N,\ q\to N)\text{。}N=0\ \text{なら}\ P_N\in\mathbb{Z}_{\ge 1}\ \text{と最小性より}\ P_N=1>N\ \text{で和は空の和}\ 0\ \text{なので (3) の}\ R_{P_N-1}\ge 0\text{。掛かる}\ E_N(\cdot)\ \text{は非負の項の和で}\ \ge 0\text{、}\|I\|^2\ge 0)\\
+&&(\because\ N\ge 1\ \text{なら}\ N\ge (N+1)/2\ \text{と}\ P_N\ \text{の最小性より}\ P_N\le N\ \text{で、}\blkref{real_exp_series_converges}\ \text{(3)}\ (p\to P_N,\ q\to N)\text{。}N=0\ \text{なら}\ P_N\in\mathbb{Z}_{\ge 1}\ \text{と最小性より}\ P_N=1>N\ \text{で和は空の和}\ 0\ \text{なので (3) の}\ R_{P_N-1}\ge 0\text{。掛かる}\ E_N(\cdot)\ \text{は非負の項の和（}\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\text{）で}\ \ge 0\text{、}\|I\|^2\ge 0)\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E(b)+E(a)\,R_{P_N-1}(b)\right)
 &&(\because\ \blkref{real_exp_series_converges}\ \text{(2) で}\ E_N(\cdot)\le E(\cdot)\ \text{に替える。掛かる因子}\ R_{P_N-1}(\cdot)\ \text{は (3) より}\ \ge 0\text{、}\|I\|^2\ge 0)
 \end{aligned}`,
@@ -2041,7 +2053,7 @@ S_NT_N
     labels: ["theorem_exp_zero"],
     lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
-      paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する（", ref("power_of_real_one_is_one"), " より ", math("1^m/m! = 1/m!"), " であり、第 0 項の分母の ", math("0! = 1"), " の像は ", ref("inclusion_zz_to_rr_of_one"), " より 1 である）。"]),
+      paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1（", ref("real_zero_less_than_one"), " より 0 以上）に適用する（", ref("power_of_real_one_is_one"), " より ", math("1^m/m! = 1/m!"), " であり、第 0 項の分母の ", math("0! = 1"), " の像は ", ref("inclusion_zz_to_rr_of_one"), " より 1 である。各項が非負であることは ", ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"), " による）。"]),
       paragraph([math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " とし、", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), " とする。"]),
       paragraph([
         math(String.raw`O`),
@@ -2636,7 +2648,7 @@ S_0([0]_K)
 &= \frac{1}{0!}I
    \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_exp}) \\
 &= I
-   \quad (\because 0! = 1\text{。}K = \mathbb{C} \text{ では }\blkref{scalar_multiple_by_one}) \\
+   \quad (\because 0! = 1\text{ と }\blkref{inclusion_zz_to_rr_of_one}\text{。}K = \mathbb{C} \text{ では }\blkref{scalar_multiple_by_one}) \\
 &= \left[I_{11}\right]_K
    \quad (\because \text{1 行 1 列の行列は成分だけで決まる。}\blkref{def_one_by_one_matrix}) \\
 &= [1]_K
@@ -2658,7 +2670,7 @@ S_N([0]_K)
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_exp}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because 0! = 1\text{。}K = \mathbb{C} \text{ では }\blkref{scalar_multiple_by_one}) \\
+   \quad (\because 0! = 1\text{ と }\blkref{inclusion_zz_to_rr_of_one}\text{。}K = \mathbb{C} \text{ では }\blkref{scalar_multiple_by_one}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}O
    \quad (\because \text{上の } [0]_K^{\,m} = O\ (m \ge 1)) \\
 &= I + \sum_{m=1}^{N}O
@@ -3557,7 +3569,7 @@ x>0
 &= \frac{\exp(x) - \exp(-x)}{2}
 &&(\because\ \sinh\ \text{の定義})\\
 &> 0
-&&(\because\ \text{正の実数を}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{で割った値は正})
+&&(\because\ \text{正の実数を}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{で割った値は正。}\blkref{real_inverse_of_positive_is_positive}\text{、}\blkref{real_product_of_positives_is_positive})
 \end{aligned}`,
       ),
       displayMath(

@@ -41,6 +41,7 @@
 にあり、`epsilonR_isSymm`・`epsilonR_mul_self`・`epsilonR_mulVec_apply`・`epsilonR_mulVec_single` がその特殊化として
 得られることは導出 `ClaimEpsilonIsRealSymmetricFromNecSuf.lean` に書く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormVectorBound
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
@@ -192,7 +193,7 @@ theorem sigmaXPrefixProduct_mulVec_basisVec :
     exact congrArg basisVec (funext fun m => by simp [flipBelow])
   | k + 1, hk, I => by
     have hkM : k < M := by omega
-    rw [sigmaXPrefixProduct, dif_pos hkM, ← Matrix.mulVec_mulVec, sigmaX_mulVec_basisVec,
+    rw [sigmaXPrefixProduct, dif_pos hkM, mat_mult_associative_mulVec_tensorPow, sigmaX_mulVec_basisVec,
       sigmaXPrefixProduct_mulVec_basisVec k (by omega)]
     congr 1
     funext m

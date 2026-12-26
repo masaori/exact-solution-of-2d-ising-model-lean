@@ -220,7 +220,7 @@ theorem sqrt_of_square_plus_one_is_positive (y : ℝ) :
   have h1 : y ^ 2 + 1 ≥ 1 :=
     calc y ^ 2 + 1 ≥ 0 + 1 := add_le_add_left hy2 1   -- y² ≥ 0 の両辺に 1 を加える
       _ = 1 := zero_add 1                             -- ℝ の四則
-  have hnn : y ^ 2 + 1 ≥ 0 := le_trans zero_le_one h1 -- ℝ の順序（1 > 0）
+  have hnn : y ^ 2 + 1 ≥ 0 := le_trans real_zero_less_than_one.le h1 -- ℝ の順序（1 > 0）
   obtain ⟨hs0, hs2⟩ := real_sqrt_nonneg_and_sq (y ^ 2 + 1) hnn
                                                       -- `definition_of_sqrt_r_positive`: s ≥ 0, s² = y²+1
   have hne : Real.sqrt (y ^ 2 + 1) ≠ 0 := by
@@ -293,7 +293,7 @@ theorem hasDerivAt_arsinh_form (y : ℝ) :
   have hsd0 : HasDerivAt (fun x : ℝ => Real.sqrt (x ^ 2 + 1)) (2 * y / (2 * Real.sqrt (y ^ 2 + 1))) y :=
     hr.sqrt hr_ne
   have hsd : HasDerivAt (fun x : ℝ => Real.sqrt (x ^ 2 + 1)) (y / Real.sqrt (y ^ 2 + 1)) y := by
-    rw [← mul_div_mul_left y (Real.sqrt (y ^ 2 + 1)) (two_ne_zero' ℝ)]   -- s' の鎖の最後: 2 で約分
+    rw [← mul_div_mul_left y (Real.sqrt (y ^ 2 + 1)) real_two_is_nonzero]   -- s' の鎖の最後: 2 で約分
     exact hsd0
   -- arcsinh' の鎖: p = id + s に微分の公式の和、log ∘ p に合成と log'(w) = 1/w（p(y) > 0）
   have hpd : HasDerivAt (fun x : ℝ => x + Real.sqrt (x ^ 2 + 1))

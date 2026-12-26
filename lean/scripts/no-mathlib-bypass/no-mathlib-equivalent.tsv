@@ -251,7 +251,6 @@ linearity_of_sum_over_binary_words_of_complex_numbers	本文は二値語で添�
 log_integral_two_sided_bounds	本文は δ>0 の積分を閉形式へ変換し、arcsinh の上下界から 2log(π/δ) とその δ² 誤差による二側評価を得る。一般の積分公式または対数不等式の片方だけでは閉形式の同定と両側の具体係数を併せて与えない。
 mat_columnwise	本文は任意の列 b₁,…,b_p を並べた行列について A[b₁…b_p]=[Ab₁…Ab_p] と行列全体を同定する。mathlib の Matrix.mul_apply は各成分の積和だけを与え、列行列の定義で各列を同定する段を含まない。
 mat_conj	本文は正則行列による共役写像の加法保存と複素スカラー倍保存を同時に示す。mathlib の加法保存とスカラー倍保存は別の性質で、単一補題は両結論を含まない。
-matrix_completeness	本文は ℝ/ℂ 行列列の Cauchy 完備性に加え、絶対収束級数の収束と和のノルム評価を一つの主張に束ねる。mathlib の CompleteSpace と Summable の一般結果はいずれも結論の一部だけを与える。
 matrix_conjugation_preserves_difference	本文の共役写像は B(X−W)B⁻¹。一般の map_sub はこの写像を加法準同型として先に構成した場合だけ使え、行列積の左右分配を要する結論を単独では与えない。
 matrix_conjugation_preserves_finite_sum	有限和に対する B(ΣXⱼ)B⁻¹=Σ(BXⱼB⁻¹)。一般の map_sum は共役写像の加法準同型性を別に示す必要があり、独自の再帰的有限和を直接扱わない。
 matrix_conjugation_preserves_negation	B(−W)B⁻¹=−BWB⁻¹ は一般の map_neg を使うには共役写像の加法準同型を別に構成する必要がある。mathlib の neg_mul・mul_neg はそれぞれ一側の符号移動だけを与える。
@@ -298,7 +297,6 @@ real_bilinear_value_with_nonnegative_entries_is_nonnegative	本文は P・x・y 
 real_exp_series_converges	本文は E_N(a) の単調性・有界性・極限、E_N≤E、剰余 R_N≥0 と R_N→0、区間和の剰余による上界を一つに束ねる。mathlib の指数級数の Summable 補題一件では全結論に届かない。
 real_matrix_fixed_vector_stays_fixed_after_normalization	本文は Pv=v の成分式から、独自に定めた v̂ₖ=vₖ/‖v‖ について Pv̂=v̂ を示す。Matrix.mulVec_smul は一般のスカラー倍との可換性だけで、正規化の成分式と元の固定条件を同時には結論しない。
 real_matrix_of_real_entry_matrix_preserves_power	本文は実成分の行列の冪が再び実成分であることと実数行列化が冪を保つことを併せて示す。Matrix.map_pow は埋め込みの順方向だけで、実数行列化の逆向きと閉性を単独では与えない。
-real_matrix_of_real_entry_matrix_preserves_product	本文は実成分の二行列の積の実成分性と実数行列化が積を保つことを併せて示す。Matrix.map_mul は実数から複素数への順方向だけで、実数行列化の逆向きと閉性を単独では与えない。
 real_scalar_multiple_of_real_entry_matrix_has_real_entries	本文は実数係数と実成分複素行列の積について全成分の実数性を示す。Complex.ofReal_mul は個々の成分の乗法だけで、実数成分を各成分から選び全行列へ戻す結論を持たない。
 real_symmetric_matrix_is_hermitian	本文は複素行列の各成分が実数の像にあることと転置対称性からエルミート性を得る。Matrix.isHermitian_iff_isSymm は係数型全体が TrivialStar であることを要求し複素数には使えず、Matrix.isHermitian_map_iff には行列を実数行列の map として同定する別段が要る。
 real_vector_inclusion_is_injective	Pi.map_injective は各成分の埋め込みの単射性を前提にする最後の一般法則で、本文が引用する実数から複素数への埋め込みの単射性そのものを置換しない。

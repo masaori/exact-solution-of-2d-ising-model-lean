@@ -20,6 +20,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -58,7 +59,7 @@ theorem sinh_strictly_increasing {x y : ℝ} (h : x < y) : Real.sinh x < Real.si
                                                         -- 分母の等しい分数の差
       _ = ((Real.exp y - Real.exp x) + (Real.exp (-x) - Real.exp (-y))) / 2 := by congr 1; ring
                                                         -- 分子の項の並べ替え
-      _ > 0 := div_pos h3 real_zero_less_than_two                       -- 上の分子の正値性と、正の数を `2 > 0` で割ると正
+      _ > 0 := div_real_pos h3 real_zero_less_than_two                       -- 上の分子の正値性と、正の数を `2 > 0` で割ると正
   -- 最後の含意
   have h4 : 0 + Real.sinh x < (Real.sinh y - Real.sinh x) + Real.sinh x :=
     add_lt_add_left hd (Real.sinh x)                    -- 両辺に `sinh x` を加える

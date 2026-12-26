@@ -1364,9 +1364,9 @@ K_2^*
 &= 2+\frac{2}{\sinh 2K}
 &&\bigl(\because\ \text{the above expression for }\kappa'(K)\text{}\bigr) \\
 &> 2
-&&\bigl(\because\ \sinh 2K > 0\text{; }\blkref{cosh_sinh_basic_properties}\text{ (3) with }x = 2K > 0\text{}\bigr) \\
+&&\bigl(\because\ \sinh 2K > 0\text{; }\blkref{cosh_sinh_basic_properties}\text{ (3) with }x = 2K > 0\text{; }2/\sinh 2K > 0\text{ by }\blkref{real_inverse_of_positive_is_positive}\text{, }\blkref{real_product_of_positives_is_positive}\bigr) \\
 &> 0
-&&\bigl(\because\ \mathbb{Q}\text{: comparison}\bigr)
+&&\bigl(\because\ \blkref{real_zero_less_than_two}\bigr)
 \end{aligned}`),
       paragraph([
         math(String.raw`\kappa' = 2 + 2/(\sinh\circ(2\,\mathrm{id}))`),
@@ -2677,7 +2677,8 @@ G(-\kappa)
         " is also differentiable at ",
         math(String.raw`\kappa`),
         ", with ",
-        math(String.raw`G'(\kappa) = -G'(-\kappa)`),
+        math(String.raw`G'(\kappa) = G'(-\kappa)\cdot(-1) = -G'(-\kappa)`),
+        " (", ref("real_times_negation_is_negation_of_product"), ")",
         ". Differentiating the right-hand side of this equality once more with respect to ",
         math(String.raw`\kappa`),
         ", again by the chain rule, we get ",

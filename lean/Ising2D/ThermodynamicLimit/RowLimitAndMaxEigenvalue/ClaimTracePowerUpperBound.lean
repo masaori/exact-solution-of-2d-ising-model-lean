@@ -44,8 +44,7 @@
 - 人手の `def_real_matrix_product`・`def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*`・`*ᵥ`（成分は和で `rfl`）、
   `def_real_bilinear_value` は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`）で、`realBilinearValue_apply` で二重の和にする。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
 - 人手の「`k` 以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = k then _ else 0` に書き、
-  「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`norm_of_standard_basis_vector` と同じ。
-  本文に対応する主張は `finite_sum_with_single_nonzero_term`（係数 `ℂ`）で、`ℝ` の版は本文に無い）。
+  一つの項だけが残る行は `finite_sum_of_real_numbers_with_single_nonzero_term` を `real_sum_of_single_term`（`DefinitionRayleighSup.lean`）で当てる。
 - 人手の `ℝ` の冪の指数法則は mathlib の `pow_mul`・`pow_succ'` で、平方の単調性は `nonnegative_real_square_is_monotone` で書く。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
@@ -90,10 +89,10 @@ theorem norm_of_standard_basis_vector (k : Conf M) : vecNorm (Pi.single k (1 : �
         · rw [if_pos h, h]
         · rw [if_neg h, hoff i h]                                           -- 上の `|(e_k)_i|^2 = 0`（`i ≠ k`）を `k` 以外の各項へ（`0 + ⋯ + 0 + |(e_k)_k|^2 + 0 + ⋯ + 0`）
     _ = Real.sqrt (|(Pi.single k (1 : ℝ) : Conf M → ℝ) k| ^ 2) := by
-        rw [Finset.sum_ite_eq' Finset.univ k, if_pos (Finset.mem_univ k)]
-                                                                            -- `ℝ` で `0 + a = a` と `a + 0 = a` を左から順に（`def_finite_sum_of_real_numbers`。具体版が無いので mathlib。`vecNorm_single` と同じ）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + a = a` と `a + 0 = a` を左から順に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = Real.sqrt (|(1 : ℝ)| ^ 2) := by rw [Pi.single_eq_same]              -- `(e_k)_k = 1`
-    _ = Real.sqrt ((1 : ℝ) ^ 2) := by rw [(real_abs_of_nonneg_and_of_neg _).1 (zero_le_one' ℝ)] -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
+    _ = Real.sqrt ((1 : ℝ) ^ 2) := by rw [(real_abs_of_nonneg_and_of_neg _).1 real_zero_less_than_one.le] -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
     _ = Real.sqrt 1 := by rw [power_of_real_one_is_one 2]                   -- `power_of_real_one_is_one`（`m → 2`）
     _ = 1 := sqrt_of_real_one_is_one                                        -- `sqrt_of_real_one_is_one`
 
@@ -158,8 +157,8 @@ theorem diagonal_entry_via_standard_basis (p : ℕ) (k : Conf M) :
         · rw [if_pos h, h]
         · rw [if_neg h, hrow i h]                                          -- 上の `i ≠ k` の内側の和が `0` を `k` 以外の各項へ
     _ = ∑ j, e k * P k j * e j := by
-        rw [Finset.sum_ite_eq' Finset.univ k, if_pos (Finset.mem_univ k)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = ∑ j, 1 * P k j * e j := by rw [he, Pi.single_eq_same]                 -- `(e_k)_k = 1`
     _ = ∑ j, P k j * e j :=
         Finset.sum_congr rfl fun j _ => by rw [one_mul (P k j)]          -- `1` は ℝ の乗法の単位元 `1·x = x`（`x → ((W_ℝ)^p)_kj`、`set_and_algebra_notation`）を各項へ
@@ -169,8 +168,8 @@ theorem diagonal_entry_via_standard_basis (p : ℕ) (k : Conf M) :
         · rw [if_pos h, h]
         · rw [if_neg h, hcol j h]                                          -- 上の `j ≠ k` の項が `0` を `k` 以外の各項へ
     _ = P k k * e k := by
-        rw [Finset.sum_ite_eq' Finset.univ k, if_pos (Finset.mem_univ k)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = P k k * 1 := by rw [he, Pi.single_eq_same]                          -- `(e_k)_k = 1`
     _ = P k k := mul_one (P k k)                                            -- `1` は ℝ の乗法の単位元 `x·1 = x`（`x → ((W_ℝ)^p)_kk`、`set_and_algebra_notation`）
 
@@ -193,8 +192,8 @@ theorem power_of_W_real_mulVec_standard_basis_apply (a : ℕ) (k l : Conf M) :
         · rw [if_pos h, h]
         · rw [if_neg h, hterm j h]                                         -- 上の `j ≠ k` の項が `0` を `k` 以外の各項へ
     _ = P l k * e k := by
-        rw [Finset.sum_ite_eq' Finset.univ k, if_pos (Finset.mem_univ k)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = P l k * 1 := by rw [he, Pi.single_eq_same]                          -- `(e_k)_k = 1`
     _ = P l k := mul_one (P l k)                                            -- `1` は ℝ の乗法の単位元 `x·1 = x`（`x → ((W_ℝ)^a)_lk`、`set_and_algebra_notation`）
 

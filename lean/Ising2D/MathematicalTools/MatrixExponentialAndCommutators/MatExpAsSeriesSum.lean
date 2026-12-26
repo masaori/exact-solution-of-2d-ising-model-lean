@@ -6,7 +6,7 @@
 同じ級数の和であることを `HasSum` の形で述べておく。人手の行ではなく、Lean の `matExp` を `def_exp` の式で読むための補題である。
 
 収束は `matrix_exp_series_converges` の Step 2 の結論（`summable_norm_matrix_exp_term`: `∑_k ‖(1/k!)X^k‖` は収束する）と
-行列の完備性から得る。級数の和が `matExp X` であることは `def_exp` の具体版 `matrix_exp_eq_tsum` である。
+行列の完備性（`matrix_completeness` (2)）から得る。級数の和が `matExp X` であることは `def_exp` の具体版 `matrix_exp_eq_tsum` である。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 
@@ -21,11 +21,8 @@ theorem matExp_hasSum {M : ℕ} (X : TensorPow M) :
     HasSum (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • X ^ k) (matExp X) := by
   have h : matExp X = ∑' k : ℕ, ((k.factorial : ℂ))⁻¹ • X ^ k := matrix_exp_eq_tsum X   -- `def_exp` (1)
   rw [h]
-  refine (@Summable.of_norm _ _ _ ?_ _ (summable_norm_matrix_exp_term X)).hasSum   -- `matrix_exp_series_converges` (1)
-  -- 行列の完備性は、成分の `ℂ` の完備性から成分ごとに出る
-  haveI : CompleteSpace ℂ := Complex.instCompleteSpace
-  haveI : CompleteSpace (Conf M → ℂ) := Pi.complete _
-  exact Pi.complete (fun _ : Conf M => Conf M → ℂ)
+  -- `matrix_completeness` (2)（絶対収束判定）を `matrix_exp_series_converges` の Step 2 の級数へ当てる
+  exact ((matrix_completeness (𝕂 := ℂ) (n := Conf M)).2 _ (summable_norm_matrix_exp_term X)).1.hasSum
 
 end Frobenius
 

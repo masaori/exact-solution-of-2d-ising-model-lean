@@ -396,7 +396,7 @@ x^2
 &= |z_1|^2+|z_2|^2+2(ac+bd)
 &&(\because\ \text{上で示した絶対値の平方。2 箇所へ適用})\\
 &\le |z_1|^2+|z_2|^2+2|z_1|\,|z_2|
-&&(\because\ \text{上で示した Cauchy--Schwarz の不等式と、和が順序を保つこと})\\
+&&(\because\ \text{上で示した Cauchy--Schwarz の不等式の両辺に }2>0\ (\blkref{real_zero_less_than_two})\text{ を掛けることと、和が順序を保つこと})\\
 &= \left(|z_1|+|z_2|\right)^2
 &&(\because\ \mathbb{R}\ \text{の分配律})
 \end{aligned}`,

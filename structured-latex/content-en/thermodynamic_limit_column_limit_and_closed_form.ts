@@ -4404,7 +4404,7 @@ x^*\check{Q}_\epsilon x
 &=\sum_{k=1}^{2^{M_{\mathrm{col}}}}\sum_{l=1}^{2^{M_{\mathrm{col}}}}\overline{x_k}\left(\sum_{m=1}^{2^{M_{\mathrm{col}}}}\overline{\left(\check{Q}_\epsilon\right)_{mk}}\left(\check{Q}_\epsilon\right)_{ml}\right)x_l
 &&\left(\because\ \blkref{mat_mult}\text{ and }\blkref{def_hermitian_positive_definite}\right)\\
 &=\sum_{m=1}^{2^{M_{\mathrm{col}}}}\left(\sum_{k=1}^{2^{M_{\mathrm{col}}}}\overline{\left(\check{Q}_\epsilon\right)_{mk}}\,\overline{x_k}\right)\left(\sum_{l=1}^{2^{M_{\mathrm{col}}}}\left(\check{Q}_\epsilon\right)_{ml}x_l\right)
-&&\left(\because\ \text{distributivity and rearranging finite sums (}\blkref{complex_numbers_form_a_field}\text{)}\right)\\
+&&\left(\because\ \text{distributivity and rearranging finite sums (}\blkref{complex_numbers_form_a_field}\text{, }\blkref{finite_sum_of_complex_numbers_times_complex_number}\text{)}\right)\\
 &=\sum_{m=1}^{2^{M_{\mathrm{col}}}}\left(\sum_{k=1}^{2^{M_{\mathrm{col}}}}\overline{\left(\check{Q}_\epsilon\right)_{mk}x_k}\right)\left(\sum_{l=1}^{2^{M_{\mathrm{col}}}}\left(\check{Q}_\epsilon\right)_{ml}x_l\right)
 &&\left(\because\ \blkref{complex_conjugate_of_product}\text{ applied to each term}\right)\\
 &=\sum_{m=1}^{2^{M_{\mathrm{col}}}}\overline{\left(\sum_{k=1}^{2^{M_{\mathrm{col}}}}\left(\check{Q}_\epsilon\right)_{mk}x_k\right)}\left(\sum_{l=1}^{2^{M_{\mathrm{col}}}}\left(\check{Q}_\epsilon\right)_{ml}x_l\right)
@@ -5630,7 +5630,7 @@ x^\top W_{\mathbb{R}}x
 &= 2 \cdot \frac{x^\top W_{\mathbb{R}}x}{2}
   &&\bigl(\because\ \mathbb{R}\ \text{: arithmetic operations}\bigr)\\
 &\leq 2\Lambda^{(1/2)}_{M_{\mathrm{col}}}
-  &&\bigl(\because\ \text{multiplying both sides of}\ \tfrac{x^\top W_{\mathbb{R}}x}{2} \leq \Lambda^{(1/2)}_{M_{\mathrm{col}}}\ \text{from the chain above by the positive number}\ 2\ \text{}\bigr)
+  &&\bigl(\because\ \text{multiplying both sides of}\ \tfrac{x^\top W_{\mathbb{R}}x}{2} \leq \Lambda^{(1/2)}_{M_{\mathrm{col}}}\ \text{from the chain above by the positive number}\ 2\ (\blkref{real_zero_less_than_two})\ \text{}\bigr)
 \end{aligned}`),
       paragraph([
         ". ",
@@ -5760,7 +5760,7 @@ c(M_{\mathrm{col}})
         String.raw`\begin{aligned}
 \log c(M_{\mathrm{col}})
 &\leq \log\bigl(2\Lambda^{(1/2)}_{M_{\mathrm{col}}}\bigr)
-&&\bigl(\because\ \text{monotonicity of the real logarithm and the two-sided estimate above}\bigr)\\
+&&\bigl(\because\ \blkref{real_log_strictly_increasing}\text{ (both sides are equal in the case of equality) and the two-sided estimate above}\bigr)\\
 \log\bigl(2\Lambda^{(1/2)}_{M_{\mathrm{col}}}\bigr)
 &=\log 2+\log\Lambda^{(1/2)}_{M_{\mathrm{col}}}
 &&\bigl(\because\ \blkref{real_log_of_product}\text{; }\blkref{real_zero_less_than_two}\bigr).
@@ -5774,7 +5774,7 @@ c(M_{\mathrm{col}})
 \leq\frac{1}{M_{\mathrm{col}}}\log c(M_{\mathrm{col}})
 \leq\frac{1}{M_{\mathrm{col}}}\log\Lambda^{(1/2)}_{M_{\mathrm{col}}}
 +\frac{\log 2}{M_{\mathrm{col}}}
-\qquad\bigl(\because\ \text{the two steps above, monotonicity of the real logarithm, and }M_{\mathrm{col}}>0\bigr)`,
+\qquad\bigl(\because\ \text{the two steps above, }\blkref{real_log_strictly_increasing}\text{ (both sides are equal in the case of equality), }M_{\mathrm{col}}>0\text{, and, by }\blkref{real_inverse_of_positive_is_positive}\text{, }1/M_{\mathrm{col}}>0\bigr)`,
       ),
       paragraph([
         "Here ", math(String.raw`(\log 2)/M_{\mathrm{col}}\to0`),

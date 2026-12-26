@@ -40,8 +40,8 @@ theorem eigenvalues_of_V_plus_concrete (P : IsingParam) (hM2 : 2 ≤ M) :
   have hCpos : 0 < C := by
     dsimp [C, s2]
     exact V2_prefactor_pos P.K2_pos M
-  have hcne : (C : ℂ) ≠ 0 := by
-    exact_mod_cast (ne_of_gt hCpos)
+  have hcne : (C : ℂ) ≠ 0 := fun h =>
+      hCpos.ne' (congrArg Complex.re h)
   have hgen := eigenvalues_of_V_plus F P (fun i => gammaTilde P M i.1) (fun _ => rfl)
     hs2 hVeq hcne
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

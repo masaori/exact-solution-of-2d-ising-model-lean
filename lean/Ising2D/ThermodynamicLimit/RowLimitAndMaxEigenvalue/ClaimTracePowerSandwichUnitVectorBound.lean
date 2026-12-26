@@ -45,9 +45,9 @@
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`m_k := x^⊤(W_ℝ)^kx` は `momentWReal`、`e_q` は `Pi.single q 1`、
   `T := Σ_k ((W_ℝ)^n)_kk` は `∑ k, (W_ℝ ^ n) k k` である。`x^⊤Py`（`def_real_bilinear_value`）は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`）。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）。
 - 人手【`(W_ℝ)^n` の成分の評価】の準備の「`g`（`h`）以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = g then _ else 0` に書き、
-  「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
+  一つの項だけが残る行は `finite_sum_of_real_numbers_with_single_nonzero_term` を `real_sum_of_single_term` で当てる（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
 - 人手【単位ベクトルでの評価】の `m_0` の鎖の「各 `k` の内側の和の `l ≠ k` の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if l = k then _ else 0` に書き、
-  「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
+  一つの項だけが残る行は `finite_sum_of_real_numbers_with_single_nonzero_term` を `real_sum_of_single_term` で当てる（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
 - 人手の `finite_sum_of_real_scalar_multiples`・`finite_sum_of_real_differences`・`finite_sum_of_real_sums` を `𝓘_M`（Lean の `Conf M`）の上の和へ当てる行は、
   本文の `𝓘_M` の上の和の定義 `def_finite_sum_of_real_numbers_over_multi_indices` で `{1,…,2^M}` の上の和へ開いて当てる補題
   （`ClaimFiniteSumsOverMultiIndices.lean` の `finite_sum_over_multi_indices_of_*`）で書く。`m_n ≤ T` の外側の和のように掛ける数が右にある行は
@@ -193,8 +193,8 @@ theorem standard_basis_real_bilinear_value (P : Matrix (Conf M) (Conf M) ℝ) (g
         · rw [if_pos hi, hi]
         · rw [if_neg hi, hrow i hi]                                        -- 上の `i ≠ g` の内側の和が `0` を `g` 以外の各項へ
     _ = ∑ j, eg g * P g j * eh j := by
-        rw [Finset.sum_ite_eq' Finset.univ g, if_pos (Finset.mem_univ g)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = ∑ j, P g j * eh j := by simp only [heg, Pi.single_eq_same, one_mul]       -- `(e_g)_g = 1`
     _ = ∑ j, if j = h then P g h * eh h else 0 := by
         refine Finset.sum_congr rfl fun j _ => ?_
@@ -202,8 +202,8 @@ theorem standard_basis_real_bilinear_value (P : Matrix (Conf M) (Conf M) ℝ) (g
         · rw [if_pos hj, hj]
         · rw [if_neg hj, hcol j hj]                                        -- 上の `j ≠ h` の項が `0` を `h` 以外の各項へ
     _ = P g h * eh h := by
-        rw [Finset.sum_ite_eq' Finset.univ h, if_pos (Finset.mem_univ h)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = P g h := by rw [heh, Pi.single_eq_same, mul_one]                    -- `(e_h)_h = 1`
 
 section General
@@ -375,8 +375,8 @@ theorem moment_zero_eq_one {x : Conf M → ℝ} (hx : vecNorm x = 1) : momentWRe
         · rw [if_neg h, hterm k l h]                                       -- 上の `l ≠ k` の項が `0` を各 `k` の内側の和の `l ≠ k` の各項へ
     _ = ∑ k, x k * I k k * x k := by
         refine Finset.sum_congr rfl fun k _ => ?_
-        rw [Finset.sum_ite_eq' Finset.univ k, if_pos (Finset.mem_univ k)]
-                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に、各 `k` へ同時に（具体版が無いので mathlib）
+        rw [real_sum_of_single_term]
+                                                                            -- `ℝ` で `0 + r = r` と `r + 0 = r` を左から順に、各 `k` へ同時に（`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = ∑ k, x k * x k := by simp only [hI, Matrix.one_apply_eq, mul_one]   -- `(I_ℝ)_kk = 1`（`def_real_identity_matrix`）
     _ = ∑ k, x k ^ 2 := by simp only [square_of_real_number_is_product]     -- `square_of_real_number_is_product`（`r → x_k`）を右辺から左辺へ、各項へ同時に
     _ = 1 := sum_sq_of_unit_vector hx                                       -- 上の式変形

@@ -2862,7 +2862,7 @@ Z_jZ_j
 &= -Y_j - Y_j
    &&(\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (I\,Y_j = Y_j)) \\
 &= -2Y_j
-   &&(\because \text{collecting like terms})
+   &&(\because \text{collecting like terms; }\blkref{negation_is_scalar_multiple_by_minus_one})
 \end{aligned}`,
       ),
       paragraph(["and"]),
@@ -2934,7 +2934,7 @@ Z_jZ_j
 &= -Z_{m+1} - Z_{m+1}
    &&(\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (I\,Z_{m+1} = Z_{m+1})) \\
 &= -2Z_{m+1}
-   &&(\because \text{collecting like terms})
+   &&(\because \text{collecting like terms; }\blkref{negation_is_scalar_multiple_by_minus_one})
 \end{aligned}`,
       ),
       paragraph([
@@ -2982,7 +2982,7 @@ Z_jZ_j
 &= -Z_1 - Z_1
    &&(\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (I\,Z_1 = Z_1)) \\
 &= -2Z_1
-   &&(\because \text{collecting like terms}) \\
+   &&(\because \text{collecting like terms; }\blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -2\,Z_{M_{\mathrm{col}}+1}^{\sharp}
    &&(\because Z_{M_{\mathrm{col}}+1}^{\sharp} := Z_1)
 \end{aligned}`,
@@ -6747,7 +6747,7 @@ c_2s_2^*
         String.raw`\begin{aligned}
 A(\theta)(cv)
 &= c\,A(\theta)v
-   \quad (\because \text{distributivity in each entry of the product of a matrix and a vector (a scalar multiple moves outside the product)}) \\
+   \quad (\because \blkref{scalar_multiple_factors_out_of_right_factor}\text{ for a }2\times1\text{ column matrix}) \\
 &= c(\lambda v)
    \quad (\because \text{substituting } A(\theta)v = \lambda v \text{ shown above}) \\
 &= (c\lambda)v
@@ -10590,7 +10590,9 @@ R_0 = \begin{pmatrix} (-i)\,\sigma & \sigma \\ i\,\sigma & \sigma \end{pmatrix}`
         math(String.raw`M \to 1`),
         ") we have ",
         math(String.raw`P_0 \in R^{\times}`),
-        ", and by uniqueness of the inverse ",
+        ", and by uniqueness of the inverse (",
+        ref("inverse_of_matrix_is_unique"),
+        "), ",
         math(String.raw`P_0^{-1} = R_0`),
         ".",
       ]),
@@ -11678,7 +11680,7 @@ t\,t
 &= (4_{\mathbb R})_{\mathbb C}\,\bigl(s^2\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to s)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= (4_{\mathbb R})_{\mathbb C}\,\bigl((M_{\mathrm{col}})_{\mathbb R}\bigr)_{\mathbb C}
-&&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{:}\ y^2 = x\ (x \to (M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}_{\ge 0})\bigr)\\
+&&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{:}\ y^2 = x\ (x \to (M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}_{\ge 0}\text{ by }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives})\bigr)\\
 &= 4_{\mathbb C}\,(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ 4_{\mathbb C} := (4_{\mathbb R})_{\mathbb C}\text{, }\blkref{def_theta_tilde}\text{: notation for images}\bigr),\\[4pt]
 d_\mu d_\nu
@@ -17307,7 +17309,7 @@ E_K \hat{Q}_\epsilon
 &= \prod_{\mu=1}^{M_{\mathrm{col}}}
    \left(\exp\!\left(\hat\varepsilon_\mu\left(1 - \tfrac12\right)\right)
    + \exp\!\left(\hat\varepsilon_\mu\left(0 - \tfrac12\right)\right)\right)
-&&\bigl(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (r \to M_{\mathrm{col}},\ j \to \mu,\ a_j^{(e)} \to \exp(\hat\varepsilon_\mu(e - \tfrac12)))\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&&\bigl(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (r \to M_{\mathrm{col}},\ j \to \mu,\ a_j^{(e)} \to \exp(\hat\varepsilon_\mu(e - \tfrac12)))\ \text{from the right-hand side to the left-hand side}\text{. }\blkref{inclusion_zz_to_rr_of_one}\bigr)\\
 &= \prod_{\mu=1}^{M_{\mathrm{col}}}
    \left(\exp\!\left(\hat\varepsilon_\mu\cdot\tfrac12\right)
    + \exp\!\left(\hat\varepsilon_\mu\left(0 - \tfrac12\right)\right)\right)
@@ -17392,7 +17394,7 @@ E_K \hat{Q}_\epsilon
 &= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
    \left(\exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(1 - \tfrac12\right)\right)
    + \exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(0 - \tfrac12\right)\right)\right)\Bigr)_{\mathbb{C}}
-&&\bigl(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (r \to M_{\mathrm{col}},\ j \to \mu,\ a_j^{(e)} \to \exp((-\hat\varepsilon_\mu)(e - \tfrac12)))\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&&\bigl(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (r \to M_{\mathrm{col}},\ j \to \mu,\ a_j^{(e)} \to \exp((-\hat\varepsilon_\mu)(e - \tfrac12)))\ \text{from the right-hand side to the left-hand side}\text{. }\blkref{inclusion_zz_to_rr_of_one}\bigr)\\
 &= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
    \left(\exp\!\left(\left(-\hat\varepsilon_\mu\right)\cdot\tfrac12\right)
    + \exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(0 - \tfrac12\right)\right)\right)\Bigr)_{\mathbb{C}}

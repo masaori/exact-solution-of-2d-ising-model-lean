@@ -187,7 +187,7 @@ theorem sum_over_binary_words_of_exponentials_is_product_of_cosh
     calc v j 1 + v j 0
         = Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
             Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
-          simp only [v, Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero]
+          simp only [v, Fin.val_one, Fin.val_zero, inclusion_zz_to_rr_of_one, inclusion_zz_to_rr_zero]
       _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
         rw [real_one_minus_half_is_half]
       _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * (-(1 / 2))) := by rw [zero_sub]
@@ -223,7 +223,7 @@ theorem signed_sum_over_binary_words_of_exponentials_is_product_of_sinh
     calc v j 1 + v j 0
         = binaryWordSign 1 * Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
             binaryWordSign 0 * Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
-          simp only [v, Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero]
+          simp only [v, Fin.val_one, Fin.val_zero, inclusion_zz_to_rr_of_one, inclusion_zz_to_rr_zero]
       _ = (1 : ℝ) * Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
             binaryWordSign 0 * Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by rw [show binaryWordSign 1 = 1 from rfl]
       _ = (1 : ℝ) * Real.exp (a j * ((1 : ℝ) - 1 / 2)) +

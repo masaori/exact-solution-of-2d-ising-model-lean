@@ -92,7 +92,7 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
   obtain ⟨η₁, hη₁, hη₁g⟩ := uniform_continuity_on_zero_two_pi hg real_zero_less_than_one
   -- `ℝ` のアルキメデス性より `K η_1 ≥ 2π` となる `K` を取る（`2π/η_1 ≤ K`）
   obtain ⟨K, hK⟩ := exists_nat_ge (2 * Real.pi / η₁)
-  have hKpos : (0 : ℝ) < K := lt_of_lt_of_le (div_pos hpi hη₁) hK
+  have hKpos : (0 : ℝ) < K := lt_of_lt_of_le (div_real_pos hpi hη₁) hK
   have hKη : 2 * Real.pi ≤ K * η₁ := by
     rw [div_le_iff₀ hη₁] at hK
     exact hK
@@ -104,7 +104,7 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
         _ ≤ 2 * Real.pi - s := by linarith [ht.2]                 -- `t ≤ 2π`
         _ ≤ 2 * Real.pi - 0 := by linarith [hs.1]                 -- `0 ≤ s`
         _ = 2 * Real.pi := by ring                                -- `ℝ` の四則
-    · calc |t - s| = s - t := by rw [abs_of_neg (by linarith)]; ring  -- `t-s < 0`
+    · calc |t - s| = s - t := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 (by linarith)]; ring  -- `t-s < 0`
         _ ≤ 2 * Real.pi - t := by linarith [hs.2]                     -- `s ≤ 2π`
         _ ≤ 2 * Real.pi - 0 := by linarith [ht.1]                     -- `0 ≤ t`
         _ = 2 * Real.pi := by ring                                    -- `ℝ` の四則
@@ -196,7 +196,7 @@ theorem riemann_sum_to_integral_error
   have hpi : (0 : ℝ) < 2 * Real.pi := real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive
   have hMpos : (0 : ℝ) < M := by exact_mod_cast Nat.pos_of_ne_zero hM
   have hMne : (M : ℝ) ≠ 0 := ne_of_gt hMpos
-  have hL : (0 : ℝ) < 2 * Real.pi / M := div_pos hpi hMpos
+  have hL : (0 : ℝ) < 2 * Real.pi / M := div_real_pos hpi hMpos
   set x := riemannNode M with hxdef
   set ω := continuityModulus g (2 * Real.pi / M) with hωdef
   -- Step 0: 分点の両端と区間の長さ
@@ -227,7 +227,7 @@ theorem riemann_sum_to_integral_error
     refine ⟨?_, ?_⟩
     · calc (0 : ℝ) = 2 * Real.pi / M * 0 := by ring                          -- `ℝ` の四則
         _ ≤ 2 * Real.pi / M * ((μ - 1 : ℕ) : ℝ) :=
-            mul_le_mul_of_nonneg_left (Nat.cast_nonneg _) hL.le              -- `0 ≤ μ-1` に `2π/M` を掛ける
+            mul_le_mul_of_nonneg_left (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _))) hL.le              -- `0 ≤ μ-1` に `2π/M` を掛ける
         _ = x (μ - 1) := by simp only [hxdef, riemannNode]; ring              -- `x_ν` の定義
     · calc x μ = 2 * Real.pi / M * (μ : ℝ) := by
             simp only [hxdef, riemannNode]; ring                              -- `x_ν` の定義
@@ -278,7 +278,7 @@ theorem riemann_sum_to_integral_error
             _ ≤ x μ - x (μ - 1) := by linarith                                 -- `x_{μ-1} ≤ t^{(M)}_μ`
             _ = 2 * Real.pi / M := hlen                                        -- Step 0
         · calc |t - tagPoint δ M μ| = tagPoint δ M μ - t := by
-                rw [abs_of_neg (by linarith)]; ring
+                rw [(real_abs_of_nonneg_and_of_neg _).2.1 (by linarith)]; ring
             _ ≤ x μ - t := by linarith                                         -- `t^{(M)}_μ ≤ x_μ`
             _ ≤ x μ - x (μ - 1) := by linarith [ht.1]                          -- `x_{μ-1} ≤ t`
             _ = 2 * Real.pi / M := hlen                                        -- Step 0
@@ -394,20 +394,20 @@ theorem riemann_sum_to_integral
     lt_of_lt_of_le (Nat.lt_floor_add_one _) (by
       rw [← inclusion_zz_to_rr_succ]
       exact inclusion_zz_to_rr_is_monotone_natCast _ _ hM)
-  have hMpos : (0 : ℝ) < M := lt_trans (div_pos hpi hη₀) hMgt
+  have hMpos : (0 : ℝ) < M := lt_trans (div_real_pos hpi hη₀) hMgt
   have hM0 : M ≠ 0 := by
     intro h; rw [h, Nat.cast_zero] at hMpos; exact lt_irrefl _ hMpos
   -- `2π/M < η_0`
   have hlt : 2 * Real.pi / M < η₀ := by
     calc 2 * Real.pi / M = η₀ / M * (2 * Real.pi / η₀) := by generalize 2 * Real.pi = L; field_simp      -- `ℝ` の四則
-      _ < η₀ / M * M := mul_lt_mul_of_pos_left hMgt (by positivity)          -- `2π/η_0 < M` に `η_0/M` を掛ける
+      _ < η₀ / M * M := mul_lt_mul_of_pos_left hMgt (div_real_pos hη₀ hMpos)          -- `2π/η_0 < M` に `η_0/M` を掛ける
       _ = η₀ := by field_simp                                                -- `ℝ` の四則
   rw [Real.dist_eq]
   calc |1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, g (tagPoint δ M μ)
         - 1 / (2 * Real.pi) * ∫ t in (0:ℝ)..(2 * Real.pi), g t|
       ≤ continuityModulus g (2 * Real.pi / M) :=
         riemann_sum_to_integral_error hg hδ0 hδ1 hM0                          -- Step 5 の評価
-    _ ≤ ε / 2 := (hω _ (div_pos hpi hMpos) hlt.le).2                             -- 上の `ω` の評価
+    _ ≤ ε / 2 := (hω _ (div_real_pos hpi hMpos) hlt.le).2                             -- 上の `ω` の評価
     _ < ε := half_lt_self hε
 
 /-- 人手証明の「とくに `δ = 0` と `δ = 1/2` のどちらでも極限は同じ値である」。 -/

@@ -34,6 +34,7 @@ import Mathlib.Tactic.Linarith
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -112,7 +113,7 @@ theorem sqrt_nonnegative_existence_uniqueness (x : ℝ) (hx : 0 ≤ x) :
         exfalso
         have h2y1 : 0 < 2 * y + 1 := by linarith
         let ε : ℝ := min 1 ((x - y ^ 2) / (2 * y + 1))
-        have hεpos : 0 < ε := lt_min real_zero_less_than_one (div_pos (by linarith) h2y1)
+        have hεpos : 0 < ε := lt_min real_zero_less_than_one (div_real_pos (by linarith) h2y1)
         have hε1 : ε ≤ 1 := min_le_left _ _
         have hε2 : ε ≤ (x - y ^ 2) / (2 * y + 1) := min_le_right _ _
         have hεsq : ε ^ 2 ≤ ε :=
@@ -143,7 +144,7 @@ theorem sqrt_nonnegative_existence_uniqueness (x : ℝ) (hx : 0 ≤ x) :
           · exact h
         have h2y : 0 < 2 * y := by linarith
         let δ : ℝ := (y ^ 2 - x) / (2 * y)
-        have hδpos : 0 < δ := div_pos (by linarith) h2y
+        have hδpos : 0 < δ := div_real_pos (by linarith) h2y
         have hδy : δ < y :=
           calc δ
               = (y ^ 2 - x) / (2 * y) := rfl                                   -- `δ` の定め方

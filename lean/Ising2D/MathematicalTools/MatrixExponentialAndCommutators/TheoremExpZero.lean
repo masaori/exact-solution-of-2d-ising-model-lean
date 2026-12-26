@@ -52,11 +52,11 @@ theorem zero_matrix_pow_succ (j : ℕ) : (0 : Matrix m m ℂ) ^ (j + 1) = 0 :=
 /-- **`theorem_exp_zero`** の鎖の 6 行目の実数の級数 `Σ_{n≥1} 1/n!` は収束する（`real_exp_series_converges` を引数 `1` に当てた
 (2) の `E_N(1) ≤ E(1)` で、非負の項の部分和は上に有界）。 -/
 theorem summable_inv_factorial_succ : Summable fun n : ℕ => (((n + 1) ! : ℝ))⁻¹ := by
-  have hE := (real_exp_series_converges (zero_le_one' ℝ)).2.1           -- `real_exp_series_converges` (2)（`a → 1`）
+  have hE := (real_exp_series_converges real_zero_less_than_one.le).2.1           -- `real_exp_series_converges` (2)（`a → 1`）
   refine summable_of_sum_range_le (c := realExpSeriesSum 1)
-    (fun n => inv_nonneg.mpr (Nat.cast_nonneg _)) fun k => ?_
+    (fun n => inv_nonneg.mpr (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))) fun k => ?_
   calc ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹
-      ≤ ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹ + 1 := le_add_of_nonneg_right zero_le_one
+      ≤ ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹ + 1 := le_add_of_nonneg_right real_zero_less_than_one.le
     _ = realExpPartialSum 1 k := by
         -- `E_k(1)` の第 0 項 `1^0/0! = 1` を分ける
         rw [realExpPartialSum, Finset.sum_range_succ', pow_zero, Nat.factorial_zero, inclusion_zz_to_rr_of_one, div_one]
@@ -100,7 +100,8 @@ theorem matrix_exp_zero : NormedSpace.exp (0 : Matrix m m ℂ) = 1 := by
     _ = ((0 ! : ℂ)⁻¹) • (1 : Matrix m m ℂ) + ∑' n, (((n + 1) ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) := by
         simp_rw [zero_matrix_pow_succ]                                  -- 準備の `O^k = O` を `n ≥ 1` の各項へ
     _ = 1 + ∑' n, (((n + 1) ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) := by
-        rw [Nat.factorial_zero, Nat.cast_one, inv_one, hone_smul]        -- `0! = 1` と `scalar_multiple_by_one`
+        rw [Nat.factorial_zero, ← Complex.ofReal_natCast 1, inclusion_zz_to_rr_of_one, ← complex_one_eq_ofReal_one,
+          inv_one, hone_smul]        -- `0! = 1` と `scalar_multiple_by_one`
     _ = 1 + ((∑' n, (((n + 1) ! : ℝ))⁻¹ : ℝ) : ℂ) • (0 : Matrix m m ℂ) := by
         -- 収束級数のスカラー倍は各項のスカラー倍の和。実数の係数は `inclusion_rr_to_cc` の記法で `ℂ` へ移す
         congr 1

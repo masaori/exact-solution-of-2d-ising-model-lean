@@ -3820,7 +3820,7 @@ s_1c_2
         String.raw`\begin{aligned}
 A(\theta)(cv)
 &= c\,A(\theta)v
-   \quad (\because \text{distributivity in each entry of the product of a matrix and a vector (the scalar multiple comes out of the product)}) \\
+   \quad (\because \blkref{scalar_multiple_factors_out_of_right_factor}\text{ for a }2\times1\text{ column matrix}) \\
 &= c(\lambda v)
    \quad (\because \text{substituting } A(\theta)v = \lambda v \text{ shown above}) \\
 &= \lambda(cv)
@@ -4480,7 +4480,7 @@ s\,s
 &= \Bigl(\bigl(\sqrt{M_{\mathrm{col}}}\bigr)^2\Bigr)_{\mathbb{C}}
    &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \sqrt{M_{\mathrm{col}}})\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \bigl(\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}})\bigr)_{\mathbb{C}}
-   &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ (x \to \iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}))\ \text{, namely}\ y^2 = x\bigr)\\
+   &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ (x \to \iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}})\text{; }x\ge 0\text{ by }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives})\ \text{, namely}\ y^2 = x\bigr)\\
 &= \ell
    &&(\because\ \ell\ \text{: definition})
 \end{aligned}`,
@@ -6939,7 +6939,7 @@ t\,t
 &= (4_{\mathbb R})_{\mathbb C}\,\bigl(s^2\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to s)\ \text{read from right to left}\bigr)\\
 &= (4_{\mathbb R})_{\mathbb C}\,\bigl((M_{\mathrm{col}})_{\mathbb R}\bigr)_{\mathbb C}
-&&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{:}\ y^2 = x\ (x \to (M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}_{\ge 0})\bigr)\\
+&&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{:}\ y^2 = x\ (x \to (M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}_{\ge 0}\text{ by }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives})\bigr)\\
 &= 4_{\mathbb C}\,(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ 4_{\mathbb C} := (4_{\mathbb R})_{\mathbb C}\text{, and the notation for the images from }\blkref{def_theta_tilde}\text{}\bigr),\\[4pt]
 d_\mu d_\nu

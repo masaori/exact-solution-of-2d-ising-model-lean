@@ -720,7 +720,7 @@ x < y
 &= \frac{\left(\exp(y)-\exp(x)\right)+\left(\exp(-x)-\exp(-y)\right)}{2}
 &&(\because\ \text{rearranging the terms of the numerator})\\
 &> 0
-&&(\because\ \text{positivity of the numerator above, and dividing a positive number by }2>0\ (\blkref{real_zero_less_than_two})\text{ gives a positive number})
+&&(\because\ \text{positivity of the numerator above, and dividing a positive number by }2>0\ (\blkref{real_zero_less_than_two})\text{ gives a positive number; }\blkref{real_inverse_of_positive_is_positive}\text{, }\blkref{real_product_of_positives_is_positive})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \sinh y - \sinh x > 0
@@ -940,7 +940,7 @@ y^2+1
 &= 1
 &&(\because\ \mathbb{R}\ \text{: arithmetic operations})\\
 &> 0
-&&(\because\ \mathbb{R}\ \text{: order})
+&&(\because\ \blkref{real_zero_less_than_one})
 \end{aligned}`),
       paragraph([
         "In particular, since ",
@@ -1326,7 +1326,7 @@ s'(y)
 &= \frac{1}{2\sqrt{y^2+1}}\cdot 2y
 &&(\because\ r\ \text{: as set in the Preparation, and the chain for }r'\text{ above})\\
 &= \frac{y}{\sqrt{y^2+1}}
-&&(\because\ \text{cancellation})
+&&(\because\ \text{cancellation; }\blkref{real_two_is_nonzero})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \mathrm{arcsinh}'(y)
@@ -2906,7 +2906,7 @@ F(0)
         math(String.raw`\pi > 0`),
         ". Setting ",
         math(String.raw`y := \dfrac{\pi}{2\delta} \in \mathbb{R}_{>0}`),
-        " (", ref("real_product_of_positives_is_positive"), ")",
+        " (", ref("real_inverse_of_positive_is_positive"), ", ", ref("real_product_of_positives_is_positive"), ")",
         ", the arithmetic operations of ",
         math(String.raw`\mathbb{R}`),
         " give ",

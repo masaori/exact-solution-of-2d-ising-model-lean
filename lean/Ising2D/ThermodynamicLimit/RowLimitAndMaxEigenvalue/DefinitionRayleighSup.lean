@@ -40,6 +40,7 @@
 `e_1` を取る段の「添字 `1` がある」は `hd` から得る（`Fintype.card_pos_iff`）。
 有限和の主張は、添字が有限型 `n` の和に当てる `_fintype` 版（`ClaimFiniteSumsOfRealNumbers.lean`）を引く。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
@@ -99,7 +100,7 @@ theorem abs_component_le_one_of_unit (x : n → ℝ) (hx : vecNorm x = 1) (i : n
           simp only [square_of_real_absolute_value]                         -- `square_of_real_absolute_value` は人手の行ではない。Lean の `vecNormSq`（`x⬝x = Σ x_k^2`）と
                                                                             -- `def_matrix_norm`（`Σ|w_k|^2`）の書き方の差を埋める段
       _ = 1 ^ 2 := by rw [hx]                                               -- 4 行目: `‖x‖ = 1`
-  exact nonnegative_real_order_from_squares (real_abs_of_nonneg_and_of_neg _).2.2 zero_le_one hsq
+  exact nonnegative_real_order_from_squares (real_abs_of_nonneg_and_of_neg _).2.2 real_zero_less_than_one.le hsq
                                                                             -- `def_real_absolute_value` の非負性、`nonnegative_real_order_from_squares`（`u → |x_i|`、`v → 1`）
 
 /-- 人手証明の `𝓡 = {xᵀWx | ‖x‖ = 1}`。 -/
@@ -192,6 +193,21 @@ theorem quad_le_rayleighSup_mul {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ}
           exact mul_le_mul_of_nonneg_left hle ha.le
       _ = rayleighSup hd W * a := by ring
 
+/-- `finite_sum_of_real_numbers_with_single_nonzero_term` を、番号を振った有限の添字集合の上で、`k` 番目の項だけが `a` の和へ当てる:
+`0 + ⋯ + 0 + a + 0 + ⋯ + 0 = a`。 -/
+theorem real_sum_of_single_term {ι : Type*} [Fintype ι] [DecidableEq ι] (k : ι) (a : ℝ) :
+    ∑ j, (if j = k then a else 0) = a := by
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card ι = m + 1 :=
+    Nat.exists_eq_succ_of_ne_zero (Fintype.card_pos_iff.2 ⟨k⟩).ne'
+  let e : ι ≃ Fin (m + 1) := (Fintype.equivFin ι).trans (finCongr hm)
+  calc ∑ j, (if j = k then a else 0)
+      = ∑ i, (if e.symm i = k then a else 0) :=
+        finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective fun j => if j = k then a else 0
+    _ = if e.symm (e k) = k then a else 0 :=
+        finite_sum_of_real_numbers_with_single_nonzero_term_succ m (fun i => if e.symm i = k then a else 0) (e k)
+          fun i hi => if_neg fun h => hi (by rw [← h, e.apply_symm_apply])
+    _ = a := if_pos (e.symm_apply_apply k)
+
 /-- 人手 `def_rayleigh_sup` の `‖e_1‖ = 1`: `i ≠ 1` の `|(e_1)_i|^2 = |0|^2 = 0^2 = 0` と `|(e_1)_1|^2 = |1|^2 = 1^2 = 1` の 3 行の鎖 2 本と、
 `‖e_1‖ = √(Σ_i|(e_1)_i|^2) = √(1 + 0 + ⋯ + 0) = √1 = 1` の 4 行の鎖。人手の `e_1` は Lean の `Pi.single i₁ 1`（`i₁` が人手の添字 `1`）。 -/
 theorem vecNorm_single (i₁ : n) : vecNorm (Pi.single i₁ (1 : ℝ)) = 1 := by
@@ -203,7 +219,7 @@ theorem vecNorm_single (i₁ : n) : vecNorm (Pi.single i₁ (1 : ℝ)) = 1 := by
   have hon : |(Pi.single i₁ (1 : ℝ) : n → ℝ) i₁| ^ 2 = 1 :=
     calc |(Pi.single i₁ (1 : ℝ) : n → ℝ) i₁| ^ 2
         = |(1 : ℝ)| ^ 2 := by rw [Pi.single_eq_same]                        -- `(e_1)_1 = 1`
-      _ = (1 : ℝ) ^ 2 := by rw [(real_abs_of_nonneg_and_of_neg _).1 (zero_le_one' ℝ)] -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
+      _ = (1 : ℝ) ^ 2 := by rw [(real_abs_of_nonneg_and_of_neg _).1 real_zero_less_than_one.le] -- `def_real_absolute_value` の `1 ≥ 0` の場合 `|1| = 1`
       _ = 1 := power_of_real_one_is_one 2                                   -- `power_of_real_one_is_one`（`m → 2`）
   calc vecNorm (Pi.single i₁ (1 : ℝ))
       = Real.sqrt (∑ i, |(Pi.single i₁ (1 : ℝ) : n → ℝ) i| ^ 2) := by
@@ -215,8 +231,8 @@ theorem vecNorm_single (i₁ : n) : vecNorm (Pi.single i₁ (1 : ℝ)) = 1 := by
         by_cases h : i = i₁
         · rw [if_pos h, h, hon]
         · rw [if_neg h, hoff i h]                                           -- 上の `|(e_1)_1|^2 = 1` と `|(e_1)_i|^2 = 0`（`i ≠ 1`）を各項へ（`1 + 0 + ⋯ + 0`）
-    _ = Real.sqrt 1 := by rw [Finset.sum_ite_eq' Finset.univ i₁, if_pos (Finset.mem_univ i₁)]
-                                                                            -- `ℝ` で `1 + 0 = 1` を左から順に（`def_finite_sum_of_real_numbers`。具体版が無いので mathlib）
+    _ = Real.sqrt 1 := by rw [real_sum_of_single_term]
+                                                                            -- （`finite_sum_of_real_numbers_with_single_nonzero_term`）
     _ = 1 := sqrt_of_real_one_is_one                                        -- `sqrt_of_real_one_is_one`
 
 theorem rayleighSet_nonempty (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) : (rayleighSet hd W).Nonempty := by

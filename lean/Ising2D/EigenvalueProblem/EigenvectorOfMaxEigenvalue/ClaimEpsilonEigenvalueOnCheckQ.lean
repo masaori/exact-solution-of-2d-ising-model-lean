@@ -15,7 +15,7 @@
 | 人手証明 | 本ファイル（`*_of_necSuf` は導出 `ClaimEpsilonEigenvalueOnCheckQFromNecSuf.lean`） |
 | --- | --- |
 | (1) `∃! η_ε ∈ {±1}, ε Q̌_ε = η_ε Q̌_ε` | `Ising2D.CheckFermi.eta` / `eta_mem` / `epsilon_mul_Qproj` / `eta_unique` |
-| (1) の鎖: `Q̌_ε q = q`（4 行）・`Q̌_ε(εq) = εq`（4 行）・`q = (ηη)q`（7 行）・`(ηη − 1)q = O`（4 行）・`(η − 1)(η + 1) = 0`（12 行）・`(εQ̌_ε)x = (ηQ̌_ε)x`（9 行）・列ごとの `εQ̌_ε = ηQ̌_ε`（7 行）・一意性（6 行） | `exists_eta_with_generator`・`Qproj_mulVec_generator`・`Qproj_mulVec_epsilon_mulVec_generator`・`generator_eq_eta_mul_eta_smul`・`eta_mul_eta_sub_one_smul_generator`・`eta_mem_of_mul_self_sub_one`・`epsilon_mul_Qproj_mulVec`・`epsilon_mul_Qproj_eq_smul_of_mulVec`・`smul_generator_eq_eta_smul`（各 calc が人手の鎖と同じ行。`mat_mult_associative` の行は、Lean の数ベクトルが 1 列の行列でないので `Conf M` の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`。ただし `Qproj_mulVec_generator` の行は mathlib の `Matrix.mulVec_mulVec` で、理由はその証明の注にある） |
+| (1) の鎖: `Q̌_ε q = q`（4 行）・`Q̌_ε(εq) = εq`（4 行）・`q = (ηη)q`（7 行）・`(ηη − 1)q = O`（4 行）・`(η − 1)(η + 1) = 0`（12 行）・`(εQ̌_ε)x = (ηQ̌_ε)x`（9 行）・列ごとの `εQ̌_ε = ηQ̌_ε`（7 行）・一意性（6 行） | `exists_eta_with_generator`・`Qproj_mulVec_generator`・`Qproj_mulVec_epsilon_mulVec_generator`・`generator_eq_eta_mul_eta_smul`・`eta_mul_eta_sub_one_smul_generator`・`eta_mem_of_mul_self_sub_one`・`epsilon_mul_Qproj_mulVec`・`epsilon_mul_Qproj_eq_smul_of_mulVec`・`smul_generator_eq_eta_smul`（各 calc が人手の鎖と同じ行。`mat_mult_associative` の行は、Lean の数ベクトルが 1 列の行列でないので `Conf M` の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`） |
 | (2) の冒頭: `im Q̌_ε` の `0` でない元 `q` を取り、冪等性で `Q̌_ε q = q`、5 行の鎖で `εq = η_ε q` | `eta_insert` の冒頭（`q` は `exists_Qproj_spanning_vector` の `q = Q̌_ε x`）・`Qproj_mulVec_generator`・`epsilon_mulVec_generator_eq_eta_smul` |
 | (2) Step 1: `ň_μ q = 0`（4 行）・`ψ̌_{M+1−μ}(ψ̌_μ^† q) = q`（6 行）・背理法（3 行）で `ψ̌_μ^† q ≠ 0` | `nOp_mulVec_generator_eq_zero`・`ann_mulVec_cre_mulVec_generator`・`cre_mulVec_generator_ne_zero` |
 | (2) Step 2 の前半: `ň_μψ̌_μ^† = ψ̌_μ^†`（13 行）・`R_μ^{(ε(μ))} = I − ň_μ`・`R_μ^{(ε'(μ))} = ň_μ`（成分ごとの鎖）・`ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`・`XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`（`X(I − ň_ν) = (I − ň_ν)X` と `δ(ν) = 1`・`δ(ν) = 0` の 5 行ずつ）と、その `X → ň_κ`・`X → R_κ^{(δ(κ))}`・`X → ψ̌_μ^†`（`R_ν^{(e)}` は `rFactor`、`ε(ν)` は `epsVal`、`R_ν^{(ε(ν))}` は `defFactor`。`CheckFermiInput.lean`） | `nOp_mul_cre`・`defFactor_of_notMem`・`defFactor_of_mem`・`defFactor_insert_of_ne`・`commute_defFactor_of_commute`・`nOp_mul_defFactor`・`defFactor_mul_defFactor`・`cre_mul_defFactor_of_ne`（必要十分版の特殊化は `nOp_mul_cre_of_necSuf`（`NecSuf.num_mul_cre'`）・`commute_defFactor_of_commute_of_necSuf`（`NecSuf.commute_defFactor_of_commute'`）） |
@@ -86,11 +86,28 @@ private theorem mulVec_zero_from_concrete (A : TensorPow M) (v : Conf M → ℂ)
     _ = (0 : TensorPow M) *ᵥ v := by rw [zero_matrix_is_right_zero_tensorPow]
     _ = 0 := zero_matrix_mulVec v
 
+private theorem neg_mulVec_from_matrix (A : TensorPow M) (q : Conf M → ℂ) :
+    (-A) *ᵥ q = -(A *ᵥ q) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => A (σ i) (σ j)
+  let qν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => q (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  calc ((-A) *ᵥ q) (σ i)
+      = ((-Aν) * qν) i 0 := by
+        rw [tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ, matrix_mul_apply_sum]
+        simp only [Aν, qν, Matrix.neg_apply, Matrix.of_apply, vecToColumn]
+    _ = (-(Aν * qν)) i 0 := congrArg (fun B => B i 0) (neg_mul_matrix Aν qν)
+    _ = -((A *ᵥ q) (σ i)) := by
+        rw [matrix_neg_apply, matrix_mul_apply_sum,
+          tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ]
+        simp only [Aν, qν, Matrix.of_apply, vecToColumn]
+    _ = (-(A *ᵥ q)) (σ i) := rfl
+
 private theorem neg_eq_neg_one_smul_confVec_from_concrete (v : Conf M → ℂ) :
     -v = (-1 : ℂ) • v :=
   calc -v
       = -((1 : TensorPow M) *ᵥ v) := by rw [identity_matrix_mulVec_tensorPow]
-    _ = (-(1 : TensorPow M)) *ᵥ v := (Matrix.neg_mulVec _ _).symm
+    _ = (-(1 : TensorPow M)) *ᵥ v := (neg_mulVec_from_matrix _ _).symm
     _ = ((-1 : ℂ) • (1 : TensorPow M)) *ᵥ v := by rw [neg_eq_neg_one_smul_tensorPow]
     _ = (-1 : ℂ) • ((1 : TensorPow M) *ᵥ v) := smul_mulVec_tensorPow _ _ _
     _ = (-1 : ℂ) • v := by rw [identity_matrix_mulVec_tensorPow]
@@ -108,23 +125,6 @@ private theorem smul_sub_smul_confVec_from_matrix (a b : ℂ) (q : Conf M → �
     (smul_sub_smul_matrix a b qν)
   simpa only [qν, vecToColumn, Matrix.sub_apply, Matrix.smul_apply,
     Pi.sub_apply, Pi.smul_apply] using hi.symm
-
-private theorem neg_mulVec_from_matrix (A : TensorPow M) (q : Conf M → ℂ) :
-    (-A) *ᵥ q = -(A *ᵥ q) := by
-  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  let Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => A (σ i) (σ j)
-  let qν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => q (σ j))
-  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
-  calc ((-A) *ᵥ q) (σ i)
-      = ((-Aν) * qν) i 0 := by
-        rw [tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ, matrix_mul_apply_sum]
-        simp only [Aν, qν, Matrix.neg_apply, Matrix.of_apply, vecToColumn]
-    _ = (-(Aν * qν)) i 0 := congrArg (fun B => B i 0) (neg_mul_matrix Aν qν)
-    _ = -((A *ᵥ q) (σ i)) := by
-        rw [matrix_neg_apply, matrix_mul_apply_sum,
-          tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ]
-        simp only [Aν, qν, Matrix.of_apply, vecToColumn]
-    _ = (-(A *ᵥ q)) (σ i) := rfl
 
 private theorem mulVec_smul_from_matrix (a : ℂ) (A : TensorPow M) (q : Conf M → ℂ) :
     A *ᵥ (a • q) = a • (A *ᵥ q) := by
@@ -201,8 +201,8 @@ theorem Qproj_mulVec_generator {T : Finset (Fin M)} {q x : Conf M → ℂ} (hx :
     F.Qproj T *ᵥ q = q :=
   calc F.Qproj T *ᵥ q
       = F.Qproj T *ᵥ (F.Qproj T *ᵥ x) := by rw [hx]    -- `q = Q̌_ε x` の置き方
-    _ = (F.Qproj T * F.Qproj T) *ᵥ x := Matrix.mulVec_mulVec _ _ _
-                                                        -- `mat_mult_associative`（mathlib の `Matrix.mulVec_mulVec`）
+    _ = (F.Qproj T * F.Qproj T) *ᵥ x := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
+                                                        -- `mat_mult_associative`
     _ = F.Qproj T *ᵥ x := by rw [F.Qproj_mul_self T]   -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
     _ = q := hx                                         -- `q = Q̌_ε x` の置き方
 
@@ -410,11 +410,11 @@ theorem eta_unique {T : Finset (Fin M)} {η : ℂ} (h : epsilon M * F.Qproj T = 
 
 /-! 人手の (2) は `im Q̌_ε` の `0` でない元 `q`（`Q̌_ε q = q`、`εq = η_ε q`。下の `eta_insert` の冒頭で取る）の上で計算する。
 以下の 4 つは人手の Step 1 の 3 本の鎖と Step 3 の前半の鎖で、calc の各行が人手の各行に当たる。
-数ベクトルの上の行のうち、`mat_mult_associative` は数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` で受け、`Matrix.mulVec_smul`
-（`scalar_multiple_factors_out_of_right_factor`）は mathlib の定理で受ける。
-`Oq = 0` は `zero_matrix_mul_tensorPow` を数ベクトルの列に適用して受け、`A0 = 0`・`(−A)q = −(Aq)`・
-`v − 0 = v`・`−v = (−1)v` は数ベクトルの版が本文の具体版に無いので mathlib の `Matrix.mulVec_zero`・
-`Matrix.neg_mulVec`・`sub_zero`・`neg_one_smul` で受ける。必要十分版は `Ising2D/NecSuf/SignReversalOnGeneratorVector.lean` で、
+数ベクトルの上の行は、本文の行列の主張の具体版を数ベクトルへ使って受ける。`mat_mult_associative` は
+`mat_mult_associative_mulVec_tensorPow`、`scalar_multiple_factors_out_of_right_factor` は `mulVec_smul_from_matrix`、
+`Oq = 0` は `zero_matrix_mul_tensorPow`、`A0 = 0`・`(−A)q = −(Aq)`・`−v = (−1)v` は `mulVec_zero_from_concrete`・
+`neg_mulVec_from_matrix`・`neg_eq_neg_one_smul_confVec_from_concrete` である。`v − 0 = v` だけは、数ベクトルの主張が
+本文に無いので mathlib の `sub_zero` で受ける。必要十分版は `Ising2D/NecSuf/SignReversalOnGeneratorVector.lean` で、
 同じ行の calc である。 -/
 
 /-- **原文 (2) Step 1** の `ň_μ q = 0` の 4 行の鎖（`ε(μ) = 0`、すなわち `μ ∉ T`）。 -/

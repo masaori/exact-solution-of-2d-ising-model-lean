@@ -41,6 +41,7 @@
   `real_exp_add_of_exp_product`・`complex_exp_add_of_exp_product` として出す。有限和へ繰り返し当てる形は
   `real_exp_finset_sum_of_exp_product`（`ClaimScalarExpProductAndZero.lean`。1 項の和から始める、項の数についての帰納法）である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleDistributesOverMatrixDifference
@@ -324,7 +325,8 @@ theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (
   induction k with
   | zero =>
     -- `k = 0` のときは両辺とも `I`
-    rw [Finset.sum_range_one, Nat.choose_self, Nat.cast_one, real_or_complex_matrix_one_smul, Nat.sub_self, pow_zero, pow_zero,
+    rw [Finset.sum_range_one, Nat.choose_self, ← RCLike.ofReal_natCast (K := 𝕂) 1, inclusion_zz_to_rr_of_one,
+      RCLike.ofReal_one, real_or_complex_matrix_one_smul, Nat.sub_self, pow_zero, pow_zero,
       pow_zero, real_or_complex_matrix_mul_one]
   | succ k ih =>
     -- 第 2 和の各項 `A^jB^{k-j}B = A^jB^{k+1-j}`（`j ≤ k`）
@@ -485,12 +487,26 @@ theorem expProductTriangle_subset_square (N : ℕ) : expProductTriangle N ⊆ ex
   rw [expProductSquare, mem_product, mem_range, mem_range]
   omega
 
+omit [DecidableEq m] in
+/-- `(X + Y) - Y = X`（`K = ℝ` または `ℂ`）。成分ごとの `(x + y) + (-y) = x + (y + (-y)) = x + 0 = x`。 -/
+private theorem real_or_complex_matrix_add_sub_self (X Y : Matrix m m 𝕂) : X + Y - Y = X := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_sub, toCMat_add]
+  ext i j
+  calc (toCMat inc X + toCMat inc Y - toCMat inc Y) i j
+      = (toCMat inc X i j + toCMat inc Y i j) + -(toCMat inc Y i j) := rfl
+    _ = toCMat inc X i j + (toCMat inc Y i j + -(toCMat inc Y i j)) :=
+        complex_numbers_form_a_field_add_assoc _ _ _
+    _ = toCMat inc X i j + 0 := by rw [complex_numbers_form_a_field_add_neg]
+    _ = toCMat inc X i j := complex_numbers_form_a_field_add_zero _
+
 /-- 人手の Step 3 の結論: `S_NT_N - C_N = Σ_{(j,l) ∈ Q_N \ D_N} (1/(j! l!)) A^jB^l`。 -/
 theorem matrix_exp_partial_sums_sub_eq_sum_sdiff (A B : Matrix m m 𝕂) (h : A * B = B * A) (N : ℕ) :
     matrixExpPartialSum A N * matrixExpPartialSum B N - matrixExpPartialSum (A + B) N
       = ∑ p ∈ expProductSquare N \ expProductTriangle N, expProductTerm A B p := by
   rw [matrix_exp_partial_sum_mul_eq_sum_square, matrix_exp_partial_sum_add_eq_sum_triangle A B h,
-    ← sum_sdiff (expProductTriangle_subset_square N), add_sub_cancel_right]
+    ← sum_sdiff (expProductTriangle_subset_square N), real_or_complex_matrix_add_sub_self]
 
 /-- 人手の Step 4 の `‖I‖ ≥ 1`（`def_matrix_norm` より `‖I‖ = √n`、`n ≥ 1`）。 -/
 theorem one_le_norm_one_matrix [Nonempty m] : 1 ≤ ‖(1 : Matrix m m 𝕂)‖ := by

@@ -82,4 +82,10 @@ theorem one_div_real_pos {x : ℝ} (hx : 0 < x) : 0 < 1 / x := by
   rw [one_div]
   exact real_inverse_of_positive_is_positive x hx
 
+/-- 正の実数 `x`・`y` について `x/y > 0`（`x/y = x·y^{-1}`（`def_real_quotient`）、`y^{-1} > 0`（`real_inverse_of_positive_is_positive`）、
+正の実数どうしの積の正値性（`real_product_of_positives_is_positive`））。 -/
+theorem div_real_pos {x y : ℝ} (hx : 0 < x) (hy : 0 < y) : 0 < x / y := by
+  rw [real_div_eq_mul_inv x y (ne_of_gt hy)]
+  exact real_product_of_positives_is_positive x y⁻¹ hx (real_inverse_of_positive_is_positive y hy)
+
 end Ising2D

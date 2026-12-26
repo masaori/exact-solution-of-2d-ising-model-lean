@@ -33,6 +33,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 
 namespace Ising2D
 
@@ -105,6 +106,39 @@ theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
           rw [hhalf]          -- `real_inclusion_preserves_product` と `ℝ` での `1/4·2 = 1/2`
     _ = epsProjPlus M := rfl                            -- `def_epsilon_projectors`
 
+/-- `scalar_multiple_factors_out_of_right_factor`（右の因子が数ベクトル）。番号で読んだ 1 列の行列へ `mul_smul_matrix` を適用する。 -/
+private theorem mulVec_smul_of_one_column (a : ℂ) (A : TensorPow M) (v : Conf M → ℂ) :
+    A *ᵥ (a • v) = a • (A *ᵥ v) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => A (σ i) (σ j)
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  calc (A *ᵥ (a • v)) (σ i)
+      = (Aν * (a • vν)) i 0 := by
+        rw [tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ, matrix_mul_apply_sum]
+        simp only [Aν, vν, Matrix.smul_apply, Matrix.of_apply, vecToColumn, Pi.smul_apply]
+    _ = (a • (Aν * vν)) i 0 := congrArg (fun B => B i 0) (mul_smul_matrix a Aν vν)
+    _ = (a • (A *ᵥ v)) (σ i) := by
+        simp only [matrix_smul_apply, matrix_mul_apply_sum, Pi.smul_apply, smul_eq_mul,
+          Aν, vν, Matrix.of_apply, vecToColumn, tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ]
+
+/-- `mat_mult_distributes_over_sum_in_left_factor`（右の因子が数ベクトル）。番号で読んだ 1 列の行列へ `add_mul_matrix` を適用する。 -/
+private theorem add_mulVec_of_one_column (A B : TensorPow M) (v : Conf M → ℂ) :
+    (A + B) *ᵥ v = A *ᵥ v + B *ᵥ v := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => A (σ i) (σ j)
+  let Bν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => B (σ i) (σ j)
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  calc ((A + B) *ᵥ v) (σ i)
+      = ((Aν + Bν) * vν) i 0 := by
+        rw [tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ, matrix_mul_apply_sum]
+        simp only [Aν, Bν, vν, Matrix.add_apply, Matrix.of_apply, vecToColumn]
+    _ = (Aν * vν + Bν * vν) i 0 := congrArg (fun X => X i 0) (add_mul_matrix Aν Bν vν)
+    _ = (A *ᵥ v + B *ᵥ v) (σ i) := by
+        simp only [Matrix.add_apply, matrix_mul_apply_sum, Pi.add_apply,
+          Aν, Bν, vν, Matrix.of_apply, vecToColumn, tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ]
+
 /-- **人手本文 `epsilon_projector_properties` (2) の `(⊆)`**:
 `y := P^{(+)} x` について `ε y = y`、すなわち `y ∈ 𝓕^{(+)}`。
 
@@ -126,9 +160,9 @@ theorem epsProjPlus_mulVec_mem (x : Conf M → ℂ) :
       = epsilon M *ᵥ (epsProjPlus M *ᵥ y) := by rw [hPy]          -- 上の等式 `P^{(+)}y = y`
     _ = epsilon M *ᵥ (((1 / 2 : ℂ) • (1 + epsilon M)) *ᵥ y) := rfl  -- `def_epsilon_projectors`
     _ = epsilon M *ᵥ ((1 / 2 : ℂ) • ((1 + epsilon M) *ᵥ y)) := by
-          rw [Matrix.smul_mulVec]                                 -- `scalar_multiple_factors_out_of_left_factor`
+          rw [smul_mulVec_tensorPow]                                -- `scalar_multiple_factors_out_of_left_factor`
     _ = (1 / 2 : ℂ) • (epsilon M *ᵥ ((1 + epsilon M) *ᵥ y)) := by
-          rw [Matrix.mulVec_smul]                                 -- `scalar_multiple_factors_out_of_right_factor`
+          rw [mulVec_smul_of_one_column]                                -- `scalar_multiple_factors_out_of_right_factor`
     _ = (1 / 2 : ℂ) • ((epsilon M * (1 + epsilon M)) *ᵥ y) := by
           rw [mat_mult_associative_mulVec_tensorPow]              -- `mat_mult_associative`
     _ = (1 / 2 : ℂ) • ((epsilon M * 1 + epsilon M * epsilon M) *ᵥ y) := by
@@ -142,22 +176,37 @@ theorem epsProjPlus_mulVec_mem (x : Conf M → ℂ) :
             Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_add_apply, complex_numbers_form_a_field_add_comm]]
                                                                   -- `def_matrix_sum` による成分ごとの加法の可換性
     _ = ((1 / 2 : ℂ) • (1 + epsilon M)) *ᵥ y := by
-          rw [Matrix.smul_mulVec]                                 -- `scalar_multiple_factors_out_of_left_factor`
+          rw [smul_mulVec_tensorPow]                                -- `scalar_multiple_factors_out_of_left_factor`
     _ = epsProjPlus M *ᵥ y := rfl                                 -- `def_epsilon_projectors`
     _ = y := hPy                                                  -- 上の等式 `P^{(+)}y = y`
 
 /-- **人手本文 `epsilon_projector_properties` (2) の `(⊇)`**: `ε f = f` なら `P^{(+)} f = f`。
-最後の `1_ℂ f = f` は `scalar_multiple_by_one` の成分の具体版を一成分の行列へ適用する。 -/
+人手の鎖と 1 対 1 の calc。最後の `1_ℂ f = f` は `scalar_multiple_by_one` の成分の具体版を一成分の行列へ適用する。 -/
 theorem epsProjPlus_mulVec_eq_self {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = f) :
     epsProjPlus M *ᵥ f = f := by
-  rw [epsProjPlus, Matrix.smul_mulVec, Matrix.add_mulVec, Matrix.one_mulVec, hf,
-    ← two_smul ℂ f, smul_smul]
-  have hhalf : (1 / 2 : ℂ) * 2 = 1 := by norm_num
-  rw [hhalf]
-  funext i
-  have h := matrix_one_smul_apply
-    (fun _ : Fin 1 => fun _ : Fin 1 => f i) (0 : Fin 1) (0 : Fin 1)
-  exact h
+  have hhalf : (1 / 2 : ℂ) * 2 = 1 := by                  -- `real_inclusion_preserves_product` と `ℝ` での `1/2·2 = 1`
+    calc (1 / 2 : ℂ) * 2
+        = ((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by norm_num
+      _ = (((1 / 2) * 2 : ℝ) : ℂ) := real_inclusion_mul _ _
+      _ = 1 := by norm_num
+  calc epsProjPlus M *ᵥ f
+      = ((1 / 2 : ℂ) • (1 + epsilon M)) *ᵥ f := rfl              -- `def_epsilon_projectors`
+    _ = (1 / 2 : ℂ) • ((1 + epsilon M) *ᵥ f) :=
+          smul_mulVec_tensorPow _ _ _                             -- `scalar_multiple_factors_out_of_left_factor`
+    _ = (1 / 2 : ℂ) • ((1 : TensorPow M) *ᵥ f + epsilon M *ᵥ f) := by
+          rw [add_mulVec_of_one_column]                           -- `mat_mult_distributes_over_sum_in_left_factor`
+    _ = (1 / 2 : ℂ) • (f + epsilon M *ᵥ f) := by
+          rw [identity_matrix_mulVec_tensorPow]                   -- `identity_matrix_is_left_unit_of_mat_mult`
+    _ = (1 / 2 : ℂ) • (f + f) := by rw [hf]                       -- 仮定 `ε f = f`
+    _ = (1 / 2 : ℂ) • ((2 : ℂ) • f) := by
+          rw [two_smul]                                           -- `def_matrix_sum` と `def_matrix_scalar_multiple` により成分ごとに `z + z = 2z`
+    _ = ((1 / 2 : ℂ) * 2) • f :=
+          scalar_multiple_is_associative_confVec _ _ _            -- `scalar_multiple_is_associative`
+    _ = (1 : ℂ) • f := by rw [hhalf]
+    _ = f := by                                                   -- `scalar_multiple_by_one`
+          funext i
+          exact matrix_one_smul_apply
+            (fun _ : Fin 1 => fun _ : Fin 1 => f i) (0 : Fin 1) (0 : Fin 1)
 
 /-- **人手本文 `epsilon_projector_properties` (2)**: `im P^{(+)} = 𝓕^{(+)}`
 （`𝓕^{(+)}` は `def_even_eigenvectors_of_epsilon` の `{f | ε f = f}`）。 -/

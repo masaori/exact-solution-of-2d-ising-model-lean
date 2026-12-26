@@ -221,10 +221,10 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
               div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hps hpsum0) hDDDpos.le
           _ ≤ (p ^ 3 / 6) * (2 * p) / (D1 * D2 * (D1 + D2)) :=      -- `p + s ≤ 2p` に `(p³/6)/(D₁D₂(D₁+D₂)) ≥ 0` を掛ける
               div_le_div_of_nonneg_right
-                (mul_le_mul_of_nonneg_left hpsum (by positivity)) hDDDpos.le
+                (mul_le_mul_of_nonneg_left hpsum (div_real_pos (pow_pos hppos 3) (by norm_num)).le) hDDDpos.le
           _ = p ^ 4 / 3 * (1 / (D1 * D2 * (D1 + D2))) := by ring    -- ℝ の四則
           _ ≤ p ^ 4 / 3 * (1 / (c0 * (1 + c0) * p ^ 3)) :=          -- 分母の逆数の評価に `p⁴/3 ≥ 0` を掛ける
-              mul_le_mul_of_nonneg_left hrecip (by positivity)
+              mul_le_mul_of_nonneg_left hrecip (div_real_pos (pow_pos hppos 4) (by norm_num)).le
           _ = p / (3 * c0 * (1 + c0)) := by                         -- 約分。`p ≠ 0`
               have hpne : p ≠ 0 := ne_of_gt hppos
               have hc0ne : c0 ≠ 0 := ne_of_gt hc0

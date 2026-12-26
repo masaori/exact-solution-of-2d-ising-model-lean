@@ -178,7 +178,7 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
       have hin : i ≠ nextSite m := fun h => by rw [h, hnext] at hi; omega
       rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i m).1 hi),
         jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i (nextSite m)).1 (by omega))]
-      simp [base, him, hin]
+      simp [-neg_smul, base, him, hin]
     · have hieq : i = m := hinj i m hi
       subst i
       have hmn : m ≠ nextSite m := fun h => by
@@ -194,12 +194,12 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
         subst i
         have hnm : nextSite m ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
         rw [jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M m (nextSite m)).1 hi), jwFamily_self]
-        simp [base, hnm]
+        simp [-neg_smul, base, hnm]
       · have him : i ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
         have hin' : i ≠ nextSite m := fun h => by rw [h] at hin; exact lt_irrefl _ hin
         rw [jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M m i).1 hi),
           jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) i).1 hin), one_mul]
-        simp [base, him, hin']
+        simp [-neg_smul, base, him, hin']
   -- 第 `m` 因子についての ℂ-線型性（`kronecker_multilinear`）
   rw [hfamily, siteProd_update_smul, Function.update_eq_self]
 

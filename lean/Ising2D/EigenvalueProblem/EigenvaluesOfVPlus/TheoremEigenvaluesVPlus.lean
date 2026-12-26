@@ -118,7 +118,7 @@ theorem halfSign_one_sub_halfSign_zero : halfSign 1 - halfSign 0 = 1 :=
 theorem halfSign_one_sub_nonneg (e : Fin 2) : 0 ≤ halfSign 1 - halfSign e := by
   fin_cases e
   · show 0 ≤ halfSign 1 - halfSign 0
-    rw [halfSign_one_sub_halfSign_zero]; exact zero_le_one   -- `ε(μ) = 0`: `h(1) - h(0) = 1`
+    rw [halfSign_one_sub_halfSign_zero]; exact real_zero_less_than_one.le   -- `ε(μ) = 0`: `h(1) - h(0) = 1`
   · show 0 ≤ halfSign 1 - halfSign 1
     rw [sub_self]                                       -- `ε(μ) = 1`: ℝ で `a − a = 0`
 
@@ -128,7 +128,7 @@ theorem halfSign_sub_zero_nonneg (e : Fin 2) : 0 ≤ halfSign e - halfSign 0 := 
   · show 0 ≤ halfSign 0 - halfSign 0
     rw [sub_self]                                       -- `ε(μ) = 0`: ℝ で `a − a = 0`
   · show 0 ≤ halfSign 1 - halfSign 0
-    rw [halfSign_one_sub_halfSign_zero]; exact zero_le_one   -- `ε(μ) = 1`: `h(1) - h(0) = 1`
+    rw [halfSign_one_sub_halfSign_zero]; exact real_zero_less_than_one.le   -- `ε(μ) = 1`: `h(1) - h(0) = 1`
 
 open CheckFermiSetup in
 /-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `ǧ(1,…,1) − ǧ(ε) ≥ 0` の鎖**: 重み `g` が `γ(θ~_μ)` なら `ǧ(ε) ≤ ǧ(1,…,1)`。

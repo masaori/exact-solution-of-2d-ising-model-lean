@@ -100,6 +100,7 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
@@ -506,7 +507,8 @@ theorem evenOddPartialSum_sub_limit_norm_tendsto (A B : Matrix (Fin d) (Fin d) �
     rw [evenOddKappa]
     exact add_nonneg hA (mul_nonneg hc hB)                    -- `κ := ‖A‖ + |c|‖B‖ ∈ ℝ_{≥0}`
   refine Metric.tendsto_atTop.2 fun ε hε => ?_
-  have hδ : 0 < ε / (evenOddKappa A B c + 1) := by positivity
+  have hδ : 0 < ε / (evenOddKappa A B c + 1) :=
+    div_real_pos hε (add_pos_of_nonneg_of_pos hκ real_zero_less_than_one)
   obtain ⟨N0, hN0⟩ := evenOddErr_eventually_lt x hδ
   refine ⟨N0, fun N hN => ?_⟩
   obtain ⟨hu, hv⟩ := hN0 N hN

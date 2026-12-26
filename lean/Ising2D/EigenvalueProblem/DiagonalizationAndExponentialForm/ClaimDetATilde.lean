@@ -793,7 +793,7 @@ theorem gamma1R_thetaTilde_sq_le_one_of_le_one (M : ℕ) (μ : ℤ)
                           -- `square_of_real_number_is_product`（`r → g`）
     _ ≤ 1 * gamma1R P.const (thetaTilde M μ) := mul_le_mul_of_nonneg_right h hg0.le
                           -- `g ≤ 1` の両辺に準備の `0 < g` を掛ける
-    _ ≤ 1 * 1 := mul_le_mul_of_nonneg_left h zero_le_one
+    _ ≤ 1 * 1 := mul_le_mul_of_nonneg_left h real_zero_less_than_one.le
                           -- `g ≤ 1` の両辺に `0 < 1` を掛ける（`≤` の単調性には `0 ≤ 1` で足りる）
     _ = 1 := mul_one 1
                           -- `1` は乗法の単位元

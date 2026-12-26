@@ -48,6 +48,23 @@ private theorem one_smul_confVec_from_matrix (v : Conf M → ℂ) :
     (matrix_one_smul vν)
   simpa only [vν, vecToColumn, Matrix.smul_apply, Pi.smul_apply] using hi
 
+private theorem mulVec_smul_confVec_from_matrix (a : ℂ) (A : TensorPow M) (v : Conf M → ℂ) :
+    A *ᵥ (a • v) = a • (A *ᵥ v) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => A (σ i) (σ j)
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  calc (A *ᵥ (a • v)) (σ i)
+      = (Aν * (a • vν)) i 0 := by
+        rw [tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ, matrix_mul_apply_sum]
+        simp only [Aν, vν, Matrix.smul_apply, Matrix.of_apply, vecToColumn,
+          Pi.smul_apply]
+    _ = (a • (Aν * vν)) i 0 := congrArg (fun B => B i 0) (mul_smul_matrix a Aν vν)
+    _ = (a • (A *ᵥ v)) (σ i) := by
+        simp only [matrix_smul_apply, matrix_mul_apply_sum, Pi.smul_apply, smul_eq_mul,
+          Aν, vν, Matrix.of_apply, vecToColumn,
+          tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ]
+
 private theorem smul_zero_confVec_from_matrix (a : ℂ) :
     a • (0 : Conf M → ℂ) = 0 := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
@@ -61,7 +78,7 @@ private theorem smul_zero_confVec_from_matrix (a : ℂ) :
 `V^{(+)}x = λx` なら `(Λ̌_ε)_ℂ(Q̌_εx) = λ(Q̌_εx)`。人手の 5 行と 1 対 1 の calc
 （`max_eigenvalue_of_V_plus_simple` (3) の `checkBigLambda_smul_Qproj_mulVec_of_eigen` の `Λ̌_max` を一般の `λ ∈ ℂ` にしたもの）。
 Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、`q → 1`・`p → 1` で引く人手の主張は
-mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_smul` で書き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。 -/
+数ベクトルの具体版 `smul_mulVec_tensorPow`・`mulVec_smul_confVec_from_matrix` で書き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。 -/
 theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℝ} {s2 : ℝ} {c : ℂ}
     (hs2 : 0 < s2)
@@ -71,7 +88,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
     ((checkBigLambda F g s2 T : ℝ) : ℂ) • (F.Qproj T).mulVec x = lam • (F.Qproj T).mulVec x :=
   calc ((checkBigLambda F g s2 T : ℝ) : ℂ) • (F.Qproj T).mulVec x
       = (((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T).mulVec x :=
-        (Matrix.smul_mulVec _ _ _).symm
+        (smul_mulVec_tensorPow _ _ _).symm
                                                         -- `scalar_multiple_factors_out_of_left_factor`（`p → 1`）を右辺から左辺へ
     _ = (F.Qproj T * VPlus M s2 (K1 : ℂ) (K2star : ℂ)).mulVec x := by
         rw [Qproj_mul_VPlus F g hs2 hVeq hcne T]
@@ -80,7 +97,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
         mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`（`q → 1`）
     _ = (F.Qproj T).mulVec (lam • x) := by rw [hx]     -- `V^{(+)}x = λx`
-    _ = lam • (F.Qproj T).mulVec x := Matrix.mulVec_smul _ _ _
+    _ = lam • (F.Qproj T).mulVec x := mulVec_smul_confVec_from_matrix _ _ _
                                                         -- `scalar_multiple_factors_out_of_right_factor`（`p → 1`）
 
 /-- **原文 `eigenvalues_of_V_plus` (1) の `d_ε(Q̌_εx) = O` の 4 行と `Q̌_εx = O` の 5 行**:

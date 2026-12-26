@@ -1,3 +1,4 @@
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEpsilonProjectorsSumToIdentity
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
@@ -81,7 +82,9 @@ theorem epsilon_minus_projector_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow
       _ = (1 / 2 : ℂ) - (1 / 2 : ℂ) * η := by norm_num
       _ = (1 / 2 : ℂ) * 1 - (1 / 2 : ℂ) * η := by
         rw [complex_numbers_form_a_field_mul_one]
-      _ = (1 / 2 : ℂ) * (1 - η) := by rw [mul_sub]
+      _ = (1 / 2 : ℂ) * (1 - η) := by
+        rw [complex_sub_eq_add_neg 1 η, complex_numbers_form_a_field_mul_add,
+          mul_neg_eq_neg_mul_complex, ← complex_sub_eq_add_neg]
   constructor
   · have hsum : epsProjPlus M * Q + epsProjMinus M * Q = Q := by
       calc

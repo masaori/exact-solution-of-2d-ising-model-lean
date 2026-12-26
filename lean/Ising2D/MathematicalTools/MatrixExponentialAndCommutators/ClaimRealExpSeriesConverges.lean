@@ -28,6 +28,8 @@
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -58,7 +60,7 @@ noncomputable def nonnegRealExpRemainder (a : ℝ) (ha : 0 ≤ a) (N : ℕ) : �
 
 /-- 各項 `a^m/m!` は `a ≥ 0` なら非負。 -/
 theorem real_exp_term_nonneg {a : ℝ} (ha : 0 ≤ a) (m : ℕ) : 0 ≤ a ^ m / (Nat.factorial m : ℝ) :=
-  div_nonneg (pow_nonneg ha m) (Nat.cast_nonneg _)
+  div_nonneg (pow_nonneg ha m) (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))
 
 /-- 人手 Step 1 の等式: `E_{N+1}(a) − E_N(a) = a^{N+1}/(N+1)!`。 -/
 theorem realExpPartialSum_succ_sub (a : ℝ) (N : ℕ) :
@@ -94,7 +96,7 @@ theorem real_exp_term_le_geometric {a : ℝ} (ha : 0 ≤ a) {m₀ : ℕ} (hm₀ 
   | 0 => by simp                                            -- `k = 0` は等号
   | k + 1 => by
     have hm : 2 * a ≤ ((m₀ + k : ℕ) : ℝ) + 1 := by
-      rw [inclusion_zz_to_rr_preserves_sum_of_nonnegatives]; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+      rw [inclusion_zz_to_rr_preserves_sum_of_nonnegatives]; linarith [(inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 k (Nat.zero_le _)))]
     calc a ^ (m₀ + (k + 1)) / (Nat.factorial (m₀ + (k + 1)) : ℝ)
         = a ^ ((m₀ + k) + 1) / (Nat.factorial ((m₀ + k) + 1) : ℝ) := by rw [Nat.add_assoc]
       _ ≤ 1 / 2 * (a ^ (m₀ + k) / (Nat.factorial (m₀ + k) : ℝ)) :=
@@ -140,7 +142,7 @@ theorem realExpPartialSum_bddAbove {a : ℝ} (ha : 0 ≤ a) : BddAbove (Set.rang
             rw [← geometric_sum_half j, Finset.sum_range, Finset.sum_range]
             exact finite_sum_of_real_scalar_multiples_succ j t₀ _          -- 等比数列の和の公式
         _ ≤ 2 * t₀ := by
-            have : (0 : ℝ) ≤ (1 / 2) ^ j := by positivity              -- `(1/2)^{N−m_0} ≥ 0`
+            have : (0 : ℝ) ≤ (1 / 2) ^ j := pow_nonneg (one_div_real_pos real_zero_less_than_two).le j              -- `(1/2)^{N−m_0} ≥ 0`
             nlinarith
     rw [hsplit]
     linarith

@@ -3218,7 +3218,7 @@ a^{m+1}\, b^{m+1}
         math(String.raw`1 \ge 0`),
         " holds in the order of ",
         math(String.raw`\mathbb{R}`),
-        ", so ",
+        " (", ref("real_zero_less_than_one"), "), so ",
         math(String.raw`1 \in \mathbb{R}_{\ge 0}`),
         ", and ",
         ref("definition_of_sqrt_r_positive"),

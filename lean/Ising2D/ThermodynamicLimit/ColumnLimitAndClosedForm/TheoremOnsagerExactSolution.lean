@@ -141,7 +141,7 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
     -- 準備: `real_bilinear_value_with_nonnegative_entries_is_nonnegative`（`P → W_ℝ`、`x → u`、`y → u`）、`2 > 0` を掛ける
     have huW : realBilinearValue hd u W u ≥ 0 :=
       real_bilinear_value_with_nonnegative_entries_is_nonnegative hd W hWnn u u hunn hunn
-    have h2uW : 2 * (realBilinearValue hd u W u) ≥ 0 := mul_nonneg zero_le_two huW
+    have h2uW : 2 * (realBilinearValue hd u W u) ≥ 0 := mul_nonneg real_zero_less_than_two.le huW
     -- 主の 7 行の鎖
     have hchain : Λ ≥ realBilinearValue hd x W x / 2 :=
       calc Λ
@@ -158,11 +158,11 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
             exact mul_le_mul_of_nonneg_left hinv h2uW                       -- 準備の `1/‖v‖^2 ≥ 1/4` の両辺に非負の数 `2(u^⊤W_ℝu)` を掛ける
         _ = (realBilinearValue hd u W u) / 2 := by ring                                    -- `ℝ` の約分
         _ ≥ realBilinearValue hd x W x / 2 :=
-            div_le_div_of_nonneg_right hxu zero_le_two                      -- 準備の `x^⊤W_ℝx ≤ u^⊤W_ℝu` の両辺を正の数 `2` で割る
+            div_le_div_of_nonneg_right hxu real_zero_less_than_two.le                      -- 準備の `x^⊤W_ℝx ≤ u^⊤W_ℝu` の両辺を正の数 `2` で割る
     -- 続く 2 行
     calc realBilinearValue hd x W x
         = 2 * (realBilinearValue hd x W x / 2) := by ring                                  -- `ℝ` の四則演算
-      _ ≤ 2 * Λ := mul_le_mul_of_nonneg_left hchain zero_le_two             -- 上の鎖の `x^⊤W_ℝx/2 ≤ Λ` の両辺に正の数 `2` を掛ける
+      _ ≤ 2 * Λ := mul_le_mul_of_nonneg_left hchain real_zero_less_than_two.le             -- 上の鎖の `x^⊤W_ℝx/2 ≤ Λ` の両辺に正の数 `2` を掛ける
   -- 最後の 2 行: `c(M) = sup 𝓡 ≤ 2Λ`
   calc rayleighSup hd W
       = sSup (rayleighSet hd W) := rfl                                         -- `def_rayleigh_sup`
@@ -188,15 +188,19 @@ theorem onsager_limit_in_M (P : IsingParam) {cM : ℕ → ℝ}
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hbase hupper ?_ ?_
   · filter_upwards [Filter.eventually_ge_atTop 2] with m hm
     have hΛ : 0 < LambdaM P (1 / 2) m := LambdaM_pos P (1 / 2) m
-    have hm0 : (0 : ℝ) ≤ 1 / (m : ℝ) := by positivity
-    exact mul_le_mul_of_nonneg_left (Real.log_le_log hΛ (hc m hm).1) hm0
+    have hm0 : (0 : ℝ) ≤ 1 / (m : ℝ) :=
+      (one_div_real_pos (by exact_mod_cast (show 0 < m by omega))).le
+    exact mul_le_mul_of_nonneg_left ((hc m hm).1.eq_or_lt.elim (fun h => (congrArg Real.log h).le)
+      fun h => (real_log_strictly_increasing hΛ (hΛ.trans h) h).le) hm0
   · filter_upwards [Filter.eventually_ge_atTop 2] with m hm
     have hΛ : 0 < LambdaM P (1 / 2) m := LambdaM_pos P (1 / 2) m
     have hcpos : 0 < cM m := lt_of_lt_of_le hΛ (hc m hm).1
-    have hm0 : (0 : ℝ) ≤ 1 / (m : ℝ) := by positivity
+    have hm0 : (0 : ℝ) ≤ 1 / (m : ℝ) :=
+      (one_div_real_pos (by exact_mod_cast (show 0 < m by omega))).le
     have hlog : Real.log (cM m) ≤ Real.log 2 + Real.log (LambdaM P (1 / 2) m) := by
       calc Real.log (cM m)
-          ≤ Real.log (2 * LambdaM P (1 / 2) m) := Real.log_le_log hcpos (hc m hm).2
+          ≤ Real.log (2 * LambdaM P (1 / 2) m) := ((hc m hm).2.eq_or_lt.elim (fun h => (congrArg Real.log h).le)
+            fun h => (real_log_strictly_increasing hcpos (hcpos.trans h) h).le)
         _ = Real.log 2 + Real.log (LambdaM P (1 / 2) m) :=
           (real_log_of_product real_zero_less_than_two hΛ).2
     calc 1 / (m : ℝ) * Real.log (cM m)

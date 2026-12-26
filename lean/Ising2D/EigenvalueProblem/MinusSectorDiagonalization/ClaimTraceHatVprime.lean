@@ -98,7 +98,7 @@ theorem sum_exp_gval_step2_expansion {r : ℕ} (F : HatFermiSetup (r + 1)) :
     _ = ∏ j : Fin (r + 1),
           (Real.exp (hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * ((1 : ℝ) - 1 / 2)) +
            Real.exp (hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * ((0 : ℝ) - 1 / 2))) :=
-          by simpa only [Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero] using (expansion_of_finite_product_of_two_term_sums_of_real r
+          by simpa only [Fin.val_one, Fin.val_zero, inclusion_zz_to_rr_of_one, inclusion_zz_to_rr_zero] using (expansion_of_finite_product_of_two_term_sums_of_real r
             (fun j e => Real.exp (hatEpsilon F.P (r + 1) (hatIdxOfFin j).1 * (((e : ℕ) : ℝ) - 1 / 2)))).symm
 
 /-- 本文 Step 2 の積の各因子を `2 cosh(ε̂_μ/2)` にする鎖。 -/
@@ -273,7 +273,7 @@ theorem sum_exp_neg_gval_step3_expansion {r : ℕ} (F : HatFermiSetup (r + 1)) :
     _ = ∏ j : Fin (r + 1),
         (Real.exp ((-hatEpsilon F.P (r + 1) (hatIdxOfFin j).1) * ((1 : ℝ) - 1 / 2)) +
          Real.exp ((-hatEpsilon F.P (r + 1) (hatIdxOfFin j).1) * ((0 : ℝ) - 1 / 2))) := by
-          simpa only [Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero] using (expansion_of_finite_product_of_two_term_sums_of_real r
+          simpa only [Fin.val_one, Fin.val_zero, inclusion_zz_to_rr_of_one, inclusion_zz_to_rr_zero] using (expansion_of_finite_product_of_two_term_sums_of_real r
             (fun j e => Real.exp ((-hatEpsilon F.P (r + 1) (hatIdxOfFin j).1) *
               (((e : ℕ) : ℝ) - 1 / 2)))).symm
 

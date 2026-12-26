@@ -776,7 +776,7 @@ y
 &= \binom{0}{0}X^{0}Y(-X)^{0}
    \quad (\because \text{the sum consists of the term } k=0 \text{ alone}) \\
 &= 1\cdot X^{0}Y(-X)^{0}
-   \quad (\because \binom{0}{0}=1) \\
+   \quad (\because \binom{0}{0}=1\text{ and }\blkref{inclusion_zz_to_rr_of_one}) \\
 &= 1\cdot I\,Y\,I
    \quad (\because P^{0}:=I \text{ by convention}) \\
 &= 1\cdot Y
@@ -1249,7 +1249,7 @@ P_N := \sum_{m=0}^{N}\frac{1}{m!}\,\mathrm{ad}_X^{m}(Y)`,
 &= \left\|C_N D_N-C_N D+C_N D-CD\right\|
    \quad (\because \text{the intermediate term } C_N D \text{ is subtracted and added}) \\
 &= \left\|C_N(D_N-D)+(C_N-C)D\right\|
-   \quad (\because \text{distributivity of matrix multiplication; }\blkref{mat_mult_distributes_over_sum_in_right_factor}\text{, }\blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+   \quad (\because \text{distributivity of matrix multiplication; }\blkref{mat_mult_distributes_over_sum_in_right_factor}\text{, }\blkref{mat_mult_distributes_over_sum_in_left_factor}\text{. Differences are written as sums by }\blkref{matrix_difference_is_sum_with_negation}\text{, }\blkref{negation_factors_out_of_right_factor}\text{, }\blkref{negation_factors_out_of_left_factor}) \\
 &\le \left\|C_N(D_N-D)\right\|+\left\|(C_N-C)D\right\|
    \quad (\because \text{triangle inequality; }\blkref{matrix_norm_triangle_inequality}) \\
 &\le \left\|C_N\right\|\left\|D_N-D\right\|+\left\|C_N-C\right\|\left\|D\right\|
@@ -1586,7 +1586,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
    \quad (\because \blkref{finite_sum_of_real_scalar_multiples}) \\
 &\le \|Y\|\left(\sum_{(p,q)\in A_N}\frac{a^{p}}{p!}\frac{a^{q}}{q!}
    +\sum_{(p,q)\in B_N}\frac{a^{p}}{p!}\frac{a^{q}}{q!}\right)
-   \quad (\because D_N\subset A_N\cup B_N,\ \text{each term} \ge 0)
+   \quad (\because D_N\subset A_N\cup B_N,\ \text{each term} \ge 0\text{. }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives})
 \end{aligned}`,
       ),
       paragraph([

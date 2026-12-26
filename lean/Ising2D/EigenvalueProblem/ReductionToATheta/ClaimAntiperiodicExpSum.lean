@@ -39,8 +39,8 @@
   人手が `complex_numbers_form_a_field` の積の単位元・交換律を引く段（偶数の 2・3・6・9 行目、奇数の 3・7 行目、「とくに」の零の場合の最後の段）は、
   その具体版から取り出した `complex_numbers_form_a_field_mul_one`・`_one_mul`・`_mul_comm`
   （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexNumbersFormAField.lean`）である。
-  偶数の 7 行目（人手「分配律」で `2_ℂ(M)_ℂ − 1_ℂ(M)_ℂ = (2_ℂ − 1_ℂ)(M)_ℂ`）は差についての分配で、体の公理の分配律（和）を
-  一点で当てる形になっていないので mathlib の `sub_mul` のままである。
+  偶数の 7 行目（人手「分配律」で `2_ℂ(M)_ℂ − 1_ℂ(M)_ℂ = (2_ℂ − 1_ℂ)(M)_ℂ`）は差についての分配で、`complex_sub_eq_add_neg` で差を和に
+  直し、`complex_numbers_form_a_field_add_mul` と `neg_mul_eq_neg_mul_complex` を当てる。
 * 人手の準備の鎖（`(2n)_ℤ = 2_ℤ·n_ℤ`、`(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`、`(2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ`、`(2μ − 1)_ℤ = 2_ℤμ_ℤ − 1_ℤ`、
   `((2μ − 1)_ℤ)_ℝ = 2_ℝ(μ_ℤ)_ℝ − 1_ℝ`）は、使う証明の中の `have`（`htwoZ`・`htwoR`・`h2MR`・`hoddZ`・`hoddR`）として
   `ι_{ℕ→ℤ}`・`ι_{ℤ→ℝ}` の主張を引いて示す（主張の形の定理にすると、その型の ℕ・ℤ の数字と `Int.cast` が未定義の記号の台帳に行を足すため）。
@@ -57,6 +57,8 @@
   ただし整除の補題（`antiperiodic_exp_sum_dvd` の 2 本の `hdelta2`、`antiperiodic_exp_sum_not_dvd` の `hk2`）の
   `push_cast`・`ring` は、人手の整除の行（`2M ∣ lM ⟺ 2 ∣ l`・`M ≠ 0` による約分・`2M ∣ k` なら `M ∣ k` の対偶）と未対応である。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -469,7 +471,9 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
             -- `real_inclusion_preserves_product`。`((M)_ℝ)_ℂ` を `(M)_ℂ` と読む
             rw [← real_inclusion_mul, Complex.ofReal_natCast]
       _ = ((2 : ℝ) : ℂ) * (M : ℂ) - 1 * (M : ℂ) := by rw [complex_numbers_form_a_field_one_mul] -- 6 行目
-      _ = (((2 : ℝ) : ℂ) - 1) * (M : ℂ) := by rw [sub_mul]                      -- 7 行目
+      _ = (((2 : ℝ) : ℂ) - 1) * (M : ℂ) := by                               -- 7 行目
+            rw [complex_sub_eq_add_neg _ 1, complex_numbers_form_a_field_add_mul,
+              neg_mul_eq_neg_mul_complex, ← complex_sub_eq_add_neg]
       _ = 1 * (M : ℂ) := by rw [two_real_inclusion_sub_one]                     -- 8 行目
       _ = (M : ℂ) * 1 := by rw [complex_numbers_form_a_field_mul_comm] -- 9 行目
       _ = (M : ℂ) * (-1 : ℂ) ^ l := by rw [hpow]                                -- 10 行目

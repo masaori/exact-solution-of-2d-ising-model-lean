@@ -66,6 +66,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionRe
 import Mathlib.Topology.Instances.Real.Lemmas
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -138,9 +139,15 @@ theorem abs_log_Z_sub_log_c_le
   rw [(real_abs_of_nonneg_and_of_neg _).1 s9.1]                                -- `def_real_absolute_value` の `q ≥ 0` の場合
   exact s9.2
 
+/-- `1 < 2`（`real_zero_less_than_one` の両辺に `1` を加え、`2 := 1 + 1`（`def_real_two`）で読む）。 -/
+private theorem real_one_less_than_two : (1 : ℝ) < 2 :=
+  calc (1 : ℝ) = 0 + 1 := (zero_add 1).symm
+    _ < 1 + 1 := real_less_than_preserved_by_adding_on_right 0 1 1 real_zero_less_than_one
+    _ = 2 := real_two_eq_one_add_one.symm
+
 /-- **`log 2 > 0`**（人手証明 `limit_of_log_Z_in_N_row` の準備）。 -/
 theorem log_two_pos : Real.log 2 > 0 :=
-  calc Real.log 2 > Real.log 1 := real_log_strictly_increasing real_zero_less_than_one real_zero_less_than_two one_lt_two
+  calc Real.log 2 > Real.log 1 := real_log_strictly_increasing real_zero_less_than_one real_zero_less_than_two real_one_less_than_two
                                         -- `real_log_strictly_increasing` を `1 < 2` に
     _ = Real.log (Real.exp 0) := by rw [real_scalar_exp_zero]
                                         -- `scalar_exp_zero`
@@ -156,7 +163,7 @@ theorem limit_of_log_Z_in_N_row
       (𝓝 (1 / (M : ℝ) * Real.log c)) := by
   rw [real_sequence_tendsto_iff]                                  -- `def_matrix_norm` の `K = ℝ` の列の収束
   intro ε hε                                                      -- `ε ∈ ℝ_{>0}` を取る
-  have ht : 0 < Real.log 2 / ε := div_pos log_two_pos hε         -- `log 2/ε > 0`（準備の `log 2 > 0` と `ε > 0`。正の数を正の数で割る）
+  have ht : 0 < Real.log 2 / ε := div_real_pos log_two_pos hε         -- `log 2/ε > 0`（準備の `log 2 > 0` と `ε > 0`。正の数を正の数で割る）
   obtain ⟨n, hn⟩ := exists_int_gt (Real.log 2 / ε)                -- ℝ のアルキメデス性を `t = log 2/ε` に: `log 2/ε < ι(N_0)`（`N_0 ∈ ℤ`）
   have hN0pos : (0 : ℝ) < (n : ℝ) := lt_trans ht hn               -- `0 < log 2/ε < ι(N_0) ⟹ 0 < ι(N_0)`（推移律）
   have hN0not : ¬ (n ≤ 0) := fun h =>

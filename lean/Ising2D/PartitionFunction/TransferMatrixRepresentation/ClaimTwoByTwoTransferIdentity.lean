@@ -86,6 +86,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -522,7 +523,7 @@ theorem sqrt_two_s2_div_two_sqrt_tanh {K2 : ℝ} (h : 0 < K2) :
                                                     -- `sinh K_2 ≠ 0` で約分
   have h2r : 0 < 2 * Real.sqrt (Real.tanh K2) :=
     real_product_of_positives_is_positive _ _ real_zero_less_than_two hr
-  exact (positive_real_square_injective (div_pos hq h2r) hc).1 hsq
+  exact (positive_real_square_injective (div_real_pos hq h2r) hc).1 hsq
                                                     -- `positive_real_square_injective`
 
 /-- 人手の中間目標「示すべき 2 つの等式」の 1 つ目 `q cosh K_2^* = e^{K_2}`。人手の 5 行の鎖と 1 対 1 である。 -/

@@ -23,6 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogNegativeBelowOne
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 
 namespace Ising2D
 
@@ -35,7 +36,7 @@ theorem tanh_pos {K2 : ℝ} (h : 0 < K2) : 0 < Real.tanh K2 := by
   rw [Real.tanh_eq_sinh_div_cosh]
   -- 人手: `cosh_sinh_basic_properties` (3) より `cosh K_2 > sinh K_2 > 0`
   have h3 := cosh_sinh_basic_properties_3 h
-  exact div_pos h3.2 (h3.2.trans h3.1)
+  exact div_real_pos h3.2 (h3.2.trans h3.1)
 
 /-- **人手 `def_positive_coupling_tanh` の上側の評価** `tanh K < 1`。
 `tanh K = sinh K / cosh K < cosh K / cosh K = 1`（`sinh K < cosh K` かつ `cosh K > 0`）。 -/

@@ -397,7 +397,7 @@ x^2
 &= |z_1|^2+|z_2|^2+2(ac+bd)
 &&(\because\ \text{the square of the absolute value shown above, applied at 2 places})\\
 &\le |z_1|^2+|z_2|^2+2|z_1|\,|z_2|
-&&(\because\ \text{the Cauchy--Schwarz inequality shown above, and addition preserves the order})\\
+&&(\because\ \text{the Cauchy--Schwarz inequality shown above with both sides multiplied by }2>0\ (\blkref{real_zero_less_than_two})\text{, and addition preserves the order})\\
 &= \left(|z_1|+|z_2|\right)^2
 &&(\because\ \mathbb{R}\ \text{satisfies distributivity})
 \end{aligned}`,

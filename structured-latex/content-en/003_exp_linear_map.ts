@@ -101,7 +101,11 @@ export default defineBlocks([
       paragraph([
         "Step 1: the sequence is monotonically nondecreasing. Since ",
         math(String.raw`a\ge 0`),
-        ", each term satisfies ",
+        " and ",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(m!)\ge 0`),
+        " (",
+        ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"),
+        "), each term satisfies ",
         math(String.raw`a^m/m!\ge 0`),
         ", so taking the difference of the ",
         ref("def_real_exp_series"),
@@ -167,7 +171,7 @@ export default defineBlocks([
 &= \frac{a^{m_0}}{m_0!}\left(2-\left(\frac{1}{2}\right)^{N-m_0}\right)
 &&\bigl(\because\ \text{the formula for the sum of a geometric sequence}\bigr)\\
 &\le \frac{2a^{m_0}}{m_0!}
-&&\bigl(\because\ (1/2)^{N-m_0}\ge 0\bigr)
+&&\bigl(\because\ (1/2)^{N-m_0}\ge 0\text{; }1/2>0\text{ by }\blkref{real_zero_less_than_two}\text{, }\blkref{real_inverse_of_positive_is_positive}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -420,7 +424,7 @@ export default defineBlocks([
 &= \|I\| + \sum_{m=1}^{N}\frac{\|A^m\|}{m!}
 &&\bigl(\because\ m=0 \text{: the term is } \|A^0\|=\|I\| \text{; the other terms by the equality above}\bigr) \\
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
-&&\bigl(\because\ \text{Step 1}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\bigr) \\
+&&\bigl(\because\ \text{Step 1}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\text{, }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\ (a \to 0,\ b \to m!)\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
 &&\bigl(\because\ \blkref{def_real_exp_series}\ \text{:}\ E_N(a)\ \text{as defined there}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{, in which the term for}\ m=0\ \text{is}\ \|A\|^0/0! = 1\text{. For }N=0\ \text{the sum on the left is the empty sum}\ 0\ \text{and}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
@@ -994,7 +998,7 @@ s_i
 &= \sum_{m=0}^{N}\frac{\left\|\Phi^m(Y)\right\|}{m!}
 &&(\because\ \text{the norm of a scalar multiple and}\ |1/m!|=1/m!)\\
 &\le \|Y\|\sum_{m=0}^{N}\frac{c_{\Phi}^{\,m}}{m!}
-&&(\because\ \text{applying (2b) to each term}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\text{, }\blkref{finite_sum_of_real_scalar_multiples})\\
+&&(\because\ \text{applying (2b) to each term}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\text{, }\blkref{finite_sum_of_real_scalar_multiples}\text{, }\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\ (a \to 0,\ b \to m!))\\
 &\le \|Y\|\,E(c_{\Phi})
 &&(\because\ \blkref{real_exp_series_converges}\ \text{(2) applied to}\ a=c_{\Phi}\ \text{(}E\ \text{is the limit of}\ \blkref{def_real_exp_series}\ \text{), and}\ \|Y\|\ge 0)
 \end{aligned}`,
@@ -1519,7 +1523,7 @@ AS_N - AE
         ref("matrix_norm_triangle_inequality"),
         " (1), ",
         math(String.raw`\|A\| + 1 \geq 1 > 0`),
-        " (", ref("real_zero_less_than_one"), ")",
+        " (", ref("real_zero_less_than_one"), "), and the inverse and the product of positive numbers are positive (", ref("real_inverse_of_positive_is_positive"), ", ", ref("real_product_of_positives_is_positive"), ")",
         "). By ",
         math(String.raw`\|S_N - E\| \to 0`),
         " from the Preparation, there exists ",
@@ -1720,6 +1724,8 @@ AB^{m+1}
         math(String.raw`I`),
         " (",
         ref("scalar_multiple_by_one"),
+        " and ",
+        ref("inclusion_zz_to_rr_of_one"),
         "). If it holds for ",
         math(String.raw`k`),
         ", then",
@@ -1781,7 +1787,13 @@ S_NT_N
         math(String.raw`l\le N`),
         ", so ",
         math(String.raw`D_N\subseteq Q_N`),
-        ". Hence",
+        ". Hence, using ",
+        math(String.raw`(z+w)-w=z`),
+        " entrywise (",
+        ref("def_complex_difference"),
+        ", ",
+        ref("complex_numbers_form_a_field"),
+        "),",
       ]),
       displayMath(
         String.raw`S_NT_N-C_N=\sum_{(j,l)\in Q_N\setminus D_N}\frac{1}{j!\,l!}A^jB^{l}`,
@@ -1895,7 +1907,7 @@ S_NT_N
 \right)
 &&(\because\ \blkref{def_real_exp_series}\ \text{: the definitions of}\ E_N(b),\ E_N(a)\ \text{ (with the summation variable}\ m\ \text{written as}\ l,\ j\ \text{; the}\ R_N(\cdot),\ E(\cdot)\ \text{from the next line on are those of the same definition)})\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E_N(b)+E_N(a)\,R_{P_N-1}(b)\right)
-&&(\because\ N\ge 1\ \text{implies, by}\ N\ge (N+1)/2\ \text{and the minimality of}\ P_N\ \text{,}\ P_N\le N\ \text{, and then }\blkref{real_exp_series_converges}\ \text{(3)}\ (p\to P_N,\ q\to N)\text{. }N=0\ \text{implies, by}\ P_N\in\mathbb{Z}_{\ge 1}\ \text{and minimality,}\ P_N=1>N\ \text{, so the sum is the empty sum}\ 0\ \text{, which is bounded using (3) by}\ R_{P_N-1}\ge 0\text{. The factors}\ E_N(\cdot)\ \text{are sums of nonnegative terms, hence}\ \ge 0\text{, and }\|I\|^2\ge 0)\\
+&&(\because\ N\ge 1\ \text{implies, by}\ N\ge (N+1)/2\ \text{and the minimality of}\ P_N\ \text{,}\ P_N\le N\ \text{, and then }\blkref{real_exp_series_converges}\ \text{(3)}\ (p\to P_N,\ q\to N)\text{. }N=0\ \text{implies, by}\ P_N\in\mathbb{Z}_{\ge 1}\ \text{and minimality,}\ P_N=1>N\ \text{, so the sum is the empty sum}\ 0\ \text{, which is bounded using (3) by}\ R_{P_N-1}\ge 0\text{. The factors}\ E_N(\cdot)\ \text{are sums of nonnegative terms (}\blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\text{), hence}\ \ge 0\text{, and }\|I\|^2\ge 0)\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E(b)+E(a)\,R_{P_N-1}(b)\right)
 &&(\because\ \blkref{real_exp_series_converges}\ \text{(2): replace using}\ E_N(\cdot)\le E(\cdot)\ \text{. The factors}\ R_{P_N-1}(\cdot)\ \text{are}\ \ge 0\text{ by (3), and }\|I\|^2\ge 0)
 \end{aligned}`,
@@ -2066,7 +2078,7 @@ S_NT_N
     labels: ["theorem_exp_zero"],
     lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
-      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1 (by ", ref("power_of_real_one_is_one"), ", ", math("1^m/m! = 1/m!"), "; the image of the denominator ", math("0! = 1"), " of the 0-th term is 1 by ", ref("inclusion_zz_to_rr_of_one"), ")."]),
+      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1 (nonnegative by ", ref("real_zero_less_than_one"), "; by ", ref("power_of_real_one_is_one"), ", ", math("1^m/m! = 1/m!"), "; the image of the denominator ", math("0! = 1"), " of the 0-th term is 1 by ", ref("inclusion_zz_to_rr_of_one"), ", and each term is nonnegative by ", ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"), ")."]),
       paragraph(["Let ", math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " and ", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), "."]),
       paragraph([
         "When ",
@@ -2670,7 +2682,7 @@ S_0([0]_K)
 &= \frac{1}{0!}I
    \quad (\because \text{the definition of matrix powers } A^0 := I\text{. }\blkref{def_exp}) \\
 &= I
-   \quad (\because 0! = 1\text{; for }K = \mathbb{C} \text{ by }\blkref{scalar_multiple_by_one}) \\
+   \quad (\because 0! = 1\text{ and }\blkref{inclusion_zz_to_rr_of_one}\text{; for }K = \mathbb{C} \text{ by }\blkref{scalar_multiple_by_one}) \\
 &= \left[I_{11}\right]_K
    \quad (\because \text{a matrix with 1 row and 1 column is determined by its entry alone. }\blkref{def_one_by_one_matrix}) \\
 &= [1]_K
@@ -2692,7 +2704,7 @@ S_N([0]_K)
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{the definition of matrix powers } A^0 := I\text{. }\blkref{def_exp}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because 0! = 1\text{; for }K = \mathbb{C} \text{ by }\blkref{scalar_multiple_by_one}) \\
+   \quad (\because 0! = 1\text{ and }\blkref{inclusion_zz_to_rr_of_one}\text{; for }K = \mathbb{C} \text{ by }\blkref{scalar_multiple_by_one}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}O
    \quad (\because \text{above, } [0]_K^{\,m} = O\ (m \ge 1)) \\
 &= I + \sum_{m=1}^{N}O
@@ -3599,7 +3611,7 @@ x>0
 &= \frac{\exp(x) - \exp(-x)}{2}
 &&(\because\ \sinh\ \text{: definition})\\
 &> 0
-&&(\because\ \text{a positive real number divided by}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{is positive})
+&&(\because\ \text{a positive real number divided by}\ 2 > 0\ (\blkref{real_zero_less_than_two})\ \text{is positive; }\blkref{real_inverse_of_positive_is_positive}\text{, }\blkref{real_product_of_positives_is_positive})
 \end{aligned}`,
       ),
       displayMath(

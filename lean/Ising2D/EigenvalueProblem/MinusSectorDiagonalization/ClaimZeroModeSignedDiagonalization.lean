@@ -1,4 +1,5 @@
 /- 本文 `diagonalization_of_A_theta_zero_mode_signed` の具体版。 -/
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimInverseOfMatrixIsUnique
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGamma2AtZeroModeIsISinhZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeConsequences
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
@@ -82,7 +83,8 @@ private theorem zeroModeH_sigma (M : ℕ) (hM : 2 ≤ M) :
     have hp : (0 : ℝ) < (M : ℝ) :=
       lt_of_lt_of_le real_zero_less_than_one
         (inclusion_zz_to_rr_of_positive_is_at_least_one M hM1)
-    exact Complex.ofReal_ne_zero.mpr (sqrt_of_positive_real_is_positive _ hp).ne'
+    exact fun h =>
+      (sqrt_of_positive_real_is_positive _ hp).ne' (congrArg Complex.re h)
   have ht : (2 : ℂ) * zeroModeSigma M ≠ 0 :=
     multiplicative_group_of_cc_chain_mul_ne_zero _ _ (by norm_num) hs
   have hmul : ∀ z : ℂ, z ≠ 0 → z * z⁻¹ = 1 := by
@@ -247,8 +249,12 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
 
 /-- 本文の逆元の一意性: `P₀⁻¹=R₀`。 -/
 theorem zeroModeSignedP_inv (M : ℕ) (hM : 2 ≤ M) :
-    (zeroModeSignedP M hM)⁻¹ = zeroModeSignedR M hM :=
-  Matrix.inv_eq_left_inv (zeroModeSignedP_R M hM).2
+    (zeroModeSignedP M hM)⁻¹ = zeroModeSignedR M hM := by
+  have hdet : IsUnit (zeroModeSignedP M hM).det :=
+    Matrix.isUnit_det_of_left_inverse (zeroModeSignedP_R M hM).2
+  -- `inverse_of_matrix_is_unique`（`h → P₀⁻¹`、`k → R₀`）
+  exact inverse_of_matrix_is_unique (by norm_num) (zeroModeSignedP M hM) _ _
+    (Matrix.nonsing_inv_mul _ hdet) (zeroModeSignedP_R M hM).1
 
 private theorem zeroModeSigned_A_form (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
     AMat P.const (thetaInteger M (inclusionNNtoZZ M)) =
