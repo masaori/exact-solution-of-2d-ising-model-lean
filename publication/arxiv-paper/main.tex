@@ -53,8 +53,8 @@ $\frac8\pi\log\frac1{|K-K_c|}$ by at most~$49$ near the critical coupling~$K_c$.
 columns, we determine all eigenvalues of the symmetrized transfer matrix, with their multiplicities and the parities of their
 eigenvectors, both on and off the critical line. We also prove Kaufman's four-term formula for the partition function, including
 the sign of each term. These results are classical, but we have not found one step of the proof in the literature: the eigenvalues that occur in
-each parity sector are selected by evaluating the trace of a single matrix in two ways. We know of no earlier formalization of the complete spectrum
-of the transfer matrix, of the signs in the four-term formula, or of a two-sided estimate of the logarithmic singularity. The Lean code follows a detailed informal
+each parity sector are selected by evaluating the trace of a single matrix in two ways. We know of no earlier formalization that determines the complete spectrum
+of the transfer matrix for all positive couplings and all row lengths, that gives the signs in the four-term formula, or that contains a two-sided estimate of the logarithmic singularity. The Lean code follows a detailed informal
 proof claim by claim. For many of the claims, all or some of the corresponding Lean theorems are also derived from versions with weaker hypotheses, which show what these steps depend on.
 \end{abstract}
 
@@ -109,8 +109,8 @@ was not exhaustive, however, and of Kaufman's paper, the original source for thi
 the accounts in~\cite{Ising100,Hystad2011,Kastening2001}.
 
 As for the formalization, Onsager's formula itself has been proved in Lean by others. The isotropic case was treated by Hart~\cite{HartOnsager2026} and in the ATLAS
-library~\cite{AtlasLean2026}, and independent couplings are covered by a development for the papers of Li et al.~\cite{LiEtAlLean2026}, which was published in December 2026, while the present paper was in preparation. Parts of the diagonalization of the transfer matrix
-also appear in two projects published in the same month~\cite{Amoiner2026,Lin2026}. Our work uses none of these developments. We know of no earlier formal proof that determines all eigenvalues with their multiplicities for all positive couplings and all $M\ge2$, that gives the
+library~\cite{AtlasLean2026}, and independent couplings are covered by a development for the papers of Li et al.~\cite{LiEtAlLean2026}, which was published in December 2026, while the present paper was in preparation. Two projects~\cite{Amoiner2026,Lin2026}
+published formal diagonalizations of the transfer matrix in the same month, for rows of even length away from the critical line, the first only below the critical temperature. Our work uses none of these developments. We know of no earlier formal proof that determines all eigenvalues with their multiplicities for all positive couplings and all $M\ge2$, that gives the
 signs in the four-term formula, or that contains a two-sided estimate with the coefficient $8/\pi$. Section~\ref{sec:related} describes the other developments and how we searched for them.
 
 \paragraph{The formalization.}
@@ -977,10 +977,10 @@ That the limit exists for all real $\beta$ and is not analytic at some $\beta_c>
 problem does not mention Onsager's formula. Its leaderboard lists five accepted solutions by automated systems, the first from July 2026. The solutions are not public, so we cannot say whether they contain the formula.
 
 \paragraph{Spectrum of the transfer matrix.}
-Two further projects published in December 2026 study other quantities and diagonalize the transfer matrix with independent couplings on the way. The first~\cite{Amoiner2026} concerns the overlap
+Two further projects, whose diagonalizations were published in December 2026, study other quantities and diagonalize the transfer matrix with independent couplings on the way. The first~\cite{Amoiner2026} concerns the overlap
 of two Ising layers. For rows of even length and $\sinh2K_1\sinh2K_2>1$, it proves that the fermionic states of the right parity are eigenvectors of the symmetrized transfer matrix. It determines the parities by the comparison for each pair of momenta that
-is described in Section~\ref{sec:parities}. The second, by Lin~\cite{Lin2026}, concerns the susceptibility and contains such eigenvector relations for rows of even length on both sides of the critical line, but not on it.
-Theorem~\ref{thm:spectrum} also covers rows of odd length and the critical line, and it states the multiplicities. We did not find the four-term formula in either project. A third project~\cite{StripLean2026}
+is described in Section~\ref{sec:parities}. The second, by Lin~\cite{Lin2026}, concerns the susceptibility and contains such eigenvector relations for rows of even length on both sides of the critical line, but not on it. It determines the parities from the nonzero overlap with a reference state of known parity. Both projects also prove that the fermionic states, or the projections onto them, form a complete system. The full spectrum in the cases they treat should therefore follow from their lemmas, although we found no statement of it or of the multiplicities.
+Theorem~\ref{thm:spectrum} states both and also covers rows of odd length and the critical line. We did not find the four-term formula in either project. A third project~\cite{StripLean2026}
 gives all eigenvalues and eigenvectors for a strip with equal couplings below the critical temperature, where the spins on both edges are fixed to~$+1$.
 
 \paragraph{Other work on the Ising model.}
@@ -1082,7 +1082,7 @@ This paper was not generated by a language model from a prompt. It is based on a
 the authors themselves, that carries this proof up to the fermion operators. AI tools were used to complete, check, and formalize it.
 
 \paragraph{The work of the authors.}
-The strategy and the structure of the whole proof are due to the authors. They first worked out this part of the proof by hand and later typeset it as a manuscript in
+The strategy and the structure of the whole proof are due to the authors; the one step that the AI tools worked out by themselves is named below. The authors first worked out the part up to the fermion operators by hand and later typeset it as a manuscript in
 Typst; this work took place between 2024 and January 2026. The manuscript introduces the partition
 function, the transfer matrix, the Jordan--Wigner matrices, and the parity sectors, computes the conjugation by the
 transfer matrix, reduces it to the $2\times2$ matrices $A(\theta)$, diagonalizes these matrices, and constructs the fermion

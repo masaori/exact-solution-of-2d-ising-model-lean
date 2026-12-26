@@ -62,7 +62,9 @@
   2つの真空の偶奇（`exists_normalized_vacua_with_spin_parity`。運動量の対ごとに元のフェルミオンと比べる）を証明している。重複度は述べていない。
 - **Dehao Lin の square-lattice-ising-susceptibility**: <https://github.com/LeoLam233/square-lattice-ising-susceptibility>、
   コミット `56614d34`（2026-12-23。この部分が入ったのは 12-16）。独立な結合、行の長さが偶数、臨界線を除く両側
-  （`realPhase` の `high` と `low`）で、同じ型の固有ベクトルの等式（`RealPhysicalTransfer.lean` の `phys_eigen`）を使う。
+  （`realPhase` の `high` と `low`）で、同じ型の固有ベクトルの等式（`RealPhysicalTransfer.lean` の `phys_eigen`）を使う。射影の和が 1 になること（`RealLongCylinder.lean`）と、
+  偶奇（偶奇の分かる基準の状態との重なりが 0 でないことから決める。`RealVacuumCharacter.lean` の `reference_overlap`）も証明している。
+- 上の二つからは、扱う範囲の全固有値と重複度が短く従うはずだが、それを述べた定理は見つからなかった。
 - **Dave Goel の McCoy–Wu の論文**: <https://github.com/david44hello/paper_planar-ising-mccoy-wu-airy-mass>、
   コミット `73bcb507`（2026-12-26）。`stripTransfer0_free_fermion_spectrum` が、等方的な結合、臨界温度より下、両端のスピンを +1 に固定した
   帯の転送行列の、全固有値と固有ベクトルを与える。周期境界ではない。
