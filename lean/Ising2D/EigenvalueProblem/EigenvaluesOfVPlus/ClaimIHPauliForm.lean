@@ -53,7 +53,7 @@ Step 3 の `S_2`・`S_1^{(+)}` の転置の鎖（`S2_transpose_by_pauli_form`・
   （`EigenvectorOfMaxEigenvalue/ClaimH1PlusInSigmaZForm.lean`）。両者が等しいことは、人手の準備の `G` の表示の 4 行と 1 対 1 の `boundaryG_kronecker_form` が示す。`Y_last_mul_Z_zero` の右辺は人手どおり有限積の `G` で、
 `S_1^{(+)}` の鎖と Step 3 の鎖は、Lean の `G`（`siteProd`）で述べる（`S1plus_eq_K1_smul_sub` の「上で得た `Y_{M_col}Z_1 = (-i)G`」の段で `boundaryG_kronecker_form` により読み替える）。同じ文字の `boundaryG`（`σ^z_{M_col}σ^z_1`）とは別のものである。
 - `scalar_multiple_is_associative` は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` を使う。
-  ℂ の積の結合律・交換律・単位元（`complex_numbers_form_a_field`）は `mul_assoc`・`mul_comm`・`one_mul`、`i·(-i) = 1_ℂ` は積の交換律と `complex_neg_I_mul_I`
+  ℂ の積の結合律・交換律・単位元（`complex_numbers_form_a_field`）は `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm`・`complex_numbers_form_a_field_one_mul`、`i·(-i) = 1_ℂ` は積の交換律と `complex_neg_I_mul_I`
   （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimITimesIAndNegativeITimesIInCC.lean`）。
 
 具体的な複素行列の等式であり、主張に固有なのは各段で引いた主張（それぞれ必要十分版を持つ）だけなので、必要十分版は置かない。
@@ -75,6 +75,9 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.Representation
 
 namespace Ising2D
@@ -158,17 +161,17 @@ theorem S2_eq_K2star_smul_sum_sigmaX (K2star : ℂ) (r : ℕ) :
     _ = ((Complex.I * K2star) * (-Complex.I)) • ∑ m : Fin (r + 1), sigmaX m :=
         scalar_multiple_is_associative_tensorPow _ _ _                       -- `scalar_multiple_is_associative`（`a → iK_2^*`, `b → -i`）
     _ = (Complex.I * (K2star * (-Complex.I))) • ∑ m : Fin (r + 1), sigmaX m := by
-        rw [mul_assoc]                                                       -- ℂ の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]                                                       -- ℂ の積の結合律
     _ = (Complex.I * ((-Complex.I) * K2star)) • ∑ m : Fin (r + 1), sigmaX m := by
-        rw [mul_comm K2star (-Complex.I)]                                    -- ℂ の積の交換律
+        rw [complex_numbers_form_a_field_mul_comm K2star (-Complex.I)]                                    -- ℂ の積の交換律
     _ = ((Complex.I * (-Complex.I)) * K2star) • ∑ m : Fin (r + 1), sigmaX m := by
-        rw [← mul_assoc]                                                     -- ℂ の積の結合律
+        rw [← complex_numbers_form_a_field_mul_assoc]                                                     -- ℂ の積の結合律
     _ = (((-Complex.I) * Complex.I) * K2star) • ∑ m : Fin (r + 1), sigmaX m := by
-        rw [mul_comm Complex.I (-Complex.I)]                                 -- ℂ の積の交換律
+        rw [complex_numbers_form_a_field_mul_comm Complex.I (-Complex.I)]                                 -- ℂ の積の交換律
     _ = (1 * K2star) • ∑ m : Fin (r + 1), sigmaX m := by
         rw [complex_neg_I_mul_I]                                             -- `negative_i_times_i_is_one_in_cc`
     _ = K2star • ∑ m : Fin (r + 1), sigmaX m := by
-        rw [one_mul]                                                         -- ℂ の乗法の単位元
+        rw [complex_numbers_form_a_field_one_mul]                                                         -- ℂ の乗法の単位元
 
 /-- **人手 `iH_is_real_symmetric` Step 2 の準備の `σ^z_mσ^z_{m+1}` のクロネッカー積表示**（6 行。`1 ≤ m ≤ M_col - 1`、`M = r + 2`）。
 人手の添字 `finIndexToZZ (r + 2) (Fin.castSucc m)` のサイトは Lean の `Fin.castSucc m`、その次の添字（像に `1_ℤ` を足したもの）のサイトは `Fin.succ m` である
@@ -440,17 +443,17 @@ theorem S1plus_eq_K1_smul_sub (K1 : ℂ) (r : ℕ) :
     _ = ((Complex.I * K1) * (-Complex.I)) • (D - G) :=
         scalar_multiple_is_associative_tensorPow _ _ _                       -- `scalar_multiple_is_associative`（`a → iK_1`, `b → -i`）
     _ = (Complex.I * (K1 * (-Complex.I))) • (D - G) := by
-        rw [mul_assoc]                                                       -- ℂ の積の結合律
+        rw [complex_numbers_form_a_field_mul_assoc]                                                       -- ℂ の積の結合律
     _ = (Complex.I * ((-Complex.I) * K1)) • (D - G) := by
-        rw [mul_comm K1 (-Complex.I)]                                        -- ℂ の積の交換律
+        rw [complex_numbers_form_a_field_mul_comm K1 (-Complex.I)]                                        -- ℂ の積の交換律
     _ = ((Complex.I * (-Complex.I)) * K1) • (D - G) := by
-        rw [← mul_assoc]                                                     -- ℂ の積の結合律
+        rw [← complex_numbers_form_a_field_mul_assoc]                                                     -- ℂ の積の結合律
     _ = (((-Complex.I) * Complex.I) * K1) • (D - G) := by
-        rw [mul_comm Complex.I (-Complex.I)]                                 -- ℂ の積の交換律
+        rw [complex_numbers_form_a_field_mul_comm Complex.I (-Complex.I)]                                 -- ℂ の積の交換律
     _ = (1 * K1) • (D - G) := by
         rw [complex_neg_I_mul_I]                                             -- `negative_i_times_i_is_one_in_cc`
     _ = K1 • (D - G) := by
-        rw [one_mul]                                                         -- ℂ の乗法の単位元
+        rw [complex_numbers_form_a_field_one_mul]                                                         -- ℂ の乗法の単位元
     _ = K1 • D - K1 • G :=
         smul_sub_tensorPow K1 D G                                            -- `scalar_multiple_distributes_over_matrix_difference`（`c → K_1`, `A → Σσ^zσ^z`, `B → G`）
 
@@ -667,9 +670,9 @@ theorem boundaryYXY_transpose (r : ℕ) :
       scalar_multiple_is_associative_tensorPow _ _ _    -- `scalar_multiple_is_associative`（`a, b → -1_ℂ`）
     _ = (1 : ℂ) • siteProd (r + 2) (F pauliY pauliY) := by
       have h : (-1 : ℂ) * (-1 : ℂ) = 1 := by
-        have hneg : (-1 : ℂ) = ((-1 : ℝ) : ℂ) := by
-          apply Complex.ext <;> norm_num
-        simpa only [hneg] using complex_minus_one_mul_minus_one
+        have hneg : (-1 : ℂ) = ((-1 : ℝ) : ℂ) := (Complex.ofReal_neg 1).symm
+        rw [hneg]
+        exact complex_minus_one_mul_minus_one
       rw [h]                                             -- `minus_one_times_minus_one_is_one_in_cc`
     _ = siteProd (r + 2) (F pauliY pauliY) :=
       one_smul_tensorPow _                              -- `scalar_multiple_by_one`（`TensorPow M` の具体版 `one_smul_tensorPow`）
@@ -756,17 +759,8 @@ theorem boundaryYXY_hasRealEntries (r : ℕ) :
 
 人手の Step 3 の `(S_2)^⊤ = S_2` の 5 行と `(S_1^{(+)})^⊤ = S_1^{(+)}` の 7 行の鎖と 1 対 1 に対応する。
 `transpose_of_matrix_scalar_multiple`・`transpose_of_matrix_difference`・`transpose_of_finite_sum_of_matrices` は、`TensorPow M` の系
-`transpose_smul_conf`・`transpose_sub_conf`・`finite_sum_transpose_conf` で引く。
+`transpose_smul_tensorPow`・`transpose_sub_conf`・`finite_sum_transpose_tensorPow` で引く。
 これらは添字を `Conf M` から `Fin (2^M)` へ付け替え、複素行列の具体版を当てて戻す。付け替えは人手の行ではない。 -/
-
-private theorem transpose_smul_conf {M : ℕ} (c : ℂ) (A : TensorPow M) :
-    (c • A)ᵀ = c • Aᵀ := by
-  let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
-  have h := matrix_transpose_smul c (Matrix.reindex e e A)
-  ext i j
-  have hij := congrArg (fun B : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ => B (e i) (e j)) h
-  simpa [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.transpose_apply,
-    Matrix.smul_apply] using hij
 
 private theorem transpose_sub_conf {M : ℕ} (A B : TensorPow M) :
     (A - B)ᵀ = Aᵀ - Bᵀ := by
@@ -777,15 +771,6 @@ private theorem transpose_sub_conf {M : ℕ} (A B : TensorPow M) :
   simpa [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.transpose_apply,
     Matrix.sub_apply] using hij
 
-private theorem finite_sum_transpose_conf {M : ℕ} (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
-    (∑ j, X j)ᵀ = ∑ j, (X j)ᵀ := by
-  let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
-  have h := finite_sum_transpose_of_matrices r (fun j => Matrix.reindex e e (X j))
-  ext i j
-  have hij := congrArg (fun C : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ => C (e i) (e j)) h
-  simpa [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.transpose_apply,
-    Matrix.sum_apply] using hij
-
 /-- **人手 `iH_is_real_symmetric` Step 3 の `(S_2)^⊤ = S_2` の 5 行の鎖**（`M = r + 1`）。 -/
 theorem S2_transpose_by_pauli_form (K2star : ℂ) (r : ℕ) :
     ((Complex.I * K2star) • H2 (r + 1))ᵀ = (Complex.I * K2star) • H2 (r + 1) :=
@@ -793,9 +778,9 @@ theorem S2_transpose_by_pauli_form (K2star : ℂ) (r : ℕ) :
       = (K2star • ∑ m : Fin (r + 1), sigmaX m)ᵀ := by
         rw [S2_eq_K2star_smul_sum_sigmaX]                                    -- Step 1 の `S_2` の表示
     _ = K2star • (∑ m : Fin (r + 1), sigmaX m)ᵀ :=
-        transpose_smul_conf _ _                                           -- `transpose_of_matrix_scalar_multiple`（`m, n → 2^{M_col}`, `c → K_2^*`, `A → Σσ^x_ℓ`）
+        transpose_smul_tensorPow _ _                                           -- `transpose_of_matrix_scalar_multiple`（`m, n → 2^{M_col}`, `c → K_2^*`, `A → Σσ^x_ℓ`）
     _ = K2star • ∑ m : Fin (r + 1), (sigmaX m)ᵀ := by
-        rw [finite_sum_transpose_conf r]                                  -- `transpose_of_finite_sum_of_matrices`（`r → M_col`, `(X_1, …, X_r) → (σ^x_1, …, σ^x_{M_col})`）
+        rw [finite_sum_transpose_tensorPow r]                                  -- `transpose_of_finite_sum_of_matrices`（`r → M_col`, `(X_1, …, X_r) → (σ^x_1, …, σ^x_{M_col})`）
     _ = K2star • ∑ m : Fin (r + 1), sigmaX m := by
         rw [Finset.sum_congr rfl fun m _ => sigmaX_transpose m]              -- 上で得た `(σ^x_m)^⊤ = σ^x_m` を各項へ
     _ = (Complex.I * K2star) • H2 (r + 1) :=
@@ -813,10 +798,10 @@ theorem S1plus_transpose_by_pauli_form (K1 : ℂ) (r : ℕ) :
         transpose_sub_conf _ _                                           -- `transpose_of_matrix_difference`（`m, p → 2^{M_col}`, `A → K_1Σσ^zσ^z`, `B → K_1G`）
     _ = K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))ᵀ
           - K1 • (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
-        rw [transpose_smul_conf, transpose_smul_conf]                    -- `transpose_of_matrix_scalar_multiple`（`c → K_1`, `A → Σσ^zσ^z` と `A → G`）を 2 箇所へ同時に適用
+        rw [transpose_smul_tensorPow, transpose_smul_tensorPow]                    -- `transpose_of_matrix_scalar_multiple`（`c → K_1`, `A → Σσ^zσ^z` と `A → G`）を 2 箇所へ同時に適用
     _ = K1 • (∑ m : Fin (r + 1), (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))ᵀ)
           - K1 • (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
-        rw [finite_sum_transpose_conf r]                                  -- `transpose_of_finite_sum_of_matrices`（`r → M_col-1`, `(X_1, …, X_r) → (σ^z_1σ^z_2, …, σ^z_{M_col-1}σ^z_{M_col})`）
+        rw [finite_sum_transpose_tensorPow r]                                  -- `transpose_of_finite_sum_of_matrices`（`r → M_col-1`, `(X_1, …, X_r) → (σ^z_1σ^z_2, …, σ^z_{M_col-1}σ^z_{M_col})`）
     _ = K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))
           - K1 • (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
         rw [Finset.sum_congr rfl fun m _ => sigmaZ_castSucc_mul_sigmaZ_succ_transpose m]
@@ -867,62 +852,64 @@ theorem S1plus_hasRealEntries (K1 : ℝ) (r : ℕ) :
 - 添字の個数: 人手の主張は `M_col ≥ 2`（`def_H1_plus` の範囲）を主張の文に書いている。
   `S_1^{(+)}` の鎖は `M = r + 2` で述べたので、その範囲では上の鎖そのものである。`S_2` の鎖は Step 1 と Step 3 の `S_2` の段が
   `M_col ≥ 2` を使わないので `M = r + 1` で述べてあり、範囲外のうち `M = 1` も鎖で埋まる。鎖で埋まらない `M ≤ 1`（`S_1^{(+)}`）・`M = 0`（`S_2`）は、
-  下の節「人手の主張の範囲外の場合」の、定義の成分を直接計算した補助で埋める。人手の証明のどの段もこの場合を使わない。 -/
+  下の節「人手の主張の範囲外の場合」の補助で埋める。人手の証明のどの段もこの場合を使わない。 -/
 
 /-! ## 人手の主張の範囲外の場合（`M_col = 0`・`M_col = 1`）
 
-人手の主張は `M_col ≥ 2` を主張の文に書いている。使う側が全ての `M` で引くので、範囲外の場合を `H_1^{(+)}`・`H_2` の定義の成分の計算で埋める。
+人手の主張は `M_col ≥ 2` を主張の文に書いている。使う側が全ての `M` で引くので、`M_col = 0` は空和の成分の計算、`M_col = 1` は `H_1^{(+)} = H_2` で埋める。
 人手の対応ブロックは無い。 -/
 
-/-- 範囲外の補助: `M_col = 0` では `H_2` は空和で零行列。 -/
-theorem H2_zero : H2 0 = 0 := by
-  simp [H2]
+/-- 範囲外の補助: `M_col = 0` では `H_2` は空和なので、`c H_2` の成分は `c·0 = 0` である。 -/
+theorem smul_H2_zero_apply (c : ℂ) (s t : Conf 0) : (c • H2 0) s t = 0 :=
+  calc (c • H2 0) s t
+      = c * 0 := rfl                                    -- `def_matrix_scalar_multiple`、空和の成分
+    _ = 0 := complex_times_zero_is_zero c               -- `complex_times_zero_is_zero`
 
-/-- 範囲外の補助: `M_col = 0` では `H_1^{(+)}` は空和で零行列。 -/
-theorem H1plus_zero : H1plus 0 = 0 := by
-  simp [H1plus]
+/-- 範囲外の補助: `M_col = 0` では `H_1^{(+)}` は空和なので、`c H_1^{(+)}` の成分は `c·0 = 0` である。 -/
+theorem smul_H1plus_zero_apply (c : ℂ) (s t : Conf 0) : (c • H1plus 0) s t = 0 :=
+  calc (c • H1plus 0) s t
+      = c * 0 := rfl                                    -- `def_matrix_scalar_multiple`、空和の成分
+    _ = 0 := complex_times_zero_is_zero c               -- `complex_times_zero_is_zero`
 
-/-- 範囲外の補助: 零行列は実対称（成分 `0 = (0)_ℂ`、`0^⊤ = 0`）。 -/
-theorem zero_tensorPow_isRealSymmetric {M : ℕ} :
-    MatrixIsRealSymmetric (card_conf_is_at_least_one M) (0 : TensorPow M) :=
-  ⟨fun _ _ => ⟨0, by simp⟩, Matrix.transpose_zero⟩
+/-- 範囲外の補助: 全ての成分が `0` の行列は実対称（成分 `0 = (0)_ℂ`）。 -/
+theorem isRealSymmetric_of_entries_eq_zero {M : ℕ} (A : TensorPow M) (hA : ∀ s t, A s t = 0) :
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) A :=
+  ⟨fun s t => ⟨0, hA s t⟩, by
+    ext s t
+    rw [Matrix.transpose_apply, hA, hA]⟩
 
-/-- 範囲外の補助: `M_col = 1` では `H_1^{(+)} = -Y_1Z_1` で、その `(s, t)` 成分は `(-i)(σ^x)_{s(0), t(0)}`
-（`Y_1 = σ^y`・`Z_1 = σ^z` の成分の積 `σ^yσ^z = iσ^x` を成分で計算する）。 -/
-theorem H1plus_one_apply (s t : Conf 1) :
-    H1plus 1 s t = (-Complex.I) * pauliX (s 0) (t 0) := by
-  have hnext : nextSite (0 : Fin 1) = 0 := Subsingleton.elim _ _
-  have hsign : lastSign (M := 1) (-1) 0 = -1 := lastSign_of_last (by simp)
-  rw [H1plus, Fin.sum_univ_one, hsign, hnext, Matrix.smul_apply, Y, Z]
-  simp only [Fin.val_zero, jwPrefix_zero, one_mul]
-  rw [Matrix.mul_apply,
-    ← Equiv.sum_comp (Equiv.funUnique (Fin 1) (Fin 2)).symm]
-  simp only [sigmaY, sigmaZ, siteOp_apply, siteProd_apply, Fin.prod_univ_one,
-    Function.update_self, Equiv.funUnique_symm_apply, Fin.sum_univ_two]
-  generalize s 0 = a
-  generalize t 0 = b
-  fin_cases a <;> fin_cases b <;> simp [pauliX, pauliY, pauliZ, uniqueElim]
-
-/-- 範囲外の補助: `M_col = 1` では `(H_1^{(+)})^⊤ = H_1^{(+)}`（`σ^x` の成分は対称）。 -/
-theorem H1plus_one_transpose : (H1plus 1)ᵀ = H1plus 1 := by
-  ext s t
-  rw [Matrix.transpose_apply, H1plus_one_apply, H1plus_one_apply]
-  generalize s 0 = a
-  generalize t 0 = b
-  fin_cases a <;> fin_cases b <;> simp [pauliX]
-
-/-- 範囲外の補助: `M_col = 1` では `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（成分は `(K_1)_ℂ(σ^x)_{s(0), t(0)}`）。 -/
-theorem S1plus_one_isRealSymmetric (K1 : ℝ) :
-    MatrixIsRealSymmetric (card_conf_is_at_least_one 1) ((Complex.I * (K1 : ℂ)) • H1plus 1) := by
-  refine ⟨fun s t => ?_, by rw [Matrix.transpose_smul, H1plus_one_transpose]⟩
-  rw [Matrix.smul_apply, H1plus_one_apply, smul_eq_mul]
-  generalize s 0 = a
-  generalize t 0 = b
-  fin_cases a <;> fin_cases b
-  · exact ⟨0, by simp [pauliX]⟩
-  · exact ⟨K1, by simp [pauliX]; linear_combination (-(K1 : ℂ)) * Complex.I_sq⟩
-  · exact ⟨K1, by simp [pauliX]; linear_combination (-(K1 : ℂ)) * Complex.I_sq⟩
-  · exact ⟨0, by simp [pauliX]⟩
+/-- 範囲外の補助: `M_col = 1` では `H_1^{(+)} = -Y_1Z_1 = Z_1Y_1 = H_2` である（`Y_1 = σ^y_1`・`Z_1 = σ^z_1` の反可換性）。 -/
+theorem H1plus_one_eq_H2_one : H1plus 1 = H2 1 := by
+  have hZ : (Z 0 : TensorPow 1) = siteOp 0 pauliZ := identity_matrix_mul_tensorPow _
+                                                        -- `identity_matrix_is_left_unit_of_mat_mult`
+  have hY : (Y 0 : TensorPow 1) = siteOp 0 pauliY := identity_matrix_mul_tensorPow _
+                                                        -- `identity_matrix_is_left_unit_of_mat_mult`
+  have hneg : (-1 : ℂ) = ((-1 : ℝ) : ℂ) := (Complex.ofReal_neg 1).symm
+  have hYZ : (Y 0 * Z 0 : TensorPow 1) = (-1 : ℂ) • (Z 0 * Y 0) :=
+    calc (Y 0 * Z 0 : TensorPow 1)
+        = siteOp 0 pauliY * siteOp 0 pauliZ := by rw [hY, hZ]
+      _ = siteOp 0 (pauliY * pauliZ) := siteOp_mul_same _ _ _     -- `kronecker_product_rule` (1)
+      _ = siteOp 0 (-(pauliZ * pauliY)) := by
+          rw [pauliY_mul_pauliZ_anticomm]                         -- `pauli_matrix_products`
+      _ = siteOp 0 ((-1 : ℂ) • (pauliZ * pauliY)) := by
+          rw [← neg_eq_neg_one_smul_matrix]                       -- `negation_is_scalar_multiple_by_minus_one`
+      _ = (-1 : ℂ) • siteOp 0 (pauliZ * pauliY) :=
+          siteProd_update_smul _ 0 (-1 : ℂ) (pauliZ * pauliY)     -- `kronecker_multilinear`
+      _ = (-1 : ℂ) • (siteOp 0 pauliZ * siteOp 0 pauliY) := by
+          rw [siteOp_mul_same]                                    -- `kronecker_product_rule` (1)
+      _ = (-1 : ℂ) • (Z 0 * Y 0) := by rw [hY, hZ]
+  calc H1plus 1
+      = (-1 : ℂ) • (Y 0 * Z 0) := by
+        have hsign : lastSign (M := 1) (-1) 0 = -1 := if_pos rfl
+        have hnext : nextSite (0 : Fin 1) = 0 := Subsingleton.elim _ _
+        rw [H1plus, Fin.sum_univ_one, hsign, hnext]               -- `def_H1_plus`
+    _ = (-1 : ℂ) • ((-1 : ℂ) • (Z 0 * Y 0)) := by rw [hYZ]
+    _ = ((-1 : ℂ) * (-1 : ℂ)) • (Z 0 * Y 0) :=
+        scalar_multiple_is_associative_tensorPow _ _ _            -- `scalar_multiple_is_associative`
+    _ = (1 : ℂ) • (Z 0 * Y 0) := by
+        rw [hneg, complex_minus_one_mul_minus_one]                -- `minus_one_times_minus_one_is_one_in_cc`
+    _ = Z 0 * Y 0 := one_smul_tensorPow _                         -- `scalar_multiple_by_one`
+    _ = H2 1 := by rw [H2, Fin.sum_univ_one]                      -- `def_H2`
 
 /-- `star K = K` を満たす `K : ℂ` は、実数 `K.re` の包含 `(K.re)_ℂ` に等しい（`Complex.conj_eq_iff_re`）。
 人手の対応ブロックは無い（Lean の仮定の形 `star K = K` を、人手の `K ∈ ℝ` の `K_ℂ` へ読み替えるだけ）。 -/
@@ -934,8 +921,7 @@ theorem real_coefficient_of_star_eq {K : ℂ} (hK : star K = K) : ((K.re : ℝ) 
 theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
     MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K2star : ℂ)) • H2 M) := by
   rcases M with _ | r
-  · rw [H2_zero, smul_zero]                                                     -- 人手の主張の範囲外（`M_col = 0`）
-    exact zero_tensorPow_isRealSymmetric
+  · exact isRealSymmetric_of_entries_eq_zero _ (smul_H2_zero_apply _)          -- 人手の主張の範囲外（`M_col = 0`）
   · exact ⟨S2_hasRealEntries K2star r, S2_transpose_by_pauli_form _ r⟩         -- Step 3（`def_real_symmetric_complex_matrix`）
 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（`K_1 ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
@@ -943,9 +929,9 @@ theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
 theorem S1plus_isRealSymmetric {M : ℕ} (K1 : ℝ) :
     MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K1 : ℂ)) • H1plus M) := by
   rcases M with _ | _ | r
-  · rw [H1plus_zero, smul_zero]                                                 -- 人手の主張の範囲外（`M_col = 0`）
-    exact zero_tensorPow_isRealSymmetric
-  · exact S1plus_one_isRealSymmetric K1                                          -- 人手の主張の範囲外（`M_col = 1`）
+  · exact isRealSymmetric_of_entries_eq_zero _ (smul_H1plus_zero_apply _)      -- 人手の主張の範囲外（`M_col = 0`）
+  · rw [H1plus_one_eq_H2_one]                                                   -- 人手の主張の範囲外（`M_col = 1`）
+    exact S2_isRealSymmetric K1
   · exact ⟨S1plus_hasRealEntries K1 r, S1plus_transpose_by_pauli_form _ r⟩      -- Step 3（`def_real_symmetric_complex_matrix`）
 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2` は実対称で、とくにエルミート。

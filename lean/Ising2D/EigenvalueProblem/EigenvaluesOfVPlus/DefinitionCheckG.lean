@@ -15,8 +15,8 @@ variable {M : ℕ}
 `checkIdxOfFin j`（`finIndexToZZ M j` の像）で添字付け直す。 -/
 theorem sum_checkIdx_eq_sum_fin_real (f : CheckIdx M → ℝ) :
     ∑ i : CheckIdx M, f i = ∑ j : Fin M, f (CheckFermiSetup.checkIdxOfFin j) :=
-  (Fintype.sum_bijective CheckFermiSetup.checkIdxOfFin
-    ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩ _ _ (fun _ => rfl)).symm
+  (Fintype.sum_equiv (Equiv.ofBijective CheckFermiSetup.checkIdxOfFin
+    ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩) _ _ (fun _ => rfl)).symm
 
 open CheckFermiSetup in
 /-- `eigenvalues_of_check_Vprime` の `ǧ(ε)` の実数和を、`def_check_index_set` の

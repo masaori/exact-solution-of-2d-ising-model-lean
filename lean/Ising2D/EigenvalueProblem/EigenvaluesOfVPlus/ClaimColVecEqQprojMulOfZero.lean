@@ -32,9 +32,13 @@ theorem numberedColumn_injective {M n : ℕ} {σ : Fin n → Conf M}
 
 /-- 本文にブロックの無い補助: 語の上の和を番号で読むと、番号で読んだ 1 列の行列の語の上の和である。 -/
 theorem numberedColumn_sum {M n r : ℕ} (σ : Fin n → Conf M) (B : (Fin (r + 1) → Fin 2) → Matrix (Conf M) (Fin 1) ℂ) :
-    numberedColumn σ (∑ ε, B ε) = ∑ ε, numberedColumn σ (B ε) :=
-  Matrix.ext fun i k => by
-    simp only [numberedColumn, Matrix.of_apply, Matrix.sum_apply]
+    numberedColumn σ (∑ ε, B ε) = ∑ ε, numberedColumn σ (B ε) := by
+  have hsum (s : Finset (Fin (r + 1) → Fin 2)) :
+      numberedColumn σ (s.sum B) = s.sum fun ε => numberedColumn σ (B ε) := by
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty]; rfl
+    | @insert ε s hε ih => rw [Finset.sum_insert hε, Finset.sum_insert hε, ← ih]; rfl
+  exact hsum Finset.univ
 
 private theorem numberedColumn_mul {M n : ℕ} {σ : Fin n → Conf M}
     (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
@@ -55,17 +59,27 @@ private theorem numberedColumn_mul {M n : ℕ} {σ : Fin n → Conf M}
 private theorem numberedMatrix_sum_binary {M n r : ℕ} (σ : Fin n → Conf M)
     (B : (Fin (r + 1) → Fin 2) → TensorPow M) :
     numberedMatrix σ (∑ ε, B ε) = ∑ ε, numberedMatrix σ (B ε) := by
-  apply Matrix.ext
-  intro i k
-  simp only [numberedMatrix, Matrix.of_apply, Matrix.sum_apply]
+  have hsum (s : Finset (Fin (r + 1) → Fin 2)) :
+      numberedMatrix σ (s.sum B) = s.sum fun ε => numberedMatrix σ (B ε) := by
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty]; rfl
+    | @insert ε s hε ih => rw [Finset.sum_insert hε, Finset.sum_insert hε, ← ih]; rfl
+  exact hsum Finset.univ
+
+/-- 本文にブロックの無い補助: `{0,1}` の上の `Finset.sum` を、`def_sum_over_binary_words` と同じく `1` の項から書き並べる
+（`Finset.sum` は足す順を持たない）。 -/
+private theorem sum_fin_two_from_one {m n : ℕ} (f : Fin 2 → Matrix (Fin m) (Fin n) ℂ) :
+    ∑ e, f e = f 1 + f 0 := by
+  have huniv : (Finset.univ : Finset (Fin 2)) = {1, 0} :=
+    (Finset.eq_univ_iff_forall.mpr fun e => by fin_cases e <;> simp).symm
+  rw [huniv, Finset.sum_pair (by decide)]
 
 /-- `{0,1}^{r+1}` の上の和 `binaryWordMatrixSum` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。人手の証明の行ではない。
 `binaryWordMatrixSum_tensorPow_eq_sum` の `Mat(m,n,ℂ)` の版）。語の長さについての帰納法で、末尾の文字を分ける付け替えは mathlib の `Fin.snocEquiv`。 -/
 theorem binaryWordMatrixSum_eq_sum {m n : ℕ} :
     ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → Matrix (Fin m) (Fin n) ℂ), binaryWordMatrixSum r B = ∑ ε, B ε
   | 0, B => by
-    rw [binaryWordMatrixSum_zero, add_comm,
-      ← Fin.sum_univ_two (fun e => B (fun _ => e))]
+    rw [binaryWordMatrixSum_zero, ← sum_fin_two_from_one (fun e => B (fun _ => e))]
     exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
   | r + 1, B => by
     rw [binaryWordMatrixSum_succ, binaryWordMatrixSum_eq_sum r]
@@ -73,7 +87,7 @@ theorem binaryWordMatrixSum_eq_sum {m n : ℕ} :
           (B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0))
         = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, B (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
           refine Finset.sum_congr rfl (fun ε' _ => ?_)
-          rw [Fin.sum_univ_two, add_comm]
+          rw [sum_fin_two_from_one]
       _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
           (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
             B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm

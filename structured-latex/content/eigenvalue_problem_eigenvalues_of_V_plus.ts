@@ -4644,7 +4644,7 @@ E_K \check{Q}_\epsilon
 \quad \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right) > 0`,
     },
     labels: ["trace_of_check_Vprime"],
-    lean: ["Ising2D.CheckFermiSetup.trace_Vprime_step5", "Ising2D.CheckFermiSetup.trace_Vprime_pos", "Ising2D.CheckFermiSetup.trace_Vprime_inv", "Ising2D.CheckFermiSetup.trace_Vprime_step1", "Ising2D.CheckFermiSetup.sum_exp_gval_step2_expansion", "Ising2D.CheckFermiSetup.exp_gval_step2_product", "Ising2D.CheckFermiSetup.prod_step2_cosh", "Ising2D.CheckFermiSetup.VprimeUnits_inv", "Ising2D.CheckFermiSetup.exp_neg_gval_step3_product", "Ising2D.CheckFermiSetup.trace_Vprime_inv_step3", "Ising2D.CheckFermiSetup.sum_exp_neg_gval_step3_expansion", "Ising2D.CheckFermiSetup.two_cosh_half_step4", "Ising2D.CheckFermiSetup.prod_two_cosh_half_pos_step4"],
+    lean: ["Ising2D.CheckFermiSetup.trace_Vprime_step5", "Ising2D.CheckFermiSetup.trace_Vprime_pos", "Ising2D.CheckFermiSetup.trace_Vprime_inv", "Ising2D.CheckFermiSetup.trace_Vprime_step1", "Ising2D.CheckFermiSetup.sum_exp_gval_step2_expansion", "Ising2D.CheckFermiSetup.exp_gval_step2_product", "Ising2D.CheckFermiSetup.prod_step2_cosh", "Ising2D.CheckFermiSetup.exp_neg_gval_step3_product", "Ising2D.CheckFermiSetup.trace_Vprime_inv_step3", "Ising2D.CheckFermiSetup.sum_exp_neg_gval_step3_expansion", "Ising2D.CheckFermiSetup.two_cosh_half_step4", "Ising2D.CheckFermiSetup.prod_two_cosh_half_pos_step4"],
     statement: [
       paragraph([
         math(String.raw`\check{V}'`),
@@ -6265,8 +6265,10 @@ w
         " の積なので ",
         math(String.raw`q \in \mathbb{R}_{>0}`),
         "（",
-        math(String.raw`\mathbb{R}`),
-        " の順序）であり、",
+        ref("real_inverse_of_positive_is_positive"),
+        "、",
+        ref("real_product_of_positives_is_positive"),
+        "）であり、",
         math(String.raw`w = q_{\mathbb{C}} = (q, 0) \neq (0, 0)`),
         "（",
         ref("inclusion_rr_to_cc"),
@@ -6353,8 +6355,10 @@ c^2
         " と書き、",
         math(String.raw`\rho := rt^{-1} \in \mathbb{R}_{>0}`),
         "（正の実数の積。",
-        math(String.raw`\mathbb{R}`),
-        " の順序）と置く。",
+        ref("real_inverse_of_positive_is_positive"),
+        "、",
+        ref("real_product_of_positives_is_positive"),
+        "）と置く。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -7136,7 +7140,7 @@ x &= Ix
 &= \Bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\Bigr)^{M_{\mathrm{col}}}\Bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\Bigr)^{M_{\mathrm{col}}}
    &&(\because\ \blkref{def_second_transfer_matrix_prefactor}\text{、2 か所へ同時に}) \\
 &= \Bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\,\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\Bigr)^{M_{\mathrm{col}}}
-   &&(\because\ \mathbb{R}\ \text{の冪で}\ (uv)^{m} = u^{m}v^{m}\ \bigl(u, v \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})},\ m \to M_{\mathrm{col}}\bigr)\ \text{を右辺から左辺へ}) \\
+   &&(\because\ \blkref{product_of_real_powers_is_power_of_product}\ \bigl(a, b \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})},\ m \to M_{\mathrm{col}}\bigr)) \\
 &= \Bigl(\bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\bigr)^{2}\Bigr)^{M_{\mathrm{col}}}
    &&(\because\ \blkref{square_of_real_number_is_product}\ \bigl(r \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\bigr)\ \text{を右辺から左辺へ}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}}

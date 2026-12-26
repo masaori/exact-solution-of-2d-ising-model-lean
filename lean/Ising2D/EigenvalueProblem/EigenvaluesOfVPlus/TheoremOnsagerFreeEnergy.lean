@@ -22,6 +22,7 @@
 `eigenvalues_of_V` の `Λ_max` との同定は本章の主張ではない）。
 `γ` は `Ising2D.gammaFn`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma1LowerBound.lean`）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimGammaContinuous
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRiemannSumToIntegral
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
@@ -49,8 +50,7 @@ theorem two_sinh_pos (P : IsingParam) : 0 < 2 * Real.sinh (2 * P.K2) := by
 
 theorem LambdaM_pos (P : IsingParam) (δ : ℝ) (M : ℕ) : 0 < LambdaM P δ M := by
   unfold LambdaM
-  have h := two_sinh_pos P
-  positivity
+  exact real_product_of_positives_is_positive _ _ (Real.rpow_pos_of_pos (two_sinh_pos P) _) (real_exp_positive _)
 
 /-- 人手証明 proof の第 1 式:
 `log Λ^{(δ)}_M = (M/2) log(2 sinh 2K_2) + (1/2) Σ γ(θ)`。

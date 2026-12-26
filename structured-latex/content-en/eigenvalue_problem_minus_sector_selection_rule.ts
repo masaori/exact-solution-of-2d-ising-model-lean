@@ -1195,7 +1195,11 @@ V_1^{(-)}
         math(String.raw`(-s(m))s(m) = -1`),
         " over ",
         math(String.raw`m = 1,\dots,M_{\mathrm{col}}`),
-        " gives ",
+        " gives, by ",
+        ref("finite_sum_of_constant_real_number"),
+        " and ",
+        ref("real_times_negation_is_negation_of_product"),
+        ", ",
         math(String.raw`(V_2)_{\mathrm{ord}(s),\mathrm{ord}(s)} = \bigl(\exp(K_2M_{\mathrm{col}})\bigr)_{\mathbb{C}}`),
         " and ",
         math(String.raw`(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)} = \bigl(\exp(-K_2M_{\mathrm{col}})\bigr)_{\mathbb{C}}`),
@@ -1232,7 +1236,7 @@ V_1^{(-)}
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(\varepsilon_{\mathrm{ord}(s),\mathrm{ord}(-s)}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
 &&(\because \blkref{mat_mult}\ \text{and (b), } \blkref{finite_sum_with_single_nonzero_term}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(1_{\mathbb{C}}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
-&&(\because \text{(b):}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}\ \text{(by the definition of}\ -s\ \text{in the Preparation,}\ (-(-s))(m) = -(-s(m)) = s(m)\text{)}) \\
+&&(\because \text{(b):}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}\ \text{(by the definition of}\ -s\ \text{in the Preparation,}\ (-(-s))(m) = -(-s(m)) = s(m)\text{; }\blkref{real_double_negation}\text{)}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
 &&(\because \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity}) \\
 &= \Bigl(\exp\bigl(K_1E(s)\bigr)\Bigr)_{\mathbb{C}}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
@@ -1336,6 +1340,13 @@ V_1^{(-)}
         math(String.raw`M_{\mathrm{col}}-1 \geq 1`),
         ") and ",
         math(String.raw`\sum_{j=1}^{M_{\mathrm{col}}}(\mp K_2) = \mp K_2M_{\mathrm{col}}`),
+        " (",
+        ref("finite_sum_of_constant_real_number"),
+        "; for ",
+        math(String.raw`-K_2`),
+        ", also ",
+        ref("real_negation_times_is_negation_of_product"),
+        ")",
         ", as",
       ]),
       displayMath(

@@ -123,7 +123,7 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : Check
   calc v
       = (1 : ℂ) • v := (one_smul_confVec_from_matrix v).symm
                                                         -- `scalar_multiple_by_one`（一列行列）
-    _ = (d⁻¹ * d) • v := by rw [inv_mul_cancel₀ hd]     -- `d_ε^{-1}d_ε = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
+    _ = (d⁻¹ * d) • v := by rw [complex_inv_mul_cancel d hd]     -- `d_ε^{-1}d_ε = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
     _ = d⁻¹ • (d • v) := (scalar_multiple_is_associative_confVec _ _ _).symm
                                                         -- `scalar_multiple_is_associative`（`n → 1`。数ベクトルの具体版）を右辺から左辺へ
     _ = d⁻¹ • (0 : Conf M → ℂ) := by rw [hdv]          -- 上の鎖 `d_ε(Q̌_εx) = O`

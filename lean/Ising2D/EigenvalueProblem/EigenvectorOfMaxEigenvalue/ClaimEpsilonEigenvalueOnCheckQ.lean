@@ -33,6 +33,8 @@
 (1)（`η_ε` の存在）だけ**である。(2) の Step 1・Step 2 は必要十分版
 （環の計算だけ）で閉じており、1 次元性を使わない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimIndexSkippingMapProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
@@ -521,9 +523,8 @@ theorem defFactor_of_notMem {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) :
       = epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ) := F.defFactor_eq_weighted_sum T μ
     _ = (0 : ℂ) • F.nOp μ + (1 - 0 : ℂ) • (1 - F.nOp μ) := by rw [epsC_of_notMem hμ]
     _ = (0 : ℂ) • F.nOp μ + (1 + -(0 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
-    _ = (0 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 0) • (1 - F.nOp μ) := by
-      rw [complex_neg_eq_ofReal_neg_one_mul]
-      norm_num
+    _ = (0 : ℂ) • F.nOp μ + (1 + ((-1 : ℝ) : ℂ) * 0) • (1 - F.nOp μ) := by
+      rw [complex_neg_eq_ofReal_neg_one_mul 0]
     _ = (0 : ℂ) • F.nOp μ + (1 + 0 : ℂ) • (1 - F.nOp μ) := by rw [complex_times_zero_is_zero]
     _ = (0 : ℂ) • F.nOp μ + (1 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_zero]
     _ = 0 + (1 : ℂ) • (1 - F.nOp μ) := by rw [zero_smul_tensorPow]
@@ -537,10 +538,10 @@ theorem defFactor_of_mem {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∈ T) :
       = epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ) := F.defFactor_eq_weighted_sum T μ
     _ = (1 : ℂ) • F.nOp μ + (1 - 1 : ℂ) • (1 - F.nOp μ) := by rw [epsC_of_mem hμ]
     _ = (1 : ℂ) • F.nOp μ + (1 + -(1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
-    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 1) • (1 - F.nOp μ) := by
-      rw [complex_neg_eq_ofReal_neg_one_mul]
-      norm_num
-    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_mul_one]
+    _ = (1 : ℂ) • F.nOp μ + (1 + ((-1 : ℝ) : ℂ) * 1) • (1 - F.nOp μ) := by
+      rw [complex_neg_eq_ofReal_neg_one_mul 1]
+    _ = (1 : ℂ) • F.nOp μ + (1 + ((-1 : ℝ) : ℂ)) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_mul_one]
+    _ = (1 : ℂ) • F.nOp μ + (1 + -(1 : ℂ)) • (1 - F.nOp μ) := by rw [Complex.ofReal_neg, Complex.ofReal_one]
     _ = (1 : ℂ) • F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_neg]
     _ = F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [one_smul_tensorPow]
     _ = F.nOp μ + 0 := by rw [zero_smul_tensorPow]
@@ -600,13 +601,13 @@ Lean の `μ` は人手の `μ` から 1 を引いた値である。人手の `R
 `Π'` は `δ = ε` の因子で作る（`ν ≠ μ` では `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`）。 -/
 
 /-- **原文 (2) Step 2**: `ψ̌_μ^†Π' = Π'ψ̌_μ^†`。`matrix_commuting_with_each_factor_commutes_with_finite_product`
-（`X → ψ̌_μ^†`、`A_j → R_{s(j)}^{(ε(s(j)))}`。`s(j) ≠ μ` なので仮定は上の `ψ̌_μ^†R_ν^{(ε(ν))} = R_ν^{(ε(ν))}ψ̌_μ^†`（`ν → s(j)`））。 -/
+（`X → ψ̌_μ^†`、`A_j → R_{s(j)}^{(ε(s(j)))}`。`s(j) ≠ μ`（`index_skipping_map_never_takes_skipped_index`）なので仮定は上の `ψ̌_μ^†R_ν^{(ε(ν))} = R_ν^{(ε(ν))}ψ̌_μ^†`（`ν → s(j)`））。 -/
 theorem cre_mul_omittingDefFactor {r : ℕ} (F : CheckFermi (r + 2)) (T : Finset (Fin (r + 2))) (μ : Fin (r + 2)) :
     F.cre μ * finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T)
       = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) * F.cre μ :=
   matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r (F.cre μ)
     (fun j => F.defFactor T (μ.succAbove j))
-    (fun j => F.cre_mul_defFactor_of_ne T (Fin.succAbove_ne μ j))
+    (fun j => F.cre_mul_defFactor_of_ne T (skipIndex_ne μ j))
 
 /-- **原文 (2) Step 2** の `R_μ^{(ε(μ))} q = q` の 5 行の鎖（`ε(μ) = 0`、すなわち `μ ∉ T`。`ň_μ q = 0` は Step 1 の鎖）。 -/
 theorem defFactor_mulVec_generator_of_notMem {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T)
@@ -644,7 +645,7 @@ theorem omittingDefFactor_insert {r : ℕ} (F : CheckFermi (r + 2)) (T : Finset 
     finiteMatrixProductOmitting_tensorPow r μ (F.defFactor (insert μ T))
       = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) := by
   rw [finiteMatrixProductOmitting_def_tensorPow, finiteMatrixProductOmitting_def_tensorPow]
-  exact congrArg (finiteMatrixProduct r) (funext fun j => F.defFactor_insert_of_ne T (Fin.succAbove_ne μ j))
+  exact congrArg (finiteMatrixProduct r) (funext fun j => F.defFactor_insert_of_ne T (skipIndex_ne μ j))
 
 /-- **原文 (2) Step 2** の `Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q` の 11 行の鎖（`ε' := ε[μ→1]` は `insert μ T`）。 -/
 theorem Qproj_insert_mulVec_cre_mulVec_generator {r : ℕ} (F : CheckFermi (r + 2)) {T : Finset (Fin (r + 2))}
@@ -768,7 +769,7 @@ theorem eta_insert {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) :
 （`−x = (−1)x` なので、両辺の符号を反転することと同じ）。 -/
 theorem eta_eq_neg_eta_insert {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) :
     F.eta T = -F.eta (insert μ T) :=
-  calc F.eta T = -(-F.eta T) := (neg_neg _).symm        -- 符号反転を二回すると元に戻る
+  calc F.eta T = -(-F.eta T) := (complex_double_negation _).symm  -- `double_negation_in_cc`
     _ = -F.eta (insert μ T) := by rw [F.eta_insert hμ]  -- (2)
 
 /-- **原文 (3) の `k := M_col − |ε| ∈ {0,1,…,M_col}` についての帰納法**。人手の `ε` は Lean の `T`（`ε(μ) = 1` の `μ` の集合）、

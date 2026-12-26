@@ -43,6 +43,8 @@ Lean も `negSpinConf_twice`（`def_negated_row_configuration` を 2 回と `−
 一般化できるのは、行列の列の読み取りと「行の成分が 1 つを除いて `0` なら積の成分は 1 項になる」（どちらも任意の半環・任意の有限添字の行列で成り立つ自明な事実）と、
 `{±1}` の符号反転の組合せだけである。必要十分版にしても何が本質的かについて情報を与えないので、置かない。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
@@ -125,7 +127,7 @@ theorem basisVec_configBasisIso_apply (s s' : SpinConf M) :
             _ = 1 := by
               by_cases hM : M = 0
               · subst M
-                simp
+                rfl                                    -- 本文の範囲外（空の積）
               · exact finite_product_of_complex_ones M (Nat.one_le_iff_ne_zero.mpr hM)
         · -- `s ≠ s'`: `ι` の単射性より `ι(s)_m ≠ ι(s')_m` なる `m` があり、その因子は `0_ℂ`
           rw [if_neg h]
@@ -250,7 +252,7 @@ theorem openChainD0_eq_diagonal (hM : 2 ≤ M) :
       = Matrix.diagonal (fun I => ((openChainEnergy ((configBasisIso M).symm I) : ℝ) : ℂ)) :=
   eq_diagonal_of_apply_configBasisIso (A := openChainD0 M) (d := fun s => ((openChainEnergy s : ℝ) : ℂ))
     (fun s s' hs => by rw [openChainD0_apply_configBasisIso hM, if_neg hs, complex_times_zero_is_zero])
-    (fun s => by rw [openChainD0_apply_configBasisIso hM, if_pos rfl, mul_one])
+    (fun s => by rw [openChainD0_apply_configBasisIso hM, if_pos rfl, complex_numbers_form_a_field_mul_one])
 
 /-- **人手 Step 3 (a)**: `G` は対角行列で `G_{ord(s),ord(s)} = (s(M_col)s(1))_ℂ`（`openChainD0_eq_diagonal` と同じ読み方）。 -/
 theorem boundaryG_eq_diagonal (hM : M ≠ 0) :
@@ -261,7 +263,7 @@ theorem boundaryG_eq_diagonal (hM : M ≠ 0) :
   eq_diagonal_of_apply_configBasisIso (A := boundaryG M hM)
     (d := fun s => (((s (lastSite M hM) : ℝ) * (s (firstSite M hM) : ℝ) : ℝ) : ℂ))
     (fun s s' hs => by rw [boundaryG_apply_configBasisIso, if_neg hs, complex_times_zero_is_zero])
-    (fun s => by rw [boundaryG_apply_configBasisIso, if_pos rfl, mul_one])
+    (fun s => by rw [boundaryG_apply_configBasisIso, if_pos rfl, complex_numbers_form_a_field_mul_one])
 
 /-- **人手 Step 3 (a) の `κD_0`**（`κ := (K_1)_ℂ`）: `κD_0` は対角行列で、対角成分は
 `(κD_0)_{ord(s),ord(s)} = κ(E(s))_ℂ = (K_1E(s))_ℂ`。
@@ -349,11 +351,25 @@ theorem boundaryG_apply_configBasisIso_self (hM : M ≠ 0) (s : SpinConf M) :
 
 /-! ## Step 3 (b) -/
 
+/-- 人手 (b) の `σ^xe_1 = e_2`・`σ^xe_2 = e_1`。成分ごとに `mat_mult` の 2 項の和を書いて計算する。 -/
 private theorem pauliX_mulVec_single_plus (b : Fin 2) :
     pauliX *ᵥ (Pi.single b (1 : ℂ)) = Pi.single (flipIdx b) 1 := by
   funext i
-  fin_cases b <;> fin_cases i <;>
-    simp [pauliX, Matrix.mulVec, dotProduct, Fin.sum_univ_two, flipIdx, Pi.single]
+  rw [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  match b, i with
+  | 0, 0 =>
+    show (0 : ℂ) * 1 + 1 * 0 = 0
+    rw [complex_zero_times_is_zero, complex_times_zero_is_zero, complex_numbers_form_a_field_add_zero]
+  | 0, 1 =>
+    show (1 : ℂ) * 1 + 0 * 0 = 1
+    rw [complex_numbers_form_a_field_mul_one, complex_zero_times_is_zero, complex_numbers_form_a_field_add_zero]
+  | 1, 0 =>
+    show (0 : ℂ) * 0 + 1 * 1 = 1
+    rw [complex_numbers_form_a_field_mul_one, complex_zero_times_is_zero, complex_numbers_form_a_field_add_comm,
+      complex_numbers_form_a_field_add_zero]
+  | 1, 1 =>
+    show (1 : ℂ) * 0 + 0 * 1 = 0
+    rw [complex_zero_times_is_zero, complex_times_zero_is_zero, complex_numbers_form_a_field_add_zero]
 
 /-- `σ_m^x` は第 `m` 因子だけの基底ベクトルを入れ替える。 -/
 private theorem sigmaX_mulVec_basisVec_kronecker (n : ℕ) (m : Fin (n + 1))
@@ -426,7 +442,7 @@ theorem configBasisIso_negSpinConf (s : SpinConf M) :
   rcases (s m).2 with h | h
   · rw [idxOfSpin, idxOfSpin, if_neg (by rw [coe_negSpinConf_apply, h]; norm_num), if_pos h,
       flipIdx_zero]
-  · rw [idxOfSpin, idxOfSpin, if_pos (by rw [coe_negSpinConf_apply, h, neg_neg]),
+  · rw [idxOfSpin, idxOfSpin, if_pos (by rw [coe_negSpinConf_apply, h, real_double_negation]),
       if_neg (by rw [h]; norm_num), flipIdx_one]
 
 /-- **人手 Step 3 (b)**: `εf_{ι(s)} = f_{ι(-s)}`。 -/
@@ -460,14 +476,14 @@ theorem epsilon_apply_configBasisIso_col (s s' : SpinConf M) :
 
 /-- 人手 `trace_of_epsilon_V_plus` Step 4 の 3 行目の根拠「準備の `-s` の定義により `(-(-s))(m) = -(-s(m)) = s(m)`」:
 `-(-s) = s`。人手はここで主張 `negated_row_configuration_is_involutive` を引かずにその場で計算するので、その具体版
-`negSpinConf_negSpinConf` を使わず、同じ計算を `def_negated_row_configuration` を 2 回と `−(−a) = a` で書く。 -/
+`negSpinConf_negSpinConf` を使わず、同じ計算を `def_negated_row_configuration` を 2 回と `real_double_negation` で書く。 -/
 theorem negSpinConf_twice (s : SpinConf M) : negSpinConf (negSpinConf s) = s := by
   funext m
   apply Subtype.ext
   calc ((negSpinConf (negSpinConf s) m : SpinVal) : ℝ)
       = -((negSpinConf s m : SpinVal) : ℝ) := coe_negSpinConf_apply _ m   -- `def_negated_row_configuration`（`s → -s`）
     _ = -(-((s m : SpinVal) : ℝ)) := by rw [coe_negSpinConf_apply]       -- `def_negated_row_configuration`（`s → s`）
-    _ = ((s m : SpinVal) : ℝ) := neg_neg _                               -- `−(−s(m)) = s(m)`
+    _ = ((s m : SpinVal) : ℝ) := real_double_negation _                  -- `real_double_negation`（`a → s(m)`）
 
 /-- 人手 `negated_row_configuration_is_involutive`: `-(-s) = s`。
 人手の 3 行の鎖を `calc` の 3 段にした（`def_negated_row_configuration` を `s → -s`・`s → s` で 2 回、`real_double_negation`）。
@@ -499,9 +515,11 @@ theorem epsilon_apply_configBasisIso_neg_self (s : SpinConf M) :
 /-- 人手 (c) の `∑_{m=1}^{M_col} s(m)s(m) = M_col`。 -/
 theorem sum_spin_mul_self (s : SpinConf M) : ∑ m : Fin M, (s m : ℝ) * (s m : ℝ) = M := by
   have h : ∀ m : Fin M, (s m : ℝ) * (s m : ℝ) = 1 := fun m => by
-    rcases (s m).2 with h | h <;> rw [h] <;> norm_num
-  rw [Finset.sum_congr rfl fun m _ => h m, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    nsmul_eq_mul, mul_one]
+    rcases (s m).2 with h | h <;> rw [h] <;> norm_num1
+  rw [Finset.sum_congr rfl fun m _ => h m]
+  cases M with
+  | zero => exact Nat.cast_zero.symm                       -- 本文の範囲外（空の和）
+  | succ r => rw [finite_sum_of_constant_real_number_succ r 1, mul_one]
 
 /-- **人手 Step 3 (c) の一つ目の特別な場合**: `(V_2)_{ord(s),ord(s)} = (exp(K_2M_col))_ℂ`。 -/
 theorem V2_apply_configBasisIso_self (K2 : ℝ) (s : SpinConf M) :
@@ -516,9 +534,11 @@ theorem sum_negSpin_mul_self (s : SpinConf M) :
     ∑ m : Fin M, (negSpinConf s m : ℝ) * (s m : ℝ) = -(M : ℝ) := by
   have h : ∀ m : Fin M, (negSpinConf s m : ℝ) * (s m : ℝ) = -1 := fun m => by
     rw [coe_negSpinConf_apply]
-    rcases (s m).2 with h | h <;> rw [h] <;> norm_num
-  rw [Finset.sum_congr rfl fun m _ => h m, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    nsmul_eq_mul, mul_neg_one]
+    rcases (s m).2 with h | h <;> rw [h] <;> norm_num1
+  rw [Finset.sum_congr rfl fun m _ => h m]
+  cases M with
+  | zero => rw [Fin.sum_univ_zero]; norm_num1              -- 本文の範囲外（空の和）
+  | succ r => rw [finite_sum_of_constant_real_number_succ r (-1), real_times_negation_is_negation_of_product, mul_one]
 
 /-- **人手 Step 3 (c) の二つ目の特別な場合**: `(V_2)_{ord(-s),ord(s)} = (exp(-K_2M_col))_ℂ`。
 
@@ -530,6 +550,7 @@ theorem V2_apply_configBasisIso_neg_self (K2 : ℝ) (s : SpinConf M) :
       = ((Real.exp (K2 * ∑ m : Fin M, (negSpinConf s m : ℝ) * (s m : ℝ)) : ℝ) : ℂ) :=
         V2_apply_configBasisIso K2 (negSpinConf s) s               -- `def_transfer_matrix`
     _ = ((Real.exp (K2 * -(M : ℝ)) : ℝ) : ℂ) := by rw [sum_negSpin_mul_self]  -- `(-s(m))s(m) = -1` を足す
-    _ = ((Real.exp (-(K2 * M)) : ℝ) : ℂ) := by rw [mul_neg]       -- `K_2(-M_col) = -(K_2M_col)`
+    _ = ((Real.exp (-(K2 * M)) : ℝ) : ℂ) := by
+        rw [real_times_negation_is_negation_of_product]            -- `real_times_negation_is_negation_of_product`（`x → K_2`、`t → M_col`）
 
 end Ising2D

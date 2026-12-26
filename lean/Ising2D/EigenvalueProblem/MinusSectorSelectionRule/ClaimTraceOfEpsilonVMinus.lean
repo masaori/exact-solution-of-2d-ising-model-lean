@@ -15,7 +15,7 @@
 | Step 5 の二つのトレースの鎖（各 4 行） | `trace_matExp_openChainD0_mul_epsilon_mul_V2_minus`・`trace_matExp_openChainD0_mul_boundaryG_mul_V2_minus` |
 | Step 5 の組み立ての鎖（13 行）`tr(εV^{(-)}) = ⋯ = (cosh K_1(exp(-K_2M_col)S_cosh) - sinh K_1(exp(K_2M_col)S_sinh))_ℂ` | `trace_epsilon_VMinusOfTransfer_eq_spin_sums` の 13 段（印 `人手 1`〜`人手 13`） |
 | Step 5 の実数の鎖（左辺と 8 行）`cosh K_1(exp(-K_2M_col)S_cosh) - sinh K_1(exp(K_2M_col)S_sinh) = ⋯ = (2exp(-K_2)cosh K_1)^{M_col} - (2exp(K_2)sinh K_1)^{M_col}` | `spin_sums_difference_eq_closed_form` の 8 段（印 `人手 1`〜`人手 8`） |
-| 同 4 行目の根拠「同じ実数 `∓K_2` を `M_col` 個足すと `∓K_2M_col`」 | (+) の側と同じ根拠で、`finite_sum_of_constant_real`・`finite_sum_of_negated_constant_real` |
+| 同 4 行目の根拠「同じ実数 `∓K_2` を `M_col` 個足すと `∓K_2M_col`」 | (+) の側と同じ根拠で、`finite_sum_of_constant_real_number_succ`・`real_negation_times_is_negation_of_product` |
 | Step 5 の「ゆえに主張の等号が成り立つ」と主張 | `trace_of_epsilon_V_minus` |
 
 組み立ての鎖のうち (−) の側で新しく引く根拠は、`negation_times_complex_is_negation_of_product_in_cc` が `neg_mul_eq_neg_mul_complex`、
@@ -381,7 +381,9 @@ theorem spin_sums_difference_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
     _ = Real.exp (∑ _j : Fin (n + 1), (-K2)) * (2 * Real.cosh K1) ^ (n + 1)
         - Real.exp (∑ _j : Fin (n + 1), K2) * (2 * Real.sinh K1) ^ (n + 1) := by
         -- 人手 4: ℝ の有限和: 同じ実数 `∓K_2` を `M_col` 個足すと `∓K_2M_col`
-        rw [finite_sum_of_negated_constant_real, finite_sum_of_constant_real]
+        rw [finite_sum_of_constant_real_number_succ n (-K2), finite_sum_of_constant_real_number_succ n K2,
+          mul_comm ((n + 1 : ℕ) : ℝ) (-K2), mul_comm ((n + 1 : ℕ) : ℝ) K2,
+          real_negation_times_is_negation_of_product K2]
     _ = (∏ _j : Fin (n + 1), Real.exp (-K2)) * (2 * Real.cosh K1) ^ (n + 1)
         - (∏ _j : Fin (n + 1), Real.exp K2) * (2 * Real.sinh K1) ^ (n + 1) := by
         -- 人手 5: `real_exp_of_finite_sum`（2 か所へ同時に）

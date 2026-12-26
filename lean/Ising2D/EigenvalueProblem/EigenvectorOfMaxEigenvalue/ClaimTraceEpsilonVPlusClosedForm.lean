@@ -15,7 +15,7 @@
 | Step 5 の二つ目のトレースの鎖（4 行）`tr(exp(κD_0)(GV_2)) = ⋯ = (exp(K_2M_col)S_sinh)_ℂ` | `trace_matExp_openChainD0_mul_boundaryG_mul_V2` の 4 段 |
 | Step 5 の組み立ての鎖（11 行）`tr(εV^{(+)}) = ⋯ = (cosh K_1(exp(-K_2M_col)S_cosh) + sinh K_1(exp(K_2M_col)S_sinh))_ℂ` | `trace_epsilon_VPlusOfTransfer_eq_spin_sums` の 11 段（印 `人手 1`〜`人手 11`） |
 | Step 5 の実数の鎖（左辺と 8 行）`cosh K_1(exp(-K_2M_col)S_cosh) + sinh K_1(exp(K_2M_col)S_sinh) = ⋯ = (2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col}` | `spin_sums_combination_eq_closed_form` の 8 段（印 `人手 1`〜`人手 8`） |
-| 同 4 行目の根拠「同じ実数 `∓K_2` を `M_col` 個足すと `∓K_2M_col`」 | `finite_sum_of_constant_real`・`finite_sum_of_negated_constant_real` |
+| 同 4 行目の根拠「同じ実数 `∓K_2` を `M_col` 個足すと `∓K_2M_col`」 | `finite_sum_of_constant_real_number_succ`・`real_negation_times_is_negation_of_product` |
 | Step 5 の「ゆえに主張の等号が成り立つ」 | `trace_epsilon_VPlusOfTransfer_closed_form` |
 | Step 6（正値性）`(2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col} > 0` | `closed_form_of_trace_epsilon_V_plus_pos` |
 | 主張の `∈ ℝ_{>0}` を実部で読んだ `0 < Re tr(εV^{(+)})` | `trace_epsilon_VPlusOfTransfer_pos` |
@@ -41,6 +41,10 @@
 順序体での正の数の積と和の正値性だけで、必要十分版にしても何が本質的かについて情報を与えない
 （`ClaimTraceEpsilonVPlusMatrixEntries.lean` と同じ扱い。二つのスピン和の一般形は `NecSuf/OpenChainSpinSum.lean` が既に持つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfConstantRealIsPower
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusMatrixEntries
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
@@ -282,24 +286,12 @@ theorem trace_epsilon_VPlusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ) 
                 * Real.exp (K1 * openChainEnergy s)) : ℝ) : ℂ) :=
         real_inclusion_add _ _                                     -- 人手 11: `real_inclusion_preserves_sum`
 
-/-- 人手 Step 5 の実数の鎖の 4 行目の根拠「同じ実数を `M_col` 個足すと `M_col` 倍」の `+K_2` の側:
-`∑_{j=1}^{M} c = cM`。人手は名前の付いたブロックを引かないので、mathlib の `Finset.sum_const`・`nsmul_eq_mul` で閉じる。 -/
-theorem finite_sum_of_constant_real (M : ℕ) (c : ℝ) :
-    ∑ _j : Fin M, c = c * M := by
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_comm]
-
-/-- 同じ根拠の `-K_2` の側: `∑_{j=1}^{M} (-c) = -(cM)`。人手の `-K_2M_col` を Lean は `-(K_2 · M)` と括弧付けするので、
-`finite_sum_of_constant_real` の `(-c)M` を `-(cM)` へ読み替える段（`neg_mul`）をここに置く。 -/
-theorem finite_sum_of_negated_constant_real (M : ℕ) (c : ℝ) :
-    ∑ _j : Fin M, (-c) = -(c * M) := by
-  rw [finite_sum_of_constant_real, neg_mul]
-
 /-- **人手 Step 5 の実数の鎖**（左辺と 8 行）:
 `cosh K_1(exp(-K_2M_col)S_cosh) + sinh K_1(exp(K_2M_col)S_sinh)
   = (2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col}`。
 人手の `M_col` は Lean の `n + 1`（`M_col - 1 ≥ 1` は `1 ≤ n`）。人手の冪 `x^n := ∏_{j=1}^{n} x` は Lean の `x ^ n`
-（mathlib の `Monoid.npow`）で、両者を行き来する段は `Fin.prod_const`（`∏_{j : Fin n} x = x ^ n`）を引く。
-人手 3 の根拠 `def_finite_product_of_real_numbers` の帰納の式 `∏_{j=1}^{n+1} x = (∏_{j=1}^{n} x)x` は、`Fin.prod_const` で
+（mathlib の `Monoid.npow`）で、両者を行き来する段は `finite_product_of_constant_real_is_power` を引く。
+人手 3 の根拠 `def_finite_product_of_real_numbers` の帰納の式 `∏_{j=1}^{n+1} x = (∏_{j=1}^{n} x)x` は、
 冪へ移した形 `x^{n+1} = x^n x`（Lean の `pow_succ`）で読む。 -/
 theorem spin_sums_combination_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : ℝ) :
     Real.cosh K1 * (Real.exp (-(K2 * ((n + 1 : ℕ) : ℝ)))
@@ -330,7 +322,9 @@ theorem spin_sums_combination_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
     _ = Real.exp (∑ _j : Fin (n + 1), (-K2)) * (2 * Real.cosh K1) ^ (n + 1)
         + Real.exp (∑ _j : Fin (n + 1), K2) * (2 * Real.sinh K1) ^ (n + 1) := by
         -- 人手 4: ℝ の有限和: 同じ実数 `∓K_2` を `M_col` 個足すと `∓K_2M_col`
-        rw [finite_sum_of_negated_constant_real, finite_sum_of_constant_real]
+        rw [finite_sum_of_constant_real_number_succ n (-K2), finite_sum_of_constant_real_number_succ n K2,
+          mul_comm ((n + 1 : ℕ) : ℝ) (-K2), mul_comm ((n + 1 : ℕ) : ℝ) K2,
+          real_negation_times_is_negation_of_product K2]
     _ = (∏ _j : Fin (n + 1), Real.exp (-K2)) * (2 * Real.cosh K1) ^ (n + 1)
         + (∏ _j : Fin (n + 1), Real.exp K2) * (2 * Real.sinh K1) ^ (n + 1) := by
         -- 人手 5: `real_exp_of_finite_sum`（2 か所へ同時に）
@@ -338,7 +332,8 @@ theorem spin_sums_combination_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
     _ = (∏ _j : Fin (n + 1), Real.exp (-K2)) * (∏ _j : Fin (n + 1), 2 * Real.cosh K1)
         + (∏ _j : Fin (n + 1), Real.exp K2) * (∏ _j : Fin (n + 1), 2 * Real.sinh K1) := by
         -- 人手 6: 冪の定義 `x^n := ∏_{j=1}^{n} x`（2 か所へ同時に、右辺から左辺へ）
-        rw [Fin.prod_const (n + 1) (2 * Real.cosh K1), Fin.prod_const (n + 1) (2 * Real.sinh K1)]
+        rw [finite_product_of_constant_real_is_power n (2 * Real.cosh K1),
+          finite_product_of_constant_real_is_power n (2 * Real.sinh K1)]
     _ = (∏ _j : Fin (n + 1), Real.exp (-K2) * (2 * Real.cosh K1))
         + (∏ _j : Fin (n + 1), Real.exp K2 * (2 * Real.sinh K1)) := by
         -- 人手 7: `finite_product_of_real_products`（2 か所へ同時に、右辺から左辺へ）
@@ -346,7 +341,7 @@ theorem spin_sums_combination_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
           finite_product_of_real_products n (fun _ => Real.exp K2) (fun _ => 2 * Real.sinh K1)]
     _ = (2 * Real.exp (-K2) * Real.cosh K1) ^ (n + 1) + (2 * Real.exp K2 * Real.sinh K1) ^ (n + 1) := by
         -- 人手 8: ℝ の積の可換律・結合律と冪の定義
-        rw [Fin.prod_const, Fin.prod_const]
+        rw [finite_product_of_constant_real_is_power, finite_product_of_constant_real_is_power]
         ac_rfl
 
 /-- 人手 Step 5 の「ゆえに主張の等号が成り立つ」: 組み立ての鎖（`trace_epsilon_VPlusOfTransfer_eq_spin_sums`）の右辺の
@@ -364,7 +359,7 @@ theorem trace_epsilon_VPlusOfTransfer_closed_form (hM : 2 ≤ M) (K1 K2 : ℝ) :
 /-- **人手 Step 6**: `(2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col} > 0`。
 Step 5 の実数の鎖の左辺の二項がともに正であること（`open_chain_spin_sums_positive` の `S_cosh > 0`・`S_sinh > 0`、
 `cosh_sinh_basic_properties` (3) から `cosh K_1 > sinh K_1 > 0`、`real_exp_positive` から `exp(∓K_2M_col) > 0`、
-正の実数の積は正であること）から左辺が正（正の実数の和は正）、それが右辺に等しい。
+`real_product_of_positives_is_positive`）から左辺が正（正の実数の和は正）、それが右辺に等しい。
 「正の実数の和は正」は人手が名前の付いたブロックを引かないので mathlib の `add_pos` を引く。 -/
 theorem closed_form_of_trace_epsilon_V_plus_pos (hM : 2 ≤ M) {K1 : ℝ} (hK1 : 0 < K1) (K2 : ℝ) :
     0 < (2 * Real.exp (-K2) * Real.cosh K1) ^ M + (2 * Real.exp K2 * Real.sinh K1) ^ M := by
@@ -374,8 +369,10 @@ theorem closed_form_of_trace_epsilon_V_plus_pos (hM : 2 ≤ M) {K1 : ℝ} (hK1 :
   have hcosh : Real.cosh K1 > 0 := lt_trans hsinh (cosh_sinh_basic_properties_3 hK1).1
   rw [← spin_sums_combination_eq_closed_form n (by omega) K1 K2]
   exact add_pos
-    (mul_pos hcosh (mul_pos (real_exp_positive _) (open_chain_partition_sum_pos hM hK1)))
-    (mul_pos hsinh (mul_pos (real_exp_positive _) (open_chain_endpoint_product_sum_pos hM hK1)))
+    (real_product_of_positives_is_positive _ _ hcosh
+      (real_product_of_positives_is_positive _ _ (real_exp_positive _) (open_chain_partition_sum_pos hM hK1)))
+    (real_product_of_positives_is_positive _ _ hsinh
+      (real_product_of_positives_is_positive _ _ (real_exp_positive _) (open_chain_endpoint_product_sum_pos hM hK1)))
 
 /-- `0 < Re tr(εV^{(+)})`: Step 5 の主張の等号で `tr(εV^{(+)})` を実数の包含に書き、その実部（包含した実数そのもの）に
 Step 6 を当てる。 -/

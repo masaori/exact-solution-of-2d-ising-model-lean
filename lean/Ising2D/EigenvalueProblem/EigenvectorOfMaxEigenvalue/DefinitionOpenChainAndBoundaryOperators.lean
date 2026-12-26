@@ -56,16 +56,4 @@ theorem castLE_sub_one_val_add_one_ne (j : Fin (M - 1)) :
 noncomputable def boundaryG (M : ℕ) (hM : M ≠ 0) : TensorPow M :=
   sigmaZ (lastSite M hM) * sigmaZ (firstSite M hM)
 
-/-- 人手のサイト `M_col` の次のサイトは `1`（周期規約 `σ_{M_col+1} := σ_1`）。
-
-二つのサイトを人手の添字の集合 `{1,…,M_col}` の元へ写像 `finIndexToZZ M`（`def_index_set_from_one_to_n`）で送って比べる:
-サイト `M_col` の像は `ι_{ℕ→ℤ}(M)`（`finIndexToZZ_lastSite`）なので、その次のサイトの像は `1_ℤ`（`finIndexToZZ_nextSite_of_last`。
-その仮定の値の等式は `finIndexToZZ_eq_iff_val_add_one_eq` で像の等式から移す）、
-サイト `1` の像も `1_ℤ`（`finIndexToZZ_firstSite`）。像が等しいサイトは等しい（`finIndexToZZ_bijective_onto_index_set` の単射）。 -/
-theorem nextSite_lastSite (hM : M ≠ 0) : nextSite (lastSite M hM) = firstSite M hM := by
-  apply (finIndexToZZ_bijective_onto_index_set M).1
-  rw [finIndexToZZ_nextSite_of_last
-        ((finIndexToZZ_eq_iff_val_add_one_eq M (lastSite M hM)).1 (finIndexToZZ_lastSite hM)),
-      finIndexToZZ_firstSite hM]
-
 end Ising2D

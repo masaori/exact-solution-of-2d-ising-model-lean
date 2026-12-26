@@ -46,6 +46,9 @@ Lean ではそれぞれ `F.trace_Vprime_pos g`・`trace_VPlus_pos` の存在の�
 `V^{(+)} = cV̌'` を仮定 `hVeq` に、`c ≠ 0` を仮定 `hcne` に、準備の `r` を仮定 `hr` に取る。
 `constant_c_value_even_sector` は、補助の一般形 `VPlus`（`s2`, `K2star` は独立な引数）について `hr` を `trace_VPlus_pos` から渡したもので、章の一般の `V̌'` の定理（`TheoremEigenvaluesVPlus.lean`）が使う。一般形も `c ≠ 0` を仮定として受け取る。具体形の `c ≠ 0` は `V_plus_eq_c_check_Vprime` から取る。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusPositiveDefinite
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimSignFlipConjugation
@@ -224,7 +227,7 @@ theorem VPlus_mul_W (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
         -- `scalar_multiple_is_associative`
         rw [scalar_multiple_is_associative_tensorPow]
     _ = (1 : ℂ) • ((u : TensorPow M) * ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M)) := by
-        rw [mul_inv_cancel₀ hcne]                                     -- `c^{-1}` は `c` の逆元
+        rw [complex_mul_inv_cancel c hcne]                                     -- `c^{-1}` は `c` の逆元
     _ = (1 : ℂ) • (1 : TensorPow M) := by rw [Units.mul_inv]          -- `def_invertible_elements_of_R` の `(V̌')^{-1}`
     _ = 1 := one_smul_tensorPow _                                     -- `scalar_multiple_by_one`
 
@@ -246,7 +249,7 @@ theorem W_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
         -- `scalar_multiple_is_associative`
         rw [scalar_multiple_is_associative_tensorPow]
     _ = (1 : ℂ) • (((u⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (u : TensorPow M)) := by
-        rw [inv_mul_cancel₀ hcne]                                     -- `c^{-1}` は `c` の逆元
+        rw [complex_inv_mul_cancel c hcne]                                     -- `c^{-1}` は `c` の逆元
     _ = (1 : ℂ) • (1 : TensorPow M) := by rw [Units.inv_mul]          -- `def_invertible_elements_of_R` の `(V̌')^{-1}`
     _ = 1 := one_smul_tensorPow _                                     -- `scalar_multiple_by_one`
 
@@ -288,7 +291,7 @@ theorem trace_VPlusInv_eq_cinv_mul (F : CheckFermiSetup M) (g : CheckIdx M → �
         trace_smul_tensorPow _ _ _                                      -- `trace_of_scalar_multiple`（`α → c^{-1}`）
     _ = c⁻¹ * (t : ℂ) := by
         -- `trace_of_check_Vprime`（`tr((V̌')^{-1}) = tr(V̌')`）と `t` の置き方
-        rw [F.VprimeUnits_inv g, F.trace_Vprime_inv g, ht]
+        rw [F.trace_Vprime_inv g, ht]
 
 /-! ### Step 4・Step 5 -/
 
@@ -317,8 +320,9 @@ theorem constant_c_steps_four_five {c τ τ' T T' : ℂ} {a r t : ℝ} (hcne : c
           rw [real_inclusion_mul a⁻¹ r]                               -- `real_inclusion_preserves_product`
       _ = ((a⁻¹ * (a⁻¹ * r) : ℝ) : ℂ) := real_inclusion_mul _ _        -- `real_inclusion_preserves_product`
   -- `q > 0`（ℝ の順序）と `w = (q, 0) ≠ (0, 0)`（成分ごとの等号）
-  have hq : 0 < a⁻¹ * (a⁻¹ * r) :=
-    mul_pos (inv_pos.2 ha) (mul_pos (inv_pos.2 ha) hr)
+  have hapos : 0 < a⁻¹ := real_inverse_of_positive_is_positive a ha   -- `real_inverse_of_positive_is_positive`
+  have hq : 0 < a⁻¹ * (a⁻¹ * r) :=                                    -- `real_product_of_positives_is_positive` を 2 回
+    real_product_of_positives_is_positive _ _ hapos (real_product_of_positives_is_positive _ _ hapos hr)
   have hwne : T' ≠ 0 := by
     rw [hw]
     intro h0
@@ -334,7 +338,7 @@ theorem constant_c_steps_four_five {c τ τ' T T' : ℂ} {a r t : ℝ} (hcne : c
       _ = (c * c) * (c⁻¹ * (t : ℂ)) := by rw [hT'c]                     -- Step 3 の第二の鎖
       _ = c * (c * (c⁻¹ * (t : ℂ))) := complex_numbers_form_a_field_mul_assoc _ _ _                 -- 乗法の結合律
       _ = c * ((c * c⁻¹) * (t : ℂ)) := by rw [complex_numbers_form_a_field_mul_assoc c c⁻¹]         -- 乗法の結合律
-      _ = c * (1 * (t : ℂ)) := by rw [mul_inv_cancel₀ hcne]            -- `c^{-1}` は `c` の逆元
+      _ = c * (1 * (t : ℂ)) := by rw [complex_mul_inv_cancel c hcne]            -- `c^{-1}` は `c` の逆元
       _ = c * (t : ℂ) := by rw [complex_numbers_form_a_field_one_mul]                               -- `1_ℂ` は乗法の単位元
       _ = T := hTc.symm                                                -- Step 3 の第一の鎖を右辺から左辺へ
       _ = (a : ℂ) * τ := hT                                            -- Step 1 の第一の鎖
@@ -355,15 +359,16 @@ theorem constant_c_steps_four_five {c τ τ' T T' : ℂ} {a r t : ℝ} (hcne : c
   -- Step 4: `c^2 = (a^2)_ℂ`
   have hc2 : c ^ 2 = ((a ^ 2 : ℝ) : ℂ) :=
     calc c ^ 2 = c ^ 2 * 1 := (complex_numbers_form_a_field_mul_one _).symm                         -- `1_ℂ` は乗法の単位元
-      _ = c ^ 2 * (T' * T'⁻¹) := by rw [mul_inv_cancel₀ hwne]          -- `w^{-1}` は `w` の逆元
+      _ = c ^ 2 * (T' * T'⁻¹) := by rw [complex_mul_inv_cancel T' hwne]          -- `w^{-1}` は `w` の逆元
       _ = (c ^ 2 * T') * T'⁻¹ := (complex_numbers_form_a_field_mul_assoc _ _ _).symm                -- 乗法の結合律
       _ = (((a ^ 2 : ℝ) : ℂ) * T') * T'⁻¹ := by rw [hcw]               -- 上の鎖
       _ = ((a ^ 2 : ℝ) : ℂ) * (T' * T'⁻¹) := complex_numbers_form_a_field_mul_assoc _ _ _           -- 乗法の結合律
-      _ = ((a ^ 2 : ℝ) : ℂ) * 1 := by rw [mul_inv_cancel₀ hwne]        -- `w^{-1}` は `w` の逆元
+      _ = ((a ^ 2 : ℝ) : ℂ) * 1 := by rw [complex_mul_inv_cancel T' hwne]        -- `w^{-1}` は `w` の逆元
       _ = ((a ^ 2 : ℝ) : ℂ) := complex_numbers_form_a_field_mul_one _                               -- `1_ℂ` は乗法の単位元
   -- Step 5: `ρ := rt^{-1} ∈ ℝ_{>0}`（ℝ の順序）と `c = ρ_ℂ`
   set ρ : ℝ := r * t⁻¹ with hρdef
-  have hρpos : 0 < ρ := mul_pos hr (inv_pos.2 ht)
+  have hρpos : 0 < ρ :=                                                -- `real_product_of_positives_is_positive`・`real_inverse_of_positive_is_positive`
+    real_product_of_positives_is_positive _ _ hr (real_inverse_of_positive_is_positive t ht)
   have hcρ : c = (ρ : ℂ) :=
     calc c = c * 1 := (complex_numbers_form_a_field_mul_one _).symm                                 -- `1_ℂ` は乗法の単位元
       _ = c * ((t * t⁻¹ : ℝ) : ℂ) := by

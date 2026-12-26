@@ -279,7 +279,11 @@ theorem checkG_empty_le_checkG (P : IsingParam) (hM2 : 2 ≤ M)
       checkG P M hM2 T - checkG P M hM2 ∅
           = (∑ j : Fin M, γ j * (ε j - 1 / 2)) -
               ∑ j : Fin M, γ j * (0 - 1 / 2) := by
-                simp [checkG, γ, ε, binOfMem]
+                have hempty : checkG P M hM2 ∅ = ∑ j : Fin M, γ j * (0 - 1 / 2) := by
+                  rw [checkG]
+                  refine Finset.sum_congr rfl fun j _ => ?_
+                  rw [binOfMem_of_not_mem (Finset.notMem_empty _), Fin.val_zero, Nat.cast_zero]
+                rw [hempty, checkG]
       _ = ∑ j : Fin M, (γ j * (ε j - 1 / 2) - γ j * (0 - 1 / 2)) :=
         (finite_sum_of_real_differences M _ _).symm
       _ = ∑ j : Fin M, γ j * ((ε j - 1 / 2) - (0 - 1 / 2)) :=
@@ -497,7 +501,7 @@ theorem checkBigLambda_max_mul_min (F : CheckFermiSetup M) (g : CheckIdx M → �
     _ = Real.sqrt (2 * s2) ^ M * Real.sqrt (2 * s2) ^ M := by
         rw [rpow_half_pow _ h2s2]                       -- 17 行目: `def_second_transfer_matrix_prefactor`（2 か所へ同時に）
     _ = (Real.sqrt (2 * s2) * Real.sqrt (2 * s2)) ^ M :=
-        (mul_pow _ _ _).symm                            -- 18 行目: ℝ の冪の `(uv)^m = u^m v^m` を右辺から左辺へ
+        product_of_real_powers_is_power_of_product M _ _ -- 18 行目: `product_of_real_powers_is_power_of_product`（`a, b → √(2 sinh 2K_2)`）
     _ = (Real.sqrt (2 * s2) ^ 2) ^ M := by
         rw [← square_of_real_number_is_product (Real.sqrt (2 * s2))]  -- 19 行目: `square_of_real_number_is_product`（`r → √(2 sinh 2K_2)`）を右辺から左辺へ
     _ = (2 * s2) ^ M := by

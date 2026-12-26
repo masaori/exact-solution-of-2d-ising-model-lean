@@ -4370,7 +4370,7 @@ t^{-1}
 &= R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\cdots R_1^{(\epsilon_1)}
 &&\left(\because\ \check n_\mu^*=\check n_\mu\text{ and the preceding }(I-\check n_\mu)^*=I-\check n_\mu\text{ for each factor}\right)\\
 &= R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}
-&&\left(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\text{ applied repeatedly; pairwise commutativity follows from }\blkref{check_number_operators_commute}\text{ (2) and, by distributivity, }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{, etc.}\right)\\
+&&\left(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\text{ applied repeatedly; pairwise commutativity follows from }\blkref{check_number_operators_commute}\text{ (2) and, by }\blkref{commuting_with_difference}\text{, }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{, etc.}\right)\\
 &= \check{Q}_\epsilon
 &&\left(\because\ \blkref{def_check_Q_epsilon}\right)
 \end{aligned}`,
@@ -5732,9 +5732,13 @@ c(M_{\mathrm{col}})
         math(String.raw`K_2>0`),
         " and (3) of ",
         ref("cosh_sinh_basic_properties"),
-        ", and the positivity of ",
+        ", the positivity of ",
         math(String.raw`\exp`),
-        "; the other two follow from the preceding two-sided estimate). By the monotonicity of the real logarithm and division by the positive integer ",
+        " (",
+        ref("real_exp_positive"),
+        "), and the positivity of a product of positive real numbers (",
+        ref("real_product_of_positives_is_positive"),
+        "); the other two follow from the preceding two-sided estimate). By the monotonicity of the real logarithm and division by the positive integer ",
         math(String.raw`M_{\mathrm{col}}`), ". The upper bound follows in two steps:",
       ]),
       displayMath(

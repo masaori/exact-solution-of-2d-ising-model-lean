@@ -49,6 +49,9 @@
 `ς(1) = 1`・`ς(0) = -1`、`{-1,1}` の上の和）と、Step 2 の `M_col = 2`・`M_col ≥ 3` の鎖を、この具体版と同じ並びで踏む。
 重みに固有の行と冪の行は、導出のファイルに具体版と同じ根拠で置く。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfConstantRealIsPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRowConfigurationNumberingBijective
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
@@ -87,7 +90,12 @@ theorem spinVal_mul_self (a : SpinVal) : (a : ℝ) * (a : ℝ) = 1 :=
 
 /-- `{-1,1}` の二元の積は `{-1,1}` の元（人手の `t_m = s(m)s(m+1) ∈ {-1,1}`）。 -/
 def spinMul (a b : SpinVal) : SpinVal :=
-  ⟨(a : ℝ) * (b : ℝ), by rcases a.2 with h | h <;> rcases b.2 with h' | h' <;> simp [h, h']⟩
+  ⟨(a : ℝ) * (b : ℝ), by
+    rcases a.2 with h | h <;> rcases b.2 with h' | h' <;> rw [h, h']
+    · exact Or.inl (by norm_num1)
+    · exact Or.inr (by norm_num1)
+    · exact Or.inr (by norm_num1)
+    · exact Or.inl (by norm_num1)⟩
 
 /-! ## `def_open_chain_spin_energy` -/
 
@@ -167,15 +175,18 @@ def openChainPhiEquiv : SpinConf (n + 2) ≃ SpinVal × (Fin (n + 1) → SpinVal
 
 /-- 人手 Step 1 の `ς(e) := 2e - 1`（`{0,1} → {-1,1}`）。 -/
 def varsigma (e : Fin 2) : SpinVal :=
-  ⟨2 * ((e : ℕ) : ℝ) - 1, by fin_cases e <;> norm_num⟩
+  ⟨2 * ((e : ℕ) : ℝ) - 1, by
+    match e with
+    | 0 => exact Or.inr (show 2 * ((0 : ℕ) : ℝ) - 1 = -1 by norm_num1)
+    | 1 => exact Or.inl (show 2 * ((1 : ℕ) : ℝ) - 1 = 1 by norm_num1)⟩
 
 /-- 人手の `ς(1) = 1`。 -/
-theorem coe_varsigma_one : (varsigma 1 : ℝ) = 1 := by
-  simp only [varsigma]; norm_num
+theorem coe_varsigma_one : (varsigma 1 : ℝ) = 1 :=
+  show 2 * ((1 : ℕ) : ℝ) - 1 = 1 by norm_num1
 
 /-- 人手の `ς(0) = -1`。 -/
-theorem coe_varsigma_zero : (varsigma 0 : ℝ) = -1 := by
-  simp only [varsigma]; norm_num
+theorem coe_varsigma_zero : (varsigma 0 : ℝ) = -1 :=
+  show 2 * ((0 : ℕ) : ℝ) - 1 = -1 by norm_num1
 
 /-- 人手 Step 1 の「`ς` は全単射」。逆写像は人手の `τ ↦ (τ+1)/2`（`1 ↦ 1`、`-1 ↦ 0`）で、Lean は値で場合を分けて書く。 -/
 noncomputable def varsigmaEquiv : Fin 2 ≃ SpinVal where
@@ -298,7 +309,8 @@ theorem open_chain_partition_sum (hM : 2 ≤ M) (K : ℝ) :
         rw [← Real.cosh_eq]                               -- 人手 12: `def_cosh_sinh` の `cosh`（`x → K`）を右辺から左辺へ、各因子へ（`def_cosh_sinh` は
                                                         -- Lean で定義し直していないので mathlib の `Real.cosh_eq`）
     _ = 2 * (2 * Real.cosh K) ^ (n + 2 - 1) := by
-        rw [Fin.prod_const]; rfl                        -- 人手 13: 主張の `x^n := Π_{j=1}^{n} x`（`x → 2cosh K`、`n → M_col-1`）。
+        rw [finite_product_of_constant_real_is_power]; rfl  -- 人手 13: 主張の `x^n := Π_{j=1}^{n} x`（`x → 2cosh K`、`n → M_col-1`）と
+                                                        -- `finite_product_of_constant_real_is_power`。
                                                         -- 指数の `n + 2 - 1` は Lean の自然数の引き算で、`n + 1` と同じ数
 
 /-! 以下、`open_chain_endpoint_product_sum` の Step 2 と本体の鎖を、`open_chain_partition_sum` と同じく人手の `M_col` を
@@ -450,7 +462,8 @@ theorem open_chain_endpoint_product_sum (hM : 2 ≤ M) (K : ℝ) :
         rw [← Real.sinh_eq]                               -- 人手 15: `def_cosh_sinh` の `sinh`（`x → K`）を右辺から左辺へ、各因子へ（`def_cosh_sinh` は
                                                         -- Lean で定義し直していないので mathlib の `Real.sinh_eq`）
     _ = 2 * (2 * Real.sinh K) ^ (n + 2 - 1) := by
-        rw [Fin.prod_const]; rfl                        -- 人手 16: 主張の `x^n := Π_{j=1}^{n} x`（`x → 2sinh K`、`n → M_col-1`）。
+        rw [finite_product_of_constant_real_is_power]; rfl  -- 人手 16: 主張の `x^n := Π_{j=1}^{n} x`（`x → 2sinh K`、`n → M_col-1`）と
+                                                        -- `finite_product_of_constant_real_is_power`。
                                                         -- 指数の `n + 2 - 1` は Lean の自然数の引き算で、`n + 1` と同じ数
 
 /-! ## `open_chain_spin_sums_positive` -/
@@ -460,14 +473,15 @@ theorem open_chain_partition_sum_pos (hM : 2 ≤ M) {K : ℝ} (_hK : 0 < K) :
     0 < ∑ s : SpinConf M, Real.exp (K * openChainEnergy s) := by
   rw [open_chain_partition_sum hM K]
   have hfactor : 0 < 2 * Real.cosh K :=
-    mul_pos two_pos (cosh_pos_of_two_cosh_pos K)
+    real_product_of_positives_is_positive _ _ real_zero_less_than_two (cosh_pos_of_two_cosh_pos K)
   have hprod : 0 < (2 * Real.cosh K) ^ (M - 1) := by
     obtain ⟨n, rfl⟩ : ∃ n, M = n + 2 := ⟨M - 2, by omega⟩
-    have hp := finite_product_of_positive_reals_is_positive n
-      (fun _ : Fin (n + 1) => 2 * Real.cosh K) (fun _ => hfactor)
-    simpa [Fin.prod_const] using hp
-  exact mul_pos two_pos hprod
-                                                        -- 準備の `2cosh K > 0` と本体の `> 0` は正の実数どうしの積として示す
+    have hp : 0 < ∏ _j : Fin (n + 1), 2 * Real.cosh K :=
+      finite_product_of_positive_reals_is_positive n _ (fun _ => hfactor)
+    rw [finite_product_of_constant_real_is_power] at hp   -- `finite_product_of_constant_real_is_power`（`m → M_col-1`、`r → 2cosh K`）
+    exact hp
+  exact real_product_of_positives_is_positive _ _ real_zero_less_than_two hprod
+                                                        -- 準備の `2cosh K > 0` と本体の `> 0` は `real_zero_less_than_two` と `real_product_of_positives_is_positive`
 
 /-- **人手 `open_chain_spin_sums_positive`** の二つ目: `∑_{s∈𝔐} s(M_col)s(1) exp(KE(s)) > 0`。 -/
 theorem open_chain_endpoint_product_sum_pos (hM : 2 ≤ M) {K : ℝ} (hK : 0 < K) :
@@ -475,13 +489,14 @@ theorem open_chain_endpoint_product_sum_pos (hM : 2 ≤ M) {K : ℝ} (hK : 0 < K
         * Real.exp (K * openChainEnergy s) := by
   rw [open_chain_endpoint_product_sum hM K]
   have hfactor : 0 < 2 * Real.sinh K :=
-    mul_pos two_pos (real_sinh_pos_of_pos hK)
+    real_product_of_positives_is_positive _ _ real_zero_less_than_two (real_sinh_pos_of_pos hK)
   have hprod : 0 < (2 * Real.sinh K) ^ (M - 1) := by
     obtain ⟨n, rfl⟩ : ∃ n, M = n + 2 := ⟨M - 2, by omega⟩
-    have hp := finite_product_of_positive_reals_is_positive n
-      (fun _ : Fin (n + 1) => 2 * Real.sinh K) (fun _ => hfactor)
-    simpa [Fin.prod_const] using hp
-  exact mul_pos two_pos hprod
-                                                        -- 準備の `2sinh K > 0` と本体の `> 0` は正の実数どうしの積として示す
+    have hp : 0 < ∏ _j : Fin (n + 1), 2 * Real.sinh K :=
+      finite_product_of_positive_reals_is_positive n _ (fun _ => hfactor)
+    rw [finite_product_of_constant_real_is_power] at hp   -- `finite_product_of_constant_real_is_power`（`m → M_col-1`、`r → 2sinh K`）
+    exact hp
+  exact real_product_of_positives_is_positive _ _ real_zero_less_than_two hprod
+                                                        -- 準備の `2sinh K > 0` と本体の `> 0` は `real_zero_less_than_two` と `real_product_of_positives_is_positive`
 
 end Ising2D

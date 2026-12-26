@@ -4688,7 +4688,7 @@ E_K \check{Q}_\epsilon
 \quad \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right) > 0`,
     },
     labels: ["trace_of_check_Vprime"],
-    lean: ["Ising2D.CheckFermiSetup.trace_Vprime_step5", "Ising2D.CheckFermiSetup.trace_Vprime_pos", "Ising2D.CheckFermiSetup.trace_Vprime_inv", "Ising2D.CheckFermiSetup.trace_Vprime_step1", "Ising2D.CheckFermiSetup.sum_exp_gval_step2_expansion", "Ising2D.CheckFermiSetup.exp_gval_step2_product", "Ising2D.CheckFermiSetup.prod_step2_cosh", "Ising2D.CheckFermiSetup.VprimeUnits_inv", "Ising2D.CheckFermiSetup.exp_neg_gval_step3_product", "Ising2D.CheckFermiSetup.trace_Vprime_inv_step3", "Ising2D.CheckFermiSetup.sum_exp_neg_gval_step3_expansion", "Ising2D.CheckFermiSetup.two_cosh_half_step4", "Ising2D.CheckFermiSetup.prod_two_cosh_half_pos_step4"],
+    lean: ["Ising2D.CheckFermiSetup.trace_Vprime_step5", "Ising2D.CheckFermiSetup.trace_Vprime_pos", "Ising2D.CheckFermiSetup.trace_Vprime_inv", "Ising2D.CheckFermiSetup.trace_Vprime_step1", "Ising2D.CheckFermiSetup.sum_exp_gval_step2_expansion", "Ising2D.CheckFermiSetup.exp_gval_step2_product", "Ising2D.CheckFermiSetup.prod_step2_cosh", "Ising2D.CheckFermiSetup.exp_neg_gval_step3_product", "Ising2D.CheckFermiSetup.trace_Vprime_inv_step3", "Ising2D.CheckFermiSetup.sum_exp_neg_gval_step3_expansion", "Ising2D.CheckFermiSetup.two_cosh_half_step4", "Ising2D.CheckFermiSetup.prod_two_cosh_half_pos_step4"],
     statement: [
       paragraph([
         math(String.raw`\check{V}'`),
@@ -6318,8 +6318,10 @@ w
         math(String.raw`a^{-1}, r`),
         ", we have ",
         math(String.raw`q \in \mathbb{R}_{>0}`),
-        " (the order of ",
-        math(String.raw`\mathbb{R}`),
+        " (",
+        ref("real_inverse_of_positive_is_positive"),
+        ", ",
+        ref("real_product_of_positives_is_positive"),
         "), and ",
         math(String.raw`w = q_{\mathbb{C}} = (q, 0) \neq (0, 0)`),
         " (",
@@ -6406,8 +6408,10 @@ c^2
         math(String.raw`t \in \mathbb{R}_{>0}`),
         ", and set ",
         math(String.raw`\rho := rt^{-1} \in \mathbb{R}_{>0}`),
-        " (a product of positive real numbers; the order of ",
-        math(String.raw`\mathbb{R}`),
+        " (a product of positive real numbers; ",
+        ref("real_inverse_of_positive_is_positive"),
+        ", ",
+        ref("real_product_of_positives_is_positive"),
         ").",
       ]),
       displayMath(
@@ -7193,7 +7197,7 @@ x &= Ix
 &= \Bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\Bigr)^{M_{\mathrm{col}}}\Bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\Bigr)^{M_{\mathrm{col}}}
    &&(\because\ \blkref{def_second_transfer_matrix_prefactor}\text{, at 2 places simultaneously}) \\
 &= \Bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\,\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\Bigr)^{M_{\mathrm{col}}}
-   &&(\because\ \mathbb{R}\ \text{: for powers,}\ (uv)^{m} = u^{m}v^{m}\ \bigl(u, v \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})},\ m \to M_{\mathrm{col}}\bigr)\ \text{from the right-hand side to the left-hand side}) \\
+   &&(\because\ \blkref{product_of_real_powers_is_power_of_product}\ \bigl(a, b \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})},\ m \to M_{\mathrm{col}}\bigr)) \\
 &= \Bigl(\bigl(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\bigr)^{2}\Bigr)^{M_{\mathrm{col}}}
    &&(\because\ \blkref{square_of_real_number_is_product}\ \bigl(r \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\bigr)\ \text{from the right-hand side to the left-hand side}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}}

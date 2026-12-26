@@ -23,6 +23,10 @@
 具体的な複素行列 `Y_m, Z_m, ε, σ^z_m` の間の等式であり、主張に固有なのは各サイトの Pauli 行列の積だけなので、
 必要十分版は置かない（同じ型の主張 `V1_in_Z_Y_epsilon` と同じ判断）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.DefinitionOpenChainAndBoundaryOperators
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
@@ -50,20 +54,22 @@ variable {M : ℕ}
 人手の鎖の各段と 1 対 1 に対応する。 -/
 theorem negI_mul_I_eq_one : (-Complex.I) * Complex.I = 1 :=
   calc (-Complex.I) * Complex.I
-      = ((-1) * Complex.I) * Complex.I := by rw [neg_one_mul]               -- `multiply_by_minus_one`
-    _ = (-1) * (Complex.I * Complex.I) := mul_assoc _ _ _                    -- 積の結合律（`complex_numbers_form_a_field`）
-    _ = (-1) * (-1) := by rw [Complex.I_mul_I]                              -- ℂ で `i·i = -1`（`definition_of_cc` の積）
-    _ = 1 := by rw [neg_one_mul, neg_neg]                                    -- ℂ で `(-1)·(-1) = 1`（`definition_of_cc` の積。Lean では `(-1)·z = -z` と `-(-1) = 1` の 2 補題で閉じる）
+      = (((-1 : ℝ) : ℂ) * Complex.I) * Complex.I := by rw [complex_neg_eq_ofReal_neg_one_mul Complex.I]  -- `multiply_by_minus_one`
+    _ = ((-1 : ℝ) : ℂ) * (Complex.I * Complex.I) := complex_numbers_form_a_field_mul_assoc _ _ _  -- 積の結合律（`complex_numbers_form_a_field`）
+    _ = ((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ) := by rw [complex_I_mul_I]           -- ℂ で `i·i = -1`（`definition_of_cc` の積）
+    _ = 1 := complex_minus_one_mul_minus_one                                 -- `minus_one_times_minus_one_is_one_in_cc`
 
 /-- 人手 `iH_is_real_symmetric` の Step 0 の準備の 2 本目 `(-i)·(-i) = -1`。人手の鎖の各段と 1 対 1 に対応する。 -/
 theorem negI_mul_negI_eq_neg_one : (-Complex.I) * (-Complex.I) = -1 :=
   calc (-Complex.I) * (-Complex.I)
-      = (-Complex.I) * ((-1) * Complex.I) := by rw [neg_one_mul Complex.I]  -- `multiply_by_minus_one`
-    _ = ((-Complex.I) * (-1)) * Complex.I := (mul_assoc _ _ _).symm         -- 積の結合律（`complex_numbers_form_a_field`）
-    _ = ((-1) * (-Complex.I)) * Complex.I := by rw [mul_comm (-Complex.I) (-1)]  -- 積の可換律（`complex_numbers_form_a_field`）
-    _ = (-1) * ((-Complex.I) * Complex.I) := mul_assoc _ _ _                 -- 積の結合律（`complex_numbers_form_a_field`）
-    _ = (-1) * 1 := by rw [negI_mul_I_eq_one]                               -- 直前の鎖
-    _ = -1 := mul_one _                                                      -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+      = (-Complex.I) * (((-1 : ℝ) : ℂ) * Complex.I) := by rw [← complex_neg_eq_ofReal_neg_one_mul Complex.I]  -- `multiply_by_minus_one`
+    _ = ((-Complex.I) * ((-1 : ℝ) : ℂ)) * Complex.I := (complex_numbers_form_a_field_mul_assoc _ _ _).symm  -- 積の結合律（`complex_numbers_form_a_field`）
+    _ = (((-1 : ℝ) : ℂ) * (-Complex.I)) * Complex.I := by
+        rw [complex_numbers_form_a_field_mul_comm (-Complex.I)]              -- 積の可換律（`complex_numbers_form_a_field`）
+    _ = ((-1 : ℝ) : ℂ) * ((-Complex.I) * Complex.I) := complex_numbers_form_a_field_mul_assoc _ _ _  -- 積の結合律（`complex_numbers_form_a_field`）
+    _ = ((-1 : ℝ) : ℂ) * 1 := by rw [negI_mul_I_eq_one]                     -- 直前の鎖
+    _ = ((-1 : ℝ) : ℂ) := complex_numbers_form_a_field_mul_one _             -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+    _ = -1 := Complex.ofReal_neg 1                                           -- `-1_ℂ` の表記（`inclusion_rr_to_cc` の略記）
 
 /-- 人手 `iH_is_real_symmetric` の Step 0 の第 3 の鎖 `σ^xσ^z = (-i)σ^y`。人手の鎖の 12 行と `calc` の 12 段が 1 対 1 に対応する。 -/
 theorem pauliX_mul_pauliZ_eq : pauliX * pauliZ = (-Complex.I) • pauliY := by
@@ -77,14 +83,17 @@ theorem pauliX_mul_pauliZ_eq : pauliX * pauliZ = (-Complex.I) • pauliY := by
       fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
     _ = !![0 + 1 * 0, 0 + 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by simp only [complex_zero_times_is_zero]
-    -- `complex_zero_plus_is_original`（`z → 1·0, 1·(-1)`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
-    _ = !![1 * 0, 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by rw [zero_add, zero_add]
+    -- `complex_zero_plus_is_original`（`z → 1·0, 1·(-1)`）を 2 か所へ
+    _ = !![1 * 0, 1 * (-1); 1 * 1 + 0, 1 * 0 + 0] := by
+      rw [complex_zero_plus_is_original, complex_zero_plus_is_original]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）
-    _ = !![1 * 0, 1 * (-1); 1 * 1, 1 * 0] := by rw [add_zero, add_zero]
+    _ = !![1 * 0, 1 * (-1); 1 * 1, 1 * 0] := by
+      rw [complex_numbers_form_a_field_add_zero, complex_numbers_form_a_field_add_zero]
     -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
     _ = !![0, 1 * (-1); 1 * 1, 0] := by rw [complex_times_zero_is_zero (1 : ℂ)]
     -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`。2 か所へ同時に適用）
-    _ = !![0, -1; 1, 0] := by rw [one_mul (-1 : ℂ), one_mul (1 : ℂ)]
+    _ = !![0, -1; 1, 0] := by
+      rw [complex_numbers_form_a_field_one_mul (-1 : ℂ), complex_numbers_form_a_field_one_mul (1 : ℂ)]
     -- `complex_times_zero_is_zero`（右辺の `(-i)·0` へ。2 か所へ同時に適用）
     _ = !![(-Complex.I) * 0, -1; 1, (-Complex.I) * 0] := by rw [complex_times_zero_is_zero (-Complex.I)]
     -- 準備の `(-i)·i = 1`
@@ -479,24 +488,20 @@ noncomputable def boundaryYXYFamily (M : ℕ) (hM : M ≠ 0) : Fin M → Matrix 
 
 人手の和の添字 `m ∈ {1,…,M_col-1}` は `Fin (M - 1)` の元 `j`、サイトへ移した `m` は `Fin.castLE (Nat.sub_le M 1) j`
 （`openChainD0` と同じ書き方。`DefinitionOpenChainAndBoundaryOperators.lean`）である。
-Lean の `H1plus` は全サイトの和に境界項の係数 `lastSign (-1)` を掛けた形なので、`M = n + 1` と置いて和を
-最初の `n` 項と最後の 1 項（人手のサイト `M_col`）とに分ける（`def_finite_sum_of_matrices` の帰納の式。Lean は `Fin.sum_univ_castSucc`）。
-最初の `n` 項のサイトは `M_col` でないので係数が `1`（`castLE_sub_one_val_add_one_ne`）、最後の項の係数は `-1` である。
-人手の `M_col ∈ ℤ_{≥2}` を仮定 `2 ≤ M` に置く（証明はサイト `M_col` が在ること `hM : M ≠ 0` だけを使う。`M = 1` の
-`Fin 0` の上の空の和は人手の定義の外）。 -/
-theorem H1plus_eq_bulk_sub_boundary (_hM2 : 2 ≤ M) (hM : M ≠ 0) :
+人手の `M_col ∈ ℤ_{≥2}` を仮定 `2 ≤ M` に置き、`M = r + 2` と書いて `H1plus_eq_sub` を引く。残るのは、サイト `m`・`m + 1`・`M_col`・`1` の
+Lean の二つの表し方（`Fin.castSucc`・`Fin.succ`・`Fin.last`・`0` と `Fin.castLE`・`nextSite`・`lastSite`・`firstSite`）の付け替えだけである。 -/
+theorem H1plus_eq_bulk_sub_boundary (hM2 : 2 ≤ M) (hM : M ≠ 0) :
     H1plus M
       = ∑ j : Fin (M - 1), Y (Fin.castLE (Nat.sub_le M 1) j) * Z (nextSite (Fin.castLE (Nat.sub_le M 1) j))
         - Y (lastSite M hM) * Z (firstSite M hM) := by
-  obtain ⟨n, rfl⟩ : ∃ n, M = n + 1 := ⟨M - 1, by omega⟩
-  rw [H1plus, Fin.sum_univ_castSucc, sub_eq_add_neg]
-  congr 1
-  · exact Finset.sum_congr rfl fun j _ => by
-      rw [lastSign_of_not_last (m := Fin.castSucc j) (castLE_sub_one_val_add_one_ne (M := n + 1) j), one_smul]
-      rfl
-  · have hlast : Fin.last n = lastSite (n + 1) hM := rfl
-    rw [hlast, lastSign_of_last ((finIndexToZZ_eq_iff_val_add_one_eq (n + 1) _).1 (finIndexToZZ_lastSite hM)),
-      nextSite_lastSite hM, neg_one_smul]
+  obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
+  have hnext : ∀ j : Fin (r + 1), nextSite (Fin.castSucc j : Fin (r + 2)) = Fin.succ j := fun j =>
+    Fin.ext (nextSite_val_of_lt (lt_of_le_of_ne (Fin.castSucc j).isLt (castLE_sub_one_val_add_one_ne (M := r + 2) j)))
+                                      -- サイト `m` は `M_col` でない（`castLE_sub_one_val_add_one_ne`）
+  calc H1plus (r + 2)
+      = (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) - Y (Fin.last (r + 1)) * Z 0 := H1plus_eq_sub r
+    _ = (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (nextSite (Fin.castSucc m))) - Y (Fin.last (r + 1)) * Z 0 := by
+        simp only [hnext]
 
 /-- 人手のサイト `m ∈ {1, …, M_col-1}`（Lean の `Fin.castSucc j`）は最後のサイトではない。 -/
 theorem castSucc_val_add_one_ne (r : ℕ) (j : Fin (r + 1)) :

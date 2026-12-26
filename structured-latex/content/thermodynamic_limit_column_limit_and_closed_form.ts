@@ -4309,7 +4309,7 @@ t^{-1}
 &= R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\cdots R_1^{(\epsilon_1)}
 &&\left(\because\ \check n_\mu^*=\check n_\mu\text{ と直前の }(I-\check n_\mu)^*=I-\check n_\mu\text{ を各因子へ}\right)\\
 &= R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}
-&&\left(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\text{ の反復適用。各因子の可換性は }\blkref{check_number_operators_commute}\text{ (2) と、分配律による }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{ など}\right)\\
+&&\left(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\text{ の反復適用。各因子の可換性は }\blkref{check_number_operators_commute}\text{ (2) と、}\blkref{commuting_with_difference}\text{ による }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{ など}\right)\\
 &= \check{Q}_\epsilon
 &&\left(\because\ \blkref{def_check_Q_epsilon}\right)
 \end{aligned}`,
@@ -5620,7 +5620,11 @@ c(M_{\mathrm{col}})
         math(String.raw`2\sinh 2K_2>0`),
         " と ",
         math(String.raw`\exp`),
-        " の正値性から。残りの二つは直前の両側評価から）。実対数の単調性と正の整数 ",
+        " の正値性（",
+        ref("real_exp_positive"),
+        "）と正の実数の積の正値性（",
+        ref("real_product_of_positives_is_positive"),
+        "）から。残りの二つは直前の両側評価から）。実対数の単調性と正の整数 ",
         math(String.raw`M_{\mathrm{col}}`), " で割る操作を使う。上側は次の二段で評価する。",
       ]),
       displayMath(

@@ -39,10 +39,11 @@ Step 7 の `⟹` の 2 行目と `η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行目�
 | Step 3 の `η_ε(Λ̌_ε)_ℂ = … = (ť_εȟ)_ℂ` の 7 行と準備の `ȟ`・`ť_ε` | `VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH`（同じ行の calc。人手の `M_col` が `r + 1`）・`CheckFermi.checkH`・`CheckFermi.checkH_mem`・`CheckFermi.checkH_ofReal`・`VPlusData.checkT`（必要十分版の特殊化は `eta_mul_checkLambda_eq_checkT_mul_checkH_of_necSuf`。必要十分版は `NecSuf/SignedTermAsImageOfReorderedProduct.lean`） |
 | Step 4 の 1 本目の 9 行の鎖 `ť_ε = … = (Π_μw̌_μ^{(ε(μ))})(2sinh 2K_2)^{M_col/2}` と `w̌_μ^{(e)}`・`h` の置き方 | `VPlusData.checkT_eq_prod_checkW_mul`（同じ行の calc。人手の `M_col` が `r + 1`。`Π_{μ∈𝓜̌}`・`Σ_{μ∈𝓜̌}` を開く 2 行は `rfl` の段）・`VPlusData.checkW`・`CheckFermi.halfSign`・`checkLambda_finsetOfWord`（`Λ̌_ε` の定義を語の値 `h(ε(μ))` で読む運ぶ段）。必要十分版は置かない（効くのは、引いた `real_exp_of_finite_sum`・`finite_product_of_real_products`（それぞれ必要十分版あり）と ℝ の `a(bc) = b(ac)`・`ab = ba` だけで、この鎖に固有の取り払える構造が無い） |
 | 主張の `ϰ` の置き方と Step 4 の 2 本目の和の鎖 `Σ_εť_ε = … = ϰ` | `VPlusData.traceFactor`・`VPlusData.sum_checkT_eq_traceFactor`（同じ行の calc。人手の `M_col` が `r + 1`、和は `binaryWordRealSum r`。`h(1) = 1 − 1/2`・`h(0) = 0 − 1/2` の行は `CheckFermi.halfSign_one_sub_half`・`halfSign_zero_sub_half`。必要十分版は置かない） |
-| Step 5 の 8 行の鎖 `tr(εV^{(+)}) = Σ_εη_ε(Λ̌_ε)_ℂ = … = η_{(1,…,1)}ϰ_ℂ`（(1) の等式） | `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`（1〜6 行目。Step 7 の `⟸` が引く）・`VPlusData.trace_epsilon_mul_V_step5`（それに 7・8 行目を続けた全体。同じ行の calc。人手の `M_col` が `r + 1`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.trace_epsilon_mul_V`（人手の範囲外の `M = 0` は mathlib の `simp`） |
-| Step 6 の 5 本の鎖（(2) の不等号）`γ(θ̃_μ)/2 > 0`、`sinh(γ(θ̃_μ)/2) > 0`、`2sinh(γ(θ̃_μ)/2) > 0`、`Π_μ2sinh(γ(θ̃_μ)/2) > 0`、`ϰ > 0` | `VPlusData.gam_half_pos`・`VPlusData.sinh_gam_half_pos`・`VPlusData.two_sinh_gam_half_pos`・`VPlusData.prod_two_sinh_gam_half_pos`・`VPlusData.traceFactor_pos_step6`（1・3・5 本目は同じ行の calc（3 本目は 1 段）、2 本目は `cosh_sinh_basic_properties` (3) の適用 1 つ、4 本目は `finite_product_of_positive_reals_is_positive` の適用 1 つ（どちらも人手で 1 行）。人手の `M_col` が `r + 1`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.traceFactor_pos`（人手の範囲外の `M = 0` は mathlib の `simp`） |
-| Step 7 の同値（(3)）: `⟹` の 2 行の鎖 `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ`、`⟸` の 2 行の鎖 `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、`ȟ = −1` の背理の 4 行（1 行目は `inclusion_rr_to_cc_is_injective`）と `real_less_than_is_asymmetric` による矛盾、`η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行 | `VPlusData.trace_pos_of_eta_univ_eq_one_step7`・`VPlusData.eta_univ_eq_one_of_trace_pos_step7`・`VPlusData.eta_univ_eq_one_iff_trace_pos_step7`（各鎖は同じ行の calc。人手の `M_col` が `r + 1`、人手の `r` が `s`。`⟸` の 2 行目が引く Step 5 の鎖の 1〜6 行目は `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.eta_univ_eq_one_iff_trace_pos`（人手の範囲外の `M = 0` は `Complex.ofReal_injective` と `linarith`） |
+| Step 5 の 8 行の鎖 `tr(εV^{(+)}) = Σ_εη_ε(Λ̌_ε)_ℂ = … = η_{(1,…,1)}ϰ_ℂ`（(1) の等式） | `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`（1〜6 行目。Step 7 の `⟸` が引く）・`VPlusData.trace_epsilon_mul_V_step5`（それに 7・8 行目を続けた全体。同じ行の calc。人手の `M_col` が `r + 1`。必要十分版は置かない） |
+| Step 6 の 5 本の鎖（(2) の不等号）`γ(θ̃_μ)/2 > 0`、`sinh(γ(θ̃_μ)/2) > 0`、`2sinh(γ(θ̃_μ)/2) > 0`、`Π_μ2sinh(γ(θ̃_μ)/2) > 0`、`ϰ > 0` | `VPlusData.gam_half_pos`・`VPlusData.sinh_gam_half_pos`・`VPlusData.two_sinh_gam_half_pos`・`VPlusData.prod_two_sinh_gam_half_pos`・`VPlusData.traceFactor_pos_step6`（1・3・5 本目は同じ行の calc（3 本目は 1 段）、2 本目は `cosh_sinh_basic_properties` (3) の適用 1 つ、4 本目は `finite_product_of_positive_reals_is_positive` の適用 1 つ（どちらも人手で 1 行）。人手の `M_col` が `r + 1`。必要十分版は置かない） |
+| Step 7 の同値（(3)）: `⟹` の 2 行の鎖 `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ`、`⟸` の 2 行の鎖 `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、`ȟ = −1` の背理の 4 行（1 行目は `inclusion_rr_to_cc_is_injective`）と `real_less_than_is_asymmetric` による矛盾、`η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行 | `VPlusData.trace_pos_of_eta_univ_eq_one_step7`・`VPlusData.eta_univ_eq_one_of_trace_pos_step7`・`VPlusData.eta_univ_eq_one_iff_trace_pos_step7`（各鎖は同じ行の calc。人手の `M_col` が `r + 1`、人手の `r` が `s`。`⟸` の 2 行目が引く Step 5 の鎖の 1〜6 行目は `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.eta_univ_eq_one_iff_trace_pos`（`M = 0` は `VPlusData` の `hM : M ≠ 0` に反する） |
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
@@ -610,29 +611,6 @@ namespace VPlusData
 
 variable {F : CheckFermi M} (D : VPlusData M F)
 
-/-- **人手 `trace_of_epsilon_V_plus_via_check_eigenvalues` (1)**:
-`tr(εV^{(+)}) = η_{(1,…,1)}ϰ_ℂ`（`M` を一般に取る形）。`M = r + 1` は Step 5 の鎖 `trace_epsilon_mul_V_step5` である。
-人手の範囲外の `M = 0`（和が `T = ∅` の 1 項だけ）は、`tr(εV^{(+)}) = Σ_T η_TΛ̌_T`（部分集合の上の `Finset.sum`）を
-mathlib の `Finset.mul_sum`・`Matrix.trace_sum`・`Matrix.mul_smul`・`smul_smul`・`Matrix.trace_smul` で作り、mathlib の `simp` で閉じる（人手の行は無い）。 -/
-theorem trace_epsilon_mul_V :
-    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = F.eta Finset.univ * ((D.traceFactor : ℝ) : ℂ) := by
-  match M, F, D with
-  | 0, F, D =>
-    have hsum : tensorPowTrace (card_conf_is_at_least_one 0) (epsilon 0 * D.V)
-        = ∑ T : Finset (Fin 0), F.eta T * ((checkLambda D.C D.gam T : ℝ) : ℂ) := by
-      have hdecomp : epsilon 0 * D.V = ∑ T : Finset (Fin 0), (epsilon 0 * D.V * F.Qproj T) := by
-        rw [← Finset.mul_sum, F.sum_Qproj, mul_one]
-      rw [hdecomp]
-      show Matrix.trace _ = _                             -- `tensorPowTrace` を開く（`def_trace`）
-      rw [Matrix.trace_sum]
-      refine Finset.sum_congr rfl fun T _ => ?_
-      rw [mat_mult_associative_tensorPow, D.V_mul_Qproj T, Matrix.mul_smul, (F.epsilon_eigenvalue_on_check_Q.1 T).2.2, smul_smul, Matrix.trace_smul,
-        show (F.Qproj T).trace = 1 from F.trace_Qproj T, smul_eq_mul, mul_one, mul_comm]
-    rw [hsum]
-    simp [traceFactor, checkLambda, Finset.univ_eq_empty]
-    exact Or.inl (congrArg F.eta (Subsingleton.elim _ _))
-  | r + 1, F, D => exact trace_epsilon_mul_V_step5 D
-
 /-! ## Step 6: (2) の不等号 -/
 
 /-- **原文 Step 6** の 1 本目の鎖: `γ(θ̃_μ)/2 = γ(θ̃_μ)·2^{-1} > 0`（`γ(θ̃_μ)` が `D.gam μ`。
@@ -650,7 +628,7 @@ theorem gam_half_pos (μ : Fin M) : D.gam μ / 2 > 0 :=
     real_inverse_of_positive_is_positive 2 real_zero_less_than_two     -- 準備: `real_inverse_of_positive_is_positive`（`a → 2`）
   calc D.gam μ / 2
       = D.gam μ * 2⁻¹ := real_div_eq_mul_inv _ _ h2     -- `def_real_quotient`（`y → γ(θ̃_μ)`、`z → 2`）
-    _ > 0 := mul_pos hγ h2inv                           -- ℝ の積の正値性
+    _ > 0 := real_product_of_positives_is_positive _ _ hγ h2inv  -- `real_product_of_positives_is_positive`
 
 /-- **原文 Step 6** の 2 本目の鎖: `sinh(γ(θ̃_μ)/2) > 0`（`γ(θ̃_μ)` が `D.gam μ`）。 -/
 theorem sinh_gam_half_pos (μ : Fin M) : Real.sinh (D.gam μ / 2) > 0 :=
@@ -660,8 +638,8 @@ theorem sinh_gam_half_pos (μ : Fin M) : Real.sinh (D.gam μ / 2) > 0 :=
 /-- **原文 Step 6** の 3 本目の鎖: `2sinh(γ(θ̃_μ)/2) > 0`。 -/
 theorem two_sinh_gam_half_pos (μ : Fin M) : 2 * Real.sinh (D.gam μ / 2) > 0 :=
   calc 2 * Real.sinh (D.gam μ / 2)
-      > 0 := mul_pos real_zero_less_than_two (D.sinh_gam_half_pos μ)
-                                                        -- ℝ の積の正値性
+      > 0 := real_product_of_positives_is_positive _ _ real_zero_less_than_two (D.sinh_gam_half_pos μ)
+                                                        -- `real_product_of_positives_is_positive`
 
 end VPlusData
 
@@ -681,28 +659,18 @@ theorem prod_two_sinh_gam_half_pos {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlus
 `VPlusData.C_pos`）。必要十分版は置かない（Step 6 の 5 本の鎖が効かせるのは、引いた
 `cosh_sinh_basic_properties` (3)・`finite_product_of_positive_reals_is_positive`・`def_real_quotient`・
 `real_two_is_nonzero`・`real_inverse_of_positive_is_positive`・`real_zero_less_than_two`
-（それぞれ必要十分版あり。`def_real_quotient` は定義）と ℝ の積の正値性だけで、
+（それぞれ必要十分版あり。`def_real_quotient` は定義）と `real_product_of_positives_is_positive` だけで、
 鎖に固有の取り払える構造が無い）。 -/
 theorem traceFactor_pos_step6 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
     D.traceFactor > 0 :=
   calc D.traceFactor
       = D.C * ∏ μ, 2 * Real.sinh (D.gam μ / 2) := rfl  -- `ϰ` の置き方
-    _ > 0 := mul_pos D.C_pos D.prod_two_sinh_gam_half_pos
-                                                        -- ℝ の積の正値性
+    _ > 0 := real_product_of_positives_is_positive _ _ D.C_pos D.prod_two_sinh_gam_half_pos
+                                                        -- `real_product_of_positives_is_positive`
 
 end VPlusData
 
 namespace VPlusData
-
-variable {F : CheckFermi M} (D : VPlusData M F)
-
-/-- **人手 `trace_of_epsilon_V_plus_via_check_eigenvalues` (2)**: `ϰ > 0`（`M` を一般に取る形）。
-`M = r + 1` は Step 6 の鎖 `traceFactor_pos_step6` である。人手の範囲外の `M = 0`（積が空で `ϰ = C`）は
-mathlib の `simp` で閉じる。 -/
-theorem traceFactor_pos : 0 < D.traceFactor := by
-  match M, F, D with
-  | 0, F, D => simpa [traceFactor] using D.C_pos
-  | r + 1, F, D => exact traceFactor_pos_step6 D
 
 /-! ## Step 7: (3) の同値
 
@@ -768,31 +736,14 @@ namespace VPlusData
 
 variable {F : CheckFermi M} (D : VPlusData M F)
 
-/-- (1) を `tr(εV^{(+)}) = (ȟϰ)_ℂ` の形で読んだもの（`M` を一般に取る形。運ぶ段で、人手の行は無い）。
-`M = r + 1` は Step 5 の鎖の 1〜6 行目 `trace_epsilon_mul_V_step5_rows_one_to_six` と同じ等式である。 -/
-theorem trace_epsilon_mul_V_eq_ofReal :
-    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = ((F.checkH * D.traceFactor : ℝ) : ℂ) := by
-  rw [D.trace_epsilon_mul_V, ← F.checkH_ofReal, real_inclusion_mul]
-
 /-- **人手 `trace_of_epsilon_V_plus_via_check_eigenvalues` (3)**（`M` を一般に取る形）。`M = r + 1` は Step 7 の
-`eta_univ_eq_one_iff_trace_pos_step7` である。人手の範囲外の `M = 0` は、(1)・(2) の `M` を一般に取る形から
-`ȟ = −1` を `Complex.ofReal_injective` と `linarith` で退ける。 -/
+`eta_univ_eq_one_iff_trace_pos_step7` である。
+`M = 0` は `VPlusData` の `hM : M ≠ 0` に反する。 -/
 theorem eta_univ_eq_one_iff_trace_pos :
     F.eta Finset.univ = 1 ↔ ∃ s : ℝ, 0 < s ∧ tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = (s : ℂ) := by
   match M, F, D with
   | r + 1, F, D => exact D.eta_univ_eq_one_iff_trace_pos_step7
-  | 0, F, D =>
-    constructor
-    · intro hη
-      exact ⟨D.traceFactor, D.traceFactor_pos, by rw [D.trace_epsilon_mul_V, hη, one_mul]⟩
-    · rintro ⟨s, hs, hst⟩
-      have hcomp : s = F.checkH * D.traceFactor :=
-        Complex.ofReal_injective (hst.symm.trans D.trace_epsilon_mul_V_eq_ofReal)
-      rcases F.checkH_mem with h1 | hm1
-      · rw [← F.checkH_ofReal, h1, Complex.ofReal_one]
-      · have := D.traceFactor_pos
-        rw [hm1] at hcomp
-        linarith
+  | 0, _, D => exact absurd rfl D.hM
 
 end VPlusData
 

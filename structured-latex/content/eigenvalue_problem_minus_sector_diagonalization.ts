@@ -17372,9 +17372,9 @@ G := \prod_{j=1}^{M_{\mathrm{col}}} F_j^{(G)}`,
 &= (-1)\cdot(i\cdot i)
    \quad (\because \text{積の結合律。}\blkref{complex_numbers_form_a_field}) \\
 &= (-1)\cdot(-1)
-   \quad (\because \mathbb{C}\ \text{で}\ i\cdot i=-1\text{。}\blkref{def_imaginary_unit}\ \text{の}\ i=(0,1)\ \text{と}\ \blkref{definition_of_cc}\ \text{の積}) \\
+   \quad (\because \blkref{i_times_i_is_minus_one_in_cc}) \\
 &= 1
-   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積})
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc})
 \end{aligned}`,
       ),
       displayMath(
@@ -17420,7 +17420,7 @@ G := \prod_{j=1}^{M_{\mathrm{col}}} F_j^{(G)}`,
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & i\cdot1\end{pmatrix}
    \quad (\because \blkref{complex_times_zero_is_zero}) \\
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & i\cdot\bigl((-1)\cdot(-1)\bigr)\end{pmatrix}
-   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積}) \\
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & \bigl(i\cdot(-1)\bigr)\cdot(-1)\end{pmatrix}
    \quad (\because \text{積の結合律。}\blkref{complex_numbers_form_a_field}) \\
 &= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & \bigl((-1)\cdot i\bigr)\cdot(-1)\end{pmatrix}
@@ -17879,7 +17879,7 @@ G^\top
 &= \bigl((-1_{\mathbb{C}})\cdot(-1_{\mathbb{C}})\bigr)\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
    \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ a \to -1_{\mathbb{C}},\ b \to -1_{\mathbb{C}},\ A \to \sigma^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes\sigma^{y})\right) \\
 &= 1_{\mathbb{C}}\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
-   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積}) \\
+   \quad (\because \blkref{minus_one_times_minus_one_is_one_in_cc}) \\
 &= \sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}
    \quad \left(\because\ \blkref{scalar_multiple_by_one}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ A \to \sigma^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes\sigma^{y})\right) \\
 &= G
@@ -17963,7 +17963,7 @@ G
 &= (i\cdot i)\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
    \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ a \to i,\ b \to i,\ A \to R^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes R^{y})\right) \\
 &= (-1_{\mathbb{C}})\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
-   \quad (\because \mathbb{C}\ \text{で}\ i\cdot i=-1\text{。}\blkref{def_imaginary_unit}\ \text{の}\ i=(0,1)\ \text{と}\ \blkref{definition_of_cc}\ \text{の積}) \\
+   \quad (\because \blkref{i_times_i_is_minus_one_in_cc}) \\
 &= (-1)_{\mathbb{C}}\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
    \quad (\because \blkref{inclusion_rr_to_cc} \text{ の略記 } -1_{\mathbb{C}} = \iota_{\mathbb{R}\to\mathbb{C}}(-1))
 \end{aligned}`,
@@ -19859,8 +19859,10 @@ w
         " の積なので ",
         math(String.raw`q \in \mathbb{R}_{>0}`),
         "（",
-        math(String.raw`\mathbb{R}`),
-        " の順序）であり、",
+        ref("real_inverse_of_positive_is_positive"),
+        "、",
+        ref("real_product_of_positives_is_positive"),
+        "）であり、",
         math(String.raw`w = q_{\mathbb{C}} = (q, 0) \neq (0, 0)`),
         "（",
         ref("inclusion_rr_to_cc"),
@@ -19947,8 +19949,10 @@ c^2
         " と書き、",
         math(String.raw`\rho := rt^{-1} \in \mathbb{R}_{>0}`),
         "（正の実数の積。",
-        math(String.raw`\mathbb{R}`),
-        " の順序）と置く。",
+        ref("real_inverse_of_positive_is_positive"),
+        "、",
+        ref("real_product_of_positives_is_positive"),
+        "）と置く。",
       ]),
       displayMath(
         String.raw`\begin{aligned}

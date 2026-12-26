@@ -33,6 +33,7 @@
 
 `V^{(+)}` の固有値は別途 `Ising2D.VPlusData`（`ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean` 冒頭）で受け取る。
 -/
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonAnticommutesWithCheckZY
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
@@ -194,8 +195,11 @@ noncomputable def defFactor (T : Finset (Fin M)) (ν : Fin M) : TensorPow M := F
 theorem defFactor_eq_weighted_sum (T : Finset (Fin M)) (ν : Fin M) :
     F.defFactor T ν = epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν) := by
   by_cases h : ν ∈ T
-  · simp [defFactor, rFactor, epsVal, epsC, h]
-  · simp [defFactor, rFactor, epsVal, epsC, h]
+  · rw [defFactor, epsVal_of_mem h, rFactor_one, epsC_of_mem h, sub_self, one_smul_tensorPow, zero_smul_tensorPow,
+      matrix_add_zero_matrix_tensorPow]
+  · rw [defFactor, epsVal_of_notMem h, rFactor_zero, epsC_of_notMem h, complex_sub_eq_add_neg,
+      complex_neg_eq_ofReal_neg_one_mul 0, complex_times_zero_is_zero, complex_numbers_form_a_field_add_zero,
+      one_smul_tensorPow, zero_smul_tensorPow, zero_matrix_plus_matrix_tensorPow]
 
 theorem defFactor_of_mem' {T : Finset (Fin M)} {ν : Fin M} (h : ν ∈ T) : F.defFactor T ν = F.nOp ν := by
   rw [defFactor, epsVal_of_mem h, rFactor_one]
@@ -654,7 +658,7 @@ theorem sum_Qproj_step2 {r : ℕ} (F : CheckFermi (r + 1)) :
 /-- **原文 (2)**: `Σ_ε Q̌_ε = I`。Lean の和は `𝓜̌` の部分集合の上の `Finset.sum` で、`M = r + 1` では語の上の和
 （`sum_Qproj_step2`）へ付け替える。`M = 0` は人手の主張の外で、和は `Q̌_∅ = I` の 1 項（下流が `M` を限らないため）。 -/
 theorem sum_Qproj : ∀ {M : ℕ} (F : CheckFermi M), ∑ T : Finset (Fin M), F.Qproj T = 1
-  | 0, F => by simp [Qproj_zero]
+  | 0, F => by rw [Finset.univ_unique, Finset.sum_singleton, Qproj_zero]
   | r + 1, F =>
     calc ∑ T : Finset (Fin (r + 1)), F.Qproj T
         = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (wordFinset ε) :=
@@ -990,13 +994,11 @@ theorem trace_Qproj_step4 {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r
     _ = 1 := (complex_pow_zero_and_succ 2).1            -- `def_power_of_complex_number` の `z^0 := 1_ℂ`（`z → 2`）
 
 /-- **原文 (4) 前半**: `tr(Q̌_ε) = 1`。`M = r + 1` は `trace_Qproj_step4`。人手の主張の外の `M = 0` は `Q̌ = I` で、
-`𝓘_0` の元が 1 個なので `tr(I) = 1`（下流が `M` を限らないため）。 -/
+`tr(I) = 2^0 = 1`（下流が `M` を限らないため）。 -/
 theorem trace_Qproj : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), tensorPowTrace (card_conf_is_at_least_one M) (F.Qproj T) = 1
   | 0, F, T => by
-    rw [Qproj_zero]
-    show (1 : TensorPow 0).trace = 1                     -- `tensorPowTrace` を開く（`def_trace`）
-    rw [Matrix.trace_one]
-    simp [Conf]
+    rw [Qproj_zero, CheckFermiSetup.trace_identity_base_case, Nat.sub_self]
+    exact (complex_pow_zero_and_succ 2).1
   | _ + 1, F, T => trace_Qproj_step4 F T
 
 /-! ## `ε` との交換（原文 `epsilon_anticommutes_with_check_Z_Y` (3)(4)） -/
@@ -1085,30 +1087,32 @@ theorem finiteMatrixProduct_conjTranspose :
       (finiteMatrixProduct r A)ᴴ = finiteMatrixProduct r A
   | 0, A, hA, _ => by rw [finiteMatrixProduct_zero, hA]
   | r + 1, A, hA, hc => by
-    rw [finiteMatrixProduct_succ, Matrix.conjTranspose_mul, hA,
+    rw [finiteMatrixProduct_succ, conjTranspose_mul_tensorPow, hA,
       finiteMatrixProduct_conjTranspose r _ (fun j => hA _) (fun i j => hc _ _)]
     exact matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r _ _ (fun j => hc _ _)
 
 /-- 原文 (4) 後半の 4 行目の因子の可換性: `R_ν^{(ε_ν)}R_μ^{(ε_μ)} = R_μ^{(ε_μ)}R_ν^{(ε_ν)}`。
-`check_number_operators_commute` (2) の `ň_νň_μ = ň_μň_ν` と、分配律による `(I − ň_ν)ň_μ = ň_μ(I − ň_ν)` などから出す。 -/
+`check_number_operators_commute` (2) の `ň_νň_μ = ň_μň_ν` と、`commuting_with_difference` による `(I − ň_ν)ň_μ = ň_μ(I − ň_ν)` などから出す。 -/
 theorem defFactor_comm_of_commute_nOp (T : Finset (Fin M)) (μ ν : Fin M) :
     F.defFactor T ν * F.defFactor T μ = F.defFactor T μ * F.defFactor T ν := by
   by_cases hνμ : ν = μ
   · rw [hνμ]
-  have hc : Commute (F.nOp ν) (F.nOp μ) := F.nOp_mul_nOp_of_ne hνμ
+  have hc : F.nOp ν * F.nOp μ = F.nOp μ * F.nOp ν := F.nOp_mul_nOp_of_ne hνμ
                                       -- `check_number_operators_commute` (2)
   have hfac : ∀ κ : Fin M, F.defFactor T κ = F.nOp κ ∨ F.defFactor T κ = 1 - F.nOp κ := fun κ => by
     by_cases h : κ ∈ T
     · exact Or.inl (F.defFactor_of_mem' h)
     · exact Or.inr (F.defFactor_of_notMem' h)
+  have hleft : (1 - F.nOp ν) * F.nOp μ = F.nOp μ * (1 - F.nOp ν) :=
+    (mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ (mul_identity_eq_identity_mul_step0 _) hc.symm).symm
+                                      -- `commuting_with_difference`（`G → ň_μ`、`X → I`、`W → ň_ν`）を右辺から左辺へ
   rcases hfac ν with hν | hν <;> rcases hfac μ with hμ | hμ <;> rw [hν, hμ]
-  · exact hc.eq
-  · exact ((Commute.one_right _).sub_right hc).eq
-                                      -- 分配律: `ň_ν(I − ň_μ) = ň_ν − ň_νň_μ = ň_ν − ň_μň_ν = (I − ň_μ)ň_ν`
-  · exact ((Commute.one_left _).sub_left hc).eq
-                                      -- 分配律: `(I − ň_ν)ň_μ = ň_μ − ň_νň_μ = ň_μ − ň_μň_ν = ň_μ(I − ň_ν)`
-  · exact ((Commute.one_right _).sub_right ((Commute.one_left _).sub_left hc)).eq
-                                      -- 分配律を二度
+  · exact hc
+  · exact mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ (mul_identity_eq_identity_mul_step0 _) hc
+                                      -- `commuting_with_difference`（`G → ň_ν`、`X → I`、`W → ň_μ`）
+  · exact hleft
+  · exact mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ (mul_identity_eq_identity_mul_step0 _) hleft
+                                      -- `commuting_with_difference`（`G → I − ň_ν`、`X → I`、`W → ň_μ`）
 
 end CheckFermi
 

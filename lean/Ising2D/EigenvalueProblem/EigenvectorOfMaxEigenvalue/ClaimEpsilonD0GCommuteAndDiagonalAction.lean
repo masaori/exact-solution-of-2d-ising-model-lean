@@ -27,6 +27,7 @@
 既存の関係を環の公理と有限和の分配で組み合わせるだけで、主張に固有の構造が無いので、必要十分版は置かない
 （`H1_plus_in_sigma_z_form` と同じ判断）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.DefinitionOpenChainAndBoundaryOperators
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSigmaZDiagonalAction
@@ -304,14 +305,16 @@ private theorem sum_mulVec_from_matrix (r : ℕ) (X : Fin (r + 1) → TensorPow 
     _ = (∑ j, X j * repeatedColumn v) i i := by
       rw [finite_sum_mul_of_matrices_tensorPow]
     _ = (∑ j, X j *ᵥ v) i := by
-      simp only [Matrix.sum_apply, Finset.sum_apply, ← mulVec_as_repeatedColumn]
+      rw [finite_sum_of_matrices_entrywise r _ i i, Finset.sum_apply]
+      exact Finset.sum_congr rfl fun j _ => (mulVec_as_repeatedColumn _ v i i).symm
 
 private theorem sum_smul_from_matrix (r : ℕ) (c : Fin (r + 1) → ℂ)
     (v : Conf M → ℂ) : (∑ j, c j • v) = (∑ j, c j) • v := by
   funext i
   calc
     (∑ j, c j • v) i = (∑ j, c j • repeatedColumn v) i i := by
-      simp [Matrix.sum_apply, Matrix.smul_apply, repeatedColumn]
+      rw [finite_sum_of_matrices_entrywise r _ i i, Finset.sum_apply]
+      rfl
     _ = ((∑ j, c j) • repeatedColumn v) i i := by
       rw [finite_sum_smul_one_tensorPow r c (repeatedColumn v)]
     _ = ((∑ j, c j) • v) i := by

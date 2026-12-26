@@ -86,10 +86,14 @@ Lean の和の添字は `𝓘_{M_col}`（Lean の `Conf M`）なので、有限�
 人手の前置きの `2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）は、後者の仮定 `1 ≤ n` に渡す。後者は `ι(n)` の形で返すので、`ν^{-1}` の定義域の大きさ `n` が `2_ℤ^{M_col}` であること（`hn`）と、`ι` の `Int.cast` の形を `Nat.cast` の形へ移す段を足す。 -/
 theorem trace_identity_base_case : tensorPowTrace (card_conf_is_at_least_one M) (1 : TensorPow M) = (2 : ℂ) ^ (M - 0) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
-  have hn : n = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^M}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
-    have h := finset_sum_conf_real_eq_finite_sum_over_multi_indices M n hord σ hσ (fun _ => (1 : ℝ))
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
-    exact_mod_cast h.symm
+  have hn : n = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^M}`（Lean だけの段: 全単射 `ν^{-1}` の両側の元の個数を比べる）
+    have hbij : Function.Bijective σ := by
+      refine ⟨fun a b hab => (finIndexToZZ_bijective_onto_index_set n).1 a b ?_, fun I => ?_⟩
+      · rw [← hσ a, ← hσ b, hab]
+      · obtain ⟨k, hk⟩ := hord I
+        exact ⟨k, kronecker_numbering_injective _ _ (by rw [hσ, hk])⟩
+    have h := Fintype.card_of_bijective hbij
+    rwa [Fintype.card_fin, card_conf_nat] at h
   calc tensorPowTrace (card_conf_is_at_least_one M) (1 : TensorPow M)
       = ∑ _l : Conf M, (1 : ℂ) := tensorPow_trace_identity_eq_sum_one M (card_conf_is_at_least_one M)  -- `trace_basic_properties` (3)（`n → 2_ℤ^{M_col}`、添字 `k → l`）
     _ = ∑ _l : Conf M, ((1 : ℝ) : ℂ) :=

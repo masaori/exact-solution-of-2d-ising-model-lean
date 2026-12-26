@@ -24,7 +24,7 @@
 `V_2` を `V2H2Form`（`s2`, `K2star` は独立な引数）で書いた補助の一般形 `Ising2D.VPlus`（`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。
 人手の `V_2` の値では `VPlusOfTransfer_eq_VPlus`）についての同じ主張が `VPlus_eq_smul`・`VPlus_posDef`・`trace_VPlus_pos` で、
 一般の `s2`, `K2star` で述べた章の定理（`V_plus_is_invertible`・`constant_c_value_even_sector` の Step 1 など）が使う。
-Step 2〜3 は両者に共通の `posDef_smul_expHalfS1plus_expS2_expHalfS1plus` である。
+Step 2〜3 は両者に共通の `posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real` である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
@@ -87,7 +87,7 @@ theorem VPlus_eq_smul (s2 : ℝ) (K1 K2star : ℂ) :
           real_inclusion_half_eq_inv_two.symm -- `real_inclusion_of_one_half_is_inverse_of_two`
     _ = matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) * V2H2Form M s2 K2star
           * matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) := by
-        rw [mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
+        rw [complex_numbers_form_a_field_mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2H2Form M s2 K2star
           * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
         push_cast
@@ -150,7 +150,7 @@ theorem VPlusOfTransfer_eq_smul {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
           real_inclusion_half_eq_inv_two.symm -- `real_inclusion_of_one_half_is_inverse_of_two`
     _ = matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) * V2 M K2
           * matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) := by
-        rw [mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
+        rw [complex_numbers_form_a_field_mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2 M K2
           * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
         push_cast
@@ -184,31 +184,28 @@ theorem VPlusOfTransfer_eq_smul {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
         rw [smul_mul_matrix_tensorPow]
 
 /-- 人手 `V_plus_is_positive_definite` の Step 2〜3 を、Step 1 の表示の右辺 `a_ℂ((BA)B)`（`B := exp(½S_1^{(+)})`、`A := exp(S_2)`、
-`a ∈ ℝ_{>0}`）について述べたもの。`VPlusOfTransfer_posDef` と `VPlus_posDef` が、それぞれの Step 1 の表示を書き換えてから当てる。 -/
-theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (ha : 0 < a) :
+`a ∈ ℝ_{>0}`）について、人手どおり `K_1, K_2^* ∈ ℝ` で述べたもの。`VPlusOfTransfer_posDef` が Step 1 の表示を書き換えてから当てる。 -/
+theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real (K1 K2star : ℝ) {a : ℝ} (ha : 0 < a) :
     IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) ((a : ℂ)
-      • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
-          * matExp ((Complex.I * K2star) • H2 M)
-          * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)))) := by
-  set B := matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) with hB
-  set A := matExp ((Complex.I * K2star) • H2 M) with hA
-  -- Step 2: `S_1^{(+)}` は実対称（`iH_is_real_symmetric`。Lean の `K1 : ℂ` を `star K1 = K1` から `((K_1).re)_ℂ` と読む）、
+      • (matExp ((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M))
+          * matExp ((Complex.I * (K2star : ℂ)) • H2 M)
+          * matExp ((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M)))) := by
+  set B := matExp ((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M)) with hB
+  set A := matExp ((Complex.I * (K2star : ℂ)) • H2 M) with hA
+  -- Step 2: `S_1^{(+)}` は実対称（`iH_is_real_symmetric`）、
   -- したがってエルミート（`real_symmetric_matrix_is_hermitian`、`n → 2^{M_col}`、`A → S_1^{(+)}`）
-  have hS1sym : MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * K1) • H1plus M) := by
-    rw [← real_coefficient_of_star_eq hK1]
-    exact (S1plus_isRealSymmetric_and_isHermitian K1.re).1  -- `iH_is_real_symmetric`
-  have hS1herm : ((Complex.I * K1) • H1plus M).IsHermitian :=
+  have hS1sym : MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K1 : ℂ)) • H1plus M) := by
+    exact (S1plus_isRealSymmetric_and_isHermitian K1).1  -- `iH_is_real_symmetric`
+  have hS1herm : ((Complex.I * (K1 : ℂ)) • H1plus M).IsHermitian :=
     real_symmetric_isHermitian_tensorPow _ hS1sym           -- `real_symmetric_matrix_is_hermitian`
   -- Step 2: `S_2` は実対称（`iH_is_real_symmetric`）、したがってエルミート（`real_symmetric_matrix_is_hermitian`、`A → S_2`）
-  have hS2sym : MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * K2star) • H2 M) := by
-    rw [← real_coefficient_of_star_eq hK2]
-    exact (S2_isRealSymmetric_and_isHermitian K2star.re).1  -- `iH_is_real_symmetric`
-  have hS2herm : ((Complex.I * K2star) • H2 M).IsHermitian :=
+  have hS2sym : MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K2star : ℂ)) • H2 M) := by
+    exact (S2_isRealSymmetric_and_isHermitian K2star).1  -- `iH_is_real_symmetric`
+  have hS2herm : ((Complex.I * (K2star : ℂ)) • H2 M).IsHermitian :=
     real_symmetric_isHermitian_tensorPow _ hS2sym           -- `real_symmetric_matrix_is_hermitian`
   -- Step 2: `\tfrac12 S_1^{(+)}` もエルミート（`real_multiple_of_hermitian_is_hermitian`、`α → 1/2`、`A → S_1^{(+)}`）。
   -- 主張の略記 `\tfrac12 S_1^{(+)} = (\tfrac12)_ℂ S_1^{(+)}` の `(\tfrac12)_ℂ` は、Lean の `(1 / 2 : ℂ)` と `((1 / 2 : ℝ) : ℂ)` の読み替えで受ける
-  have hS1 : ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)).IsHermitian := by
+  have hS1 : ((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M)).IsHermitian := by
     have h := real_multiple_isHermitian_tensorPow (1 / 2) hS1herm  -- `real_multiple_of_hermitian_is_hermitian`
     have hhalf : ((1 / 2 : ℝ) : ℂ) = (1 / 2 : ℂ) := by push_cast; rfl
     rwa [hhalf] at h
@@ -218,7 +215,7 @@ theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ
     -- `exp_hermitian_is_positive_definite`（`S → ½S_1^{(+)}`）で正定値、`def_hermitian_positive_definite` よりとくにエルミート
     exact (posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hS1).1
   -- Step 2: `B' := exp(-½S_1^{(+)})` は `B'B = I` を満たす（`exp_of_negative_is_left_inverse`、`A → ½S_1^{(+)}`）
-  have hBinv : matExp (-((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))) * B = 1 := by
+  have hBinv : matExp (-((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M))) * B = 1 := by
     rw [hB]
     exact matExp_neg_mul_matExp_tensorPow _
   -- Step 2: `A` は正定値（`exp_hermitian_is_positive_definite`）
@@ -236,17 +233,26 @@ theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ
   refine positive_real_multiple_preserves_positive_definite_tensorPow hBAB ?_
   exact ha
 
+/-- `posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real` を、`star K = K` を満たす係数 `K : ℂ` で読んだもの
+（`real_coefficient_of_star_eq` で `K = (K.re)_ℂ` と読み替える。補助の一般形 `VPlus` が使う）。 -/
+theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ}
+    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (ha : 0 < a) :
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) ((a : ℂ)
+      • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
+          * matExp ((Complex.I * K2star) • H2 M)
+          * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)))) := by
+  rw [← real_coefficient_of_star_eq hK1, ← real_coefficient_of_star_eq hK2]
+  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real K1.re K2star.re ha
+
 /-- **原文 `V_plus_is_positive_definite`**: 人手 `def_V_plus` の `V^{(+)}`（`V_2` は `def_transfer_matrix` の `V_2`、`K_1 ∈ ℝ`、`K_2 > 0`）は正定値。
-Step 1 は `VPlusOfTransfer_eq_smul`、Step 2〜3 は `posDef_smul_expHalfS1plus_expS2_expHalfS1plus`。Step 3 の
+Step 1 は `VPlusOfTransfer_eq_smul`、Step 2〜3 は `posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real`。Step 3 の
 `(2s_2)^{M/2} = (2 sinh 2K_2)^{M/2} ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）は `V2_prefactor_pos`。 -/
 theorem VPlusOfTransfer_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlusOfTransfer M (K1 : ℂ) K2) := by
   -- Step 1（`V_plus_is_positive_definite` の表示）
   rw [VPlusOfTransfer_eq_smul hK2]
-  -- Step 2〜3。`K_1`・`K_2^*` は ℝ の元の包含なので共役で変わらない（`complex_conjugate_of_real_inclusion`）
-  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus
-    (by rw [Complex.star_def, Complex.conj_ofReal]) (by rw [Complex.star_def, Complex.conj_ofReal])
-    (V2_prefactor_pos hK2 M)
+  -- Step 2〜3（`K_1`・`K_2^* ∈ ℝ`）
+  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real K1 (Kstar K2) (V2_prefactor_pos hK2 M)
 
 /-- `V_2` を `V2H2Form`（`s2`, `K2star` は独立な引数）で書いた補助の一般形 `VPlus` が正定値であること
 （`V_plus_is_positive_definite` の Step 1 を `VPlus_eq_smul` で、Step 2〜3 を同じ補題で）。 -/

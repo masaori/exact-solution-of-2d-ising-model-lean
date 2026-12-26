@@ -1087,6 +1087,11 @@ XA_\nu^{\delta}
         math(String.raw`\Pi' = \prod_{j=1}^{M_{\mathrm{col}}-1}A_{s(j)}`),
         " with ",
         math(String.raw`s(j) \neq \mu`),
+        " (",
+        ref("index_skipping_map_never_takes_skipped_index"),
+        ", ",
+        math(String.raw`m \to M_{\mathrm{col}}-1,\ k \to \mu`),
+        ")",
         "), we have, by ",
         ref("matrix_commuting_with_each_factor_commutes_with_finite_product"),
         ", ",
@@ -1243,7 +1248,9 @@ A_\mu^{\epsilon}q
         math(String.raw`-1`),
         " gives ",
         math(String.raw`\eta_\epsilon = -\eta_{\epsilon'}`),
-        ", and",
+        " (",
+        ref("double_negation_in_cc"),
+        "), and",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -1292,7 +1299,7 @@ A_\mu^{\epsilon}q
 \text{ expressed in terms of } \eta_{(1,\dots,1)} \text{}`,
     },
     labels: ["trace_of_epsilon_V_plus_via_check_eigenvalues"],
-    lean: ["Ising2D.VPlusData.trace_epsilon_mul_V", "Ising2D.VPlusData.traceFactor_pos", "Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos", "Ising2D.VPlusData.trace_epsilon_mul_V_step1", "Ising2D.checkU_prod_eq_neg_one_pow", "Ising2D.checkU_prod_univ_eq_neg_one_pow", "Ising2D.VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH", "Ising2D.VPlusData.checkT_eq_prod_checkW_mul", "Ising2D.VPlusData.sum_checkT_eq_traceFactor", "Ising2D.VPlusData.trace_epsilon_mul_V_step5", "Ising2D.VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six", "Ising2D.VPlusData.gam_half_pos", "Ising2D.VPlusData.sinh_gam_half_pos", "Ising2D.VPlusData.two_sinh_gam_half_pos", "Ising2D.VPlusData.prod_two_sinh_gam_half_pos", "Ising2D.VPlusData.traceFactor_pos_step6", "Ising2D.VPlusData.eta_univ_eq_one_of_trace_pos_step7", "Ising2D.VPlusData.trace_pos_of_eta_univ_eq_one_step7", "Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos_step7"],
+    lean: ["Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos", "Ising2D.VPlusData.trace_epsilon_mul_V_step1", "Ising2D.checkU_prod_eq_neg_one_pow", "Ising2D.checkU_prod_univ_eq_neg_one_pow", "Ising2D.VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH", "Ising2D.VPlusData.checkT_eq_prod_checkW_mul", "Ising2D.VPlusData.sum_checkT_eq_traceFactor", "Ising2D.VPlusData.trace_epsilon_mul_V_step5", "Ising2D.VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six", "Ising2D.VPlusData.gam_half_pos", "Ising2D.VPlusData.sinh_gam_half_pos", "Ising2D.VPlusData.two_sinh_gam_half_pos", "Ising2D.VPlusData.prod_two_sinh_gam_half_pos", "Ising2D.VPlusData.traceFactor_pos_step6", "Ising2D.VPlusData.eta_univ_eq_one_of_trace_pos_step7", "Ising2D.VPlusData.trace_pos_of_eta_univ_eq_one_step7", "Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos_step7"],
     statement: [
       paragraph([
         "For ",
@@ -1764,7 +1771,7 @@ A_\mu^{\epsilon}q
 &= \gamma(\tilde\theta_\mu)\cdot 2^{-1}
 &&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \gamma(\tilde\theta_\mu),\ z \to 2)\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{: a product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{); applied to }\gamma(\tilde\theta_\mu) > 0\ \text{and}\ 0 < 2^{-1}\ \text{}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{applied to }\gamma(\tilde\theta_\mu) > 0\ \text{and}\ 0 < 2^{-1}\ \text{}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -1778,7 +1785,7 @@ A_\mu^{\epsilon}q
         String.raw`\begin{aligned}
 2\sinh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right)
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{: a product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{); applied to }\blkref{real_zero_less_than_two}\ \text{:}\ 0 < 2\ \text{and the preceding chain}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{applied to }\blkref{real_zero_less_than_two}\ \text{:}\ 0 < 2\ \text{and the preceding chain}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -1794,7 +1801,7 @@ A_\mu^{\epsilon}q
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}}2\sinh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right)
 &&\bigl(\because\ \varkappa\ \text{as set}\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{: a product of positive numbers is positive (}\mathbb{R}\ \text{is an ordered field, }\blkref{set_and_algebra_notation}\text{); applied to }\blkref{def_second_transfer_matrix_prefactor}\ \text{:}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{and the preceding chain}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{applied to }\blkref{def_second_transfer_matrix_prefactor}\ \text{:}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{and the preceding chain}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -2356,7 +2363,7 @@ D_0f_{\iota(s)}
 &=\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\right)f_{\iota(s)}
 &&\bigl(\because\ \blkref{def_D0_open_chain_operator}\bigr)\\
 &=\sum_{m=1}^{M_{\mathrm{col}}-1}\Bigl((\sigma_m^z\sigma_{m+1}^z)f_{\iota(s)}\Bigr)
-&&\bigl(\because\ \blkref{finite_sum_of_matrices_distributes_in_left_factor}\ (r\to M_{\mathrm{col}}-1)\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_distributes_in_left_factor}\ (r\to M_{\mathrm{col}}-1)\text{; entries of the finite sum of vectors by }\blkref{finite_sum_of_matrices_entrywise}\bigr)\\
 &=\sum_{m=1}^{M_{\mathrm{col}}-1}\Bigl(\bigl(s(m)s(m+1)\bigr)_{\mathbb{C}}f_{\iota(s)}\Bigr)
 &&\bigl(\because\ \text{the equality of the Preparation applied simultaneously to each }m\text{}\bigr)\\
 &=\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\bigl(s(m)s(m+1)\bigr)_{\mathbb{C}}\right)f_{\iota(s)}
@@ -2946,7 +2953,7 @@ D_0G
 &= 2\prod_{m=1}^{M_{\mathrm{col}}-1}\left(2\cosh K\right)
    \quad \left(\because \blkref{def_cosh_sinh}\ \text{:}\ \cosh\ (x \to K)\text{ applied from the right-hand side to the left-hand side, to each factor}\right) \\
 &= 2\left(2\cosh K\right)^{M_{\mathrm{col}}-1}
-   \quad (\because \text{the definition in the claim } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\cosh K,\ n \to M_{\mathrm{col}}-1))
+   \quad (\because \text{the definition in the claim } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\cosh K,\ n \to M_{\mathrm{col}}-1)\text{; }\blkref{finite_product_of_constant_real_is_power})
 \end{aligned}`,
       ),
     ],
@@ -3169,7 +3176,7 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 &= 2\prod_{m=1}^{M_{\mathrm{col}}-1}\left(2\sinh K\right)
    \quad \left(\because \blkref{def_cosh_sinh}\ \text{for}\ \sinh\ (x \to K)\text{ from the right-hand side to the left-hand side, applied to each factor}\right) \\
 &= 2\left(2\sinh K\right)^{M_{\mathrm{col}}-1}
-   \quad (\because \text{the definition in the claim, } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\sinh K,\ n \to M_{\mathrm{col}}-1))
+   \quad (\because \text{the definition in the claim, } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\sinh K,\ n \to M_{\mathrm{col}}-1)\text{; }\blkref{finite_product_of_constant_real_is_power})
 \end{aligned}`,
       ),
     ],
@@ -3218,11 +3225,11 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 \cosh K &> 0
    \quad (\because \blkref{cosh_sinh_basic_properties}\ (1)\ (x \to K)) \\
 2\cosh K &> 0
-   \quad (\because 2>0\text{ and the preceding line; the product of positive real numbers is positive}) \\
+   \quad (\because \blkref{real_zero_less_than_two}\text{ and the preceding line; }\blkref{real_product_of_positives_is_positive}) \\
 \sinh K &> 0
    \quad (\because \blkref{cosh_sinh_basic_properties}\ (3)\ (x \to K>0)) \\
 2\sinh K &> 0
-   \quad (\because 2>0\text{ and the preceding line; the product of positive real numbers is positive}) \\
+   \quad (\because \blkref{real_zero_less_than_two}\text{ and the preceding line; }\blkref{real_product_of_positives_is_positive}) \\
 \prod_{j=1}^{M_{\mathrm{col}}-1}(2\cosh K) &> 0
    \quad (\because \blkref{finite_product_of_positive_reals_is_positive}\ (m \to M_{\mathrm{col}}-1\in\mathbb Z_{\geq1},\ r_j \to 2\cosh K)) \\
 \prod_{j=1}^{M_{\mathrm{col}}-1}(2\sinh K) &> 0
@@ -3236,9 +3243,9 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 &=2\left(2\cosh K\right)^{M_{\mathrm{col}}-1}
    \quad (\because \blkref{open_chain_partition_sum}) \\
 &=2\prod_{j=1}^{M_{\mathrm{col}}-1}\left(2\cosh K\right)
-   \quad (\because \blkref{open_chain_partition_sum}\text{: the definition of the power in the claim}) \\
+   \quad (\because \blkref{open_chain_partition_sum}\text{: the definition of the power in the claim; }\blkref{finite_product_of_constant_real_is_power}) \\
 &>0
-   \quad (\because \text{from the preparation above, }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\cosh K)>0\text{, and }2>0\text{; the product of positive real numbers is positive})
+   \quad (\because \text{from the preparation above, }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\cosh K)>0\text{, and }\blkref{real_zero_less_than_two}\text{; }\blkref{real_product_of_positives_is_positive})
 \end{aligned}`,
       ),
       displayMath(
@@ -3247,9 +3254,9 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 &=2\left(2\sinh K\right)^{M_{\mathrm{col}}-1}
    \quad (\because \blkref{open_chain_endpoint_product_sum}) \\
 &=2\prod_{j=1}^{M_{\mathrm{col}}-1}\left(2\sinh K\right)
-   \quad (\because \blkref{open_chain_endpoint_product_sum}\text{: the definition of the power in the claim}) \\
+   \quad (\because \blkref{open_chain_endpoint_product_sum}\text{: the definition of the power in the claim; }\blkref{finite_product_of_constant_real_is_power}) \\
 &>0
-   \quad (\because \text{from the preparation above, }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\sinh K)>0\text{, and }2>0\text{; the product of positive real numbers is positive})
+   \quad (\because \text{from the preparation above, }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\sinh K)>0\text{, and }\blkref{real_zero_less_than_two}\text{; }\blkref{real_product_of_positives_is_positive})
 \end{aligned}`,
       ),
     ],
@@ -4023,7 +4030,11 @@ V_1^{(+)}
         math(String.raw`(-s(m))s(m) = -1`),
         " over ",
         math(String.raw`m = 1,\dots,M_{\mathrm{col}}`),
-        " gives ",
+        " gives, by ",
+        ref("finite_sum_of_constant_real_number"),
+        " and ",
+        ref("real_times_negation_is_negation_of_product"),
+        ", ",
         math(String.raw`(V_2)_{\mathrm{ord}(s),\mathrm{ord}(s)} = \bigl(\exp(K_2M_{\mathrm{col}})\bigr)_{\mathbb{C}}`),
         " and ",
         math(String.raw`(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)} = \bigl(\exp(-K_2M_{\mathrm{col}})\bigr)_{\mathbb{C}}`),
@@ -4060,7 +4071,7 @@ V_1^{(+)}
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(\varepsilon_{\mathrm{ord}(s),\mathrm{ord}(-s)}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
 &&(\because \blkref{mat_mult}\ \text{and (b); } \blkref{finite_sum_with_single_nonzero_term}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(1_{\mathbb{C}}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
-&&(\because \text{(b):}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}\ \text{(by the definition of}\ -s\ \text{in the Preparation,}\ (-(-s))(m) = -(-s(m)) = s(m)\text{)}) \\
+&&(\because \text{(b):}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}\ \text{(by the definition of}\ -s\ \text{in the Preparation,}\ (-(-s))(m) = -(-s(m)) = s(m)\text{; }\blkref{real_double_negation}\text{)}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
 &&(\because \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity}) \\
 &= \Bigl(\exp\bigl(K_1E(s)\bigr)\Bigr)_{\mathbb{C}}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
@@ -4156,10 +4167,19 @@ V_1^{(+)}
         math(String.raw`x^{n} := \prod_{j=1}^{n}x`),
         " (",
         ref("def_finite_product_of_real_numbers"),
+        ", ",
+        ref("finite_product_of_constant_real_is_power"),
         "; ",
         math(String.raw`M_{\mathrm{col}}-1 \geq 1`),
         ") and ",
         math(String.raw`\sum_{j=1}^{M_{\mathrm{col}}}(\mp K_2) = \mp K_2M_{\mathrm{col}}`),
+        " (",
+        ref("finite_sum_of_constant_real_number"),
+        "; for ",
+        math(String.raw`-K_2`),
+        ", also ",
+        ref("real_negation_times_is_negation_of_product"),
+        ")",
         ", the real number inside the parentheses equals",
       ]),
       displayMath(
@@ -4214,7 +4234,9 @@ V_1^{(+)}
         ref("real_exp_positive"),
         ", ",
         math(String.raw`\exp(\mp K_2M_{\mathrm{col}}) > 0`),
-        ". Since a product of positive real numbers is positive, the two terms on the left-hand side of the last chain of Step 5 are both positive, and since a sum of positive real numbers is positive, the left-hand side is positive. Since it equals the right-hand side, ",
+        ". By ",
+        ref("real_product_of_positives_is_positive"),
+        ", the two terms on the left-hand side of the last chain of Step 5 are both positive, and since a sum of positive real numbers is positive, the left-hand side is positive. Since it equals the right-hand side, ",
         math(String.raw`\left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} + \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}} \in \mathbb{R}_{>0}`),
         ".",
       ]),

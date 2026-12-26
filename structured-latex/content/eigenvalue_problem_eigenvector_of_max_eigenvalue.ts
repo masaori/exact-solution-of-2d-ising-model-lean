@@ -1079,6 +1079,11 @@ XA_\nu^{\delta}
         math(String.raw`\Pi' = \prod_{j=1}^{M_{\mathrm{col}}-1}A_{s(j)}`),
         " で ",
         math(String.raw`s(j) \neq \mu`),
+        "（",
+        ref("index_skipping_map_never_takes_skipped_index"),
+        "。",
+        math(String.raw`m \to M_{\mathrm{col}}-1,\ k \to \mu`),
+        "）",
         "）とおくと、",
         ref("matrix_commuting_with_each_factor_commutes_with_finite_product"),
         " より ",
@@ -1235,7 +1240,9 @@ A_\mu^{\epsilon}q
         math(String.raw`-1`),
         " を掛けると ",
         math(String.raw`\eta_\epsilon = -\eta_{\epsilon'}`),
-        " であり、",
+        "（",
+        ref("double_negation_in_cc"),
+        "）であり、",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -1284,7 +1291,7 @@ A_\mu^{\epsilon}q
 \text{ を } \eta_{(1,\dots,1)} \text{ で表す}`,
     },
     labels: ["trace_of_epsilon_V_plus_via_check_eigenvalues"],
-    lean: ["Ising2D.VPlusData.trace_epsilon_mul_V", "Ising2D.VPlusData.traceFactor_pos", "Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos", "Ising2D.VPlusData.trace_epsilon_mul_V_step1", "Ising2D.checkU_prod_eq_neg_one_pow", "Ising2D.checkU_prod_univ_eq_neg_one_pow", "Ising2D.VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH", "Ising2D.VPlusData.checkT_eq_prod_checkW_mul", "Ising2D.VPlusData.sum_checkT_eq_traceFactor", "Ising2D.VPlusData.trace_epsilon_mul_V_step5", "Ising2D.VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six", "Ising2D.VPlusData.gam_half_pos", "Ising2D.VPlusData.sinh_gam_half_pos", "Ising2D.VPlusData.two_sinh_gam_half_pos", "Ising2D.VPlusData.prod_two_sinh_gam_half_pos", "Ising2D.VPlusData.traceFactor_pos_step6", "Ising2D.VPlusData.eta_univ_eq_one_of_trace_pos_step7", "Ising2D.VPlusData.trace_pos_of_eta_univ_eq_one_step7", "Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos_step7"],
+    lean: ["Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos", "Ising2D.VPlusData.trace_epsilon_mul_V_step1", "Ising2D.checkU_prod_eq_neg_one_pow", "Ising2D.checkU_prod_univ_eq_neg_one_pow", "Ising2D.VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH", "Ising2D.VPlusData.checkT_eq_prod_checkW_mul", "Ising2D.VPlusData.sum_checkT_eq_traceFactor", "Ising2D.VPlusData.trace_epsilon_mul_V_step5", "Ising2D.VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six", "Ising2D.VPlusData.gam_half_pos", "Ising2D.VPlusData.sinh_gam_half_pos", "Ising2D.VPlusData.two_sinh_gam_half_pos", "Ising2D.VPlusData.prod_two_sinh_gam_half_pos", "Ising2D.VPlusData.traceFactor_pos_step6", "Ising2D.VPlusData.eta_univ_eq_one_of_trace_pos_step7", "Ising2D.VPlusData.trace_pos_of_eta_univ_eq_one_step7", "Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos_step7"],
     statement: [
       paragraph([
         ref("epsilon_eigenvalue_on_check_Q"),
@@ -1752,7 +1759,7 @@ A_\mu^{\epsilon}q
 &= \gamma(\tilde\theta_\mu)\cdot 2^{-1}
 &&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \gamma(\tilde\theta_\mu),\ z \to 2)\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）に、}\gamma(\tilde\theta_\mu) > 0\ \text{と}\ 0 < 2^{-1}\ \text{を当てる}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{に、}\gamma(\tilde\theta_\mu) > 0\ \text{と}\ 0 < 2^{-1}\ \text{を当てる}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -1766,7 +1773,7 @@ A_\mu^{\epsilon}q
         String.raw`\begin{aligned}
 2\sinh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right)
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）に、}\blkref{real_zero_less_than_two}\ \text{の}\ 0 < 2\ \text{と直前の鎖を当てる}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{に、}\blkref{real_zero_less_than_two}\ \text{の}\ 0 < 2\ \text{と直前の鎖を当てる}\bigr)
 \end{aligned}`,
       ),
       displayMath(
@@ -1782,7 +1789,7 @@ A_\mu^{\epsilon}q
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}}2\sinh\!\left(\frac{\gamma(\tilde\theta_\mu)}{2}\right)
 &&\bigl(\because\ \varkappa\ \text{の置き方}\bigr)\\
 &> 0
-&&\bigl(\because\ \mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）に、}\blkref{def_second_transfer_matrix_prefactor}\ \text{の}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{と直前の鎖を当てる}\bigr)
+&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \text{に、}\blkref{def_second_transfer_matrix_prefactor}\ \text{の}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{と直前の鎖を当てる}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -2340,7 +2347,7 @@ D_0f_{\iota(s)}
 &=\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\right)f_{\iota(s)}
 &&\bigl(\because\ \blkref{def_D0_open_chain_operator}\bigr)\\
 &=\sum_{m=1}^{M_{\mathrm{col}}-1}\Bigl((\sigma_m^z\sigma_{m+1}^z)f_{\iota(s)}\Bigr)
-&&\bigl(\because\ \blkref{finite_sum_of_matrices_distributes_in_left_factor}\ (r\to M_{\mathrm{col}}-1)\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_distributes_in_left_factor}\ (r\to M_{\mathrm{col}}-1)\text{。数ベクトルの有限和の成分は }\blkref{finite_sum_of_matrices_entrywise}\bigr)\\
 &=\sum_{m=1}^{M_{\mathrm{col}}-1}\Bigl(\bigl(s(m)s(m+1)\bigr)_{\mathbb{C}}f_{\iota(s)}\Bigr)
 &&\bigl(\because\ \text{準備の等式を各 }m\text{ へ同時に適用}\bigr)\\
 &=\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\bigl(s(m)s(m+1)\bigr)_{\mathbb{C}}\right)f_{\iota(s)}
@@ -2922,7 +2929,7 @@ D_0G
 &= 2\prod_{m=1}^{M_{\mathrm{col}}-1}\left(2\cosh K\right)
    \quad \left(\because \blkref{def_cosh_sinh}\ \text{の}\ \cosh\ (x \to K)\text{ を右辺から左辺へ、各因子へ}\right) \\
 &= 2\left(2\cosh K\right)^{M_{\mathrm{col}}-1}
-   \quad (\because \text{主張の } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\cosh K,\ n \to M_{\mathrm{col}}-1))
+   \quad (\because \text{主張の } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\cosh K,\ n \to M_{\mathrm{col}}-1)\text{、}\blkref{finite_product_of_constant_real_is_power})
 \end{aligned}`,
       ),
     ],
@@ -3144,7 +3151,7 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 &= 2\prod_{m=1}^{M_{\mathrm{col}}-1}\left(2\sinh K\right)
    \quad \left(\because \blkref{def_cosh_sinh}\ \text{の}\ \sinh\ (x \to K)\text{ を右辺から左辺へ、各因子へ}\right) \\
 &= 2\left(2\sinh K\right)^{M_{\mathrm{col}}-1}
-   \quad (\because \text{主張の } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\sinh K,\ n \to M_{\mathrm{col}}-1))
+   \quad (\because \text{主張の } x^{n} := \textstyle\prod_{j=1}^{n}x\ (x \to 2\sinh K,\ n \to M_{\mathrm{col}}-1)\text{、}\blkref{finite_product_of_constant_real_is_power})
 \end{aligned}`,
       ),
     ],
@@ -3192,11 +3199,11 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 \cosh K &> 0
    \quad (\because \blkref{cosh_sinh_basic_properties}\ (1)\ (x \to K)) \\
 2\cosh K &> 0
-   \quad (\because 2>0\text{ と直前の行、正の実数どうしの積は正}) \\
+   \quad (\because \blkref{real_zero_less_than_two}\text{ と直前の行、}\blkref{real_product_of_positives_is_positive}) \\
 \sinh K &> 0
    \quad (\because \blkref{cosh_sinh_basic_properties}\ (3)\ (x \to K>0)) \\
 2\sinh K &> 0
-   \quad (\because 2>0\text{ と直前の行、正の実数どうしの積は正}) \\
+   \quad (\because \blkref{real_zero_less_than_two}\text{ と直前の行、}\blkref{real_product_of_positives_is_positive}) \\
 \prod_{j=1}^{M_{\mathrm{col}}-1}(2\cosh K) &> 0
    \quad (\because \blkref{finite_product_of_positive_reals_is_positive}\ (m \to M_{\mathrm{col}}-1\in\mathbb Z_{\geq1},\ r_j \to 2\cosh K)) \\
 \prod_{j=1}^{M_{\mathrm{col}}-1}(2\sinh K) &> 0
@@ -3210,9 +3217,9 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 &=2\left(2\cosh K\right)^{M_{\mathrm{col}}-1}
    \quad (\because \blkref{open_chain_partition_sum}) \\
 &=2\prod_{j=1}^{M_{\mathrm{col}}-1}\left(2\cosh K\right)
-   \quad (\because \blkref{open_chain_partition_sum}\text{ の主張の冪の定義}) \\
+   \quad (\because \blkref{open_chain_partition_sum}\text{ の主張の冪の定義、}\blkref{finite_product_of_constant_real_is_power}) \\
 &>0
-   \quad (\because \text{上の準備の }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\cosh K)>0\text{ と }2>0\text{、正の実数どうしの積は正})
+   \quad (\because \text{上の準備の }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\cosh K)>0\text{ と }\blkref{real_zero_less_than_two}\text{、}\blkref{real_product_of_positives_is_positive})
 \end{aligned}`,
       ),
       displayMath(
@@ -3221,9 +3228,9 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
 &=2\left(2\sinh K\right)^{M_{\mathrm{col}}-1}
    \quad (\because \blkref{open_chain_endpoint_product_sum}) \\
 &=2\prod_{j=1}^{M_{\mathrm{col}}-1}\left(2\sinh K\right)
-   \quad (\because \blkref{open_chain_endpoint_product_sum}\text{ の主張の冪の定義}) \\
+   \quad (\because \blkref{open_chain_endpoint_product_sum}\text{ の主張の冪の定義、}\blkref{finite_product_of_constant_real_is_power}) \\
 &>0
-   \quad (\because \text{上の準備の }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\sinh K)>0\text{ と }2>0\text{、正の実数どうしの積は正})
+   \quad (\because \text{上の準備の }\textstyle\prod_{j=1}^{M_{\mathrm{col}}-1}(2\sinh K)>0\text{ と }\blkref{real_zero_less_than_two}\text{、}\blkref{real_product_of_positives_is_positive})
 \end{aligned}`,
       ),
     ],
@@ -3993,7 +4000,11 @@ V_1^{(+)}
         math(String.raw`(-s(m))s(m) = -1`),
         " を ",
         math(String.raw`m = 1,\dots,M_{\mathrm{col}}`),
-        " について足すと ",
+        " について足すと（",
+        ref("finite_sum_of_constant_real_number"),
+        "、",
+        ref("real_times_negation_is_negation_of_product"),
+        "）、",
         math(String.raw`(V_2)_{\mathrm{ord}(s),\mathrm{ord}(s)} = \bigl(\exp(K_2M_{\mathrm{col}})\bigr)_{\mathbb{C}}`),
         "、",
         math(String.raw`(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)} = \bigl(\exp(-K_2M_{\mathrm{col}})\bigr)_{\mathbb{C}}`),
@@ -4030,7 +4041,7 @@ V_1^{(+)}
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(\varepsilon_{\mathrm{ord}(s),\mathrm{ord}(-s)}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
 &&(\because \blkref{mat_mult}\ \text{と (b)、} \blkref{finite_sum_with_single_nonzero_term}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(1_{\mathbb{C}}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
-&&(\because \text{(b) の}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}\ \text{（準備の}\ -s\ \text{の定義により}\ (-(-s))(m) = -(-s(m)) = s(m)\text{）}) \\
+&&(\because \text{(b) の}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}\ \text{（準備の}\ -s\ \text{の定義により}\ (-(-s))(m) = -(-s(m)) = s(m)\text{。}\blkref{real_double_negation}\text{）}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
 &&(\because \blkref{complex_numbers_form_a_field}\ \text{の積の単位元}) \\
 &= \Bigl(\exp\bigl(K_1E(s)\bigr)\Bigr)_{\mathbb{C}}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
@@ -4126,10 +4137,19 @@ V_1^{(+)}
         math(String.raw`x^{n} := \prod_{j=1}^{n}x`),
         "（",
         ref("def_finite_product_of_real_numbers"),
+        "、",
+        ref("finite_product_of_constant_real_is_power"),
         "。",
         math(String.raw`M_{\mathrm{col}}-1 \geq 1`),
         "）と ",
         math(String.raw`\sum_{j=1}^{M_{\mathrm{col}}}(\mp K_2) = \mp K_2M_{\mathrm{col}}`),
+        "（",
+        ref("finite_sum_of_constant_real_number"),
+        "。",
+        math(String.raw`-K_2`),
+        " の側は、さらに ",
+        ref("real_negation_times_is_negation_of_product"),
+        "）",
         " を使って",
       ]),
       displayMath(
@@ -4184,7 +4204,9 @@ V_1^{(+)}
         ref("real_exp_positive"),
         " から ",
         math(String.raw`\exp(\mp K_2M_{\mathrm{col}}) > 0`),
-        "。正の実数の積は正なので、Step 5 の最後の鎖の左辺の二項はともに正であり、正の実数の和は正なので、左辺は正である。それが右辺に等しいので ",
+        "。",
+        ref("real_product_of_positives_is_positive"),
+        " より Step 5 の最後の鎖の左辺の二項はともに正であり、正の実数の和は正なので、左辺は正である。それが右辺に等しいので ",
         math(String.raw`\left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} + \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}} \in \mathbb{R}_{>0}`),
         " である。",
       ]),

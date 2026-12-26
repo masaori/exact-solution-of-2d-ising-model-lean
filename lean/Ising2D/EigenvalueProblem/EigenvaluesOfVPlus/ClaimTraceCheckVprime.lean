@@ -22,15 +22,11 @@ Step 2 の 1 行目（`real_inclusion_preserves_sum_over_binary_words`）は具�
 （各項に `exp_gval_step2_product`、展開は `expansion_of_finite_product_of_two_term_sums_of_real`）、続く 6 行は `prod_step2_cosh`
 （`def_half_sign_of_binary_value` の `h(1) := ½`・`h(0) := −(½)`（`halfSign_one`・`halfSign_zero`）と、ℝ の計算規則を 1 行に 1 つと、
 `def_cosh_sinh` の `cosh` を右辺から左辺へ）である。人手の `h(ε(μ))` は `halfSign (ε j)`（`ε j` は人手の `ε(finIndexToZZ M j)`）である。
-`trace_Vprime`（積の添字が `𝓜̌`）は、`M = r + 1` では Step 5 の鎖 `trace_Vprime_step5` に積の添字を `𝓜̌` へ戻す運ぶ段を足したもので、
-人手に対応する行は無い。このファイルで `trace_Vprime` を使うのは人手の範囲外の `M = 0` の枝（`trace_Vprime_inv`・`trace_Vprime_pos`）だけで、
-人手の範囲外の `M = 0` は mathlib の `Matrix.trace_sum`・`Matrix.trace_smul` と `sum_exp_gval` で閉じる。
 
 ## 原文 Step 3 との対応
 
 Step 3 のトレースの 9 行の鎖は `trace_Vprime_inv_step3` の `calc` と 1 対 1 である（5 行目だけが `eigenvalues_of_inverse_of_check_Vprime`
-（`Vprime_inv_mul_Qproj`）を引き、ほかは Step 1 の鎖と Step 2 の 1 行目と同じ根拠）。人手の `(V̌')^{-1}` は `↑(F.VprimeUnits g)⁻¹` で、
-`trace_Vprime_inv` の左辺の `F.Vprime (fun i => -(g i))` へは `VprimeUnits_inv` で付け替える。
+（`Vprime_inv_mul_Qproj`）を引き、ほかは Step 1 の鎖と Step 2 の 1 行目と同じ根拠）。人手の `(V̌')^{-1}` は `↑(F.VprimeUnits g)⁻¹` である。
 Step 3 の冒頭の `exp(−ǧ(ε))` の 5 行の鎖は `exp_neg_gval_step3_product` の `calc` と 1 対 1 である（ℝ の `−(ab) = (−a)b` は `real_negation_times_is_negation_of_product` を右辺から左辺へ。
 `finite_sum_of_negated_real_numbers` は同名の具体版を引く）。トレースの鎖の 10・11 行目は `sum_exp_neg_gval_step3_expansion`
 （Step 2 の `sum_exp_gval_step2_expansion` と同じ並び）、続く 6 行は Step 2 の `prod_step2_cosh` を `γ → −γ`（`g → fun i => -(g i)`）で使う段で、
@@ -48,7 +44,7 @@ Step 1 の鎖 `trace_Vprime_step1` を右辺から左辺へ）は、`trace_Vprim
 
 `tr(V̌') = Σ_ε(exp ǧ(ε))_ℂ = (Σ_ε exp ǧ(ε))_ℂ = (Π_μ 2cosh(γ(θ̃_μ)/2))_ℂ` の 3 行は `trace_Vprime_step5` の `calc` と 1 対 1 である。
 主張の `∃ r ∈ ℝ_{>0}, tr(V̌') = (r)_ℂ` の形の `trace_Vprime_pos` は、人手の範囲 `M = r + 1` で `r` に人手の積（添字 `{1, …, M_col}`）を取り、
-`prod_two_cosh_half_pos_step4` と `trace_Vprime_step5` を組むだけで、`trace_Vprime`（積の添字が `𝓜̌`）を通らない。
+`prod_two_cosh_half_pos_step4` と `trace_Vprime_step5` を組むだけである。
 
 ## 章 009 との違い
 
@@ -95,14 +91,6 @@ noncomputable def VprimeUnits (g : CheckIdx M → ℝ) : (TensorPow M)ˣ := matE
 @[simp]
 theorem VprimeUnits_val (g : CheckIdx M → ℝ) :
     ((F.VprimeUnits g : (TensorPow M)ˣ) : TensorPow M) = F.Vprime g := rfl
-
-/-- **原文 `trace_of_check_Vprime` の `(V̌')^{-1} = exp(-X̌)`**。 -/
-theorem VprimeUnits_inv (g : CheckIdx M → ℝ) :
-    (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-      = F.Vprime (fun i => -(g i)) := by
-  change matExp (-F.Xop g) = F.Vprime (fun i => -(g i))
-                                                        -- `def_check_Vprime` (2): `(V̌')^{-1} = exp(-X̌)`（単元 `VprimeUnits` の逆元）
-  rw [Vprime, F.Xop_neg g]                              -- `exp(-X̌)` を `ǧ ↦ -ǧ` の `V̌'` の形へ（運ぶ段。人手の行は無い）
 
 /-- **原文 `eigenvalues_of_inverse_of_check_Vprime`** の 11 行の鎖:
 `(V̌')^{-1}Q̌_ε = (V̌')^{-1}(1_ℂQ̌_ε) = (V̌')^{-1}((exp 0)_ℂQ̌_ε) = (V̌')^{-1}((exp(−ǧ+ǧ))_ℂQ̌_ε)
@@ -175,35 +163,11 @@ theorem exp_gval_step2_product {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : Chec
         rw [gval]                                       -- `eigenvalues_of_check_Vprime` の `ǧ` の定義
     _ = Real.exp (∑ j : Fin (r + 1), g (checkIdxOfFin j) * halfSign (ε j)) :=
         congrArg Real.exp
-          (Fintype.sum_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _ hterm).symm
+          (Fintype.sum_equiv (Equiv.ofBijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩) _ _ hterm).symm
                                                         -- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌}` を `Σ_{μ=1}^{M_col}` へ。
                                                         -- Lean は `μ = finIndexToZZ M j` の全単射で添字を付け替える）
     _ = ∏ j : Fin (r + 1), Real.exp (g (checkIdxOfFin j) * halfSign (ε j)) :=
         real_exp_of_finite_sum r _                      -- `real_exp_of_finite_sum`（`m → M_col`、`j → μ`、`x_j → γ(θ̃_μ)h(ε(μ))`）
-
-/-- 各因子の展開: `exp(ǧ(ε)) = ∏_μ (μ ∈ T ? e^{γ_μ/2} : e^{-γ_μ/2})`。
-`M = r + 1` の証明は、`exp_gval_step2_product` で積へ移し、積の添字を `𝓜̌` へ戻して各因子を書き換えて閉じる。`M = 0` は mathlib の `Real.exp_sum` で閉じる。
-この定理は人手の行を持たない（`sum_exp_gval` だけが使い、人手の Step 2 は `trace_Vprime` が `sum_exp_gval_step2_expansion`・`prod_step2_cosh` で 1 対 1 に通る）。 -/
-theorem exp_gval_eq_prod (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
-    Real.exp (F.gval g T)
-      = ∏ i : CheckIdx M, (if i ∈ T then Real.exp (g i / 2) else Real.exp (-(g i / 2))) := by
-  match M, F, g, T with
-  | 0, F, g, T =>
-    rw [gval, Real.exp_sum]
-    refine Finset.prod_congr rfl fun i _ => ?_
-    by_cases hT : i ∈ T
-    · rw [binOfMem_of_mem hT, halfSign_one, if_pos hT]; ring_nf
-    · rw [binOfMem_of_not_mem hT, halfSign_zero, if_neg hT]; ring_nf
-  | r + 1, F, g, T =>
-    obtain ⟨ε, rfl⟩ := finsetOfBinWord_bijective.2 T
-    rw [F.exp_gval_step2_product g ε]
-    refine Fintype.prod_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _ ?_
-    intro j
-    simp only [checkIdxOfFin_mem_finsetOfBinWord]
-    generalize ε j = e
-    fin_cases e
-    · simp [halfSign_zero]; ring_nf
-    · simp [halfSign_one]; ring_nf
 
 /-- **原文 `trace_of_check_Vprime` Step 2 の展開の 2 行**:
 `Σ_ε exp(ǧ(ε)) = Σ_ε Π_μ exp(γ(θ̃_μ)h(ε(μ))) = Π_μ (exp(γ(θ̃_μ)(1−1/2)) + exp(γ(θ̃_μ)(0−1/2)))`
@@ -279,41 +243,6 @@ theorem prod_step2_cosh {r : ℕ} (g : CheckIdx (r + 1) → ℝ) :
                                                         -- （`def_cosh_sinh` は Lean で定義し直していない。mathlib の `Real.cosh` の
                                                         -- 等式 `Real.cosh_eq` が、人手の定義の式そのものとしてその役を担う）
 
-/-- `∑_ε e^{ǧ(ε)} = ∏_μ 2 cosh(γ(θ~_μ)/2)`（mathlib の `Finset.prod_add`・`Real.cosh_eq` で閉じる）。
-人手の行とは 1 対 1 でなく、このファイルでは人手の範囲外の `M = 0` の `trace_Vprime` だけが使う
-（人手の範囲 `M = r + 1` の Step 2 は `sum_exp_gval_step2_expansion`・`prod_step2_cosh`）。 -/
-theorem sum_exp_gval (g : CheckIdx M → ℝ) :
-    ∑ T : Finset (CheckIdx M), Real.exp (F.gval g T)
-      = ∏ i : CheckIdx M, (2 * Real.cosh (g i / 2)) := by
-  classical
-  have hprod : ∏ i : CheckIdx M, (Real.exp (g i / 2) + Real.exp (-(g i / 2)))
-      = ∑ T ∈ (Finset.univ : Finset (CheckIdx M)).powerset,
-          (∏ i ∈ T, Real.exp (g i / 2)) * ∏ i ∈ Finset.univ \ T, Real.exp (-(g i / 2)) :=
-    Finset.prod_add _ _ _
-  have hsplit : ∀ T : Finset (CheckIdx M),
-      (∏ i : CheckIdx M, (if i ∈ T then Real.exp (g i / 2) else Real.exp (-(g i / 2))))
-        = (∏ i ∈ T, Real.exp (g i / 2)) * ∏ i ∈ Finset.univ \ T, Real.exp (-(g i / 2)) := by
-    intro T
-    rw [Finset.prod_ite]
-    congr 1
-    · congr 1
-      ext i
-      simp
-    · congr 1
-      ext i
-      simp [Finset.mem_sdiff]
-  calc ∑ T : Finset (CheckIdx M), Real.exp (F.gval g T)
-      = ∑ T : Finset (CheckIdx M),
-          (∏ i ∈ T, Real.exp (g i / 2)) * ∏ i ∈ Finset.univ \ T, Real.exp (-(g i / 2)) := by
-        refine Finset.sum_congr rfl fun T _ => ?_
-        rw [F.exp_gval_eq_prod g T, hsplit T]
-    _ = ∏ i : CheckIdx M, (Real.exp (g i / 2) + Real.exp (-(g i / 2))) := by
-        rw [hprod, Finset.powerset_univ]
-    _ = ∏ i : CheckIdx M, (2 * Real.cosh (g i / 2)) := by
-        refine Finset.prod_congr rfl fun i _ => ?_
-        rw [Real.cosh_eq]
-        ring
-
 /-- **原文 `trace_of_check_Vprime` Step 1** の 8 行の鎖:
 `tr(V̌') = tr(V̌'I) = tr(V̌'Σ_εQ̌_ε) = tr(Σ_εV̌'Q̌_ε) = Σ_εtr(V̌'Q̌_ε) = Σ_εtr(e^{ǧ(ε)}Q̌_ε) = Σ_εe^{ǧ(ε)}tr(Q̌_ε)
 = Σ_εe^{ǧ(ε)}1_ℂ = Σ_εe^{ǧ(ε)}`（人手の `M_col` が Lean の `r + 1`）。 -/
@@ -324,7 +253,7 @@ theorem trace_Vprime_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx
       = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g * 1) := by rw [mul_identity_matrix_tensorPow]
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`（`A → V̌'`）を右辺から左辺へ
     _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))) := by
-        rw [sum_Qproj_step2 F]                          -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
+        rw [← F.sum_Qproj_eq_binWordSum, F.sum_Qproj]                          -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
     _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (binaryWordMatrixSum_tensorPow r (fun ε => F.Vprime g * F.Qproj (finsetOfBinWord ε))) := by
         rw [mul_binaryWordMatrixSum_tensorPow]          -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`C → V̌'`、`X_ε → Q̌_ε`）
@@ -341,46 +270,6 @@ theorem trace_Vprime_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx
         congr 1; funext ε; rw [F.trace_Qproj]           -- `check_joint_eigenspace_decomposition` (4) の `tr(Q̌_ε) = 1` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) := by
         congr 1; funext ε; exact complex_numbers_form_a_field_mul_one _             -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）を各項へ同時に
-
-/-- 人手の範囲外の `M = 0` の `tr(V̌') = Σ_T e^{ǧ(T)}`（mathlib の `Matrix.trace_sum`・`Matrix.trace_smul` で閉じる）。 -/
-theorem trace_Vprime_eq_finset_sum_of_mathlib (g : CheckIdx M → ℝ) :
-    tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = ((∑ T : Finset (CheckIdx M), Real.exp (F.gval g T) : ℝ) : ℂ) := by
-  classical
-  calc tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g)
-      = tensorPowTrace (card_conf_is_at_least_one M) (∑ T : Finset (CheckIdx M), F.Vprime g * F.Qproj T) := by
-        rw [← Finset.mul_sum, F.sum_Qproj, mul_one]
-    _ = ∑ T : Finset (CheckIdx M), tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g * F.Qproj T) := Matrix.trace_sum _ _
-    _ = ∑ T : Finset (CheckIdx M), ((Real.exp (F.gval g T) : ℝ) : ℂ) := by
-        refine Finset.sum_congr rfl fun T _ => ?_
-        rw [F.Vprime_mul_Qproj g T, trace_smul_tensorPow, F.trace_Qproj T, mul_one]
-    _ = ((∑ T : Finset (CheckIdx M), Real.exp (F.gval g T) : ℝ) : ℂ) := by push_cast; ring
-
-/-- `tr(V̌') = (∏_{μ∈𝓜̌} 2 cosh(γ(θ~_μ)/2))_ℂ`（積の添字が `𝓜̌`。**前因子 `2^{M-m}` は無い**）。
-人手の主張は積の添字を `{1, …, M_col}` に取る Step 5 の鎖（`trace_Vprime_step5`）で、この定理に対応する人手の行は無い。
-`M = r + 1` では Step 1 の鎖 `trace_Vprime_step1`、`binaryWordComplexSum_ofReal`、`sum_exp_gval_step2_expansion`、`prod_step2_cosh` を順に通し、
-最後の段で積の添字を `𝓜̌` へ戻す（運ぶ段）。このファイルで使うのは人手の範囲外の `M = 0` の枝（`trace_Vprime_eq_finset_sum_of_mathlib` と
-`sum_exp_gval` で閉じる）だけである。 -/
-theorem trace_Vprime (g : CheckIdx M → ℝ) :
-    tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = ((∏ i : CheckIdx M, (2 * Real.cosh (g i / 2)) : ℝ) : ℂ) := by
-  match M, F, g with
-  | 0, F, g => rw [F.trace_Vprime_eq_finset_sum_of_mathlib g, F.sum_exp_gval g]
-  | r + 1, F, g =>
-    calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g)
-        = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) :=
-          trace_Vprime_step1 F g                        -- Step 1 の鎖
-      _ = ((binaryWordRealSum r (fun ε => Real.exp (F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ) :=
-          binaryWordComplexSum_ofReal r _               -- Step 2 の 1 行目: `real_inclusion_preserves_sum_over_binary_words`
-                                                        -- （`x_ε → exp(ǧ(ε))`）
-      _ = ((∏ j : Fin (r + 1),
-              (Real.exp (g (checkIdxOfFin j) * (1 - 1 / 2))
-                + Real.exp (g (checkIdxOfFin j) * (0 - 1 / 2))) : ℝ) : ℂ) := by
-          rw [sum_exp_gval_step2_expansion F g]         -- Step 2 の指数法則の 3 行と展開の 2 行
-      _ = ((∏ j : Fin (r + 1), 2 * Real.cosh (g (checkIdxOfFin j) / 2) : ℝ) : ℂ) := by
-          rw [prod_step2_cosh g]                        -- Step 2 の展開の行に続く 6 行
-      _ = ((∏ i : CheckIdx (r + 1), (2 * Real.cosh (g i / 2)) : ℝ) : ℂ) :=
-          congrArg (fun x : ℝ => (x : ℂ))
-            (Fintype.prod_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _
-              fun _ => rfl)                             -- 積の添字を `μ = finIndexToZZ M j` の全単射で `𝓜̌` へ戻す（運ぶ段。人手の行は無い）
 
 /-- **原文 `trace_of_check_Vprime` Step 3 のトレースの 9 行の鎖**:
 `tr((V̌')^{-1}) = tr((V̌')^{-1}I) = tr((V̌')^{-1}Σ_εQ̌_ε) = tr(Σ_ε(V̌')^{-1}Q̌_ε) = Σ_εtr((V̌')^{-1}Q̌_ε)
@@ -437,7 +326,7 @@ theorem exp_neg_gval_step3_product {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : 
         rw [gval]                                       -- `eigenvalues_of_check_Vprime` の `ǧ` の定義
     _ = Real.exp (-(∑ j : Fin (r + 1), g (checkIdxOfFin j) * halfSign (ε j))) :=
         congrArg (fun s : ℝ => Real.exp (-s))
-          (Fintype.sum_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _ hterm).symm
+          (Fintype.sum_equiv (Equiv.ofBijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩) _ _ hterm).symm
                                                         -- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌}` を `Σ_{μ=1}^{M_col}` へ。
                                                         -- Lean は `μ = finIndexToZZ M j` の全単射で添字を付け替える）
     _ = Real.exp (∑ j : Fin (r + 1), -(g (checkIdxOfFin j) * halfSign (ε j))) := by
@@ -477,23 +366,18 @@ theorem sum_exp_neg_gval_step3_expansion {r : ℕ} (F : CheckFermiSetup (r + 1))
                                                         -- `halfSign` の値を本文の `e−1/2` に戻す表記の橋渡し
 
 /-- **原文 `trace_of_check_Vprime` Step 3**: `tr((V̌')^{-1}) = tr(V̌')`。
-左辺の `F.Vprime (fun i => -(g i))` は人手の `(V̌')^{-1}` の Lean の表し方で、`VprimeUnits_inv` で `↑(F.VprimeUnits g)⁻¹` と付け替える。
-人手の範囲 `M = r + 1` では、付け替えたあとトレースの鎖の 1〜9 行目 `trace_Vprime_inv_step3`、10・11 行目
+人手の `(V̌')^{-1}` は `↑(F.VprimeUnits g)⁻¹` である。
+人手の範囲 `M = r + 1` では、トレースの鎖の 1〜9 行目 `trace_Vprime_inv_step3`、10・11 行目
 `sum_exp_neg_gval_step3_expansion`、続く 6 行 `prod_step2_cosh`（`g → fun i => -(g i)`）を順に通り、残りの 5 行（ℝ の `(−a)/2 = −(a/2)`、
 `cosh_is_even`、Step 2 の鎖を右辺から左辺へ、`real_inclusion_preserves_sum_over_binary_words` を右辺から左辺へ、Step 1 の鎖を右辺から左辺へ）と
-1 対 1 の 5 段で `tr(V̌')` に戻る。人手の範囲外の `M = 0` は `trace_Vprime` と `Real.cosh_neg` で閉じる。 -/
+1 対 1 の 5 段で `tr(V̌')` に戻る。`M = 0` は `CheckFermiSetup` の `M ≠ 0` に反する。 -/
 theorem trace_Vprime_inv (g : CheckIdx M → ℝ) :
-    tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime (fun i => -(g i))) = tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) := by
+    tensorPowTrace (card_conf_is_at_least_one M) (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) := by
   match M, F, g with
-  | 0, F, g =>
-    rw [F.trace_Vprime, F.trace_Vprime]
-    exact congrArg (fun x : ℝ => (x : ℂ)) (Finset.prod_congr rfl fun i _ => by
-      rw [show -(g i) / 2 = -(g i / 2) by ring, Real.cosh_neg])
+  | 0, F, _ => exact absurd rfl F.hM
   | r + 1, F, g =>
-    calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime (fun i => -(g i)))
-        = tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1))) := by
-          rw [F.VprimeUnits_inv g]                      -- 人手の `(V̌')^{-1}` の Lean の二つの表し方を付け替える（運ぶ段。人手の行は無い）
-      _ = ((binaryWordRealSum r (fun ε => Real.exp (-(F.gval g (finsetOfBinWord ε)))) : ℝ) : ℂ) :=
+    calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)))
+        = ((binaryWordRealSum r (fun ε => Real.exp (-(F.gval g (finsetOfBinWord ε)))) : ℝ) : ℂ) :=
           trace_Vprime_inv_step3 F g                    -- Step 3 のトレースの鎖
       _ = ((∏ j : Fin (r + 1),
               (Real.exp ((-(g (checkIdxOfFin j))) * (1 - 1 / 2))
@@ -556,13 +440,11 @@ theorem prod_two_cosh_half_pos_step4 {r : ℕ} (g : CheckIdx (r + 1) → ℝ) :
 /-- **原文 `trace_of_check_Vprime` の主張のうち `tr(V̌') = (Π_μ 2cosh(γ(θ̃_μ)/2))_ℂ`、`Π_μ 2cosh(γ(θ̃_μ)/2) ∈ ℝ_{>0}`**
 を `∃ r ∈ ℝ_{>0}, tr(V̌') = (r)_ℂ` の形で述べたもの。人手の範囲 `M = r + 1` では、`r` に人手の積 `Π_{μ=1}^{M_col}`
 （`∏ j : Fin (r + 1)`）を取り、正値性は Step 4 の最後の不等号 `prod_two_cosh_half_pos_step4`、等号は Step 5 の鎖
-`trace_Vprime_step5` で、どちらも人手の行と 1 対 1 である。人手の範囲外の `M = 0`（空の積）は `trace_Vprime` と mathlib の `Finset.prod_pos` で閉じる。 -/
+`trace_Vprime_step5` で、どちらも人手の行と 1 対 1 である。`M = 0` は `CheckFermiSetup` の `M ≠ 0` に反する。 -/
 theorem trace_Vprime_pos (g : CheckIdx M → ℝ) :
     ∃ r : ℝ, 0 < r ∧ tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = (r : ℂ) := by
   match M, F, g with
-  | 0, F, g =>
-    exact ⟨∏ i : CheckIdx 0, (2 * Real.cosh (g i / 2)),
-      Finset.prod_pos fun i _ => two_cosh_half_step4 (g i), F.trace_Vprime g⟩
+  | 0, F, _ => exact absurd rfl F.hM
   | r + 1, F, g =>
     exact ⟨∏ j : Fin (r + 1), 2 * Real.cosh (g (checkIdxOfFin j) / 2),
       prod_two_cosh_half_pos_step4 g,                   -- Step 4 の最後の不等号

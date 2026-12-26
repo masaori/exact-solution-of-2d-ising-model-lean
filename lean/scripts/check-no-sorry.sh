@@ -2849,12 +2849,9 @@ targets=(
   Ising2D.VPlusData.two_sinh_gam_half_pos
   Ising2D.VPlusData.prod_two_sinh_gam_half_pos
   Ising2D.VPlusData.traceFactor_pos_step6
-  Ising2D.VPlusData.traceFactor_pos
-  Ising2D.VPlusData.trace_epsilon_mul_V
   Ising2D.VPlusData.trace_pos_of_eta_univ_eq_one_step7
   Ising2D.VPlusData.eta_univ_eq_one_of_trace_pos_step7
   Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos_step7
-  Ising2D.VPlusData.trace_epsilon_mul_V_eq_ofReal
   Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos
   Ising2D.expPhase_conj
   Ising2D.checkPhase_conj_star
@@ -3037,12 +3034,9 @@ targets=(
   Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range
   Ising2D.CheckFermiSetup.Vprime_inv_mul_Qproj
   Ising2D.CheckFermiSetup.exp_gval_step2_product
-  Ising2D.CheckFermiSetup.exp_gval_eq_prod
   Ising2D.CheckFermiSetup.sum_exp_gval_step2_expansion
   Ising2D.CheckFermiSetup.prod_step2_cosh
   Ising2D.CheckFermiSetup.trace_Vprime_step1
-  Ising2D.CheckFermiSetup.trace_Vprime_eq_finset_sum_of_mathlib
-  Ising2D.CheckFermiSetup.trace_Vprime
   Ising2D.CheckFermiSetup.trace_Vprime_inv
   Ising2D.cosh_is_even
   "Ising2D.NecSuf.symmetrized_sum_is_even'"
@@ -3331,7 +3325,6 @@ targets=(
   Ising2D.physicalSymTransferR_posDef
   Ising2D.openChainD0
   Ising2D.boundaryG
-  Ising2D.nextSite_lastSite
   Ising2D.pauliX_mul_pauliZ_eq
   Ising2D.Y_kronecker_form
   Ising2D.Z_nextSite_kronecker_form
@@ -3462,8 +3455,6 @@ targets=(
   Ising2D.trace_matExp_openChainD0_mul_epsilon_mul_V2
   Ising2D.trace_matExp_openChainD0_mul_boundaryG_mul_V2
   Ising2D.trace_epsilon_VPlusOfTransfer_eq_spin_sums
-  Ising2D.finite_sum_of_constant_real
-  Ising2D.finite_sum_of_negated_constant_real
   Ising2D.spin_sums_combination_eq_closed_form
   Ising2D.trace_epsilon_VPlusOfTransfer_closed_form
   Ising2D.closed_form_of_trace_epsilon_V_plus_pos
