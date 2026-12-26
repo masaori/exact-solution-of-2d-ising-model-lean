@@ -82,5 +82,10 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 
 ### 3〜5. Lean Zulip、arXiv、査読付き論文
 
-DOI が出てから行う。紹介文と論文には、二つの主定理（`Ising2D.onsager_exact_solution_end_to_end`・
+投稿は DOI が出てから行う。紹介文と論文には、二つの主定理（`Ising2D.onsager_exact_solution_end_to_end`・
 `Ising2D.transfer_matrix_full_spectrum_end_to_end`）、検証手順、DOI を書く。
+
+- **arXiv の論文の原稿は、公開の条件が済むのを待たずに書く**（2026-12-26 の代表の承認）。原稿と、投稿の前に要ることは
+  [arxiv-paper/](arxiv-paper/README.md) にある。
+- **「Onsager の自由エネルギーの最初の Lean の形式化」と書かない。** 等方的な場合の Lean の証明が既に2つ公開されている。
+  何が違うかは [docs/research/existing-lean-formalizations.md](../docs/research/existing-lean-formalizations.md) にある。

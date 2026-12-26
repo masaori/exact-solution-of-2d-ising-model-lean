@@ -10,6 +10,8 @@ Kaufman と Schultz–Mattis–Lieb の方法と我々の論文が対応する�
 | [kaufman-1949.md](kaufman-1949.md) | B. Kaufman, Phys. Rev. 76, 1232 (1949) | 原著は序文と第1節だけ（UCLA の転記）。第2節以降は二次文献（arXiv:2504.09661 第6章、Kastening cond-mat/0104398・0111380）。APS の PDF は購読が要る |
 | [schultz-mattis-lieb-1964.md](schultz-mattis-lieb-1964.md) | T. D. Schultz, D. C. Mattis, E. H. Lieb, Rev. Mod. Phys. 36, 856 (1964) | 原著の全16ページ |
 
+先行する Lean の形式化との違いは [existing-lean-formalizations.md](existing-lean-formalizations.md) にまとめる。arXiv の論文の関連研究の節の根拠である。
+
 PDF と原著の本文はリポジトリに入れない（著作権）。
 
 論文の対応の節は、SML と Kaufman の両方と段ごとに対応させる（2026-12-05 の代表の指示）。何を入れて何を入れないかの判定は、runbook の「入れるもの・入れないもの」が正本である。Kaufman の第2節以降は原著を読めていないので、Kaufman のファイルの第2節以降は解説論文による。

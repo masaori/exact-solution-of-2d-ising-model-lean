@@ -67,6 +67,17 @@ The exact Lean statement is written out in
 [`lean/scripts/check-full-spectrum.sh`](lean/scripts/check-full-spectrum.sh). It uses the
 definitions of the mode energies, the sector weights, and the eigenprojectors in this repository.
 
+## Related formalizations
+
+Onsager's free energy has also been formalized in Lean 4 in two other developments that we know of,
+both for equal couplings: the reference solution of the task
+[onsager-ising-lean](https://hub.harborframework.com/orgs/terminal-bench-science/tasks/onsager-ising-lean/1/readme)
+by Allen Hart (transfer matrix), and the Ising part of
+[ATLAS](https://github.com/facebookresearch/atlas-lean) (combinatorial method), which also proves that
+the free energy is not analytic at the critical point. This repository treats independent couplings
+`K₁, K₂`, gives an explicit bound on the logarithmic divergence, and proves the full spectrum of the
+transfer matrix and the partition function of finite lattices.
+
 ## How to verify
 
 Install [elan](https://github.com/leanprover/elan) (the Lean toolchain manager), then:

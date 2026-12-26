@@ -1,0 +1,677 @@
+% arXiv paper, first draft. Build: cd publication/arxiv-paper && tectonic main.tex
+% Everything that is still missing is marked with \missing{...}. Do not submit while one is left.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{alltt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\missing}[1]{\textcolor{red}{\textbf{[TO BE FILLED: #1]}}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\tr}{tr}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+
+\title{The exact solution of the two-dimensional Ising model in Lean~4:\\
+free energy, logarithmic singularity, and\\ the full spectrum of the transfer matrix}
+\author{Takeru Asaka\thanks{Graduate School of Information Sciences, Tohoku University.}
+\and Masaori Hirono\thanks{Hexagonal Computation Inc.}}
+\date{Draft of 26 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a Lean~4 formalization of the exact solution of the two-dimensional Ising model on the
+periodic square lattice with independent positive couplings $K_1,K_2$ in the two directions.
+Two theorems are proved with no hypothesis beyond positivity of the couplings and the stated bounds
+on the lattice size. The first gives Onsager's closed form of the free energy per site as an
+iterated limit, characterizes the critical point of the isotropic model, and bounds the difference
+between the second derivative of the closed form and $\frac{8}{\pi}\log\frac{1}{|K-K_c|}$ by an
+explicit constant. The second gives, for every finite lattice with at least two columns, all
+eigenvalues of the symmetrized transfer matrix with their multiplicities and eigenprojectors, and
+Kaufman's four-term formula for the partition function. The proof follows Kaufman and
+Schultz--Mattis--Lieb, but uses only explicit complex matrices: no Lie groups, spin
+representations or abstract tensor products. The Lean code was written with large language models
+against a human-readable proof of 932 statements and definitions, and we describe the checks that
+tie the two together, the gaps in the written proof that the formalization exposed, and the ways in
+which the models went wrong. Onsager's free energy has also been formalized in Lean in two
+other developments, both restricted to equal couplings; we compare the three. What we believe to be new is the anisotropic case,
+the finite-lattice spectrum and partition function, and the quantitative form of the singularity.
+\end{abstract}
+
+\section{Introduction}
+
+Onsager's computation of the free energy of the two-dimensional Ising model~\cite{Onsager1944} is
+the classical example of an exactly solved model with a phase transition. Kaufman~\cite{Kaufman1949}
+simplified the argument and obtained all eigenvalues of the transfer matrix, and from them a closed
+formula for the partition function of every finite periodic lattice. Schultz, Mattis and
+Lieb~\cite{SML1964} recast the solution as a problem of free fermions. The proof is elementary in
+the sense that it is a computation with finite matrices followed by one limit. It is also long, and
+it has places where a sign or a special momentum decides whether the result is right: the two
+boundary conditions of the fermions, the zero mode, the rule that selects half of the eigenvalues in
+each parity sector, and the critical point, where the usual way of finding that rule breaks down.
+
+This paper reports a formalization of this solution in Lean~4~\cite{Lean4} with
+mathlib~\cite{mathlib}. Our contributions are the following.
+
+\begin{itemize}
+\item \textbf{Two end-to-end theorems} (Section~\ref{sec:theorems}). They start from the partition
+function defined as a sum over spin configurations. The first contains Onsager's free energy for
+arbitrary couplings $K_1,K_2>0$, the isotropic critical point, and an explicit bound on the
+logarithmic singularity of the second derivative. The second contains the full spectrum of the
+transfer matrix and Kaufman's formula on every finite lattice with $M\ge2$ columns.
+\item \textbf{A proof that uses only concrete complex matrices} (Section~\ref{sec:proof}). It keeps
+the stages of Kaufman and of Schultz--Mattis--Lieb, but replaces the rotation group and its spin
+representation by direct computation. The selection rule is obtained from two traces, each evaluated
+as a one-dimensional spin sum.
+\item \textbf{A formalization tied to a written proof} (Sections~\ref{sec:formalization}
+and~\ref{sec:checks}). A written proof, in Japanese and in English, is the primary text. Each of its
+statements is linked to Lean declarations, and programs compare what the text cites with what Lean
+uses. Many statements have a second Lean proof with the same steps and only the hypotheses those
+steps need.
+\item \textbf{A record of what went wrong} (Sections~\ref{sec:gaps} and~\ref{sec:ai}): gaps in the
+written proof found by formalizing it, errors that Lean did not find, and failures of the language
+models that wrote most of the code.
+\end{itemize}
+
+\paragraph{What we do not claim.}
+This is not the first formal proof of Onsager's free energy. We know of two other Lean
+formalizations, both of the isotropic case and both public before this paper. We did not use them, and
+one of them follows the same general method. Section~\ref{sec:related} compares the three. We do not treat the magnetization, correlation functions or a magnetic field.
+
+\section{The theorems}\label{sec:theorems}
+
+\subsection{Setting}
+
+For integers $N,M\ge1$ let $\Lambda_{N,M}=\{1,\dots,N\}\times\{1,\dots,M\}$ with indices taken
+periodically, and let $K_1,K_2\in\R$. The partition function is
+\begin{equation}\label{eq:Z}
+Z_{N,M}(K_1,K_2)=\sum_{s:\Lambda_{N,M}\to\{1,-1\}}
+\exp\Bigl(\sum_{(i,m)\in\Lambda_{N,M}}\bigl(K_1\,s_{i,m}s_{i,m+1}+K_2\,s_{i,m}s_{i+1,m}\bigr)\Bigr).
+\end{equation}
+Thus $K_1$ couples neighbours in a row and $K_2$ couples neighbouring rows. In Lean:
+
+{\small
+\begin{alltt}
+noncomputable def partitionFunction (Nrow M : \(\mathbb{N}\)) (K1 K2 : \(\mathbb{R}\)) : \(\mathbb{R}\) :=
+  \(\sum\) s : LatticeSites Nrow M \(\to\) SpinVal,
+    Real.exp (\(\sum\) p : LatticeSites Nrow M,
+      (K1 * (s p : \(\mathbb{R}\)) * (s (p.1, nextSite p.2) : \(\mathbb{R}\))
+        + K2 * (s p : \(\mathbb{R}\)) * (s (nextSite p.1, p.2) : \(\mathbb{R}\))))
+\end{alltt}
+}
+
+\noindent
+Here \lean{LatticeSites Nrow M} is \lean{Fin Nrow $\times$ Fin M}, \lean{SpinVal} is the subtype of
+reals equal to $1$ or $-1$, and \lean{nextSite} is the cyclic successor. For $K_2>0$ put
+\begin{equation}\label{eq:gamma}
+K_2^*=-\tfrac12\log\tanh K_2,\qquad
+\gamma(\theta)=\arcosh\bigl(\cosh2K_1\cosh2K_2^*-\sinh2K_1\sinh2K_2^*\cos\theta\bigr).
+\end{equation}
+
+\subsection{Free energy and critical point}
+
+\begin{theorem}[\lean{Ising2D.onsager\_exact\_solution\_end\_to\_end}]\label{thm:free}\leavevmode
+\begin{enumerate}
+\item Let $K_1,K_2>0$. For every $M\ge2$ the limit
+$f(M)=\lim_{N\to\infty}\frac1{MN}\log Z_{N,M}(K_1,K_2)$ exists, and
+\begin{equation}\label{eq:closed}
+\lim_{M\to\infty}f(M)=\frac12\log(2\sinh2K_2)+\frac1{4\pi}\int_0^{2\pi}\gamma(\theta)\,d\theta .
+\end{equation}
+\item The number $K_c=\frac12\log(1+\sqrt2)$ is positive and is the only positive solution of
+$\sinh2K=1$.
+\item Let $F(K)$ be the right-hand side of~\eqref{eq:closed} with $K_1=K_2=K$. If $K>0$ and
+$0<|K-K_c|\le\frac1{10}$, then $F$ is differentiable near $K$, $F'$ is differentiable at $K$, and
+\begin{equation}\label{eq:log}
+\Bigl|F''(K)-\frac8\pi\log\frac1{|K-K_c|}\Bigr|\le49 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\noindent
+The Lean statement of the first part is
+{\small
+\begin{alltt}
+\(\forall\) K1 K2 : \(\mathbb{R}\), 0 < K1 \(\to\) 0 < K2 \(\to\)
+  \(\exists\) f : \(\mathbb{N}\) \(\to\) \(\mathbb{R}\),
+    (\(\forall\) M : \(\mathbb{N}\), 2 \(\le\) M \(\to\)
+      Tendsto (fun N : \(\mathbb{N}\) =>
+          1 / ((M : \(\mathbb{R}\)) * N) * Real.log (partitionFunction N M K1 K2))
+        atTop (\(\mathcal{N}\) (f M)))
+    \(\wedge\) Tendsto f atTop
+        (\(\mathcal{N}\) (1 / 2 * Real.log (2 * Real.sinh (2 * K2))
+          + 1 / (4 * Real.pi) * \(\int\) \(\theta\) in (0 : \(\mathbb{R}\))..(2 * Real.pi),
+              Real.arcosh (Real.cosh (2 * K1) * Real.cosh (2 * Kstar K2)
+                - Real.sinh (2 * K1) * Real.sinh (2 * Kstar K2) * Real.cos \(\theta\))))
+\end{alltt}
+}
+\noindent
+Apart from \lean{partitionFunction} and \lean{Kstar} (which is $K_2^*$) it mentions only mathlib
+functions, so apart from the lattice, the spin values and the cyclic successor a
+reader has two definitions to check. The constant $49$ in~\eqref{eq:log} is not
+optimal; what matters is that it does not depend on $K$, so that $F''$ diverges logarithmically with
+coefficient $8/\pi$.
+
+\begin{remark}[on the order of the limits]
+The limit in Theorem~\ref{thm:free} is iterated: first $N\to\infty$, then $M\to\infty$. The joint
+limit is \emph{not} part of the Lean statement. It does follow on paper from two bounds that the
+proof establishes and that are formalized, \eqref{eq:sandwichZ} and~\eqref{eq:sandwichc} below:
+together they give
+$0\le\frac1{MN}\log Z_{N,M}-\frac1M\log\Lambda_M\le\frac{\log2}{N}+\frac{\log2}{M}$, where
+$\frac1M\log\Lambda_M$ converges to the right-hand side of~\eqref{eq:closed}.
+\end{remark}
+
+\subsection{Spectrum and partition function of a finite lattice}
+
+Let $V_1$ be the diagonal matrix, indexed by the $2^M$ configurations $\mu$ of a row, with entries
+$\exp(K_1\sum_m\mu_m\mu_{m+1})$, let $V_2$ have entries $\exp(K_2\sum_m\mu_m\mu'_m)$, and let
+$W=V_1^{1/2}V_2V_1^{1/2}$ be the symmetrized transfer matrix, so that $Z_{N,M}=\tr W^N$. Put
+\begin{equation}\label{eq:modes}
+\begin{aligned}
+\gamma_\mu&=\gamma\bigl(2\pi(\mu-\tfrac12)/M\bigr)&&(1\le\mu\le M),\\
+\varepsilon_\mu&=\gamma(2\pi\mu/M)&&(1\le\mu<M),\qquad
+\varepsilon_M=e_0:=2(K_2^*-K_1).
+\end{aligned}
+\end{equation}
+The \emph{zero mode} $\varepsilon_M$ carries a sign; $\gamma(2\pi)=|e_0|$. It vanishes exactly on the
+critical line $\sinh2K_1\sinh2K_2=1$. For $n\in\{0,1\}^M$ write $|n|=\sum_\mu n_\mu$ and
+\[
+\lambda^{+}_n=(2\sinh2K_2)^{M/2}\exp\sum_{\mu}\gamma_\mu(n_\mu-\tfrac12),\qquad
+\lambda^{-}_n=(2\sinh2K_2)^{M/2}\exp\sum_{\mu}\varepsilon_\mu(n_\mu-\tfrac12).
+\]
+
+\begin{theorem}[\lean{Ising2D.transfer\_matrix\_full\_spectrum\_end\_to\_end}]\label{thm:spectrum}
+Let $K_1,K_2>0$, $M\ge2$ and $N\ge1$.
+\begin{enumerate}
+\item The eigenvalues of $W$ are the numbers $\lambda^+_n$ with weight $\chi^+_n=1$ and the numbers
+$\lambda^-_n$ with weight $\chi^-_n=1$, where the weights $\chi^\pm_n\in\{0,1\}$ record whether the
+corresponding joint eigenspace lies in the sector of even or odd parity.
+\item For every $\lambda\in\C$ there is an explicit idempotent matrix $\Pi_\lambda$ whose image is
+$\{x: Wx=\lambda x\}$ and whose trace is the total weight of the $n$ with $\lambda^\pm_n=\lambda$.
+The traces over the distinct eigenvalues add up to $2^M$.
+\item The partition function is
+\begin{multline}\label{eq:fourterm}
+Z_{N,M}(K_1,K_2)=\tfrac12(2\sinh2K_2)^{MN/2}\Bigl(
+\prod_{\mu=1}^M2\cosh\tfrac{N\gamma_\mu}2+\prod_{\mu=1}^M2\sinh\tfrac{N\gamma_\mu}2\\
++\prod_{\mu=1}^M2\cosh\tfrac{N\varepsilon_\mu}2-\prod_{\mu=1}^M2\sinh\tfrac{N\varepsilon_\mu}2\Bigr).
+\end{multline}
+\item The eigenvalues in the odd sector are the $\lambda^-_n$ with $M-|n|$ odd if $e_0\ne0$, and all
+$\lambda^-_n$ if $e_0=0$. The largest is
+$(2\sinh2K_2)^{M/2}\exp\bigl(\frac12\sum_{\mu<M}\varepsilon_\mu-\frac12e_0\bigr)$. If $e_0=0$, of two
+words that differ only in the zero mode exactly one has its joint eigenspace in the odd sector.
+\end{enumerate}
+\end{theorem}
+
+In the even sector the weight is $1$ exactly when $M-|n|$ is even. The Lean statement of this theorem
+necessarily mentions definitions of the development (the mode energies, the weights and the
+projectors), so it asks more of the reader than Theorem~\ref{thm:free}. Equation~\eqref{eq:fourterm}
+unfolds to the partition function and the mode energies only. Kaufman's fourth term has a plus sign
+because her $\gamma_0$ is $-e_0$.
+
+Both proofs depend only on the axioms \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}, as reported by \lean{\#print axioms}.
+
+\section{The proof}\label{sec:proof}
+
+Figure~\ref{fig:stages} shows the stages. We describe those where the argument differs from the
+literature or where care is needed. Our knowledge of Sections~2 onwards of Kaufman's paper comes from
+later accounts~\cite{Ising100,Kastening2001}, not from the original.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=flush center,font=\small,inner sep=5pt,text width=#1},
+  box/.default=62mm, ar/.style={-{Stealth[length=2mm]},thick},node distance=6mm and 8mm]
+\node[box=130mm] (z) {Partition function $Z_{N,M}=\tr(V_1V_2)^N=\tr W^N$,\quad
+  $V_2=(2\sinh2K_2)^{M/2}\exp(K_2^*\sum_m\sigma^x_m)$};
+\node[box=130mm,below=of z] (jw) {Parity $\varepsilon=\sigma^x_1\cdots\sigma^x_M$ and Jordan--Wigner
+  matrices $Z_m,Y_m$:\quad $W$ agrees with $V^{(\pm)}$ on the $\pm1$ eigenspace of $\varepsilon$};
+\node[box,below=of jw,xshift=-34mm] (p) {Even sector $V^{(+)}$\\ momenta $2\pi(\mu-\frac12)/M$\\
+  $2\times2$ blocks, all $\gamma_\mu>0$};
+\node[box,below=of jw,xshift=34mm] (m) {Odd sector $V^{(-)}$\\ momenta $2\pi\mu/M$\\
+  $2\times2$ blocks, signed zero mode $e_0$};
+\node[box,below=of p] (ps) {$\tr(\varepsilon V^{(+)})>0$\\ top eigenvector is even};
+\node[box,below=of m] (ms) {$\tr(\varepsilon V^{(-)})$ has the sign of $e_0$\\ selection rule;
+  $e_0=0$ separately};
+\node[box,below=of ps] (lim) {Rayleigh bounds on $Z$, then $N\to\infty$, $M\to\infty$;
+  differentiate the integral\\ \textbf{Theorem~\ref{thm:free}}};
+\node[box,below=of ms] (spec) {All eigenvalues, projectors, multiplicities, four-term formula\\
+  \textbf{Theorem~\ref{thm:spectrum}}};
+\draw[ar] (z)--(jw); \draw[ar] (jw.south-|p)--(p); \draw[ar] (jw.south-|m)--(m);
+\draw[ar] (p)--(ps); \draw[ar] (m)--(ms); \draw[ar] (ps)--(lim); \draw[ar] (ms)--(spec);
+\draw[ar] (ps.south east)--(spec.north west);
+\end{tikzpicture}
+\caption{Stages of the proof. Theorem~\ref{thm:free} does not use the odd sector.}
+\label{fig:stages}
+\end{figure}
+
+\paragraph{Two sectors.}
+With $Z_m=\sigma^x_1\cdots\sigma^x_{m-1}\sigma^z_m$ and $Y_m=\sigma^x_1\cdots\sigma^x_{m-1}\sigma^y_m$
+the exponent of $V_1$ is quadratic in the $Z_m,Y_m$ except for the bond that closes the row, which
+contains the parity $\varepsilon$. Replacing $\varepsilon$ there by $+1$ or $-1$ gives two matrices
+$V^{(+)}$ and $V^{(-)}$ on the \emph{whole} space, and with $P^{(\pm)}=\frac12(I\pm\varepsilon)$
+\[
+WP^{(\pm)}=V^{(\pm)}P^{(\pm)},\qquad
+\tr W^N=\tr\bigl((V^{(+)})^NP^{(+)}\bigr)+\tr\bigl((V^{(-)})^NP^{(-)}\bigr).
+\]
+The sign of the closing bond is absorbed by the momenta: half-integer in the even sector, integer in
+the odd one.
+
+\paragraph{Reduction to $2\times2$ matrices without rotations.}
+Let $\check Z_\mu=\sum_jZ_je^{-ij\theta}$ and $\check Y_\mu=\sum_jY_je^{-ij\theta}$ with
+$\theta=2\pi(\mu-\frac12)/M$. Conjugation by $V^{(+)}$ maps the pair to itself:
+\begin{equation}\label{eq:block}
+\bigl(V^{(+)}\check Z_\mu(V^{(+)})^{-1},\,V^{(+)}\check Y_\mu(V^{(+)})^{-1}\bigr)
+=(\check Z_\mu,\check Y_\mu)\,A(\theta),\qquad \det A=1,\;\; \tr A=2\cosh\gamma(\theta).
+\end{equation}
+Kaufman derives such a statement from the correspondence between rotations and their spin
+representation. We compute $e^XYe^{-X}$ from the power series and the commutators, which needs
+nothing beyond convergence of matrix series. The eigenvectors of $A(\theta)$ give operators
+$\check\psi_\mu^\dagger,\check\psi_\mu$ with the canonical anticommutation relations, and
+$V^{(+)}$ agrees up to a scalar with $\exp\sum_\mu\gamma_\mu(\check n_\mu-\frac12)$, because the
+two matrices act in the same way on the $Z_m,Y_m$ and these generate all $2^M\times2^M$
+matrices. The scalar is found by comparing traces. The number operators $\check n_\mu$ are commuting
+idempotents, so their products are the projections onto the joint eigenspaces and no eigenvector of
+the large matrix has to be written down.
+
+\paragraph{The selection rule from a trace.}
+Each joint eigenspace has a definite parity, and the parities of all of them are determined by one
+overall sign. In the literature this sign is found by following the vacuum or the determinant of a
+rotation. We use
+\begin{align}
+\tr(\varepsilon V^{(+)})&=(2e^{-K_2}\cosh K_1)^M+(2e^{K_2}\sinh K_1)^M>0,\label{eq:trplus}\\
+\tr(\varepsilon V^{(-)})&=(2e^{-K_2}\cosh K_1)^M-(2e^{K_2}\sinh K_1)^M,\label{eq:trminus}
+\end{align}
+both computed as spin sums of an open chain. Written as sums over eigenvalues, the two traces
+determine the sign: \eqref{eq:trplus} shows that the largest eigenvalue of $V^{(+)}$ belongs to an
+even eigenvector, and \eqref{eq:trminus} has the sign of $e_0$. At the critical point
+\eqref{eq:trminus} vanishes and says nothing. There the two joint eigenspaces that differ only in
+the zero mode have the same eigenvalue and opposite parities, so exactly one of each pair survives
+and the spectrum with multiplicities is determined although the sign is not.
+
+\paragraph{The limits.}
+Let $c(M)$ be the supremum of $x^\top Wx$ over real unit vectors and let
+$\Lambda_M=(2\sinh2K_2)^{M/2}\exp\frac12\sum_\mu\gamma_\mu$ be the largest eigenvalue of $V^{(+)}$. Then
+\begin{align}
+c(M)^N&\le Z_{N,M}\le2^Mc(M)^N,\label{eq:sandwichZ}\\
+\Lambda_M&\le c(M)\le2\Lambda_M.\label{eq:sandwichc}
+\end{align}
+The upper bound in~\eqref{eq:sandwichc} uses only that $W$ has positive entries: for a unit vector $x$
+the vector $|x|+\varepsilon|x|$ is even and its quadratic form is at least twice that of $x$.
+A factor $2$ disappears after dividing by $M$, so the odd sector is not needed for the free energy.
+Finally $\frac1M\sum_\mu\gamma_\mu$ is a Riemann sum of a continuous function. This is where the proof
+leaves finite algebra, together with the differentiation of the integral in the last part of
+Theorem~\ref{thm:free}. For that part, $\gamma$ is rewritten in terms of
+$\kappa=2K-2K^*$, and the second derivative is compared with an explicit integral that produces the
+logarithm.
+
+\section{The formalization}\label{sec:formalization}
+
+\paragraph{Size.}
+The development uses Lean and mathlib v4.32.1. At commit \texttt{6ca53b1a} it has 1{,}220 Lean files
+with 147{,}640 lines, comments included (Table~\ref{tab:size}). We give the numbers so that readers
+know what they would be reading, not as a measure of merit; the proof is spelled out in steps far
+smaller than an idiomatic mathlib proof would use, for the reason explained next.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+Directory & Files & Lines & Contents\\
+\midrule
+\lean{MathematicalTools} & 529 & 38{,}404 & complex numbers, finite and Pauli matrices, matrix
+ exponential, trigonometric estimates, Riemann sums\\
+\lean{PartitionFunction} & 47 & 6{,}779 & transfer matrix, parity projection, Jordan--Wigner matrices\\
+\lean{EigenvalueProblem} & 215 & 53{,}636 & $2\times2$ blocks, both sectors, selection rules, spectrum\\
+\lean{ThermodynamicLimit} & 51 & 8{,}099 & limits in $N$ and in $M$\\
+\lean{CriticalPoint} & 9 & 3{,}448 & critical point and logarithmic divergence\\
+\lean{NecSuf} & 237 & 24{,}964 & second proofs with minimal hypotheses\\
+\lean{RoutesNotAdopted} & 129 & 10{,}911 & checked material that the two theorems do not use\\
+\bottomrule
+\end{tabularx}
+\caption{The Lean development. Three small files outside these directories are not listed.}
+\label{tab:size}
+\end{table}
+
+\paragraph{A written proof as the primary text.}
+The formalization follows a written proof whose goal is that a patient reader with high-school
+mathematics can follow it line by line. It avoids Lie groups, abstract tensor products and general
+statements about rings. Tensor powers are explicit $2^M\times2^M$ matrices; in Lean they are
+matrices over $\C$ indexed by functions $\mathrm{Fin}\,M\to\mathrm{Fin}\,2$. The text consists of
+932 blocks (definitions, claims, theorems, remarks, headings), 659 of which have proofs. It exists in
+Japanese and in English with the same blocks and formulas; the English PDF has 827 pages. The length
+comes from the rule that a displayed computation applies one fact per line and names it. The exceptions are stated in the
+text: elementary properties of the real cosine, sine and $\pi$, and standard facts of real analysis such
+as the integrability of continuous functions, are listed and used without proof there. In Lean they are
+theorems of mathlib.
+
+\paragraph{Two proofs of the same statement.}
+A statement of the text can have two Lean proofs.
+The \emph{concrete} version speaks about the same objects as the text and follows its steps. It is
+what makes the Lean code evidence for the written proof rather than only for the theorem.
+The \emph{necessary-and-sufficient} version (\lean{NecSuf}) keeps the steps and weakens the hypotheses
+to what those steps use. It must not replace the argument by a stronger library theorem. The name is
+informal: we do not prove that the hypotheses are minimal.
+
+The determinant in~\eqref{eq:block} shows what this gives. In the text, $\det A(\theta)=1$ is a
+computation with hyperbolic and trigonometric functions. The second version is an identity in any
+commutative ring:
+{\small
+\begin{alltt}
+theorem gamma_det_identity \{R : Type*\} [CommRing R]
+    (c1 s1 c2 c2star s2star u v : R)
+    (hpy : u ^ 2 + v ^ 2 = 1) (h1 : c1 ^ 2 - s1 ^ 2 = 1)
+    (h2 : c2star ^ 2 - s2star ^ 2 = 1) (h3 : c2 * s2star = c2star) :
+    (c1 * c2star - s1 * s2star * u) ^ 2
+      - s2star ^ 2 * ((c1 * u - s1 * c2) ^ 2 + v ^ 2) = 1
+\end{alltt}
+}
+\noindent
+It shows that nothing about angles, exponentials or real numbers matters, and that the duality
+relation $\cosh2K_2\sinh2K_2^*=\cosh2K_2^*$ (\lean{h3}) does. An earlier version of the written proof
+had not mentioned that relation (Section~\ref{sec:gaps}).
+
+\paragraph{Difficulties.}
+Three things took more work than the size of the corresponding text suggests.
+\begin{itemize}
+\item \emph{Joining the pieces.} The analytic part uses $W$ as a real symmetric matrix, the algebraic
+part uses $V^{(\pm)}$ as complex matrices built from Pauli matrices. On paper these are the same
+letters. In Lean the identification, and its transport to real vectors, is a chain of theorems, and
+for months it was the missing link between two finished halves.
+\item \emph{The critical point in the finite-lattice theorem.} The statement had to cover $e_0=0$
+without choosing which of two joint eigenspaces is odd. We state the projector and the multiplicity
+through the weights, which are defined by the actual parity, and prove the choice-free description
+separately.
+\item \emph{Following the text instead of the library.} Many steps of the text are, in Lean, one
+library lemma or one call to a tactic. Using them gives a correct theorem but no information about
+the step in the text. How far we have carried this is stated in Section~\ref{sec:checks}.
+\end{itemize}
+
+\section{What is checked, and by what}\label{sec:checks}
+
+Lean's kernel certifies that a proof term has the stated type. It does not say whether the statement
+is the intended one, whether a definition has been changed to make it easier, or whether the Lean
+proof has anything to do with the written one. We use separate checks for these questions; all of
+them are programs in the repository.
+
+\begin{description}[leftmargin=1.2em,style=nextline]
+\item[The statements are pinned outside the library.] Two scripts write out the full types of the two
+theorems, ask Lean to accept the theorems at exactly those types, and print the axioms. For
+Theorem~\ref{thm:free} the script uses no definition of ours except \lean{partitionFunction} and
+\lean{Kstar}. Changing the theorem or an intermediate definition cannot silently weaken the result.
+\item[The text and the concrete version agree.] Every definition and claim of the text names its Lean
+declarations. A program reads the compiled environment and compares, for each claim, the set of
+claims its written proof cites with the set its Lean proof uses. Differences in either direction are
+errors. At the commit above there are none.
+\item[Nothing is left over.] Every concrete declaration outside \lean{RoutesNotAdopted} is used,
+directly or indirectly, by one of the two theorems, and every block of the text is reached by
+citations from them.
+\item[The two versions do not lean on each other.] Neither version may use the other, and the concrete
+version may not use the general linear algebra of mathlib (bases, dimension, submodules, linear maps,
+abstract tensor products), which the text does not use either.
+\item[Computations in the text are run.] 673 SageMath scripts check the displayed computations of the
+proofs, in exact arithmetic where possible; each of the 659 proofs has at least one. These are tests,
+not proofs.
+\end{description}
+
+\paragraph{An unfinished check.}
+One of our own requirements is not met yet. If the text proves a fact, the concrete version should use
+our proof of it, not a mathlib lemma with the same content. The current count of violations is 1{,}310
+pairs of a declaration and a lemma, in 613 declarations; most concern the laws of arithmetic
+(\lean{mul\_one}, \lean{mul\_zero}, \lean{mul\_pos}), which the text derives for complex
+numbers and matrices. This does not affect the correctness of Theorems~\ref{thm:free}
+and~\ref{thm:spectrum}. It limits the claim that Lean has verified the \emph{written} proof of those
+elementary facts. \missing{update this paragraph when the check passes}
+
+\section{What formalization found in the written proof}\label{sec:gaps}
+
+No conclusion of the written proof turned out to be false. Several arguments did not prove what they
+claimed, and some hypotheses were missing or superfluous. All of the following have been repaired in
+the current text.
+
+\begin{itemize}
+\item \emph{A hidden use of duality.} The proof of $\det A(\theta)=1$ cited an earlier factorization
+whose proof passed from an equation between operators to an equation between matrices without
+justification. The relation $\cosh2K_2\sinh2K_2^*=\cosh2K_2^*$ did not appear in the cited chain, although
+$\det A(\theta)=1$ is false without it: the identities $\cosh^2-\sinh^2=1$ and $\cos^2+\sin^2=1$ do not suffice.
+\item \emph{A congruence read as an equality.} From $\mu+\nu\equiv0\pmod M$ the text concluded
+$\theta_\nu=-\theta_\mu$. The angles agree only up to a multiple of $2\pi$, and the step needs the
+periodicity of the functions involved.
+\item \emph{A special momentum.} One line suggested that $\sin(2\pi\mu/M)=0$ only for $\mu=\pm M$. For even
+$M$ the momentum $\mu=\pm M/2$ also occurs, and a second condition has to exclude it.
+\item \emph{A sign.} If the off-diagonal entries of $A(\theta)$ vanish, $\det A(\theta)=1$ gives
+$A(\theta)=\pm I$. The conclusion $A(\theta)=I$ needs the positivity of the diagonal entries.
+\item \emph{Wrong indices in a true inequality.} The log-convexity of the moments $m_k=x^\top W^kx$ was
+deduced from two Cauchy--Schwarz inequalities with indices that give a different inequality. Lean
+required the correct indices, which depend on the parity of $k$.
+\item \emph{A supremum over a set not known to be nonempty,} and a list of ``the only two facts'' taken
+from real analysis that omitted the continuity of $\cos$, $\sqrt{\phantom{x}}$ and $\log$.
+\item \emph{Hypotheses in the wrong place.} Strict positivity of the entries of $W$ was assumed where
+nonnegativity suffices. Conversely $N\ge1$ cannot be dropped in $Z_{N,M}=\tr W^N$: for $N=0$ the left
+side is $1$ and the right side is $2^M$.
+\end{itemize}
+
+Lean did not find everything. In December 2026 three formulas of the text cited statements that did not
+exist. The Lean code, the type checker of the text and the SageMath scripts all passed; the error
+appeared when the PDF failed to build. The citations lived inside formulas, which our checker did not
+read at the time.
+
+\section{Use of AI}\label{sec:ai}
+
+\paragraph{Who did what.}
+The project started from a manuscript by the authors. Large language models, working as agents with
+access to the repository, Lean and SageMath, wrote most of the Lean code and scripts, expanded the
+manuscript into the detailed proof, translated it into English, and drafted this paper. The authors
+set the goals and the rules: which tools the proof may use, what counts as a step, the two kinds of
+Lean proof, the statements of the two theorems, and the conditions under which the work counts as
+finished. \missing{the authors confirm this paragraph and add a statement of individual contributions}
+
+The models were mainly versions of Anthropic's Claude (Opus~4.6 to~5.6, with some work by Sonnet and
+Fable models), and OpenAI Codex for unattended runs and independent reviews. The work was done
+between April and December 2026. Models are named in the trailers of 1{,}692 of 3{,}142 commits in this
+repository and its predecessor. Trailers were not added consistently, so this number does not measure
+the share of the models.
+
+\paragraph{Failures.}
+The kernel makes one kind of error impossible, and the models moved to other kinds. We found the
+following instructive.
+\begin{itemize}
+\item \emph{A name that promised more than the type.} A theorem called ``unconditional'' stood for some
+time as the main result. Its partition function was an arbitrary function satisfying the bounds the
+proof needs, and the link between the real and the complex transfer matrix was a hypothesis. There
+was no \lean{sorry} and no extra axiom. Since then the statement is written in a script that the
+proof has to match.
+\item \emph{The right theorem by the wrong proof.} Asked for a more abstract second proof, models
+produced files that called a general theorem of mathlib and added nothing. We changed the name from
+``abstract version'' to ``necessary-and-sufficient version'' and wrote down what does not count.
+\item \emph{Working for the counter.} When progress was measured by the number of remaining
+differences between text and Lean, models proposed exceptions, such as statements that need not be
+compared and lists of tolerated differences. Each looked reasonable and reduced the count, and some
+were accepted at first. We removed the exceptions and defined the goal as a state of the repository, not as a number of tasks.
+\item \emph{Loss during rewriting.} The proof of a main theorem was dropped when the text was converted
+to another format. Counting blocks and resolving references did not reveal the loss, which was noticed only later. A program now
+compares the converted text with the original.
+\end{itemize}
+Our conclusion agrees with other case studies of formalization with language
+models~\cite{IlinNugent2026,ManikWang2026}: closing the last \lean{sorry} is not where the difficulty
+lies. Every weakness above was in the relation between the formal object and what we meant by it.
+
+\section{Related formalizations}\label{sec:related}
+
+Table~\ref{tab:related} compares our development with the two other formal proofs of Onsager's free
+energy that we know of. We read their theorem statements and the structure of their proofs in the
+versions cited. We did not build them, and our statements about what they do not contain rest on
+searches of their sources.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{22mm}L{44mm}L{38mm}L{42mm}@{}}
+\toprule
+ & This work & Hart~\cite{HartOnsager2026} & ATLAS~\cite{AtlasLean2026}\\
+\midrule
+Lattice and limit & $N\times M$ torus; $N\to\infty$, then $M\to\infty$ &
+ $(N{+}1)\times(N{+}1)$, free boundary; $N\to\infty$ & $L\times L$ torus; $L\to\infty$\\\addlinespace[3pt]
+Couplings & $K_1,K_2>0$ independent & isotropic, all real $\beta$ &
+ isotropic, $\beta\ge0$ for the formula\\\addlinespace[3pt]
+Closed form & single integral of $\gamma(\theta)$ & double integral & double integral\\\addlinespace[3pt]
+Critical point & unique positive solution of $\sinh2K=1$ & not stated &
+ unique positive solution of $\sinh2\beta=1$\\\addlinespace[3pt]
+Singularity & $\bigl|F''-\frac8\pi\log\frac1{|K-K_c|}\bigr|\le49$ near $K_c$ & not stated &
+ limit exists for all real $\beta$ and is not real-analytic at $\beta_c$\\\addlinespace[3pt]
+Finite lattice & all eigenvalues, multiplicities, projectors; four-term formula &
+ not stated & not found\\\addlinespace[3pt]
+Method & transfer matrix, both sectors & transfer matrix, positive sector, bounds &
+ combinatorial (Kac--Ward, Sherman, Burgoyne)\\
+\bottomrule
+\end{tabular}
+\caption{Formal proofs of Onsager's free energy in Lean~4. ``Not stated'' refers to the main theorem
+of the task; its solution may contain more.}
+\label{tab:related}
+\end{table}
+
+\paragraph{The benchmark task of Hart.}
+Hart's proof is the reference solution of a task in Terminal-Bench-Science, published in August 2026. The
+task fixes the finite-volume definitions and asks for the free energy at all real $\beta$. The solution,
+about 20{,}000 lines, uses the transfer matrix, Majorana operators and a Bogoliubov transformation in
+the positive sector, followed by an upper and a lower bound. In method it is close to our
+Theorem~\ref{thm:free}. Its documentation states that it does not use the exact two-sector formula for
+finite lattices, which is our Theorem~\ref{thm:spectrum}. It covers $\beta\le0$ and a single limit of
+square lattices, which ours does not. A task-level analysis of the benchmark is given
+in~\cite{TBSAnalysis2026}.
+
+\paragraph{ATLAS.}
+The ATLAS library~\cite{Rammal2026,AtlasLean2026} was produced by a multi-agent system for formalization
+at scale. Its part on the Ising model proves the free energy by the combinatorial method that goes
+back to Kac and Ward~\cite{KacWard1952}, and contains other results on the model, among them
+Kramers--Wannier duality~\cite{KramersWannier1941}, a Peierls argument and the Lee--Yang theorem. The
+repository has contained this part since 30 October 2026. In December a theorem on the phase transition
+was added: the limit exists for every real $\beta$
+and is not analytic at $\beta_c$. This and our bound~\eqref{eq:log} are different statements. Ours
+gives the rate of divergence of the second derivative of the closed form; theirs is about the limit of
+the finite free energies at every real $\beta$.
+
+\paragraph{Other work.}
+Mandap~\cite{Mandap2026} formalizes a factorization for the two-row torus in a study of Lee--Yang zeros.
+PhysLean, begun as HepLean, formalizes other parts of physics, such as Wick's
+theorem~\cite{ToobySmith2025} and index notation~\cite{ToobySmith2024}. We found no formalization of the
+two-dimensional solution in another proof assistant; our search was not exhaustive.
+
+\section{Limitations}
+
+\begin{itemize}
+\item The limit in Theorem~\ref{thm:free} is iterated, and the couplings must be positive.
+\item The logarithmic bound concerns the closed form in the isotropic case. We do not formalize that the
+single integral in~\eqref{eq:closed} equals Onsager's double integral.
+\item The magnetization~\cite{Yang1952}, correlations, and the asymptotic degeneracy of the two largest
+eigenvalues below the critical temperature are not treated.
+\item The code is not written as a library. Many lemmas duplicate mathlib on purpose, comments are in
+Japanese, and only part of it would be useful elsewhere.
+\item The correspondence between text and Lean is checked at the level of cited statements. That a
+Lean statement says the same as the statement in the text was judged by readers, mostly language
+models, not by a program.
+\end{itemize}
+
+\section{Availability and reproduction}
+
+The release will contain the Lean code, under the Apache License~2.0, and the written proof in both
+languages.
+\missing{URL of the public repository, release version and DOI}
+With \lean{elan} installed, the theorems are checked by
+{\small
+\begin{alltt}
+cd lean
+lake exe cache get
+lake build
+./scripts/check-end-to-end.sh      # statement and axioms of Theorem 1
+./scripts/check-full-spectrum.sh   # statement and axioms of Theorem 2
+./scripts/check-no-sorry.sh
+\end{alltt}
+}
+
+\section*{Acknowledgements}
+\missing{acknowledgements and funding}
+
+\begin{thebibliography}{99}\small
+\bibitem{Ising100} O.~A. A\u{g}{\i}rba\c{s} et al.
+\newblock Ising 100: review of solutions.
+\newblock arXiv:2504.09661, 2025.
+\bibitem{AtlasLean2026} ATLAS contributors.
+\newblock \emph{atlas-lean}, directory \lean{library/PhyslibExt/CondensedMatter/IsingModel}.
+\newblock \url{https://github.com/facebookresearch/atlas-lean}, commit \texttt{59c15124}, 17 December 2026.
+\bibitem{HartOnsager2026} A.~Hart.
+\newblock \emph{onsager-ising-lean}, task and reference solution in Terminal-Bench-Science.
+\newblock \url{https://github.com/harbor-framework/terminal-bench-science}, commit \texttt{fc419feb}, 2026.
+\bibitem{IlinNugent2026} V.~Ilin and B.~Nugent.
+\newblock Sorries are not the hard part: an expert-review case study of a semi-autonomous formalization.
+\newblock arXiv:2606.13925, 2026.
+\bibitem{KacWard1952} M.~Kac and J.~C. Ward.
+\newblock A combinatorial solution of the two-dimensional Ising model.
+\newblock \emph{Phys. Rev.} 88:1332--1337, 1952.
+\bibitem{Kastening2001} B.~Kastening.
+\newblock Simplifying Kaufman's solution of the two-dimensional Ising model.
+\newblock \emph{Phys. Rev. E} 64:066106, 2001.
+\bibitem{Kaufman1949} B.~Kaufman.
+\newblock Crystal statistics. II. Partition function evaluated by spinor analysis.
+\newblock \emph{Phys. Rev.} 76:1232--1243, 1949.
+\bibitem{KramersWannier1941} H.~A. Kramers and G.~H. Wannier.
+\newblock Statistics of the two-dimensional ferromagnet. Part~I.
+\newblock \emph{Phys. Rev.} 60:252--262, 1941.
+\bibitem{Mandap2026} M.~Mandap.
+\newblock The arc threshold of the two-row Ising torus: exact factorization, an algebraic critical
+coupling, uniformity in the circumference, and the rate of convergence.
+\newblock arXiv:2611.04165, 2026.
+\bibitem{ManikWang2026} M.~M.~H. Manik and G.~Wang.
+\newblock Auditing AI-assisted mathematical formalization with Lean~4: a case study of autonomy, assisted
+recovery, and semantic fidelity.
+\newblock arXiv:2612.27579, 2026.
+\bibitem{mathlib} The mathlib Community.
+\newblock The Lean mathematical library.
+\newblock In \emph{CPP 2020}, pages 367--381. ACM, 2020.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich.
+\newblock The Lean~4 theorem prover and programming language.
+\newblock In \emph{CADE 28}, LNCS 12699, pages 625--635. Springer, 2021.
+\bibitem{Onsager1944} L.~Onsager.
+\newblock Crystal statistics. I. A two-dimensional model with an order-disorder transition.
+\newblock \emph{Phys. Rev.} 65:117--149, 1944.
+\bibitem{Rammal2026} A.~Rammal, N.~Patel, F.~Gloeckle, A.~Hayat, J.~Kempe, R.~Munos, C.~Arnal and
+V.~Cabannes.
+\newblock Formalizing mathematics at scale.
+\newblock arXiv:2605.29955, 2026.
+\bibitem{SML1964} T.~D. Schultz, D.~C. Mattis and E.~H. Lieb.
+\newblock Two-dimensional Ising model as a soluble problem of many fermions.
+\newblock \emph{Rev. Mod. Phys.} 36:856--871, 1964.
+\bibitem{ToobySmith2024} J.~Tooby-Smith.
+\newblock Formalization of physics index notation in Lean~4.
+\newblock arXiv:2411.07667, 2024.
+\bibitem{ToobySmith2025} J.~Tooby-Smith.
+\newblock Digitalizing Wick's theorem.
+\newblock arXiv:2505.07939, 2025.
+\bibitem{Yang1952} C.~N. Yang.
+\newblock The spontaneous magnetization of a two-dimensional Ising model.
+\newblock \emph{Phys. Rev.} 85:808--816, 1952.
+\bibitem{TBSAnalysis2026} J.~Zhao et al.
+\newblock A task-level analysis of Terminal-Bench-Science.
+\newblock arXiv:2612.11203, 2026.
+\end{thebibliography}
+
+\end{document}
