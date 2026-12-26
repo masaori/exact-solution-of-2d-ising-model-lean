@@ -192,7 +192,9 @@ export default defineBlocks([
       paragraph([
         "Step 3: (1). A monotonically nondecreasing sequence of real numbers that is bounded above converges (by the completeness of ",
         math(String.raw`\mathbb{R}`),
-        ", that is, every set bounded above has a supremum). Hence the ",
+        "; see ",
+        ref("set_and_algebra_notation"),
+        "). Hence the ",
         ref("def_real_exp_series"),
         " limit ",
         math(String.raw`E(a)=\lim_{N\to\infty}E_N(a)`),

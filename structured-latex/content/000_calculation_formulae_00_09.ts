@@ -1,4 +1,4 @@
-import { defineBlocks, paragraph, math, displayMath, ref } from "../schema.ts";
+import { defineBlocks, paragraph, math, displayMath, list, ref } from "../schema.ts";
 
 export default defineBlocks([
   {
@@ -22,7 +22,7 @@ export default defineBlocks([
     origin: { path: "exact-solution-of-2d-ising-model/main.md", ordinal: 1 },
     title: { text: "集合と代数構造の記号" },
     labels: ["set_and_algebra_notation"],
-    lean: ["Ising2D.real_field_axioms"],
+    lean: ["Ising2D.real_field_axioms", "Ising2D.real_order_axioms", "Ising2D.real_supremum_is_least_upper_bound", "Ising2D.real_sequence_limit_properties"],
     statement: [
       paragraph([
         "自然数・整数・実数の集合そのものはこの論文では構成せず、既知の集合としてそれぞれ ",
@@ -111,6 +111,146 @@ export default defineBlocks([
         " は逆数）。本文の証明で「",
         math(String.raw`\mathbb{R}`),
         " の加法の交換律」などと引くのは、この一覧の該当する行である。",
+      ]),
+      paragraph([
+        math(String.raw`\mathbb{R}`),
+        " が順序体であることのうち、順序についての公理は次の条件からなる。任意の ",
+        math(String.raw`x,y,t\in\mathbf{R}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&x\le x
+&&\text{（順序の反射律）},\\
+&x\le y\ \text{かつ}\ y\le x\ \Rightarrow\ x=y
+&&\text{（順序の反対称律）},\\
+&x\le y\ \text{かつ}\ y\le t\ \Rightarrow\ x\le t
+&&\text{（順序の推移律）},\\
+&x\le y\ \text{または}\ y\le x
+&&\text{（順序の全順序性）},\\
+&x\le y\ \Rightarrow\ x+t\le y+t
+&&\text{（和が順序を保つこと。順序と加法の両立とも書く）},\\
+&0_{\mathbb{R}}\le x\ \text{かつ}\ 0_{\mathbb{R}}\le y\ \Rightarrow\ 0_{\mathbb{R}}\le x\cdot y
+&&\text{（非負の数の積が非負であること。順序と乗法の両立とも書く）}.
+\end{aligned}`),
+      paragraph([
+        "さらに ",
+        math(String.raw`\mathbb{R}`),
+        " は完備である。すなわち、空でなく上に有界な ",
+        math(String.raw`\mathbb{R}`),
+        " の部分集合は、上限（最小の上界）をもつ。この性質を、",
+        math(String.raw`\mathbb{R}`),
+        " の完備性、上限の存在とも書く。",
+      ]),
+      paragraph([
+        "実数の列 ",
+        math(String.raw`(a_N)_{N\in\mathbb{N}}`),
+        " が ",
+        math(String.raw`a\in\mathbb{R}`),
+        " に収束する（",
+        math(String.raw`a_N\to a`),
+        " と書く）とは、任意の ",
+        math(String.raw`\epsilon\in\mathbb{R}_{>0}`),
+        " に対して、",
+        math(String.raw`N\ge N_0`),
+        " ならば ",
+        math(String.raw`|a_N-a|<\epsilon`),
+        " となる ",
+        math(String.raw`N_0\in\mathbb{N}`),
+        " があることをいう（",
+        math(String.raw`|\cdot|`),
+        " は ",
+        ref("def_real_absolute_value"),
+        " の実数の絶対値）。",
+        math(String.raw`\mathbb{R}`),
+        " の完備性と、次に挙げる極限の性質は、実数についての既知の事実として、本文では証明せずに用いる。以下 ",
+        math(String.raw`(a_N)`),
+        "、",
+        math(String.raw`(b_N)`),
+        " は実数の列、",
+        math(String.raw`a,b,c\in\mathbb{R}`),
+        " とする。",
+      ]),
+      list([
+        [
+          "アルキメデスの原理: ",
+          math(String.raw`c\le N`),
+          " となる ",
+          math(String.raw`N\in\mathbb{N}`),
+          " がある。とくに ",
+          math(String.raw`\tfrac{c}{N}\to0`),
+          " である。",
+        ],
+        [
+          "極限の一意性と有界性: ",
+          math(String.raw`a_N\to a`),
+          " かつ ",
+          math(String.raw`a_N\to b`),
+          " ならば ",
+          math(String.raw`a=b`),
+          " である。収束する列は有界である。",
+        ],
+        [
+          "極限と演算: ",
+          math(String.raw`a_N\to a`),
+          "、",
+          math(String.raw`b_N\to b`),
+          " ならば、",
+          math(String.raw`a_N+b_N\to a+b`),
+          "、",
+          math(String.raw`a_N-b_N\to a-b`),
+          "、",
+          math(String.raw`a_N\,b_N\to a\,b`),
+          " である。定数の列はその定数に収束する。したがって、定数倍と、有限個の列の和と、冪についても同様である。",
+        ],
+        [
+          "極限と順序: ",
+          math(String.raw`a_N\to a`),
+          "、",
+          math(String.raw`b_N\to b`),
+          " で、十分大きい全ての ",
+          math(String.raw`N`),
+          " について ",
+          math(String.raw`a_N\le b_N`),
+          " ならば、",
+          math(String.raw`a\le b`),
+          " である。",
+        ],
+        [
+          "はさみうち: 十分大きい全ての ",
+          math(String.raw`N`),
+          " について ",
+          math(String.raw`a_N\le c_N\le b_N`),
+          " で、",
+          math(String.raw`a_N\to a`),
+          " かつ ",
+          math(String.raw`b_N\to a`),
+          " ならば、",
+          math(String.raw`c_N\to a`),
+          " である。",
+        ],
+        [
+          "単調な列の収束: 単調非減少で上に有界な列は、その項全体の集合の上限に収束する。",
+        ],
+        [
+          "コーシー列の収束: 任意の ",
+          math(String.raw`\epsilon\in\mathbb{R}_{>0}`),
+          " に対して、",
+          math(String.raw`N,N'\ge N_0`),
+          " ならば ",
+          math(String.raw`|a_N-a_{N'}|<\epsilon`),
+          " となる ",
+          math(String.raw`N_0`),
+          " がある列は、収束する。",
+        ],
+        [
+          "部分列の収束: ",
+          math(String.raw`a_N\to a`),
+          " で、自然数の列 ",
+          math(String.raw`(N_j)_{j}`),
+          " が限りなく大きくなるならば、",
+          math(String.raw`a_{N_j}\to a`),
+          " である。",
+        ],
       ]),
       paragraph([
         math(String.raw`\mathbb{Z}_{\ge k}`),
@@ -571,7 +711,9 @@ s^2
         math(String.raw`S`),
         " は空でなく上に有界であるから、",
         math(String.raw`\mathbb{R}`),
-        " の上限性質により ",
+        " の上限性質（",
+        ref("set_and_algebra_notation"),
+        " の完備性）により ",
         math(String.raw`y:=\sup S\in\mathbb{R}`),
         " が定まる。",
         math(String.raw`0\in S`),

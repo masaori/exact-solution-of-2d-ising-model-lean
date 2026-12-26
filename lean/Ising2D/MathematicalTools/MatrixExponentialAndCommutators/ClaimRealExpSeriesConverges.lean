@@ -19,7 +19,7 @@
 | Step 3〜5 と主張 (1)(2)(3) | `real_exp_series_converges` |
 
 - Step 2 の Archimedes の原理は `exists_nat_ge`、Step 3 の「単調非減少かつ上に有界な実数列は収束する（`ℝ` の連続性）」は
-  `tendsto_atTop_ciSup`、Step 4 の「単調非減少な収束列の極限はその上限」は `Monotone.ge_of_tendsto` である。
+  `real_sequence_limit_properties`（`set_and_algebra_notation`）、Step 4 の「単調非減少な収束列の極限はその上限」は `Monotone.ge_of_tendsto` である。
   ここが `ℝ` の完備性を使う段で、人手の主張もここで `ℝ` を使う。
 - 人手の (3) の `∑_{m=p}^{q}` は `Finset.Icc p q` の上の和で書く。
 
@@ -30,6 +30,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -178,7 +179,7 @@ theorem real_exp_series_converges {a : ℝ} (ha : 0 ≤ a) :
   have hbdd : BddAbove (Set.range (nonnegRealExpPartialSum a ha)) :=
     realExpPartialSum_bddAbove ha                              -- Step 2
   -- Step 3: 単調非減少かつ上に有界な実数列は収束する（`ℝ` の連続性）
-  have hsup := tendsto_atTop_ciSup hmono hbdd
+  have hsup := real_sequence_limit_properties.2.2.2.2.2.1 _ hmono hbdd   -- `set_and_algebra_notation`
   have hlim : Tendsto (nonnegRealExpPartialSum a ha) atTop
       (𝓝 (nonnegRealExpSeriesSum a ha)) :=
     tendsto_nhds_limUnder ⟨_, hsup⟩

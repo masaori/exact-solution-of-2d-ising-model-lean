@@ -26,7 +26,7 @@
   `matrix_completeness_sub_components` から得る。実数の絶対値の定義は具体版 `real_abs_of_nonneg_and_of_neg`、
   平方からの順序は `nonnegative_real_order_from_squares`、平方の単調性は
   `nonnegative_real_square_is_monotone` で引く。`ℝ` の完備性は
-  `cauchySeq_tendsto_of_complete`（`ℝ` について）で引く。
+  `real_sequence_limit_properties`（`set_and_algebra_notation` のコーシー列の収束）で引く。
 - 人手 (2) の「`Σ_m B_m` は収束する」は部分和 `S_N := Σ_{m=0}^{N} B_m` の収束である。Lean の和 `∑'` は和の順序に依らない収束
   （無条件収束）なので、`Σ‖B_m‖` の収束の下で部分和の収束と無条件収束が同じであること（`matrix_completeness_hasSum`）で
   人手の `S` を `∑' m, B m` と書く。この一段は人手の行ではない。
@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsolut
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
@@ -147,26 +148,24 @@ theorem matrix_completeness_scalar (z : ℕ → 𝕂)
     (h : ∀ ε > 0, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ M ≥ N₀, ‖z N - z M‖ < ε) :
     ∃ w : 𝕂, Tendsto (fun N => ‖z N - w‖) atTop (𝓝 0) := by
   -- 実部・虚部は `ℝ` の Cauchy 列
-  have hre : CauchySeq fun N => RCLike.re (z N) := by
-    rw [Metric.cauchySeq_iff]
+  have hre : ∀ ε > 0, ∃ N₀, ∀ N ≥ N₀, ∀ M ≥ N₀, |RCLike.re (z N) - RCLike.re (z M)| < ε := by
     intro ε hε
     obtain ⟨N₀, hN₀⟩ := h ε hε
     refine ⟨N₀, fun N hN M hM => ?_⟩
-    calc dist (RCLike.re (z N)) (RCLike.re (z M))
-        = |RCLike.re (z N - z M)| := by rw [Real.dist_eq, (matrix_completeness_sub_components _ _).1]
+    calc |RCLike.re (z N) - RCLike.re (z M)|
+        = |RCLike.re (z N - z M)| := by rw [(matrix_completeness_sub_components _ _).1]
       _ ≤ ‖z N - z M‖ := matrix_completeness_abs_re_le_norm _  -- 直前の第 1 成分の評価
       _ < ε := hN₀ N hN M hM
-  have him : CauchySeq fun N => RCLike.im (z N) := by
-    rw [Metric.cauchySeq_iff]
+  have him : ∀ ε > 0, ∃ N₀, ∀ N ≥ N₀, ∀ M ≥ N₀, |RCLike.im (z N) - RCLike.im (z M)| < ε := by
     intro ε hε
     obtain ⟨N₀, hN₀⟩ := h ε hε
     refine ⟨N₀, fun N hN M hM => ?_⟩
-    calc dist (RCLike.im (z N)) (RCLike.im (z M))
-        = |RCLike.im (z N - z M)| := by rw [Real.dist_eq, (matrix_completeness_sub_components _ _).2]
+    calc |RCLike.im (z N) - RCLike.im (z M)|
+        = |RCLike.im (z N - z M)| := by rw [(matrix_completeness_sub_components _ _).2]
       _ ≤ ‖z N - z M‖ := matrix_completeness_abs_im_le_norm _  -- 同じ評価の第 2 成分版
       _ < ε := hN₀ N hN M hM
-  -- `ℝ` の完備性
-  obtain ⟨x, hx⟩ := cauchySeq_tendsto_of_complete hre
+  -- `ℝ` の完備性（`set_and_algebra_notation` のコーシー列の収束）
+  obtain ⟨x, hx⟩ := real_sequence_limit_properties.2.2.2.2.2.2.1 _ hre
   -- 極限 `w := (x, y)`。`K = ℝ`（`i = 0`）では虚部がいつも `0` なので `y := 0` に取り、`w = x`
   have hlim : ∀ (w : 𝕂) (y : ℝ), Tendsto (fun N => RCLike.im (z N)) atTop (𝓝 y) → RCLike.re w = x → RCLike.im w = y →
       Tendsto (fun N => ‖z N - w‖) atTop (𝓝 0) := by
@@ -190,7 +189,7 @@ theorem matrix_completeness_scalar (z : ℕ → 𝕂)
   rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
   · have h0 : ∀ v : 𝕂, RCLike.im v = 0 := RCLike.im_eq_zero hI
     exact ⟨(x : 𝕂), hlim _ 0 (by simp only [h0]; exact tendsto_const_nhds) (RCLike.ofReal_re x) (h0 _)⟩
-  · obtain ⟨y, hy⟩ := cauchySeq_tendsto_of_complete him
+  · obtain ⟨y, hy⟩ := real_sequence_limit_properties.2.2.2.2.2.2.1 _ him
     exact ⟨(x : 𝕂) + (y : 𝕂) * RCLike.I, hlim _ y hy
       (by rw [map_add, RCLike.ofReal_re, RCLike.re_ofReal_mul, RCLike.I_re, real_times_zero_is_zero, add_zero])
       (by rw [map_add, RCLike.ofReal_im, RCLike.im_ofReal_mul, hI, mul_one, zero_add])⟩   -- `w = (x, y)` の成分

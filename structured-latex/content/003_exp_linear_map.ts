@@ -190,7 +190,9 @@ export default defineBlocks([
       paragraph([
         "Step 3: (1)。単調非減少かつ上に有界な実数列は収束する（",
         math(String.raw`\mathbb{R}`),
-        " の連続性、すなわち上に有界な集合が上限をもつことによる）。よって ",
+        " の完備性による。",
+        ref("set_and_algebra_notation"),
+        "）。よって ",
         ref("def_real_exp_series"),
         " の極限 ",
         math(String.raw`E(a)=\lim_{N\to\infty}E_N(a)`),

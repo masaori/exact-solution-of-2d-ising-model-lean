@@ -1,4 +1,4 @@
-import { defineBlocks, paragraph, math, displayMath, ref } from "../schema.ts";
+import { defineBlocks, paragraph, math, displayMath, list, ref } from "../schema.ts";
 
 export default defineBlocks([
   {
@@ -22,7 +22,7 @@ export default defineBlocks([
     origin: { path: "exact-solution-of-2d-ising-model/main.md", ordinal: 1 },
     title: { text: "Notation for sets and algebraic structures" },
     labels: ["set_and_algebra_notation"],
-    lean: ["Ising2D.real_field_axioms"],
+    lean: ["Ising2D.real_field_axioms", "Ising2D.real_order_axioms", "Ising2D.real_supremum_is_least_upper_bound", "Ising2D.real_sequence_limit_properties"],
     statement: [
       paragraph([
         "This paper does not construct the sets of natural numbers, integers, and real numbers themselves; we take them as known sets and write them as ",
@@ -112,6 +112,147 @@ export default defineBlocks([
         " is the reciprocal). When a proof in this paper cites, for example, \"commutativity of addition in ",
         math(String.raw`\mathbb{R}`),
         "\", it refers to the corresponding line of this list.",
+      ]),
+      paragraph([
+        "Of the statement that ",
+        math(String.raw`\mathbb{R}`),
+        " is an ordered field, the axioms concerning the order consist of the following conditions. For all ",
+        math(String.raw`x,y,t\in\mathbf{R}`),
+        ",",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&x\le x
+&&\text{(reflexivity of the order)},\\
+&x\le y\ \text{ and }\ y\le x\ \Rightarrow\ x=y
+&&\text{(antisymmetry of the order)},\\
+&x\le y\ \text{ and }\ y\le t\ \Rightarrow\ x\le t
+&&\text{(transitivity of the order)},\\
+&x\le y\ \text{ or }\ y\le x
+&&\text{(totality of the order)},\\
+&x\le y\ \Rightarrow\ x+t\le y+t
+&&\text{(addition preserves the order; also called compatibility of the order with addition)},\\
+&0_{\mathbb{R}}\le x\ \text{ and }\ 0_{\mathbb{R}}\le y\ \Rightarrow\ 0_{\mathbb{R}}\le x\cdot y
+&&\text{(the product of nonnegative numbers is nonnegative; also called compatibility of the order with multiplication)}.
+\end{aligned}`),
+      paragraph([
+        "Moreover, ",
+        math(String.raw`\mathbb{R}`),
+        " is complete; that is, every nonempty subset of ",
+        math(String.raw`\mathbb{R}`),
+        " that is bounded above has a supremum (least upper bound). We refer to this property as the completeness of ",
+        math(String.raw`\mathbb{R}`),
+        " or the existence of suprema.",
+      ]),
+      paragraph([
+        "A sequence of real numbers ",
+        math(String.raw`(a_N)_{N\in\mathbb{N}}`),
+        " converges to ",
+        math(String.raw`a\in\mathbb{R}`),
+        " (written ",
+        math(String.raw`a_N\to a`),
+        ") if for every ",
+        math(String.raw`\epsilon\in\mathbb{R}_{>0}`),
+        " there is ",
+        math(String.raw`N_0\in\mathbb{N}`),
+        " such that ",
+        math(String.raw`|a_N-a|<\epsilon`),
+        " whenever ",
+        math(String.raw`N\ge N_0`),
+        " (here ",
+        math(String.raw`|\cdot|`),
+        " is the absolute value of real numbers in ",
+        ref("def_real_absolute_value"),
+        "). The completeness of ",
+        math(String.raw`\mathbb{R}`),
+        " and the properties of limits listed next are used in this paper without proof, as known facts about the real numbers. Below, ",
+        math(String.raw`(a_N)`),
+        " and ",
+        math(String.raw`(b_N)`),
+        " are sequences of real numbers and ",
+        math(String.raw`a,b,c\in\mathbb{R}`),
+        ".",
+      ]),
+      list([
+        [
+          "The Archimedean principle: there is ",
+          math(String.raw`N\in\mathbb{N}`),
+          " with ",
+          math(String.raw`c\le N`),
+          ". In particular, ",
+          math(String.raw`\tfrac{c}{N}\to0`),
+          ".",
+        ],
+        [
+          "Uniqueness of limits and boundedness: if ",
+          math(String.raw`a_N\to a`),
+          " and ",
+          math(String.raw`a_N\to b`),
+          ", then ",
+          math(String.raw`a=b`),
+          ". A convergent sequence is bounded.",
+        ],
+        [
+          "Limits and operations: if ",
+          math(String.raw`a_N\to a`),
+          " and ",
+          math(String.raw`b_N\to b`),
+          ", then ",
+          math(String.raw`a_N+b_N\to a+b`),
+          ", ",
+          math(String.raw`a_N-b_N\to a-b`),
+          ", and ",
+          math(String.raw`a_N\,b_N\to a\,b`),
+          ". A constant sequence converges to that constant. Hence the same holds for constant multiples, sums of finitely many sequences, and powers.",
+        ],
+        [
+          "Limits and order: if ",
+          math(String.raw`a_N\to a`),
+          ", ",
+          math(String.raw`b_N\to b`),
+          ", and ",
+          math(String.raw`a_N\le b_N`),
+          " for all sufficiently large ",
+          math(String.raw`N`),
+          ", then ",
+          math(String.raw`a\le b`),
+          ".",
+        ],
+        [
+          "Squeeze principle: if ",
+          math(String.raw`a_N\le c_N\le b_N`),
+          " for all sufficiently large ",
+          math(String.raw`N`),
+          ", and ",
+          math(String.raw`a_N\to a`),
+          " and ",
+          math(String.raw`b_N\to a`),
+          ", then ",
+          math(String.raw`c_N\to a`),
+          ".",
+        ],
+        [
+          "Convergence of monotone sequences: a nondecreasing sequence that is bounded above converges to the supremum of the set of its terms.",
+        ],
+        [
+          "Convergence of Cauchy sequences: a sequence for which every ",
+          math(String.raw`\epsilon\in\mathbb{R}_{>0}`),
+          " admits ",
+          math(String.raw`N_0`),
+          " with ",
+          math(String.raw`|a_N-a_{N'}|<\epsilon`),
+          " whenever ",
+          math(String.raw`N,N'\ge N_0`),
+          " converges.",
+        ],
+        [
+          "Convergence of subsequences: if ",
+          math(String.raw`a_N\to a`),
+          " and the sequence of natural numbers ",
+          math(String.raw`(N_j)_{j}`),
+          " becomes arbitrarily large, then ",
+          math(String.raw`a_{N_j}\to a`),
+          ".",
+        ],
       ]),
       paragraph([
         math(String.raw`\mathbb{Z}_{\ge k}`),
@@ -580,7 +721,9 @@ s^2
         math(String.raw`S`),
         " is nonempty and bounded above, so by the supremum property of ",
         math(String.raw`\mathbb{R}`),
-        ", ",
+        " (the completeness in ",
+        ref("set_and_algebra_notation"),
+        "), ",
         math(String.raw`y:=\sup S\in\mathbb{R}`),
         " is determined. Since ",
         math(String.raw`0\in S`),
