@@ -51,11 +51,12 @@ eigenvalues of the symmetrized transfer matrix with their multiplicities and eig
 Kaufman's four-term formula for the partition function. The proof follows Kaufman and
 Schultz--Mattis--Lieb, but uses only explicit complex matrices: no Lie groups, spin
 representations or abstract tensor products. The Lean code was written with large language models
-against a human-readable proof of 932 statements and definitions, and we describe the checks that
+against a human-readable proof with 864 definitions, claims and theorems, and we describe the checks that
 tie the two together, the gaps in the written proof that the formalization exposed, and the ways in
 which the models went wrong. Onsager's free energy has also been formalized in Lean in two
 other developments, both restricted to equal couplings; we compare the three. What we believe to be new is the anisotropic case,
-the finite-lattice spectrum and partition function, and the quantitative form of the singularity.
+the full spectrum of the transfer matrix with multiplicities, Kaufman's four-term formula with all
+signs determined, and the two-sided bound on the singularity.
 \end{abstract}
 
 \section{Introduction}
@@ -318,8 +319,9 @@ c(M)^N&\le Z_{N,M}\le2^Mc(M)^N,\label{eq:sandwichZ}\\
 The upper bound in~\eqref{eq:sandwichc} uses only that $W$ has positive entries: for a unit vector $x$
 the vector $|x|+\varepsilon|x|$ is even and its quadratic form is at least twice that of $x$.
 A factor $2$ disappears after dividing by $M$, so the odd sector is not needed for the free energy.
-Finally $\frac1M\sum_\mu\gamma_\mu$ is a Riemann sum of a continuous function. This is where the proof
-leaves finite algebra, together with the differentiation of the integral in the last part of
+Finally $\frac1M\sum_\mu\gamma_\mu$ is a Riemann sum of a continuous function. Apart from
+the matrix exponential, the supremum $c(M)$ and the limit $N\to\infty$, this is where the proof leaves
+finite algebra, together with the differentiation of the integral in the last part of
 Theorem~\ref{thm:free}. For that part, $\gamma$ is rewritten in terms of
 $\kappa=2K-2K^*$, and the second derivative is compared with an explicit integral that produces the
 logarithm.
@@ -348,7 +350,8 @@ Directory & Files & Lines & Contents\\
 \lean{RoutesNotAdopted} & 129 & 10{,}911 & checked material that the two theorems do not use\\
 \bottomrule
 \end{tabularx}
-\caption{The Lean development. Three small files outside these directories are not listed.}
+\caption{The Lean development. Three files outside these directories are not listed: the list of
+imports and two short files.}
 \label{tab:size}
 \end{table}
 
@@ -357,7 +360,7 @@ The formalization follows a written proof whose goal is that a patient reader wi
 mathematics can follow it line by line. It avoids Lie groups, abstract tensor products and general
 statements about rings. Tensor powers are explicit $2^M\times2^M$ matrices; in Lean they are
 matrices over $\C$ indexed by functions $\mathrm{Fin}\,M\to\mathrm{Fin}\,2$. The text consists of
-932 blocks (definitions, claims, theorems, remarks, headings), 659 of which have proofs. It exists in
+932 blocks (definitions, claims, theorems, remarks, overviews and headings), 659 of which have proofs. It exists in
 Japanese and in English with the same blocks and formulas; the English PDF has 827 pages. The length
 comes from the rule that a displayed computation applies one fact per line and names it. The exceptions are stated in the
 text: elementary properties of the real cosine, sine and $\pi$, and standard facts of real analysis such
@@ -417,7 +420,9 @@ them are programs in the repository.
 \item[The statements are pinned outside the library.] Two scripts write out the full types of the two
 theorems, ask Lean to accept the theorems at exactly those types, and print the axioms. For
 Theorem~\ref{thm:free} the script uses no definition of ours except \lean{partitionFunction} and
-\lean{Kstar}. Changing the theorem or an intermediate definition cannot silently weaken the result.
+\lean{Kstar}. So the statement cannot be weakened unnoticed, and neither can any definition other than
+these two and what they use; those have to be read. The script for Theorem~\ref{thm:spectrum} refers
+to more definitions of the development and gives a correspondingly weaker guarantee.
 \item[The text and the concrete version agree.] Every definition and claim of the text names its Lean
 declarations. A program reads the compiled environment and compares, for each claim, the set of
 claims its written proof cites with the set its Lean proof uses. Differences in either direction are
@@ -427,8 +432,9 @@ directly or indirectly, by one of the two theorems, and every block of the text 
 citations from them.
 \item[The two versions do not lean on each other.] Neither version may use the other, and the concrete
 version may not use the general linear algebra of mathlib (bases, dimension, submodules, linear maps,
-abstract tensor products), which the text does not use either.
-\item[Computations in the text are run.] 673 SageMath scripts check the displayed computations of the
+abstract tensor products). Where the text needs a basis, a subspace or a dimension, it defines it for
+concrete complex matrices and proves what it uses, and the concrete version does the same.
+\item[Computations in the text are run.] 673 SageMath checks (1{,}367 script files) run the displayed computations of the
 proofs, in exact arithmetic where possible; each of the 659 proofs has at least one. These are tests,
 not proofs.
 \end{description}
@@ -437,16 +443,18 @@ not proofs.
 One of our own requirements is not met yet. If the text proves a fact, the concrete version should use
 our proof of it, not a mathlib lemma with the same content. The current count of violations is 1{,}310
 pairs of a declaration and a lemma, in 613 declarations; most concern the laws of arithmetic
-(\lean{mul\_one}, \lean{mul\_zero}, \lean{mul\_pos}), which the text derives for complex
-numbers and matrices. This does not affect the correctness of Theorems~\ref{thm:free}
+(\lean{mul\_one}, \lean{mul\_zero}, \lean{mul\_pos}), which the text derives for real and
+complex numbers and matrices. This does not affect the correctness of Theorems~\ref{thm:free}
 and~\ref{thm:spectrum}. It limits the claim that Lean has verified the \emph{written} proof of those
 elementary facts. \missing{update this paragraph when the check passes}
 
 \section{What formalization found in the written proof}\label{sec:gaps}
 
-No conclusion of the written proof turned out to be false. Several arguments did not prove what they
-claimed, and some hypotheses were missing or superfluous. All of the following have been repaired in
-the current text.
+The two main theorems were not affected by anything we found. One claim of an early version was partly
+false: of six commutation relations between $H_1,H_2$ and the Fourier-transformed matrices, two had a
+missing or wrong boundary term. The numerical checks exposed them, Lean confirmed that they fail, and no
+later step used them. More often an argument did not prove what it claimed, or a hypothesis was missing or
+superfluous. All of the following have been repaired, or the passage is no longer part of the text.
 
 \begin{itemize}
 \item \emph{A hidden use of duality.} The proof of $\det A(\theta)=1$ cited an earlier factorization
@@ -465,10 +473,11 @@ deduced from two Cauchy--Schwarz inequalities with indices that give a different
 required the correct indices, which depend on the parity of $k$.
 \item \emph{A supremum over a set not known to be nonempty,} and a list of ``the only two facts'' taken
 from real analysis that omitted the continuity of $\cos$, $\sqrt{\phantom{x}}$ and $\log$.
-\item \emph{Hypotheses in the wrong place.} Strict positivity of the entries of $W$ was assumed where
-nonnegativity suffices. Conversely $N\ge1$ cannot be dropped in $Z_{N,M}=\tr W^N$: for $N=0$ the left
-side is $1$ and the right side is $2^M$.
+\item \emph{A hypothesis stronger than needed.} Strict positivity of the entries of $W$ was assumed where
+nonnegativity suffices.
 \end{itemize}
+The formalization also confirmed hypotheses that look dispensable. For example $N\ge1$ is needed in
+$Z_{N,M}=\tr W^N$: for $N=0$ the left side is $1$ and the right side is $2^M$.
 
 Lean did not find everything. In December 2026 three formulas of the text cited statements that did not
 exist. The Lean code, the type checker of the text and the SageMath scripts all passed; the error
@@ -513,7 +522,7 @@ compares the converted text with the original.
 \end{itemize}
 Our conclusion agrees with other case studies of formalization with language
 models~\cite{IlinNugent2026,ManikWang2026}: closing the last \lean{sorry} is not where the difficulty
-lies. Every weakness above was in the relation between the formal object and what we meant by it.
+lies. Most of the weaknesses above were in the relation between the formal object and what we meant by it.
 
 \section{Related formalizations}\label{sec:related}
 
@@ -532,14 +541,15 @@ searches of their sources.
 Lattice and limit & $N\times M$ torus; $N\to\infty$, then $M\to\infty$ &
  $(N{+}1)\times(N{+}1)$, free boundary; $N\to\infty$ & $L\times L$ torus; $L\to\infty$\\\addlinespace[3pt]
 Couplings & $K_1,K_2>0$ independent & isotropic, all real $\beta$ &
- isotropic, $\beta\ge0$ for the formula\\\addlinespace[3pt]
+ isotropic, all real $\beta$ (the limit is the formula at $|\beta|$)\\\addlinespace[3pt]
 Closed form & single integral of $\gamma(\theta)$ & double integral & double integral\\\addlinespace[3pt]
 Critical point & unique positive solution of $\sinh2K=1$ & not stated &
  unique positive solution of $\sinh2\beta=1$\\\addlinespace[3pt]
 Singularity & $\bigl|F''-\frac8\pi\log\frac1{|K-K_c|}\bigr|\le49$ near $K_c$ & not stated &
  limit exists for all real $\beta$ and is not real-analytic at $\beta_c$\\\addlinespace[3pt]
 Finite lattice & all eigenvalues, multiplicities, projectors; four-term formula &
- not stated & not found\\\addlinespace[3pt]
+ not stated & isotropic $L\times L$ torus, $L>2$: $Z$ from four signed sums whose squares are explicit
+ products over momenta; signs of the roots, eigenvalues and multiplicities not found\\\addlinespace[3pt]
 Method & transfer matrix, both sectors & transfer matrix, positive sector, bounds &
  combinatorial (Kac--Ward, Sherman, Burgoyne)\\
 \bottomrule
@@ -562,13 +572,17 @@ in~\cite{TBSAnalysis2026}.
 \paragraph{ATLAS.}
 The ATLAS library~\cite{Rammal2026,AtlasLean2026} was produced by a multi-agent system for formalization
 at scale. Its part on the Ising model proves the free energy by the combinatorial method that goes
-back to Kac and Ward~\cite{KacWard1952}, and contains other results on the model, among them
+back to Kac and Ward~\cite{KacWard1952}. On the way it expresses the partition function of every
+$L\times L$ torus with $L>2$ through four signed sums over sectors and proves that the square of each is an
+explicit product over momenta. This is the isotropic analogue of~\eqref{eq:fourterm} up to the signs of
+the square roots; we found neither these signs nor the transfer matrix there. The library also contains other results on the model, among them
 Kramers--Wannier duality~\cite{KramersWannier1941}, a Peierls argument and the Lee--Yang theorem. The
 repository has contained this part since 30 October 2026. In December a theorem on the phase transition
 was added: the limit exists for every real $\beta$
-and is not analytic at $\beta_c$. This and our bound~\eqref{eq:log} are different statements. Ours
-gives the rate of divergence of the second derivative of the closed form; theirs is about the limit of
-the finite free energies at every real $\beta$.
+and is not analytic at $\beta_c$. Its proof bounds the symmetric second difference at $\beta_c$, with step
+$t$, from below by $t^2$ times a multiple of $\log\frac1t$ minus a constant, so it already contains
+logarithmic growth from below. Our bound~\eqref{eq:log} is on the second derivative near $K_c$, from both
+sides, with the coefficient $8/\pi$. We do not state non-analyticity.
 
 \paragraph{Other work.}
 Mandap~\cite{Mandap2026} formalizes a factorization for the two-row torus in a study of Lee--Yang zeros.

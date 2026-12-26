@@ -75,8 +75,8 @@ both for equal couplings: the reference solution of the task
 by Allen Hart (transfer matrix), and the Ising part of
 [ATLAS](https://github.com/facebookresearch/atlas-lean) (combinatorial method), which also proves that
 the free energy is not analytic at the critical point. This repository treats independent couplings
-`K₁, K₂`, gives an explicit bound on the logarithmic divergence, and proves the full spectrum of the
-transfer matrix and the partition function of finite lattices.
+`K₁, K₂`, gives a two-sided bound on the logarithmic divergence, and proves the full spectrum of the
+transfer matrix with multiplicities and Kaufman's four-term formula for finite lattices.
 
 ## How to verify
 

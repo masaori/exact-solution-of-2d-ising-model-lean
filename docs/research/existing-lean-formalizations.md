@@ -18,8 +18,15 @@
 - 出典: <https://github.com/facebookresearch/atlas-lean>、コミット `59c15124e53acaaffcf98f9888fad4b827fa182e`（2026-12-17）の
   `library/PhyslibExt/CondensedMatter/IsingModel`。いまのリポジトリに入ったのは 2026-10-30（コミット `d1f44059`）。
   作った仕組みの論文は arXiv:2605.29955（読んだのは要旨だけ）。
-- 主張: `main_free_energy`（L×L のトーラス、等方的な結合、β ≥ 0、二重積分の形）、`main_critical_beta_unique`
+- 主張: `main_free_energy`（L×L のトーラス、等方的な結合、β ≥ 0、二重積分の形）、`tendsto_finiteIsingFreeEnergySeq`
+  （全ての実数 β で、極限は |β| での Onsager の式）、`main_critical_beta_unique`
   （sinh 2β = 1 の正の解は一つ）、`ising_2d_phase_transition`（全ての実数 β で極限が在り、β_c で実解析的でない。2026-12-11 に入った）。
+- 有限の格子: L > 2 の全ての L×L のトーラスで、高温展開（`main_high_temperature_expansion`）と、偶部分グラフの和が
+  四つの符号つきの和で書けること（`TorusSpinSectors.lean` の `ons_two_mul_X_eq_spin_sum`）、それぞれの2乗が運動量にわたる
+  明示的な積であること（`SpinKacWardResidue.lean` の `ons_spinKacWardIdentities`）を証明している。
+  我々の4項の式の等方的な場合に、平方根の符号を除いて当たる。符号を決める主張、転送行列の固有値、重複度は見つからなかった。
+- 特異性の評価: `CriticalNonAnalytic.lean` は、β_c での対称な2階差分を、小さい t > 0 で
+  t²((log π − ½log 2 − log t)/(8π²) − 36) で下から抑える。対数で発散する下からの評価である。
 - 方法: 組合せ的な証明（Kac–Ward、Sherman、Burgoyne）。Onsager のフォルダは約3.8万行。
 - ほかに、Kramers–Wannier 双対、Peierls の議論、Lee–Yang の定理なども在る。
 
@@ -27,10 +34,10 @@
 
 | | 我々 | Hart | ATLAS |
 | --- | --- | --- | --- |
-| 結合定数 | K₁, K₂ > 0（異方的） | 等方的、全ての実数 | 等方的、公式は β ≥ 0 |
+| 結合定数 | K₁, K₂ > 0（異方的） | 等方的、全ての実数 | 等方的、全ての実数 |
 | 極限 | N → ∞ の後に M → ∞ | 正方格子の一つの極限 | 正方格子の一つの極限 |
-| 臨界点の特異性 | F'' と (8/π)log(1/\|K−K_c\|) の差が 49 以下 | 無い | β_c で実解析的でない |
-| 有限の格子 | 全固有値・重複度・固有射影・4項の式 | 無い | 見つからなかった |
+| 臨界点の特異性 | F'' と (8/π)log(1/\|K−K_c\|) の差が 49 以下 | 無い | β_c で実解析的でない（2階差分の、対数で発散する下からの評価） |
+| 有限の格子 | 全固有値・重複度・固有射影・4項の式 | 無い | Z を、2乗が明示的な積になる四つの和で書く。固有値・重複度・符号は見つからなかった |
 
 - **我々に無いもの:** 正方格子の一つの極限（二つの評価 c(M)^N ≤ Z ≤ 2^M c(M)^N と Λ_M ≤ c(M) ≤ 2Λ_M から紙の上では従うが、
   Lean の主張に入れていない）、負の結合、極限の関数の非解析性、二重積分の形との等式。
