@@ -1594,13 +1594,14 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-22: 偶セクターの射影が固定ベクトルに作用する計算を、本文の和とスカラー倍の成分式へ揃えた。臨界条件では実数の一の二乗を本文の具体補題で示し、日英本文も二段に分けた。負セクターの整数運動量での対角化は、指数関数の包含を広い簡約に任せず、本文の固有値公式に限定した。主張の型は不変。
 
-2026-12-26: (+) セクターと最大固有値・分配関数・数学的道具立ての章と `Ising2D/Representation.lean` の具体版を、本文で証明した主張の具体版で書き直し、「迂回しない」の台帳を 1,307 行から 266 行へ減らした。本文が引かずに使っていた段には日英の本文に引用を足した。V^{(+)} の固有値の主張の係数 K₁・K₂* は、共役の条件つきの複素数でなく、本文と同じ実数で受ける。分離・繋がり・一般論・一対一の台帳は0行のまま。
+2026-12-26: (+) セクターと最大固有値・分配関数・数学的道具立ての章と `Ising2D/Representation.lean` の具体版を、本文で証明した主張の具体版で書き直し、「迂回しない」の台帳を 1,307 行から 250 行へ減らした。本文が引かずに使っていた段には日英の本文に引用を足した。V^{(+)} の固有値の主張の係数 K₁・K₂* は、共役の条件つきの複素数でなく、本文と同じ実数で受ける。分離・繋がり・一般論・一対一の台帳は0行のまま。
+
+2026-12-26: 「迂回しない」の検査が見ていない同じ内容の補題が二種類ある。(1) 本文 `finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing` に当たる `Fintype.sum_equiv`・`Equiv.sum_comp`・`Function.Bijective.sum_comp`（実数）。一覧には `Fintype.sum_bijective` だけがある。有限集合の元に番号を付ける段は、和の帰納の式から示した `finset_sum_real_eq_finite_sum_over_numbering` を使うように直したが、`ClaimOpenChainSpinSums` の全単射による付け替えは `Function.Bijective.sum_comp` のまま残る。(2) 行列への `mul_neg`・`neg_mul`・`mul_add`・`add_mul`・`smul_mul_assoc`・`mul_smul_comm`。一覧には名前に `Matrix.` の付くものだけがある。`ClaimCommutatorHCheckZY`・`ClaimExpConjugation` に残り、`mul_neg_matrix_tensorPow`・`neg_mul_matrix_tensorPow`・`mul_add_matrix_tensorPow` で書ける。
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
 | 迂回しない | 固有値問題の章の (−) セクターと全固有値の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 175。`MinusSectorDiagonalization` 102、`FullSpectrumOfTransferMatrix` 46、`MinusSectorSelectionRule` 27。多いファイルは `ClaimCommutatorOfHMinusAndHatZY` 42、`TraceFormula` 25。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
 | 迂回しない | 熱力学極限と臨界点の章の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 未着手 | なし | 台帳の行（2026-12-26）: 75。`CriticalPoint` 46、`ThermodynamicLimit` 29。多いファイルは `TheoremSecondDerivativeLogDivergence` 23。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
-| 迂回しない | 数学的道具立ての章の具体版が、本文に証明がある主張を mathlib の同じ内容の補題で済ませている箇所を直す | 途中 | なし | 台帳の行（2026-12-26）: 16。一次の行列の指数関数（`Matrix.exp_diagonal`）3、実数の有限和 3、複素数の逆元 2、`imported_real_euler` 2、ほか1件ずつ 6。直し方は、本文のその段が引く主張の具体版を使うこと。本文が引かずに使っている段は、本文の欠けとして日英に引用を足す。直した行は `lean/mathlib-bypass-ledger.txt` から消す |
 
 
 2026-12-20: 実数の包含の有限積の存在主張と、既に与えた実数列の有限積を包含へ移す等式は異なる。後者の mathlib の補題を前者と同内容の候補から外し、査定理由を記録した。具体版の迂回検査は引き続き未完である。

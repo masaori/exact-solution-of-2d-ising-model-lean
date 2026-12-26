@@ -6,11 +6,14 @@ namespace Ising2D
 /-- **人手 `real_cos_sin_and_pi_used_without_proof`**: Euler の公式。 -/
 theorem imported_real_euler (θ : ℝ) :
     Complex.exp (Complex.I * (θ : ℂ)) = (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) := by
-  calc
-    _ = Complex.cos (θ : ℂ) + Complex.sin (θ : ℂ) * Complex.I := by
-      rw [mul_comm Complex.I (θ : ℂ)]
-      exact Complex.exp_mul_I _
-    _ = _ := by rw [← Complex.ofReal_cos, ← Complex.ofReal_sin, mul_comm (Real.sin θ : ℂ) Complex.I]
+  -- mathlib の公式は `i` を実数の右に掛けた形なので、`r_ℂ i = i r_ℂ` を成分で確かめて本文の向きに直す
+  have hI : ∀ r : ℝ, (r : ℂ) * Complex.I = Complex.I * (r : ℂ) := fun r =>
+    Complex.ext (by rw [Complex.mul_re, Complex.mul_re]; ring) (by rw [Complex.mul_im, Complex.mul_im]; ring)
+  calc Complex.exp (Complex.I * (θ : ℂ))
+      = Complex.exp ((θ : ℂ) * Complex.I) := by rw [hI]
+    _ = Complex.cos (θ : ℂ) + Complex.sin (θ : ℂ) * Complex.I := Complex.exp_mul_I _
+    _ = (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) := by
+      rw [← Complex.ofReal_cos, ← Complex.ofReal_sin, hI]
 
 /-- **人手 `real_cos_sin_and_pi_used_without_proof`**: 偶奇性。 -/
 theorem imported_real_cos_neg (θ : ℝ) : Real.cos (-θ) = Real.cos θ := Real.cos_neg θ

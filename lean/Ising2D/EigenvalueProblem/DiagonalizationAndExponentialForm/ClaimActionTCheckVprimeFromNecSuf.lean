@@ -34,7 +34,7 @@ theorem acomm_checkPsi_checkPsiDag_of_necSuf (K : IsingConst) (hM : M ≠ 0) {μ
     (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     acomm (checkPsi K M ν) (checkPsiDag K M μ)
       = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M) := by
-  rw [acomm_comm]; exact acomm_checkPsiDag_checkPsi K hM hμ hν hr ht
+  rw [acomm_comm_tensorPow]; exact acomm_checkPsiDag_checkPsi K hM hμ hν hr ht
 
 /-- 必要十分版 `NecSuf.lie_carHam_cre` の特殊化としての `[X̌, ψ̌_μ^†] = γ(θ̃_μ) ψ̌_μ^†`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。 -/
 theorem lie_checkX_checkPsiDag_of_necSuf (hM : M ≠ 0)

@@ -124,7 +124,7 @@ theorem finite_sum_of_real_differences (m : ℕ) (a b : Fin m → ℝ) :
   | zero =>
     calc ∑ j : Fin 0, (a j - b j)
         = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- Lean の `Finset.sum` の空和
-      _ = 0 - 0 := (sub_zero (0 : ℝ)).symm                                    -- 零項の場合の `0 - 0 = 0`
+      _ = 0 - 0 := (sub_self (0 : ℝ)).symm                                    -- 零項の場合: 同じ数の差 `x - x = 0`（`x → 0`）
       _ = (∑ j : Fin 0, a j) - ∑ j : Fin 0, b j := by
           rw [finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 a, finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 b]
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → a_j`; `r_j → b_j`）を右辺から左辺へ 2 か所同時適用
@@ -309,7 +309,7 @@ theorem finite_sum_of_negated_real_numbers (m : ℕ) (x : Fin m → ℝ) :
   | zero =>
     calc ∑ j : Fin 0, -(x j)
         = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- Lean の `Finset.sum` の空和
-      _ = -0 := (neg_zero : -(0 : ℝ) = 0).symm                                 -- 零項の場合の `-0 = 0`
+      _ = -0 := (neg_eq_of_add_eq_zero_right (add_zero (0 : ℝ))).symm          -- 零項の場合: `0 + 0 = 0` なので `0` は `0` の加法の逆元 `-0`
       _ = -(∑ j : Fin 0, x j) := by rw [finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 x]
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → x_j`）を右辺から左辺へ
   | succ m => exact finite_sum_of_negated_real_numbers_succ m x
@@ -339,7 +339,8 @@ theorem finite_sum_of_real_scalar_multiples (m : ℕ) (c : ℝ) (x : Fin m → �
   | zero =>
     calc ∑ j : Fin 0, c * x j
         = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- Lean の `Finset.sum` の空和
-      _ = c * 0 := (mul_zero c).symm                                          -- 零項の場合の `c · 0 = 0`
+      _ = c * 0 :=                                                             -- 零項の場合: `c · 0 + c · 0 = c · (0 + 0) = c · 0` なので `c · 0 = 0`
+          (add_eq_left.mp ((mul_add c 0 0).symm.trans (congrArg (c * ·) (add_zero (0 : ℝ))))).symm
       _ = c * ∑ j : Fin 0, x j := by rw [finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 x]
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → x_j`）を右辺から左辺へ
   | succ m => exact finite_sum_of_real_scalar_multiples_succ m c x

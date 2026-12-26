@@ -4,6 +4,7 @@
 `M_col ≥ 2`、`K_1,K_2 > 0`、`ε : 𝓜̌ → {0,1}` を本文のまま持つ。
 `ε` は `ε_μ = 1` の添字集合 `T` で表す。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
 

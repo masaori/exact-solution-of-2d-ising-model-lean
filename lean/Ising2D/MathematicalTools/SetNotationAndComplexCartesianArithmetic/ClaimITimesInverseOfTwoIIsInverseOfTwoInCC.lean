@@ -22,6 +22,7 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Analysis.Complex.Basic
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 
@@ -42,7 +43,7 @@ theorem complex_two_ne_zero_by_re : (2 : ℂ) ≠ 0 := by
                                       -- 仮定の第 1 成分
       _ = 0 := Complex.zero_re
                                       -- `0_ℂ = (0, 0)` の第 1 成分
-  exact two_ne_zero h2                -- 第 1 成分が `ℝ` で `2 ≠ 0`
+  exact real_two_is_nonzero h2        -- 第 1 成分が `ℝ` で `2 ≠ 0`（`real_two_is_nonzero`）
 
 /-- 人手 `i_times_inverse_of_two_i_is_inverse_of_two_in_cc` の主張の前置きの `i = (0,1) ≠ 0_ℂ`（`def_imaginary_unit`。第 2 成分が `1 ≠ 0`）。 -/
 theorem complex_I_ne_zero_by_im : Complex.I ≠ 0 := by

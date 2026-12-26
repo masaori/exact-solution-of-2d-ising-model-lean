@@ -253,7 +253,7 @@ theorem anticomm_Y_Y (μ ν : Fin M) :
 
 /-- `[Y_μ, Z_ν]₊ = 0`（`anticomm_Z_Y` の対称版）。 -/
 theorem anticomm_Y_Z (μ ν : Fin M) : acomm (Y μ) (Z ν) = 0 := by
-  rw [acomm_comm]
+  rw [acomm_comm_tensorPow]
   exact anticomm_Z_Y ν μ
 
 end Ising2D

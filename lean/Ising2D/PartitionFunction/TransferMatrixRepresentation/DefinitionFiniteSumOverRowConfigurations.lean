@@ -24,6 +24,7 @@ Lean の具体版は `𝔐` の上の和を mathlib の `Finset.sum`（有限集
 人手の本文は和を定めるだけで、Lean の和との一致の主張を持たない。補題は Lean だけの段であり、
 定義の一致を述べる補題なので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Mathlib.Algebra.BigOperators.Fin
 import Ising2D.Basic
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRowConfigurationNumberingBijective

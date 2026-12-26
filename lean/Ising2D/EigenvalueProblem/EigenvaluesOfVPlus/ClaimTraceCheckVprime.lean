@@ -52,6 +52,7 @@ Step 1 の鎖 `trace_Vprime_step1` を右辺から左辺へ）は、`trace_Vprim
 半整数運動量では `m = M` なので**前因子 `2^{M-m}` が消える**
 （`tr(Q̌_ε) = 1` になったことの直接の帰結）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero

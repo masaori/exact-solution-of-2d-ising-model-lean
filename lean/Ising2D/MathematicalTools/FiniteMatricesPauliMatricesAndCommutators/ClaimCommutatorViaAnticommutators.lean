@@ -41,10 +41,6 @@ def acomm (a b : R) : R := a * b + b * a
 @[simp]
 theorem acomm_def (a b : R) : acomm a b = a * b + b * a := rfl
 
-/-- 反交換子は対称。 -/
-theorem acomm_comm (a b : R) : acomm a b = acomm b a := by
-  simp [acomm, add_comm]
-
 end Ring
 
 /-! ## 原文と 1 対 1 に対応する具体版（複素行列）

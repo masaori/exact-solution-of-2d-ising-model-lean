@@ -31,7 +31,7 @@
   （`DefinitionMatrixOperationsOverMultiIndices.lean`）の二つの式で引く。
 * 部分和の係数 `(1/m!)_ℂ`（実数 `1/m!` の包含）は Lean では `((m! : ℂ))⁻¹` と書いてある（`expPartialSum`）。8 行のうち 5 行目の
   `complex_conjugate_of_real_inclusion` は、Lean の書き方の係数を人手の書き方 `((m! : ℝ)⁻¹)_ℂ` へ読み替えてから当てる
-  （`star_inv_factorial`。読み替えは mathlib の包含の補題 `Complex.ofReal_inv`・`Complex.ofReal_natCast` で、人手の行ではない）。
+  （`star_inv_factorial`。読み替えは Lean の `⁻¹` の成分による `complex_ofReal_inv_components`（`DefinitionComplexInverse.lean`）と mathlib の `Complex.ofReal_natCast` で、人手の行ではない）。
 * 複素共役の性質 `complex_conjugate_of_sum`・`complex_conjugate_of_product` は、和の具体版を添字 `0, …, N`（`Finset.range (N + 1)`）へ
   読み替えた `complex_conjugate_star_sum_range`（`N → N + 1`。`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）と、積の具体版 `complex_conjugate_of_product_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）を引く。
 * `def_exp` (1) の「部分和 `Σ_{m=0}^{N}` が `exp(S)` へ収束する」は、`def_exp` の具体版 `matrix_exp_eq_limit_of_partial_sums` で引く。ノルムは mathlib の Frobenius ノルムで、
@@ -104,7 +104,8 @@ theorem tensorPow_pow_conjTranspose_of_conjTranspose_eq (hd : 1 ≤ Fintype.card
 Lean の係数 `((m! : ℂ))⁻¹` を `((m! : ℝ)⁻¹)_ℂ` と書き直してから当てる。 -/
 theorem star_inv_factorial (m : ℕ) : star ((m.factorial : ℂ))⁻¹ = ((m.factorial : ℂ))⁻¹ := by
   have h : ((m.factorial : ℂ))⁻¹ = (((m.factorial : ℝ))⁻¹ : ℝ) := by
-    rw [Complex.ofReal_inv, Complex.ofReal_natCast]                            -- Lean の係数を `(1/m!)_ℂ` へ読み替える
+    rw [← complex_ofReal_inv_components _ (Nat.cast_ne_zero.mpr m.factorial_ne_zero), Complex.ofReal_natCast]
+                                                                               -- Lean の係数を `(1/m!)_ℂ` へ読み替える
   rw [h]
   exact complex_conjugate_of_real_inclusion _                                    -- `complex_conjugate_of_real_inclusion`
 

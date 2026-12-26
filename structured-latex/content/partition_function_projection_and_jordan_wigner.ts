@@ -3784,7 +3784,7 @@ Bf
 &=\exp\!\left(\Bigl(\bigl(i\,2_{\mathbb{C}}^{-1}\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)f
   &&(\because\ \blkref{real_inclusion_of_one_half_is_inverse_of_two})\\
 &=\exp\!\left(\Bigl(\tfrac{i}{2}(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)f
-  &&(\because\ \blkref{def_complex_quotient}\ (z\to i,\ w\to2_{\mathbb{C}})\ \text{を右辺から左辺へ。}2_{\mathbb{C}}\in\mathbb{C}^{\times}\ \text{は}\ \blkref{def_V1_plus_square_root}\ \text{の読み})\\
+  &&(\because\ \blkref{def_complex_quotient}\ (z\to i,\ w\to2_{\mathbb{C}})\ \text{を右辺から左辺へ。}2_{\mathbb{C}}\in\mathbb{C}^{\times}\ \text{は}\ \blkref{def_V1_plus_square_root}\ \text{の読みと}\ \blkref{real_two_is_nonzero})\\
 &=\exp\!\left(\tfrac{i}{2}K_1H_1^{(+)}\right)f
   &&(\because\ \blkref{def_V1_plus_square_root}\ \text{の読み（}\mathbb{C}\ \text{の元}\ \tfrac{i}{2}(K_1)_{\mathbb{C}}\ \text{によるスカラー倍）})\\
 &=Cf

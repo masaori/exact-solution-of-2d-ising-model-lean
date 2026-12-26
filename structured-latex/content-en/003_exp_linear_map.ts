@@ -2061,7 +2061,7 @@ S_NT_N
     labels: ["theorem_exp_zero"],
     lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
-      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1 (by ", ref("power_of_real_one_is_one"), ", $1^m/m! = 1/m!$)."]),
+      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1 (by ", ref("power_of_real_one_is_one"), ", ", math("1^m/m! = 1/m!"), ")."]),
       paragraph(["Let ", math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " and ", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), "."]),
       paragraph([
         "When ",

@@ -15,7 +15,7 @@
 * `def_exp` の行列の exp は mathlib の `NormedSpace.exp`（`Representation.lean` の `matExp` と同じ）。
 * `def_scalar_exp` の `exp(x) := (exp([x]_K))_{11}` は、Lean の数の exp（mathlib の `Real.exp`・`Complex.exp`。ほかの具体版が
   数の exp をこれで書く）がこの式を満たすことの補題 `real_exp_eq_oneByOne_exp_entry`・`complex_exp_eq_oneByOne_exp_entry` で受ける。
-  補題の証明は本文の段ではなく、mathlib の `Matrix.exp_diagonal`・`Pi.coe_exp`・`Real.exp_eq_exp_ℝ`・`Complex.exp_eq_exp_ℂ`
+  補題の証明は本文の段ではなく、`exp_one_by_one_entry`（`DefinitionScalarExp.lean`）と mathlib の `Real.exp_eq_exp_ℝ`・`Complex.exp_eq_exp_ℂ`
   による読み替えである。
 
 ## 人手証明との対応
@@ -75,18 +75,11 @@ theorem oneByOneComplex_eq_of_entry (A : Matrix (Fin 1) (Fin 1) ℂ) : A = oneBy
 
 /-! ## `K = ℝ` -/
 
-/-- 本文の `[x]_ℝ` は対角成分が `x` の対角行列（`def_scalar_exp` の読み替えにだけ使う）。 -/
-theorem oneByOneReal_eq_diagonal (x : ℝ) :
-    oneByOneReal x = Matrix.diagonal (fun _ : Fin 1 => x) := by
-  ext i j
-  rw [Subsingleton.elim i 0, Subsingleton.elim j 0, Matrix.diagonal_apply_eq]
-  rfl
-
 /-- **`def_scalar_exp`**（`K = ℝ`）: Lean の数の exp `Real.exp` は `exp(x) = (exp([x]_ℝ))_{11}` を満たす。 -/
 theorem real_exp_eq_oneByOne_exp_entry (x : ℝ) :
     Real.exp x = (NormedSpace.exp (oneByOneReal x)) 0 0 := by
-  rw [oneByOneReal_eq_diagonal, Matrix.exp_diagonal, Matrix.diagonal_apply_eq, Pi.coe_exp,
-    Real.exp_eq_exp_ℝ]
+  rw [Real.exp_eq_exp_ℝ]
+  exact (exp_one_by_one_entry x).symm
 
 /-- 本文 `scalar_exp_product` の準備（`K = ℝ`）: `(AB)_{11} = A_{11}B_{11}`。 -/
 theorem oneByOne_mul_apply_real (A B : Matrix (Fin 1) (Fin 1) ℝ) : (A * B) 0 0 = A 0 0 * B 0 0 :=
@@ -250,20 +243,23 @@ theorem real_scalar_exp_zero : Real.exp 0 = 1 :=
                                                       -- 上の `exp([0]_ℝ) = [1]_ℝ`
     _ = 1 := rfl                                      -- `def_one_by_one_matrix`
 
-/-! ## `K = ℂ` -/
+/-- `theorem_exp_product` を `n = 1`、`K = ℝ` で有限和へ繰り返し当てる: `exp(Σ_{i∈s} x_i) = Π_{i∈s} exp(x_i)`
+（`s` の元の数についての帰納法。空の和は `exp(0) = 1`）。 -/
+theorem real_exp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (x : ι → ℝ) :
+    Real.exp (∑ i ∈ s, x i) = ∏ i ∈ s, Real.exp (x i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.prod_empty, real_scalar_exp_zero]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.prod_insert ha, real_exp_add_of_exp_product, ih]
 
-/-- 本文の `[x]_ℂ` は対角成分が `x` の対角行列（`def_scalar_exp` の読み替えにだけ使う）。 -/
-theorem oneByOneComplex_eq_diagonal (x : ℂ) :
-    oneByOneComplex x = Matrix.diagonal (fun _ : Fin 1 => x) := by
-  ext i j
-  rw [Subsingleton.elim i 0, Subsingleton.elim j 0, Matrix.diagonal_apply_eq]
-  rfl
+/-! ## `K = ℂ` -/
 
 /-- **`def_scalar_exp`**（`K = ℂ`）: Lean の数の exp `Complex.exp` は `exp(x) = (exp([x]_ℂ))_{11}` を満たす。 -/
 theorem complex_exp_eq_oneByOne_exp_entry (x : ℂ) :
     Complex.exp x = (NormedSpace.exp (oneByOneComplex x)) 0 0 := by
-  rw [oneByOneComplex_eq_diagonal, Matrix.exp_diagonal, Matrix.diagonal_apply_eq, Pi.coe_exp,
-    Complex.exp_eq_exp_ℂ]
+  rw [Complex.exp_eq_exp_ℂ]
+  exact (exp_one_by_one_entry x).symm
 
 /-- 本文 `scalar_exp_product` の準備（`K = ℂ`）: `(AB)_{11} = A_{11}B_{11}`。 -/
 theorem oneByOne_mul_apply_complex (A B : Matrix (Fin 1) (Fin 1) ℂ) :

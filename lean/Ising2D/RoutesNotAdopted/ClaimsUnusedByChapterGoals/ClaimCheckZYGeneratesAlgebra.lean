@@ -18,14 +18,16 @@ theorem checkZ_checkY_generate_algebra (hM : M ≠ 0)
     intro m
     rw [Z_eq_inverse_dft_check hM m]
     apply hA.closedSmul
-    apply hA.sum_mem
+    haveI : Nonempty (Fin M) := ⟨m⟩
+    apply hA.sum_mem Finset.univ Finset.univ_nonempty
     intro μ _
     exact hA.closedSmul _ (hCheckZ μ)
   have hY : ∀ m : Fin M, Y m ∈ A := by
     intro m
     rw [Y_eq_inverse_dft_check hM m]
     apply hA.closedSmul
-    apply hA.sum_mem
+    haveI : Nonempty (Fin M) := ⟨m⟩
+    apply hA.sum_mem Finset.univ Finset.univ_nonempty
     intro μ _
     exact hA.closedSmul _ (hCheckY μ)
   have hZY : ZYClosed M A := { hA with containsZ := hZ, containsY := hY }

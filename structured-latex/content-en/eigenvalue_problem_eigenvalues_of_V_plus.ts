@@ -5106,7 +5106,7 @@ E_K \check{Q}_\epsilon
 &= \exp\!\left(\Bigl(\tfrac{i}{2}(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)
    \quad (\because \blkref{def_V1_plus_square_root}\text{: its reading (a scalar multiple by an element of }\mathbb{C}\text{, namely }\tfrac{i}{2}(K_1)_{\mathbb{C}}\text{)}) \\
 &= \exp\!\left(\Bigl(\bigl(i\,2_{\mathbb{C}}^{-1}\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)
-   \quad (\because \blkref{def_V1_plus_square_root}\text{: its reading }\tfrac{i}{2} = i\,2_{\mathbb{C}}^{-1}) \\
+   \quad (\because \blkref{def_V1_plus_square_root}\text{: its reading }\tfrac{i}{2} = i\,2_{\mathbb{C}}^{-1}\text{; }2\neq0\text{ is }\blkref{real_two_is_nonzero}) \\
 &= \exp\!\left(\Bigl(\bigl(i\bigl(\tfrac12\bigr)_{\mathbb{C}}\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)
    \quad (\because \blkref{real_inclusion_of_one_half_is_inverse_of_two}\text{ (from the right-hand side to the left-hand side)}) \\
 &= \exp\!\left(\Bigl(\bigl(\bigl(\tfrac12\bigr)_{\mathbb{C}}i\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)

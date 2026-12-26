@@ -36,10 +36,11 @@
   主張はそのまま成り立つ（`matrix_exp_product` の冒頭の場合分け）。
 - 本文の `K = ℝ` または `ℂ` は、Lean では `RCLike 𝕂`（`ℝ` と `ℂ` をまとめて受ける型クラス）の `𝕂` である。
   行列の添字は `Fin n` に限らず有限集合 `m` とし、`Mat(2^M, ℂ)` の添字（スピン配置）もそのまま受ける。
-- 本文を引く側が `n = 1` で使う形（`K = ℝ` の `exp(a+b) = exp(a)exp(b)` と `K = ℂ` の同じ式）は、`Mat(1, K)` の対角行列
-  `diag(a)`・`diag(b)` に `matrix_exp_product` を当てて `(1,1)` 成分を読む `scalar_exp_add_of_exp_product` から、
+- 本文を引く側が `n = 1` で使う形（`K = ℝ` の `exp(a+b) = exp(a)exp(b)` と `K = ℂ` の同じ式）は、`Mat(1, K)` の行列
+  `[a]`・`[b]` に `matrix_exp_product` を当てて `(1,1)` 成分を読む `scalar_exp_add_of_exp_product` から、
   `real_exp_add_of_exp_product`・`complex_exp_add_of_exp_product` として出す。有限和へ繰り返し当てる形は
-  `real_exp_finset_sum_of_exp_product`（有限集合の元の数についての帰納法）である。
+  `real_exp_finset_sum_of_exp_product`（有限集合の元の数についての帰納法。空の和で `scalar_exp_zero` を使うので
+  `ClaimScalarExpProductAndZero.lean` に置く）である。
 -/
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleDistributesOverMatrixDifference
@@ -65,6 +66,7 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionScalarExp
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremAdBinomialPascalRule
@@ -743,23 +745,28 @@ end Frobenius
 
 private theorem scalar_exp_add_of_exp_product_of_comm (a b : 𝕂) (hab : a * b = b * a) :
     NormedSpace.exp (a + b) = NormedSpace.exp a * NormedSpace.exp b := by
-  -- `diag(a) diag(b) = diag(b) diag(a)`（成分の積の可換律）
-  have hcomm : Matrix.diagonal (fun _ : Fin 1 => a) * Matrix.diagonal (fun _ : Fin 1 => b)
-      = Matrix.diagonal (fun _ : Fin 1 => b) * Matrix.diagonal (fun _ : Fin 1 => a) := by
-    rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
-    congr 1
-    funext _
-    exact hab
-  -- `exp(diag(a)) exp(diag(b)) = exp(diag(a) + diag(b))`（`theorem_exp_product` の `n = 1`）
+  -- 1 行 1 列の行列の積の成分は、成分の積
+  have hmul : ∀ x y : 𝕂, (Matrix.of fun _ _ => x : Matrix (Fin 1) (Fin 1) 𝕂) * (Matrix.of fun _ _ => y)
+      = Matrix.of fun _ _ => x * y := fun x y => by
+    ext i j
+    rw [Matrix.mul_apply, Fin.sum_univ_one]
+    rfl
+  -- `[a][b] = [b][a]`（成分の積の可換律）
+  have hcomm : (Matrix.of fun _ _ => a : Matrix (Fin 1) (Fin 1) 𝕂) * (Matrix.of fun _ _ => b)
+      = (Matrix.of fun _ _ => b) * (Matrix.of fun _ _ => a) := by rw [hmul, hmul, hab]
+  -- `exp([a]) exp([b]) = exp([a] + [b])`（`theorem_exp_product` の `n = 1`）
   have h := matrix_exp_product _ _ hcomm
-  -- 対角行列の `exp`・積・和は成分ごとに読める
-  rw [Matrix.diagonal_add, Matrix.exp_diagonal, Matrix.exp_diagonal, Matrix.exp_diagonal,
-    Matrix.diagonal_mul_diagonal] at h
-  have h00 := congrFun (congrFun h 0) 0
-  simp only [Matrix.diagonal_apply_eq, Pi.coe_exp] at h00
-  exact h00.symm
+  -- `(1,1)` 成分を読む
+  calc NormedSpace.exp (a + b)
+      = NormedSpace.exp (Matrix.of fun _ _ => a + b : Matrix (Fin 1) (Fin 1) 𝕂) 0 0 := (exp_one_by_one_entry (a + b)).symm
+    _ = (NormedSpace.exp (Matrix.of fun _ _ => a : Matrix (Fin 1) (Fin 1) 𝕂)
+          * NormedSpace.exp (Matrix.of fun _ _ => b : Matrix (Fin 1) (Fin 1) 𝕂)) 0 0 := by rw [h]; rfl
+    _ = NormedSpace.exp (Matrix.of fun _ _ => a : Matrix (Fin 1) (Fin 1) 𝕂) 0 0
+          * NormedSpace.exp (Matrix.of fun _ _ => b : Matrix (Fin 1) (Fin 1) 𝕂) 0 0 := by
+        rw [Matrix.mul_apply, Fin.sum_univ_one]
+    _ = NormedSpace.exp a * NormedSpace.exp b := by rw [exp_one_by_one_entry, exp_one_by_one_entry]
 
-/-- `theorem_exp_product` の `n = 1`: `Mat(1, K)` の対角行列 `diag(a)`・`diag(b)` に当てて `(1,1)` 成分を読む。 -/
+/-- `theorem_exp_product` の `n = 1`: `Mat(1, K)` の行列 `[a]`・`[b]` に当てて `(1,1)` 成分を読む。 -/
 theorem scalar_exp_add_of_exp_product (a b : 𝕂) :
     NormedSpace.exp (a + b) = NormedSpace.exp a * NormedSpace.exp b :=
   scalar_exp_add_of_exp_product_of_comm a b (mul_comm a b)
@@ -773,15 +780,5 @@ theorem real_exp_add_of_exp_product (a b : ℝ) : Real.exp (a + b) = Real.exp a 
 theorem complex_exp_add_of_exp_product (a b : ℂ) : Complex.exp (a + b) = Complex.exp a * Complex.exp b := by
   rw [Complex.exp_eq_exp_ℂ]
   exact scalar_exp_add_of_exp_product_of_comm a b ((complex_numbers_form_a_field.2.1.1) a b).symm
-
-/-- `theorem_exp_product` を `n = 1`、`K = ℝ` で有限和へ繰り返し当てる: `exp(Σ_{i∈s} x_i) = Π_{i∈s} exp(x_i)`
-（`s` の元の数についての帰納法。空の和は `exp(0) = 1`）。 -/
-theorem real_exp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (x : ι → ℝ) :
-    Real.exp (∑ i ∈ s, x i) = ∏ i ∈ s, Real.exp (x i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.prod_empty, Real.exp_zero]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.prod_insert ha, real_exp_add_of_exp_product, ih]
 
 end Ising2D

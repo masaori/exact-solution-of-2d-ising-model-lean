@@ -48,6 +48,7 @@
 `Ising2D.norm_adPow_le`・`summable_adPow_series` は、級数 `Σ_n (1/n!) ad_X^n(A)` を Lean の `∑'` の値として扱うための
 絶対収束の評価で、人手の行ではない（`ClaimExtractTaylor.lean` などが使う）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremAdBinomialPascalRule
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges

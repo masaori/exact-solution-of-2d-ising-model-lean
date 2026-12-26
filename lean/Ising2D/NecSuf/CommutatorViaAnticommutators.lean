@@ -6,7 +6,7 @@
 具体版の側では、人手の主張 `commutator_via_anticommutators` は複素行列について
 `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimCommutatorViaAnticommutators.lean`
 の `Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm` が述べ、同じファイルに反交換子 `Ising2D.acomm`（任意の環）と
-`acomm_comm`・`sum_smul_mul_sum_smul`・`acomm_sum_smul` がある（`acomm_sum_smul_left` は、それだけを使う
+`acomm_comm_tensorPow`・`sum_smul_mul_sum_smul`・`acomm_sum_smul` がある（`acomm_sum_smul_left` は、それだけを使う
 `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` にある）。
 具体版の `acomm` とこのファイルの `acomm'` が同じ値であることは、具体版と同じフォルダの
 `ClaimCommutatorViaAnticommutatorsFromNecSuf.lean` が述べる。
@@ -16,7 +16,7 @@
 | 具体版 | 必要十分版 | 仮定 |
 | --- | --- | --- |
 | `acomm`（`a b + b a`） | `acomm'`（同じ式） | 環 `R`（同じ） |
-| `acomm_comm`（`[a, b]₊ = [b, a]₊`） | `acomm'_comm`（同じ手順） | 環 `R`（同じ） |
+| `acomm_comm_tensorPow`（`[a, b]₊ = [b, a]₊`） | `acomm'_comm`（同じ手順） | 環 `R`（同じ） |
 | `matComm_mul_eq_matAcomm_sub_matAcomm`（`Mat(n, ℂ)`） | `commutator_via_anticommutators'`（同じ式。証明は定義で展開して `noncomm_ring` で正規化する。具体版は人手証明の 6 段の `calc`） | `Mat(n, ℂ)` → 任意の環 `R` |
 | なし（Lie 括弧の形） | `sub_mul_comm_eq_lie'`・`lie_mul_eq_acomm'_sub_acomm'` | 環 `R` |
 | `sum_smul_mul_sum_smul`・`acomm_sum_smul_left`・`acomm_sum_smul` | `sum_smul_mul_sum_smul'`・`acomm'_sum_smul_left`・`acomm'_sum_smul`（同じ手順） | 環 `R` 上の可換半環 `S` の代数（同じ） |
@@ -43,7 +43,7 @@ def acomm' (a b : R) : R := a * b + b * a
 @[simp]
 theorem acomm'_def (a b : R) : acomm' a b = a * b + b * a := rfl
 
-/-- 反交換子は対称（具体版の側 `Ising2D.acomm_comm` と同じ手順）。 -/
+/-- 反交換子は対称（具体版の側 `Ising2D.acomm_comm_tensorPow` と同じ手順）。 -/
 theorem acomm'_comm (a b : R) : acomm' a b = acomm' b a := by
   simp [acomm', add_comm]
 

@@ -238,9 +238,9 @@ theorem Z_mul_Y_anticomm (j k : Fin M) : Z j * Y k = -(Y k * Z j) := by
 
 /-- 任意の `j, k` で `Y_j Z_k = -Z_k Y_j`。 -/
 theorem Y_mul_Z_anticomm (j k : Fin M) : Y j * Z k = -(Z k * Y j) := by
-  have := anticomm_Y_Z j k
+  have := anticomm_Z_Y k j
   rw [acomm] at this
-  exact eq_neg_of_add_eq_zero_left this
+  exact eq_neg_of_add_eq_zero_right this
 
 /-- 人手の準備の「両辺を `2` で割る」段: `X + X = 2I` なら `X = I`。 -/
 private theorem eq_one_of_add_self_eq_two_smul_one {X : TensorPow M}

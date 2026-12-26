@@ -682,7 +682,7 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
   unless complete.contains (target, "Real") && !complete.contains (target, "UNKNOWN") do
     throwError "型特殊化の負テスト: 部分適用の走査で既知の実数型を未判定にした"
   let matrixAlias := mkApp (mkConst ``Ising2D.TensorPow) (mkNatLit 2)
-  let matrixTarget := ``Ising2D.acomm_comm
+  let matrixTarget := ``Ising2D.acomm_def
   let matrixDirect ← matrixTypeFlow (mkApp (mkConst matrixTarget) matrixAlias)
   unless matrixDirect.contains (matrixTarget, "MatrixComplex") &&
       !matrixDirect.contains (matrixTarget, "UNKNOWN") do

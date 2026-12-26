@@ -429,7 +429,7 @@ theorem lie_checkPsiDagPair_checkPsiDag
         matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow a b c
                                                           -- `commutator_via_anticommutators`（`a → ψ̌_ν^†`、`b → ψ̌_{M+1-ν}`）
     _ = a * acomm c b - acomm a c * b := by
-        rw [acomm_comm b c]                               -- `def_matrix_anticommutator` と `matrix_sum_is_commutative`
+        rw [acomm_comm_tensorPow b c]                               -- `def_matrix_anticommutator` と `matrix_sum_is_commutative`
     _ = a * ((if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) - acomm a c * b := by
         rw [hcb]                                          -- `anticommutator_of_check_psi` の第 2 式
     _ = a * ((if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) - 0 * b := by

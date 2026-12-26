@@ -242,7 +242,7 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
     have h0 : realBilinearValue hd z P z = 0 :=
       calc realBilinearValue hd z P z
           = ∑ i, ∑ j, z i * P i j * z j :=
-            dotProduct_mulVec_eq_real_bilinear_value z z P                  -- 1 行目: `def_real_bilinear_value`（`P → (W_ℝ)^n`、`x → z`、`y → z`）
+            realBilinearValue_apply hd z z P                  -- 1 行目: `def_real_bilinear_value`（`P → (W_ℝ)^n`、`x → z`、`y → z`）
         _ = ∑ i, ∑ j, (0 : ℝ) * P i j * 0 := by
             rw [hz]; rfl                                                    -- 2 行目: `z_i = 0`、`z_j = 0` を各項へ
         _ = ∑ _i : Conf M, ∑ _j : Conf M, (0 : ℝ) * 0 :=
@@ -284,7 +284,7 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
     have hpos : realBilinearValue hd z P z > 0 :=
       calc realBilinearValue hd z P z
           = ∑ i, ∑ j, z i * P i j * z j :=
-            dotProduct_mulVec_eq_real_bilinear_value z z P                  -- `def_real_bilinear_value`
+            realBilinearValue_apply hd z z P                  -- `def_real_bilinear_value`
         _ = ∑ i, ∑ j, (vecNorm z * w i) * P i j * (vecNorm z * w j) := by
             simp only [← hzw]                                               -- `z_i = ‖z‖w_i` を各項へ同時に
         _ = ∑ i, ∑ j, (vecNorm z * vecNorm z) * (w i * P i j * w j) :=
@@ -298,7 +298,7 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
         _ = vecNorm z ^ 2 * ∑ i, ∑ j, w i * P i j * w j :=
             finite_sum_over_multi_indices_of_real_scalar_multiples _ _                 -- `finite_sum_of_real_scalar_multiples`（`c → ‖z‖^2`）を外側の和へ
         _ = vecNorm z ^ 2 * (realBilinearValue hd w P w) :=
-            congrArg (vecNorm z ^ 2 * ·) (dotProduct_mulVec_eq_real_bilinear_value w w P).symm  -- `def_real_bilinear_value`
+            congrArg (vecNorm z ^ 2 * ·) (realBilinearValue_apply hd w w P).symm  -- `def_real_bilinear_value`
         _ > 0 := mul_pos hsq hwpos                                  -- 実数の順序体の公理
     exact hpos.le
 
@@ -318,7 +318,7 @@ theorem power_of_W_real_entry_bound (n : ℕ) (x : Conf M → ℝ) (k l : Conf M
         ≤ realBilinearValue hd v P v :=
           power_of_W_real_is_positive_semidefinite W hW hmlc n v     -- 【`(W_ℝ)^n` の半正定値性】（`z → v`）
       _ = ∑ i, ∑ j, v i * P i j * v j :=
-          dotProduct_mulVec_eq_real_bilinear_value v v P                    -- `def_real_bilinear_value`
+          realBilinearValue_apply hd v v P                    -- `def_real_bilinear_value`
       _ = ∑ i, ∑ j, (x l * ek i - x k * el i) * P i j * (x l * ek j - x k * el j) := rfl
                                                                             -- `v` の定義
       _ = (x l * x l) * ∑ i, ∑ j, ek i * P i j * ek j - x l * x k * ∑ i, ∑ j, ek i * P i j * el j
@@ -365,7 +365,7 @@ theorem moment_zero_eq_one {x : Conf M → ℝ} (hx : vecNorm x = 1) : momentWRe
   calc momentWReal W hW x 0
       = realBilinearValue hd x (realMatrixOfRealEntries W hW.1 ^ 0) x := rfl              -- `m_0 := x^⊤(W_ℝ)^0x`
     _ = realBilinearValue hd x I x := by rw [(realMatrix_conf_pow_zero_and_succ _).1]     -- `def_matrix_power` の `A^0 := I`（`K = ℝ`、`I = I_ℝ`）
-    _ = ∑ k, ∑ l, x k * I k l * x l := dotProduct_mulVec_eq_real_bilinear_value x x I
+    _ = ∑ k, ∑ l, x k * I k l * x l := realBilinearValue_apply hd x x I
                                                                             -- `def_real_bilinear_value`
     _ = ∑ k, ∑ l, if l = k then x k * I k k * x k else 0 := by
         refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
@@ -446,7 +446,7 @@ theorem moment_le_trace_of_power {x : Conf M → ℝ} (hx : vecNorm x = 1) (n : 
   set T := ∑ k, P k k with hT
   have hs : ∑ k, x k ^ 2 = 1 := sum_sq_of_unit_vector hx
   calc momentWReal W hW x n
-      = ∑ k, ∑ l, x k * P k l * x l := dotProduct_mulVec_eq_real_bilinear_value x x P
+      = ∑ k, ∑ l, x k * P k l * x l := realBilinearValue_apply hd x x P
                                                                             -- `m_n := x^⊤(W_ℝ)^nx` と `def_real_bilinear_value`
     _ = 2⁻¹ * ∑ k, ∑ l, 2 * x k * P k l * x l := by
         rw [← finite_sum_over_multi_indices_of_real_scalar_multiples]

@@ -21,6 +21,7 @@
   `matrix_zero_smul_apply`・`matrix_add_comm_apply`）を引く。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorViaAnticommutators
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 
 namespace Ising2D
@@ -56,5 +57,9 @@ theorem add_comm_tensorPow {M : ℕ} (A B : TensorPow M) : A + B = B + A := by
     _ = Bν i k + Aν i k := matrix_sum_apply _ _ _ _                         -- `def_matrix_sum`
     _ = B (σ i) (σ k) + A (σ i) (σ k) := by simp only [hAν, hBν, Matrix.of_apply] -- 番号で読んだ成分の行列 `Aν`・`Bν` の定義
     _ = (B + A) (σ i) (σ k) := (tensorPow_add_apply _ _ _ _).symm          -- `def_matrix_sum`
+
+/-- 複素行列の反交換子 `[a, b]₊ = ab + ba` は対称（`matrix_sum_is_commutative` を `ab`・`ba` へ）。 -/
+theorem acomm_comm_tensorPow {M : ℕ} (a b : TensorPow M) : acomm a b = acomm b a :=
+  add_comm_tensorPow (a * b) (b * a)
 
 end Ising2D

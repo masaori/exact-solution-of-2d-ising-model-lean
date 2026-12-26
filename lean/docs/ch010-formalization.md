@@ -119,7 +119,7 @@
 ### mathlib について調べた結果（一次情報）
 
 * `Matrix.exp_diagonal`（`Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean:84`）と `NormedSpace.map_exp`
-  （`Mathlib/Analysis/Normed/Algebra/Exponential.lean:578`）が存在するが、どちらも使っていない。
+  （`Mathlib/Analysis/Normed/Algebra/Exponential.lean:578`）が存在するが、対角行列の指数関数の証明にはどちらも使っていない。
   必要十分版 `NecSuf.map_exp_of_continuous` は、人手の中間目標（冪・有限部分和・極限）を連続な環準同型について自前でたどる。
   終域にはノルムを仮定しない（ハウスドルフな位相環で `Algebra ℚ` を持てばよい）ので、導出 `matrixExp_diagonal_of_necSuf`
   （`ClaimExpOfDiagonalMatrixFromNecSuf.lean`）は `diagonal` と `exp` の可換性を、必要十分版の `Matrix.diagonalRingHom` への特殊化で得る。

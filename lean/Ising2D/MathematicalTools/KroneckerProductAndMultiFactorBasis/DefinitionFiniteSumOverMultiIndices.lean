@@ -24,6 +24,7 @@ Lean の行列・数ベクトルは添字型 `Conf M` の上の関数なので�
 人手の本文は和を定めるだけで、Lean の和との一致の主張を持たない。補題は Lean だけの段であり、
 定義の一致を述べる補題なので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionKroneckerNumbering
 
 namespace Ising2D
@@ -56,6 +57,6 @@ theorem finset_sum_conf_real_eq_finite_sum_over_multi_indices (M : ℕ) :
       fun I => ?_⟩
     obtain ⟨k, hk⟩ := hord I
     exact ⟨k, kronecker_numbering_injective _ _ (by rw [hσ, hk])⟩
-  exact (Fintype.sum_bijective σ hbij (fun k => a (σ k)) a (fun _ => rfl)).symm
+  exact finset_sum_real_eq_finite_sum_over_numbering σ hbij a
 
 end Ising2D

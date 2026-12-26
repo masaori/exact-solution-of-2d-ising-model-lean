@@ -52,12 +52,13 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 omit [DecidableEq n] in
 /-- 人手 `def_real_bilinear_value` の行: Lean の `x ⬝ᵥ P *ᵥ y`（`Σ_k x_k (Σ_l P_kl y_l)`）を、人手の `Σ_kΣ_l (x_kP_kl)y_l` へ開く。
-mathlib の `⬝ᵥ`・`*ᵥ` の定義を開き（`dotProduct`・`mulVec`）、`x_k` を内側の和へ入れ（`Finset.mul_sum`）、積の括弧を付け替える（`mul_assoc`）。 -/
+mathlib の `⬝ᵥ`・`*ᵥ` の定義を開き（`dotProduct`・`mulVec`）、`x_k` を内側の和へ入れ（`finite_sum_of_real_scalar_multiples`）、積の括弧を付け替える（`mul_assoc`）。 -/
 theorem dotProduct_mulVec_eq_real_bilinear_value (x y : n → ℝ) (P : Matrix n n ℝ) :
     x ⬝ᵥ P *ᵥ y = ∑ k, ∑ l, x k * P k l * y l :=
   calc x ⬝ᵥ P *ᵥ y
       = ∑ k, x k * ∑ l, P k l * y l := rfl                                    -- `⬝ᵥ`・`*ᵥ` の定義を開く
-    _ = ∑ k, ∑ l, x k * (P k l * y l) := by simp only [Finset.mul_sum]         -- `x_k` を内側の和へ入れる
+    _ = ∑ k, ∑ l, x k * (P k l * y l) :=                                      -- `x_k` を内側の和へ入れる
+        Finset.sum_congr rfl fun k _ => (finite_sum_of_real_scalar_multiples_fintype (x k) fun l => P k l * y l).symm
     _ = ∑ k, ∑ l, x k * P k l * y l := by simp only [mul_assoc]                -- 積の括弧を付け替える
 
 /-- **`def_real_bilinear_value`**（添字が一般の有限型 `n` の場合。本文の前提 `n ∈ ℤ_{≥1}` は、添字の型の元の個数が 1 以上であることの

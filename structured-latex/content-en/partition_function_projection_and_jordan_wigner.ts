@@ -3840,7 +3840,7 @@ Bf
 &=\exp\!\left(\Bigl(\bigl(i\,2_{\mathbb{C}}^{-1}\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)f
   &&(\because\ \blkref{real_inclusion_of_one_half_is_inverse_of_two})\\
 &=\exp\!\left(\Bigl(\tfrac{i}{2}(K_1)_{\mathbb{C}}\Bigr)H_1^{(+)}\right)f
-  &&(\because\ \blkref{def_complex_quotient}\ (z\to i,\ w\to2_{\mathbb{C}})\ \text{from the right-hand side to the left-hand side; }2_{\mathbb{C}}\in\mathbb{C}^{\times}\ \text{holds by the reading of}\ \blkref{def_V1_plus_square_root}\ \text{})\\
+  &&(\because\ \blkref{def_complex_quotient}\ (z\to i,\ w\to2_{\mathbb{C}})\ \text{from the right-hand side to the left-hand side; }2_{\mathbb{C}}\in\mathbb{C}^{\times}\ \text{holds by the reading of}\ \blkref{def_V1_plus_square_root}\ \text{and}\ \blkref{real_two_is_nonzero})\\
 &=\exp\!\left(\tfrac{i}{2}K_1H_1^{(+)}\right)f
   &&(\because\ \blkref{def_V1_plus_square_root}\ \text{: its reading (a scalar multiple by the element of }\mathbb{C}\ \text{given by}\ \tfrac{i}{2}(K_1)_{\mathbb{C}}\ \text{)})\\
 &=Cf
