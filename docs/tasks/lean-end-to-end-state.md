@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-26: 一対一の台帳の残り3行を消し、四つの台帳は全て0行になった。等方ガンマの κ 表示では、証明の記号の帰属にあった正弦の持ち込みの引用を主張の記号の説明へ移した。θ̃ の γ₁>1 では、性質を使わずに余弦の名前を出すだけだった引用を除いた。有限の格子の分配関数の4項の式では、実数へ戻す段を本文が引く `inclusion_rr_to_cc_is_injective` の具体版で示した。主張の型は不変。論文と Lean 全体・八つの検査、独立レビューを通過した。一対一の行は表から消し、残る行は「迂回しない」だけである。
+
 2026-12-22: 正セクターの共役添字で係数の絶対値が等しい証明について、本文の十三段と利用側の等号を厳密値で検算した。検算の対応は673件で、証明のある本文の未検算は0件になった。正セクターの一対一の行は残る食い違いがないため、次の一歩から除いた。
 
 2026-12-22: ガンマ係数の関係式の具体版を本文の三つの等号へ揃え、使われない偏角・極形式・複素平方根の証明を参照用へ移した。実数の狭義順序と正の実数の積の証明は本文へ戻し、三つの利用側からその具体版を引用した。英訳と検算も対応させた。一対一の台帳は35行から3行、繋がりの台帳は0行になった。
@@ -1593,11 +1595,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
 | 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 進行中（本文の証明付き647主張を、同内容の候補357組がある279主張と対応なしの368主張として査定した。負セクターの交換関係で交換子の加法性を有限和へ帰納した証明・スカラー倍の結合律・V̂′ の左右の固有値計算・一般角のガンマ係数の正値性に使う実数の零倍と二次元転送行列の平方根計算、熱力学極限のエルミート性で随伴の積と差、臨界点のガンマ係数の微分評価で絶対値の二乗と熱力学極限の作用素ノルム評価と臨界条件の証明で積の二乗を本文の具体補題へ接続した。具体版の迂回を止める検査は未完） | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
-| 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算と零積、一般角の指数、奇セクターの零行列、転送行列の零スカラー倍、係数変換の冪の再帰と V̂′ の固有値で同時固有空間の左右の作用を具体版へ接続。一般角の対角化行列 P_A(θ)・D_A(θ)、固有値 λ_±(θ) と固有ベクトル v_±(θ) を本文の定義へ揃え、フェルミ演算子の周期性で余弦の偶性を本文の前提から用い、一般角の対角化の逆行列の一致を五段の計算で本文に明記した） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `DefinitionHatVprime.lean`・`ClaimGamma2IntegerMomentumNonzero.lean`・`DefinitionIntegerMomentumIndexSet.lean`・`ClaimDetAGeneralTheta.lean`・`ClaimDetAGeneralThetaPreparations.lean`・`ClaimEveryEigenvalueVMinus.lean`・`ClaimConstantCOddSectorPreparations.lean`・`ClaimEigenvaluesVMinusPreparations.lean`・`ClaimVMinusEqCHatVprime.lean`・`ClaimCommutationVMinusHatPsi.lean`・`ClaimEigenvaluesHatVprime.lean`・`ClaimV1RestrictionToOddEigenspace.lean`・`ClaimAnticommutatorOfHatZY.lean`・`ClaimCommutatorOfHMinusAndHatZY.lean`・`ClaimMatrixPowerAgreesOnImage.lean`・`ClaimTraceOfWPowerSectorDecomposition.lean` を除く残りを、着手前にファイル単位へ分ける |
-| 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 実数の余弦・正弦・円周率の持ち込み | 進行中（具体版と、全ての章の利用側の接続は 2026-12-22 に済んだ。残る 2 行（等方ガンマの κ 表示、θ̃ の γ₁>1）は、本文が証明の中で記号の出どころとして持ち込みを引くもので、本文の引用の書き方を直す） | なし | `real_cos_sin_and_pi_used_without_proof` に列挙した性質を `Real.cos`・`Real.sin`・`Real.pi` の具体版として示し、この行で扱う数学的道具立ての証明へ接続する。同じ根拠への引用差32行のうち、ほかの章の利用側は各章の行で扱う。主に `MathematicalTools/SetNotationAndComplexCartesianArithmetic`・`TrigonometricEstimatesFiniteSumsAndIntegrals` |
-| 一対一・迂回しない | 参照用へ移した偏角・極形式・複素平方根の具体版を整理する | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | 実数の余弦・正弦・円周率の持ち込みで使う具体版 | 参照用ノートへ移した36ブロックの具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
-| 一対一 | 数学的道具立ての章の残りの一対一（計算公式・線型空間の一般論・行列の指数関数など） | 進行中（指数級数、クロネッカー積、複素指数、零でない複素数の集合、行列ノルム、列行列、中心化子、逆元の共役、指数関数の零、零行列の積、トレース、基底と次元、双曲線関数の評価、対数積分、正の実数の有限積、指数の部分和、複素共役の有限和・有限積を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` のうち、上の繋がりの行、四行列のクロネッカー積の族の行、部分空間の基底存在証明の行、`TraceConjugateTransposeAndPositiveDefiniteness/DefinitionTrace.lean` で扱うファイルを除く残りのフォルダ |
-| 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 進行中（ε の複素数体、W の非零項、偶セクターの行列和、Rayleigh 上限の定義、トレース上界、ガンマ係数の微分に使う双曲線余弦の導関数と平方根、臨界点の恒等式に使う平方根の一意性・正値性、積分 G の定義、零ベクトルのノルムの絶対値を具体版へ接続。ガンマ係数の正値性と Rayleigh 上限の平方根も本文の証明経路へ揃え、自由エネルギーの係数変形に円周率の正値性を接続した） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
 
 
 2026-12-20: 実数の包含の有限積の存在主張と、既に与えた実数列の有限積を包含へ移す等式は異なる。後者の mathlib の補題を前者と同内容の候補から外し、査定理由を記録した。具体版の迂回検査は引き続き未完である。

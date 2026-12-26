@@ -9,6 +9,7 @@ import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimSelectionRuleOfVM
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfConstantRealIsPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteProduct
@@ -430,7 +431,7 @@ theorem partition_function_eq_real_of_trace_formula (M Nrow : ℕ)
     (K1 K2 R : ℝ) (hK1 : 0 < K1) (hK2 : 0 < K2) (hN : 1 ≤ Nrow)
     (htrace : (physicalSymTransferC M K1 K2 ^ Nrow).trace = (R : ℂ)) :
     partitionFunction Nrow M K1 K2 = R := by
-  apply Complex.ofReal_injective
+  apply inclusion_rr_to_cc_is_injective
   calc
     ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ) =
         (physicalSymTransferC M K1 K2 ^ Nrow).trace :=

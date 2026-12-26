@@ -376,3 +376,5 @@ cosh_sinh_basic_properties	Real.cosh_pos	-
 cosh_sinh_basic_properties	Real.sinh_lt_cosh	-
 cosh_sinh_basic_properties	Real.sinh_pos_iff	-
 integer_momentum_special_values	Complex.exp_int_mul_two_pi_mul_I	-
+real_product_of_positives_is_positive	mul_pos	0:Real
+real_product_of_positives_is_positive	Left.mul_pos	0:Real

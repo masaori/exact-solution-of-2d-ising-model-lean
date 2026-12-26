@@ -1006,9 +1006,13 @@ K_2^*
     title: { tex: String.raw`\text{等方な場合 } \gamma(\theta) = 2\,\mathrm{arcsinh}\sqrt{\sinh^2(\kappa(K)/2) + \sin^2(\theta/2)}` },
     labels: ["isotropic_gamma_in_kappa"],
     lean: ["Ising2D.gammaFn_isoParam", "Ising2D.gammaFn_isoParam_eq_gammaK"],
+    symbolUses: [{ from: "real_cos_sin_and_pi_used_without_proof", tex: String.raw`\sin`, lean: "Real.sin" }],
     statement: [
       paragraph([
-        "**等方な場合** ",
+        math(String.raw`\sin`),
+        " は ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の正弦とする。**等方な場合** ",
         math(String.raw`K_1 = K_2 = K \in \mathbb{R}_{>0}`),
         " では、",
         ref("def_gamma_theta"),
@@ -1042,9 +1046,7 @@ K_2^*
         math(String.raw`K, \kappa, \kappa(K), A, \theta, \gamma(\theta) \in \mathbb{R}`),
         " である。",
         math(String.raw`\mathbb{R}`),
-        " を使うのは、sinh・arcsinh の値が部分和の極限・平方根・実対数として定まる実数であり、sin が ",
-        ref("real_cos_sin_and_pi_used_without_proof"),
-        " の実数値の関数だからである。",
+        " を使うのは、sinh・arcsinh の値が部分和の極限・平方根・実対数として定まる実数であり、sin が実数値の関数だからである。",
         math(String.raw`\theta \in \mathbb{R}`),
         " を任意にとる。",
       ]),
@@ -1073,6 +1075,7 @@ K_2^*
       notes: [
         "2026-11-05（全証明の SageMath 検算）: 旧い isotropic_A_equals_one の主張の後半（γ の式）を独立の主張にした（1 ブロック 1 主張）。平方根を gamma_kappa_identity と同じ √·^(ℝ≥0) の記法にし、κ = κ(K) を isotropic_kappa_equals_kappa_of_K から引いて κ(K) の形で述べた。検算は sagemath/check/isotropic_gamma_in_kappa/。",
         "2026-12-13: 代表の指示で sin を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにしたので、記号の帰属の sin の説明（部分和の極限などとして定まる）をそのブロックの実数値の関数に直した。",
+        "2026-12-26: 証明の記号の帰属にあった real_cos_sin_and_pi_used_without_proof の引用は、その性質を使わず sin の出どころだけを示すものなので、主張の記号の説明へ移した。式と証明の段は不変。",
       ],
     },
   },
