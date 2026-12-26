@@ -40,18 +40,6 @@ namespace Ising2D
 
 /-! ## `B_2` の 4 成分 -/
 
-@[simp] theorem B2mat_zero_zero (K2star : ℂ) :
-    B2mat K2star 0 0 = Complex.cosh (2 * K2star) := rfl
-
-@[simp] theorem B2mat_zero_one (K2star : ℂ) :
-    B2mat K2star 0 1 = Complex.I * Complex.sinh (2 * K2star) := rfl
-
-@[simp] theorem B2mat_one_zero (K2star : ℂ) :
-    B2mat K2star 1 0 = -Complex.I * Complex.sinh (2 * K2star) := rfl
-
-@[simp] theorem B2mat_one_one (K2star : ℂ) :
-    B2mat K2star 1 1 = Complex.cosh (2 * K2star) := rfl
-
 /-- `B_2` を本文 `def_B1_theta_B2` の成分の書き方（実数の `cosh 2K_2^*`・`sinh 2K_2^*` の像）で読む。 -/
 theorem B2mat_ofReal (k : ℝ) :
     B2mat ((k : ℝ) : ℂ) =
