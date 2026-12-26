@@ -1701,10 +1701,7 @@ targets=(
   Ising2D.actsBy_TConj_V2H2Form_check_fromNecSuf
   Ising2D.actsBy_TConj_V2_check_fromNecSuf
   Ising2D.factorization_of_A_theta_general
-  Ising2D.factorization_of_A_theta_general_of_complex_hyps
   Ising2D.factorization_of_A_theta_general_of_coupling
-  Ising2D.factorization_real_cosh_of_complex
-  Ising2D.factorization_real_sinh_of_complex
   Ising2D.factorization_A_diag_as_inclusion
   Ising2D.factorization_of_A_thetaTilde
   Ising2D.factorization_prep_sq_add_sq

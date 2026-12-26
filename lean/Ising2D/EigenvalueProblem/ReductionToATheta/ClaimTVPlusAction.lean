@@ -104,8 +104,8 @@ theorem TVPlus_apply_checkZ (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℝ) 
       = TV hunit.unit (V2Units M hK2) (checkZ M μ) := by rw [hunit_eq]
     _ = T1 (T2 (T1 (checkZ M μ))) := by rw [hunit_eq]; rfl
                     -- 1 行目: `def_T_V_plus`
-    _ = T1 (T2 (Complex.cosh K1 • checkZ M μ
-          + (Complex.I * Complex.exp (-θ * Complex.I) * Complex.sinh K1) • checkY M μ)) := by
+    _ = T1 (T2 (((Real.cosh K1 : ℝ) : ℂ) • checkZ M μ
+          + (Complex.I * Complex.exp (-θ * Complex.I) * ((Real.sinh K1 : ℝ) : ℂ)) • checkY M μ)) := by
         dsimp only [T1]; rw [TConj_V1plusHalf_checkZ hM K1 μ, checkPhase_one_eq_exp hM μ]
                     -- 2 行目: `T_actions_on_check_Z_Y` の `T_S(Ž_μ)` の式の左の等号
     _ = T1 (T2 (β₁ 0 • checkZ M μ + β₁ 1 • checkY M μ)) := rfl
@@ -156,8 +156,8 @@ theorem TVPlus_apply_checkY (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℝ) 
   calc TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ)
       = T1 (T2 (T1 (checkY M μ))) := rfl
                     -- 1 行目: `def_T_V_plus`
-    _ = T1 (T2 ((-Complex.I * Complex.exp (θ * Complex.I) * Complex.sinh K1) • checkZ M μ
-          + Complex.cosh K1 • checkY M μ)) := by
+    _ = T1 (T2 ((-Complex.I * Complex.exp (θ * Complex.I) * ((Real.sinh K1 : ℝ) : ℂ)) • checkZ M μ
+          + ((Real.cosh K1 : ℝ) : ℂ) • checkY M μ)) := by
         dsimp only [T1]; rw [TConj_V1plusHalf_checkY hM K1 μ, checkPhase_neg_one_eq_exp hM μ]
                     -- 2 行目: `T_actions_on_check_Z_Y` の `T_S(Y̌_μ)` の式の左の等号
     _ = T1 (T2 (β₂ 0 • checkZ M μ + β₂ 1 • checkY M μ)) := rfl
@@ -190,11 +190,11 @@ theorem TVPlus_apply_checkY (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℝ) 
 /-- **章 014 の結論（原文 `T_V_plus_check_Z_Y`）**。`V_2` を結合定数 `K_2 > 0` から取る。 -/
 theorem TVPlus_checkZ_checkY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ)
     (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
-    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * K2)) :
+    (hc1 : K.c1 = Real.cosh (2 * K1))
+    (hs1 : K.s1 = Real.sinh (2 * K1))
+    (hc2star : K.c2star = Real.cosh (2 * (Kstar K2)))
+    (hs2star : K.s2star = Real.sinh (2 * (Kstar K2)))
+    (hc2 : K.c2 = Real.cosh (2 * K2)) :
     ActsBy (TV (V1plusHalfUnits M K1) (V2Units M hK2)) (checkZ M μ) (checkY M μ)
       (AMat K (thetaTilde M μ)) := by
   set θ : ℂ := ((thetaTilde M μ : ℝ) : ℂ)
@@ -236,11 +236,11 @@ theorem TVPlus_checkZ_checkY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ)
 /-- 上を成分の形（原文の 2 本の等式）で書いた版。 -/
 theorem TVPlus_checkZ_checkY_components (hM : M ≠ 0) (K : IsingConst) (μ : ℤ)
     (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
-    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * K2)) :
+    (hc1 : K.c1 = Real.cosh (2 * K1))
+    (hs1 : K.s1 = Real.sinh (2 * K1))
+    (hc2star : K.c2star = Real.cosh (2 * (Kstar K2)))
+    (hs2star : K.s2star = Real.sinh (2 * (Kstar K2)))
+    (hc2 : K.c2 = Real.cosh (2 * K2)) :
     TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ)
         = AMat K (thetaTilde M μ) 0 0 • checkZ M μ
           + AMat K (thetaTilde M μ) 1 0 • checkY M μ

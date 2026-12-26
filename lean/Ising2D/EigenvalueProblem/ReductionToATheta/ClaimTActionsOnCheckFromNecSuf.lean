@@ -67,11 +67,11 @@ theorem V2Units_eq_V2H2FormUnits {K2 : ℝ} (hK2 : 0 < K2) :
 `twoDimConjMat α β s` は `B_1(θ)` に一致する。
 
 要点は `K_1 · sinhc(K_1) = sinh(K_1)`（`NecSuf.mul_sinhc`）だけである。 -/
-theorem B1mat_eq_twoDimConjMat (K1 θ : ℂ) :
+theorem B1mat_eq_twoDimConjMat (K1 : ℝ) (θ : ℂ) :
     B1mat K1 θ = twoDimConjMat
       (Complex.I * K1 * Complex.exp (-θ * Complex.I))
       (-Complex.I * K1 * Complex.exp (θ * Complex.I)) K1 := by
-  have h := NecSuf.mul_sinhc K1
+  have h := NecSuf.mul_sinhc (K1 : ℂ)
   -- 非対角成分だけが `sinhc` を含む。`K_1 sinhc(K_1) = sinh(K_1)` で `sinh` へ直す。
   have e01 : -Complex.I * K1 * Complex.exp (θ * Complex.I) * sinhc K1
       = -Complex.I * Complex.exp (θ * Complex.I) * Complex.sinh K1 := by
@@ -79,21 +79,22 @@ theorem B1mat_eq_twoDimConjMat (K1 θ : ℂ) :
   have e10 : Complex.I * K1 * Complex.exp (-θ * Complex.I) * sinhc K1
       = Complex.I * Complex.exp (-θ * Complex.I) * Complex.sinh K1 := by
     linear_combination (Complex.I * Complex.exp (-θ * Complex.I)) * h
-  simp only [B1mat, twoDimConjMat, e01, e10]
+  simp only [B1mat, twoDimConjMat, e01, e10, Complex.ofReal_cosh, Complex.ofReal_sinh]
 
 /-- **`extract_taylor_coefficient_of_check_Z_Y` (h2.z)(h2.y) の係数と `def_B1_theta_B2` の `B_2` の突き合わせ**:
 `α = -2i K_2^*`, `β = 2i K_2^*`, `s = 2K_2^*` のとき、必要十分版の作用行列は `B_2` に一致する。 -/
-theorem B2mat_eq_twoDimConjMat (K2star : ℂ) :
+theorem B2mat_eq_twoDimConjMat (K2star : ℝ) :
     B2mat K2star = twoDimConjMat
       (-(2 * Complex.I * K2star)) (2 * Complex.I * K2star) (2 * K2star) := by
-  have h := NecSuf.mul_sinhc (2 * K2star)
+  have h := NecSuf.mul_sinhc (2 * (K2star : ℂ))
   have e01 : 2 * Complex.I * K2star * sinhc (2 * K2star)
       = Complex.I * Complex.sinh (2 * K2star) := by
     linear_combination Complex.I * h
   have e10 : -(2 * Complex.I * K2star) * sinhc (2 * K2star)
       = -Complex.I * Complex.sinh (2 * K2star) := by
     linear_combination (-Complex.I) * h
-  simp only [B2mat, twoDimConjMat, e01, e10]
+  simp only [B2mat, twoDimConjMat, e01, e10, Complex.ofReal_cosh, Complex.ofReal_sinh,
+    Complex.ofReal_mul, Complex.ofReal_ofNat]
 
 /-! ## exp 共役が `ActsBy` で作用すること（必要十分版の特殊化） -/
 
@@ -156,8 +157,8 @@ private theorem exp_neg_mul_exp_check (θ : ℂ) :
   simp
 
 /-- **`calc_of_TxT_check_Z_Y` の第 1 式を必要十分版の特殊化として得たもの**
-（`K1 : ℝ` の像 `(K1 : ℂ)` で使うと具体版 `actsBy_TConj_V1plusHalf` の主張になる）。 -/
-theorem actsBy_TConj_V1plusHalf_fromNecSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
+（主張は `actsBy_TConj_V1plusHalf` と同じ）。 -/
+theorem actsBy_TConj_V1plusHalf_fromNecSuf (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     ActsBy (TConj (V1plusHalfUnits M K1)) (checkZ M μ) (checkY M μ)
       (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)) := by
   rw [B1mat_eq_twoDimConjMat]
@@ -165,14 +166,14 @@ theorem actsBy_TConj_V1plusHalf_fromNecSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) 
     (ad_V1plusHalf_checkY_exp hM K1 μ) ?_
   have h := exp_neg_mul_exp_check ((thetaTilde M μ : ℝ) : ℂ)
   have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
-  linear_combination (-(K1 ^ 2)) * h +
-    (K1 ^ 2 * Complex.exp (-((thetaTilde M μ : ℝ) : ℂ) * Complex.I) *
+  linear_combination (-((K1 : ℂ) ^ 2)) * h +
+    ((K1 : ℂ) ^ 2 * Complex.exp (-((thetaTilde M μ : ℝ) : ℂ) * Complex.I) *
       Complex.exp (((thetaTilde M μ : ℝ) : ℂ) * Complex.I)) * hI
 
 /-- **`calc_of_TxT_check_Z_Y` の第 2 式を必要十分版の特殊化として得る準備**。
 実際の `V_2` の作用は `actsBy_TConj_V2_check_fromNecSuf` でこの補題から導く。 -/
 theorem actsBy_TConj_V2H2Form_check_fromNecSuf (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2)
-    (K2star : ℂ) (μ : ℤ) :
+    (K2star : ℝ) (μ : ℤ) :
     ActsBy (TConj (V2H2FormUnits M hs2 K2star)) (checkZ M μ) (checkY M μ)
       (B2mat K2star) := by
   rw [B2mat_eq_twoDimConjMat]
@@ -184,7 +185,7 @@ theorem actsBy_TConj_V2H2Form_check_fromNecSuf (hM : M ≠ 0) {s2 : ℝ} (hs2 : 
 （主張は `actsBy_TConj_V2_check` と同じ）。 -/
 theorem actsBy_TConj_V2_check_fromNecSuf (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     ActsBy (TConj (V2Units M hK2)) (checkZ M μ) (checkY M μ)
-      (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
+      (B2mat (Kstar K2)) := by
   rw [V2Units_eq_V2H2FormUnits]
   exact actsBy_TConj_V2H2Form_check_fromNecSuf hM _ _ μ
 

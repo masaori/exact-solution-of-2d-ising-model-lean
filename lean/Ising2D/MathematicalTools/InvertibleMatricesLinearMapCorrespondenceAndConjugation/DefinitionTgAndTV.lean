@@ -123,13 +123,13 @@ end ActsBy
 
 /-- 原文 `T_V_hatZ_hatY` の証明中の `B_1(θ)`
 （`T_{(V_1^{(±)})^{1/2}}` の `(hat(Z)^{(-)}, hat(Y))` への作用行列）。 -/
-noncomputable def B1mat (K1 θ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![Complex.cosh K1, -Complex.I * Complex.exp (θ * Complex.I) * Complex.sinh K1;
-     Complex.I * Complex.exp (-θ * Complex.I) * Complex.sinh K1, Complex.cosh K1]
+noncomputable def B1mat (K1 : ℝ) (θ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![((Real.cosh K1 : ℝ) : ℂ), -Complex.I * Complex.exp (θ * Complex.I) * ((Real.sinh K1 : ℝ) : ℂ);
+     Complex.I * Complex.exp (-θ * Complex.I) * ((Real.sinh K1 : ℝ) : ℂ), ((Real.cosh K1 : ℝ) : ℂ)]
 
 /-- 原文 `T_V_hatZ_hatY` の証明中の `B_2`（`T_{V_2}` の作用行列）。 -/
-noncomputable def B2mat (K2star : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![Complex.cosh (2 * K2star), Complex.I * Complex.sinh (2 * K2star);
-     -Complex.I * Complex.sinh (2 * K2star), Complex.cosh (2 * K2star)]
+noncomputable def B2mat (K2star : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![((Real.cosh (2 * K2star) : ℝ) : ℂ), Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ);
+     -Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ), ((Real.cosh (2 * K2star) : ℝ) : ℂ)]
 
 end Ising2D

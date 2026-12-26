@@ -1,5 +1,4 @@
 /- 無条件の転送行列のフェルミ作用と、その重みの具体版。 -/
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCommutationVPlusCheckPsi
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime
@@ -75,17 +74,7 @@ theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : �
   have h : ActsBy (TVPlus M P.K2_pos (P.K1 : ℂ))
       (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) :=
     TVPlus_checkZ_checkY_components (M := M) hM P.const μ P.K1 P.K2_pos
-    (by change ((Real.cosh (2 * P.K1) : ℝ) : ℂ) = _
-        rw [real_inclusion_cosh, ← real_inclusion_mul, Complex.ofReal_ofNat])
-    (by change ((Real.sinh (2 * P.K1) : ℝ) : ℂ) = _
-        rw [real_inclusion_sinh, ← real_inclusion_mul, Complex.ofReal_ofNat])
-    (by change ((Real.cosh (2 * Kstar P.K2) : ℝ) : ℂ) = Complex.cosh (2 * (Kstar P.K2 : ℂ))
-        rw [real_inclusion_cosh, ← real_inclusion_mul, Complex.ofReal_ofNat])
-    (by change ((Real.sinh (2 * Kstar P.K2) : ℝ) : ℂ) = Complex.sinh (2 * (Kstar P.K2 : ℂ))
-        rw [real_inclusion_sinh, ← real_inclusion_mul, Complex.ofReal_ofNat])
-    (by change ((Real.cosh (2 * P.K2) : ℝ) : ℂ) = _
-        rw [real_inclusion_cosh, ← real_inclusion_mul, Complex.ofReal_ofNat])
-                                                               -- `T_V_plus_check_Z_Y`
+    rfl rfl rfl rfl rfl                                        -- `T_V_plus_check_Z_Y`
   rwa [TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)] at h               -- `T_V_plus_is_conjugation`
 
 

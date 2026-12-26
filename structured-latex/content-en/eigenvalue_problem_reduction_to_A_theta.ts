@@ -7140,7 +7140,7 @@ T_{V_2}\!\left(a\check Z_\mu+b\check Y_\mu\right)
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 9 },
     title: { tex: String.raw`B_1(\theta), B_2 \text{}` },
     labels: ["def_B1_theta_B2"],
-    lean: ["Ising2D.B1mat", "Ising2D.B2mat", "Ising2D.B2mat_ofReal"],
+    lean: ["Ising2D.B1mat", "Ising2D.B2mat"],
     statement: [
       paragraph([
         "Using ",

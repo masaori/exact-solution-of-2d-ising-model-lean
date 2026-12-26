@@ -18,35 +18,24 @@
 **Lean 側の既存定義 `Ising2D.B1mat` / `Ising2D.B2mat`
 （`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean`）は最初から `θ : ℂ` 一般で定義されているので、
 本章の `def_B1_theta_B2` はその `θ = (θ : ℝ) : ℂ` への制限そのものである。**
-新しい定義は要らない。本ファイルでは、原文の行列成分と `B1mat` / `B2mat` の成分が
-一致することを明示するだけにする（原文との突き合わせ）。
+新しい定義は要らない。`K_1, K_2^*` は原文と同じく実数で、成分は原文の `(cosh K_1)_ℂ`・`(sinh K_1)_ℂ`・
+`(cosh 2K_2^*)_ℂ`・`(sinh 2K_2^*)_ℂ`（実数の値の像）である。本ファイルでは `B_1(θ)` の 4 成分を読む式を置く。
+`B_2` の成分は `B2mat` の定義の展開で読む。
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
 /-! ## `B_1(θ)` の 4 成分（原文の行列そのもの） -/
 
-@[simp] theorem B1mat_zero_zero (K1 θ : ℂ) : B1mat K1 θ 0 0 = Complex.cosh K1 := rfl
+@[simp] theorem B1mat_zero_zero (K1 : ℝ) (θ : ℂ) : B1mat K1 θ 0 0 = ((Real.cosh K1 : ℝ) : ℂ) := rfl
 
-@[simp] theorem B1mat_zero_one (K1 θ : ℂ) :
-    B1mat K1 θ 0 1 = -Complex.I * Complex.exp (θ * Complex.I) * Complex.sinh K1 := rfl
+@[simp] theorem B1mat_zero_one (K1 : ℝ) (θ : ℂ) :
+    B1mat K1 θ 0 1 = -Complex.I * Complex.exp (θ * Complex.I) * ((Real.sinh K1 : ℝ) : ℂ) := rfl
 
-@[simp] theorem B1mat_one_zero (K1 θ : ℂ) :
-    B1mat K1 θ 1 0 = Complex.I * Complex.exp (-θ * Complex.I) * Complex.sinh K1 := rfl
+@[simp] theorem B1mat_one_zero (K1 : ℝ) (θ : ℂ) :
+    B1mat K1 θ 1 0 = Complex.I * Complex.exp (-θ * Complex.I) * ((Real.sinh K1 : ℝ) : ℂ) := rfl
 
-@[simp] theorem B1mat_one_one (K1 θ : ℂ) : B1mat K1 θ 1 1 = Complex.cosh K1 := rfl
-
-/-! ## `B_2` の 4 成分 -/
-
-/-- `B_2` を本文 `def_B1_theta_B2` の成分の書き方（実数の `cosh 2K_2^*`・`sinh 2K_2^*` の像）で読む。 -/
-theorem B2mat_ofReal (k : ℝ) :
-    B2mat ((k : ℝ) : ℂ) =
-      !![((Real.cosh (2 * k) : ℝ) : ℂ), Complex.I * ((Real.sinh (2 * k) : ℝ) : ℂ);
-         -Complex.I * ((Real.sinh (2 * k) : ℝ) : ℂ), ((Real.cosh (2 * k) : ℝ) : ℂ)] := by
-  simp only [B2mat, real_inclusion_cosh, real_inclusion_sinh, ← real_inclusion_mul,
-    ← complex_two_eq_ofReal_two]
+@[simp] theorem B1mat_one_one (K1 : ℝ) (θ : ℂ) : B1mat K1 θ 1 1 = ((Real.cosh K1 : ℝ) : ℂ) := rfl
 
 end Ising2D

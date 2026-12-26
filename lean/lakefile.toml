@@ -16,3 +16,7 @@ rev = "v4.32.1"
 
 [[lean_lib]]
 name = "Ising2D"
+
+# 証明の書き方だけをまとめた戦術。数学の宣言を持たないので、本文と対応させる Ising2D の外に置く。
+[[lean_lib]]
+name = "ComponentwiseCalculationTactics"

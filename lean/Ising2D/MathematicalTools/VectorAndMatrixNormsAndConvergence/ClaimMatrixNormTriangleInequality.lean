@@ -38,6 +38,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimRealFin
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsoluteValueOfRealOrComplexBasicProperties
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
+import ComponentwiseCalculationTactics
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -190,12 +191,6 @@ private theorem real_or_complex_matrix_eq_of_difference_eq_zero {A A' : Matrix n
     refine Matrix.ext fun i j => e.injective ?_
     have hij := congrFun (congrFun hmat (f i)) (f j)
     simpa only [Matrix.of_apply, Equiv.symm_apply_apply] using hij
-
-/-- `K`（`ℝ` または `ℂ`）の四則（和・差・積・符号）だけの等式を、実部と虚部の実数の等式に戻し、実数の公理（`ring`）で示す。 -/
-macro "real_or_complex_by_components" : tactic => `(tactic|
-  (refine RCLike.ext ?_ ?_ <;>
-    simp only [map_add, map_sub, map_neg, map_zero, RCLike.mul_re, RCLike.mul_im, RCLike.one_re, RCLike.one_im] <;>
-    ring))
 
 /-- `|−1| = 1`（`K = ℝ`・`K = ℂ` のそれぞれで読む）。 -/
 theorem real_or_complex_norm_neg_one : ‖(-1 : 𝕂)‖ = 1 := by

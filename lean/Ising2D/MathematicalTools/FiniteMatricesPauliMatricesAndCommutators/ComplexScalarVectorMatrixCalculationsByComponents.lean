@@ -7,6 +7,7 @@
 
 必要十分版は置かない: 本文の主張に対応する宣言ではない。
 -/
+import ComponentwiseCalculationTactics
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Tactic.Ring
@@ -88,16 +89,6 @@ theorem real_inclusion_div_by_components (x y : ℝ) (hy : y ≠ 0) :
   have him : (0 : ℝ) = x * 0 + 0 * y⁻¹ := by ring
   exact Complex.ext hre him
 
-/-- ℂ の四則（和・差・積・符号）だけの等式を、和と積の定義（`definition_of_cc` の対の成分の式）で実部と虚部の
-実数の等式に戻し、実数の公理（`ring`）で示す。ℂ の値の関数や有限和は、その値を一つの複素数として扱う。 -/
-macro "complex_by_components" : tactic => `(tactic|
-  (refine Complex.ext ?_ ?_ <;>
-    simp only [Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im,
-      Complex.mul_re, Complex.mul_im, Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im,
-      Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.natCast_re, Complex.natCast_im,
-      Complex.intCast_re, Complex.intCast_im, Complex.re_ofNat, Complex.im_ofNat, pow_two, pow_succ, pow_zero] <;>
-    ring))
-
 /-- `(1/2)_ℂ = 1_ℂ / 2_ℂ`。 -/
 theorem real_inclusion_half_by_components : ((1 / 2 : ℝ) : ℂ) = 1 / 2 := by
   have h := real_inclusion_div_by_components 1 2 (by norm_num)
@@ -112,10 +103,6 @@ theorem complex_one_div_two_by_components : (1 : ℂ) / 2 = 2⁻¹ := by
 theorem complex_div_two_by_components (z : ℂ) : z / 2 = ((1 / 2 : ℝ) : ℂ) * z := by
   rw [real_inclusion_half_by_components, complex_one_div_two_by_components, div_eq_mul_inv]
   complex_by_components
-
-/-- `(2_ℂ)⁻¹ = (1/2)_ℂ`。成分で計算するために、`2_ℂ` の逆数を実数の包含に直す。 -/
-theorem complex_inv_two_by_components : (2 : ℂ)⁻¹ = ((1 / 2 : ℝ) : ℂ) := by
-  rw [real_inclusion_half_by_components, complex_one_div_two_by_components]
 
 /-- 既知の等式 `l = r` を `e` 倍して使う計算: `a + e r = b + e l` ならば `a = b`。 -/
 theorem complex_eq_by_equation_by_components (e : ℂ) {a b l r : ℂ} (h : l = r) (h2 : a + e * r = b + e * l) :
@@ -146,13 +133,6 @@ theorem complex_mul_finset_sum_by_components (a : ℂ) (s : Finset κ) (f : κ �
       rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih]
       generalize ∑ j ∈ t, f j = S
       complex_by_components
-
-/-- `(∑_j f_j) a = ∑_j f_j a`。 -/
-theorem complex_finset_sum_mul_by_components (s : Finset κ) (f : κ → ℂ) (a : ℂ) :
-    (∑ j ∈ s, f j) * a = ∑ j ∈ s, f j * a := by
-  have hc : ∀ x y : ℂ, x * y = y * x := fun x y => by complex_by_components
-  rw [hc, complex_mul_finset_sum_by_components]
-  exact Finset.sum_congr rfl fun j _ => hc a (f j)
 
 /-- `∑_j (f_j - g_j) = ∑_j f_j - ∑_j g_j`。 -/
 theorem complex_finset_sum_sub_by_components (s : Finset κ) (f g : κ → ℂ) :
@@ -281,12 +261,6 @@ theorem vec_add_zero_by_components (v : ι → ℂ) : v + 0 = v := by
   funext i
   change v i + 0 = v i
   complex_by_components
-
-theorem vec_smul_ne_zero_by_components (a : ℂ) (v : ι → ℂ) (ha : a ≠ 0) (hv : v ≠ 0) : a • v ≠ 0 := by
-  intro h
-  apply hv
-  funext i
-  exact (complex_eq_zero_or_eq_zero_of_mul_eq_zero a (v i) (congrFun h i)).resolve_left ha
 
 end Vectors
 

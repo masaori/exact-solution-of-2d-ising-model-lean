@@ -65,7 +65,7 @@
 | `Ising2D.TVPlus_eq_TCheckVprime_on_checkZY` | 原文の statement そのもの | **`T_V_plus_eq_T_check_Vprime_on_check_Z_Y`** |
 | `Ising2D.TConj_eq_of_eq_on_checkZY`（`ClaimTVPlusEqTCheckVprime.lean`） | `Ž, Y̌` 上で一致する共役は全体で一致 | **`T_V_plus_eq_T_check_Vprime`** |
 | `Ising2D.TVPlus_eq_TCheckVprime` | 上を `V^{(+)}` の形で述べた版 | 同 |
-| `Ising2D.commute_of_TConj_eq` | `W := v^{-1}u` はすべての元と可換 | `V_plus_eq_c_check_Vprime` Step 1・2 |
+| `Ising2D.commute_of_TConj_eq`（`ClaimVPlusEqCCheckVprime.lean`） | `W := v^{-1}u` はすべての元と可換 | `V_plus_eq_c_check_Vprime` Step 1・2 |
 | `Ising2D.exists_smul_of_TConj_eq` | 共役が一致する 2 つの可逆元は `0` でないスカラー倍を除いて等しい | **`V_plus_eq_c_check_Vprime`** |
 | `Ising2D.NecSuf.lie_creAnn_cre` / `lie_creAnn_ann` | `[d a, c] = δ d`, `[d a, b] = -(δ a)`（**必要十分版**） | `action_of_T_check_Vprime_on_check_psi` Step 1, 1' |
 | `Ising2D.NecSuf.carHam` / `lie_carHam_cre` / `lie_carHam_ann` | `[Σ g_ν (d_ν e_{σν} - κ), d_μ] = g_μ d_μ` ほか（**必要十分版**） | 同 準備 5 と Step 2, 2' |

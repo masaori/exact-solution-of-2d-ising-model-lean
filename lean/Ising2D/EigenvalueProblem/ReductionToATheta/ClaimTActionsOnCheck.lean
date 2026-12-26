@@ -47,9 +47,7 @@
 `T_{V_2}` の作用は、人手の `V_2`（`def_transfer_matrix`）の単元 `V2Units`
 （`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。逆元は人手 `V2_invertible` の `(a^{-1})_ℂ exp(-Y)`）による共役
 （`TConj_V2_checkZ`・`TConj_V2_checkY`）を人手の鎖と 1 対 1 に示す。主張の係数は人手どおり `(cosh 2K_2^*)_ℂ` の像で書く。
-Lean の `B2mat`（`DefinitionB1B2.lean`）の成分は複素数の `cosh (2K)`・`sinh (2K)` で、人手 `def_B1_theta_B2` の
-`(cosh 2K_2^*)_ℂ` と定義が違う。`actsBy_TConj_V2_check` はその読み替えを `B2mat_ofReal` で行う
-（人手の行ではない）。
+`B2mat` の成分も人手 `def_B1_theta_B2` と同じ像なので、`actsBy_TConj_V2_check` は定義の展開だけで突き合わせる。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExtractTaylor
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionB1B2
@@ -61,7 +59,6 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
@@ -91,8 +88,8 @@ theorem checkPhase_neg_one_eq_exp (hM : M ≠ 0) (μ : ℤ) :
 = cosh(K_1) check(Z)_μ + i e^{-iθ~_μ} sinh(K_1) check(Y)_μ`。 -/
 theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     TConj (V1plusHalfUnits M K1) (checkZ M μ)
-      = Complex.cosh K1 • checkZ M μ
-        + (Complex.I * checkPhase M 1 μ * Complex.sinh K1) • checkY M μ := by
+      = ((Real.cosh K1 : ℝ) : ℂ) • checkZ M μ
+        + (Complex.I * checkPhase M 1 μ * ((Real.sinh K1 : ℝ) : ℂ)) • checkY M μ := by
   let hunit : IsUnit (V1plusHalf M K1) := isUnit_V1plusHalf (K1 : ℂ)
   have hunit_eq : hunit.unit = V1plusHalfUnits M K1 := by
     apply Units.ext
@@ -119,18 +116,16 @@ theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     _ = adSeriesSum ((Complex.I / 2 * K1) • H1plus M) (checkZ M μ) :=
         matExp_conj_eq_adSeriesSum _ _
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.z)
-    _ = Complex.cosh K1 • checkZ M μ
-          + (Complex.I * checkPhase M 1 μ * Complex.sinh K1) • checkY M μ :=
-        (extract_taylor_H1Plus_checkZ hM K1 μ).2.trans (by
-          rw [real_inclusion_cosh, real_inclusion_sinh])
-          -- 右の `rw` は値の像 `(cosh K_1)_ℂ` を mathlib の `Complex.cosh` で書き直す段（人手の行ではない）
+    _ = ((Real.cosh K1 : ℝ) : ℂ) • checkZ M μ
+          + (Complex.I * checkPhase M 1 μ * ((Real.sinh K1 : ℝ) : ℂ)) • checkY M μ :=
+        (extract_taylor_H1Plus_checkZ hM K1 μ).2
 
 /-- **原文 第 2 式**: `T_{(V_1^{(+)})^{1/2}}(check(Y)_μ)
 = -i e^{iθ~_μ} sinh(K_1) check(Z)_μ + cosh(K_1) check(Y)_μ`。 -/
 theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     TConj (V1plusHalfUnits M K1) (checkY M μ)
-      = (-Complex.I * checkPhase M (-1) μ * Complex.sinh K1) • checkZ M μ
-        + Complex.cosh K1 • checkY M μ := by
+      = (-Complex.I * checkPhase M (-1) μ * ((Real.sinh K1 : ℝ) : ℂ)) • checkZ M μ
+        + ((Real.cosh K1 : ℝ) : ℂ) • checkY M μ := by
   calc TConj (V1plusHalfUnits M K1) (checkY M μ)
       -- `def_T_g`
       = ((V1plusHalfUnits M K1 : (TensorPow M)ˣ) : TensorPow M) * checkY M μ *
@@ -151,11 +146,9 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     _ = adSeriesSum ((Complex.I / 2 * K1) • H1plus M) (checkY M μ) :=
         matExp_conj_eq_adSeriesSum _ _
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.y)
-    _ = (-Complex.I * checkPhase M (-1) μ * Complex.sinh K1) • checkZ M μ
-          + Complex.cosh K1 • checkY M μ :=
-        (extract_taylor_H1Plus_checkY hM K1 μ).2.trans (by
-          rw [real_inclusion_cosh, real_inclusion_sinh])
-          -- 右の `rw` は値の像 `(cosh K_1)_ℂ` を mathlib の `Complex.cosh` で書き直す段（人手の行ではない）
+    _ = (-Complex.I * checkPhase M (-1) μ * ((Real.sinh K1 : ℝ) : ℂ)) • checkZ M μ
+          + ((Real.cosh K1 : ℝ) : ℂ) • checkY M μ :=
+        (extract_taylor_H1Plus_checkY hM K1 μ).2
 
 /-- **原文 第 3 式**（`V_2` は `def_transfer_matrix` の `V_2`、`K_2^*` はその双対結合定数）:
 `T_{V_2}(check(Z)_μ) = (cosh 2K_2^*)_ℂ check(Z)_μ + ((-i)(sinh 2K_2^*)_ℂ) check(Y)_μ`。
@@ -265,13 +258,13 @@ theorem actsBy_TConj_V1plusHalf (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
 `(T_{V_2}(check(Z)_μ), T_{V_2}(check(Y)_μ)) = (check(Z)_μ, check(Y)_μ) B_2`。 -/
 theorem actsBy_TConj_V2_check (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     ActsBy (TConj (V2Units M hK2)) (checkZ M μ) (checkY M μ)
-      (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
+      (B2mat (Kstar K2)) := by
   constructor
   · change TConj (V2Units M hK2) (checkZ M μ) = _
-    rw [TConj_V2_checkZ hM hK2 μ, B2mat_ofReal]                -- `def_B1_theta_B2` の成分
+    rw [TConj_V2_checkZ hM hK2 μ]                              -- `def_B1_theta_B2` の成分
     rfl
   · change TConj (V2Units M hK2) (checkY M μ) = _
-    rw [TConj_V2_checkY hM hK2 μ, B2mat_ofReal]
+    rw [TConj_V2_checkY hM hK2 μ]
     rfl
 
 /-! ## 共役写像の一般線型性と半指数行列への特殊化 -/

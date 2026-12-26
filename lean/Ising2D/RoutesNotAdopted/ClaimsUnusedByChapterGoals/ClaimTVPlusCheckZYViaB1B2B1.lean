@@ -39,11 +39,11 @@ variable {M : ℕ}
 
 /-- 参照用ノートの行列表示を、既存の具体版から組み立てた主張。 -/
 theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
-    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * K2)) :
+    (hc1 : K.c1 = Real.cosh (2 * K1))
+    (hs1 : K.s1 = Real.sinh (2 * K1))
+    (hc2star : K.c2star = Real.cosh (2 * (Kstar K2)))
+    (hs2star : K.s2star = Real.sinh (2 * (Kstar K2)))
+    (hc2 : K.c2 = Real.cosh (2 * K2)) :
     (VPlusOfTransfer M K1 K2 * checkZ M μ *
           (((V1plusHalfUnits M K1 * V2Units M hK2 * V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
         = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ))

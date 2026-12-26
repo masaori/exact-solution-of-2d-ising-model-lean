@@ -85,18 +85,14 @@ Step 1 の `N := B_2B_1(θ)` の 4 成分を、記号 `a, b, C, S, e_±` を ℂ
 | Step 4 の `P_{12}`・Step 5 の `P_{21}`（9 行ずつ） | `factorization_step4_P12`・`factorization_step5_P21`（記号を ℂ の元とし、準備の補助的な等式の 1 本目・2 本目、`2ab = (s_1)_ℂ`、`C = S(c_2)_ℂ` の 3 本を仮定に取る）、`factorization_step4_P12_real`・`factorization_step5_P21_real`（仮定を準備で埋めた実数の `K_1, K_2^*, θ, c_2` の形。双対関係は仮定 `hdual`） |
 | Step 6 | `factorization_of_A_theta_general`（`mat_mult_associative`、上の 2 本の橋、Step 2〜5 の `_real` 版、Step 5 の指数の読み、`def_A_theta` を使う 5 段の calc） |
 
-`B1mat` は `K1 : ℂ` と `Complex.cosh K1` で定義され、指数を `θ * i`・`-θ * i` の順で書くので、人手の `def_B1_theta_B2`
-（`K_1 ∈ ℝ` の `(cosh K_1)_ℂ`、指数 `i(θ)_ℂ`・`-i(θ)_ℂ`）と式の形が違う。実数の `K_1, K_2^*, θ` の像を入れた `B1mat`・`B2mat` については
-`factorization_B1mat_eq_symbols`・`factorization_B2mat_eq_symbols` がその橋で、
-`Complex.cosh (x)_ℂ = (cosh x)_ℂ` は `real_inclusion_cosh`・`real_inclusion_sinh` で受ける。
+`B1mat`・`B2mat` の成分は人手の `def_B1_theta_B2` と同じ像 `(cosh K_1)_ℂ`・`(cosh 2K_2^*)_ℂ` などで、`B1mat` の指数だけが
+`θ * i`・`-θ * i` の順なので、人手の `i(θ)_ℂ`・`-i(θ)_ℂ` へは `factorization_B1mat_eq_symbols` が ℂ の積の交換律などで直す。
 `mat_mult` は Lean の `Matrix.mul_apply` と `Fin.sum_univ_two`、「`i i = -1_ℂ`」は具体版の `complex_I_mul_I` で受ける。
 
 Step 2・3 の ℂ の元とした版は `C, S` のまま述べる。人手の 11 行目「`C, S` の定義を 2 箇所へ」の置き換えは、`_real` 版で `C, S` に `(cosh 2K_2^*)_ℂ, (sinh 2K_2^*)_ℂ` を入れるところで起き、`c_2^*` を `cosh 2K_2^*` のまま置くので式を変えない。このため calc の段を置かない。
 Step 4・5 の ℂ の元とした版も `S` のまま述べ、人手の 9 行目「`S` の定義」の段を同じ理由で置かない（`_real` 版で `S` に `(sinh 2K_2^*)_ℂ` を入れる）。
-利用箇所（`TVPlus_checkZ_checkY` など）は仮定を ℂ の等式の形 `(c_1)_ℂ = cosh(2(K_1)_ℂ)` で持つので、
-`factorization_real_cosh_of_complex`・`factorization_real_sinh_of_complex` で実数の等式へ移した形
-`factorization_of_A_theta_general_of_complex_hyps` を置く。人手の `K_1, K_2` に戻した主張はこの橋と準備の `C = S(c_2)_ℂ` を当て、
-「とくに」の `factorization_of_A_thetaTilde` は定数の 5 成分を読み替えてその主張を当てる。
+人手の `K_1, K_2` に戻した主張は準備の `C = S(c_2)_ℂ` で双対関係の仮定を埋め、
+「とくに」の `factorization_of_A_thetaTilde` は定数の 5 成分を置き換えてその主張を当てる。
 
 具体的な数の計算で、主張に固有の構造は実数の像の演算・双曲線関数の公式・複素数の指数法則と Euler の表示だけなので、必要十分版は置かない。
 -/
@@ -127,7 +123,6 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
@@ -365,12 +360,10 @@ noncomputable def factorizationB2Symbols (C S : ℂ) : Matrix (Fin 2) (Fin 2) �
 /-- **人手 `factorization_of_A_theta_general` の準備の「この記号で `def_B1_theta_B2` は `B_1(θ) = !![a, ((-i)e_+)b; (ie_-)b, a]` である」**
 （`a := (cosh K_1)_ℂ`、`b := (sinh K_1)_ℂ`、`e_+ := exp(i(θ)_ℂ)`、`e_- := exp((-i)(θ)_ℂ)`、`K_1, θ ∈ ℝ`）。
 
-Lean の `B1mat` は `K1 : ℂ` と `Complex.cosh K1` で定義され、指数を `θ * i`・`-θ * i` の順で書くので、
-人手の `def_B1_theta_B2`（`K_1 ∈ ℝ` の `(cosh K_1)_ℂ`、指数 `i(θ)_ℂ`・`-i(θ)_ℂ`）と式の形が違う。
-この補題がその橋である: `Complex.cosh (K_1)_ℂ = (cosh K_1)_ℂ`（`real_inclusion_cosh`。`sinh` も同じ）と、
-ℂ の積の交換律で指数を `i(θ)_ℂ` の順にし、人手の括弧書きの `-i(θ)_ℂ = (-i)(θ)_ℂ`（`multiply_by_minus_one`）を当てる。 -/
+Lean の `B1mat` は指数を `θ * i`・`-θ * i` の順で書くので、人手の `def_B1_theta_B2` の指数 `i(θ)_ℂ`・`-i(θ)_ℂ` と式の形が違う。
+この補題がその橋である: ℂ の積の交換律で指数を `i(θ)_ℂ` の順にし、人手の括弧書きの `-i(θ)_ℂ = (-i)(θ)_ℂ`（`multiply_by_minus_one`）を当てる。 -/
 theorem factorization_B1mat_eq_symbols (K1 θ : ℝ) :
-    B1mat (K1 : ℂ) (θ : ℂ)
+    B1mat K1 (θ : ℂ)
       = factorizationB1Symbols ((Real.cosh K1 : ℝ) : ℂ) ((Real.sinh K1 : ℝ) : ℂ)
           (Complex.exp (Complex.I * (θ : ℂ))) (Complex.exp ((-Complex.I) * (θ : ℂ))) := by
   have hplus : (θ : ℂ) * Complex.I = Complex.I * (θ : ℂ) := complex_numbers_form_a_field_mul_comm _ _      -- ℂ の積の交換律
@@ -379,20 +372,16 @@ theorem factorization_B1mat_eq_symbols (K1 θ : ℝ) :
         = -((θ : ℂ) * Complex.I) := neg_mul_eq_neg_mul_complex _ _                             -- Lean の `B1mat` の書き方の読み
       _ = -(Complex.I * (θ : ℂ)) := by rw [complex_numbers_form_a_field_mul_comm]                         -- ℂ の積の交換律（人手の `-i(θ)_ℂ`）
       _ = (-Complex.I) * (θ : ℂ) := (neg_I_mul_eq_neg_of_I_mul _).symm                      -- `multiply_by_minus_one` の `-i(θ)_ℂ = (-i)(θ)_ℂ`
-  rw [B1mat, factorizationB1Symbols, real_inclusion_cosh, real_inclusion_sinh, hplus, hminus]
+  rw [B1mat, factorizationB1Symbols, hplus, hminus]
 
 /-- **人手 `factorization_of_A_theta_general` の準備の「この記号で `def_B1_theta_B2` は `B_2 = !![C, iS; (-i)S, C]` である」**
 （`C := (cosh 2K_2^*)_ℂ`、`S := (sinh 2K_2^*)_ℂ`、`K_2^* ∈ ℝ`）。
 
-Lean の `B2mat` は `K2star : ℂ` と `Complex.cosh (2 * K2star)` で定義されるので、`2(K_2^*)_ℂ = (2K_2^*)_ℂ`
-（`2 = (2)_ℂ` と `real_inclusion_preserves_product`。人手の `def_B1_theta_B2` は「実数の積 `2K_2^* ∈ ℝ`」の像を取る）と
-`Complex.cosh (x)_ℂ = (cosh x)_ℂ`（`real_inclusion_cosh`。`sinh` も同じ）で人手の形へ移す。 -/
+`B2mat` の成分は人手と同じ像なので、定義の展開で一致する。 -/
 theorem factorization_B2mat_eq_symbols (K2star : ℝ) :
-    B2mat (K2star : ℂ)
-      = factorizationB2Symbols ((Real.cosh (2 * K2star) : ℝ) : ℂ) ((Real.sinh (2 * K2star) : ℝ) : ℂ) := by
-  have h2 : (2 : ℂ) * (K2star : ℂ) = ((2 * K2star : ℝ) : ℂ) := by
-    rw [complex_two_eq_ofReal_two, real_inclusion_mul]                        -- `2 = (2)_ℂ`、`real_inclusion_preserves_product`
-  rw [B2mat, factorizationB2Symbols, h2, real_inclusion_cosh, real_inclusion_sinh]
+    B2mat K2star
+      = factorizationB2Symbols ((Real.cosh (2 * K2star) : ℝ) : ℂ) ((Real.sinh (2 * K2star) : ℝ) : ℂ) :=
+  rfl
 
 /-! ## Step 1: `N := B_2 B_1(θ)` の成分 -/
 
@@ -717,13 +706,13 @@ theorem factorization_of_A_theta_general (K : IsingConst) (K1 K2star θ : ℝ)
     (hc1 : K.c1 = Real.cosh (2 * K1)) (hs1 : K.s1 = Real.sinh (2 * K1))
     (hc2star : K.c2star = Real.cosh (2 * K2star)) (hs2star : K.s2star = Real.sinh (2 * K2star))
     (hdual : K.s2star * K.c2 = K.c2star) :
-    B1mat (K1 : ℂ) (θ : ℂ) * B2mat (K2star : ℂ) * B1mat (K1 : ℂ) (θ : ℂ) = AMat K θ := by
+    B1mat K1 (θ : ℂ) * B2mat K2star * B1mat K1 (θ : ℂ) = AMat K θ := by
   have hdual' : Real.sinh (2 * K2star) * K.c2 = Real.cosh (2 * K2star) := by
     rw [← hs2star, ← hc2star, hdual]                               -- `c_2^*`・`s_2^*` の定義（仮定 `hc2star`・`hs2star`）で `hdual` を読み替える
   have hexp : Complex.exp ((-Complex.I) * (θ : ℂ)) = Complex.exp (-(Complex.I * (θ : ℂ))) := by
     rw [neg_I_mul_eq_neg_of_I_mul]                                 -- `negative_i_times_complex_is_negation_of_i_times`（`z → (θ)_ℂ`）
-  calc B1mat (K1 : ℂ) (θ : ℂ) * B2mat (K2star : ℂ) * B1mat (K1 : ℂ) (θ : ℂ)
-      = B1mat (K1 : ℂ) (θ : ℂ) * (B2mat (K2star : ℂ) * B1mat (K1 : ℂ) (θ : ℂ)) :=
+  calc B1mat K1 (θ : ℂ) * B2mat K2star * B1mat K1 (θ : ℂ)
+      = B1mat K1 (θ : ℂ) * (B2mat K2star * B1mat K1 (θ : ℂ)) :=
         mat_mult_associative _ _ _                                 -- `mat_mult_associative`（`m, n, p, q → 2`）
     _ = factorizationB1Symbols ((Real.cosh K1 : ℝ) : ℂ) ((Real.sinh K1 : ℝ) : ℂ)
           (Complex.exp (Complex.I * (θ : ℂ))) (Complex.exp ((-Complex.I) * (θ : ℂ)))
@@ -760,33 +749,6 @@ theorem factorization_of_A_theta_general (K : IsingConst) (K1 K2star θ : ℝ)
     _ = AMat K θ := by
         rw [AMat, hc1, hs1, hc2star, hs2star]                      -- `def_A_theta` と `c_1, s_1, c_2^*, s_2^*` の定義
 
-/-- `factorization_of_A_theta_general` の仮定 `hc1`〜`hs2star` を、利用箇所（`TVPlus_checkZ_checkY` など）が持つ
-ℂ の等式の形 `(c_1)_ℂ = cosh(2(K_1)_ℂ)` から実数の等式 `c_1 = cosh 2K_1` へ移す橋。
-`Complex.cosh (x)_ℂ = (cosh x)_ℂ`（`real_inclusion_cosh`）と `2(K)_ℂ = (2K)_ℂ`（`2 = (2)_ℂ` と `real_inclusion_preserves_product`）、`inclusion_rr_to_cc` の単射性で受ける。 -/
-theorem factorization_real_cosh_of_complex {c K : ℝ} (h : (c : ℂ) = Complex.cosh (2 * (K : ℂ))) :
-    c = Real.cosh (2 * K) :=
-  inclusion_rr_to_cc_is_injective (by rw [h, real_inclusion_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two])
-
-/-- `factorization_real_cosh_of_complex` の `sinh` 版。 -/
-theorem factorization_real_sinh_of_complex {s K : ℝ} (h : (s : ℂ) = Complex.sinh (2 * (K : ℂ))) :
-    s = Real.sinh (2 * K) :=
-  inclusion_rr_to_cc_is_injective (by rw [h, real_inclusion_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two])
-
-/-- `factorization_of_A_theta_general` を、利用箇所の持つ ℂ の等式の形の仮定で述べたもの
-（仮定の形を `factorization_real_cosh_of_complex`・`factorization_real_sinh_of_complex` と
-`real_inclusion_mul`・`inclusion_rr_to_cc` の単射性で実数の等式へ移すだけで、主張の計算は `factorization_of_A_theta_general`）。 -/
-theorem factorization_of_A_theta_general_of_complex_hyps (K : IsingConst) (K1 K2star θ : ℝ)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (K2star : ℂ)))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (K2star : ℂ)))
-    (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    B1mat (K1 : ℂ) (θ : ℂ) * B2mat (K2star : ℂ) * B1mat (K1 : ℂ) (θ : ℂ) = AMat K θ :=
-  factorization_of_A_theta_general K K1 K2star θ (factorization_real_cosh_of_complex hc1)
-    (factorization_real_sinh_of_complex hs1) (factorization_real_cosh_of_complex hc2star)
-    (factorization_real_sinh_of_complex hs2star)
-    (inclusion_rr_to_cc_is_injective (by rw [← real_inclusion_mul, hdual]))
-
 /-- 人手の記号 `K_2^* := Kstar K_2`（`def_second_dual_coupling_constant`、`K_2 ∈ ℝ_{>0}`）と
 `def_indexed_hyperbolic_abbreviations` の `c_1, s_1, c_2, c_2^*, s_2^*` を 5 成分に持つ `IsingConst`。 -/
 noncomputable def factorizationConst (K1 K2 : ℝ) : IsingConst where
@@ -800,42 +762,31 @@ noncomputable def factorizationConst (K1 K2 : ℝ) : IsingConst where
 `K_1, θ ∈ ℝ`、`K_2 ∈ ℝ_{>0}`、`K_2^* := Kstar K_2` について `B_1(θ) B_2 B_1(θ) = A(θ)`。
 双対関係は、人手の準備の `C = S(c_2)_ℂ`（`factorization_prep_C_eq_S_mul_c2`）で埋める。 -/
 theorem factorization_of_A_theta_general_of_coupling (K1 θ : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    B1mat (K1 : ℂ) (θ : ℂ) * B2mat ((Kstar K2 : ℝ) : ℂ) * B1mat (K1 : ℂ) (θ : ℂ)
+    B1mat K1 (θ : ℂ) * B2mat (Kstar K2) * B1mat K1 (θ : ℂ)
       = AMat (factorizationConst K1 K2) θ := by
   have hC := factorization_prep_C_eq_S_mul_c2 hK2
-  have hc1 : ((factorizationConst K1 K2).c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)) := by
-    rw [factorizationConst, real_inclusion_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
-  have hs1 : ((factorizationConst K1 K2).s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)) := by
-    rw [factorizationConst, real_inclusion_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
-  have hc2star : ((factorizationConst K1 K2).c2star : ℂ) = Complex.cosh (2 * ((Kstar K2 : ℝ) : ℂ)) := by
-    rw [factorizationConst, real_inclusion_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
-  have hs2star : ((factorizationConst K1 K2).s2star : ℂ) = Complex.sinh (2 * ((Kstar K2 : ℝ) : ℂ)) := by
-    rw [factorizationConst, real_inclusion_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
-  exact factorization_of_A_theta_general_of_complex_hyps (factorizationConst K1 K2) K1 (Kstar K2) θ
-    hc1 hs1 hc2star hs2star hC.symm
+  have hdual : (factorizationConst K1 K2).s2star * (factorizationConst K1 K2).c2
+      = (factorizationConst K1 K2).c2star :=
+    inclusion_rr_to_cc_is_injective ((real_inclusion_mul _ _).symm.trans hC.symm)
+  exact factorization_of_A_theta_general (factorizationConst K1 K2) K1 (Kstar K2) θ rfl rfl rfl rfl hdual
 
 /-- **原文の「とくに」の部分**: `θ = θ~_μ` としたもの（`antiperiodic_exp_sum` の `θ~_μ ∈ ℝ`）。
-利用箇所の ℂ の等式を実数の等式へ移し、`K` の 5 成分が人手の `factorizationConst K1 K2` と一致することを示して、
+仮定から `K` の 5 成分が人手の `factorizationConst K1 K2` と一致することを示して、
 `factorization_of_A_theta_general_of_coupling` を `θ = θ~_μ` で当てる。 -/
 theorem factorization_of_A_thetaTilde (K : IsingConst) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * ((Kstar K2 : ℝ) : ℂ)))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * ((Kstar K2 : ℝ) : ℂ)))
-    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * (K2 : ℂ))) :
-    B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ) * B2mat ((Kstar K2 : ℝ) : ℂ)
-        * B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ)
+    (hc1 : K.c1 = Real.cosh (2 * K1))
+    (hs1 : K.s1 = Real.sinh (2 * K1))
+    (hc2star : K.c2star = Real.cosh (2 * (Kstar K2)))
+    (hs2star : K.s2star = Real.sinh (2 * (Kstar K2)))
+    (hc2 : K.c2 = Real.cosh (2 * K2)) :
+    B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) * B2mat (Kstar K2)
+        * B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)
       = AMat K (thetaTilde M μ) := by
   have hK : K = factorizationConst K1 K2 := by
-    have h1 := factorization_real_cosh_of_complex hc1
-    have h2 := factorization_real_sinh_of_complex hs1
-    have h3 := factorization_real_cosh_of_complex hc2
-    have h4 := factorization_real_cosh_of_complex hc2star
-    have h5 := factorization_real_sinh_of_complex hs2star
     cases K with
     | mk c1 s1 c2 c2star s2star =>
       simp only [factorizationConst, IsingConst.mk.injEq]
-      exact ⟨h1, h2, h3, h4, h5⟩
+      exact ⟨hc1, hs1, hc2, hc2star, hs2star⟩
   rw [hK]
   exact factorization_of_A_theta_general_of_coupling K1 (thetaTilde M μ) hK2
 

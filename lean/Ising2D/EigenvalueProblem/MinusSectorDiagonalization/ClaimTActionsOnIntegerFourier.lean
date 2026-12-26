@@ -11,7 +11,6 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimPairTimesMatrixTimesColu
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
@@ -20,9 +19,9 @@ open Matrix
 /-- 本文 `T_actions_on_hat_Z_Y` の第一式。 -/
 theorem TConj_V1minusHalf_integerHatZ (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : ℤ) :
     TConj (V1minusHalfUnits M K1) (integerHatZ M μ)
-      = Complex.cosh (K1 : ℂ) • integerHatZ M μ
+      = ((Real.cosh K1 : ℝ) : ℂ) • integerHatZ M μ
         + (Complex.I * Complex.exp (-Complex.I * (thetaInteger M μ : ℂ)) *
-            Complex.sinh (K1 : ℂ)) • integerHatY M μ := by
+            ((Real.sinh K1 : ℝ) : ℂ)) • integerHatY M μ := by
   let X : TensorPow M := (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M)
   have hu : V1minusHalfUnits M K1 = matExpUnitsOfExpProduct X := by
     apply Units.ext
@@ -41,19 +40,18 @@ theorem TConj_V1minusHalf_integerHatZ (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
       (matrix_exp_conjugation X (integerHatZ M μ)).2.1
     _ = adSeriesSum X (integerHatZ M μ) :=
       exp_X_Y_exp_neg_X_exp_ad_eq_adSeriesSum X (integerHatZ M μ)
-    _ = Complex.cosh (K1 : ℂ) • integerHatZ M μ +
+    _ = ((Real.cosh K1 : ℝ) : ℂ) • integerHatZ M μ +
           (Complex.I * Complex.exp (-Complex.I * (thetaInteger M μ : ℂ)) *
-            Complex.sinh (K1 : ℂ)) • integerHatY M μ := by
+            ((Real.sinh K1 : ℝ) : ℂ)) • integerHatY M μ := by
       rw [show X = ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M from rfl,
-        (extract_taylor_H1_hatZ_integer hM K1 μ).2,
-        real_inclusion_cosh, real_inclusion_sinh]
+        (extract_taylor_H1_hatZ_integer hM K1 μ).2]
 
 /-- 本文 `T_actions_on_hat_Z_Y` の第二式。 -/
 theorem TConj_V1minusHalf_integerHatY (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : ℤ) :
     TConj (V1minusHalfUnits M K1) (integerHatY M μ)
       = (-Complex.I * Complex.exp (Complex.I * (thetaInteger M μ : ℂ)) *
-            Complex.sinh (K1 : ℂ)) • integerHatZ M μ
-        + Complex.cosh (K1 : ℂ) • integerHatY M μ := by
+            ((Real.sinh K1 : ℝ) : ℂ)) • integerHatZ M μ
+        + ((Real.cosh K1 : ℝ) : ℂ) • integerHatY M μ := by
   let X : TensorPow M := (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M)
   have hu : V1minusHalfUnits M K1 = matExpUnitsOfExpProduct X := by
     apply Units.ext
@@ -73,11 +71,10 @@ theorem TConj_V1minusHalf_integerHatY (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
     _ = adSeriesSum X (integerHatY M μ) :=
       exp_X_Y_exp_neg_X_exp_ad_eq_adSeriesSum X (integerHatY M μ)
     _ = (-Complex.I * Complex.exp (Complex.I * (thetaInteger M μ : ℂ)) *
-          Complex.sinh (K1 : ℂ)) • integerHatZ M μ +
-          Complex.cosh (K1 : ℂ) • integerHatY M μ := by
+          ((Real.sinh K1 : ℝ) : ℂ)) • integerHatZ M μ +
+          ((Real.cosh K1 : ℝ) : ℂ) • integerHatY M μ := by
       rw [show X = ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M from rfl,
-        (extract_taylor_H1_hatY_integer hM K1 μ).2,
-        real_inclusion_cosh, real_inclusion_sinh]
+        (extract_taylor_H1_hatY_integer hM K1 μ).2]
 
 /-- `V_2` の指数表示で、共役のスカラー因子を相殺する。 -/
 private theorem TConj_V2_as_matExp_integer (M : ℕ) {K2 : ℝ}
@@ -174,7 +171,7 @@ private theorem exp_I_mul_eq_B1mat_form (θ : ℂ) :
 theorem actsBy_TConj_V1minusHalf_integer (M : ℕ) (hM : 2 ≤ M)
     (K1 : ℝ) (μ : ℤ) :
     ActsBy (TConj (V1minusHalfUnits M K1)) (integerHatZ M μ) (integerHatY M μ)
-      (B1mat (K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ)) := by
+      (B1mat K1 ((thetaInteger M μ : ℝ) : ℂ)) := by
   constructor
   · rw [TConj_V1minusHalf_integerHatZ M hM K1 μ,
       B1mat_zero_zero, B1mat_one_zero, exp_neg_I_mul_eq_B1mat_form]
@@ -185,11 +182,11 @@ theorem actsBy_TConj_V1minusHalf_integer (M : ℕ) (hM : 2 ≤ M)
 theorem actsBy_TConj_V2_integer (M : ℕ) (hM : 2 ≤ M)
     {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     ActsBy (TConj (V2Units M hK2)) (integerHatZ M μ) (integerHatY M μ)
-      (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
+      (B2mat (Kstar K2)) := by
   constructor
-  · rw [TConj_V2_integerHatZ M hM hK2 μ, B2mat_ofReal]
+  · rw [TConj_V2_integerHatZ M hM hK2 μ]
     rfl
-  · rw [TConj_V2_integerHatY M hM hK2 μ, B2mat_ofReal]
+  · rw [TConj_V2_integerHatY M hM hK2 μ]
     rfl
 
 /-- 本文 `T_V_minus_hat_Z_Y`。二つの列作用を順に合成し、
@@ -202,8 +199,8 @@ theorem TVMinus_integerHatZ_integerHatY (M : ℕ) (hM : 2 ≤ M)
   let B := V1minusHalfUnits M P.K1
   let C := (isUnit_V2 (M := M) P.K2_pos).unit
   let θ := thetaInteger M μ
-  let B1 := B1mat (P.K1 : ℂ) (θ : ℂ)
-  let B2 := B2mat (P.K2star : ℂ)
+  let B1 := B1mat P.K1 (θ : ℂ)
+  let B2 := B2mat P.K2star
   have hB : ActsBy (TConj B) (integerHatZ M μ) (integerHatY M μ) B1 :=
     actsBy_TConj_V1minusHalf_integer M hM P.K1 μ
   have hCeq : C = V2Units M P.K2_pos := by
@@ -215,14 +212,14 @@ theorem TVMinus_integerHatZ_integerHatY (M : ℕ) (hM : 2 ≤ M)
   let y := integerHatY M μ
   have hBz : TConj B z = rowMulCol (z, y) (fun i => B1 i 0) := by
     change TConj (V1minusHalfUnits M P.K1) (integerHatZ M μ) =
-      B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 0 0 • integerHatZ M μ +
-      B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 1 0 • integerHatY M μ
+      B1mat P.K1 ((thetaInteger M μ : ℝ) : ℂ) 0 0 • integerHatZ M μ +
+      B1mat P.K1 ((thetaInteger M μ : ℝ) : ℂ) 1 0 • integerHatY M μ
     rw [TConj_V1minusHalf_integerHatZ M hM P.K1 μ,
       B1mat_zero_zero, B1mat_one_zero, exp_neg_I_mul_eq_B1mat_form]
   have hBy : TConj B y = rowMulCol (z, y) (fun i => B1 i 1) := by
     change TConj (V1minusHalfUnits M P.K1) (integerHatY M μ) =
-      B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 0 1 • integerHatZ M μ +
-      B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 1 1 • integerHatY M μ
+      B1mat P.K1 ((thetaInteger M μ : ℝ) : ℂ) 0 1 • integerHatZ M μ +
+      B1mat P.K1 ((thetaInteger M μ : ℝ) : ℂ) 1 1 • integerHatY M μ
     rw [TConj_V1minusHalf_integerHatY M hM P.K1 μ,
       B1mat_zero_one, B1mat_one_one, exp_I_mul_eq_B1mat_form]
   have hlinB (v : Fin 2 → ℂ) :
@@ -251,8 +248,8 @@ theorem TVMinus_integerHatZ_integerHatY (M : ℕ) (hM : 2 ≤ M)
       _ = rowMulCol (rowMul (z, y) B1) (B2 *ᵥ v) := hlinB _
       _ = rowMulCol (z, y) (B1 *ᵥ (B2 *ᵥ v)) := rowMulCol_rowMul_assoc _ _ _ _
   have hfactor : B1 * B2 * B1 = AMat P.const θ := by
-    change B1mat (P.K1 : ℂ) (θ : ℂ) * B2mat ((Kstar P.K2 : ℝ) : ℂ) *
-      B1mat (P.K1 : ℂ) (θ : ℂ) = AMat (factorizationConst P.K1 P.K2) θ
+    change B1mat P.K1 (θ : ℂ) * B2mat (Kstar P.K2) *
+      B1mat P.K1 (θ : ℂ) = AMat (factorizationConst P.K1 P.K2) θ
     exact factorization_of_A_theta_general_of_coupling P.K1 θ P.K2_pos
   have hpair : rowApply (TVMinus M P.K2_pos P.K1) (z, y) =
       rowMul (z, y) (AMat P.const θ) := by

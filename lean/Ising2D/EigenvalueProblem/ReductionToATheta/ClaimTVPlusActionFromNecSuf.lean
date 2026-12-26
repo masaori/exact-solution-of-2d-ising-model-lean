@@ -25,11 +25,11 @@ variable {M : ℕ}
 /-- `TVPlus_checkZ_checkY` を必要十分版 `NecSuf.actsBy_TV_sandwich` の特殊化として得たもの。 -/
 theorem TVPlus_checkZ_checkY_of_necSuf (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 : ℝ)
     {K2 : ℝ} (hK2 : 0 < K2)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
-    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * K2)) :
+    (hc1 : K.c1 = Real.cosh (2 * K1))
+    (hs1 : K.s1 = Real.sinh (2 * K1))
+    (hc2star : K.c2star = Real.cosh (2 * (Kstar K2)))
+    (hs2star : K.s2star = Real.sinh (2 * (Kstar K2)))
+    (hc2 : K.c2 = Real.cosh (2 * K2)) :
     ActsBy (TV (V1plusHalfUnits M K1) (V2Units M hK2)) (checkZ M μ) (checkY M μ)
       (AMat K (thetaTilde M μ)) := by
   have h₁ := actsBy_TConj_V1plusHalf hM K1 μ
