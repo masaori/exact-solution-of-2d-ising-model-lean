@@ -12,6 +12,7 @@
 1 行 1 列の行列のノルムは成分の絶対値なので、その `(1, 1)` 成分の級数は `(exp([x]_K))_{11}` に収束する。
 `[x]_K` の冪の `(1, 1)` 成分は `x^m` なので、この級数は数の exp の級数である。定義の読み替えだけの段なので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Normed
@@ -36,7 +37,9 @@ theorem exp_one_by_one_entry {𝕂 : Type*} [RCLike 𝕂] (x : 𝕂) :
   -- 1 行 1 列の行列のノルムは成分の絶対値である（`def_matrix_norm`）
   have hnorm (A : Matrix (Fin 1) (Fin 1) 𝕂) : ‖A 0 0‖ ≤ ‖A‖ := by
     rw [matrix_norm_eq_sqrt_sum_sq, Fin.sum_univ_one, Fin.sum_univ_one]
-    exact Real.le_sqrt_of_sq_le le_rfl
+    -- `√(|a|²)` は、二乗して `|a|²` になる非負の数（`definition_of_sqrt_r_positive`）
+    obtain ⟨hs, hsq⟩ := real_sqrt_nonneg_and_sq (‖A 0 0‖ ^ 2) (sq_nonneg _)
+    nlinarith [norm_nonneg (A 0 0)]
   -- 成分の差の絶対値はノルム以下なので、`(1, 1)` 成分の級数 `Σ_m (1/m!)x^m` は `(exp([x]_K))_{11}` に収束する
   have hentry : HasSum (fun m : ℕ => ((m.factorial : 𝕂))⁻¹ • x ^ m)
       (NormedSpace.exp (Matrix.of fun _ _ => x : Matrix (Fin 1) (Fin 1) 𝕂) 0 0) := by

@@ -212,6 +212,9 @@ git submodule update --init structured-latex-system  # システム（初回の�
   **本文に証明がある主張を、具体版が mathlib の同じ内容の補題で済ませていないこと**を判定する。本文に証明付きの主張を足したら、
   同じ内容の mathlib の補題（`proved-claim-mathlib-lemmas.tsv`）か、対応する補題が無いこと（`no-mathlib-equivalent.tsv`）を査定して載せる。
   既知の箇所は `lean/mathlib-bypass-ledger.txt` に載せ、**行は減らすだけにする**。
+  あわせて、具体版が使う mathlib・Lean 標準の補題の全てが、使ってよい理由の表 `assessed-mathlib-lemmas.tsv`（補題・対象・理由）に
+  載っていることも判定する。**表に無い補題を使ったら、まず本文の主張の具体版か、成分と実数の公理の計算に直す。** 行を足すのは、
+  その補題と対象の一組について、使ってよい理由（論理、定義の展開、実数の公理、本文が証明せずに使うと明示した性質など）を具体的に書けるときだけである。
 
 ## MEMORY.md の運用
 

@@ -22,6 +22,7 @@
 
 必要十分版は置かない。主張はこのノルムの式についての評価で、取り払える構造は無い。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
@@ -164,7 +165,10 @@ theorem matrix_norm_vector_bound (A : Matrix n n 𝕂) (w : n → 𝕂) :
   · -- 添字が一つも無いときは `‖Aw‖ = 0`
     have h : 0 ≤ ‖A‖ * ‖WithLp.toLp 2 w‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
     rw [vector_norm_eq_sqrt_sum_sq, Finset.univ_eq_empty, Finset.sum_empty]
-    exact Real.sqrt_le_iff.2 ⟨h, sq_nonneg _⟩
+    -- `√0` は、二乗して `0` になる非負の数（`definition_of_sqrt_r_positive`）
+    have hs : Real.sqrt 0 = 0 := pow_eq_zero_iff (two_ne_zero) |>.1 (real_sqrt_nonneg_and_sq 0 le_rfl).2
+    rw [hs]
+    exact h
   calc ‖WithLp.toLp 2 (A *ᵥ w)‖
       = ‖A * vectorAsFirstColumn w j₀‖ := (norm_mul_vectorAsFirstColumn A w j₀).symm  -- 第 1 の等式
     _ ≤ ‖A‖ * ‖vectorAsFirstColumn w j₀‖ := matrix_norm_submultiplicativity _ _

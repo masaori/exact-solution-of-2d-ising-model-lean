@@ -7,7 +7,7 @@
 `NecSuf.tendsto_affine` を `α := (1/2) log(2 sinh 2K_2)`、`β := 1/2`、`u := (1/M) Σ γ(θ^{(δ)}_{M,μ})` に特殊化して得る
 （`onsager_free_energy_affine_limit_of_necSuf`。型は具体版の証明の途中の極限）。それに第 5 行の四則と第 1 行の代入を続けて、
 具体版 `onsager_free_energy_expression` と同じ型の `onsager_free_energy_expression_of_necSuf` を得る。
-`log_LambdaM_of_necSuf` の型は具体版 `log_LambdaM` と同じである。
+`log_LambdaM_of_necSuf` は、具体版 `log_LambdaM` の主張を `M = 0` も含めて述べる。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremOnsagerFreeEnergy
 import Ising2D.NecSuf.LogSqueeze

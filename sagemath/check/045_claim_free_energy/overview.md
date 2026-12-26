@@ -51,6 +51,7 @@
 | 01 | check_01_limit_in_N_row.sage | `\|(1/(MN))log Z − (1/M)log c\| <= log2/N` | PASS | （run-log.txt 参照） |
 | 02 | check_02_riemann_sum.sage | `γ_1 >= cosh(2K_1−2K_2^*) >= 1`、リーマン和 → 積分（`δ=0` と `δ=1/2`）、Onsager 表式 | PASS | （run-log.txt 参照） |
 | 03 | check_03_remaining_input.sage | `V^{(−)}` は整数運動量、`V^{(+)}` は半整数運動量。`[H_2, hatZ^{(+)}] ≠ −2 hatY` | PASS | （run-log.txt 参照） |
+| 04 | check_04_log_of_prefactor.sage | `log((2 sinh 2K_2)^{M/2}) = log((√x)^M) = M log √x = (M/2) log((√x)^2) = (M/2) log x`（`x = 2 sinh 2K_2`。200 ビットの区間演算） | PASS | （logs/ 参照） |
 
 ## 備考
 

@@ -3325,9 +3325,18 @@ v^\top W_{\mathbb{R}}v
 &=\log\left(\left(2\sinh 2K_2\right)^{M_{\mathrm{col}}/2}\right)
 +\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
 &&\left(\because\ \text{logarithm of a product }\log(ab)=\log a+\log b\ (\blkref{real_log_of_product})\right)\\
+&=\log\left(\left(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\right)^{M_{\mathrm{col}}}\right)
++\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
+&&\left(\because\ \blkref{def_second_transfer_matrix_prefactor}\right)\\
+&=(M_{\mathrm{col}})_{\mathbb R}\,\log \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}
++\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
+&&\left(\because\ \blkref{real_log_of_power}\ \bigl(a \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})},\ n \to M_{\mathrm{col}}\bigr)\text{; the base is positive by }\blkref{sqrt_of_positive_real_is_positive}\text{ (positivity)}\right)\\
+&=\frac{M_{\mathrm{col}}}{2}\log\left(\left(\sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})}\right)^{2}\right)
++\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
+&&\left(\because\ \blkref{real_log_of_power}\ \bigl(a \to \sqrt{2\sinh 2K_2}^{\,(\mathbb{R}_{\geq 0})},\ n \to 2\bigr)\text{, with both sides divided by 2}\right)\\
 &=\frac{M_{\mathrm{col}}}{2}\log\left(2\sinh 2K_2\right)
 +\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
-&&\left(\because\ \text{logarithm of a power }\log(x^{r})=r\log x\right)\\
+&&\left(\because\ \blkref{definition_of_sqrt_r_positive}\text{: the square of the square root is }2\sinh 2K_2\right)\\
 &=\frac{M_{\mathrm{col}}}{2}\log\left(2\sinh 2K_2\right)
 + \frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)
 &&\left(\because\ \log(\exp(y))=y\right)

@@ -22,6 +22,7 @@
 `eigenvalues_of_V` の `Λ_max` との同定は本章の主張ではない）。
 `γ` は `Ising2D.gammaFn`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma1LowerBound.lean`）。
 -/
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfPower
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimGammaContinuous
@@ -55,13 +56,15 @@ theorem LambdaM_pos (P : IsingParam) (δ : ℝ) (M : ℕ) : 0 < LambdaM P δ M :
 
 /-- 人手証明 proof の第 1 式:
 `log Λ^{(δ)}_M = (M/2) log(2 sinh 2K_2) + (1/2) Σ γ(θ)`。
-人手の 4 行の鎖（`def_Lambda_delta_M`、積の対数、冪の対数、`log(exp y) = y`）と 1 対 1。 -/
-theorem log_LambdaM (P : IsingParam) (δ : ℝ) (M : ℕ) :
+人手の 7 行の鎖（`def_Lambda_delta_M`、積の対数、前係数の定義、冪の対数 2 回、平方根の定義、`log(exp y) = y`）と 1 対 1。
+本文の `M_col ≥ 2` のうち、使うのは `M ≠ 0` だけである。 -/
+theorem log_LambdaM (P : IsingParam) (δ : ℝ) {M : ℕ} (hM : M ≠ 0) :
     Real.log (LambdaM P δ M)
       = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2))
         + 1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ) := by
   -- 人手の準備: `2 sinh 2K_2 > 0`（`K_2 > 0`）
   have hA : 0 < 2 * Real.sinh (2 * P.K2) := two_sinh_pos P
+  have hs : 0 < Real.sqrt (2 * Real.sinh (2 * P.K2)) := sqrt_of_positive_real_is_positive _ hA
   calc Real.log (LambdaM P δ M)
       -- 第 1 行（∵ `Λ^{(δ)}_M` の定義。`def_Lambda_delta_M`）
       = Real.log ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) *
@@ -70,15 +73,23 @@ theorem log_LambdaM (P : IsingParam) (δ : ℝ) (M : ℕ) :
     _ = Real.log ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
           + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) :=
         (real_log_of_product (rpow_half_pos _ hA _) (real_exp_positive _)).2
-    -- 第 3 行（∵ 冪の対数 `log(x^r) = r log x`。`x > 0`）
+    -- 第 3 行（∵ 前係数の定義 `def_second_transfer_matrix_prefactor`: `x^{M/2} = (√x)^M`）
+    _ = Real.log (Real.sqrt (2 * Real.sinh (2 * P.K2)) ^ M)
+          + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) := by
+        rw [rpow_half_pow _ hA.le]
+    -- 第 4 行（∵ `real_log_of_power`（`a → √x`、`n → M`）。`√x > 0` は `sqrt_of_positive_real_is_positive`）
+    _ = (M : ℝ) * Real.log (Real.sqrt (2 * Real.sinh (2 * P.K2)))
+          + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) := by
+        rw [(real_log_of_power hs M (Nat.one_le_iff_ne_zero.2 hM)).2]
+    -- 第 5 行（∵ `real_log_of_power`（`a → √x`、`n → 2`）の両辺を 2 で割った式）
+    _ = (M : ℝ) / 2 * Real.log (Real.sqrt (2 * Real.sinh (2 * P.K2)) ^ 2)
+          + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) := by
+        rw [(real_log_of_power hs 2 one_le_two).2, Nat.cast_ofNat]; ring
+    -- 第 6 行（∵ `definition_of_sqrt_r_positive`: `(√x)^2 = x`）
     _ = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2))
           + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) := by
-        have hpow : Real.log ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
-            = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2)) := by
-          rw [Real.rpow_def_of_pos hA, Real.log_exp, mul_comm]
-                      -- `x^r = exp((log x) r)`（`x > 0` の実数冪の定義）と `log(exp y) = y`
-        rw [hpow]
-    -- 第 4 行（∵ `log(exp(y)) = y`）
+        rw [(real_sqrt_nonneg_and_sq _ hA.le).2]
+    -- 第 7 行（∵ `log(exp(y)) = y`）
     _ = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2))
           + 1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ) := by
         rw [Real.log_exp]
@@ -90,7 +101,7 @@ theorem inv_M_log_LambdaM (P : IsingParam) (δ : ℝ) {M : ℕ} (hM : M ≠ 0) :
       = 1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
         + 1 / 2 * (1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ)) := by
   have hMR : (M : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hM
-  rw [log_LambdaM]
+  rw [log_LambdaM P δ hM]
   field_simp
 
 /-- **人手証明 `onsager_free_energy_expression` そのもの**:

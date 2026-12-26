@@ -22,6 +22,7 @@
 - 零行列の積は添字 `m` を `Fin (Fintype.card m)` へ読み替えて `matrix_mul_zero_matrix` を引く。
   スカラー倍と和は、各成分で `matrix_smul_zero_matrix_apply`・`matrix_add_zero_matrix_apply` を引く。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
@@ -75,16 +76,16 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup
 omit [DecidableEq m] in
 /-- 零行列のノルムは `0`（`def_matrix_norm` の式の各項が `0`）。 -/
 private theorem exp_zero_norm_of_zero_matrix : ‖(0 : Matrix m m ℂ)‖ = 0 := by
-  have h0 : ‖(0 : ℂ)‖ = 0 := by
-    have h := RCLike.norm_ofReal (K := ℂ) 0
-    rw [RCLike.ofReal_zero] at h
-    rw [h]; norm_num
-  have hS : ∑ i : m, ∑ j : m, ‖(0 : Matrix m m ℂ) i j‖ ^ 2 ≤ (0 : ℝ) ^ 2 := by
-    refine (Finset.sum_nonpos fun i _ => Finset.sum_nonpos fun j _ => ?_).trans (sq_nonneg _)
-    rw [Matrix.zero_apply, h0]; norm_num
-  refine le_antisymm ?_ (norm_nonneg _)
-  rw [matrix_norm_eq_sqrt_sum_sq]
-  exact Real.sqrt_le_iff.2 ⟨le_rfl, hS⟩
+  -- `|0_ℂ|² = 0·0 + 0·0 = 0`（`def_complex_absolute_value`）
+  have h0 : ‖(0 : ℂ)‖ ^ 2 = 0 := by
+    rw [Complex.norm_def, (real_sqrt_nonneg_and_sq _ (Complex.normSq_nonneg 0)).2]
+    change (0 : ℝ) * 0 + 0 * 0 = 0
+    ring
+  have hS : ∑ i : m, ∑ j : m, ‖(0 : Matrix m m ℂ) i j‖ ^ 2 = 0 :=
+    Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => by rw [Matrix.zero_apply, h0]
+  -- `√0` は、二乗して `0` になる非負の数（`definition_of_sqrt_r_positive`）
+  rw [matrix_norm_eq_sqrt_sum_sq, hS]
+  exact (pow_eq_zero_iff two_ne_zero).1 (real_sqrt_nonneg_and_sq 0 le_rfl).2
 
 omit [DecidableEq m] in
 /-- 第 0 項以外が零行列である行列の級数の和は第 0 項である（どの有限和も第 0 項を含めば第 0 項に等しい）。 -/
@@ -186,7 +187,8 @@ theorem matrix_exp_zero : NormedSpace.exp (0 : Matrix m m ℂ) = 1 := by
         congr 1
         funext n
         rw [← Complex.ofReal_natCast]
-        exact congrArg (· • (0 : Matrix m m ℂ)) (map_inv₀ Complex.ofRealHom _).symm
+        exact congrArg (· • (0 : Matrix m m ℂ))
+          (complex_ofReal_inv_components _ (Nat.cast_ne_zero.2 (nat_factorial_ne_zero (n + 1))))
     _ = 1 + 0 := by rw [hzero_smul]                                      -- `scalar_multiple_of_zero_matrix`
     _ = 1 := hadd_zero 1                                                -- `matrix_plus_zero_matrix`
 
