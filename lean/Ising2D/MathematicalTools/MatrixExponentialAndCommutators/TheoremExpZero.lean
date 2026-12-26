@@ -60,8 +60,12 @@ theorem zero_matrix_pow_succ (j : ℕ) : (0 : Matrix m m ℂ) ^ (j + 1) = 0 :=
 (2) の `E_N(1) ≤ E(1)` で、非負の項の部分和は上に有界）。 -/
 theorem summable_inv_factorial_succ : Summable fun n : ℕ => (((n + 1) ! : ℝ))⁻¹ := by
   have hE := (real_exp_series_converges real_zero_less_than_one.le).2.1           -- `real_exp_series_converges` (2)（`a → 1`）
+  -- `(n+1)! ≥ 1 > 0`（`inclusion_zz_to_rr_is_monotone_on_nonnegatives`・`inclusion_zz_to_rr_of_one`・`real_zero_less_than_one`）
+  have hpos : ∀ n : ℕ, (0 : ℝ) < ((n + 1) ! : ℝ) := fun n =>
+    real_zero_less_than_one.trans_le
+      (inclusion_zz_to_rr_of_one.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 1 _ (Nat.factorial_pos _)))
   refine summable_of_sum_range_le (c := realExpSeriesSum 1)
-    (fun n => (real_inverse_of_positive_is_positive _ (Nat.cast_pos'.2 (Nat.factorial_pos _))).le) fun k => ?_
+    (fun n => (real_inverse_of_positive_is_positive _ (hpos n)).le) fun k => ?_
   calc ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹
       ≤ ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹ + 1 := le_add_of_nonneg_right real_zero_less_than_one.le
     _ = realExpPartialSum 1 k := by

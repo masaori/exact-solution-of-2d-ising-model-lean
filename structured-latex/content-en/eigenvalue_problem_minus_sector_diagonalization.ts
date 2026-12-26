@@ -8843,7 +8843,7 @@ s_1c_2
 &\Longrightarrow\ g^2 = 1^2
 &&(\because\ \blkref{power_of_real_one_is_one}\ (m\to 2)\ \text{from right to left})\\
 &\Longrightarrow\ g = 1
-&&\bigl(\because\ \blkref{positive_real_square_injective}\ (a \to g,\ b \to 1)\text{; the Preparation's}\ g > 0\ \text{and}\ 1 > 0\bigr)
+&&\bigl(\because\ \blkref{positive_real_square_injective}\ (a \to g,\ b \to 1)\text{; the Preparation's}\ g > 0\ \text{and}\ 1 > 0\ (\blkref{real_zero_less_than_one})\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 |e(0)|

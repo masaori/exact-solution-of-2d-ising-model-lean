@@ -1,6 +1,7 @@
 /-
 本文 `gamma_at_zero_mode` と零モードの帰結の具体版。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimIntegerMomentumSpecialValues
@@ -110,7 +111,7 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
         _ = 1 + (0 : ℝ) := by rw [hzero_sq]
         _ = 1 := (real_field_axioms.2.2.1 (1 : ℝ)).1
     have hg_lower : 1 ≤ g := one_le_gamma1R P θ
-    have hone_pos : (0 : ℝ) < 1 := by norm_num
+    have hone_pos : (0 : ℝ) < 1 := real_zero_less_than_one   -- `real_zero_less_than_one`
     have hg_pos : 0 < g := lt_of_lt_of_le hone_pos hg_lower
     have hg_one : g = 1 :=
       (positive_real_square_injective hg_pos hone_pos).mp

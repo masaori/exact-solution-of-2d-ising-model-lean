@@ -19,6 +19,7 @@ Lean の具体版は和を mathlib の `Finset.sum`（`Fin r` の上の和）で
 人手の本文は和を定めるだけで、Lean の和との一致の主張を持たない。補題は Lean だけの段であり、
 定義の一致を述べる補題なので、必要十分版は置かない。
 -/
+import ComponentwiseCalculationTactics
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Complex.Basic
@@ -26,12 +27,15 @@ import Mathlib.Data.Complex.Basic
 namespace Ising2D
 
 /-- 本文にブロックの無い補助: `def_finite_sum_of_matrices` の帰納の式（最後の項を右から足す）。添字の集合が `Fin n` でない行列にも使う。
-`Fin (r + 2)` の上の `Finset.sum` を、番号の順に並べた列の和（`Finset.sum` の定義）に開き、列の最後の項を分ける。 -/
+`Fin (r + 2)` の番号の全体を、最後の番号と、それ以外の番号に分け、`Finset.sum` の最後の番号の項を外へ出す。 -/
 theorem finset_sum_fin_matrix_succ {α β : Type*} (r : ℕ) (X : Fin (r + 2) → Matrix α β ℂ) :
     ∑ j, X j = (∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _) := by
-  rw [Fin.sum_univ_def, List.finRange_succ_last, List.map_append, List.sum_append, List.map_map, List.map_singleton,
-    List.sum_singleton, Fin.sum_univ_def]
-  rfl
+  rw [Fin.univ_castSuccEmb, Finset.sum_cons, Finset.sum_map]
+  change X (Fin.last _) + ∑ j : Fin (r + 1), X j.castSucc = _
+  ext a b
+  rw [Matrix.add_apply, Matrix.add_apply]
+  -- `x + s = s + x`（実部と虚部ごとの計算）
+  complex_by_components
 
 /-- **`def_finite_sum_of_matrices`**: `Fin` の上の `Mat(m,n,ℂ)` の `Finset.sum` は、本文の行列の有限和の帰納の二つの式
 （一項の式と、最後の項を右から足す帰納の式）を満たす（Lean だけの段の補題。上の説明を見よ）。 -/

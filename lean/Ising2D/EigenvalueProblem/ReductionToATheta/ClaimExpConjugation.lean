@@ -232,6 +232,13 @@ end MatrixSums
 private theorem complex_natCast_inv (n : ℕ) (hn : n ≠ 0) : ((n : ℕ) : ℂ)⁻¹ = (((n : ℝ)⁻¹ : ℝ) : ℂ) := by
   rw [← Complex.ofReal_natCast, complex_ofReal_inv_components _ (Nat.cast_ne_zero.2 hn)]
 
+/-- `(1/m!) C(m,k) = 1/(k!(m-k)!)` の `ℂ` での形（実数の等式を `real_inclusion_preserves_product` で写す）。 -/
+private theorem complex_inv_factorial_mul_choose (m k : ℕ) (hkm : k ≤ m) :
+    ((m ! : ℂ)⁻¹) * ((m.choose k : ℕ) : ℂ) = ((k ! : ℂ)⁻¹) * (((m - k) ! : ℂ)⁻¹) := by
+  rw [complex_natCast_inv _ (Nat.factorial_ne_zero _), complex_natCast_inv _ (Nat.factorial_ne_zero _),
+    complex_natCast_inv _ (Nat.factorial_ne_zero _), ← Complex.ofReal_natCast (m.choose k), real_inclusion_mul,
+    real_inclusion_mul, real_inv_factorial_mul_choose m k hkm]
+
 /-- `|−1| = 1`（実数の絶対値へ戻す）。 -/
 private theorem complex_abs_neg_one : ‖(-1 : ℂ)‖ = 1 := by
   rw [← Complex.ofReal_one, ← Complex.ofReal_neg, abs_basic_properties_ofReal, abs_neg, abs_one]
@@ -393,7 +400,7 @@ theorem adPartialSum_eq (X Y : TensorPow M) (N : ℕ) :
     rw [scalar_multiple_is_associative_tensorPow]
     congr 1
     have hkm : k ≤ m := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
-    exact inv_factorial_mul_choose m k hkm             -- `(1/m!) C(m,k) = 1/(k!(m-k)!)`
+    exact complex_inv_factorial_mul_choose m k hkm             -- `(1/m!) C(m,k) = 1/(k!(m-k)!)`
   rw [h1, Finset.sum_sigma']
   -- 添字の全単射 `(m,k) ↦ (k, m-k)`（逆写像 `(p,q) ↦ (p+q, p)`）
   let e : ((Finset.range (N + 1)).sigma fun m => Finset.range (m + 1)) ≃

@@ -2137,7 +2137,7 @@ O^k
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ 0! = 1\text{. }\blkref{scalar_multiple_by_one})\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
-&&(\because\ \text{a scalar multiple of a convergent series is the sum of the scalar multiples of its terms. The real coefficient is moved, by}\ \blkref{inclusion_rr_to_cc}\ \text{with the notation}\ r_{\mathbb{C}}\ \text{, into}\ \mathbb{C}\ \text{. The norm of the difference of the partial sums tends to 0 by squeezing, since the coefficients are positive (}\blkref{real_inverse_of_positive_is_positive}\text{) and the norm is nonnegative (}\blkref{matrix_norm_triangle_inequality}\ (1)\text{)})\\
+&&(\because\ \text{a scalar multiple of a convergent series is the sum of the scalar multiples of its terms. The real coefficient is moved, by}\ \blkref{inclusion_rr_to_cc}\ \text{with the notation}\ r_{\mathbb{C}}\ \text{, into}\ \mathbb{C}\ \text{. The real series converges, since its terms are positive (}\blkref{real_inverse_of_positive_is_positive}\text{) and its partial sums are bounded above. The norm of the difference between the partial sum of matrices and the sum tends to 0, since it is at least 0 (}\blkref{matrix_norm_triangle_inequality}\ (1)\text{) and at most the absolute value of the difference between the real partial sum and its limit})\\
 &= I + O
 &&(\because\ \blkref{scalar_multiple_of_zero_matrix}\ \bigl(a = \bigl(\textstyle\sum_{n=1}^{\infty} 1/n!\bigr)_{\mathbb{C}}\bigr))\\
 &= I

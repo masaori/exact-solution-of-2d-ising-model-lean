@@ -270,7 +270,7 @@ theorem real_scalar_exp_zero : Real.exp 0 = 1 :=
 
 /-- `theorem_exp_product` を `n = 1`、`K = ℝ` で有限和へ繰り返し当てる: `exp(Σ_{i∈s} x_i) = Π_{i∈s} exp(x_i)`。
 本文と同じく 1 項の和から始める帰納法で示す。項の無い和は本文の範囲外で、`exp(0)exp(0) = exp(0 + 0) = exp(0)` を
-`exp(0)` で割って閉じる。 -/
+`exp(0)` で割って閉じる（`exp(0) = 0` なら `3 = exp(log 3) = exp(log 3)exp(0) = 0` となるので `exp(0) ≠ 0`）。 -/
 theorem real_exp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (x : ι → ℝ) :
     Real.exp (∑ i ∈ s, x i) = ∏ i ∈ s, Real.exp (x i) := by
   rcases s.eq_empty_or_nonempty with rfl | hs
@@ -278,8 +278,8 @@ theorem real_exp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (x : ι 
       rw [← real_exp_add_of_exp_product, add_zero, mul_one]
     rw [Finset.sum_empty, Finset.prod_empty]
     have h0 : Real.exp 0 ≠ 0 := fun h0 => by
-      have h1 := Real.exp_log (show (0 : ℝ) < 1 by norm_num)   -- `exp(log 1) = 1`（`def_real_logarithm_positive`）
-      rw [← add_zero (Real.log 1), real_exp_add_of_exp_product, h0] at h1
+      have h1 := Real.exp_log (show (0 : ℝ) < 3 by norm_num)   -- `exp(log 3) = 3`（`def_real_logarithm_positive`）
+      rw [← add_zero (Real.log 3), real_exp_add_of_exp_product, h0] at h1
       linarith
     exact mul_left_cancel₀ h0 h                -- 本文の範囲外（項の無い和）
   · induction hs using Finset.Nonempty.cons_induction with

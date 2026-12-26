@@ -8753,7 +8753,7 @@ s_1c_2
 &\Longrightarrow\ g^2 = 1^2
 &&(\because\ \blkref{power_of_real_one_is_one}\ (m\to 2)\ \text{を右辺から左辺へ})\\
 &\Longrightarrow\ g = 1
-&&\bigl(\because\ \blkref{positive_real_square_injective}\ (a \to g,\ b \to 1)\text{。準備の}\ g > 0\ \text{と}\ 1 > 0\bigr)
+&&\bigl(\because\ \blkref{positive_real_square_injective}\ (a \to g,\ b \to 1)\text{。準備の}\ g > 0\ \text{と}\ 1 > 0\ (\blkref{real_zero_less_than_one})\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 |e(0)|

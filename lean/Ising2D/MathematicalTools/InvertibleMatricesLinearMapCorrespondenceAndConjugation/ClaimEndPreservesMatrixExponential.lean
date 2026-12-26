@@ -91,17 +91,21 @@ theorem end_preserves_matrix_exponential_unique_limit (A : TensorPow M) (f : Con
   have htarget := end_preserves_matrix_exponential_converges A f
   refine ⟨htarget, fun w hw => ?_⟩
   let w' := endMap (NormedSpace.exp A) f
-  -- `w - w' = (-1)(w_N - w) + (w_N - w')` に、ノルムの三角不等式とスカラー倍の式と `|-1| = 1` を当てる
+  -- `‖w - w_N‖ = ‖w_N - w‖`（ノルムの定義の各項で `|a - b| = |b - a|`）
+  have hrev : ∀ N, ‖WithLp.toLp 2 (w - wN N)‖ = ‖WithLp.toLp 2 (wN N - w)‖ := fun N => by
+    rw [vector_norm_eq_sqrt_sum_sq, vector_norm_eq_sqrt_sum_sq]
+    refine congrArg Real.sqrt (Finset.sum_congr rfl fun I _ => ?_)
+    rw [Pi.sub_apply, Pi.sub_apply, real_or_complex_norm_reversed_difference]
+  -- `w - w' = (w - w_N) + (w_N - w')` に、ノルムの三角不等式を当てる
   have hbound : ∀ N, ‖WithLp.toLp 2 (w - w')‖ ≤ ‖WithLp.toLp 2 (wN N - w)‖ + ‖WithLp.toLp 2 (wN N - w')‖ := fun N => by
-    have hsplit : w - w' = (-1 : ℂ) • (wN N - w) + (wN N - w') := by
+    have hsplit : w - w' = (w - wN N) + (wN N - w') := by
       funext I
-      simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [Pi.add_apply, Pi.sub_apply]
       complex_by_components
     calc ‖WithLp.toLp 2 (w - w')‖
-        = ‖WithLp.toLp 2 ((-1 : ℂ) • (wN N - w) + (wN N - w'))‖ := by rw [← hsplit]
-      _ ≤ ‖WithLp.toLp 2 ((-1 : ℂ) • (wN N - w))‖ + ‖WithLp.toLp 2 (wN N - w')‖ := vector_norm_add_le _ _
-      _ = ‖WithLp.toLp 2 (wN N - w)‖ + ‖WithLp.toLp 2 (wN N - w')‖ := by
-          rw [vector_norm_smul, real_or_complex_norm_neg_one, one_mul]
+        = ‖WithLp.toLp 2 ((w - wN N) + (wN N - w'))‖ := by rw [← hsplit]
+      _ ≤ ‖WithLp.toLp 2 (w - wN N)‖ + ‖WithLp.toLp 2 (wN N - w')‖ := vector_norm_add_le _ _
+      _ = ‖WithLp.toLp 2 (wN N - w)‖ + ‖WithLp.toLp 2 (wN N - w')‖ := by rw [hrev]
   have hsum : Tendsto (fun N => ‖WithLp.toLp 2 (wN N - w)‖ + ‖WithLp.toLp 2 (wN N - w')‖) atTop (𝓝 0) := by
     have h := hw.add htarget
     rwa [add_zero] at h

@@ -497,10 +497,10 @@ theorem mem_expProductTriangle {N : ℕ} {p : ℕ × ℕ} : p ∈ expProductTria
   · intro hp
     exact ⟨p.1 + p.2, by omega, rfl⟩
 
-/-- 人手の Step 3 の `C(k,j)/k! = 1/(j!(k-j)!)`（`def_binomial_coefficient` の定義 `C(k,j) = k!/(j!(k-j)!)`）。 -/
-theorem inv_factorial_mul_choose (k j : ℕ) (hjk : j ≤ k) :
-    ((k ! : 𝕂)⁻¹) * ((k.choose j : ℕ) : 𝕂) = ((j ! : 𝕂)⁻¹) * (((k - j) ! : 𝕂)⁻¹) := by
-  -- 両辺は有理数なので `ℚ` で計算し、`ℝ` を通して `K` へ写す
+/-- 人手の Step 3 の `C(k,j)/k! = 1/(j!(k-j)!)`（`def_binomial_coefficient` の定義 `C(k,j) = k!/(j!(k-j)!)`）の、実数の等式。
+両辺は有理数なので `ℚ` で計算し、`ℝ` へ写す。 -/
+theorem real_inv_factorial_mul_choose (k j : ℕ) (hjk : j ≤ k) :
+    ((k ! : ℝ)⁻¹) * ((k.choose j : ℕ) : ℝ) = ((j ! : ℝ)⁻¹) * (((k - j) ! : ℝ)⁻¹) := by
   have hq : ((k ! : ℚ)⁻¹) * ((k.choose j : ℕ) : ℚ) = ((j ! : ℚ)⁻¹) * (((k - j) ! : ℚ)⁻¹) := by
     have h0 : (k ! : ℚ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero k
     have h1 : (j ! : ℚ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero j
@@ -509,7 +509,12 @@ theorem inv_factorial_mul_choose (k j : ℕ) (hjk : j ≤ k) :
     field_simp
   have hR := congrArg (fun q : ℚ => (q : ℝ)) hq
   push_cast at hR
-  have hK := congrArg (fun x : ℝ => (x : 𝕂)) hR
+  exact hR
+
+/-- 人手の Step 3 の `C(k,j)/k! = 1/(j!(k-j)!)`。実数の等式を `K` へ写す。 -/
+theorem inv_factorial_mul_choose (k j : ℕ) (hjk : j ≤ k) :
+    ((k ! : 𝕂)⁻¹) * ((k.choose j : ℕ) : 𝕂) = ((j ! : 𝕂)⁻¹) * (((k - j) ! : 𝕂)⁻¹) := by
+  have hK := congrArg (fun x : ℝ => (x : 𝕂)) (real_inv_factorial_mul_choose k j hjk)
   simpa only [(real_or_complex_ofReal_add_and_mul _ _).2, RCLike.ofReal_inv, RCLike.ofReal_natCast] using hK
 
 /-- 人手の Step 3 の 3 行の鎖: `C_N = Σ_{(j,l) ∈ D_N} (1/(j! l!)) A^jB^l`。 -/

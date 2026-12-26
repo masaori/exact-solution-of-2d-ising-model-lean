@@ -2111,7 +2111,7 @@ O^k
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ 0! = 1\text{。}\blkref{scalar_multiple_by_one})\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
-&&(\because\ \text{収束級数のスカラー倍は各項のスカラー倍の和である。実数の係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の記法}\ r_{\mathbb{C}}\ \text{で}\ \mathbb{C}\ \text{へ移す。部分和の差のノルムが 0 に収束することは、係数が正であること（}\blkref{real_inverse_of_positive_is_positive}\text{）とノルムの非負性（}\blkref{matrix_norm_triangle_inequality}\ (1)\text{）で挟む})\\
+&&(\because\ \text{収束級数のスカラー倍は各項のスカラー倍の和である。実数の係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の記法}\ r_{\mathbb{C}}\ \text{で}\ \mathbb{C}\ \text{へ移す。実数の級数は、項が正で（}\blkref{real_inverse_of_positive_is_positive}\text{）部分和が上に有界なので収束する。行列の部分和と級数の和の差のノルムは、0 以上で（}\blkref{matrix_norm_triangle_inequality}\ (1)\text{）、実数の部分和とその極限の差の絶対値以下なので、0 に収束する})\\
 &= I + O
 &&(\because\ \blkref{scalar_multiple_of_zero_matrix}\ \bigl(a = \bigl(\textstyle\sum_{n=1}^{\infty} 1/n!\bigr)_{\mathbb{C}}\bigr))\\
 &= I
