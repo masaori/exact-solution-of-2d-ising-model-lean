@@ -34,6 +34,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 
 namespace Ising2D
 namespace HatFermiSetup
@@ -196,7 +197,7 @@ theorem lie_nOp_psiDag (i k : HatIdx M) :
       (if i = k then (1 : ℂ) else 0) • (1 : TensorPow M) := by
     have h := F.hca k.1 (hatConjIdx M i).1 (HatIdx.prop' k) (HatIdx.prop' (hatConjIdx M i))
     simp only [ann, cre] at *
-    rw [add_comm] at h
+    rw [add_comm_tensorPow] at h
     exact h.trans (by rw [hatConjIdx_val, if_congr hdelta rfl rfl])
   have hcc : F.cre i * F.cre k + F.cre k * F.cre i = 0 :=
     F.hcc i.1 k.1 (HatIdx.prop' i) (HatIdx.prop' k)
@@ -311,8 +312,12 @@ theorem lie_Xop_psi (k : HatIdx M) :
     _ = (-((hatEpsilon F.P M k.1 : ℝ) : ℂ)) • F.psi k.1 := by
         have hneg : (-1 : ℂ) * ((hatEpsilon F.P M k.1 : ℝ) : ℂ) =
             -((hatEpsilon F.P M k.1 : ℝ) : ℂ) := by
-          simpa using (complex_neg_eq_ofReal_neg_one_mul
-            ((hatEpsilon F.P M k.1 : ℝ) : ℂ)).symm
+          have hone : ((-1 : ℝ) : ℂ) = -1 :=
+            ((complex_neg_eq_ofReal_neg_one_mul 1).trans
+              (complex_numbers_form_a_field_mul_one _)).symm
+          calc (-1 : ℂ) * ((hatEpsilon F.P M k.1 : ℝ) : ℂ)
+              = ((-1 : ℝ) : ℂ) * ((hatEpsilon F.P M k.1 : ℝ) : ℂ) := by rw [hone]
+            _ = -((hatEpsilon F.P M k.1 : ℝ) : ℂ) := (complex_neg_eq_ofReal_neg_one_mul _).symm
         rw [hneg]
 
 /-- 本文の結論: `T_{(V̂′)}` の二つの作用を符号つき `ε̂_μ` で表す。 -/
@@ -349,7 +354,7 @@ theorem TVprime_psi_pair (k : HatIdx M) :
                   complex_neg_eq_ofReal_neg_one_mul _
             _ = (((-1 : ℝ) * hatEpsilon F.P M k.1 : ℝ) : ℂ) :=
               real_inclusion_mul _ _
-            _ = ((-hatEpsilon F.P M k.1 : ℝ) : ℂ) := by rw [neg_one_mul]
+            _ = ((-hatEpsilon F.P M k.1 : ℝ) : ℂ) := by rw [real_minus_one_times_is_negation]
         rw [hneg, complex_exp_of_real_argument]
 
 end HatFermiSetup

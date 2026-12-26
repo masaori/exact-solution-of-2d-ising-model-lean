@@ -1,5 +1,5 @@
 # 対象ラベル: commutator_of_H_minus_and_hat_Z_Y
-# 証明の Step 2（(C)(D)）、Step 3（(A)）、Step 4（(B)）の全ての鎖（境界の二項の鎖を含む）を、行の式どおりに行列を組んで
+# 証明の位相の指数積の準備、Step 2（(C)(D)）、Step 3（(A)）、Step 4（(B)）の全ての鎖（境界の二項の鎖を含む）を、行の式どおりに行列を組んで
 # 隣り合う行の一致で確かめ、主張 (A)〜(D) を確かめる。
 # 行列は円分体 L := QQ(ζ_{4M}) の上に置く（i = ζ_{4M}^{M}）。Z_m・Y_m・H_1^{(-)}・H_2 は本文の成分の式で QQ(i) に作ってから L へ移す。
 # 整数運動量の位相 exp(-i(j_R θ_μ)_C) は 1 の冪根 ζ_{4M}^{-4jμ}（_prelude.sage の int_phase）。この表し方は Euler の公式を前提にするので、
@@ -12,6 +12,12 @@
 #   - H_1^{(-)} を H_1^{(+)}（境界の項 -Y_M Z_1）に替えると、整数運動量の (A)・(B) が成り立たない
 #   - (A) の位相を exp(+iθ_μ) にした式は θ_μ ∉ {0, π} の μ で成り立たない
 load("_prelude.sage")
+
+
+# 準備の鎖の指数を厳密に持つ複素数（QQ(i)）。実数 x の像 x_C は (x, 0) である。
+GI = QuadraticField(-1, 'sqrtm1')
+I_exact = GI.gen()
+CC_exact = lambda x: GI(QQ(x))
 
 
 def run_chain(lines, label):
@@ -54,6 +60,48 @@ for M in range(2, 6):
         eM = body_exp_i_ball(-RB(M) * thb)
         report(eM.contains_exact(1) and not eM.overlaps(CB(-1)), f"M={M} mu={mu}: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1")
         report(body_exp_i_ball(-thb).overlaps(qqbar_ball(E(-theta_over_2pi_int(M, mu)))), f"M={M} mu={mu}: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる")
+        # 位相の指数積の準備の鎖。実数の引数は θ_μ/(2π) ∈ QQ を単位に持ち、exp((-i)(x)_C) は 1 の冪根 E(-x/(2π))（QQbar）で持つ
+        th = theta_over_2pi_int(M, mu)
+        for l in range(-1, M + 2):
+            run_chain([
+                ("(l+1)_R θ", QQ(l + 1) * th),
+                ("(l_R + (1_Z)_R)θ", (QQ(l) + QQ(ZZ(1))) * th),
+                ("(l_R + 1_R)θ", (QQ(l) + 1) * th),
+                ("l_R θ + θ", QQ(l) * th + th),
+                ("θ + l_R θ", th + QQ(l) * th),
+            ], f"M={M} mu={mu} l={l} 準備 (l+1)_R θ")
+            run_chain([
+                ("(l-1)_R θ", QQ(l - 1) * th),
+                ("-θ + (θ + (l-1)_R θ)", -th + (th + QQ(l - 1) * th)),
+                ("-θ + l_R θ", -th + QQ(l) * th),
+            ], f"M={M} mu={mu} l={l} 準備 (l-1)_R θ")
+            for x, y in ((th, QQ(l) * th), (-th, QQ(l) * th)):
+                xC, yC = CC_exact(x), CC_exact(y)
+                run_chain([
+                    ("(-i)(x+y)_C", -I_exact * CC_exact(x + y)),
+                    ("(-i)(x_C + y_C)", -I_exact * (xC + yC)),
+                    ("(-i)x_C + (-i)y_C", -I_exact * xC + -I_exact * yC),
+                ], f"M={M} mu={mu} l={l} 準備 exp((-i)(x+y)_C) の指数")
+                report(E(-(x + y)) == E(-x) * E(-y), f"M={M} mu={mu} l={l} 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)")
+                run_chain([
+                    ("(-i)(-x)_C", -I_exact * CC_exact(-x)),
+                    ("-(i(-x)_C)", -(I_exact * CC_exact(-x))),
+                    ("i x_C", I_exact * xC),
+                ], f"M={M} mu={mu} l={l} 準備 exp((-i)(-x)_C) の指数")
+            run_chain([
+                ("exp(-i(l+1)θ)", e(l + 1)),
+                ("exp((-i)(θ + l_R θ)_C)", int_phase(L, zeta, M, 1, -(th + QQ(l) * th) * M)),
+                ("exp(-iθ)exp(-ilθ)", e(1) * e(l)),
+            ], f"M={M} mu={mu} l={l} 準備 exp(-i(l+1)θ)")
+            run_chain([
+                ("exp(-i(l-1)θ)", e(l - 1)),
+                ("exp((-i)(-θ + l_R θ)_C)", int_phase(L, zeta, M, 1, -(-th + QQ(l) * th) * M)),
+                ("exp((-i)(-θ)_C)exp(-ilθ)", int_phase(L, zeta, M, 1, -(-th) * M) * e(l)),
+                ("exp(iθ)exp(-ilθ)", ph(1) * e(l)),
+            ], f"M={M} mu={mu} l={l} 準備 exp(-i(l-1)θ)")
+            # 対照: 指数積の符号を逆にすると、θ_μ ∉ {0, π} では成り立たない
+            if (2 * mu) % M != 0:
+                report(e(l + 1) != ph(1) * e(l), f"M={M} mu={mu} l={l}: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)")
         hatZ = body_finite_sum([body_scalar(e(j), Z[j]) for j in rng])     # def_integer_momentum_hatZ（成分の式）
         hatY = body_finite_sum([body_scalar(e(j), Y[j]) for j in rng])
         # Step 2 (C)
@@ -104,6 +152,7 @@ for M in range(2, 6):
         # Step 4 境界の二項
         run_chain([
             ("exp(-i(M+1)θ)Z♯_{M+1}", e(M + 1) * Zsh(M + 1)),
+            ("exp(-iθ)exp(-iMθ)Z♯_{M+1}", (e(1) * e(M)) * Zsh(M + 1)),
             ("exp(-iMθ)exp(-iθ)Z♯_{M+1}", (e(M) * e(1)) * Zsh(M + 1)),
             ("exp(-iMθ)exp(-iθ)Z_1", (e(M) * e(1)) * Z[1]),
             ("1·exp(-iθ)Z_1", (1 * e(1)) * Z[1]),

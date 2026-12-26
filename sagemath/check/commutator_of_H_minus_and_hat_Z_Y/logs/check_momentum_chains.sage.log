@@ -5,6 +5,111 @@ PASS: M=2 mu=1: exp(-3iθ) の円分体の値が E と一致
 PASS: M=2 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=2 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=2 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=2 mu=1 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=1 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=1 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=1 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=1 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=1 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=1 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=1 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=1 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=1 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=1 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=1 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=1 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=1 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=1 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=1 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
 PASS: M=2 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=2 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=2 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -31,7 +136,8 @@ PASS: M=2 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=2 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=2 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=2 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=2 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -58,6 +164,111 @@ PASS: M=2 mu=2: exp(-3iθ) の円分体の値が E と一致
 PASS: M=2 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=2 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=2 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=2 mu=2 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=2 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=2 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=2 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=2 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=2 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=2 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=2 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=2 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=2 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=2 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=2 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=2 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=2 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=2 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=2 mu=2 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=2 mu=2 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=2 mu=2 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=2 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=2 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=2 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=2 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=2 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=2 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
 PASS: M=2 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=2 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=2 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -84,7 +295,8 @@ PASS: M=2 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=2 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=2 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=2 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=2 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -112,6 +324,138 @@ PASS: M=3 mu=1: exp(-4iθ) の円分体の値が E と一致
 PASS: M=3 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=3 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=3 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=3 mu=1 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=1 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=1 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=1 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=1 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=1 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=1 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=1 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=1 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=1 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=1 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=1 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=1 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=1 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=1 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=1 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=1 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=1 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=1 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=1 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=1 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=1 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=1 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=1 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=1 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=1 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=1 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=1 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=3 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=3 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=3 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -138,7 +482,8 @@ PASS: M=3 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=3 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=3 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=3 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=3 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -166,6 +511,138 @@ PASS: M=3 mu=2: exp(-4iθ) の円分体の値が E と一致
 PASS: M=3 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=3 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=3 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=3 mu=2 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=2 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=2 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=2 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=2 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=2 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=2 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=2 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=2 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=2 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=2 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=2 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=2 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=2 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=2 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=2 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=2 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=2 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=2 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=2 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=3 mu=2 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=2 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=2 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=2 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=2 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=2 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=2 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=2 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=3 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=3 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=3 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -192,7 +669,8 @@ PASS: M=3 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=3 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=3 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=3 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=3 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -220,6 +698,132 @@ PASS: M=3 mu=3: exp(-4iθ) の円分体の値が E と一致
 PASS: M=3 mu=3: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=3 mu=3: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=3 mu=3: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=3 mu=3 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=3 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=3 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=3 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=3 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=3 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=3 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=3 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=3 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=3 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=3 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=3 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=3 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=3 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=3 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=3 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=3 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=3 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=3 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=3 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=3 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=3 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=3 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=3 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=3 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=3 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=3 mu=3 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=3 mu=3 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=3 mu=3 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=3 mu=3 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=3 mu=3 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=3 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=3 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=3 mu=3 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=3 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=3 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=3 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
 PASS: M=3 mu=3 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=3 mu=3 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=3 mu=3 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -246,7 +850,8 @@ PASS: M=3 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=3 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=3 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=3 mu=3: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=3 mu=3 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -274,6 +879,160 @@ PASS: M=4 mu=1: exp(-5iθ) の円分体の値が E と一致
 PASS: M=4 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=4 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=4 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=1 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=1 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=1 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=1 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=1 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=1 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=1 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=1 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=1 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=1 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=1 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=1 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=1 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=1 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=1 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=1 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=1 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=1 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=1 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=1 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=1 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=1 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=1 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=1 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=1 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=1 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=1 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=1 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=1 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=1 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=1 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=1 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=1 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=1 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=1 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=1 l=5: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=4 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=4 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=4 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -300,7 +1059,8 @@ PASS: M=4 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=4 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=4 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=4 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=4 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -328,6 +1088,153 @@ PASS: M=4 mu=2: exp(-5iθ) の円分体の値が E と一致
 PASS: M=4 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=4 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=4 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=2 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=2 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=2 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=2 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=2 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=2 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=2 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=2 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=2 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=2 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=2 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=2 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=2 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=2 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=2 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=2 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=2 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=2 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=2 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=2 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=2 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=2 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=2 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=2 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=2 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=2 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=2 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=2 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=2 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=2 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
 PASS: M=4 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=4 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=4 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -354,7 +1261,8 @@ PASS: M=4 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=4 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=4 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=4 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=4 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -381,6 +1289,160 @@ PASS: M=4 mu=3: exp(-5iθ) の円分体の値が E と一致
 PASS: M=4 mu=3: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=4 mu=3: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=4 mu=3: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=3 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=3 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=3 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=3 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=3 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=3 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=3 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=3 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=3 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=3 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=3 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=3 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=3 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=3 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=3 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=3 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=3 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=3 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=3 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=3 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=3 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=3 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=3 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=3 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=3 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=3 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=3 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=3 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=3 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=3 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=3 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=3 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=3 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=3 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=3 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=3 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=4 mu=3 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=3 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=3 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=3 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=3 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=3 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=3 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=3 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=3 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=3 l=5: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=4 mu=3 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=4 mu=3 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=4 mu=3 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -407,7 +1469,8 @@ PASS: M=4 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=4 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=4 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=4 mu=3: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=4 mu=3 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -435,6 +1498,153 @@ PASS: M=4 mu=4: exp(-5iθ) の円分体の値が E と一致
 PASS: M=4 mu=4: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=4 mu=4: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=4 mu=4: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=4 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=4 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=4 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=4 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=4 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=4 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=4 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=4 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=4 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=4 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=4 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=4 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=4 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=4 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=4 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=4 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=4 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=4 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=4 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=4 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=4 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=4 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=4 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=4 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=4 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=4 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=4 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=4 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=4 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=4 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=4 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=4 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=4 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=4 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=4 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=4 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=4 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=4 mu=4 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=4 mu=4 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=4 mu=4 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=4 mu=4 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=4 mu=4 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=4 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=4 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=4 mu=4 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=4 mu=4 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=4 mu=4 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=4 mu=4 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
 PASS: M=4 mu=4 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=4 mu=4 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=4 mu=4 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -461,7 +1671,8 @@ PASS: M=4 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=4 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=4 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=4 mu=4: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=4 mu=4 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -489,6 +1700,182 @@ PASS: M=5 mu=1: exp(-6iθ) の円分体の値が E と一致
 PASS: M=5 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=5 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=5 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=1 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=1 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=1 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=1 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=1 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=1 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=1 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=5: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=1 l=6 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=1 l=6 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=1 l=6 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=1 l=6 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=1 l=6 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=1 l=6 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=1 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=1 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=1 l=6 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=6 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=6 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=1 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=1 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=1 l=6: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=5 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=5 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=5 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -515,7 +1902,8 @@ PASS: M=5 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=5 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=5 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=5 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=5 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -543,6 +1931,182 @@ PASS: M=5 mu=2: exp(-6iθ) の円分体の値が E と一致
 PASS: M=5 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=5 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=5 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=2 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=2 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=2 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=2 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=2 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=2 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=2 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=5: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=2 l=6 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=2 l=6 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=2 l=6 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=2 l=6 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=2 l=6 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=2 l=6 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=2 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=2 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=2 l=6 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=6 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=6 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=2 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=2 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=2 l=6: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=5 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=5 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=5 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -569,7 +2133,8 @@ PASS: M=5 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=5 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=5 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=5 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=5 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -597,6 +2162,182 @@ PASS: M=5 mu=3: exp(-6iθ) の円分体の値が E と一致
 PASS: M=5 mu=3: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=5 mu=3: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=5 mu=3: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=3 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=3 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=3 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=3 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=3 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=3 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=3 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=5: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=3 l=6 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=3 l=6 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=3 l=6 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=3 l=6 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=3 l=6 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=3 l=6 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=3 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=3 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=3 l=6 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=6 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=6 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=3 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=3 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=3 l=6: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=5 mu=3 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=5 mu=3 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=5 mu=3 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -623,7 +2364,8 @@ PASS: M=5 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=5 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=5 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=5 mu=3: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=5 mu=3 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -651,6 +2393,182 @@ PASS: M=5 mu=4: exp(-6iθ) の円分体の値が E と一致
 PASS: M=5 mu=4: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=5 mu=4: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=5 mu=4: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=4 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=-1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=4 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=0: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=4 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=1: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=4 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=2: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=4 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=3: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=4 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=4: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=4 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=5: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
+PASS: M=5 mu=4 l=6 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=4 l=6 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=4 l=6 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=4 l=6 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=4 l=6 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=4 l=6 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=4 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=4 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=4 l=6 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=6 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=6 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=4 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=4 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=4 l=6: 対照 exp(-i(l+1)θ) ≠ exp(iθ)exp(-ilθ)
 PASS: M=5 mu=4 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=5 mu=4 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=5 mu=4 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -677,7 +2595,8 @@ PASS: M=5 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=5 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=5 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=5 mu=4: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=5 mu=4 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
@@ -705,6 +2624,174 @@ PASS: M=5 mu=5: exp(-6iθ) の円分体の値が E と一致
 PASS: M=5 mu=5: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
 PASS: M=5 mu=5: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
 PASS: M=5 mu=5: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=5 l=-1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=-1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=-1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=-1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=-1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=-1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=-1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=-1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=-1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=-1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=-1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=0 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=0 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=0 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=0 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=0 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=0 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=0 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=0 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=0 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=0 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=0 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=0 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=1 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=1 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=1 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=1 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=1 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=1 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=1 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=1 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=1 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=1 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=1 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=1 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=2 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=2 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=2 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=2 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=2 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=2 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=2 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=2 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=2 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=2 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=2 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=2 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=3 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=3 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=3 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=3 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=3 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=3 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=3 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=3 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=3 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=3 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=3 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=3 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=4 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=4 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=4 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=4 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=4 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=4 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=4 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=4 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=4 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=4 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=4 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=4 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=5 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=5 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=5 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=5 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=5 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=5 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=5 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=5 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=5 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=5 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=5 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=5 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=6 準備 (l+1)_R θ: 「(l+1)_R θ」=「(l_R + (1_Z)_R)θ」
+PASS: M=5 mu=5 l=6 準備 (l+1)_R θ: 「(l_R + (1_Z)_R)θ」=「(l_R + 1_R)θ」
+PASS: M=5 mu=5 l=6 準備 (l+1)_R θ: 「(l_R + 1_R)θ」=「l_R θ + θ」
+PASS: M=5 mu=5 l=6 準備 (l+1)_R θ: 「l_R θ + θ」=「θ + l_R θ」
+PASS: M=5 mu=5 l=6 準備 (l-1)_R θ: 「(l-1)_R θ」=「-θ + (θ + (l-1)_R θ)」
+PASS: M=5 mu=5 l=6 準備 (l-1)_R θ: 「-θ + (θ + (l-1)_R θ)」=「-θ + l_R θ」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x+y)_C」=「(-i)(x_C + y_C)」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(x+y)_C) の指数: 「(-i)(x_C + y_C)」=「(-i)x_C + (-i)y_C」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(x+y)_C) = exp((-i)x_C)exp((-i)y_C)
+PASS: M=5 mu=5 l=6 準備 exp((-i)(-x)_C) の指数: 「(-i)(-x)_C」=「-(i(-x)_C)」
+PASS: M=5 mu=5 l=6 準備 exp((-i)(-x)_C) の指数: 「-(i(-x)_C)」=「i x_C」
+PASS: M=5 mu=5 l=6 準備 exp(-i(l+1)θ): 「exp(-i(l+1)θ)」=「exp((-i)(θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=6 準備 exp(-i(l+1)θ): 「exp((-i)(θ + l_R θ)_C)」=「exp(-iθ)exp(-ilθ)」
+PASS: M=5 mu=5 l=6 準備 exp(-i(l-1)θ): 「exp(-i(l-1)θ)」=「exp((-i)(-θ + l_R θ)_C)」
+PASS: M=5 mu=5 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ + l_R θ)_C)」=「exp((-i)(-θ)_C)exp(-ilθ)」
+PASS: M=5 mu=5 l=6 準備 exp(-i(l-1)θ): 「exp((-i)(-θ)_C)exp(-ilθ)」=「exp(iθ)exp(-ilθ)」
 PASS: M=5 mu=5 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
 PASS: M=5 mu=5 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
 PASS: M=5 mu=5 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
@@ -731,7 +2818,8 @@ PASS: M=5 mu=5 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「
 PASS: M=5 mu=5 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
 PASS: M=5 mu=5 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
 PASS: M=5 mu=5: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
-PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iθ)exp(-iMθ)Z♯_{M+1}」
+PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-iθ)exp(-iMθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
 PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
 PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
 PASS: M=5 mu=5 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」

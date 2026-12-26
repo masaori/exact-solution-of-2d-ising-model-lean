@@ -18,6 +18,12 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -154,131 +160,120 @@ def nextSiteEquiv (M : ℕ) (hM : 2 ≤ M) : Fin M ≃ Fin M where
   left_inv m := nextSite_injective hM (nextSite_previousSite hM (nextSite m))
   right_inv j := nextSite_previousSite hM j
 
-private noncomputable def integerPhase (M : ℕ) (μ : ℤ) (j : Fin M) : ℂ :=
-  Complex.exp ((-Complex.I) *
-    ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ))
+/-- 位相の指数積の準備: `exp((-i)(x+y)_ℂ) = exp((-i)x_ℂ) exp((-i)y_ℂ)`（`x, y ∈ ℝ`）。 -/
+private theorem exp_neg_I_real_add (x y : ℝ) :
+    Complex.exp ((-Complex.I) * ((x + y : ℝ) : ℂ)) =
+      Complex.exp ((-Complex.I) * (x : ℂ)) * Complex.exp ((-Complex.I) * (y : ℂ)) := by
+  calc
+    Complex.exp ((-Complex.I) * ((x + y : ℝ) : ℂ))
+        = Complex.exp ((-Complex.I) * ((x : ℂ) + (y : ℂ))) := by rw [real_inclusion_add]
+          -- `real_inclusion_preserves_sum`
+    _ = Complex.exp ((-Complex.I) * (x : ℂ) + (-Complex.I) * (y : ℂ)) := by
+          rw [complex_numbers_form_a_field_mul_add]
+    _ = Complex.exp ((-Complex.I) * (x : ℂ)) * Complex.exp ((-Complex.I) * (y : ℂ)) :=
+          complex_exp_add_of_exp_product _ _
 
-/-- 本文の整数サイト添字に対する位相。中間和の `l=0` と `l=M+1` も読める。 -/
-private noncomputable def integerPhaseAt (M : ℕ) (μ : ℤ) (l : ℕ) : ℂ :=
+/-- 位相の指数積の準備: `exp((-i)(-x)_ℂ) = exp(i x_ℂ)`（`x ∈ ℝ`）。 -/
+private theorem exp_neg_I_real_neg (x : ℝ) :
+    Complex.exp ((-Complex.I) * ((-x : ℝ) : ℂ)) = Complex.exp (Complex.I * (x : ℂ)) := by
+  calc
+    Complex.exp ((-Complex.I) * ((-x : ℝ) : ℂ))
+        = Complex.exp (-(Complex.I * ((-x : ℝ) : ℂ))) := by rw [neg_I_mul_eq_neg_of_I_mul]
+          -- `negative_i_times_complex_is_negation_of_i_times`
+    _ = Complex.exp (Complex.I * (x : ℂ)) := by rw [neg_I_mul_real_neg_eq_I_mul]
+          -- `negation_of_i_times_negated_real_is_i_times`
+
+/-- 位相の指数積の準備: `(l+1)_ℝ θ = θ + l_ℝ θ`（`l ∈ ℤ`）。 -/
+private theorem intCast_succ_mul (l : ℤ) (θ : ℝ) :
+    ((l + 1 : ℤ) : ℝ) * θ = θ + (l : ℝ) * θ := by
+  calc
+    ((l + 1 : ℤ) : ℝ) * θ
+        = ((l : ℝ) + ((1 : ℤ) : ℝ)) * θ := by rw [inclusion_zz_to_rr_preserves_sum]
+    _ = ((l : ℝ) + 1) * θ := by rw [inclusion_zz_to_rr_of_one_intCast]
+    _ = (l : ℝ) * θ + θ := by rw [add_mul, one_mul]
+    _ = θ + (l : ℝ) * θ := add_comm _ _
+
+/-- 位相の指数積の準備: `(l-1)_ℝ θ = -θ + l_ℝ θ`（`l ∈ ℤ`）。 -/
+private theorem intCast_pred_mul (l : ℤ) (θ : ℝ) :
+    ((l - 1 : ℤ) : ℝ) * θ = -θ + (l : ℝ) * θ := by
+  calc
+    ((l - 1 : ℤ) : ℝ) * θ
+        = -θ + (θ + ((l - 1 : ℤ) : ℝ) * θ) := (neg_add_cancel_left _ _).symm
+    _ = -θ + ((l - 1 + 1 : ℤ) : ℝ) * θ := by rw [intCast_succ_mul (l - 1) θ]
+    _ = -θ + (l : ℝ) * θ := by rw [Int.sub_add_cancel]
+
+/-- 本文の位相 `exp(-ilθ_μ)`（`l ∈ ℤ`）。`1 ≤ l ≤ M` のほか、`l = 0` と `l = M+1` も読む。 -/
+private noncomputable def integerPhaseAt (M : ℕ) (μ l : ℤ) : ℂ :=
   Complex.exp ((-Complex.I) * ((((l : ℝ) * thetaInteger M μ : ℝ) : ℂ)))
 
-private theorem integerPhase_eq_at (M : ℕ) (μ : ℤ) (j : Fin M) :
-    integerPhase M μ j = integerPhaseAt M μ ((j : ℕ) + 1) := by
-  unfold integerPhase integerPhaseAt
-  congr 1
-  simp [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+/-- サイト `j` の位相 `exp(-ijθ_μ)`。 -/
+private noncomputable def integerPhase (M : ℕ) (μ : ℤ) (j : Fin M) : ℂ :=
+  integerPhaseAt M μ (finIndexToZZ M j)
 
-/-- Step 3 の指数積 `e^{-i(l+1)θ}=e^{-iθ}e^{-ilθ}`。 -/
-private theorem integerPhaseAt_succ (M : ℕ) (μ : ℤ) (l : ℕ) :
+private theorem finIndexToZZ_eq_val_add_one (j : Fin M) : finIndexToZZ M j = (j : ℤ) + 1 := by
+  rw [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+
+/-- 指数積 `exp(-i(l+1)θ) = exp(-iθ) exp(-ilθ)`。 -/
+private theorem integerPhaseAt_succ (M : ℕ) (μ l : ℤ) :
     integerPhaseAt M μ (l + 1) =
-      Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) *
-        integerPhaseAt M μ l := by
-  calc
-    integerPhaseAt M μ (l + 1)
-        = Complex.exp ((-Complex.I) *
-            (((((l : ℝ) + 1) * thetaInteger M μ : ℝ) : ℂ))) := by
-              simp [integerPhaseAt]
-    _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ) +
-          (-Complex.I) * ((((l : ℝ) * thetaInteger M μ : ℝ) : ℂ))) := by
-            congr 1
-            push_cast
-            ring
-    _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) *
-          integerPhaseAt M μ l := complex_exp_add_of_exp_product _ _
+      Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * integerPhaseAt M μ l := by
+  unfold integerPhaseAt
+  rw [intCast_succ_mul, exp_neg_I_real_add]
 
-/-- Step 4 の指数積 `e^{-i(l-1)θ}=e^{iθ}e^{-ilθ}`。 -/
-private theorem integerPhaseAt_succ_two (M : ℕ) (μ : ℤ) (l : ℕ) :
-    integerPhaseAt M μ (l + 1) =
-      Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) *
-        integerPhaseAt M μ (l + 2) := by
-  calc
-    integerPhaseAt M μ (l + 1)
-        = Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ) +
-            (-Complex.I) * (((((l : ℝ) + 2) * thetaInteger M μ : ℝ) : ℂ))) := by
-              unfold integerPhaseAt
-              congr 1
-              push_cast
-              ring
-    _ = Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) *
-          integerPhaseAt M μ (l + 2) := by
-            simpa only [integerPhaseAt, Nat.cast_add, Nat.cast_ofNat] using
-              complex_exp_add_of_exp_product _ _
+/-- 指数積 `exp(-i(l-1)θ) = exp(iθ) exp(-ilθ)`。 -/
+private theorem integerPhaseAt_pred (M : ℕ) (μ l : ℤ) :
+    integerPhaseAt M μ (l - 1) =
+      Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * integerPhaseAt M μ l := by
+  unfold integerPhaseAt
+  rw [intCast_pred_mul, exp_neg_I_real_add, exp_neg_I_real_neg]
 
-/-- 本文 Step 3 の境界の第三行: `exp(-iMθ)=1`。 -/
-private theorem integerPhase_last_eq_one (M : ℕ) (hM : 2 ≤ M) (μ : ℤ)
-    (m : Fin M) (hlast : (m : ℕ) + 1 = M) : integerPhase M μ m = 1 := by
-  have hidx : finIndexToZZ M m = (M : ℤ) := by
-    simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
-    exact_mod_cast hlast
-  have hr : M - 2 + 2 = M := by omega
-  calc
-    integerPhase M μ m
-        = Complex.exp ((-Complex.I) *
-            (((((M : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ))) := by
-              rw [integerPhase, hidx]
-    _ = 1 := by
-      rw [← hr]
-      simpa [inclusionNNtoZZ_eq_natCast] using integerMomentum_phase_periodicity (M - 2) μ
+/-- 本文の `exp(-iMθ) = 1`（`integer_momentum_phase_periodicity`）。 -/
+private theorem integerPhaseAt_last (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
+    integerPhaseAt M μ (inclusionNNtoZZ M) = 1 := by
+  obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
+  exact integerMomentum_phase_periodicity r μ
 
-private theorem integerPhase_zero_boundary_coefficient (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
-    Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ))) =
-      integerPhase M μ (⟨M - 1, by omega⟩ : Fin M) := by
+/-- 本文 Step 3 の境界の鎖のうち係数の三行: `exp(-i·0·θ) = 1`。 -/
+private theorem integerPhaseAt_zero (M : ℕ) (μ : ℤ) : integerPhaseAt M μ 0 = 1 := by
   calc
-    Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ)))
-        = Complex.exp ((-Complex.I) * 0) := by
+    integerPhaseAt M μ 0
+        = Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ))) := by
+            rw [integerPhaseAt, inclusion_zz_to_rr_zero_intCast]
+    _ = Complex.exp ((-Complex.I) * 0) := by
             rw [real_zero_times_is_zero]
             rfl
     _ = Complex.exp 0 := by rw [complex_times_zero_is_zero]
     _ = 1 := complex_scalar_exp_zero
-    _ = integerPhase M μ (⟨M - 1, by omega⟩ : Fin M) :=
-          (integerPhase_last_eq_one M hM μ _ (by simp; omega)).symm
 
-/-- 本文 Step 3 の境界の四行: `l=0` の項を `l=M` の項と同一視する。 -/
+/-- 本文 Step 3 の境界の二項: `l = 0` の項は `l = M` の項に等しい。 -/
 private theorem integerPhase_zero_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
-    Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ))) •
-        Y (previousSite M hM ⟨0, by omega⟩) =
-      integerPhase M μ ⟨M - 1, by omega⟩ • Y (⟨M - 1, by omega⟩ : Fin M) := by
+    integerPhaseAt M μ 0 • Y (previousSite M hM ⟨0, by omega⟩) =
+      integerPhaseAt M μ (inclusionNNtoZZ M) • Y (⟨M - 1, by omega⟩ : Fin M) := by
   have hprev : previousSite M hM (⟨0, by omega⟩ : Fin M) = ⟨M - 1, by omega⟩ := by
-    simp [previousSite]
-  have hexp : Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ))) = 1 :=
-    (integerPhase_zero_boundary_coefficient M hM μ).trans
-      (integerPhase_last_eq_one M hM μ _ (by simp; omega))
+    simp only [previousSite, dif_pos]
   calc
-    Complex.exp ((-Complex.I) * ((((0 : ℝ) * thetaInteger M μ : ℝ) : ℂ))) •
-        Y (previousSite M hM ⟨0, by omega⟩)
-        = (1 : ℂ) • Y (previousSite M hM ⟨0, by omega⟩) := by
-            rw [hexp]
+    integerPhaseAt M μ 0 • Y (previousSite M hM ⟨0, by omega⟩)
+        = (1 : ℂ) • Y (previousSite M hM ⟨0, by omega⟩) := by rw [integerPhaseAt_zero]
     _ = (1 : ℂ) • Y (⟨M - 1, by omega⟩ : Fin M) := by rw [hprev]
-    _ = integerPhase M μ ⟨M - 1, by omega⟩ • Y (⟨M - 1, by omega⟩ : Fin M) := by
-          rw [← integerPhase_zero_boundary_coefficient M hM μ]
-          rw [hexp]
+    _ = integerPhaseAt M μ (inclusionNNtoZZ M) • Y (⟨M - 1, by omega⟩ : Fin M) := by
+          rw [integerPhaseAt_last M hM μ]
 
-/-- 本文 Step 4 の境界の五行: `l=M+1` の係数を `l=1` に戻す。 -/
+/-- 本文 Step 4 の境界の二項の係数: `exp(-i(M+1)θ) = exp(-i·1·θ)`。 -/
 private theorem integerPhase_next_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
-    Complex.exp ((-Complex.I) *
-      (((((M : ℝ) + 1) * thetaInteger M μ : ℝ) : ℂ))) =
-      integerPhase M μ (⟨0, by omega⟩ : Fin M) := by
-  have hperiod : Complex.exp ((-Complex.I) *
-      ((((M : ℝ) * thetaInteger M μ : ℝ) : ℂ))) = 1 := by
-    have hr : M - 2 + 2 = M := by omega
-    rw [← hr]
-    simpa [inclusionNNtoZZ_eq_natCast] using integerMomentum_phase_periodicity (M - 2) μ
+    integerPhaseAt M μ (inclusionNNtoZZ M + 1) = integerPhaseAt M μ 1 := by
   calc
-    Complex.exp ((-Complex.I) *
-        (((((M : ℝ) + 1) * thetaInteger M μ : ℝ) : ℂ)))
-        = Complex.exp ((-Complex.I) *
-            ((((M : ℝ) * thetaInteger M μ : ℝ) : ℂ)) +
-            (-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) := by
-              congr 1
-              push_cast
-              ring
-    _ = Complex.exp ((-Complex.I) * ((((M : ℝ) * thetaInteger M μ : ℝ) : ℂ))) *
+    integerPhaseAt M μ (inclusionNNtoZZ M + 1)
+        = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) *
+            integerPhaseAt M μ (inclusionNNtoZZ M) := integerPhaseAt_succ M μ _
+    _ = integerPhaseAt M μ (inclusionNNtoZZ M) *
           Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) :=
-            complex_exp_add_of_exp_product _ _
-    _ = 1 * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) := by rw [hperiod]
-    _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) := complex_numbers_form_a_field_one_mul _
-    _ = integerPhase M μ (⟨0, by omega⟩ : Fin M) := by
-          simp [integerPhase, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+            complex_numbers_form_a_field_mul_comm _ _
+    _ = 1 * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) := by
+          rw [integerPhaseAt_last M hM μ]
+    _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) :=
+          complex_numbers_form_a_field_one_mul _
+    _ = integerPhaseAt M μ 1 := by
+          rw [integerPhaseAt, inclusion_zz_to_rr_of_one_intCast, one_mul]
 
 /-- 本文 Step 1 の第三式。前サイトの一項だけが残る。 -/
 theorem commutator_H1minus_Z_site (hM : 2 ≤ M) (j : Fin M) :
@@ -520,44 +515,48 @@ theorem commutator_H2_integerHatY (hM : 2 ≤ M) (μ : ℤ) :
 
 /-- Step 3 の `l=0` と `l=M` の交換。内部サイトでは `l` がそのままサイト番号となる。 -/
 private theorem integer_sum_previous_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
-    (∑ l : Fin M, integerPhaseAt M μ (l : ℕ) • Y (previousSite M hM l)) =
-      ∑ k : Fin M, integerPhaseAt M μ ((k : ℕ) + 1) • Y k := by
-  let e := (nextSiteEquiv M hM).symm
-  refine Fintype.sum_equiv e _ _ (fun l => ?_)
-  change integerPhaseAt M μ (l : ℕ) • Y (previousSite M hM l) =
-    integerPhaseAt M μ (((previousSite M hM l : Fin M) : ℕ) + 1) •
-      Y (previousSite M hM l)
-  by_cases hzero : (l : ℕ) = 0
-  · have hl : l = (⟨0, by omega⟩ : Fin M) := Fin.ext hzero
-    rw [hl]
-    have hb := integerPhase_zero_boundary M hM μ
-    simpa [integerPhaseAt, integerPhase, previousSite, finIndexToZZ,
-      inclusionNNtoZZ_eq_natCast] using hb
-  · have hprev : ((previousSite M hM l : Fin M) : ℕ) + 1 = (l : ℕ) := by
+    (∑ j : Fin M, integerPhaseAt M μ (finIndexToZZ M j - 1) • Y (previousSite M hM j)) =
+      ∑ k : Fin M, integerPhase M μ k • Y k := by
+  refine Fintype.sum_equiv (nextSiteEquiv M hM).symm _ _ (fun j => ?_)
+  change integerPhaseAt M μ (finIndexToZZ M j - 1) • Y (previousSite M hM j) =
+    integerPhaseAt M μ (finIndexToZZ M (previousSite M hM j)) • Y (previousSite M hM j)
+  by_cases hzero : (j : ℕ) = 0
+  · have hj : j = (⟨0, by omega⟩ : Fin M) := Fin.ext hzero
+    rw [hj]
+    have hprev : previousSite M hM (⟨0, by omega⟩ : Fin M) = ⟨M - 1, by omega⟩ := by
+      simp only [previousSite, dif_pos]
+    have hfirst : finIndexToZZ M (⟨0, by omega⟩ : Fin M) - 1 = 0 := by
+      rw [finIndexToZZ_eq_val_add_one]; rfl
+    have hlast : finIndexToZZ M (⟨M - 1, by omega⟩ : Fin M) = inclusionNNtoZZ M := by
+      rw [finIndexToZZ_eq_val_add_one, inclusionNNtoZZ_eq_natCast]
+      dsimp only
+      omega
+    rw [hfirst, integerPhase_zero_boundary M hM μ, hprev, hlast]
+  · have hindex : finIndexToZZ M (previousSite M hM j) = finIndexToZZ M j - 1 := by
+      rw [finIndexToZZ_eq_val_add_one, finIndexToZZ_eq_val_add_one]
       simp only [previousSite, dif_neg hzero]
       omega
-    rw [hprev]
+    rw [hindex]
 
 /-- Step 4 の `l=M+1` と `l=1` の交換。内部サイトでは `l` がそのままサイト番号となる。 -/
 private theorem integer_sum_next_boundary (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
-    (∑ j : Fin M, integerPhaseAt M μ ((j : ℕ) + 2) • Z (nextSite j)) =
-      ∑ k : Fin M, integerPhaseAt M μ ((k : ℕ) + 1) • Z k := by
-  let e := nextSiteEquiv M hM
-  refine Fintype.sum_equiv e _ _ (fun j => ?_)
-  change integerPhaseAt M μ ((j : ℕ) + 2) • Z (nextSite j) =
-    integerPhaseAt M μ (((nextSite j : Fin M) : ℕ) + 1) • Z (nextSite j)
+    (∑ j : Fin M, integerPhaseAt M μ (finIndexToZZ M j + 1) • Z (nextSite j)) =
+      ∑ k : Fin M, integerPhase M μ k • Z k := by
+  refine Fintype.sum_equiv (nextSiteEquiv M hM) _ _ (fun j => ?_)
+  change integerPhaseAt M μ (finIndexToZZ M j + 1) • Z (nextSite j) =
+    integerPhaseAt M μ (finIndexToZZ M (nextSite j)) • Z (nextSite j)
   by_cases hlast : (j : ℕ) + 1 = M
-  · have hnext : nextSite j = (⟨0, by omega⟩ : Fin M) :=
-      Fin.ext (by rw [nextSite_val_of_last hlast])
-    rw [hnext]
-    have hindex : (j : ℕ) + 2 = M + 1 := by omega
-    rw [hindex]
-    have hb := integerPhase_next_boundary M hM μ
-    simpa [integerPhaseAt, integerPhase, finIndexToZZ,
-      inclusionNNtoZZ_eq_natCast] using congrArg (fun z : ℂ => z • Z (⟨0, by omega⟩ : Fin M)) hb
+  · have hindex : finIndexToZZ M j = inclusionNNtoZZ M := by
+      rw [finIndexToZZ_eq_val_add_one, inclusionNNtoZZ_eq_natCast]
+      omega
+    have hfirst : finIndexToZZ M (nextSite j) = 1 := by
+      rw [finIndexToZZ_eq_val_add_one, nextSite_val_of_last hlast]; rfl
+    rw [hindex, hfirst, integerPhase_next_boundary M hM μ]
   · have hlt : (j : ℕ) + 1 < M := by have := j.isLt; omega
-    have hnext := nextSite_val_of_lt hlt
-    rw [hnext]
+    have hindex : finIndexToZZ M (nextSite j) = finIndexToZZ M j + 1 := by
+      rw [finIndexToZZ_eq_val_add_one, finIndexToZZ_eq_val_add_one, nextSite_val_of_lt hlt]
+      omega
+    rw [hindex]
 
 /-- 本文 Step 3: `l=j-1` とし、零サイトを末尾へ移す。 -/
 private theorem integer_sum_previous (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
@@ -565,33 +564,23 @@ private theorem integer_sum_previous (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
       Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) • integerHatY M μ := by
   calc
     (∑ j : Fin M, integerPhase M μ j • Y (previousSite M hM j))
-        = ∑ l : Fin M, integerPhaseAt M μ ((l : ℕ) + 1) •
-            Y (previousSite M hM l) := by
-              apply Finset.sum_congr rfl
-              intro l _
-              rw [integerPhase_eq_at]
-    _ = ∑ l : Fin M,
+        = ∑ j : Fin M, integerPhaseAt M μ (finIndexToZZ M j - 1 + 1) •
+            Y (previousSite M hM j) := by
+              simp only [integerPhase, Int.sub_add_cancel]
+    _ = ∑ j : Fin M,
           (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) *
-            integerPhaseAt M μ (l : ℕ)) • Y (previousSite M hM l) := by
-          apply Finset.sum_congr rfl
-          intro l _
-          rw [integerPhaseAt_succ]
+            integerPhaseAt M μ (finIndexToZZ M j - 1)) • Y (previousSite M hM j) := by
+          simp only [integerPhaseAt_succ]
     _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) •
-          ∑ l : Fin M, integerPhaseAt M μ (l : ℕ) • Y (previousSite M hM l) := by
+          ∑ j : Fin M, integerPhaseAt M μ (finIndexToZZ M j - 1) • Y (previousSite M hM j) := by
           rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
-          apply Finset.sum_congr rfl
-          intro l _
-          rw [mul_smul]
+          exact Finset.sum_congr rfl fun j _ =>
+            (scalar_multiple_is_associative_tensorPow _ _ _).symm
     _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) •
-          ∑ k : Fin M, integerPhaseAt M μ ((k : ℕ) + 1) • Y k := by
+          ∑ k : Fin M, integerPhase M μ k • Y k := by
             rw [integer_sum_previous_boundary M hM μ]
     _ = Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) •
-          integerHatY M μ := by
-            congr 1
-            apply Finset.sum_congr rfl
-            intro k _
-            rw [← integerPhase_eq_at M μ k]
-            rfl
+          integerHatY M μ := rfl
 
 /-- 本文 Step 4: `l=j+1` とし、末尾の次サイトを先頭へ戻す。 -/
 private theorem integer_sum_next (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
@@ -599,32 +588,22 @@ private theorem integer_sum_next (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
       Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) • integerHatZ M μ := by
   calc
     (∑ j : Fin M, integerPhase M μ j • Z (nextSite j))
-        = ∑ l : Fin M, integerPhaseAt M μ ((l : ℕ) + 1) • Z (nextSite l) := by
-              apply Finset.sum_congr rfl
-              intro l _
-              rw [integerPhase_eq_at]
-    _ = ∑ l : Fin M,
+        = ∑ j : Fin M, integerPhaseAt M μ (finIndexToZZ M j + 1 - 1) • Z (nextSite j) := by
+              simp only [integerPhase, Int.add_sub_cancel]
+    _ = ∑ j : Fin M,
           (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) *
-            integerPhaseAt M μ ((l : ℕ) + 2)) • Z (nextSite l) := by
-          apply Finset.sum_congr rfl
-          intro l _
-          rw [integerPhaseAt_succ_two]
+            integerPhaseAt M μ (finIndexToZZ M j + 1)) • Z (nextSite j) := by
+          simp only [integerPhaseAt_pred]
     _ = Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) •
-          ∑ l : Fin M, integerPhaseAt M μ ((l : ℕ) + 2) • Z (nextSite l) := by
+          ∑ j : Fin M, integerPhaseAt M μ (finIndexToZZ M j + 1) • Z (nextSite j) := by
           rw [← finite_sum_smul_tensorPow_nonempty (by omega : 0 < M)]
-          apply Finset.sum_congr rfl
-          intro l _
-          rw [mul_smul]
+          exact Finset.sum_congr rfl fun j _ =>
+            (scalar_multiple_is_associative_tensorPow _ _ _).symm
     _ = Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) •
-          ∑ k : Fin M, integerPhaseAt M μ ((k : ℕ) + 1) • Z k := by
+          ∑ k : Fin M, integerPhase M μ k • Z k := by
             rw [integer_sum_next_boundary M hM μ]
     _ = Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) •
-          integerHatZ M μ := by
-            congr 1
-            apply Finset.sum_congr rfl
-            intro k _
-            rw [← integerPhase_eq_at M μ k]
-            rfl
+          integerHatZ M μ := rfl
 
 /-- 本文 (A): H₁⁽⁻⁾ と Ẑ の交換子。 -/
 theorem commutator_H1minus_integerHatZ (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
@@ -647,7 +626,7 @@ theorem commutator_H1minus_integerHatZ (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
           (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) •
             integerHatY M μ) := by rw [integer_sum_previous M hM μ]
     _ = (2 * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) •
-          integerHatY M μ := by rw [mul_smul]
+          integerHatY M μ := scalar_multiple_is_associative_tensorPow _ _ _
 
 /-- 本文 (B): H₁⁽⁻⁾ と Ŷ の交換子。 -/
 theorem commutator_H1minus_integerHatY (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
@@ -668,6 +647,6 @@ theorem commutator_H1minus_integerHatY (M : ℕ) (hM : 2 ≤ M) (μ : ℤ) :
           (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) •
             integerHatZ M μ) := by rw [integer_sum_next M hM μ]
     _ = (-2 * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) •
-          integerHatZ M μ := by rw [mul_smul]
+          integerHatZ M μ := scalar_multiple_is_associative_tensorPow _ _ _
 
 end Ising2D

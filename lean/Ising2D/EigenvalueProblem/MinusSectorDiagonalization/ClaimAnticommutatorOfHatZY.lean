@@ -57,6 +57,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 
 namespace Ising2D
 
@@ -152,7 +153,7 @@ theorem integer_anticomm_exponent_real_chain (k μ ν : ℤ) :
     _ = (k : ℝ) * (2 * Real.pi * ((μ : ℝ) + (ν : ℝ)) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
         rw [← mul_add]                                                -- ℝ の分配法則
     _ = (k : ℝ) * (2 * Real.pi * (-(-((μ : ℝ) + (ν : ℝ)))) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
-        rw [neg_neg]                                                  -- ℝ で `-(-x) = x`
+        rw [real_double_negation]                                                  -- ℝ で `-(-x) = x`
     _ = (k : ℝ) * (2 * Real.pi * (-((-(μ + ν) : ℤ) : ℝ)) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
         -- ι_{ℤ→ℝ} は和と零を保つので加法の逆元を保ち、κ_ℝ = -(μ_ℝ + ν_ℝ)（def_theta_tilde の ι）
         rw [inclusion_zz_to_rr_preserves_negation (μ + ν), inclusion_zz_to_rr_preserves_sum μ ν]

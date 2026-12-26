@@ -212,7 +212,7 @@ theorem nesting_H1_hatY_step_odd_to_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
       calc
         _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ) + (-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) • integerHatY M μ := by rw [complex_scalar_exp_product]
         _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ) + -(Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) • integerHatY M μ := by rw [neg_I_mul_eq_neg_of_I_mul]
-        _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1) * Complex.exp (-(Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) + Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) • integerHatY M μ := by rw [add_comm (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) (-(Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))]
+        _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1) * Complex.exp (-(Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) + Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) • integerHatY M μ := by rw [complex_numbers_form_a_field_add_comm (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) (-(Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))]
         _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1) * Complex.exp (0)) • integerHatY M μ := by rw [neg_add_self_complex]
         _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1) * 1) • integerHatY M μ := by rw [complex_scalar_exp_zero]
         _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1)) • integerHatY M μ := by rw [complex_numbers_form_a_field_mul_one]

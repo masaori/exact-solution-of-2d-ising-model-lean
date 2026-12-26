@@ -85,7 +85,8 @@ private theorem TConj_V2_as_matExp_integer (M : ℕ) {K2 : ℝ}
         matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M)) := by
   let s2 := Real.sinh (2 * K2)
   let a : ℝ := (2 * s2) ^ ((M : ℝ) / 2)
-  let c : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)
+  let c : ℂ := ((a : ℝ) : ℂ)
+  let d : ℂ := ((a⁻¹ : ℝ) : ℂ)
   have ha : a ≠ 0 := ne_of_gt (V2_prefactor_pos hK2 M)
   let Y : TensorPow M := (Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M
   have hu : (isUnit_V2 (M := M) hK2).unit = V2Units M hK2 := by
@@ -97,21 +98,19 @@ private theorem TConj_V2_as_matExp_integer (M : ℕ) {K2 : ℝ}
     _ = V2 M K2 * X * (((V2Units M hK2)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
       rw [hu, TConj_apply]
       rfl
-    _ = (c • matExp Y) * X * (c⁻¹ • matExp (-Y)) := by
+    _ = (c • matExp Y) * X * (d • matExp (-Y)) := by
       rw [V2_exponential_representation hK2, V2Units_inv_val]
-      simp only [V2H2Form, c, s2, Y, Complex.ofReal_inv]
-    _ = (c • (matExp Y * X)) * (c⁻¹ • matExp (-Y)) := by
+      rfl
+    _ = (c • (matExp Y * X)) * (d • matExp (-Y)) := by
       rw [smul_mul_matrix_tensorPow]
-    _ = c • ((matExp Y * X) * (c⁻¹ • matExp (-Y))) :=
+    _ = c • ((matExp Y * X) * (d • matExp (-Y))) :=
       smul_mul_matrix_tensorPow _ _ _
-    _ = c • (c⁻¹ • ((matExp Y * X) * matExp (-Y))) := by
+    _ = c • (d • ((matExp Y * X) * matExp (-Y))) := by
       rw [mul_smul_matrix_tensorPow]
-    _ = (c * c⁻¹) • ((matExp Y * X) * matExp (-Y)) :=
+    _ = (c * d) • ((matExp Y * X) * matExp (-Y)) :=
       scalar_multiple_is_associative_tensorPow _ _ _
-    _ = ((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) • ((matExp Y * X) * matExp (-Y)) := by
-      simp only [c, a, s2, Complex.ofReal_inv]
     _ = (((a * a⁻¹ : ℝ) : ℂ)) • ((matExp Y * X) * matExp (-Y)) := by
-      rw [real_inclusion_mul]                         -- `real_inclusion_preserves_product`
+      rw [show c * d = ((a * a⁻¹ : ℝ) : ℂ) from real_inclusion_mul a a⁻¹]  -- `real_inclusion_preserves_product`
     _ = (((1 : ℝ) : ℂ)) • ((matExp Y * X) * matExp (-Y)) := by
       rw [mul_inv_cancel₀ ha]                         -- `ℝ` で `a a⁻¹ = 1`
     _ = (1 : ℂ) • ((matExp Y * X) * matExp (-Y)) := rfl
@@ -157,6 +156,18 @@ theorem TConj_V2_integerHatY (M : ℕ) (hM : 2 ≤ M)
           ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • integerHatY M μ :=
       (extract_taylor_H2_hatY_integer hM (Kstar K2) μ).2
 
+/-- `B1mat` の成分は `exp(-iθ)` を `exp((-θ) i)` と書く。Lean の書き方の読み替えで、本文の行ではない。 -/
+private theorem exp_neg_I_mul_eq_B1mat_form (θ : ℂ) :
+    Complex.exp (-Complex.I * θ) = Complex.exp (-θ * Complex.I) := by
+  congr 1
+  ring
+
+/-- `B1mat` の成分は `exp(iθ)` を `exp(θ i)` と書く。Lean の書き方の読み替えで、本文の行ではない。 -/
+private theorem exp_I_mul_eq_B1mat_form (θ : ℂ) :
+    Complex.exp (Complex.I * θ) = Complex.exp (θ * Complex.I) := by
+  congr 1
+  ring
+
 /-- 本文 `calc_of_TxT_hat_Z_Y` の第一式。 -/
 theorem actsBy_TConj_V1minusHalf_integer (M : ℕ) (hM : 2 ≤ M)
     (K1 : ℝ) (μ : ℤ) :
@@ -164,11 +175,9 @@ theorem actsBy_TConj_V1minusHalf_integer (M : ℕ) (hM : 2 ≤ M)
       (B1mat (K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ)) := by
   constructor
   · rw [TConj_V1minusHalf_integerHatZ M hM K1 μ,
-      B1mat_zero_zero, B1mat_one_zero]
-    ring
+      B1mat_zero_zero, B1mat_one_zero, exp_neg_I_mul_eq_B1mat_form]
   · rw [TConj_V1minusHalf_integerHatY M hM K1 μ,
-      B1mat_zero_one, B1mat_one_one]
-    ring
+      B1mat_zero_one, B1mat_one_one, exp_I_mul_eq_B1mat_form]
 
 /-- 本文 `calc_of_TxT_hat_Z_Y` の第二式。 -/
 theorem actsBy_TConj_V2_integer (M : ℕ) (hM : 2 ≤ M)
@@ -176,12 +185,10 @@ theorem actsBy_TConj_V2_integer (M : ℕ) (hM : 2 ≤ M)
     ActsBy (TConj (V2Units M hK2)) (integerHatZ M μ) (integerHatY M μ)
       (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
   constructor
-  · rw [TConj_V2_integerHatZ M hM hK2 μ, B2mat_zero_zero, B2mat_one_zero]
-    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul,
-      ← complex_two_eq_ofReal_two]
-  · rw [TConj_V2_integerHatY M hM hK2 μ, B2mat_zero_one, B2mat_one_one]
-    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul,
-      ← complex_two_eq_ofReal_two]
+  · rw [TConj_V2_integerHatZ M hM hK2 μ, B2mat_ofReal]
+    rfl
+  · rw [TConj_V2_integerHatY M hM hK2 μ, B2mat_ofReal]
+    rfl
 
 /-- 本文 `T_V_minus_hat_Z_Y`。二つの列作用を順に合成し、
 `B₁(θ) B₂ B₁(θ) = A(θ)` を代入する。 -/
@@ -209,15 +216,13 @@ theorem TVMinus_integerHatZ_integerHatY (M : ℕ) (hM : 2 ≤ M)
       B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 0 0 • integerHatZ M μ +
       B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 1 0 • integerHatY M μ
     rw [TConj_V1minusHalf_integerHatZ M hM P.K1 μ,
-      B1mat_zero_zero, B1mat_one_zero]
-    ring
+      B1mat_zero_zero, B1mat_one_zero, exp_neg_I_mul_eq_B1mat_form]
   have hBy : TConj B y = rowMulCol (z, y) (fun i => B1 i 1) := by
     change TConj (V1minusHalfUnits M P.K1) (integerHatY M μ) =
       B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 0 1 • integerHatZ M μ +
       B1mat (P.K1 : ℂ) ((thetaInteger M μ : ℝ) : ℂ) 1 1 • integerHatY M μ
     rw [TConj_V1minusHalf_integerHatY M hM P.K1 μ,
-      B1mat_zero_one, B1mat_one_one]
-    ring
+      B1mat_zero_one, B1mat_one_one, exp_I_mul_eq_B1mat_form]
   have hlinB (v : Fin 2 → ℂ) :
       TConj B (rowMulCol (z, y) v) = rowMulCol (rowMul (z, y) B1) v := by
     change TConj B (v 0 • z + v 1 • y) =

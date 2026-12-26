@@ -341,7 +341,7 @@ theorem hatPsiCar_b_mul_b_conj (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : �
     _ = ((-(absGamma2 P.const (thetaInteger M μ) * absGamma2 P.const (thetaInteger M μ)) : ℝ) : ℂ) := by
         rw [square_of_real_number_is_product]                                       -- (∵ square_of_real_number_is_product)
     _ = -(hatPsiCarRho P.const M μ * hatPsiCarRho P.const M μ) := by
-        rw [hatPsiCarRho]; push_cast; rfl             -- (∵ inclusion_rr_to_cc・multiply_by_minus_one・
+        rw [hatPsiCarRho, Complex.ofReal_neg, ← real_inclusion_mul]  -- (∵ inclusion_rr_to_cc・multiply_by_minus_one・
                                                       --    real_inclusion_preserves_product)
 
 /-- 本文の準備 5 場合 (a): `μ ∈ 𝓜̂°`、`ν = μ̄` で

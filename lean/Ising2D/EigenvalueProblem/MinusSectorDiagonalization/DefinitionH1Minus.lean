@@ -4,6 +4,7 @@
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 
 namespace Ising2D
 
@@ -17,7 +18,10 @@ theorem H1minus_eq_add (r : ℕ) :
     H1minus (r + 2) =
       (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) +
         Y (Fin.last (r + 1)) * Z 0 := by
-  rw [H1minus, Fin.sum_univ_castSucc]
+  have hsplit := linear_combination_splits_off_last_term
+    (fun m : Fin (r + 2) => lastSign 1 m) (fun m : Fin (r + 2) => Y m * Z (nextSite m))
+  simp only [matLinComb] at hsplit
+  rw [H1minus, hsplit]
   congr 1
   · refine Finset.sum_congr rfl fun m _ => ?_
     have hlt : ((Fin.castSucc m : Fin (r + 2)) : ℕ) + 1 < r + 2 := by

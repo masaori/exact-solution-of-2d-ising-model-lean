@@ -2556,6 +2556,47 @@ X^{k+1}P
 \end{aligned}`),
       paragraph(["有限和については、これらを項の個数だけ繰り返し適用する。"]),
       paragraph([
+        "位相の指数積も準備する。",
+        math(String.raw`l \in \mathbb{Z}`),
+        "、",
+        math(String.raw`x, y \in \mathbb{R}`),
+        " とする。",
+        math(String.raw`\exp(-il\theta_\mu)`),
+        " は ",
+        math(String.raw`\exp\left((-i)\left(l_{\mathbb R}\theta_\mu\right)_{\mathbb C}\right)`),
+        " のことである（",
+        ref("def_integer_momentum_hatZ"),
+        " の係数）。実数の積の和と符号について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(l+1)_{\mathbb R}\,\theta_\mu
+&= \left(l_{\mathbb R}+(1_{\mathbb Z})_{\mathbb R}\right)\theta_\mu &&(\because \blkref{inclusion_zz_to_rr_preserves_sum}) \\
+&= \left(l_{\mathbb R}+1_{\mathbb R}\right)\theta_\mu &&(\because \blkref{inclusion_zz_to_rr_of_one}) \\
+&= l_{\mathbb R}\theta_\mu+\theta_\mu &&(\because \mathbb{R}\text{ の分配律}) \\
+&= \theta_\mu+l_{\mathbb R}\theta_\mu &&(\because \mathbb{R}\text{ の和の交換律}) \\[2mm]
+(l-1)_{\mathbb R}\,\theta_\mu
+&= -\theta_\mu+\left(\theta_\mu+(l-1)_{\mathbb R}\theta_\mu\right) &&(\because \mathbb{R}\text{ で }-\theta_\mu+(\theta_\mu+a)=a\text{ を右辺から左辺へ}) \\
+&= -\theta_\mu+l_{\mathbb R}\theta_\mu &&(\because \text{上の鎖の }l\to l-1\text{ を右辺から左辺へ})
+\end{aligned}`),
+      paragraph(["であり、位相について"]),
+      displayMath(String.raw`\begin{aligned}
+\exp\left((-i)(x+y)_{\mathbb C}\right)
+&= \exp\left((-i)\left(x_{\mathbb C}+y_{\mathbb C}\right)\right) &&(\because \blkref{real_inclusion_preserves_sum}\text{ を右辺から左辺へ}) \\
+&= \exp\left((-i)x_{\mathbb C}+(-i)y_{\mathbb C}\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= \exp\left((-i)x_{\mathbb C}\right)\exp\left((-i)y_{\mathbb C}\right) &&(\because \blkref{theorem_exp_product}\ (n=1)) \\[2mm]
+\exp\left((-i)(-x)_{\mathbb C}\right)
+&= \exp\left(-\left(i\,(-x)_{\mathbb C}\right)\right) &&(\because \blkref{negative_i_times_complex_is_negation_of_i_times}) \\
+&= \exp\left(i\,x_{\mathbb C}\right) &&(\because \blkref{negation_of_i_times_negated_real_is_i_times}) \\[2mm]
+\exp(-i(l+1)\theta_\mu)
+&= \exp\left((-i)\left(\theta_\mu+l_{\mathbb R}\theta_\mu\right)_{\mathbb C}\right) &&(\because \text{上の }(l+1)_{\mathbb R}\theta_\mu\text{ の鎖}) \\
+&= \exp(-i\theta_\mu)\exp(-il\theta_\mu) &&(\because \text{上の }\exp((-i)(x+y)_{\mathbb C})\text{ の鎖}) \\[2mm]
+\exp(-i(l-1)\theta_\mu)
+&= \exp\left((-i)\left(-\theta_\mu+l_{\mathbb R}\theta_\mu\right)_{\mathbb C}\right) &&(\because \text{上の }(l-1)_{\mathbb R}\theta_\mu\text{ の鎖}) \\
+&= \exp\left((-i)(-\theta_\mu)_{\mathbb C}\right)\exp(-il\theta_\mu) &&(\because \text{上の }\exp((-i)(x+y)_{\mathbb C})\text{ の鎖}) \\
+&= \exp(i\theta_\mu)\exp(-il\theta_\mu) &&(\because \text{上の }\exp((-i)(-x)_{\mathbb C})\text{ の鎖})
+\end{aligned}`),
+      paragraph(["である。"]),
+      paragraph([
         "Step 1（サイトごとの交換関係）。",
         math(String.raw`j \in \{1,\dots,M_{\mathrm{col}}\}`),
         " について次を示す。",
@@ -3143,7 +3184,7 @@ Z_jZ_j
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i(l+1)\theta_\mu)\,Y_l^{\sharp}
    &&(\because \text{有限和の添字の付け替え } l=j-1) \\
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i\theta_\mu)\exp(-il\theta_\mu)\,Y_l^{\sharp}
-   &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
+   &&(\because \text{準備で示した }\exp(-i(l+1)\theta_\mu)\text{ の鎖}) \\
 &= 2\,\exp(-i\theta_\mu)\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-il\theta_\mu)\,Y_l^{\sharp}
    &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\,\exp(-i\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\theta_\mu)\,Y_l^{\sharp}
@@ -3166,8 +3207,10 @@ Z_jZ_j
       displayMath(
         String.raw`\begin{aligned}
 \exp(-i(M_{\mathrm{col}}+1)\theta_\mu)\,Z_{M_{\mathrm{col}}+1}^{\sharp}
+&= \exp(-i\theta_\mu)\,\exp(-iM_{\mathrm{col}}\theta_\mu)\,Z_{M_{\mathrm{col}}+1}^{\sharp}
+   &&(\because \text{準備で示した }\exp(-i(l+1)\theta_\mu)\text{ の鎖},\ l\to M_{\mathrm{col}}) \\
 &= \exp(-iM_{\mathrm{col}}\theta_\mu)\,\exp(-i\theta_\mu)\,Z_{M_{\mathrm{col}}+1}^{\sharp}
-   &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
+   &&(\because \blkref{complex_numbers_form_a_field}) \\
 &= \exp(-iM_{\mathrm{col}}\theta_\mu)\,\exp(-i\theta_\mu)\,Z_1
    &&(\because Z_{M_{\mathrm{col}}+1}^{\sharp} := Z_1) \\
 &= 1\cdot\exp(-i\theta_\mu)\,Z_1
@@ -3195,7 +3238,7 @@ Z_jZ_j
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-i(l-1)\theta_\mu)\,Z_{l}^{\sharp}
    &&(\because \text{有限和の添字の付け替え } l = j+1) \\
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(i\theta_\mu)\exp(-il\theta_\mu)\,Z_{l}^{\sharp}
-   &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
+   &&(\because \text{準備で示した }\exp(-i(l-1)\theta_\mu)\text{ の鎖}) \\
 &= -2\,\exp(i\theta_\mu)\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-il\theta_\mu)\,Z_l^{\sharp}
    &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\,\exp(i\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\theta_\mu)\,Z_l^{\sharp}
@@ -9280,7 +9323,7 @@ j_{\mathbb R}\theta_\mu + j_{\mathbb R}\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\mu_{\mathbb R} + \nu_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ の分配法則}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \mathbb R\text{ で }-(-x)=x) \\
+&&(\because\ \blkref{real_double_negation}\ (a \to \mu_{\mathbb R}+\nu_{\mathbb R})) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\text{ を }0-(\mu+\nu)\text{ に、}\blkref{inclusion_zz_to_rr_preserves_sum}\text{ を }\mu+\nu\text{ に当てて }\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}\right)\text{。}\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -13496,7 +13539,7 @@ T\!\left(\hat\psi_\mu^\dagger\right)
 &= \left((-1)\,\hat\varepsilon_\mu\right)_{\mathbb{C}}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\bigr)\\
 &= \left(-\hat\varepsilon_\mu\right)_{\mathbb{C}}
-&&\bigl(\because\ \mathbb{R}\ \text{の}\ (-1)x = -x\bigr)
+&&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \hat\varepsilon_\mu)\bigr)
 \end{aligned}`),
       paragraph(["であるから"]),
       displayMath(String.raw`\begin{aligned}
