@@ -137,10 +137,10 @@ theorem finite_sum_of_real_differences_fintype {κ : Type*} [Fintype κ] (a b : 
   set e := Fintype.equivFin κ
   calc ∑ j, (a j - b j)
       = ∑ j : Fin (Fintype.card κ), (a (e.symm j) - b (e.symm j)) :=
-        (e.symm.sum_comp (fun j => a j - b j)).symm                           -- `κ` に番号を付ける
+        (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective (fun j => a j - b j))                           -- `κ` に番号を付ける
     _ = (∑ j : Fin (Fintype.card κ), a (e.symm j)) - ∑ j : Fin (Fintype.card κ), b (e.symm j) :=
         finite_sum_of_real_differences _ (fun j => a (e.symm j)) (fun j => b (e.symm j))   -- `finite_sum_of_real_differences`（`a_j → a(e^{-1}(j))`、`b_j → b(e^{-1}(j))`）
-    _ = (∑ j, a j) - ∑ j, b j := by rw [e.symm.sum_comp a, e.symm.sum_comp b]       -- 番号を外す
+    _ = (∑ j, a j) - ∑ j, b j := by rw [finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective a, finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective b]       -- 番号を外す
 
 /-- **`finite_sum_of_real_sums`** の帰納法の段の 5 行: `(α + β) + (x + y) = (α + x) + (β + y)`（人手の `a_{m+1}, b_{m+1}` が `x, y`）。ℝ の加法の結合律と交換律を 1 段ずつ。 -/
 theorem finite_sum_of_real_sums_step (α β x y : ℝ) :
@@ -196,16 +196,16 @@ theorem finite_sum_of_real_sums (m : ℕ) (a b : Fin m → ℝ) :
 
 /-- **`finite_sum_of_real_sums`**（添字が有限型 `κ` の和）。
 `finite_sum_of_real_scalar_multiples_fintype` と同じく、`κ` に `Fintype.equivFin κ` で番号を付け、`Fin (card κ)` の上の和として
-`finite_sum_of_real_sums` を当てる（番号を付ける段と外す段は mathlib の `Equiv.sum_comp` による）。 -/
+`finite_sum_of_real_sums` を当てる（番号を付ける段と外す段は `finset_sum_real_eq_finite_sum_over_numbering` による）。 -/
 theorem finite_sum_of_real_sums_fintype {κ : Type*} [Fintype κ] (a b : κ → ℝ) :
     ∑ j, (a j + b j) = (∑ j, a j) + ∑ j, b j := by
   set e := Fintype.equivFin κ
   calc ∑ j, (a j + b j)
       = ∑ j : Fin (Fintype.card κ), (a (e.symm j) + b (e.symm j)) :=
-        (e.symm.sum_comp (fun j => a j + b j)).symm                           -- `κ` に番号を付ける
+        (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective (fun j => a j + b j))                           -- `κ` に番号を付ける
     _ = (∑ j : Fin (Fintype.card κ), a (e.symm j)) + ∑ j : Fin (Fintype.card κ), b (e.symm j) :=
         finite_sum_of_real_sums _ (fun j => a (e.symm j)) (fun j => b (e.symm j))   -- `finite_sum_of_real_sums`（`a_j → a(e^{-1}(j))`、`b_j → b(e^{-1}(j))`）
-    _ = (∑ j, a j) + ∑ j, b j := by rw [e.symm.sum_comp a, e.symm.sum_comp b]       -- 番号を外す
+    _ = (∑ j, a j) + ∑ j, b j := by rw [finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective a, finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective b]       -- 番号を外す
 
 /-- 本文にブロックの無い補助（実数の `0` の有限和が `0` であること）（`m + 1` 項）: `Σ_{j=1}^{m+1} 0 = 0`。`m` についての帰納法。 -/
 theorem finite_sum_of_real_zeros_succ (m : ℕ) : ∑ _j : Fin (m + 1), (0 : ℝ) = 0 := by
@@ -267,7 +267,7 @@ theorem finite_double_sum_of_real_numbers_interchange (p q : ℕ) (a : Fin p →
 
 /-- **`finite_double_sum_of_real_numbers_interchange`**（添字が有限型 `κ`・`ι` の二重の和）。
 `finite_sum_of_real_sums_fintype` と同じく、`κ`・`ι` に `Fintype.equivFin` で番号を付け、`Fin (card κ)`・`Fin (card ι)` の上の和として
-`finite_double_sum_of_real_numbers_interchange` を当てる（番号を付ける段と外す段は mathlib の `Equiv.sum_comp` による）。 -/
+`finite_double_sum_of_real_numbers_interchange` を当てる（番号を付ける段と外す段は `finset_sum_real_eq_finite_sum_over_numbering` による）。 -/
 theorem finite_double_sum_of_real_numbers_interchange_fintype {κ ι : Type*} [Fintype κ] [Fintype ι]
     (a : κ → ι → ℝ) :
     ∑ k, ∑ l, a k l = ∑ l, ∑ k, a k l := by
@@ -275,14 +275,14 @@ theorem finite_double_sum_of_real_numbers_interchange_fintype {κ ι : Type*} [F
   set f := Fintype.equivFin ι
   calc ∑ k, ∑ l, a k l
       = ∑ k : Fin (Fintype.card κ), ∑ l, a (e.symm k) l :=
-        (e.symm.sum_comp (fun k => ∑ l, a k l)).symm                          -- `κ` に番号を付ける
+        (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective (fun k => ∑ l, a k l))                          -- `κ` に番号を付ける
     _ = ∑ k : Fin (Fintype.card κ), ∑ l : Fin (Fintype.card ι), a (e.symm k) (f.symm l) :=
-        Finset.sum_congr rfl fun k _ => (f.symm.sum_comp (fun l => a (e.symm k) l)).symm   -- `ι` に番号を付ける（各 `k` の項へ）
+        Finset.sum_congr rfl fun k _ => (finset_sum_real_eq_finite_sum_over_numbering _ f.symm.bijective (fun l => a (e.symm k) l))   -- `ι` に番号を付ける（各 `k` の項へ）
     _ = ∑ l : Fin (Fintype.card ι), ∑ k : Fin (Fintype.card κ), a (e.symm k) (f.symm l) :=
         finite_double_sum_of_real_numbers_interchange _ _ _                    -- `finite_double_sum_of_real_numbers_interchange`（`c_{k,l} → a(e^{-1}(k), f^{-1}(l))`）
     _ = ∑ l : Fin (Fintype.card ι), ∑ k, a k (f.symm l) :=
-        Finset.sum_congr rfl fun l _ => e.symm.sum_comp (fun k => a k (f.symm l))   -- `κ` の番号を外す（各 `l` の項へ）
-    _ = ∑ l, ∑ k, a k l := f.symm.sum_comp (fun l => ∑ k, a k l)               -- `ι` の番号を外す
+        Finset.sum_congr rfl fun l _ => (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective (fun k => a k (f.symm l))).symm   -- `κ` の番号を外す（各 `l` の項へ）
+    _ = ∑ l, ∑ k, a k l := (finset_sum_real_eq_finite_sum_over_numbering _ f.symm.bijective (fun l => ∑ k, a k l)).symm               -- `ι` の番号を外す
 
 /-- **`finite_sum_of_negated_real_numbers`**（`m + 1` 項）: `Σ_{j=1}^{m+1}(−x_j) = −Σ_{j=1}^{m+1} x_j`。`m` についての帰納法。 -/
 theorem finite_sum_of_negated_real_numbers_succ (m : ℕ) (x : Fin (m + 1) → ℝ) :
@@ -346,16 +346,16 @@ theorem finite_sum_of_real_scalar_multiples (m : ℕ) (c : ℝ) (x : Fin m → �
 
 /-- `finite_sum_of_real_scalar_multiples`（Lean だけの有限型添字への補助）。
 人手の和は添字 `1, …, m` の上の和なので、`κ` に `Fintype.equivFin κ` で番号を付け、`Fin (card κ)` の上の和として
-`finite_sum_of_real_scalar_multiples` を当てる（番号を付ける段と外す段は mathlib の `Equiv.sum_comp` による）。 -/
+`finite_sum_of_real_scalar_multiples` を当てる（番号を付ける段と外す段は `finset_sum_real_eq_finite_sum_over_numbering` による）。 -/
 theorem finite_sum_of_real_scalar_multiples_fintype {κ : Type*} [Fintype κ] (c : ℝ) (x : κ → ℝ) :
     ∑ j, c * x j = c * ∑ j, x j := by
   set e := Fintype.equivFin κ
   calc ∑ j, c * x j
       = ∑ j : Fin (Fintype.card κ), c * x (e.symm j) :=
-        (e.symm.sum_comp (fun j => c * x j)).symm                             -- `κ` に番号を付ける
+        (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective (fun j => c * x j))                             -- `κ` に番号を付ける
     _ = c * ∑ j : Fin (Fintype.card κ), x (e.symm j) :=
         finite_sum_of_real_scalar_multiples _ c (fun j => x (e.symm j))       -- `finite_sum_of_real_scalar_multiples`（`x_j → x(e^{-1}(j))`）
-    _ = c * ∑ j, x j := by rw [e.symm.sum_comp x]                             -- 番号を外す
+    _ = c * ∑ j, x j := by rw [finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective x]                             -- 番号を外す
 
 /-- **`finite_sum_of_nonnegative_reals_is_at_least_each_term`**（`m + 1` 項）:
 すべての `a_j ≥ 0` なら、すべての `k` について `Σ_{j=1}^{m+1} a_j ≥ a_k`。`m` についての帰納法。 -/
@@ -397,12 +397,12 @@ theorem finite_sum_of_nonnegative_reals_ge_term (m : ℕ) (a : Fin m → ℝ)
 
 /-- **`finite_sum_of_nonnegative_reals_is_at_least_each_term`**（添字が有限型 `κ` の和）。
 人手の和は添字 `1, …, m` の上の和なので、`κ` に `Fintype.equivFin κ` で番号を付け、`Fin (card κ)` の上の和として
-`finite_sum_of_nonnegative_reals_ge_term` を当てる（番号を付ける段と外す段は mathlib の `Equiv.sum_comp` による）。 -/
+`finite_sum_of_nonnegative_reals_ge_term` を当てる（番号を付ける段と外す段は `finset_sum_real_eq_finite_sum_over_numbering` による）。 -/
 theorem finite_sum_of_nonnegative_reals_ge_term_fintype {κ : Type*} [Fintype κ] (a : κ → ℝ)
     (ha : ∀ j, 0 ≤ a j) (k : κ) : ∑ j, a j ≥ a k := by
   set e := Fintype.equivFin κ
   calc ∑ j, a j
-      = ∑ j : Fin (Fintype.card κ), a (e.symm j) := (e.symm.sum_comp a).symm  -- `κ` に番号を付ける
+      = ∑ j : Fin (Fintype.card κ), a (e.symm j) := (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective a)  -- `κ` に番号を付ける
     _ ≥ a (e.symm (e k)) :=
         finite_sum_of_nonnegative_reals_ge_term _ (fun j => a (e.symm j)) (fun j => ha _) (e k)
                                                                               -- `finite_sum_of_nonnegative_reals_is_at_least_each_term`（`k → e(k)`）
@@ -441,15 +441,15 @@ theorem finite_sum_of_real_numbers_triangle_inequality (m : ℕ) (a : Fin m → 
   | succ m => exact finite_sum_of_real_numbers_triangle_inequality_succ m a
 
 /-- **`finite_sum_of_real_numbers_triangle_inequality`**（添字が有限型 `κ` の和）。
-`κ` に `Fintype.equivFin κ` で番号を付け、`Fin (card κ)` の上の和として当てる（番号を付ける段と外す段は mathlib の `Equiv.sum_comp` による）。 -/
+`κ` に `Fintype.equivFin κ` で番号を付け、`Fin (card κ)` の上の和として当てる（番号を付ける段と外す段は `finset_sum_real_eq_finite_sum_over_numbering` による）。 -/
 theorem finite_sum_of_real_numbers_triangle_inequality_fintype {κ : Type*} [Fintype κ] (a : κ → ℝ) :
     |∑ j, a j| ≤ ∑ j, |a j| := by
   set e := Fintype.equivFin κ
   calc |∑ j, a j|
-      = |∑ j : Fin (Fintype.card κ), a (e.symm j)| := by rw [e.symm.sum_comp a]  -- `κ` に番号を付ける
+      = |∑ j : Fin (Fintype.card κ), a (e.symm j)| := by rw [finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective a]  -- `κ` に番号を付ける
     _ ≤ ∑ j : Fin (Fintype.card κ), |a (e.symm j)| :=
         finite_sum_of_real_numbers_triangle_inequality _ _                    -- `finite_sum_of_real_numbers_triangle_inequality`
-    _ = ∑ j, |a j| := e.symm.sum_comp (fun j => |a j|)                        -- 番号を外す
+    _ = ∑ j, |a j| := (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective (fun j => |a j|)).symm                        -- 番号を外す
 
 /-- **`finite_sum_of_real_numbers_is_monotone`**（`m + 1` 項）: すべての `j` で `a_j ≤ b_j` なら `Σ a_j ≤ Σ b_j`。`m` についての帰納法。 -/
 theorem finite_sum_of_real_numbers_is_monotone_succ (m : ℕ) (a b : Fin (m + 1) → ℝ)
@@ -489,10 +489,10 @@ theorem finite_sum_of_real_numbers_is_monotone_fintype {κ : Type*} [Fintype κ]
     (hab : ∀ j, a j ≤ b j) : ∑ j, a j ≤ ∑ j, b j := by
   set e := Fintype.equivFin κ
   calc ∑ j, a j
-      = ∑ j : Fin (Fintype.card κ), a (e.symm j) := (e.symm.sum_comp a).symm  -- `κ` に番号を付ける
+      = ∑ j : Fin (Fintype.card κ), a (e.symm j) := (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective a)  -- `κ` に番号を付ける
     _ ≤ ∑ j : Fin (Fintype.card κ), b (e.symm j) :=
         finite_sum_of_real_numbers_is_monotone _ _ _ (fun j => hab _)         -- `finite_sum_of_real_numbers_is_monotone`
-    _ = ∑ j, b j := e.symm.sum_comp b                                         -- 番号を外す
+    _ = ∑ j, b j := (finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective b).symm                                         -- 番号を外す
 
 /-- **`finite_sum_of_real_numbers_moves_one_term_to_end`**: `Σ_{j=1}^{m+1} b_j = (Σ_{j=1}^{m} b_{δ^{m}_{k}(j)}) + b_k`。
 人手の `m ≥ 1` は Lean の `n + 1`（`b : Fin (n + 2) → ℝ`）。`n` についての帰納法（人手の `m` についての帰納法）。 -/

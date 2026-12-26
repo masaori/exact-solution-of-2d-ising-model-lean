@@ -127,7 +127,7 @@ private theorem real_sum_with_single_nonzero_term {ν : Type*} [Fintype ν] (r :
   obtain ⟨m, hm⟩ : ∃ m, Fintype.card ν = m + 1 :=
     Nat.exists_eq_succ_of_ne_zero (Fintype.card_pos_iff.2 ⟨k₀⟩).ne'
   let e : ν ≃ Fin (m + 1) := (Fintype.equivFin ν).trans (finCongr hm)
-  calc ∑ k, r k = ∑ j, r (e.symm j) := (Fintype.sum_equiv e.symm _ _ fun _ => rfl).symm
+  calc ∑ k, r k = ∑ j, r (e.symm j) := finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective r
     _ = r (e.symm (e k₀)) :=
         finite_sum_of_real_numbers_with_single_nonzero_term_succ m (fun j => r (e.symm j)) (e k₀) fun j hj =>
           h _ fun hk => hj (by rw [← hk, e.apply_symm_apply])

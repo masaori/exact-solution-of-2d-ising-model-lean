@@ -59,7 +59,7 @@ private theorem scalar_sum_zero_from_real_or_complex (j₀ : n) : (∑ _k : n, (
     simp only [map_sum, map_zero]
     calc (∑ _k : n, (0 : ℝ))
         = ∑ _k : Fin (m + 1), (0 : ℝ) := by
-          exact (Equiv.sum_comp e.symm (fun _ : n => (0 : ℝ))).symm
+          exact finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective (fun _ : n => (0 : ℝ))
       _ = ((((m + 1 : ℕ) : ℤ) : ℝ)) * 0 := finite_sum_of_constant_real_number (m + 1) 0 (Nat.succ_pos m)
       _ = 0 := real_times_zero_is_zero _
   · let f := RCLike.complexRingEquiv hC
@@ -95,7 +95,7 @@ theorem sum_over_index_with_single_nonzero_term (r : n → ℝ) (j₀ : n) (hr :
   obtain ⟨m, hm⟩ : ∃ m, Fintype.card n = m + 1 := Nat.exists_eq_succ_of_ne_zero Fintype.card_pos.ne'
   let e : n ≃ Fin (m + 1) := (Fintype.equivFin n).trans (finCongr hm)
   calc ∑ j, r j
-      = ∑ k : Fin (m + 1), r (e.symm k) := (Equiv.sum_comp e.symm r).symm  -- 添字を番号 `1, …, n` で読む
+      = ∑ k : Fin (m + 1), r (e.symm k) := finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective r  -- 添字を番号 `1, …, n` で読む
     _ = r (e.symm (e j₀)) :=                                                 -- `finite_sum_of_real_numbers_with_single_nonzero_term`
         finite_sum_of_real_numbers_with_single_nonzero_term_succ m (fun k => r (e.symm k)) (e j₀)
           (fun k hk => hr _ (fun h => hk (by rw [← h, Equiv.apply_symm_apply])))

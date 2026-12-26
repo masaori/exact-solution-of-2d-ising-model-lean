@@ -27,7 +27,7 @@
   `definition_of_cc` の和の段も mathlib の ℂ の和の定義と同じ式なので `rfl` である（`real_inclusion_add` と同じ）。
 - 有限型の添字の和 `real_inclusion_of_finite_sum_fintype`（添字の型が空でない）と `real_inclusion_of_finite_sum_fintype_or_empty`
   （添字の型が空でもよい。人手の `m = 0` に当たる）は、`κ` に `Fin (card κ)` の番号を付けて `real_inclusion_of_finite_sum` を当て、番号を外す
-  （番号付けの 2 段は mathlib の `Equiv.sum_comp` で、人手のどの行にも当たらない番号付けの埋め合わせである）。
+  （番号付けの 2 段は、複素数の和が mathlib の `Equiv.sum_comp`、実数の和が `finset_sum_real_eq_finite_sum_over_numbering` で、人手のどの行にも当たらない番号付けの埋め合わせである）。
   多重添字の集合 `𝓘_M`（Lean の `Conf M`）の上の和には、本文の `ν` で番号を付ける `real_inclusion_of_finite_sum_over_multi_indices`（`ClaimFiniteSumsOverMultiIndices.lean`）を使う。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
@@ -83,7 +83,7 @@ theorem real_inclusion_of_finite_sum_fintype {κ : Type*} [Fintype κ] [Nonempty
         (e.symm.sum_comp (fun j => ((r j : ℝ) : ℂ))).symm                          -- `κ` に番号を付ける
     _ = ((∑ i : Fin (m + 1), r (e.symm i) : ℝ) : ℂ) :=
         real_inclusion_of_finite_sum_succ m (fun i => r (e.symm i))               -- `real_inclusion_preserves_finite_sum`（`m → card κ`）
-    _ = ((∑ j, r j : ℝ) : ℂ) := by rw [e.symm.sum_comp r]                         -- 番号を外す
+    _ = ((∑ j, r j : ℝ) : ℂ) := by rw [finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective r]                         -- 番号を外す
 
 /-- **人手 `real_inclusion_preserves_finite_sum`**（添字が空でもよい有限型 `κ` の和。空なら人手の `m = 0`）。
 `κ` に固定した番号を付けて `Fin (card κ)` の上の和へ移し、`real_inclusion_of_finite_sum` を当てて番号を外す。 -/
@@ -95,6 +95,6 @@ theorem real_inclusion_of_finite_sum_fintype_or_empty {κ : Type*} [Fintype κ] 
         (e.symm.sum_comp (fun j => ((r j : ℝ) : ℂ))).symm                          -- `κ` に番号を付ける
     _ = ((∑ i : Fin (Fintype.card κ), r (e.symm i) : ℝ) : ℂ) :=
         real_inclusion_of_finite_sum (Fintype.card κ) (fun i => r (e.symm i))     -- `real_inclusion_preserves_finite_sum`（`m → card κ`）
-    _ = ((∑ j, r j : ℝ) : ℂ) := by rw [e.symm.sum_comp r]                         -- 番号を外す
+    _ = ((∑ j, r j : ℝ) : ℂ) := by rw [finset_sum_real_eq_finite_sum_over_numbering _ e.symm.bijective r]                         -- 番号を外す
 
 end Ising2D

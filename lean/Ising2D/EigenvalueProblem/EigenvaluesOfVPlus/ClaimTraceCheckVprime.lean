@@ -163,7 +163,9 @@ theorem exp_gval_step2_product {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : Chec
         rw [gval]                                       -- `eigenvalues_of_check_Vprime` の `ǧ` の定義
     _ = Real.exp (∑ j : Fin (r + 1), g (checkIdxOfFin j) * halfSign (ε j)) :=
         congrArg Real.exp
-          (Fintype.sum_equiv (Equiv.ofBijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩) _ _ hterm).symm
+          ((finset_sum_real_eq_finite_sum_over_numbering checkIdxOfFin
+              ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _).trans
+            (Finset.sum_congr rfl fun j _ => (hterm j).symm))
                                                         -- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌}` を `Σ_{μ=1}^{M_col}` へ。
                                                         -- Lean は `μ = finIndexToZZ M j` の全単射で添字を付け替える）
     _ = ∏ j : Fin (r + 1), Real.exp (g (checkIdxOfFin j) * halfSign (ε j)) :=
@@ -326,7 +328,9 @@ theorem exp_neg_gval_step3_product {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : 
         rw [gval]                                       -- `eigenvalues_of_check_Vprime` の `ǧ` の定義
     _ = Real.exp (-(∑ j : Fin (r + 1), g (checkIdxOfFin j) * halfSign (ε j))) :=
         congrArg (fun s : ℝ => Real.exp (-s))
-          (Fintype.sum_equiv (Equiv.ofBijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩) _ _ hterm).symm
+          ((finset_sum_real_eq_finite_sum_over_numbering checkIdxOfFin
+              ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _).trans
+            (Finset.sum_congr rfl fun j _ => (hterm j).symm))
                                                         -- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌}` を `Σ_{μ=1}^{M_col}` へ。
                                                         -- Lean は `μ = finIndexToZZ M j` の全単射で添字を付け替える）
     _ = Real.exp (∑ j : Fin (r + 1), -(g (checkIdxOfFin j) * halfSign (ε j))) := by

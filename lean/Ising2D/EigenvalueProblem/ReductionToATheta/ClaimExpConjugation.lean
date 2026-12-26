@@ -135,8 +135,8 @@ private theorem finite_sum_smul_range_tensorPow (c : ℂ) (N : ℕ) (X : ℕ →
 /-- `finite_sum_of_real_scalar_multiples` を、有限集合の元に番号を付けて述べたもの。 -/
 private theorem finite_sum_of_real_scalar_multiples_finset {α : Type*} (s : Finset α) (c : ℝ) (x : α → ℝ) :
     ∑ i ∈ s, c * x i = c * ∑ i ∈ s, x i := by
-  rw [← Finset.sum_coe_sort s, ← Finset.sum_coe_sort s x, ← Equiv.sum_comp s.equivFin.symm,
-    ← Equiv.sum_comp s.equivFin.symm (fun i : s => x i)]
+  rw [← Finset.sum_coe_sort s, ← Finset.sum_coe_sort s x, finset_sum_real_eq_finite_sum_over_numbering _ s.equivFin.symm.bijective,
+    finset_sum_real_eq_finite_sum_over_numbering _ s.equivFin.symm.bijective (fun i : s => x i)]
   exact finite_sum_of_real_scalar_multiples _ c _
 
 /-- 本文 `<ad_binomial>` の証明の準備 `(-X)^l X = -(-X)^{l+1}`。 -/

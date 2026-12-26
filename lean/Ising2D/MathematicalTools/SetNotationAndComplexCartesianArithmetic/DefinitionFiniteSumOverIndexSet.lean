@@ -73,4 +73,50 @@ theorem finset_sum_fin_real_eq_finite_sum_of_real_numbers :
     -- `Fin m` の元 `i` と、値を同じくする `Fin (m+1)` の元は同じ像を持つ（定義どおり）
     exact Finset.sum_congr rfl fun i _ => (hw i (Fin.castSucc i) rfl).symm
 
+/-- 本文にブロックの無い補助（有限集合の上の実数の `Finset.sum` と、番号を付けた和の一致）: `σ : Fin n → ι` が `ι` の元に番号を付ける全単射なら、
+Lean の `ι` の元の全体の上の `Finset.sum` は、本文が有限集合の上の和の定義に使う `Σ_{k=1}^{n} a(σ(k))` に等しい。
+`n` についての帰納法で、値の集合 `{σ(1),…,σ(n+1)}` を `{σ(1),…,σ(n)}` に `σ(n+1)` を加えたものと見て、和の帰納の式を 1 項ずつ当てる。 -/
+theorem finset_sum_real_eq_finite_sum_over_numbering {ι : Type*} [Fintype ι] {n : ℕ} (σ : Fin n → ι)
+    (hσ : Function.Bijective σ) (a : ι → ℝ) : ∑ i, a i = ∑ k, a (σ k) := by
+  -- 値の集合の上の和についての帰納法（`σ` は単射だけを使う）
+  have key : ∀ (m : ℕ) (τ : Fin m → ι) (hτ : Function.Injective τ),
+      ∑ i ∈ Finset.univ.map ⟨τ, hτ⟩, a i = ∑ k, a (τ k) := by
+    intro m
+    induction m with
+    | zero => intro τ hτ; rfl
+    | succ m ih =>
+      intro τ hτ
+      have hτ' : Function.Injective fun k : Fin m => τ k.castSucc := fun k l h =>
+        Fin.castSucc_injective m (hτ h)
+      have hnot : τ (Fin.last m) ∉ Finset.univ.map ⟨fun k : Fin m => τ k.castSucc, hτ'⟩ := by
+        intro h
+        obtain ⟨k, _, hk⟩ := Finset.mem_map.mp h
+        exact absurd (hτ hk) (Fin.castSucc_lt_last k).ne
+      have hset : Finset.univ.map ⟨τ, hτ⟩
+          = Finset.cons (τ (Fin.last m)) (Finset.univ.map ⟨fun k : Fin m => τ k.castSucc, hτ'⟩) hnot := by
+        ext i
+        constructor
+        · intro h
+          obtain ⟨k, _, hk⟩ := Finset.mem_map.mp h
+          refine Finset.mem_cons.mpr (Fin.lastCases (motive := fun k => τ k = i → _) ?_ ?_ k hk)
+          · exact fun h => Or.inl h.symm
+          · exact fun j h => Or.inr (Finset.mem_map.mpr ⟨j, Finset.mem_univ j, h⟩)
+        · intro h
+          rcases Finset.mem_cons.mp h with h | h
+          · exact Finset.mem_map.mpr ⟨Fin.last m, Finset.mem_univ _, h.symm⟩
+          · obtain ⟨j, _, hj⟩ := Finset.mem_map.mp h
+            exact Finset.mem_map.mpr ⟨j.castSucc, Finset.mem_univ _, hj⟩
+      calc ∑ i ∈ Finset.univ.map ⟨τ, hτ⟩, a i
+          = a (τ (Fin.last m)) + ∑ i ∈ Finset.univ.map ⟨fun k : Fin m => τ k.castSucc, hτ'⟩, a i := by
+            rw [hset, Finset.sum_cons]                                    -- 集合に元を 1 つ加えた和
+        _ = a (τ (Fin.last m)) + ∑ k : Fin m, a (τ k.castSucc) := by rw [ih _ hτ']   -- 帰納法の仮定
+        _ = (∑ k : Fin m, a (τ k.castSucc)) + a (τ (Fin.last m)) := add_comm _ _      -- ℝ の加法の交換律
+        _ = ∑ k, a (τ k) := (Fin.sum_univ_castSucc fun k => a (τ k)).symm    -- 和の帰納の式
+  have huniv : (Finset.univ : Finset ι) = Finset.univ.map ⟨σ, hσ.1⟩ := by
+    refine (Finset.eq_univ_iff_forall.mpr fun i => ?_).symm
+    obtain ⟨k, hk⟩ := hσ.2 i
+    exact Finset.mem_map.mpr ⟨k, Finset.mem_univ k, hk⟩
+  rw [huniv]
+  exact key n σ hσ.1
+
 end Ising2D
