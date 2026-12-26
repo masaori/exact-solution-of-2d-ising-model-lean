@@ -22,42 +22,6 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Compl
 
 namespace Ising2D
 
-/-- `det B ≠ 0_ℂ` の 2×2 行列で、Lean の記号 `B⁻¹` が `def_invertible_elements_of_R` の逆元の条件 `B⁻¹ B = I` を満たすこと。
-mathlib の `B⁻¹` の定義（行列式の逆元と余因子の行列の積）を開き、成分ごとに計算する。 -/
-theorem inverse_symbol_is_left_inverse_two_by_two (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B.det ≠ 0) :
-    B⁻¹ * B = 1 := by
-  have hu : IsUnit B.det := isUnit_iff_ne_zero.2 hB
-  obtain ⟨v, hv, hvd⟩ : ∃ v : ℂ, Ring.inverse B.det = v ∧ v * B.det = 1 := by
-    refine ⟨_, dif_pos hu, ?_⟩
-    have h : ∀ w : ℂˣ, (w : ℂ) = B.det → ((w⁻¹ : ℂˣ) : ℂ) * B.det = 1 := by
-      rintro ⟨a, b, hab, hba⟩ hw
-      exact hw ▸ hba
-    exact h hu.unit hu.unit_spec
-  have hadj : B.adjugate = !![B 1 1, -B 0 1; -B 1 0, B 0 0] := by
-    ext i j
-    rw [Matrix.adjugate_apply, Matrix.det_fin_two]
-    fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.updateRow_apply, Pi.single_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, zero_ne_one,
-        one_ne_zero, if_false] <;>
-      complex_by_components
-  have hdef : B⁻¹ = v • !![B 1 1, -B 0 1; -B 1 0, B 0 0] := by
-    rw [← hv, ← hadj]
-    rfl
-  rw [Matrix.det_fin_two] at hvd
-  rw [hdef]
-  ext i j
-  rw [Matrix.mul_apply, Fin.sum_univ_two]
-  fin_cases i <;> fin_cases j
-  · change v * B 1 1 * B 0 0 + v * -B 0 1 * B 1 0 = 1
-    exact Eq.trans (by complex_by_components) hvd
-  · change v * B 1 1 * B 0 1 + v * -B 0 1 * B 1 1 = 0
-    complex_by_components
-  · change v * -B 1 0 * B 0 0 + v * B 0 0 * B 1 0 = 0
-    complex_by_components
-  · change v * -B 1 0 * B 0 1 + v * B 0 0 * B 1 1 = 1
-    exact Eq.trans (by complex_by_components) hvd
-
 /-- 本文 `gamma_at_zero_mode` の第一の等式の鎖。 -/
 theorem gamma1R_integer_zero_mode (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
     gamma1R P.const (thetaInteger M (inclusionNNtoZZ M)) = gamma1R P.const 0 := by

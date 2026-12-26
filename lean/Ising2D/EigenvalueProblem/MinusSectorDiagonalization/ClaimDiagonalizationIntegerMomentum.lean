@@ -1,4 +1,5 @@
 /- 本文 `diagonalization_of_A_theta_integer_momentum` の具体版。 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTwoSidedInverseOfTwoByTwo
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDiagonalizationPDGeneralTheta
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGammaPositiveGeneralTheta
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGamma2IntegerMomentumNonzero

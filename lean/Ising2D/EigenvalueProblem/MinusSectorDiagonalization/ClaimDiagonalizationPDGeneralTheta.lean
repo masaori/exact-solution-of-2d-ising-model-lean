@@ -147,7 +147,7 @@ private theorem complex_div_ne_zero_of_ne_zero {z w : ℂ} (hz : z ≠ 0) (hw : 
     rw [h, show w * 0 = 0 by complex_by_components] at h1
     exact zero_ne_one (α := ℝ) (congrArg Complex.re h1)
   rw [div_eq_mul_inv]
-  exact fun h => (complex_eq_zero_or_eq_zero_of_mul_eq_zero _ _ h).elim hz hinv
+  exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ hz hinv
 
 private theorem aGeneralPmat_mul (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)
     (θ : ℝ) (hγ : gamma2 P.const θ ≠ 0) :
@@ -325,7 +325,7 @@ private theorem aGeneralPmat_det_ne_zero (P : IsingParam) {M : ℤ} (hM : 2 ≤ 
     norm_num at hre
   have hnegρ : -((absGamma2 P.const θ : ℝ) : ℂ) ≠ 0 := by
     rw [← neg_one_mul]
-    exact fun h => (complex_eq_zero_or_eq_zero_of_mul_eq_zero _ _ h).elim hm1 hρ
+    exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ hm1 hρ
   rw [aGeneralPmat_det_formula P hM θ hγ]
   exact complex_div_ne_zero_of_ne_zero hnegρ (aGeneralW_ne_zero P hM θ hγ)
 

@@ -57,29 +57,13 @@ theorem complex_two_mul_by_components (z : ℂ) : 2 * z = z + z := by
   have him : (2 : ℝ) * z.im + 0 * z.re = z.im + z.im := by ring
   exact Complex.ext hre him
 
-/-- 積が `0_ℂ` なら、どちらかの因子が `0_ℂ` である（`|zw|^2 = |z|^2|w|^2` を実部と虚部で書いた実数の等式）。 -/
+/-- 積が `0_ℂ` なら、どちらかの因子が `0_ℂ` である（`multiplicative_group_of_cc` の「`ℂ^×` が積について閉じること」の対偶）。 -/
 theorem complex_eq_zero_or_eq_zero_of_mul_eq_zero (z w : ℂ) (h : z * w = 0) : z = 0 ∨ w = 0 := by
   by_cases hz : z = 0
   · exact Or.inl hz
   · by_cases hw : w = 0
     · exact Or.inr hw
-    · exfalso
-      have hre : z.re * w.re - z.im * w.im = 0 := congrArg Complex.re h
-      have him : z.re * w.im + z.im * w.re = 0 := congrArg Complex.im h
-      have hprod : (z.re * z.re + z.im * z.im) * (w.re * w.re + w.im * w.im) = 0 := by
-        have e : (z.re * z.re + z.im * z.im) * (w.re * w.re + w.im * w.im)
-            = (z.re * w.re - z.im * w.im) * (z.re * w.re - z.im * w.im)
-              + (z.re * w.im + z.im * w.re) * (z.re * w.im + z.im * w.re) := by ring
-        rw [e, hre, him]; ring
-      have key : ∀ u : ℂ, u ≠ 0 → 0 < u.re * u.re + u.im * u.im := fun u hu => by
-        by_contra hle
-        have h1 := mul_self_nonneg u.re
-        have h2 := mul_self_nonneg u.im
-        exact hu (Complex.ext (mul_self_eq_zero.mp (by linarith)) (mul_self_eq_zero.mp (by linarith)))
-      have hinv := mul_inv_cancel₀ (ne_of_gt (key w hw))
-      have h0 : z.re * z.re + z.im * z.im = 0 := by
-        linear_combination (w.re * w.re + w.im * w.im)⁻¹ * hprod - (z.re * z.re + z.im * z.im) * hinv
-      exact ne_of_gt (key z hz) h0
+    · exact (multiplicative_group_of_cc_chain_mul_ne_zero z w hz hw h).elim
 
 /-- `y ≠ 0` のとき `(x / y)_ℂ = x_ℂ / y_ℂ`（商と逆数の定義へ戻し、対の成分の積を計算する）。 -/
 theorem real_inclusion_div_by_components (x y : ℝ) (hy : y ≠ 0) :
