@@ -6,7 +6,7 @@ namespace Ising2D
 /-- **人手 `real_cos_sin_and_pi_used_without_proof`**: Euler の公式。 -/
 theorem imported_real_euler (θ : ℝ) :
     Complex.exp (Complex.I * (θ : ℂ)) = (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) := by
-  -- mathlib の公式は `i` を実数の右に掛けた形なので、`r_ℂ i = i r_ℂ` を成分で確かめて本文の向きに直す
+  -- 本文に無い Lean だけの読み替え: mathlib の公式は `i` を実数の右に掛けた形なので、両辺の成分を比べて本文の向きに直す
   have hI : ∀ r : ℝ, (r : ℂ) * Complex.I = Complex.I * (r : ℂ) := fun r =>
     Complex.ext (by rw [Complex.mul_re, Complex.mul_re]; ring) (by rw [Complex.mul_im, Complex.mul_im]; ring)
   calc Complex.exp (Complex.I * (θ : ℂ))

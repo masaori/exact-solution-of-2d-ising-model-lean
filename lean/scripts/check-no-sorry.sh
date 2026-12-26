@@ -2852,7 +2852,6 @@ targets=(
   Ising2D.VPlusData.eta_univ_eq_one_of_trace_pos_step7
   Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos_step7
   Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos
-  Ising2D.expPhase_conj
   Ising2D.checkPhase_conj_star
   Ising2D.checkZ_conjTranspose
   Ising2D.checkY_conjTranspose

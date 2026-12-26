@@ -36,9 +36,9 @@
   有限型の添字の二重の和には `_fintype` を置く。
 * `finite_sum_of_real_zeros_succ` の `m = 1` の 1 行と帰納法の段の 3 行、`finite_sum_of_real_zeros` の `m = 0` の 1 行は、人手の行と 1 対 1 の `calc` である。
 * `finite_sum_of_negated_real_numbers_succ` の `m = 1` の 2 行と帰納法の段の 4 行は、人手の行と 1 対 1 の `calc` である。
-  人手の 1 行 `real_negation_of_sum_is_sum_of_negations`（文字を `p, q` に替える）を右辺から左辺へ当てる行は、同じ名前の具体版の定理を右辺から左辺へ使う 1 段である。`m = 0`（空の和）は人手の 3 行と 1 対 1 の `calc` である（`finite_sum_of_negated_real_numbers`。その段の `-0 = 0` は mathlib の `neg_zero` ではなく `real_negation_of_zero_is_zero`）。
+  人手の 1 行 `real_negation_of_sum_is_sum_of_negations`（文字を `p, q` に替える）を右辺から左辺へ当てる行は、同じ名前の具体版の定理を右辺から左辺へ使う 1 段である。`m = 0`（空の和）は人手の範囲外で、Lean だけの `calc` で閉じる（`finite_sum_of_negated_real_numbers`。その段の `-0 = 0` は `0 + 0 = 0` と加法の逆元から示す）。
 * `finite_sum_of_real_scalar_multiples_succ` の `m = 1` の 2 行と帰納法の段の 4 行は、人手の行と 1 対 1 の `calc` である。
-  人手の 1 行「ℝ の分配律 `ca + cb = c(a + b)`」は mathlib の `mul_add` を右辺から左辺へ使う 1 段である。`m = 0`（空の和）は人手の 3 行と 1 対 1 の `calc` で、`c · 0 = 0` は `real_times_zero_is_zero` である（`finite_sum_of_real_scalar_multiples`）。
+  人手の 1 行「ℝ の分配律 `ca + cb = c(a + b)`」は mathlib の `mul_add` を右辺から左辺へ使う 1 段である。`m = 0`（空の和）は人手の範囲外で、Lean だけの `calc` で閉じる（`finite_sum_of_real_scalar_multiples`。その段の `c · 0 = 0` は分配律から示す）。
   有限型の添字の和には、`finite_sum_of_nonnegative_reals_ge_term_fintype` と同じく番号を付けて当てる `finite_sum_of_real_scalar_multiples_fintype` を置く。
 * `finite_sum_of_nonnegative_reals_ge_term_succ` は人手と同じく、`k ≤ m`（Lean の `Fin.castSucc k'`）と `k = m + 1`（`Fin.last`）に分け、
   それぞれ人手の 4 行と 1 対 1 の `calc` にした。`k = m + 1` の前置き `Σ_{j=1}^{m} a_j ≥ a_1 ≥ 0` は帰納法の仮定を `k → 1`（Lean の `0`）で使う。

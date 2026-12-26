@@ -115,6 +115,11 @@ noncomputable def ZY : Fin M ⊕ Fin M → TensorPow M
 @[simp] theorem ZY_inl (m : Fin M) : ZY (Sum.inl m) = Z m := rfl
 @[simp] theorem ZY_inr (m : Fin M) : ZY (Sum.inr m) = Y m := rfl
 
+/-- `[Y_μ, Z_ν]₊ = 0`（`anticomm_Z_Y` の対称版）。 -/
+theorem anticomm_Y_Z (μ ν : Fin M) : acomm (Y μ) (Z ν) = 0 := by
+  rw [acomm_comm_tensorPow]
+  exact anticomm_Z_Y ν μ
+
 /-- **`ZY` は Clifford 関係 `[e_a, e_b]₊ = 2 δ_{ab} I` を満たす。**
 
 `parts/006_ZとYの反交換関係/000_claim_...` (`<anticommutator_of_Z_and_Y>`) の 3 式

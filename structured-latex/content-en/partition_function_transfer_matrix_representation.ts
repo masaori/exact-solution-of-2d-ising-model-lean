@@ -697,22 +697,16 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
         "As a preparation, we show ",
         math(String.raw`\prod_{k=1}^{n} \exp(x_k) = \exp\!\left(\sum_{k=1}^{n} x_k\right)`),
         " for any ",
-        math(String.raw`n \in \mathbb{Z}_{\ge 0}`),
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
         " and ",
         math(String.raw`x_1,\dots,x_n \in \mathbb{R}`),
         " by induction on ",
         math(String.raw`n`),
         ". For ",
-        math(String.raw`n = 0`),
-        ", it holds, since the product without factors is ",
-        math(String.raw`1`),
-        ", the sum without terms is ",
-        math(String.raw`0`),
-        ", and ",
-        math(String.raw`\exp(0) = 1`),
-        " (",
-        ref("scalar_exp_zero"),
-        "). Assume that it holds for ",
+        math(String.raw`n = 1`),
+        ", both sides are ",
+        math(String.raw`\exp(x_1)`),
+        ". Assume that it holds for ",
         math(String.raw`n`),
         ".",
       ]),
@@ -3494,7 +3488,7 @@ A
 &= \left(\exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \left(\prod_{m=1}^{M_{\mathrm{col}}}\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
-   &&(\because \blkref{theorem_exp_product}\text{ with }n=1,\ K=\mathbb{R}\text{ applied repeatedly to the finite sum; for a sum without terms, }\blkref{scalar_exp_zero}) \\
+   &&(\because \blkref{theorem_exp_product}\text{ with }n=1,\ K=\mathbb{R}\text{ applied repeatedly to the finite sum}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{real_inclusion_preserves_finite_product}\ (m \to M_{\mathrm{col}}\text{, }r_m \to \exp(K_2(\mu(m)\mu'(m))))) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}} A_{i_m j_m}

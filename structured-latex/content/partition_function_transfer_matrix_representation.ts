@@ -683,7 +683,7 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
       paragraph(["中間目標: 指数の積を指数の和へ。"]),
       paragraph([
         "準備として、任意の ",
-        math(String.raw`n \in \mathbb{Z}_{\ge 0}`),
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
         " と ",
         math(String.raw`x_1,\dots,x_n \in \mathbb{R}`),
         " について ",
@@ -691,16 +691,10 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
         " を ",
         math(String.raw`n`),
         " についての帰納法で示す。",
-        math(String.raw`n = 0`),
-        " のときは、項の無い積は ",
-        math(String.raw`1`),
-        "、項の無い和は ",
-        math(String.raw`0`),
-        " で、",
-        math(String.raw`\exp(0) = 1`),
-        "（",
-        ref("scalar_exp_zero"),
-        "）なので成り立つ。",
+        math(String.raw`n = 1`),
+        " のときは両辺とも ",
+        math(String.raw`\exp(x_1)`),
+        " である。",
         math(String.raw`n`),
         " で成り立つとする。",
       ]),
@@ -3448,7 +3442,7 @@ A
 &= \left(\exp\!\left(\sum_{m=1}^{M_{\mathrm{col}}} K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \left(\prod_{m=1}^{M_{\mathrm{col}}}\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
-   &&(\because \blkref{theorem_exp_product}\text{ を }n=1,\ K=\mathbb{R}\text{ で有限和へ繰り返し適用。項の無い和では }\blkref{scalar_exp_zero}) \\
+   &&(\because \blkref{theorem_exp_product}\text{ を }n=1,\ K=\mathbb{R}\text{ で有限和へ繰り返し適用}) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{real_inclusion_preserves_finite_product}\ (m \to M_{\mathrm{col}}\text{、}r_m \to \exp(K_2(\mu(m)\mu'(m))))) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}} A_{i_m j_m}

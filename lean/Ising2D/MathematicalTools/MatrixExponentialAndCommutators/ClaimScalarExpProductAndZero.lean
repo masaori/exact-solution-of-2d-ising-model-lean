@@ -243,15 +243,20 @@ theorem real_scalar_exp_zero : Real.exp 0 = 1 :=
                                                       -- 上の `exp([0]_ℝ) = [1]_ℝ`
     _ = 1 := rfl                                      -- `def_one_by_one_matrix`
 
-/-- `theorem_exp_product` を `n = 1`、`K = ℝ` で有限和へ繰り返し当てる: `exp(Σ_{i∈s} x_i) = Π_{i∈s} exp(x_i)`
-（`s` の元の数についての帰納法。空の和は `exp(0) = 1`）。 -/
+/-- `theorem_exp_product` を `n = 1`、`K = ℝ` で有限和へ繰り返し当てる: `exp(Σ_{i∈s} x_i) = Π_{i∈s} exp(x_i)`。
+本文と同じく 1 項の和から始める帰納法で示す。項の無い和は本文の範囲外で、`exp(0)exp(0) = exp(0 + 0) = exp(0)` を
+`exp(0)` で割って閉じる。 -/
 theorem real_exp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (x : ι → ℝ) :
     Real.exp (∑ i ∈ s, x i) = ∏ i ∈ s, Real.exp (x i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.prod_empty, real_scalar_exp_zero]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.prod_insert ha, real_exp_add_of_exp_product, ih]
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · have h : Real.exp 0 * Real.exp 0 = Real.exp 0 * 1 := by
+      rw [← real_exp_add_of_exp_product, add_zero, mul_one]
+    rw [Finset.sum_empty, Finset.prod_empty]
+    exact mul_left_cancel₀ (Real.exp_ne_zero 0) h                -- 本文の範囲外（項の無い和）
+  · induction hs using Finset.Nonempty.cons_induction with
+    | singleton a => rw [Finset.sum_singleton, Finset.prod_singleton]   -- 1 項の和は両辺とも `exp(x_a)`
+    | cons a s ha hs ih =>
+      rw [Finset.sum_cons, Finset.prod_cons, real_exp_add_of_exp_product, ih]
 
 /-! ## `K = ℂ` -/
 

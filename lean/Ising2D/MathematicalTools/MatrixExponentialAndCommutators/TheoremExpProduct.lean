@@ -39,8 +39,7 @@
 - 本文を引く側が `n = 1` で使う形（`K = ℝ` の `exp(a+b) = exp(a)exp(b)` と `K = ℂ` の同じ式）は、`Mat(1, K)` の行列
   `[a]`・`[b]` に `matrix_exp_product` を当てて `(1,1)` 成分を読む `scalar_exp_add_of_exp_product` から、
   `real_exp_add_of_exp_product`・`complex_exp_add_of_exp_product` として出す。有限和へ繰り返し当てる形は
-  `real_exp_finset_sum_of_exp_product`（有限集合の元の数についての帰納法。空の和で `scalar_exp_zero` を使うので
-  `ClaimScalarExpProductAndZero.lean` に置く）である。
+  `real_exp_finset_sum_of_exp_product`（`ClaimScalarExpProductAndZero.lean`。1 項の和から始める、項の数についての帰納法）である。
 -/
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleDistributesOverMatrixDifference
