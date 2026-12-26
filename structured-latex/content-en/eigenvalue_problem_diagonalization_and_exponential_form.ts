@@ -1856,8 +1856,14 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a\to\mu,b\to\nu)\text{ from right to left}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-(\mu+\nu-1)_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to\mu+\nu,b\to1)\text{ from right to left}\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(0_{\mathbb R}-(\mu+\nu-1)_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{: }-x=0_{\mathbb R}-x\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z})-\iota_{\mathbb Z\to\mathbb R}(\mu+\nu-1)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\text{: }\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}):=0_{\mathbb R}\text{ and the image notation of }\blkref{def_theta_tilde}\text{ from right to left}\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(\iota_{\mathbb Z\to\mathbb R}\left(0_{\mathbb Z}-(\mu+\nu-1)\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to0_{\mathbb Z},b\to\mu+\nu-1)\text{ from right to left}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-(\mu+\nu-1)\right)_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_negation}\ (a\to\mu+\nu-1)\text{ from right to left}\bigr) \\
+&&\bigl(\because\ \mathbb Z\text{: }0_{\mathbb Z}-x=-x\text{. The image notation is that of }\blkref{def_theta_tilde}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \kappa:=-(\mu+\nu-1)\text{ by its definition and the image notation of }\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}

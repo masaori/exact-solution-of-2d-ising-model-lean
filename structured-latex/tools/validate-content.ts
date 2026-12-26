@@ -236,6 +236,10 @@ function collectRefTargets(block: ConvertedBlock, file: string, out: RefUse[]): 
 function walkRefs(nodes: readonly Node[], blockId: string, file: string, out: RefUse[]): void {
   for (const node of nodes) {
     if (node.type === "ref") out.push({ target: node.target, blockId, file });
+    // 式の中からブロックを引く \blkref{ラベル} は型検査に掛からないので、ref と同じくここで解決を確かめる。
+    if (node.type === "math" || node.type === "displayMath") {
+      for (const m of node.tex.matchAll(/\\blkref\{([^}]+)\}/g)) out.push({ target: m[1] ?? "", blockId, file });
+    }
     if (node.type === "paragraph") walkRefs(node.children, blockId, file, out);
     if (node.type === "list") node.items.forEach((item) => walkRefs(item, blockId, file, out));
   }

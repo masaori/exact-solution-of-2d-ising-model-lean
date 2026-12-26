@@ -1842,8 +1842,14 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a\to\mu,b\to\nu)\text{ を右辺から左辺へ}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-(\mu+\nu-1)_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to\mu+\nu,b\to1)\text{ を右辺から左辺へ}\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(0_{\mathbb R}-(\mu+\nu-1)_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ で }-x=0_{\mathbb R}-x\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z})-\iota_{\mathbb Z\to\mathbb R}(\mu+\nu-1)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\text{ の }\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}):=0_{\mathbb R}\text{ と、像の記法 }\blkref{def_theta_tilde}\text{ を右辺から左辺へ}\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(\iota_{\mathbb Z\to\mathbb R}\left(0_{\mathbb Z}-(\mu+\nu-1)\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to0_{\mathbb Z},b\to\mu+\nu-1)\text{ を右辺から左辺へ}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-(\mu+\nu-1)\right)_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_negation}\ (a\to\mu+\nu-1)\text{ を右辺から左辺へ}\bigr) \\
+&&\bigl(\because\ \mathbb Z\text{ で }0_{\mathbb Z}-x=-x\text{。像の記法は }\blkref{def_theta_tilde}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \kappa:=-(\mu+\nu-1)\text{ の定義と像の記法 }\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}

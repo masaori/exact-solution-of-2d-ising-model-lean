@@ -136,7 +136,7 @@ theorem deltaMod_neg_sub_one (M : ℕ) (μ ν : ℤ) :
   simp only [dvd_neg]
 
 /-- **準備 2 の実数の鎖**: `j_ℝθ~_μ + j_ℝθ~_ν = -(2π j_ℝ κ_ℝ / (M_col)_ℝ)`（`κ = -(μ+ν-1)`）。
-人手の `j` は Lean の `k` である。人手の 24 行のうち `κ` を置く 1 行を除く 23 行に 1 段ずつ対応する（`2π` は Lean では積 `2 * Real.pi`）。 -/
+人手の `j` は Lean の `k` である。人手の 27 行のうち `κ` を置く 1 行を除く 26 行に対応する。符号反転の像の 4 行は補助の補題の 1 段にまとめ、ほかの行は 1 段ずつである（`2π` は Lean では積 `2 * Real.pi`）。 -/
 theorem anticomm_exponent_real_chain (k μ ν : ℤ) :
     (k : ℝ) * thetaTilde M μ + (k : ℝ) * thetaTilde M ν
       = -(2 * Real.pi * (k : ℝ) * ((-(μ + ν - 1) : ℤ) : ℝ) / ((inclusionNNtoZZ M : ℤ) : ℝ)) :=
@@ -180,7 +180,7 @@ theorem anticomm_exponent_real_chain (k μ ν : ℤ) :
     _ = (k : ℝ) * (2 * Real.pi * (-(-((μ + ν - 1 : ℤ) : ℝ))) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
         rw [inclusion_zz_to_rr_preserves_difference (μ + ν) 1]       -- `inclusion_zz_to_rr_preserves_difference`（`a → μ + ν`, `b → 1_ℤ`）を右辺から左辺へ
     _ = (k : ℝ) * (2 * Real.pi * (-((-(μ + ν - 1) : ℤ) : ℝ)) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := by
-        rw [inclusion_zz_to_rr_preserves_negation (μ + ν - 1)]       -- `inclusion_zz_to_rr_preserves_negation`（`a → (μ + ν) - 1_ℤ`）を右辺から左辺へ
+        rw [inclusion_zz_to_rr_preserves_negation (μ + ν - 1)]       -- 人手の 4 行（`-x = 0_ℝ - x`、`ι(0_ℤ) := 0_ℝ`、`inclusion_zz_to_rr_preserves_difference`、`0_ℤ - x = -x`）を補助の補題の `calc` が 1 行ずつ示す
                                                                       -- 人手の次の行 `κ := -(μ+ν-1)`・`κ_ℝ = ι(κ)` は、Lean では `κ` を置かず式のまま書くので段が無い
     _ = (k : ℝ) * (2 * Real.pi * (-((-(μ + ν - 1) : ℤ) : ℝ))) / ((inclusionNNtoZZ M : ℤ) : ℝ) :=
         (mul_div_assoc _ _ _).symm                                    -- `a(b/c) = (ab)/c`

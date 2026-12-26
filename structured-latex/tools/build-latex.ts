@@ -319,17 +319,20 @@ if (result.status !== 0) {
 // 実測: `\cref{lab:missing}` を含む文書でも tectonic の終了コードは 0、stdout に警告は無い。
 const logText = readFileSync(join(buildDir, `${documentName}.log`), "utf8");
 
+// TeX はログの行を 79 文字で折り返す。折り返しをつなげないと、長いラベルの警告を見逃す。
+const unwrappedLogText = logText.replace(/(.{79})\n/g, "$1");
+
 // 1. 未解決参照。
 const undefinedRefs = [
-  ...logText.matchAll(/Reference `([^']+)' on page [^ ]+ undefined/g),
+  ...unwrappedLogText.matchAll(/Reference `([^']+)' on page [^ ]+ undefined/g),
 ].map((m) => m[1]);
 if (undefinedRefs.length > 0) {
   throw new Error(`PDF に未解決参照が残っている: ${[...new Set(undefinedRefs)].join(", ")}`);
 }
 
 // 2. ラベルの重複（参照先が一意に決まらなくなる）。
-if (/There were multiply-defined labels/.test(logText)) {
-  const duplicated = [...logText.matchAll(/Label `([^']+)' multiply defined/g)].map((m) => m[1]);
+if (/There were multiply-defined labels/.test(unwrappedLogText)) {
+  const duplicated = [...unwrappedLogText.matchAll(/Label `([^']+)' multiply defined/g)].map((m) => m[1]);
   throw new Error(`PDF にラベルの重複がある: ${[...new Set(duplicated)].join(", ")}`);
 }
 
