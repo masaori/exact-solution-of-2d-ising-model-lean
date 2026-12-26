@@ -16,7 +16,7 @@
 人手の `s_2 = sinh 2K_2` は、Lean の `VPlus`・`V̌'` の引数 `s2` に `Real.sinh (2 * P.K2)` を渡すことで受け持つ。
 `s_2 > 0` は `def_second_transfer_matrix_prefactor` の底の正値性 `secondTransferPrefactor_base_pos` から取る。
 
-`checkFermiSetupOf`・`checkFermiSetupOf_Xop`・`checkFermiSetupOf_Vprime` と、添字の付け替え `finCheckIdxEquiv`、`star_ofReal_self` も
+`checkFermiSetupOf`・`checkFermiSetupOf_Xop`・`checkFermiSetupOf_Vprime` と、添字の付け替え `finCheckIdxEquiv` も
 このファイルに置く。`eigenvalues_of_V_plus` を具体的な `V^{(+)}` について述べた `VPlus_mul_Qproj_checkFermiSetupOf`
 （`TheoremEigenvaluesVPlusForCheckFermiSetupOf.lean`）がこれらを使い、その定理を `Ising2D.VPlusData`
 （`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）が使うためである。
@@ -40,9 +40,6 @@ variable {M : ℕ}
 noncomputable def finCheckIdxEquiv (M : ℕ) : Fin M ≃ CheckIdx M :=
   Equiv.ofBijective CheckFermiSetup.checkIdxOfFin
     ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩
-
-theorem star_ofReal_self (r : ℝ) : star ((r : ℝ) : ℂ) = ((r : ℝ) : ℂ) := by
-  rw [Complex.star_def, Complex.conj_ofReal]
 
 /-! ## 章 016 の `ψ̌` から章 017 の `CheckFermiSetup` を作る -/
 

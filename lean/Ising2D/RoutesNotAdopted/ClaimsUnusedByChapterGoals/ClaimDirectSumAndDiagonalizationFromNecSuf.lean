@@ -32,13 +32,13 @@ open Module (Basis)
 「各 `ε` が 1 本ずつ」はこの添字の付け方で、「`2^{M_col}` 本」は `card_eps_index` である。
 人手の段落は直和と基底の言葉を本文で定めずに使っており、Lean はそれを mathlib の `DirectSum.IsInternal`・`Basis` で読む。 -/
 theorem exists_eigenBasis_VPlus_of_joint_eigenspaces {r : ℕ} (F : CheckFermiSetup (r + 1))
-    (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0)
+    (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℝ} {s2 : ℝ} {c : ℂ}
+    (hs2 : 0 < s2)
+    (hVeq : VPlus (r + 1) s2 (K1 : ℂ) (K2star : ℂ) = c • F.Vprime g) (hcne : c ≠ 0)
     (v : Finset (CheckIdx (r + 1)) → Conf (r + 1) → ℂ)
     (hvmem : ∀ T, v T ∈ LinearMap.range (Matrix.toLin' (F.Qproj T))) (hv0 : ∀ T, v T ≠ 0) :
     (∃ b : Basis (Finset (CheckIdx (r + 1))) ℂ (Conf (r + 1) → ℂ), ∀ T, b T = v T) ∧
-      ∀ T, (VPlus (r + 1) s2 K1 K2star).mulVec (v T) = ((checkBigLambda F g s2 T : ℝ) : ℂ) • v T := by
+      ∀ T, (VPlus (r + 1) s2 (K1 : ℂ) (K2star : ℂ)).mulVec (v T) = ((checkBigLambda F g s2 T : ℝ) : ℂ) • v T := by
   -- (4) の `dim_ℂ im Q̌_ε = 1`（`finrank_range_Qproj_of_necSuf` は `ℂ` の元としての等式なので、自然数へ戻す）
   have hfin : ∀ T : Finset (CheckIdx (r + 1)),
       Module.finrank ℂ (LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) = 1 := fun T => by
@@ -59,7 +59,7 @@ theorem exists_eigenBasis_VPlus_of_joint_eigenspaces {r : ℕ} (F : CheckFermiSe
   · -- 段落の後の鎖: `y = Q̌_ε x` と書いて `VPlus_mulVec_of_mem_range`
     obtain ⟨x, hx⟩ := hvmem T
     rw [← hx, Matrix.toLin'_apply]
-    exact VPlus_mulVec_of_mem_range F g hK1 hK2 hs2 hVeq hcne T x
+    exact VPlus_mulVec_of_mem_range F g hs2 hVeq hcne T x
 namespace CheckFermiSetup
 
 variable {M : ℕ} (F : CheckFermiSetup M)
@@ -121,32 +121,32 @@ variable {M : ℕ}
 `V^{(+)}` の固有ベクトルからなる基底が存在し、固有値は `Λ̌_ε` である。
 人手の段落と 1 対 1 の具体版は `ClaimDirectSumAndDiagonalization.lean` の `exists_eigenBasis_VPlus_of_joint_eigenspaces` である。 -/
 theorem exists_eigenBasis_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0) :
+    {K1 K2star : ℝ} {s2 : ℝ} {c : ℂ}
+    (hs2 : 0 < s2)
+    (hVeq : VPlus M s2 (K1 : ℂ) (K2star : ℂ) = c • F.Vprime g) (hcne : c ≠ 0) :
     ∃ (b : Basis (Conf M) ℂ (Conf M → ℂ)) (lam : Conf M → ℂ),
       (∀ a, ∃ T : Finset (CheckIdx M), lam a = ((checkBigLambda F g s2 T : ℝ) : ℂ)) ∧
-      (∀ a, (VPlus M s2 K1 K2star).mulVec (b a) = lam a • b a) ∧
-      LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' (VPlus M s2 K1 K2star))
+      (∀ a, (VPlus M s2 (K1 : ℂ) (K2star : ℂ)).mulVec (b a) = lam a • b a) ∧
+      LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' (VPlus M s2 (K1 : ℂ) (K2star : ℂ)))
         = Matrix.diagonal lam :=
   NecSuf.exists_eigenBasis_of_matrix_proj
-    (A := VPlus M s2 K1 K2star) (Q := F.Qproj)
+    (A := VPlus M s2 (K1 : ℂ) (K2star : ℂ)) (Q := F.Qproj)
     (c := fun T => ((checkBigLambda F g s2 T : ℝ) : ℂ))
     (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj
-    (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq hcne)
+    (VPlus_mul_Qproj F g hs2 hVeq hcne)
 
 /-- **原文 `eigenvalues_of_V_plus` の「相似変換で対角化できる」形**。 -/
 theorem exists_conj_diagonal_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0) :
+    {K1 K2star : ℝ} {s2 : ℝ} {c : ℂ}
+    (hs2 : 0 < s2)
+    (hVeq : VPlus M s2 (K1 : ℂ) (K2star : ℂ) = c • F.Vprime g) (hcne : c ≠ 0) :
     ∃ (P P' : TensorPow M) (lam : Conf M → ℂ),
       P * P' = 1 ∧ P' * P = 1 ∧
-        P' * VPlus M s2 K1 K2star * P = Matrix.diagonal lam :=
+        P' * VPlus M s2 (K1 : ℂ) (K2star : ℂ) * P = Matrix.diagonal lam :=
   NecSuf.exists_conj_diagonal_of_matrix_proj
     (Q := F.Qproj) (c := fun T => ((checkBigLambda F g s2 T : ℝ) : ℂ))
     (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj
-    (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq hcne)
+    (VPlus_mul_Qproj F g hs2 hVeq hcne)
 
 end EigenVPlus
 

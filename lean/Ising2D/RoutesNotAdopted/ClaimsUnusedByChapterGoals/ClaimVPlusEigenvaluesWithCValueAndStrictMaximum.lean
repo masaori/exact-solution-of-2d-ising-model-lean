@@ -157,7 +157,7 @@ theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam)
     have hVeq0 : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) = c • F.Vprime g := by
       rw [hc, hF, hg, checkFermiSetupOf_Vprime, checkVprime, checkX]
       simp only [checkFermiOf_nOp]
-    exact constant_c_value_even_sector F g (star_ofReal_self P.K1) (star_ofReal_self P.K2star) hs2 hVeq0 hc0
+    exact constant_c_value_even_sector F g hs2 hVeq0 hc0
                                                         -- `constant_c_value_even_sector`
   · -- (2)
     intro T

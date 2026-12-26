@@ -21,19 +21,17 @@ section VPlusInverse
 
 variable {M : ℕ}
 
-/-- ノートの証明だけが使う補助: `star K_1 = K_1` を満たす係数の `S_1^{(+)} = iK_1H_1^{(+)}` はエルミート。
-本文 `iH_is_real_symmetric` の実対称性 `S1plus_isRealSymmetric`（係数 `(K_1).re`）に `real_symmetric_isHermitian_tensorPow` を当てる。 -/
-theorem S1plus_isHermitian {K1 : ℂ} (hK1 : star K1 = K1) :
-    ((Complex.I * K1) • H1plus M).IsHermitian := by
-  rw [← real_coefficient_of_star_eq hK1]
-  exact real_symmetric_isHermitian_tensorPow _ (S1plus_isRealSymmetric K1.re)
+/-- ノートの証明だけが使う補助: 係数 `K_1 ∈ ℝ` の `S_1^{(+)} = iK_1H_1^{(+)}` はエルミート。
+本文 `iH_is_real_symmetric` の実対称性 `S1plus_isRealSymmetric`に `real_symmetric_isHermitian_tensorPow` を当てる。 -/
+theorem S1plus_isHermitian (K1 : ℝ) :
+    ((Complex.I * (K1 : ℂ)) • H1plus M).IsHermitian := by
+  exact real_symmetric_isHermitian_tensorPow _ (S1plus_isRealSymmetric K1)
 
-/-- ノートの証明だけが使う補助: `star K_2^* = K_2^*` を満たす係数の `S_2 = iK_2^*H_2` はエルミート。
-本文 `iH_is_real_symmetric` の実対称性 `S2_isRealSymmetric`（係数 `(K_2^*).re`）に `real_symmetric_isHermitian_tensorPow` を当てる。 -/
-theorem S2_isHermitian {K2star : ℂ} (hK2 : star K2star = K2star) :
-    ((Complex.I * K2star) • H2 M).IsHermitian := by
-  rw [← real_coefficient_of_star_eq hK2]
-  exact real_symmetric_isHermitian_tensorPow _ (S2_isRealSymmetric K2star.re)
+/-- ノートの証明だけが使う補助: 係数 `K_2^* ∈ ℝ` の `S_2 = iK_2^*H_2` はエルミート。
+本文 `iH_is_real_symmetric` の実対称性 `S2_isRealSymmetric`に `real_symmetric_isHermitian_tensorPow` を当てる。 -/
+theorem S2_isHermitian (K2star : ℝ) :
+    ((Complex.I * (K2star : ℂ)) • H2 M).IsHermitian := by
+  exact real_symmetric_isHermitian_tensorPow _ (S2_isRealSymmetric K2star)
 
 /-- **原文 `V_plus_inverse_is_positive_definite`**:
 `(V^{(+)})^{-1}` も正定値（本文の定義の正定値 `IsPositiveDefiniteTensorPow`）。
@@ -41,17 +39,17 @@ theorem S2_isHermitian {K2star : ℂ} (hK2 : star K2star = K2star) :
 手順は `V_plus_is_positive_definite` の Step 2〜3（具体版 `VPlus_posDef`）を `-\tfrac12 S_1^{(+)}`, `-S_2` に当てはめたものである。
 ノートの証明は `C_- := exp(½S_1^{(+)})` との左右逆を `theorem_exp_product`・`theorem_exp_zero` で示すが、
 Lean の `hEinv` は `V_plus_is_invertible` の Step 1 の `E_+E_- = I`（`expHalfS1plus_mul_expNegHalfS1plus`）を引く。この 1 点はノートと一対一でない。 -/
-theorem VPlusInv_posDef {K1 K2star : ℂ} {s2 : ℝ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlusInv M K1 s2 K2star) := by
-  set E := matExp (-((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))) with hE
-  set B := matExp (-((Complex.I * K2star) • H2 M)) with hB
+theorem VPlusInv_posDef {K1 K2star : ℝ} {s2 : ℝ}
+    (hs2 : 0 < s2) :
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlusInv M (K1 : ℂ) s2 (K2star : ℂ)) := by
+  set E := matExp (-((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M))) with hE
+  set B := matExp (-((Complex.I * (K2star : ℂ)) • H2 M)) with hB
   -- Step 2: `-\tfrac12 S_1^{(+)}` はエルミート
-  have hS1 : (-(((1 / 2 : ℂ)) • ((Complex.I * K1) • H1plus M))).IsHermitian := by
-    have h : (-(((1 / 2 : ℂ)) • ((Complex.I * K1) • H1plus M)))ᴴ
-        = -(((1 / 2 : ℂ)) • ((Complex.I * K1) • H1plus M)) := by
+  have hS1 : (-(((1 / 2 : ℂ)) • ((Complex.I * (K1 : ℂ)) • H1plus M))).IsHermitian := by
+    have h : (-(((1 / 2 : ℂ)) • ((Complex.I * (K1 : ℂ)) • H1plus M)))ᴴ
+        = -(((1 / 2 : ℂ)) • ((Complex.I * (K1 : ℂ)) • H1plus M)) := by
       rw [Matrix.conjTranspose_neg, Matrix.conjTranspose_smul,
-        (matrix_conf_isHermitian_iff _).1 (S1plus_isHermitian hK1)]  -- `def_hermitian_positive_definite` のエルミート
+        (matrix_conf_isHermitian_iff _).1 (S1plus_isHermitian K1)]  -- `def_hermitian_positive_definite` のエルミート
       norm_num
     exact (matrix_conf_isHermitian_iff _).2 h               -- `def_hermitian_positive_definite` のエルミート
   -- Step 2: `E` はエルミート（`exp_hermitian_is_positive_definite`）
@@ -60,13 +58,13 @@ theorem VPlusInv_posDef {K1 K2star : ℂ} {s2 : ℝ}
     -- `exp_hermitian_is_positive_definite`（`S → -½S_1^{(+)}`）で正定値、`def_hermitian_positive_definite` よりとくにエルミート
     exact (posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hS1).1
   -- Step 2: `E' := exp(½S_1^{(+)})` は `E'E = I` を満たす（`V_plus_is_invertible` の Step 1 の `E_+E_- = I`）
-  have hEinv : matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) * E = 1 := by
+  have hEinv : matExp ((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M)) * E = 1 := by
     rw [hE]
     exact expHalfS1plus_mul_expNegHalfS1plus K1
   -- Step 2: `-S_2` はエルミートなので `B = exp(-S_2)` は正定値（`exp_hermitian_is_positive_definite`）
-  have hS2 : (-((Complex.I * K2star) • H2 M)).IsHermitian := by
-    have h : (-((Complex.I * K2star) • H2 M))ᴴ = -((Complex.I * K2star) • H2 M) := by
-      rw [Matrix.conjTranspose_neg, (matrix_conf_isHermitian_iff _).1 (S2_isHermitian hK2)]
+  have hS2 : (-((Complex.I * (K2star : ℂ)) • H2 M)).IsHermitian := by
+    have h : (-((Complex.I * (K2star : ℂ)) • H2 M))ᴴ = -((Complex.I * (K2star : ℂ)) • H2 M) := by
+      rw [Matrix.conjTranspose_neg, (matrix_conf_isHermitian_iff _).1 (S2_isHermitian K2star)]
     exact (matrix_conf_isHermitian_iff _).2 h
   have hBpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) B := by
     rw [hB, matExp]
@@ -87,12 +85,12 @@ theorem VPlusInv_posDef {K1 K2star : ℂ} {s2 : ℝ}
 /-- **原文 `V_plus_inverse_positive_and_trace_positivity`**:
 `tr((V^{(+)})^{-1}) > 0`（`trace_of_positive_definite_is_positive` の `Mat(2^M, ℂ)` の場合の具体版
 `trace_of_positive_definite_is_positive_tensorPow` を `A = (V^{(+)})^{-1}` へ）。 -/
-theorem trace_VPlusInv_pos {K1 K2star : ℂ} {s2 : ℝ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    0 < (VPlusInv M K1 s2 K2star).trace := by
+theorem trace_VPlusInv_pos {K1 K2star : ℝ} {s2 : ℝ}
+    (hs2 : 0 < s2) :
+    0 < (VPlusInv M (K1 : ℂ) s2 (K2star : ℂ)).trace := by
   obtain ⟨r, hr, htr⟩ :=
-    trace_of_positive_definite_is_positive_tensorPow _ (VPlusInv_posDef hK1 hK2 hs2)
-  rw [show (VPlusInv M K1 s2 K2star).trace = (r : ℂ) from htr]
+    trace_of_positive_definite_is_positive_tensorPow _ (VPlusInv_posDef hs2)
+  rw [show (VPlusInv M (K1 : ℂ) s2 (K2star : ℂ)).trace = (r : ℂ) from htr]
   exact_mod_cast hr
 
 end VPlusInverse

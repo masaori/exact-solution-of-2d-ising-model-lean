@@ -335,7 +335,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
     title: { text: "行列の exp 級数はノルム収束する" },
     labels: ["matrix_exp_series_converges"],
-    lean: ["Ising2D.matrix_exp_series_converges"],
+    lean: ["Ising2D.matrix_exp_series_converges", "Ising2D.summable_norm_matrix_exp_term"],
     statement: [
       paragraph(["行列積は ", ref("mat_mult"), "、実数係数を複素数として使うときの包含は ", ref("inclusion_rr_to_cc"), " による。"]),
       paragraph([
@@ -1115,7 +1115,7 @@ s_i
     },
     title: { text: "exp の定義（行列の場合と、行列への線型写像の場合）" },
     labels: ["def_exp"],
-    lean: ["Ising2D.matrix_exp_eq_tsum", "Ising2D.matrix_exp_eq_limit_of_partial_sums", "Ising2D.matExp", "Ising2D.linMapExpSum"],
+    lean: ["Ising2D.matrix_exp_eq_tsum", "Ising2D.matrix_exp_eq_limit_of_partial_sums", "Ising2D.matExp_hasSum", "Ising2D.matExp", "Ising2D.linMapExpSum"],
     statement: [
       paragraph([
         "行列の積と単位行列 ",

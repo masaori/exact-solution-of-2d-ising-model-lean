@@ -43,7 +43,7 @@ theorem eigenvalues_of_V_plus_concrete (P : IsingParam) (hM2 : 2 ≤ M) :
   have hcne : (C : ℂ) ≠ 0 := by
     exact_mod_cast (ne_of_gt hCpos)
   have hgen := eigenvalues_of_V_plus F P (fun i => gammaTilde P M i.1) (fun _ => rfl)
-    (star_ofReal_self P.K1) (star_ofReal_self P.K2star) hs2 hVeq hcne
+    hs2 hVeq hcne
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro T
     exact VPlus_mul_Qproj_checkFermiSetupOf P hM hM2 T

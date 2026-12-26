@@ -340,7 +340,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
     title: { text: "The exp series of a matrix converges in norm" },
     labels: ["matrix_exp_series_converges"],
-    lean: ["Ising2D.matrix_exp_series_converges"],
+    lean: ["Ising2D.matrix_exp_series_converges", "Ising2D.summable_norm_matrix_exp_term"],
     statement: [
       paragraph(["The matrix product is that of ", ref("mat_mult"), ", and the inclusion used when real coefficients are treated as complex numbers is that of ", ref("inclusion_rr_to_cc"), "."]),
       paragraph([
@@ -1126,7 +1126,7 @@ s_i
     },
     title: { text: "exp (for matrices and for linear maps on matrices)" },
     labels: ["def_exp"],
-    lean: ["Ising2D.matrix_exp_eq_tsum", "Ising2D.matrix_exp_eq_limit_of_partial_sums", "Ising2D.matExp", "Ising2D.linMapExpSum"],
+    lean: ["Ising2D.matrix_exp_eq_tsum", "Ising2D.matrix_exp_eq_limit_of_partial_sums", "Ising2D.matExp_hasSum", "Ising2D.matExp", "Ising2D.linMapExpSum"],
     statement: [
       paragraph([
         "The matrix product and the identity matrix ",

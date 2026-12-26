@@ -233,17 +233,6 @@ theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real (K1 K2star : ℝ) 
   refine positive_real_multiple_preserves_positive_definite_tensorPow hBAB ?_
   exact ha
 
-/-- `posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real` を、`star K = K` を満たす係数 `K : ℂ` で読んだもの
-（`real_coefficient_of_star_eq` で `K = (K.re)_ℂ` と読み替える。補助の一般形 `VPlus` が使う）。 -/
-theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (ha : 0 < a) :
-    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) ((a : ℂ)
-      • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
-          * matExp ((Complex.I * K2star) • H2 M)
-          * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)))) := by
-  rw [← real_coefficient_of_star_eq hK1, ← real_coefficient_of_star_eq hK2]
-  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real K1.re K2star.re ha
-
 /-- **原文 `V_plus_is_positive_definite`**: 人手 `def_V_plus` の `V^{(+)}`（`V_2` は `def_transfer_matrix` の `V_2`、`K_1 ∈ ℝ`、`K_2 > 0`）は正定値。
 Step 1 は `VPlusOfTransfer_eq_smul`、Step 2〜3 は `posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real`。Step 3 の
 `(2s_2)^{M/2} = (2 sinh 2K_2)^{M/2} ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）は `V2_prefactor_pos`。 -/
@@ -256,12 +245,12 @@ theorem VPlusOfTransfer_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 
 /-- `V_2` を `V2H2Form`（`s2`, `K2star` は独立な引数）で書いた補助の一般形 `VPlus` が正定値であること
 （`V_plus_is_positive_definite` の Step 1 を `VPlus_eq_smul` で、Step 2〜3 を同じ補題で）。 -/
-theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) := by
+theorem VPlus_posDef {K1 K2star : ℝ} {s2 : ℝ}
+    (hs2 : 0 < s2) :
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 (K1 : ℂ) (K2star : ℂ)) := by
   rw [VPlus_eq_smul]
   have : (0 : ℝ) < 2 * s2 := by linarith
-  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus hK1 hK2 (Real.rpow_pos_of_pos this _)
+  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real K1 K2star (Real.rpow_pos_of_pos this _)
 
 /-- **人手 `def_inverse_of_second_transfer_matrix_prefactor`**:
 正の前係数 `a` の実数の逆数 `(2s_2)^{-M_col/2} := a^{-1}`。 -/
@@ -481,11 +470,11 @@ theorem trace_VPlusOfTransfer_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 
 /-- 補助の一般形 `VPlus`（`s2`, `K2star` は独立な引数）について `tr(V^{(+)}) ∈ ℝ_{>0}`（`trace_V_plus_is_positive` の 2 行を
 `VPlus_posDef` で）。 -/
-theorem trace_VPlus_pos {K1 K2star : ℂ} {s2 : ℝ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    ∃ r : ℝ, 0 < r ∧ tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) = (r : ℂ) :=
-  have hpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) :=
-    VPlus_posDef hK1 hK2 hs2                                               -- `V_plus_is_positive_definite`
+theorem trace_VPlus_pos {K1 K2star : ℝ} {s2 : ℝ}
+    (hs2 : 0 < s2) :
+    ∃ r : ℝ, 0 < r ∧ tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 (K1 : ℂ) (K2star : ℂ)) = (r : ℂ) :=
+  have hpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 (K1 : ℂ) (K2star : ℂ)) :=
+    VPlus_posDef hs2                                               -- `V_plus_is_positive_definite`
   trace_of_positive_definite_is_positive_tensorPow _ hpos                  -- `trace_of_positive_definite_is_positive`（`A = V^{(+)}`）
 
 end VPlus

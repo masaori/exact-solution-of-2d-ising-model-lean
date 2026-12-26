@@ -435,13 +435,13 @@ theorem constant_c_value_even_sector_of_trace_pos (F : CheckFermiSetup M) (g : C
 人手の最後の第一の鎖の 3・4 行（`a` の定義、`s_2 = sinh 2K_2`）と第二の鎖（`V^{(+)} = cV̌'` への代入）は、Lean では主張の型の `s2` と、
 使う側（`TheoremEigenvaluesVPlus.lean` の `VPlus_mul_Qproj` の 1 段目など）の書き換えが受け持つ。 -/
 theorem constant_c_value_even_sector (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (hcne : c ≠ 0) :
+    {K1 K2star : ℝ} {s2 : ℝ} {c : ℂ}
+    (hs2 : 0 < s2)
+    (hVeq : VPlus M s2 (K1 : ℂ) (K2star : ℂ) = c • F.Vprime g) (hcne : c ≠ 0) :
     c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) :=
   constant_c_value_even_sector_of_trace_pos F g hs2 hVeq
     hcne
-    (trace_VPlus_pos hK1 hK2 hs2)                                     -- 準備の `r`（`trace_V_plus_is_positive`）
+    (trace_VPlus_pos hs2)                                     -- 準備の `r`（`trace_V_plus_is_positive`）
 
 end ConstantCEven
 

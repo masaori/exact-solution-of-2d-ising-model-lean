@@ -2353,7 +2353,6 @@ targets=(
   "Ising2D.NecSuf.pow_succ_transpose_apply'"
   "Ising2D.NecSuf.pow_entries_mem_and_transpose_eq'"
   Ising2D.NecSuf.hermitian_of_star_fixed_symmetric_entries
-  Ising2D.real_coefficient_of_star_eq
   Ising2D.epsilon_hasRealEntries
   Ising2D.neg_I_mul_I
   Ising2D.I_mul_neg_I
@@ -3241,7 +3240,6 @@ targets=(
   Ising2D.VPlus_eq_smul
   Ising2D.VPlus_posDef
   Ising2D.VPlusOfTransfer_eq_smul
-  Ising2D.posDef_smul_expHalfS1plus_expS2_expHalfS1plus
   Ising2D.VPlusOfTransfer_posDef
   Ising2D.matExp_mul_matExp_neg_eq_one
   Ising2D.expHalfS1plus_mul_expNegHalfS1plus
@@ -3312,7 +3310,6 @@ targets=(
   Ising2D.checkFermiSetupOf
   Ising2D.checkFermiSetupOf_Xop
   Ising2D.checkFermiSetupOf_Vprime
-  Ising2D.star_ofReal_self
   Ising2D.checkGam
   Ising2D.vPlusDataOf
   Ising2D.vPlusDataOf_V

@@ -845,10 +845,8 @@ theorem S1plus_hasRealEntries (K1 : ℝ) (r : ℕ) :
 /-! ## 主張: `S_1^{(+)}`・`S_2` は実対称（使う側が引く形）
 
 使う側（`ClaimVPlusPositiveDefinite.lean`・`PhysicalPartitionFunctionSandwich.lean` は下の主張 `S1plus_isRealSymmetric_and_isHermitian`・`S2_isRealSymmetric_and_isHermitian` の実対称の成分を引く）は、
-添字の個数を一般の `M` に、係数を人手どおり `K : ℝ` に取って引く（`star K = K` を満たす `K : ℂ` で持つ使う側は `real_coefficient_of_star_eq` で読み替える）。次の 2 点で人手の主張と読み替える。
+添字の個数を一般の `M` に、係数を人手どおり `K : ℝ` に取って引く。次の 1 点で人手の主張と読み替える。
 
-- 係数: `star K = K` を満たす `K : ℂ` は `((K.re : ℝ) : ℂ) = K`（`Complex.conj_eq_iff_re`）なので、人手の `K ∈ ℝ` の `K_ℂ` として
-  `K.re` を上の鎖に渡す（`real_coefficient_of_star_eq`）。
 - 添字の個数: 人手の主張は `M_col ≥ 2`（`def_H1_plus` の範囲）を主張の文に書いている。
   `S_1^{(+)}` の鎖は `M = r + 2` で述べたので、その範囲では上の鎖そのものである。`S_2` の鎖は Step 1 と Step 3 の `S_2` の段が
   `M_col ≥ 2` を使わないので `M = r + 1` で述べてあり、範囲外のうち `M = 1` も鎖で埋まる。鎖で埋まらない `M ≤ 1`（`S_1^{(+)}`）・`M = 0`（`S_2`）は、
@@ -910,11 +908,6 @@ theorem H1plus_one_eq_H2_one : H1plus 1 = H2 1 := by
         rw [hneg, complex_minus_one_mul_minus_one]                -- `minus_one_times_minus_one_is_one_in_cc`
     _ = Z 0 * Y 0 := one_smul_tensorPow _                         -- `scalar_multiple_by_one`
     _ = H2 1 := by rw [H2, Fin.sum_univ_one]                      -- `def_H2`
-
-/-- `star K = K` を満たす `K : ℂ` は、実数 `K.re` の包含 `(K.re)_ℂ` に等しい（`Complex.conj_eq_iff_re`）。
-人手の対応ブロックは無い（Lean の仮定の形 `star K = K` を、人手の `K ∈ ℝ` の `K_ℂ` へ読み替えるだけ）。 -/
-theorem real_coefficient_of_star_eq {K : ℂ} (hK : star K = K) : ((K.re : ℝ) : ℂ) = K :=
-  Complex.conj_eq_iff_re.mp hK
 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2 = i(K_2^*)_ℂH_2` は実対称（`K_2^* ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
 `M = r + 1` では Step 3 の `S_2` の成分の実性 `S2_hasRealEntries` と `(S_2)^⊤ = S_2` の鎖 `S2_transpose_by_pauli_form` の組。 -/
