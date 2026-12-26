@@ -27,8 +27,8 @@ theorem complex_exp_of_natural_number_multiple_is_power (n : ℕ) (z : ℂ) :
         _ = 1 := complex_scalar_exp_zero
         _ = Complex.exp z ^ 0 := ((complex_pow_zero_and_succ _).1).symm
   | succ n ih =>
-      have hnat : ((((n + 1 : ℕ) : ℤ) : ℝ) : ℂ) = (((((n : ℤ) + 1 : ℤ) : ℝ) : ℂ)) := by
-        norm_cast
+      have hnat : ((((n + 1 : ℕ) : ℤ) : ℝ) : ℂ) = (((((n : ℤ) + 1 : ℤ) : ℝ) : ℂ)) :=
+        congrArg (fun k : ℤ => ((k : ℝ) : ℂ)) (Int.natCast_succ n)
       calc
         Complex.exp (((((n + 1 : ℕ) : ℤ) : ℝ) : ℂ) * z)
             = Complex.exp (((((n : ℤ) + 1 : ℤ) : ℝ) : ℂ) * z) := by rw [hnat]

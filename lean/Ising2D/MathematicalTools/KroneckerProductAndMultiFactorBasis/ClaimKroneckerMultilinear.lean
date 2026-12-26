@@ -30,6 +30,7 @@
 必要十分版は `Ising2D/NecSuf/KroneckerMultilinear.lean`、具体版をその特殊化として得るのは
 `ClaimKroneckerMultilinearFromNecSuf.lean` である。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionKroneckerProductOfVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -46,15 +47,9 @@ variable {M : ℕ}
 /-- 複素数の分配律を有限個の項へ順に適用する。 -/
 private theorem complex_mul_finset_sum {ι : Type*} (t : Finset ι) (p : ℂ) (f : ι → ℂ) :
     p * (∑ a ∈ t, f a) = ∑ a ∈ t, p * f a := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simp
-  | @insert a t ha ih =>
-      simp only [Finset.sum_insert ha]
-      calc
-        p * (f a + ∑ b ∈ t, f b) = p * f a + p * (∑ b ∈ t, f b) :=
-          complex_numbers_form_a_field_mul_add _ _ _
-        _ = p * f a + ∑ b ∈ t, p * f b := by rw [ih]
+  rw [← Finset.sum_coe_sort t f, ← Finset.sum_coe_sort t fun a => p * f a, ← t.equivFin.symm.sum_comp,
+    ← t.equivFin.symm.sum_comp fun a : t => p * f a]
+  exact complex_mul_finite_sum p _
 
 /-- 本文の行列有限和の成分公式を、任意の有限集合の添字へ適用する。 -/
 private theorem matrix_finset_sum_apply {ι α β : Type*} (t : Finset ι)

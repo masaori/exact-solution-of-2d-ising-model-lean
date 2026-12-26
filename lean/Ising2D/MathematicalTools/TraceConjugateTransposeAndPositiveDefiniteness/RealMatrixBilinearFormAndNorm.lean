@@ -30,6 +30,10 @@
 `W = V_1^{1/2} V_2 V_1^{1/2}` という具体形は
 `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionSymmetrizedTransferMatrix.lean` で扱う。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -103,7 +107,8 @@ theorem vecNormSq_nonneg (x : n → ℝ) : 0 ≤ vecNormSq x := by
 
 theorem vecNormSq_smul (c : ℝ) (x : n → ℝ) :
     vecNormSq (c • x) = c ^ 2 * vecNormSq x := by
-  simp [vecNormSq_eq_sum, Finset.mul_sum, mul_pow]
+  rw [vecNormSq_eq_sum, vecNormSq_eq_sum, ← finite_sum_of_real_scalar_multiples_fintype]
+  exact Finset.sum_congr rfl fun i _ => (product_of_real_powers_is_power_of_product 2 c (x i)).symm
 
 theorem vecNorm_nonneg (x : n → ℝ) : 0 ≤ vecNorm x :=
   (real_sqrt_nonneg_and_sq _ (vecNormSq_nonneg x)).1   -- `definition_of_sqrt_r_positive` の `y ≥ 0`
@@ -114,10 +119,10 @@ theorem vecNorm_sq (x : n → ℝ) : vecNorm x ^ 2 = vecNormSq x :=
 /-- `‖x‖^2 = 1` から `‖x‖ = √1 = 1`。人手の行ではない（`vecNormSq` で単位ベクトルを作る Lean の証明が、
 人手の `𝓡`・`𝓡_+` の条件 `‖x‖ = 1`（`rayleighSet`・`evenSectorSet`）へ渡すための読み替え）。 -/
 theorem vecNorm_eq_one_of_vecNormSq_eq_one {x : n → ℝ} (h : vecNormSq x = 1) : vecNorm x = 1 := by
-  rw [vecNorm, h, Real.sqrt_one]
+  rw [vecNorm, h, sqrt_of_real_one_is_one]
 
 /-- `‖x‖ = 1` から `‖x‖^2 = vecNormSq x = 1`。人手の行ではない（`vecNorm_eq_one_of_vecNormSq_eq_one` の逆向き）。 -/
 theorem vecNormSq_eq_one_of_vecNorm_eq_one {x : n → ℝ} (h : vecNorm x = 1) : vecNormSq x = 1 := by
-  rw [← vecNorm_sq, h, one_pow]
+  rw [← vecNorm_sq, h, power_of_real_one_is_one]
 
 end Ising2D

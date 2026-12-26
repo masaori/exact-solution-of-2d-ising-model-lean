@@ -60,7 +60,7 @@ theorem negative_absolute_value_is_at_most_real_number (q : ℝ) : -|q| ≤ q :=
   · -- `q < 0` のとき
     calc -|q|
         = -(-q) := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 hq]             -- `def_real_absolute_value`（`q < 0`）
-      _ = q := neg_neg q                                                      -- ℝ で `-(-q) = q`
+      _ = q := real_double_negation q                                                      -- ℝ で `-(-q) = q`
       _ ≤ q := le_rfl
 
 /-- **`real_absolute_value_of_nonpositive`**: `q ≤ 0` なら `|q| = -q`（`q < 0` は定義そのもの、`q = 0` は 4 行の鎖）。 -/
@@ -81,12 +81,12 @@ theorem real_abs_triangle_inequality (a b : ℝ) : |a + b| ≤ |a| + |b| := by
     calc -a
         ≤ -(-|a|) := neg_le_neg (negative_absolute_value_is_at_most_real_number a)
                                                                               -- `negative_absolute_value_is_at_most_real_number`（`q → a`）の両辺の符号を反転する
-      _ = |a| := neg_neg _                                                    -- ℝ で `-(-|a|) = |a|`
+      _ = |a| := real_double_negation _                                                    -- ℝ で `-(-|a|) = |a|`
   have hnb : -b ≤ |b| :=
     calc -b
         ≤ -(-|b|) := neg_le_neg (negative_absolute_value_is_at_most_real_number b)
                                                                               -- 同（`q → b`）の両辺の符号を反転する
-      _ = |b| := neg_neg _                                                    -- ℝ で `-(-|b|) = |b|`
+      _ = |b| := real_double_negation _                                                    -- ℝ で `-(-|b|) = |b|`
   rcases le_or_gt 0 (a + b) with hab | hab
   · -- `a + b ≥ 0` のとき
     calc |a + b|

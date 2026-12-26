@@ -23,6 +23,10 @@
 (1) の「全単射」は、`End(𝓕)` を値域とする全単射なので、単射性（`Function.Injective endMap`）と、
 和とスカラー倍を保つ任意の写像 `T` が `end` の像であること（全射性）の二つで述べる。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionEndIsomorphism
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 
@@ -128,11 +132,10 @@ theorem end_iso_step1_linearIndependent (c : Conf M → Conf M → ℂ)
   have hK := h (endBasisVec K)
   rw [end_iso_sum_theta_endBasisVec c K] at hK          -- `0 = Σ_I c_{I,K} f_I`
   have hI := congrFun hK I
-  rw [Finset.sum_apply, Finset.sum_eq_single I, Pi.smul_apply, endBasisVec_apply, if_pos rfl,
-    smul_eq_mul, mul_one] at hI                          -- 第 `I` 成分
+  rw [vector_sum_apply_from_matrix, finite_sum_with_single_nonzero_term_fintype _ I, Pi.smul_apply,
+    endBasisVec_apply, if_pos rfl, smul_eq_mul, complex_numbers_form_a_field_mul_one] at hI  -- 第 `I` 成分
   · exact hI
-  · intro J _ hJ; rw [Pi.smul_apply, endBasisVec_apply, if_neg hJ, smul_zero]
-  · intro hI'; exact absurd (Finset.mem_univ I) hI'
+  · intro J hJ; rw [Pi.smul_apply, endBasisVec_apply, if_neg hJ, smul_zero]
 
 /-! ## Step 3: 積の保存 -/
 
@@ -150,8 +153,8 @@ theorem end_iso_single_mul_single (i j k l : Fin 2) :
     Matrix.single i j (1 : ℂ) * Matrix.single k l (1 : ℂ)
       = (if j = k then (1 : ℂ) else 0) • Matrix.single i l (1 : ℂ) := by
   by_cases h : j = k
-  · subst h; rw [if_pos rfl, one_smul, Matrix.single_mul_single_same, mul_one]
-  · rw [if_neg h, zero_smul]; exact Matrix.single_mul_single_of_ne (1 : ℂ) i j k h 1
+  · subst h; rw [if_pos rfl, matrix_one_smul, Matrix.single_mul_single_same, complex_numbers_form_a_field_mul_one]
+  · rw [if_neg h, matrix_zero_smul]; exact Matrix.single_mul_single_of_ne (1 : ℂ) i j k h 1
 
 /-- 人手 Step 3 の 3 行目「各因子についての `ℂ`-線型性」: `kronecker_multilinear` の `r = 1` の場合（`siteProd_update_smul`）を
 因子 `m ∈ S` へ一つずつ当て、各因子のスカラー `c_m` をクロネッカー積の外へ出す
@@ -160,7 +163,7 @@ theorem end_iso_siteProd_smul_factors (c : Fin M → ℂ) (x : Fin M → Matrix 
     (S : Finset (Fin M)) :
     siteProd M (fun m => if m ∈ S then c m • x m else x m) = (∏ m ∈ S, c m) • siteProd M x := by
   induction S using Finset.induction_on with
-  | empty => simp
+  | empty => simp only [Finset.notMem_empty, if_false, Finset.prod_empty, one_smul_tensorPow]
   | insert j S hj ih =>
       have hupd : (fun m => if m ∈ insert j S then c m • x m else x m)
           = Function.update (fun m => if m ∈ S then c m • x m else x m) j (c j • x j) := by
@@ -171,7 +174,7 @@ theorem end_iso_siteProd_smul_factors (c : Fin M → ℂ) (x : Fin M → Matrix 
       have hback : Function.update (fun m => if m ∈ S then c m • x m else x m) j (x j)
           = (fun m => if m ∈ S then c m • x m else x m) := by
         rw [Function.update_eq_self_iff]; simp [hj]
-      rw [hupd, siteProd_update_smul, hback, ih, smul_smul, Finset.prod_insert hj]
+      rw [hupd, siteProd_update_smul, hback, ih, scalar_multiple_is_associative_tensorPow, Finset.prod_insert hj]
 
 /-- 人手 Step 3 の `E_{I,J}E_{K,L} = δ_{J,K}E_{I,L}`（本文の 5 行の鎖）。 -/
 theorem end_iso_step3_basisMat_mul (I J K L : Conf M) :
@@ -192,7 +195,9 @@ theorem end_iso_step3_basisMat_mul (I J K L : Conf M) :
     _ = (if J = K then (1 : ℂ) else 0) • endBasisMat I L := by
         rw [end_iso_delta_eq_prod]                           -- `δ_{J,K} = Π_m δ_{j_m,k_m}`
     _ = if J = K then endBasisMat I L else 0 := by
-        split_ifs <;> simp
+        split_ifs
+        · exact one_smul_tensorPow _
+        · exact zero_smul_tensorPow _
 
 /-- 人手 Step 3 の `Θ_{I,J} ∘ Θ_{K,L} = δ_{J,K}Θ_{I,L}`: `f_P` での値を、写像の合成の定義、`Θ_{K,L}(f_P) = δ_{L,P}f_K`、
 `Θ_{I,J}` の線型性、`Θ_{I,J}(f_K) = δ_{J,K}f_I`、`ℂ` の乗法の可換律、`Θ_{I,L}(f_P) = δ_{L,P}f_I` で比べ、
@@ -235,6 +240,26 @@ theorem end_iso_step3_basis_mul (I J K L : Conf M) :
   · exact endMap_endBasisMat I L
   · funext v; simp [endMap]
 
+/-- `finite_sum_of_matrices_distributes_in_left_factor` を、多重添字の番号付けで `Conf M` の上の和へ読み替える。 -/
+theorem tensorPow_sum_mul_conf (X : Conf M → TensorPow M) (C : TensorPow M) :
+    (∑ I, X I) * C = ∑ I, X I * C := by
+  obtain ⟨r, hr⟩ : ∃ r, Fintype.card (Conf M) = r + 1 := Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+  let e : Conf M ≃ Fin (r + 1) := (Fintype.equivFin (Conf M)).trans (finCongr hr)
+  calc (∑ I, X I) * C = (∑ j, X (e.symm j)) * C := by
+        rw [Fintype.sum_equiv e.symm (fun j => X (e.symm j)) X fun _ => rfl]
+    _ = ∑ j, X (e.symm j) * C := finite_sum_mul_of_matrices_tensorPow C r _
+    _ = ∑ I, X I * C := Fintype.sum_equiv e.symm _ _ fun _ => rfl
+
+/-- `finite_sum_of_matrices_distributes_in_right_factor` を、多重添字の番号付けで `Conf M` の上の和へ読み替える。 -/
+theorem tensorPow_mul_sum_conf (C : TensorPow M) (X : Conf M → TensorPow M) :
+    C * (∑ I, X I) = ∑ I, C * X I := by
+  obtain ⟨r, hr⟩ : ∃ r, Fintype.card (Conf M) = r + 1 := Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+  let e : Conf M ≃ Fin (r + 1) := (Fintype.equivFin (Conf M)).trans (finCongr hr)
+  calc C * (∑ I, X I) = C * ∑ j, X (e.symm j) := by
+        rw [Fintype.sum_equiv e.symm (fun j => X (e.symm j)) X fun _ => rfl]
+    _ = ∑ j, C * X (e.symm j) := mul_finite_sum_of_matrices_tensorPow C r _
+    _ = ∑ I, C * X I := Fintype.sum_equiv e.symm _ _ fun _ => rfl
+
 /-- 人手 Step 3 (2): `end(AB) = end(A) ∘ end(B)`。両辺は `(A,B)` について双線型なので、`A = Σ A_{I,J}E_{I,J}`、
 `B = Σ B_{K,L}E_{K,L}` と展開して基底の元の場合（`end_iso_step3_basis_mul`）へ帰着する。 -/
 theorem end_iso_step3_mul (A B : TensorPow M) : endMap (A * B) = endMap A ∘ endMap B := by
@@ -250,8 +275,8 @@ theorem end_iso_step3_mul (A B : TensorPow M) : endMap (A * B) = endMap A ∘ en
   rw [Function.comp_apply]
   conv_lhs => rw [← sum_smul_endBasisMat A, ← sum_smul_endBasisMat B]
   -- 左辺: 積の双線型性と `end` の線型性で、基底の元の積 `E_{I,J}E_{K,L}` の和にし、基底の元の場合を使う
-  simp only [Finset.sum_mul]
-  simp only [Finset.mul_sum]
+  simp only [tensorPow_sum_mul_conf]
+  simp only [tensorPow_mul_sum_conf]
   simp only [smul_mul_smul_comm, endMap_sum, endMap_smul, end_iso_step3_basis_mul, endMap_endBasisMat,
     Finset.sum_apply, Pi.smul_apply, Function.comp_apply]
   -- 右辺: `end(A)(end(B)v) = Σ A_{I,J} Θ_{I,J}(Σ B_{K,L} Θ_{K,L} v)` を `Θ_{I,J}` の線型性で展開する
@@ -262,8 +287,13 @@ theorem end_iso_step3_mul (A B : TensorPow M) : endMap (A * B) = endMap A ∘ en
 /-- 人手 Step 4 の `I_{Mat(2,ℂ)} = E_{11}+E_{22}`（成分計算。人手の添字 `1, 2` は Lean の `Fin 2` の `0, 1`）。 -/
 theorem end_iso_one_eq_single_add_single :
     (1 : Matrix (Fin 2) (Fin 2) ℂ) = Matrix.single 0 0 (1 : ℂ) + Matrix.single 1 1 (1 : ℂ) := by
+  have h0 : (0 : ℂ) + 1 = 1 := (complex_numbers_form_a_field_add_comm 0 1).trans (complex_numbers_form_a_field_add_zero 1)
   ext i j
-  fin_cases i <;> fin_cases j <;> simp
+  fin_cases i <;> fin_cases j
+  · exact (complex_numbers_form_a_field_add_zero 1).symm
+  · exact (complex_numbers_form_a_field_add_zero 0).symm
+  · exact (complex_numbers_form_a_field_add_zero 0).symm
+  · exact h0.symm
 
 /-- 人手 Step 4 の 3 行目「各因子についての `ℂ`-線型性で和を展開」: `kronecker_multilinear`（`siteProd_update_sum_smul`）を
 因子 `m ∈ S` へ一つずつ当て、各因子が和 `Σ_a y_m(a)` のクロネッカー積を展開する。`S` の因子を展開したものは、
@@ -275,17 +305,18 @@ theorem end_iso_siteProd_expand_factors (y : Fin M → Fin 2 → Matrix (Fin 2) 
           siteProd M (fun m => if m ∈ S then y m (I m) else x m) := by
   induction S using Finset.induction_on generalizing x with
   | empty =>
-      rw [Finset.sum_eq_single (fun _ => 0)]
-      · simp
-      · intro I hI hne
-        exact absurd (funext fun m => (Finset.mem_filter.mp hI).2 m (Finset.notMem_empty m)) hne
-      · intro h
-        exact absurd (Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun _ _ => rfl⟩) h
+      have hsingle : Finset.univ.filter (fun I : Conf M => ∀ m, m ∉ (∅ : Finset (Fin M)) → I m = 0) = {fun _ => 0} := by
+        ext I
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, not_false_eq_true, forall_const,
+          Finset.mem_singleton, funext_iff]
+      rw [hsingle, Finset.sum_singleton]
+      simp only [Finset.notMem_empty, if_false]
   | insert j S hj ih =>
       -- 第 `j` 因子を `kronecker_multilinear` で展開する
       have hlhs : (fun m => if m ∈ insert j S then ∑ a : Fin 2, y m a else x m)
           = Function.update (fun m => if m ∈ S then ∑ a : Fin 2, y m a else x m) j
               (∑ a ∈ Finset.univ, (1 : ℂ) • y j a) := by
+        simp only [matrix_one_smul]
         funext m
         by_cases hm : m = j
         · subst hm; simp
@@ -299,7 +330,7 @@ theorem end_iso_siteProd_expand_factors (y : Fin M → Fin 2 → Matrix (Fin 2) 
         · subst hm; simp [hj]
         · simp [Function.update_of_ne hm]
       rw [hlhs, siteProd_update_sum_smul]
-      simp only [one_smul, hupd, ih]
+      simp only [one_smul_tensorPow, hupd, ih]
       -- 和の添字 `(a, I)` を `I` の第 `j` 成分を `a` に置いた多重添字へ付け替える
       rw [← Finset.sum_product']
       refine Finset.sum_nbij' (fun p => Function.update p.2 j p.1) (fun I => (I j, Function.update I j 0))

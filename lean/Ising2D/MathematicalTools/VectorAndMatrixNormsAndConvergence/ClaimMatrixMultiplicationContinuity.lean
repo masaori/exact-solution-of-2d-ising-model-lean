@@ -14,6 +14,7 @@
 必要十分版は `Ising2D/NecSuf/ContinuityOfProductsAndScalarMultiples.lean` の `NecSuf.mul_right_tendsto'`、
 この具体版をその特殊化として導くのは `ClaimContinuityOfProductsAndScalarMultiplesFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Complex.Basic
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
@@ -30,13 +31,15 @@ theorem matrix_mul_right_tendsto {n : ℕ} (B : Matrix (Fin n) (Fin n) ℂ) (A :
     Tendsto (fun N => ‖A N * B - Alim * B‖) atTop (𝓝 0) := by
   have hle : ∀ N, ‖A N * B - Alim * B‖ ≤ ‖A N - Alim‖ * ‖B‖ := fun N =>
     calc ‖A N * B - Alim * B‖
-        = ‖(A N - Alim) * B‖ := by rw [Matrix.sub_mul]
-                                                        -- 行列の積の右分配律
+        = ‖(A N - Alim) * B‖ := congrArg _ (Matrix.ext fun i k =>
+            congrFun (sub_mulVec_eq (A N) Alim fun j => B j k) i)
+                                                        -- `matrix_difference_mul_vector` を `B` の各列へ
       _ ≤ ‖A N - Alim‖ * ‖B‖ := matrix_norm_submultiplicativity _ _
                                                         -- `matrix_norm_submultiplicativity`（`A → A_N − A`）
   -- `‖A_N − A‖ → 0` と、収束する実数列に定数を掛けた列の極限
   have h0 : Tendsto (fun N => ‖A N - Alim‖ * ‖B‖) atTop (𝓝 0) := by
-    simpa using h.mul_const ‖B‖
+    have h1 := h.mul_const ‖B‖
+    rwa [real_zero_times_is_zero] at h1
   exact squeeze_zero (fun _ => norm_nonneg _) hle h0
 
 end Ising2D

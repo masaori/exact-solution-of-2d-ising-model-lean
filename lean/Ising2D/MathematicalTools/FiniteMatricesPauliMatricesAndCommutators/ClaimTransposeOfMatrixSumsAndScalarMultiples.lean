@@ -24,9 +24,10 @@
   `matrix_smul_apply`（`def_matrix_scalar_multiple`）・`matrix_sub_apply`（`def_matrix_difference`）である。
 * 有限和は `ClaimScalarMultipleDistributesOverMatrixSum.lean` の `finite_sum_smul_of_matrices` と同じく、`r + 1` 項の和（`Fin (r + 1)` の上の和）
   について `r` の帰納法で書く。人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる。`def_finite_sum_of_matrices` の 2 つの式は
-  `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す（mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段）。
+  `Fin.sum_univ_one`・`finset_sum_fin_matrix_succ` で出す（mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段）。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Mathlib.Algebra.BigOperators.Fin
@@ -85,12 +86,12 @@ theorem finite_sum_transpose_of_matrices {m n : ℕ} :
   | r + 1, X =>
     calc (∑ j : Fin (r + 2), X j)ᵀ
         = ((∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _))ᵀ := by
-          rw [Fin.sum_univ_castSucc X]                                        -- `def_finite_sum_of_matrices`
+          rw [finset_sum_fin_matrix_succ _ X]                                        -- `def_finite_sum_of_matrices`
       _ = (∑ j : Fin (r + 1), X j.castSucc)ᵀ + (X (Fin.last _))ᵀ :=
           matrix_transpose_add _ _                                            -- `transpose_of_matrix_sum`（`A → Σ_{j=1}^{r} X_j`, `B → X_{r+1}`）
       _ = (∑ j : Fin (r + 1), (X j.castSucc)ᵀ) + (X (Fin.last _))ᵀ := by
           rw [finite_sum_transpose_of_matrices r (fun j => X j.castSucc)]     -- 帰納法の仮定
       _ = ∑ j : Fin (r + 2), (X j)ᵀ :=
-          (Fin.sum_univ_castSucc (fun j => (X j)ᵀ)).symm                      -- `def_finite_sum_of_matrices`（`X_j → X_j^⊤`）
+          (finset_sum_fin_matrix_succ _ (fun j => (X j)ᵀ)).symm                      -- `def_finite_sum_of_matrices`（`X_j → X_j^⊤`）
 
 end Ising2D

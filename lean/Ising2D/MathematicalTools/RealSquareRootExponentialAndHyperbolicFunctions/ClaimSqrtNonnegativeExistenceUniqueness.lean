@@ -21,7 +21,7 @@
 - 人手の `ℝ` の上限性質（完備性）は mathlib の `ℝ` の条件付き完備束の構造（`le_csSup`・`csSup_le`）で読む。
   人手が完備性へ移行するのは存在の段だけで、一意性は順序体の代数だけで示す（`ℝ` の非可算性への移行は存在の段のこの二本に限る）。
 - 人手の二乗は `def_power_of_real_number` の冪（`m = 2`）で Lean の `^ 2`、積へ開く行は `square_of_real_number_is_product`。
-- 人手の「分配律」「約分」「加法の結合性と逆元」の行は、`ℝ` の四則（`ring`・`mul_div_cancel₀`）で一行ずつ受ける。
+- 人手の「分配律」「約分」「加法の結合性と逆元」の行は、`ℝ` の四則（`ring`・`mul_div_cancel_left₀`）で一行ずつ受ける。
 - 主張の「`y` がただ一つ存在する」は Lean の `∃! y, 0 ≤ y ∧ y ^ 2 = x` である。
 
 必要十分版は置かない。存在は `ℝ` の上限性質を本質的に使い（`ℚ` では成り立たないことを人手が書く）、一意性は
@@ -127,7 +127,7 @@ theorem sqrt_nonnegative_existence_uniqueness (x : ℝ) (hx : 0 ≤ x) :
             _ = y ^ 2 + (2 * y + 1) * ε := by ring                             -- 分配律
             _ ≤ y ^ 2 + (2 * y + 1) * ((x - y ^ 2) / (2 * y + 1)) :=
                 add_le_add_right (mul_le_mul_of_nonneg_left hε2 h2y1.le) _     -- `ε ≤ (x−y^2)/(2y+1)`, `2y+1 > 0`
-            _ = y ^ 2 + (x - y ^ 2) := by rw [mul_div_cancel₀ _ h2y1.ne']      -- `2y+1 ≠ 0` による約分
+            _ = y ^ 2 + (x - y ^ 2) := by rw [mul_div_assoc', mul_div_cancel_left₀ _ h2y1.ne'] -- `2y+1 ≠ 0` による約分
             _ = x := by ring                                                   -- `ℝ` の加法の結合性と逆元
         have hle : y + ε ≤ y := le_csSup hbdd hmem                             -- `y` は `S` の上界
         linarith                                                               -- `y + ε > y` に矛盾する
@@ -155,7 +155,7 @@ theorem sqrt_nonnegative_existence_uniqueness (x : ℝ) (hx : 0 ≤ x) :
               = y ^ 2 - 2 * y * δ + δ ^ 2 := by ring                           -- 分配律
             _ ≥ y ^ 2 - 2 * y * δ := by nlinarith [sq_nonneg δ]                -- `δ^2 ≥ 0`
             _ = y ^ 2 - 2 * y * ((y ^ 2 - x) / (2 * y)) := rfl                 -- `δ` の定め方
-            _ = y ^ 2 - (y ^ 2 - x) := by rw [mul_div_cancel₀ _ h2y.ne']       -- `2y ≠ 0` による約分
+            _ = y ^ 2 - (y ^ 2 - x) := by rw [mul_div_assoc', mul_div_cancel_left₀ _ h2y.ne'] -- `2y ≠ 0` による約分
             _ = x := by ring                                                   -- `ℝ` の加法の結合性と逆元
         -- `y − δ` は `S` の上界
         have hub : ∀ s ∈ S, s ≤ y - δ := by

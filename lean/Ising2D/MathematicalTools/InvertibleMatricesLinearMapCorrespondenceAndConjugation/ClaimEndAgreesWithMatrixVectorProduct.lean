@@ -34,35 +34,6 @@ open Matrix
 
 variable {M : ℕ}
 
-/-- 本文の行列の基底展開を、有限和の成分の具体版から示す。 -/
-private theorem end_basis_matrix_expansion (A : TensorPow M) :
-    ∑ I : Conf M, ∑ J : Conf M, A I J • endBasisMat I J = A := by
-  ext K L
-  rw [finite_sum_of_matrices_entrywise_fintype, Finset.sum_eq_single K]
-  · rw [finite_sum_of_matrices_entrywise_fintype, Finset.sum_eq_single L]
-    · rw [Matrix.smul_apply, endBasisMat_apply, if_pos ⟨rfl, rfl⟩, smul_eq_mul, mul_one]
-    · intro J _ hJ
-      rw [Matrix.smul_apply, endBasisMat_apply, if_neg (fun h => hJ h.2), smul_zero]
-    · intro hL
-      exact absurd (Finset.mem_univ L) hL
-  · intro I _ hI
-    rw [finite_sum_of_matrices_entrywise_fintype]
-    exact Finset.sum_eq_zero fun J _ => by
-      rw [Matrix.smul_apply, endBasisMat_apply, if_neg (fun h => hI h.1), smul_zero]
-  · intro hK
-    exact absurd (Finset.mem_univ K) hK
-
-/-- 本文の数ベクトルの基底展開を、一列行列の有限和の成分の具体版から示す。 -/
-private theorem end_basis_vector_expansion (v : Conf M → ℂ) :
-    ∑ K : Conf M, v K • endBasisVec K = v := by
-  funext L
-  rw [vector_sum_apply_from_matrix, Finset.sum_eq_single L]
-  · rw [Pi.smul_apply, endBasisVec_apply, if_pos rfl, smul_eq_mul, mul_one]
-  · intro K _ hK
-    rw [Pi.smul_apply, endBasisVec_apply, if_neg hK, smul_zero]
-  · intro hL
-    exact absurd (Finset.mem_univ L) hL
-
 /-- `Θ_{I,J}` の線型性を有限和へ繰り返す。 -/
 private theorem endTheta_sum {ι : Type*} (s : Finset ι) (x : ι → Conf M → ℂ)
     (I J : Conf M) :
@@ -77,14 +48,14 @@ theorem end_agrees_with_matrix_vector_product (A : TensorPow M) (v : Conf M → 
     endMap A v L = ∑ J : Conf M, A L J * v J := by
   calc endMap A v L
       = endMap (∑ I : Conf M, ∑ J : Conf M, A I J • endBasisMat I J) v L := by
-        rw [end_basis_matrix_expansion A]
+        rw [sum_smul_endBasisMat A]
     _ = (∑ I : Conf M, ∑ J : Conf M, A I J • endTheta I J) v L := by
         simp only [endMap_sum, endMap_smul, endMap_endBasisMat]
     _ = (∑ I : Conf M, ∑ J : Conf M, A I J • endTheta I J v) L := by
         simp only [Finset.sum_apply, Pi.smul_apply]
     _ = (∑ I : Conf M, ∑ J : Conf M,
           A I J • endTheta I J (∑ K : Conf M, v K • endBasisVec K)) L := by
-        rw [end_basis_vector_expansion v]
+        rw [sum_smul_endBasisVec v]
     _ = (∑ I : Conf M, ∑ J : Conf M,
           A I J • ∑ K : Conf M, v K • endTheta I J (endBasisVec K)) L := by
         simp only [endTheta_sum, endTheta_smul]
@@ -107,11 +78,10 @@ theorem end_agrees_with_matrix_vector_product (A : TensorPow M) (v : Conf M → 
         simp only [endBasisVec_apply]
     _ = ∑ J : Conf M, A L J * v J := by
         -- `δ_{I,L}` は `I = L` のときだけ `1` で他は `0`
-        rw [Finset.sum_eq_single L]
-        · simp only [if_true, mul_one]
-        · intro I _ hI
-          exact Finset.sum_eq_zero fun J _ => by rw [if_neg hI, mul_zero]
-        · intro hL; exact absurd (Finset.mem_univ L) hL
+        rw [finite_sum_with_single_nonzero_term_fintype _ L]
+        · simp only [if_true, complex_numbers_form_a_field_mul_one]
+        · intro I hI
+          exact Finset.sum_eq_zero fun J _ => by rw [if_neg hI, complex_times_zero_is_zero]
 
 /-- 人手 `end_agrees_with_matrix_vector_product` の結び: `def_end_iso` の作用の記法 `Av := (end(A))(v)` と、
 `mat_mult` の行列と数ベクトルの積 `Av`（Lean の `A *ᵥ v`）は同じ数ベクトルを表す。 -/

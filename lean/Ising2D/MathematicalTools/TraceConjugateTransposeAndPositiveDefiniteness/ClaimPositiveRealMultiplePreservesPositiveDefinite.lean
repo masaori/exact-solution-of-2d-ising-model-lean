@@ -57,8 +57,8 @@ theorem conjugate_bilinear_value_of_positive_real_multiple {n : ℕ} (α : ℝ) 
     _ = (α : ℂ) * (r : ℂ) := by rw [hr]                                           -- `r` の取り方
     _ = (⟨α, 0⟩ : ℂ) * ⟨r, 0⟩ := rfl                                              -- `inclusion_rr_to_cc`
     _ = ⟨α * r - 0 * 0, α * 0 + 0 * r⟩ := rfl                                     -- `definition_of_cc` の積
-    _ = ⟨α * r, 0⟩ := Complex.ext (by simp only [mul_zero, sub_zero])
-        (by simp only [mul_zero, zero_mul, add_zero])                             -- ℝ の四則
+    _ = ⟨α * r, 0⟩ := Complex.ext (by simp only [real_times_zero_is_zero, real_minus_zero_is_self])
+        (by simp only [real_times_zero_is_zero, real_zero_times_is_zero, add_zero])                             -- ℝ の四則
     _ = ((α * r : ℝ) : ℂ) := rfl                                                  -- `inclusion_rr_to_cc`
 
 /-- **人手 `positive_real_multiple_preserves_positive_definite`**: `A` が正定値、`α ∈ ℝ_{>0}` なら `α_ℂA` は正定値。 -/
@@ -69,6 +69,6 @@ theorem positive_real_multiple_preserves_positive_definite {n : ℕ} {A : Matrix
   refine ⟨real_multiple_isHermitian α hA.1, fun x hx => ?_⟩                       -- エルミート性
   -- `A` が正定値なので `x^*Ax = r_ℂ` を満たす `r ∈ ℝ_{>0}` がある
   obtain ⟨r, hr, hrA⟩ := hA.2 x hx
-  exact ⟨α * r, mul_pos hα hr, conjugate_bilinear_value_of_positive_real_multiple α A x hrA⟩  -- 実数の順序体における積の正値性（`a → α, b → r`）
+  exact ⟨α * r, real_product_of_positives_is_positive _ _ hα hr, conjugate_bilinear_value_of_positive_real_multiple α A x hrA⟩  -- 実数の順序体における積の正値性（`a → α, b → r`）
 
 end Ising2D

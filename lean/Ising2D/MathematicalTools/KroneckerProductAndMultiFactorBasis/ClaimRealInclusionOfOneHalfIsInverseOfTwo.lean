@@ -18,6 +18,7 @@
 calc で効いている性質は、終域の積の結合律と単位元、終域での `2_ℂ` の右逆元、包含が積と `1` を保つこと、ℝ の `1/2·2 = 1` だけで、
 体であること・可換性・加法は効いていない（積の結合律と単位元は `complex_numbers_form_a_field` の取り出し補題で引くが、効くのはその二つだけである。モノイドの間の乗法的な写像の主張として述べ直せる）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
@@ -29,7 +30,7 @@ theorem real_inclusion_two_ne_zero : ((2 : ℝ) : ℂ) ≠ 0 := by
   intro h
   have hre : ((2 : ℝ) : ℂ).re = (0 : ℂ).re := congrArg Complex.re h
   rw [Complex.ofReal_re, Complex.zero_re] at hre
-  exact two_ne_zero hre
+  exact real_two_is_nonzero hre
 
 /-- **人手 `real_inclusion_of_one_half_is_inverse_of_two`**: `(1/2)_ℂ = 2_ℂ^{-1}`。 -/
 theorem real_inclusion_half_eq_inv_two : ((1 / 2 : ℝ) : ℂ) = ((2 : ℝ) : ℂ)⁻¹ :=

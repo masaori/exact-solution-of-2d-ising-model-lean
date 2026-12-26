@@ -20,7 +20,7 @@
   `real_inclusion_of_finite_sum_fintype` が添字の集合が空でないことを要るところだけである。
 - 人手の `|x_k|` は Lean の `‖x k‖`（`def_abs_arg`。`DefinitionComplexAbsoluteValue.lean`）。`abs_basic_properties` の
   `|z| = 0 ⟺ z = 0_ℂ` は具体版 `abs_basic_properties_eq_zero_iff` を引く。
-- 人手の「`k ≠ k_0` の項は実数の二乗で `≥ 0`」は本文にブロックの参照が無く、mathlib の `Finset.single_le_sum` と `sq_nonneg` で受ける。
+- 人手の「`k ≠ k_0` の項は実数の二乗で `≥ 0`」は`finite_sum_of_nonnegative_reals_is_at_least_each_term` の具体版と mathlib の `sq_nonneg` で受ける。
   「非零の実数の二乗は正」は `pow_pos`（`|x_{k_0}| ≥ 0` と `|x_{k_0}| ≠ 0` から `|x_{k_0}| > 0`）で受ける。
 - `Mat(2^M, ℂ)` の場合（`TensorPow M`）は `identity_matrix_is_positive_definite_tensorPow` で、`congruence_preserves_positive_definite_tensorPow`
   （`ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace.lean`）と同じく、`ν^{-1}` で番号へ移した成分の行列
@@ -85,7 +85,7 @@ theorem identity_matrix_is_positive_definite {n : ℕ} (hn : 1 ≤ n) :
   have hpos : ∑ k, ‖x k‖ ^ 2 > 0 :=
     calc ∑ k, ‖x k‖ ^ 2
         ≥ ‖x k₀‖ ^ 2 :=                                                           -- `k ≠ k_0` の項は実数の二乗で `≥ 0`
-          Finset.single_le_sum (fun k _ => sq_nonneg ‖x k‖) (Finset.mem_univ k₀)
+          finite_sum_of_nonnegative_reals_ge_term_fintype _ (fun k => sq_nonneg ‖x k‖) k₀
       _ > 0 := pow_pos (lt_of_le_of_ne (norm_nonneg _) (Ne.symm habs)) 2         -- 非零の実数の二乗は正
   exact ⟨∑ k, ‖x k‖ ^ 2, hpos, hval⟩
 

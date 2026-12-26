@@ -29,9 +29,11 @@ theorem finset_sum_range_matrix_eq_finite_sum_of_matrices_from_index_zero {m n :
 （成分ごとの和。Lean だけの段）。 -/
 theorem numberedMatrix_finset_sum {M n : ℕ} (σ : Fin n → Conf M) {ι : Type*} (s : Finset ι) (X : ι → TensorPow M) :
     numberedMatrix σ (∑ k ∈ s, X k) = ∑ k ∈ s, numberedMatrix σ (X k) :=
-  Matrix.ext fun i k => by
-    rw [numberedMatrix_apply, Matrix.sum_apply, Matrix.sum_apply]
-    rfl
+  by
+    classical
+    induction s using Finset.induction_on with
+    | empty => rfl
+    | @insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, numberedMatrix_add, ih]
 
 /-- **`def_finite_sum_of_matrices_from_index_zero`**（`Mat(2^M, ℂ)`）: `Finset.range N` の上の `TensorPow M` の `Finset.sum` は、
 人手の右辺 `Σ_{j=1}^{K+1} X_{j−1}` を `Fin N` の上で書いた和に等しい。両辺を番号で読み、`Mat(m,n,ℂ)` の補題（`m = n = 2^M`）を引く。 -/

@@ -281,7 +281,7 @@ theorem oneByOneComplex_mul_comm (x y : ℂ) :
         = (oneByOneComplex x) 0 0 * (oneByOneComplex y) 0 0 := oneByOne_mul_apply_complex _ _
                                                       -- 準備の `(AB)_{11} = A_{11}B_{11}`
       _ = x * y := rfl                                -- `def_one_by_one_matrix`
-      _ = y * x := mul_comm x y                       -- `K` の積の可換性
+      _ = y * x := complex_numbers_form_a_field_mul_comm x y                       -- `K` の積の可換性
       _ = (oneByOneComplex y) 0 0 * (oneByOneComplex x) 0 0 := rfl
                                                       -- `def_one_by_one_matrix`
       _ = (oneByOneComplex y * oneByOneComplex x) 0 0 := (oneByOne_mul_apply_complex _ _).symm
@@ -361,7 +361,7 @@ theorem oneByOne_zero_partial_exp_sum_complex (N : ℕ) :
                                                       -- 1 項だけの和はその項
       _ = ((Nat.factorial 0 : ℂ))⁻¹ • (1 : Matrix (Fin 1) (Fin 1) ℂ) := by rw [pow_zero]
                                                       -- 行列の冪の定義 `A^0 := I`（`def_exp`）
-      _ = 1 := by rw [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul]
+      _ = 1 := by rw [Nat.factorial_zero, Nat.cast_one, inv_one, matrix_one_smul]
                                                       -- `0! = 1`
       _ = oneByOneComplex 1 := one_eq_oneByOneComplex_one
                                                       -- `I = [I_{11}]_ℂ = [1]_ℂ`
@@ -370,14 +370,15 @@ theorem oneByOne_zero_partial_exp_sum_complex (N : ℕ) :
         = ((Nat.factorial 0 : ℂ))⁻¹ • (oneByOneComplex (0 : ℂ)) ^ 0
             + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (oneByOneComplex (0 : ℂ)) ^ (m + 1) := by
-          rw [Finset.sum_range_succ', add_comm]       -- 第 0 項を分ける
+          rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos _), Finset.sum_Ico_eq_sum_range]
+          simp only [Nat.zero_add, Nat.succ_sub_one, Nat.add_comm 1]  -- 第 0 項を分ける
       _ = ((Nat.factorial 0 : ℂ))⁻¹ • (1 : Matrix (Fin 1) (Fin 1) ℂ)
             + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (oneByOneComplex (0 : ℂ)) ^ (m + 1) := by
           rw [pow_zero]                               -- 行列の冪の定義 `A^0 := I`（`def_exp`）
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (oneByOneComplex (0 : ℂ)) ^ (m + 1) := by
-          rw [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul]
+          rw [Nat.factorial_zero, Nat.cast_one, inv_one, matrix_one_smul]
                                                       -- `0! = 1`
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (0 : Matrix (Fin 1) (Fin 1) ℂ) := by

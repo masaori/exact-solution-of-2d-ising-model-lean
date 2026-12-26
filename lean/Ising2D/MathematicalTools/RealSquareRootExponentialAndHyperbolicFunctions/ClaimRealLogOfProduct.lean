@@ -23,6 +23,7 @@
 必要十分版は `Ising2D/NecSuf/InverseOfAdditiveToMultiplicativeMap.lean` の `NecSuf.inv_map_mul`、
 具体版をその系として導くのは `ClaimRealLogOfProductFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -37,7 +38,7 @@ theorem real_log_of_product {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
                                         -- `scalar_exp_product` を右辺から左辺へ
       _ = a * b := by rw [Real.exp_log ha, Real.exp_log hb]
                                         -- `def_real_logarithm_positive` の `exp(log y) = y` を 2 箇所へ
-  refine ⟨mul_pos ha hb, ?_⟩  -- 準備: 実数の順序体における積の正値性（`a → a, b → b`）
+  refine ⟨real_product_of_positives_is_positive a b ha hb, ?_⟩  -- 準備: 実数の順序体における積の正値性（`a → a, b → b`）
   calc Real.log (a * b)
       = Real.log (Real.exp (Real.log a + Real.log b)) := by rw [hprep]
                                         -- 準備の鎖

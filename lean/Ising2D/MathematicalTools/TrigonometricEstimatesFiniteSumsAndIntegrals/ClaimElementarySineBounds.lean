@@ -10,6 +10,7 @@
 - 一般の `t ∈ [0,π/2]` の評価は、本文が証明なしで持ち込む `imported_real_sin_near_zero` を `t = θ/2` に当てて引く。
 - `π` の数値評価は `imported_real_pi_bounds` を使う。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
@@ -82,7 +83,7 @@ theorem elementary_sine_bounds_linear {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ R
   have hinv2 : 0 < (2:ℝ)⁻¹ := by norm_num
   have hπhalf : 0 < Real.pi / 2 := by
     have h : 0 < Real.pi * (2:ℝ)⁻¹ :=
-      mul_pos pi_is_positive hinv2
+      real_product_of_positives_is_positive _ _ pi_is_positive hinv2
                                         -- `pi_is_positive` と ℝ の順序体の積の正値性
     rwa [← real_div_eq_mul_inv Real.pi 2 h2ne] at h
                                         -- `def_real_quotient`（`y → π, z → 2`）を右辺から左辺へ

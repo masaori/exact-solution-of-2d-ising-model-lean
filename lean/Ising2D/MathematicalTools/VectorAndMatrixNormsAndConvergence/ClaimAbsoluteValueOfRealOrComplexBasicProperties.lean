@@ -20,9 +20,9 @@ theorem absolute_value_of_real_or_complex_basic_properties (z w : 𝕂) :
   rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
   · let e : 𝕂 ≃+* ℝ := RCLike.realRingEquiv hI
     have hnorm (x : 𝕂) : ‖x‖ = |e x| := by
-      change ‖x‖ = |RCLike.re x|
-      rw [← RCLike.re_add_im x, RCLike.im_eq_zero hI]
-      simp
+      have hx : ((RCLike.re x : ℝ) : 𝕂) = x := e.symm_apply_apply x
+      calc ‖x‖ = ‖((RCLike.re x : ℝ) : 𝕂)‖ := by rw [hx]
+        _ = |RCLike.re x| := RCLike.norm_ofReal _
     refine ⟨?_, ?_, ?_⟩
     · rw [hnorm, map_mul, real_abs_of_product, ← hnorm, ← hnorm]
     · calc ‖z + w‖ = |e (z + w)| := hnorm _
@@ -32,7 +32,7 @@ theorem absolute_value_of_real_or_complex_basic_properties (z w : 𝕂) :
     · rw [hnorm]
       rcases le_or_gt 0 (e z) with hz | hz
       · rw [(real_abs_of_nonneg_and_of_neg _).1 hz]
-        exact ⟨fun h => e.injective (by simpa using h), fun h => by rw [h, map_zero]⟩
+        exact ⟨fun h => e.injective (h.trans (map_zero e).symm), fun h => by rw [h, map_zero]⟩
       · rw [(real_abs_of_nonneg_and_of_neg _).2.1 hz]
         constructor
         · intro h
@@ -50,6 +50,6 @@ theorem absolute_value_of_real_or_complex_basic_properties (z w : 𝕂) :
         _ ≤ ‖e z‖ + ‖e w‖ := abs_basic_properties_add_le _ _
         _ = ‖z‖ + ‖w‖ := by rw [hnorm z, hnorm w]
     · rw [hnorm, abs_basic_properties_eq_zero_iff]
-      exact ⟨fun h => e.injective (by simpa using h), fun h => by rw [h, map_zero]⟩
+      exact ⟨fun h => e.injective (h.trans (map_zero e).symm), fun h => by rw [h, map_zero]⟩
 
 end Ising2D

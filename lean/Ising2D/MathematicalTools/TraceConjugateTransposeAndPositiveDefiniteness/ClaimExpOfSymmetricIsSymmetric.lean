@@ -163,7 +163,8 @@ noncomputable def expPartialSum (S : TensorPow M) (N : ℕ) : TensorPow M :=
 /-- 人手の部分和の成分の式 `(E_N)_{kl} = Σ_{m=0}^{N}(1/m!)_ℂ(S^m)_{kl}`（`def_matrix_sum`・`def_matrix_scalar_multiple`）。 -/
 theorem expPartialSum_apply (S : TensorPow M) (N : ℕ) (k l : Conf M) :
     expPartialSum S N k l = ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℂ))⁻¹ * (S ^ m) k l := by
-  simp only [expPartialSum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+  rw [expPartialSum, Finset.sum_range, Finset.sum_range, finite_sum_of_matrices_entrywise]
+  rfl
 
 /-- 人手 `((E_N)^⊤)_{kl}` の 5 行。 -/
 theorem expPartialSum_transpose_apply (S : TensorPow M) (hS : Sᵀ = S) (N : ℕ) (k l : Conf M) :

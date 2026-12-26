@@ -40,13 +40,17 @@ theorem binaryWordMatrixSum_succ_tensorPow {M : ℕ} (r : ℕ) (B : (Fin (r + 2)
       = binaryWordMatrixSum_tensorPow r
           (fun ε' => B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0)) := rfl
 
+/-- `Fin 2` の上の和を、添字 `1` の項、添字 `0` の項の順に書いたもの（Lean だけの読み替え）。 -/
+private theorem sum_fin_two_one_first {M : ℕ} (f : Fin 2 → TensorPow M) : ∑ e, f e = f 1 + f 0 := by
+  have h : (Finset.univ : Finset (Fin 2)) = {1, 0} := by rw [Finset.pair_comm]; rfl
+  rw [h, Finset.sum_pair Fin.zero_ne_one.symm]
+
 /-- `{0,1}^{r+1}` の上の和 `binaryWordMatrixSum_tensorPow` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。人手の証明の行ではない。
 下流の主張の和は `Finset.sum` で述べてある）。語の長さについての帰納法で、末尾の文字を分ける付け替えは mathlib の `Fin.snocEquiv`。 -/
 theorem binaryWordMatrixSum_tensorPow_eq_sum {M : ℕ} :
     ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M), binaryWordMatrixSum_tensorPow r B = ∑ ε, B ε
   | 0, B => by
-    rw [binaryWordMatrixSum_zero_tensorPow, add_comm,
-      ← Fin.sum_univ_two (fun e => B (fun _ => e))]
+    rw [binaryWordMatrixSum_zero_tensorPow, ← sum_fin_two_one_first (fun e => B (fun _ => e))]
     exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
   | r + 1, B => by
     rw [binaryWordMatrixSum_succ_tensorPow, binaryWordMatrixSum_tensorPow_eq_sum r]
@@ -54,7 +58,7 @@ theorem binaryWordMatrixSum_tensorPow_eq_sum {M : ℕ} :
           (B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0))
         = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, B (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
           refine Finset.sum_congr rfl (fun ε' _ => ?_)
-          rw [Fin.sum_univ_two, add_comm]
+          rw [sum_fin_two_one_first]
       _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
           (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
             B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm

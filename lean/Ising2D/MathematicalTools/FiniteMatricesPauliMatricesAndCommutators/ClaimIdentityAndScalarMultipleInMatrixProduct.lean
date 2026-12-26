@@ -52,7 +52,7 @@ theorem identity_matrix_mul_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (
     _ = A i k + ∑ j ∈ Finset.univ.erase i, 0 * A j k := by
         rw [complex_numbers_form_a_field_one_mul]                                    -- `complex_numbers_form_a_field` の積の単位元
     _ = A i k + ∑ j ∈ Finset.univ.erase i, (0 : ℂ) := by simp only [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero` を各項へ
-    _ = A i k := by rw [Finset.sum_const_zero, add_zero]                               -- `0` は加法の単位元
+    _ = A i k := complex_add_repeated_zeros _ _                                        -- `0` は加法の単位元（項の数だけ繰り返す）
 
 /-- **`identity_matrix_is_left_unit_of_mat_mult`**: `I_{Mat(m,ℂ)} A = A`。 -/
 theorem identity_matrix_mul {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) :
@@ -75,7 +75,7 @@ theorem mul_identity_matrix_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (
     _ = A i k + ∑ j ∈ Finset.univ.erase k, A i j * 0 := by
         rw [complex_numbers_form_a_field_mul_one]                                    -- `complex_numbers_form_a_field` の積の単位元
     _ = A i k + ∑ j ∈ Finset.univ.erase k, (0 : ℂ) := by simp only [complex_times_zero_is_zero]  -- `complex_times_zero_is_zero` を各項へ
-    _ = A i k := by rw [Finset.sum_const_zero, add_zero]                               -- `0` は加法の単位元
+    _ = A i k := complex_add_repeated_zeros _ _                                        -- `0` は加法の単位元（項の数だけ繰り返す）
 
 /-- **`identity_matrix_is_right_unit_of_mat_mult`**: `A I_{Mat(n,ℂ)} = A`。 -/
 theorem mul_identity_matrix {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) :

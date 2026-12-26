@@ -42,14 +42,14 @@ private theorem expOneByOneReal_norm (u : ℝ) : ‖expOneByOneReal u‖ = |u| :
   have hroot : Real.sqrt (|u| ^ 2) = |u| := by
     obtain ⟨y, hy, huniq⟩ := sqrt_nonnegative_existence_uniqueness (|u| ^ 2) (sq_nonneg _)
     have hsqrt : 0 ≤ Real.sqrt (|u| ^ 2) ∧ (Real.sqrt (|u| ^ 2)) ^ 2 = |u| ^ 2 :=
-      ⟨Real.sqrt_nonneg _, Real.sq_sqrt (sq_nonneg _)⟩
+      real_sqrt_nonneg_and_sq _ (sq_nonneg _)
     have habs : 0 ≤ |u| ∧ |u| ^ 2 = |u| ^ 2 := ⟨abs_nonneg _, rfl⟩
     exact (huniq _ hsqrt).trans (huniq _ habs).symm
   calc
     ‖expOneByOneReal u‖
         = Real.sqrt (∑ i, ∑ j, ‖expOneByOneReal u i j‖ ^ 2) :=
             matrix_norm_eq_sqrt_sum_sq _
-    _ = Real.sqrt (|u| ^ 2) := by simp [expOneByOneReal, Real.norm_eq_abs]
+    _ = Real.sqrt (|u| ^ 2) := by rw [Fin.sum_univ_one, Fin.sum_univ_one]; rfl
     _ = |u| := hroot
 
 /-- **`real_exp_strictly_increasing`** Step 1: `a > 0` なら `exp(a) > 1`。 -/
@@ -60,7 +60,8 @@ theorem real_exp_gt_one_of_pos (a : ℝ) (ha : 0 < a) : Real.exp a > 1 := by
     have hb' := tendsto_iff_norm_sub_tendsto_zero.mp hb
     convert hb' using 1
     funext N
-    rw [expOneByOneReal_sub, expOneByOneReal_norm, Real.norm_eq_abs]
+    rw [expOneByOneReal_sub, expOneByOneReal_norm]
+    rfl
   have hmat := matrix_limit_unique (fun N => expOneByOneReal (realExpPartialSum a N))
     (expOneByOneReal (realExpSeriesSum a)) (expOneByOneReal (Real.exp a))
     (hconv _ (real_exp_series_converges ha.le).1.2.2)

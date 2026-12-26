@@ -19,6 +19,7 @@
 具体的な 2 つの実数の計算であり、使う構造は ℂ の差・符号反転の定義、ℝ の差の定義と包含の積・和の保存だけなので、必要十分版は置かない
 （`real_inclusion_preserves_product` の `real_inclusion_mul`、`real_inclusion_preserves_sum` の `real_inclusion_add` と同じ扱い）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 
@@ -34,7 +35,7 @@ theorem real_inclusion_sub (y z : ℝ) : (y : ℂ) - (z : ℂ) = ((y - z : ℝ) 
     _ = (y : ℂ) + (((-1) * z : ℝ) : ℂ) := by
         rw [real_inclusion_mul]                               -- `real_inclusion_preserves_product`
     _ = ((y + (-1) * z : ℝ) : ℂ) := real_inclusion_add _ _    -- `real_inclusion_preserves_sum`
-    _ = ((y + -z : ℝ) : ℂ) := by rw [neg_one_mul]               -- 実数の四則（`(-1)z` は `z` の加法の逆元 `-z`）
+    _ = ((y + -z : ℝ) : ℂ) := by rw [real_minus_one_times_is_negation] -- 実数の四則（`(-1)z` は `z` の加法の逆元 `-z`）
     _ = ((y - z : ℝ) : ℂ) := by rw [← sub_eq_add_neg]           -- `def_real_difference` を右辺から左辺へ
 
 end Ising2D

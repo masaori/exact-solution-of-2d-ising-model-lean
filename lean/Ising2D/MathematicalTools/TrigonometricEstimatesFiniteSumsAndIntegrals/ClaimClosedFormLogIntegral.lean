@@ -16,6 +16,7 @@
 使わない（特殊化としての導出は `ClaimClosedFormLogIntegralFromNecSuf.lean` の `integral_inv_sqrt_pi_of_necSuf`・
 `arsinh_log_bounds_of_necSuf`・`integral_inv_pow_three_half_pi_of_necSuf`）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesHalfIsQuotientByTwo
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealSquareIsNonnegative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
@@ -115,7 +116,7 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
     have hnonneg := (real_sqrt_nonneg_and_sq _ (hrad_le θ)).1
     have hne : W θ ≠ 0 := by
       intro hz
-      have hzero : δ ^ 2 + θ ^ 2 / 4 = 0 := by rw [← hWsq θ, hz]; norm_num
+      have hzero : δ ^ 2 + θ ^ 2 / 4 = 0 := by rw [← hWsq θ, hz, square_of_real_number_is_product, real_times_zero_is_zero]
       exact (ne_of_gt (hrad θ)) hzero
     exact lt_of_le_of_ne hnonneg hne.symm
   have hWle_ne : ∀ θ : ℝ, 0 ≤ W θ ∧ W θ ≠ 0 := fun θ =>
@@ -148,8 +149,7 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
   -- 微分の公式（定数倍と恒等関数。`θ/(2δ)` は恒等関数の `1/(2δ)` 倍）: `q'(θ) = 1/(2δ)`
   have hq' : ∀ θ : ℝ, HasDerivAt q (1 / (2 * δ)) θ := by
     intro θ
-    have h := (hasDerivAt_id θ).div_const (2 * δ)
-    simpa [hq_def] using h
+    exact (hasDerivAt_id θ).div_const (2 * δ)
   -- `F'(θ) = 1/W(θ)`
   have hF' : ∀ θ : ℝ, HasDerivAt F (W θ)⁻¹ θ := by
     intro θ
@@ -175,7 +175,7 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
       have h : HasDerivAt (fun t : ℝ => t * t) (1 * θ + θ * 1) θ :=
         (hasDerivAt_id' θ).mul (hasDerivAt_id' θ)
       have e : (fun t : ℝ => t * t) = fun t : ℝ => t ^ 2 := by
-        funext t; rw [pow_two]
+        funext t; rw [square_of_real_number_is_product]
       rw [e] at h
       exact h
     have hinner : HasDerivAt (fun t : ℝ => δ ^ 2 + t ^ 2 / 4) ((1 * θ + θ * 1) / 4) θ :=
@@ -192,11 +192,14 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
                                         -- 商の微分の公式と「微分可能な関数は連続」
   -- `F(0) = 0`
   have hF0 : F 0 = 0 :=
-    calc F 0 = 2 * Real.arsinh 0 := by simp [hF_def, hq_def]
+    calc F 0 = 2 * Real.arsinh 0 := by
+          change 2 * Real.arsinh (0 / (2 * δ)) = 2 * Real.arsinh 0
+          rw [zero_div]
                                         -- `q(0) = 0`
       _ = 2 * Real.log (0 + Real.sqrt (0 ^ 2 + 1)) := by rw [arsinh_eq_log_form 0]
                                         -- `def_arcsinh`
-      _ = 2 * Real.log (Real.sqrt 1) := by norm_num
+      _ = 2 * Real.log (Real.sqrt 1) := by
+          rw [square_of_real_number_is_product 0, real_times_zero_is_zero, zero_add, zero_add]
                                         -- ℝ の四則
       _ = 2 * Real.log 1 := by rw [sqrt_of_real_one_is_one]
                                         -- `sqrt_of_real_one_is_one`
@@ -204,7 +207,7 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
                                         -- `scalar_exp_zero`
       _ = 2 * 0 := by rw [Real.log_exp 0]
                                         -- `def_real_logarithm_positive` の `log(exp x) = x`
-      _ = 0 := by ring
+      _ = 0 := real_times_zero_is_zero 2
   calc (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹)
       = ∫ θ in (0:ℝ)..Real.pi, (W θ)⁻¹ := rfl
                                         -- `W` の置き方
@@ -227,10 +230,11 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
     Real.log (2 * y) ≤ Real.arsinh y ∧ Real.arsinh y ≤ Real.log (2 * y) + 1 / (4 * y ^ 2) := by
   -- 準備: `s := √(y²+1)`、`2y > 0`、`y + s > 0`、`1 + 1/(4y²) > 0`
   set s := Real.sqrt (y ^ 2 + 1) with hs_def
-  have h2y : 0 < 2 * y := by positivity
+  have h2y : 0 < 2 * y := real_product_of_positives_is_positive _ _ two_pos hy
+  have h4y : 0 < 4 * y ^ 2 := real_product_of_positives_is_positive _ _ (by norm_num) (pow_pos hy 2)
   have hys : 0 < y + s := arcsinh_argument_is_positive y
                                         -- `arcsinh_argument_is_positive`
-  have h4 : 0 < 1 + 1 / (4 * y ^ 2) := by positivity
+  have h4 : 0 < 1 + 1 / (4 * y ^ 2) := add_pos one_pos (one_div_pos.2 h4y)
   -- `arcsinh_argument_two_sided_bounds`: `2y ≤ y + s ≤ 2y + 1/(2y)`
   obtain ⟨hlow, hhigh⟩ := arcsinh_argument_two_sided_bounds hy
   refine ⟨?_, ?_⟩
@@ -244,7 +248,7 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
                                         -- `2y < y+s` なら `real_log_strictly_increasing`
             · rw [h]                    -- `2y = y+s` なら等号
   · -- 上からの評価
-    have h2y' : 0 < 2 * y + 1 / (2 * y) := by positivity
+    have h2y' : 0 < 2 * y + 1 / (2 * y) := add_pos h2y (one_div_pos.2 h2y)
     calc Real.arsinh y = Real.log (y + s) := arsinh_eq_log_form y
                                         -- `def_arcsinh`
       _ ≤ Real.log (2 * y + 1 / (2 * y)) := by
@@ -260,7 +264,7 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
             (real_log_of_product h2y h4).2
                                         -- `real_log_of_product`
       _ ≤ Real.log (2 * y) + 1 / (4 * y ^ 2) := by
-            have := (log_one_plus_at_most_argument (x := 1 / (4 * y ^ 2)) (by positivity)).2
+            have := (log_one_plus_at_most_argument (x := 1 / (4 * y ^ 2)) (one_div_pos.2 h4y).le).2
             linarith                    -- `log_one_plus_at_most_argument` を `x = 1/(4y²) ≥ 0` に
 
 /-- **人手証明 `log_integral_two_sided_bounds`**:
@@ -270,8 +274,10 @@ theorem integral_inv_sqrt_pi_bounds {δ : ℝ} (hδ : 0 < δ) :
       (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹)
         ≤ 2 * Real.log (Real.pi / δ) + 2 * δ ^ 2 / Real.pi ^ 2 := by
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
+  have hpine : Real.pi ≠ 0 := ne_of_gt hpi
+  have hδne : δ ≠ 0 := ne_of_gt hδ
   have hy : (0:ℝ) < Real.pi / (2 * δ) :=
-    div_pos hpi (mul_pos (by norm_num) hδ)
+    div_pos hpi (real_product_of_positives_is_positive _ _ (by norm_num) hδ)
   obtain ⟨hlo, hhi⟩ := arsinh_log_bounds hy
   have hlog : Real.log (2 * (Real.pi / (2 * δ))) = Real.log (Real.pi / δ) := by
     congr 1; field_simp
@@ -313,7 +319,7 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
   set w : ℝ → ℝ := fun θ => δ ^ 2 + a ^ 2 * θ ^ 2 / 4 with hw_def
   -- 準備の `0 < δ²` の鎖
   have hδsq : 0 < δ ^ 2 :=
-    calc 0 < δ * δ := mul_pos hδ hδ
+    calc 0 < δ * δ := real_product_of_positives_is_positive _ _ hδ hδ
                                         -- 仮定の `0 < δ` に 実数の順序体における積の正値性（`a → δ, b → δ`）
       _ = δ ^ 2 := (square_of_real_number_is_product δ).symm
                                         -- `square_of_real_number_is_product`（`r → δ`）を右辺から左辺へ
@@ -371,14 +377,14 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
                                         -- `def_real_strict_order`（`x → 0, y → r(θ)`）、論理積の後半、
                                         -- 等号の対称律（`x → r(θ), y → 0`）の対偶
   have hdpos : ∀ θ : ℝ, 0 < δ ^ 2 * r θ := fun θ =>
-    mul_pos hδsq (hrpos θ)
+    real_product_of_positives_is_positive _ _ hδsq (hrpos θ)
                                         -- 上の `0 < δ²` に 実数の順序体における積の正値性（`a → δ², b → r(θ)`）
   have hdne' : ∀ θ : ℝ, δ ^ 2 * r θ ≠ 0 := fun θ =>
     have h : 0 ≤ δ ^ 2 * r θ ∧ (0 : ℝ) ≠ δ ^ 2 * r θ := (real_lt_iff_le_and_ne 0 _).mp (hdpos θ)
                                         -- `def_real_strict_order`（`x → 0, y → δ² r(θ)`）
     fun e => h.2 e.symm                 -- 論理積の後半と、等号の対称律（`x → δ² r(θ), y → 0`）の対偶
   have hwrpos : ∀ θ : ℝ, 0 < w θ * r θ := fun θ =>
-    mul_pos (hw θ) (hrpos θ)
+    real_product_of_positives_is_positive _ _ (hw θ) (hrpos θ)
                                         -- 上の `0 < w(θ)` に 実数の順序体における積の正値性（`a → w(θ), b → r(θ)`）
   have hwrne : ∀ θ : ℝ, w θ * r θ ≠ 0 := fun θ =>
     have h : 0 ≤ w θ * r θ ∧ (0 : ℝ) ≠ w θ * r θ := (real_lt_iff_le_and_ne 0 _).mp (hwrpos θ)
@@ -394,7 +400,7 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
     have h : HasDerivAt (fun t : ℝ => δ ^ 2 + a ^ 2 * (t * t) / 4) (a ^ 2 * (1 * θ + θ * 1) / 4) θ :=
       ((hmul.const_mul (a ^ 2)).div_const 4).const_add (δ ^ 2)
     have e : (fun t : ℝ => δ ^ 2 + a ^ 2 * (t * t) / 4) = w := by
-      funext t; show _ = δ ^ 2 + a ^ 2 * t ^ 2 / 4; rw [pow_two t]
+      funext t; show _ = δ ^ 2 + a ^ 2 * t ^ 2 / 4; rw [square_of_real_number_is_product t]
     have hv : a ^ 2 * (1 * θ + θ * 1) / 4 = a ^ 2 * θ / 2 := by ring
                                         -- ℝ の四則
     rw [e, hv] at h
@@ -455,22 +461,22 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
                                         -- 積と商（`1/x` を逆数で書く）の微分の公式と「微分可能な関数は連続」
   -- 正値性の段
   have hpi : 0 < Real.pi := pi_is_positive -- `pi_is_positive`
-  have hapi : 0 < a * Real.pi := mul_pos ha hpi
+  have hapi : 0 < a * Real.pi := real_product_of_positives_is_positive _ _ ha hpi
                                         -- 実数の順序体における積の正値性（`a → a, b → π`）
   have hapine : a * Real.pi ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 hapi).2 h.symm
                                         -- `def_real_strict_order` の `≠` の側（`x → 0, y → aπ`）と等号の対称律
   have hapi2 : 0 < a * Real.pi / 2 := by
-    have h : 0 < a * Real.pi * (1 / 2) := mul_pos hapi (by norm_num)
+    have h : 0 < a * Real.pi * (1 / 2) := real_product_of_positives_is_positive _ _ hapi (by norm_num)
                                         -- `0 < 1/2`（有理数の大小比較）と 実数の順序体における積の正値性
-    rwa [mul_one_div] at h
-  have hapir : 0 < a * Real.pi * r Real.pi := mul_pos hapi (hrpos Real.pi)  -- 同じ理由（`b → r(π)`）
+    rwa [real_times_half_is_quotient_by_two] at h
+  have hapir : 0 < a * Real.pi * r Real.pi := real_product_of_positives_is_positive _ _ hapi (hrpos Real.pi)  -- 同じ理由（`b → r(π)`）
   have hapirne : a * Real.pi * r Real.pi ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 hapir).2 h.symm
                                         -- `def_real_strict_order` の `≠` の側（`x → 0, y → aπr(π)`）と等号の対称律
   have hinvapir : 0 < (a * Real.pi * r Real.pi)⁻¹ := real_inverse_of_positive_is_positive _ hapir
                                         -- `real_inverse_of_positive_is_positive`（`a → aπr(π)`）
   have h2apir : 0 < 2 / (a * Real.pi * r Real.pi) := by
     have h : 0 < 2 * (a * Real.pi * r Real.pi)⁻¹ :=
-      mul_pos real_zero_less_than_two hinvapir
+      real_product_of_positives_is_positive _ _ real_zero_less_than_two hinvapir
                                         -- `real_zero_less_than_two` と 実数の順序体における積の正値性（`a → 2, b → (aπr(π))^{-1}`）
     rwa [← real_div_eq_mul_inv 2 _ hapirne] at h
                                         -- `def_real_quotient`（`y → 2, z → aπr(π)`）を右辺から左辺へ
@@ -479,7 +485,7 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
   have hinvδ2 : 0 < (δ ^ 2)⁻¹ := real_inverse_of_positive_is_positive _ hδsq
                                         -- `real_inverse_of_positive_is_positive`（`a → δ²`）
   have hpiδ2 : 0 < Real.pi / δ ^ 2 := by
-    have h : 0 < Real.pi * (δ ^ 2)⁻¹ := mul_pos hpi hinvδ2
+    have h : 0 < Real.pi * (δ ^ 2)⁻¹ := real_product_of_positives_is_positive _ _ hpi hinvδ2
                                         -- 実数の順序体における積の正値性（`a → π, b → (δ²)^{-1}`）
     rwa [← real_div_eq_mul_inv Real.pi _ hδ2ne] at h
                                         -- `def_real_quotient`（`y → π, z → δ²`）を右辺から左辺へ
@@ -502,6 +508,8 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
                                         -- `r(π)² = w(π)`
     exact lt_irrefl _ hlt
   -- `1/r(π) ≤ 2/(aπ)`
+  have hpine : Real.pi ≠ 0 := ne_of_gt hpi
+  have hane : a ≠ 0 := ne_of_gt ha
   have hrπne : r Real.pi ≠ 0 := hrne Real.pi
   have hinvr : 1 / r Real.pi ≤ 2 / (a * Real.pi) :=
     calc 1 / r Real.pi
@@ -522,7 +530,7 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
     _ = Real.pi / (δ ^ 2 * r Real.pi) - 0 / (δ ^ 2 * r 0) := rfl
                                         -- `G` の置き方
     _ = Real.pi / δ ^ 2 * (1 / r Real.pi) := by
-          rw [zero_div, sub_zero]; ring -- ℝ の四則
+          rw [zero_div, real_minus_zero_is_self]; ring -- ℝ の四則
     _ ≤ Real.pi / δ ^ 2 * (2 / (a * Real.pi)) :=
           mul_le_mul_of_nonneg_left hinvr hpiδ2.le
                                         -- `1/r(π) ≤ 2/(aπ)` の両辺に上の `π/δ² > 0` を掛ける

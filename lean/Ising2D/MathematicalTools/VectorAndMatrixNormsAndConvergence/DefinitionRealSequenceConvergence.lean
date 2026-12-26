@@ -14,6 +14,7 @@ Lean は実数列の収束を mathlib の `Filter.Tendsto a atTop (𝓝 r)`（`a
 
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Instances.Real.Lemmas
 
@@ -28,7 +29,7 @@ theorem nonnegative_real_sequence_tendsto_zero_iff (r : ℕ → ℝ) (hr : ∀ N
     Tendsto r atTop (𝓝 0) ↔ ∀ ε > 0, ∃ N₀ : ℕ, ∀ N ≥ N₀, r N < ε := by
   have habs : ∀ N, |r N| = r N := fun N => abs_of_nonneg (hr N)
   rw [Metric.tendsto_atTop]
-  simp only [Real.dist_eq, sub_zero, habs]
+  simp only [Real.dist_eq, real_minus_zero_is_self, habs]
 
 /-- **`def_matrix_norm`** の `K = ℝ` の列の収束: `a_N → r ⟺ |a_N − r| → 0 ⟺ ∀ ε ∈ ℝ_{>0}, ∃ N_0, ∀ N ≥ N_0, |a_N − r| < ε`。 -/
 theorem real_sequence_tendsto_iff (a : ℕ → ℝ) (r : ℝ) :

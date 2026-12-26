@@ -436,7 +436,7 @@ i\cdot(-i)
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
 &= \begin{pmatrix}0&-1\\1&0\end{pmatrix}
-&&(\because \blkref{mat_mult}) \\
+&&(\because \blkref{mat_mult}\text{。成分の計算は }\blkref{complex_numbers_form_a_field}\text{ と }\blkref{complex_times_zero_is_zero}) \\
 &= \begin{pmatrix}(-i)\cdot 0&-1\\1&(-i)\cdot 0\end{pmatrix}
 &&(\because \blkref{complex_times_zero_is_zero}\ \text{を 2 箇所へ右辺から左辺へ同時適用}) \\
 &= \begin{pmatrix}(-i)\cdot 0&(-i)\cdot(-i)\\1&(-i)\cdot 0\end{pmatrix}

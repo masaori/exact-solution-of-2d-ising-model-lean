@@ -77,9 +77,9 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
     calc (P * Q) i j
         = ∑ m, P i m * Q m j := Matrix.mul_apply                             -- `mat_mult`
       _ = P i i * Q i j :=
-          Finset.sum_eq_single i (fun m _ hm => by rw [hP i m (Ne.symm hm), zero_mul])
-            (fun h => absurd (Finset.mem_univ i) h)                          -- `j ≠ k` の項は `P_{kj} = 0`
-      _ = 0 := by rw [hQ i j hij, mul_zero]                                  -- `k ≠ l` より `Q_{kl} = 0`
+          finite_sum_with_single_nonzero_term_fintype _ i
+            (fun m hm => by rw [hP i m (Ne.symm hm), complex_zero_times_is_zero])  -- `j ≠ k` の項は `P_{kj} = 0`
+      _ = 0 := by rw [hQ i j hij, complex_times_zero_is_zero]               -- `k ≠ l` より `Q_{kl} = 0`
   -- 中間目標: 対角行列の積（対角成分）
   have hmul_eq : ∀ P Q : Matrix ι ι ℂ, (∀ i j : ι, i ≠ j → P i j = 0) →
       ∀ i : ι, (P * Q) i i = P i i * Q i i := by
@@ -87,8 +87,8 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
     calc (P * Q) i i
         = ∑ m, P i m * Q m i := Matrix.mul_apply                             -- `mat_mult`
       _ = P i i * Q i i :=
-          Finset.sum_eq_single i (fun m _ hm => by rw [hP i m (Ne.symm hm), zero_mul])
-            (fun h => absurd (Finset.mem_univ i) h)                          -- `j ≠ k` の項は `P_{kj} = 0`
+          finite_sum_with_single_nonzero_term_fintype _ i
+            (fun m hm => by rw [hP i m (Ne.symm hm), complex_zero_times_is_zero])  -- `j ≠ k` の項は `P_{kj} = 0`
   -- 中間目標: 対角行列の冪（`p` に関する帰納法）
   have hpow : ∀ p : ℕ, (∀ i j : ι, i ≠ j → (D ^ p) i j = 0) ∧ ∀ i : ι, (D ^ p) i i = d i ^ p := by
     intro p
@@ -150,7 +150,8 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
       _ = ∑ p ∈ Finset.range (N + 1), ((p.factorial : ℂ))⁻¹ * 0 := by
           refine Finset.sum_congr rfl fun p _ => ?_
           rw [(hpow p).1 i j hij]                        -- 対角行列の冪より `D^p` は対角行列
-      _ = 0 := by simp only [mul_zero, Finset.sum_const_zero]
+      _ = ∑ p ∈ Finset.range (N + 1), (0 : ℂ) := by simp only [complex_times_zero_is_zero]
+      _ = 0 := by rw [Finset.sum_range]; exact finite_sum_of_complex_zeros N
   -- 中間目標: 極限。`def_exp` (1) の `exp(D) = Σ_{p=0}^{∞}(1/p!)D^p` に `exp_converges` (1b) を `A = D` で適用し、
   -- 成分ごとに `(S_N)_{kl} → exp(D)_{kl}`
   have hE_kl : Tendsto (fun N => S N k l) atTop (𝓝 (exp D k l)) := (exp_converges D).2.1 k l

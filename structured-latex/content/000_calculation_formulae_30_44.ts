@@ -744,7 +744,7 @@ z(-w)
 &= \bigl((-1_{\mathbb{C}}) + 1_{\mathbb{C}}\bigr)\,x
    &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の右からの分配律を右辺から左辺へ})\\
 &= \bigl((-1,0) + (1,0)\bigr)\,x
-   &&(\because\ \blkref{inclusion_rr_to_cc}\ \text{を 2 箇所へ同時適用})\\
+   &&(\because\ \blkref{inclusion_rr_to_cc}\ \text{を 2 箇所へ同時適用}\text{。}\blkref{real_negation_of_zero_is_zero})\\
 &= (-1+1,\ 0+0)\,x
    &&(\because\ \blkref{definition_of_cc}\ \text{の和})\\
 &= (0,0)\,x
@@ -807,7 +807,7 @@ z(-w)
       displayMath(String.raw`\begin{aligned}
 i(-\theta)_{\mathbb C}
 &= i\bigl((-1)\theta\bigr)_{\mathbb C}
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ -a = (-1)a\ \text{（}\mathbb{R}\ \text{は体 }\blkref{set_and_algebra_notation}\text{）}\text{の}\ a \to \theta\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ -a = (-1)a\ \text{（}\mathbb{R}\ \text{は体 }\blkref{set_and_algebra_notation}\text{）}\text{の}\ a \to \theta\text{。}\blkref{real_minus_one_times_is_negation}\bigr)\\
 &= i\bigl((-1_{\mathbb{C}})\theta_{\mathbb C}\bigr)
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to -1,\ b \to \theta)\ \text{を右辺から左辺へ}\bigr)\\
 &= \bigl(i(-1_{\mathbb{C}})\bigr)\theta_{\mathbb C}

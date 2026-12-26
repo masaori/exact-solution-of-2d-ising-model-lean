@@ -44,8 +44,8 @@ theorem invertible_product_right_inverse_tensorPow {g1 g2 h1 h2 : TensorPow M}
     (g1 * g2) * (h2 * h1) = 1 :=
   calc (g1 * g2) * (h2 * h1)
       = (g1 * g2) * (h2 * h1) := rfl                                -- `h = g_2^{-1}g_1^{-1}` の代入
-    _ = ((g1 * g2) * h2) * h1 := (Matrix.mul_assoc _ _ _).symm      -- `mat_mult_associative`
-    _ = (g1 * (g2 * h2)) * h1 := by rw [Matrix.mul_assoc g1 g2 h2]  -- `mat_mult_associative`
+    _ = ((g1 * g2) * h2) * h1 := (mat_mult_associative_tensorPow _ _ _).symm      -- `mat_mult_associative`
+    _ = (g1 * (g2 * h2)) * h1 := by rw [mat_mult_associative_tensorPow g1 g2 h2]  -- `mat_mult_associative`
     _ = (g1 * 1) * h1 := by rw [hg2]                                -- `g_2g_2^{-1} = I`
     _ = g1 * h1 := by rw [mul_identity_matrix_tensorPow]            -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = 1 := hg1                                                    -- `g_1g_1^{-1} = I`
@@ -57,8 +57,8 @@ theorem invertible_product_left_inverse_tensorPow {g1 g2 h1 h2 : TensorPow M}
     (h2 * h1) * (g1 * g2) = 1 :=
   calc (h2 * h1) * (g1 * g2)
       = (h2 * h1) * (g1 * g2) := rfl                                -- `h = g_2^{-1}g_1^{-1}` の代入
-    _ = ((h2 * h1) * g1) * g2 := (Matrix.mul_assoc _ _ _).symm      -- `mat_mult_associative`
-    _ = (h2 * (h1 * g1)) * g2 := by rw [Matrix.mul_assoc h2 h1 g1]  -- `mat_mult_associative`
+    _ = ((h2 * h1) * g1) * g2 := (mat_mult_associative_tensorPow _ _ _).symm      -- `mat_mult_associative`
+    _ = (h2 * (h1 * g1)) * g2 := by rw [mat_mult_associative_tensorPow h2 h1 g1]  -- `mat_mult_associative`
     _ = (h2 * 1) * g2 := by rw [hh1]                                -- `g_1^{-1}g_1 = I`
     _ = h2 * g2 := by rw [mul_identity_matrix_tensorPow]            -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = 1 := hh2                                                    -- `g_2^{-1}g_2 = I`

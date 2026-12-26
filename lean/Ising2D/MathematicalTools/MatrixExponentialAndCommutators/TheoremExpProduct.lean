@@ -41,6 +41,26 @@
   `real_exp_add_of_exp_product`・`complex_exp_add_of_exp_product` として出す。有限和へ繰り返し当てる形は
   `real_exp_finset_sum_of_exp_product`（有限集合の元の数についての帰納法）である。
 -/
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleDistributesOverMatrixDifference
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimMatMultVectorDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInLeftFactor
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsoluteValueOfRealOrComplexBasicProperties
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -57,6 +77,218 @@ open scoped Nat
 
 variable {𝕂 : Type*} [RCLike 𝕂] {m : Type*} [Fintype m] [DecidableEq m]
 
+section InclusionInComplexMatrices
+
+/-! 本文の `K = ℝ` または `ℂ` の行列を、`ℝ` のときは `inclusion_rr_to_cc` の包含で成分ごとに `Mat(c, ℂ)`
+（`c` は添字の集合の元の数）の行列と読み、本文の行列の計算の主張（`Mat(n, ℂ)` の主張）を当てる。
+包含は単射で、和・積・スカラー倍を保つ。 -/
+
+omit [Fintype m] [DecidableEq m] in
+private theorem exists_inclusion_in_complex : ∃ inc : 𝕂 →+* ℂ, Function.Injective inc := by
+  rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hR | hC
+  · exact ⟨Complex.ofRealHom.comp (RCLike.realRingEquiv hR).toRingHom,
+      fun _ _ h => (RCLike.realRingEquiv hR).injective (inclusion_rr_to_cc_is_injective h)⟩
+  · exact ⟨(RCLike.complexRingEquiv hC).toRingHom, (RCLike.complexRingEquiv hC).injective⟩
+
+/-- 添字を `1,…,c` で数え、成分を `ℂ` へ写した行列。 -/
+private noncomputable def toCMat (inc : 𝕂 →+* ℂ) (X : Matrix m m 𝕂) :
+    Matrix (Fin (Fintype.card m)) (Fin (Fintype.card m)) ℂ :=
+  fun i j => inc (X ((Fintype.equivFin m).symm i) ((Fintype.equivFin m).symm j))
+
+variable {inc : 𝕂 →+* ℂ}
+
+omit [DecidableEq m] in
+private theorem toCMat_injective (hinc : Function.Injective inc) :
+    Function.Injective (toCMat inc : Matrix m m 𝕂 → _) := fun X Y h => by
+  ext i j
+  have hij := congrFun (congrFun h (Fintype.equivFin m i)) (Fintype.equivFin m j)
+  unfold toCMat at hij
+  rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply] at hij
+  exact hinc hij
+
+omit [DecidableEq m] in
+private theorem toCMat_mul (X Y : Matrix m m 𝕂) : toCMat inc (X * Y) = toCMat inc X * toCMat inc Y := by
+  ext i j
+  show inc (∑ k : m, X ((Fintype.equivFin m).symm i) k * Y k ((Fintype.equivFin m).symm j))
+    = ∑ k : Fin (Fintype.card m), inc (X _ ((Fintype.equivFin m).symm k)) * inc (Y ((Fintype.equivFin m).symm k) _)
+  rw [map_sum, ← (Fintype.equivFin m).symm.sum_comp]
+  exact Finset.sum_congr rfl fun k _ => map_mul inc _ _
+
+omit [DecidableEq m] in
+private theorem toCMat_add (X Y : Matrix m m 𝕂) : toCMat inc (X + Y) = toCMat inc X + toCMat inc Y :=
+  Matrix.ext fun _ _ => map_add inc _ _
+
+omit [DecidableEq m] in
+private theorem toCMat_neg (X : Matrix m m 𝕂) : toCMat inc (-X) = -toCMat inc X :=
+  Matrix.ext fun _ _ => map_neg inc _
+
+omit [DecidableEq m] in
+private theorem toCMat_sub (X Y : Matrix m m 𝕂) : toCMat inc (X - Y) = toCMat inc X - toCMat inc Y :=
+  Matrix.ext fun _ _ => map_sub inc _ _
+
+omit [DecidableEq m] in
+private theorem toCMat_smul (c : 𝕂) (X : Matrix m m 𝕂) : toCMat inc (c • X) = inc c • toCMat inc X :=
+  Matrix.ext fun _ _ => map_mul inc _ _
+
+omit [DecidableEq m] in
+private theorem toCMat_zero : toCMat inc (0 : Matrix m m 𝕂) = 0 := Matrix.ext fun _ _ => map_zero inc
+
+private theorem toCMat_one : toCMat inc (1 : Matrix m m 𝕂) = 1 := by
+  ext i j
+  unfold toCMat
+  rw [Matrix.one_apply, Matrix.one_apply, apply_ite inc, map_one, map_zero]
+  exact if_congr (Fintype.equivFin m).symm.injective.eq_iff rfl rfl
+
+omit [DecidableEq m] in
+private theorem toCMat_sum {r : ℕ} (F : Fin r → Matrix m m 𝕂) :
+    toCMat inc (∑ j, F j) = ∑ j, toCMat inc (F j) := by
+  induction r with
+  | zero => rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty, toCMat_zero]
+  | succ r ih => rw [Fin.sum_univ_succ, Fin.sum_univ_succ, toCMat_add, ih]
+
+omit [DecidableEq m] in
+/-- `mat_mult_associative`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_mul_assoc (X Y Z : Matrix m m 𝕂) : X * Y * Z = X * (Y * Z) := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_mul, toCMat_mul, toCMat_mul, toCMat_mul]
+  exact mat_mult_associative _ _ _
+
+/-- `identity_matrix_is_right_unit_of_mat_mult`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_mul_one (X : Matrix m m 𝕂) : X * 1 = X := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_mul, toCMat_one]
+  exact mul_identity_matrix _
+
+/-- `identity_matrix_is_left_unit_of_mat_mult`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_one_mul (X : Matrix m m 𝕂) : 1 * X = X := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_mul, toCMat_one]
+  exact identity_matrix_mul _
+
+omit [DecidableEq m] in
+/-- `mat_mult_distributes_over_sum_in_right_factor`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_mul_add (X Y Z : Matrix m m 𝕂) : X * (Y + Z) = X * Y + X * Z := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_mul, toCMat_add, toCMat_add, toCMat_mul, toCMat_mul]
+  exact mul_add_matrix _ _ _
+
+omit [DecidableEq m] in
+/-- `mat_mult_vector_difference`（`K = ℝ` または `ℂ`）を、右の因子の各列へ当てる。 -/
+private theorem real_or_complex_matrix_mul_sub (X Y Z : Matrix m m 𝕂) : X * (Y - Z) = X * Y - X * Z := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_mul, toCMat_sub, toCMat_sub, toCMat_mul, toCMat_mul]
+  ext i j
+  exact congrFun (congrFun (mat_mult_vector_difference (toCMat inc X)
+    (fun k _ => toCMat inc Y k j) (fun k _ => toCMat inc Z k j)) i) 0
+
+omit [DecidableEq m] in
+/-- `matrix_difference_mul_vector`（`K = ℝ` または `ℂ`）を、右の因子の各列へ当てる。 -/
+theorem real_or_complex_matrix_sub_mul (X Y Z : Matrix m m 𝕂) : (X - Y) * Z = X * Z - Y * Z := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_mul, toCMat_sub, toCMat_sub, toCMat_mul, toCMat_mul]
+  ext i j
+  exact (congrFun (sub_mulVec_eq (toCMat inc X) (toCMat inc Y) fun k => toCMat inc Z k j) i).symm
+
+omit [DecidableEq m] in
+/-- `scalar_multiple_factors_out_of_left_factor`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_smul_mul (c : 𝕂) (X Y : Matrix m m 𝕂) : c • X * Y = c • (X * Y) := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_mul, toCMat_smul, toCMat_smul, toCMat_mul]
+  exact smul_mul_matrix _ _ _
+
+omit [DecidableEq m] in
+/-- `finite_sum_of_matrices_distributes_in_left_factor`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_sum_mul (r : ℕ) (F : ℕ → Matrix m m 𝕂) (Y : Matrix m m 𝕂) :
+    (∑ j ∈ range (r + 1), F j) * Y = ∑ j ∈ range (r + 1), F j * Y := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [Finset.sum_range, Finset.sum_range, toCMat_mul, toCMat_sum, toCMat_sum]
+  simp only [toCMat_mul]
+  exact finite_sum_mul_of_matrices _ r _
+
+omit [DecidableEq m] in
+/-- `finite_sum_of_scalar_multiples`（`K = ℝ` または `ℂ`）。 -/
+theorem real_or_complex_matrix_smul_sum (c : 𝕂) (r : ℕ) (F : ℕ → Matrix m m 𝕂) :
+    c • ∑ j ∈ range (r + 1), F j = ∑ j ∈ range (r + 1), c • F j := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [Finset.sum_range, Finset.sum_range, toCMat_smul, toCMat_sum, toCMat_sum]
+  simp only [toCMat_smul]
+  exact (finite_sum_smul_of_matrices _ r _).symm
+
+omit [DecidableEq m] in
+/-- `scalar_multiple_distributes_over_matrix_sum`（`K = ℝ` または `ℂ`）。 -/
+theorem real_or_complex_matrix_smul_add (c : 𝕂) (X Y : Matrix m m 𝕂) : c • (X + Y) = c • X + c • Y := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_smul, toCMat_add, toCMat_add, toCMat_smul, toCMat_smul]
+  exact matrix_smul_add _ _ _
+
+omit [DecidableEq m] in
+/-- `scalar_multiple_distributes_over_matrix_difference`（`K = ℝ` または `ℂ`）。 -/
+theorem real_or_complex_matrix_smul_sub (c : 𝕂) (X Y : Matrix m m 𝕂) : c • (X - Y) = c • X - c • Y := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_smul, toCMat_sub, toCMat_sub, toCMat_smul, toCMat_smul]
+  exact matrix_smul_sub _ _ _
+
+omit [DecidableEq m] in
+/-- `scalar_multiple_is_associative`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_smul_smul (a b : 𝕂) (X : Matrix m m 𝕂) : a • b • X = (a * b) • X := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_smul, toCMat_smul, toCMat_smul, map_mul]
+  exact scalar_multiple_is_associative _ _ _
+
+omit [DecidableEq m] in
+/-- `scalar_multiple_by_one`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_one_smul (X : Matrix m m 𝕂) : (1 : 𝕂) • X = X := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_smul, map_one]
+  exact matrix_one_smul _
+
+omit [DecidableEq m] in
+/-- `zero_scalar_multiple_is_zero_matrix`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_zero_smul (X : Matrix m m 𝕂) : (0 : 𝕂) • X = 0 := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_smul, map_zero, toCMat_zero]
+  exact matrix_zero_smul _
+
+omit [DecidableEq m] in
+/-- `matrix_plus_zero_matrix`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_add_zero (X : Matrix m m 𝕂) : X + 0 = X := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_add, toCMat_zero]
+  exact matrix_add_zero_matrix _
+
+omit [DecidableEq m] in
+/-- `negation_is_scalar_multiple_by_minus_one`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_neg_eq (X : Matrix m m 𝕂) : -X = (-1 : 𝕂) • X := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  rw [toCMat_smul, toCMat_neg, map_neg, map_one]
+  exact neg_eq_neg_one_smul_matrix _
+
+omit [DecidableEq m] in
+/-- `matrix_difference_zero_iff_equal`（`K = ℝ` または `ℂ`）。 -/
+private theorem real_or_complex_matrix_eq_of_sub_eq_zero {X Y : Matrix m m 𝕂} (h : X - Y = 0) : X = Y := by
+  obtain ⟨inc, hinc⟩ := exists_inclusion_in_complex (𝕂 := 𝕂)
+  apply toCMat_injective hinc
+  refine (matrix_sub_eq_zero_iff _ _).1 ?_
+  rw [← toCMat_sub, h, toCMat_zero]
+
+end InclusionInComplexMatrices
+
 /-- 人手の Step 1: `AB = BA` なら、すべての `p ∈ ℤ_{≥0}` について `AB^p = B^pA`。 -/
 theorem matrix_mul_pow_comm_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (p : ℕ) :
     A * B ^ p = B ^ p * A := by
@@ -64,17 +296,17 @@ theorem matrix_mul_pow_comm_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B *
   | zero =>
     calc A * B ^ 0
         = A * 1 := by rw [pow_zero]                                            -- `def_exp` (1) の `B^0 := I`
-      _ = A := Matrix.mul_one A                                                -- `I` は単位行列
-      _ = 1 * A := (Matrix.one_mul A).symm                                     -- `I` は単位行列
+      _ = A := real_or_complex_matrix_mul_one A                                                -- `I` は単位行列
+      _ = 1 * A := (real_or_complex_matrix_one_mul A).symm                                     -- `I` は単位行列
       _ = B ^ 0 * A := by rw [pow_zero]                                        -- `def_exp` (1) の `B^0 := I`
   | succ p ih =>
     calc A * B ^ (p + 1)
         = A * (B ^ p * B) := by rw [pow_succ]                                  -- `B^{p+1} = B^pB`
-      _ = (A * B ^ p) * B := (Matrix.mul_assoc _ _ _).symm                      -- 積の結合律
+      _ = (A * B ^ p) * B := (real_or_complex_matrix_mul_assoc _ _ _).symm                      -- 積の結合律
       _ = (B ^ p * A) * B := by rw [ih]                                        -- 帰納法の仮定
-      _ = B ^ p * (A * B) := Matrix.mul_assoc _ _ _                            -- 積の結合律
+      _ = B ^ p * (A * B) := real_or_complex_matrix_mul_assoc _ _ _                            -- 積の結合律
       _ = B ^ p * (B * A) := by rw [h]                                         -- `AB = BA`
-      _ = (B ^ p * B) * A := (Matrix.mul_assoc _ _ _).symm                      -- 積の結合律
+      _ = (B ^ p * B) * A := (real_or_complex_matrix_mul_assoc _ _ _).symm                      -- 積の結合律
       _ = B ^ (p + 1) * A := by rw [pow_succ]                                  -- `B^pB = B^{p+1}`
 
 /-- 人手の Step 2（二項定理）: `AB = BA` なら `(A+B)^k = Σ_{j=0}^{k} C(k,j) A^jB^{k-j}`。 -/
@@ -83,17 +315,18 @@ theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (
   induction k with
   | zero =>
     -- `k = 0` のときは両辺とも `I`
-    simp
+    rw [Finset.sum_range_one, Nat.choose_self, Nat.cast_one, real_or_complex_matrix_one_smul, Nat.sub_self, pow_zero, pow_zero,
+      pow_zero, real_or_complex_matrix_mul_one]
   | succ k ih =>
     -- 第 2 和の各項 `A^jB^{k-j}B = A^jB^{k+1-j}`（`j ≤ k`）
     have hB : ∀ j ∈ range (k + 1), A ^ j * B ^ (k - j) * B = A ^ j * B ^ (k + 1 - j) := by
       intro j hj
       have hjk : j ≤ k := Nat.lt_succ_iff.mp (mem_range.mp hj)
-      rw [Matrix.mul_assoc, ← pow_succ, Nat.sub_add_comm hjk]
+      rw [real_or_complex_matrix_mul_assoc, ← pow_succ, Nat.sub_add_comm hjk]
     -- 第 1 和の各項 `A^jB^{k-j}A = A^{j+1}B^{k-j}`（Step 1）
     have hA : ∀ j ∈ range (k + 1), A ^ j * B ^ (k - j) * A = A ^ (j + 1) * B ^ (k - j) := by
       intro j _
-      rw [Matrix.mul_assoc, ← matrix_mul_pow_comm_of_mul_comm A B h (k - j), ← Matrix.mul_assoc,
+      rw [real_or_complex_matrix_mul_assoc, ← matrix_mul_pow_comm_of_mul_comm A B h (k - j), ← real_or_complex_matrix_mul_assoc,
         ← pow_succ]
     calc (A + B) ^ (k + 1)
         = (A + B) ^ k * (A + B) := pow_succ _ _                                 -- 冪の定義
@@ -102,8 +335,8 @@ theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (
       _ = ∑ j ∈ range (k + 1), ((k.choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k - j) * A)
           + ∑ j ∈ range (k + 1), ((k.choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k - j) * B) := by
           -- 積の分配律
-          rw [Matrix.mul_add, Finset.sum_mul, Finset.sum_mul]
-          simp only [Matrix.smul_mul]
+          rw [real_or_complex_matrix_mul_add, real_or_complex_matrix_sum_mul, real_or_complex_matrix_sum_mul]
+          simp only [real_or_complex_matrix_smul_mul]
       _ = ∑ j ∈ range (k + 1), ((k.choose j : ℕ) : 𝕂) • (A ^ (j + 1) * B ^ (k - j))
           + ∑ j ∈ range (k + 1), ((k.choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k + 1 - j)) := by
           -- Step 1 を第 1 和の各項へ当てる
@@ -116,7 +349,7 @@ theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (
           -- 第 1 和で `j → j-1` と添字を付け替え、第 2 和に `C(k,k+1) := 0` の項を足して `j = 0` の項を分けた
           rw [← Finset.sum_range_succ' (fun j => ((k.choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k + 1 - j))),
             Finset.sum_range_succ (fun j => ((k.choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k + 1 - j))) (k + 1),
-            ad_binomial_choose_eq_zero_of_lt (Nat.lt_succ_self k), Nat.cast_zero, zero_smul, add_zero]
+            ad_binomial_choose_eq_zero_of_lt (Nat.lt_succ_self k), Nat.cast_zero, real_or_complex_matrix_zero_smul, real_or_complex_matrix_add_zero]
           simp only [Nat.add_sub_add_right]
       _ = ∑ j ∈ range (k + 1), (((k.choose j : ℕ) : 𝕂) + ((k.choose (j + 1) : ℕ) : 𝕂))
               • (A ^ (j + 1) * B ^ (k + 1 - (j + 1)))
@@ -142,8 +375,7 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNo
 omit [DecidableEq m] in
 private theorem matrix_norm_sub_triangle (X Y Z : Matrix m m 𝕂) :
     ‖X - Z‖ ≤ ‖X - Y‖ + ‖Y - Z‖ := by
-  have h : X - Z = (X - Y) + (Y - Z) := by abel
-  rw [h]
+  rw [← sub_add_sub_cancel X Y Z]
   exact matrix_norm_add_le _ _
 
 omit [DecidableEq m] in
@@ -157,9 +389,7 @@ private theorem matrix_norm_sum_le {α : Type*} [DecidableEq α] (s : Finset α)
 
 omit [DecidableEq m] in
 private theorem matrix_norm_sub_rev (X Y : Matrix m m 𝕂) : ‖X - Y‖ = ‖Y - X‖ := by
-  have h : X - Y = (-1 : 𝕂) • (Y - X) := by simp [sub_eq_add_neg]; abel
-  rw [h, matrix_norm_smul]
-  simp
+  rw [← neg_sub Y X, real_or_complex_matrix_neg_eq, matrix_norm_smul, norm_neg, norm_one, one_mul]
 
 /-- 人手の Step 3 の和の項 `(1/(j! l!)) A^jB^l`（`(j,l) ∈ ℤ_{≥0}²`）。 -/
 noncomputable def expProductTerm (A B : Matrix m m 𝕂) (p : ℕ × ℕ) : Matrix m m 𝕂 :=
@@ -185,13 +415,16 @@ theorem mem_expProductTriangle {N : ℕ} {p : ℕ × ℕ} : p ∈ expProductTria
 /-- 人手の Step 3 の `C(k,j)/k! = 1/(j!(k-j)!)`（`def_binomial_coefficient` の定義 `C(k,j) = k!/(j!(k-j)!)`）。 -/
 theorem inv_factorial_mul_choose (k j : ℕ) (hjk : j ≤ k) :
     ((k ! : 𝕂)⁻¹) * ((k.choose j : ℕ) : 𝕂) = ((j ! : 𝕂)⁻¹) * (((k - j) ! : 𝕂)⁻¹) := by
-  have hq := congrArg (fun q : ℚ => (q : 𝕂)) (ad_binomial_choose_eq_factorial_div hjk)
-  push_cast at hq
-  have h0 : (k ! : 𝕂) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero k
-  have h1 : (j ! : 𝕂) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero j
-  have h2 : ((k - j) ! : 𝕂) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero (k - j)
-  rw [hq]
-  field_simp
+  -- 両辺は有理数なので `ℚ` で計算し、`K` へ写す
+  have hq : ((k ! : ℚ)⁻¹) * ((k.choose j : ℕ) : ℚ) = ((j ! : ℚ)⁻¹) * (((k - j) ! : ℚ)⁻¹) := by
+    have h0 : (k ! : ℚ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero k
+    have h1 : (j ! : ℚ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero j
+    have h2 : ((k - j) ! : ℚ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero (k - j)
+    rw [ad_binomial_choose_eq_factorial_div hjk]
+    field_simp
+  have hK := congrArg (fun q : ℚ => (q : 𝕂)) hq
+  push_cast at hK
+  exact hK
 
 /-- 人手の Step 3 の 3 行の鎖: `C_N = Σ_{(j,l) ∈ D_N} (1/(j! l!)) A^jB^l`。 -/
 theorem matrix_exp_partial_sum_add_eq_sum_triangle (A B : Matrix m m 𝕂) (h : A * B = B * A) (N : ℕ) :
@@ -205,9 +438,9 @@ theorem matrix_exp_partial_sum_add_eq_sum_triangle (A B : Matrix m m 𝕂) (h : 
           (((j ! : 𝕂)⁻¹) * (((k - j) ! : 𝕂)⁻¹)) • (A ^ j * B ^ (k - j)) := by
         -- `C(k,j)/k! = 1/(j!(k-j)!)`
         refine sum_congr rfl fun k _ => ?_
-        rw [smul_sum]
+        rw [real_or_complex_matrix_smul_sum]
         refine sum_congr rfl fun j hj => ?_
-        rw [smul_smul, inv_factorial_mul_choose k j (Nat.lt_succ_iff.mp (mem_range.mp hj))]
+        rw [real_or_complex_matrix_smul_smul, inv_factorial_mul_choose k j (Nat.lt_succ_iff.mp (mem_range.mp hj))]
     _ = ∑ k ∈ range (N + 1), ∑ p ∈ antidiagonal k, expProductTerm A B p :=
         -- `l := k - j` と置く
         sum_congr rfl fun k _ =>
@@ -278,19 +511,20 @@ theorem norm_expProductTerm_le [Nonempty m] (A B : Matrix m m 𝕂) (p : ℕ × 
   calc ‖expProductTerm A B p‖
       = ‖A ^ p.1 * B ^ p.2‖ / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
         -- ノルムのスカラー倍についての等式（`matrix_norm_triangle_inequality` (2)）と `1/(j! l!) > 0`
-        rw [expProductTerm, matrix_norm_smul, norm_mul, norm_inv, norm_inv, RCLike.norm_natCast,
+        rw [expProductTerm, matrix_norm_smul, (absolute_value_of_real_or_complex_basic_properties _ _).1, norm_inv, norm_inv, RCLike.norm_natCast,
           RCLike.norm_natCast]
         field_simp
     _ ≤ ‖A ^ p.1‖ * ‖B ^ p.2‖ / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
         -- 行列ノルムの劣乗法性（`matrix_norm_submultiplicativity`）と `1/(j! l!) > 0`
-        gcongr
-        exact matrix_norm_submultiplicativity _ _
+        exact div_le_div_of_nonneg_right (matrix_norm_submultiplicativity _ _)
+          (real_product_of_positives_is_positive _ _ hj hl).le
     _ ≤ (‖(1 : Matrix m m 𝕂)‖ * ‖A‖ ^ p.1) * (‖(1 : Matrix m m 𝕂)‖ * ‖B‖ ^ p.2)
           / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
         -- `‖A^j‖ ≤ ‖I‖ a^j` と `‖B^l‖ ≤ ‖I‖ b^l`
-        gcongr
-        · exact norm_matrix_pow_le_norm_one_mul A p.1
-        · exact norm_matrix_pow_le_norm_one_mul B p.2
+        exact div_le_div_of_nonneg_right
+          (mul_le_mul (norm_matrix_pow_le_norm_one_mul A p.1) (norm_matrix_pow_le_norm_one_mul B p.2) (norm_nonneg _)
+            (mul_nonneg (norm_nonneg _) (pow_nonneg (norm_nonneg _) _)))
+          (real_product_of_positives_is_positive _ _ hj hl).le
     _ = ‖(1 : Matrix m m 𝕂)‖ ^ 2 * ((‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ))) := by
         field_simp                                                          -- 因子を並べ替えた
 
@@ -369,10 +603,18 @@ theorem norm_matrix_exp_partial_sums_sub_le [Nonempty m] (A B : Matrix m m 𝕂)
         matrix_norm_sum_le _ _
     _ ≤ ∑ p ∈ expProductSquare N \ expProductTriangle N,
           ‖(1 : Matrix m m 𝕂)‖ ^ 2 * ((‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ))) :=
-        sum_le_sum fun p _ => norm_expProductTerm_le A B p                  -- Step 4 を各項へ当てる
+        by                                                                  -- Step 4 を各項へ当てる
+          rw [← Finset.sum_coe_sort (expProductSquare N \ expProductTriangle N) fun p => ‖expProductTerm A B p‖,
+            ← Finset.sum_coe_sort (expProductSquare N \ expProductTriangle N) fun p =>
+              ‖(1 : Matrix m m 𝕂)‖ ^ 2 * ((‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ)))]
+          exact finite_sum_of_real_numbers_is_monotone_fintype _ _ fun p => norm_expProductTerm_le A B p
     _ = ‖(1 : Matrix m m 𝕂)‖ ^ 2 * ∑ p ∈ expProductSquare N \ expProductTriangle N,
           (‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ)) :=
-        (mul_sum _ _ _).symm                                                -- 定数 `‖I‖²` を和の外へ出す
+        by                                                                  -- 定数 `‖I‖²` を和の外へ出す
+          rw [← Finset.sum_coe_sort (expProductSquare N \ expProductTriangle N) fun p =>
+              ‖(1 : Matrix m m 𝕂)‖ ^ 2 * ((‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ))),
+            ← Finset.sum_coe_sort (expProductSquare N \ expProductTriangle N) fun p => (‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ))]
+          exact finite_sum_of_real_scalar_multiples_fintype _ _
     _ ≤ ‖(1 : Matrix m m 𝕂)‖ ^ 2 *
           ((∑ j ∈ Icc (N / 2 + 1) N, ‖A‖ ^ j / (j ! : ℝ)) * (∑ l ∈ range (N + 1), ‖B‖ ^ l / (l ! : ℝ))
             + (∑ j ∈ range (N + 1), ‖A‖ ^ j / (j ! : ℝ)) * (∑ l ∈ Icc (N / 2 + 1) N, ‖B‖ ^ l / (l ! : ℝ))) :=
@@ -411,7 +653,7 @@ theorem tendsto_norm_matrix_exp_partial_sums_sub [Nonempty m] (A B : Matrix m m 
   have hbound := (tendsto_const_nhds (x := ‖(1 : Matrix m m 𝕂)‖ ^ 2)).mul
     ((hRA.mul (tendsto_const_nhds (x := realExpSeriesSum ‖B‖))).add
       ((tendsto_const_nhds (x := realExpSeriesSum ‖A‖)).mul hRB))
-  rw [zero_mul, mul_zero, add_zero, mul_zero] at hbound
+  rw [real_zero_times_is_zero, real_times_zero_is_zero, add_zero, real_times_zero_is_zero] at hbound
   exact squeeze_zero (fun _ => norm_nonneg _) (norm_matrix_exp_partial_sums_sub_le A B h) hbound
 
 /-- 人手の Step 6 の 4 行の鎖: `‖S_NT_N - exp(A)exp(B)‖ ≤ M_A‖T_N - exp(B)‖ + M_B‖S_N - exp(A)‖`
@@ -428,7 +670,7 @@ theorem norm_matrix_exp_partial_sums_mul_sub_le (A B : Matrix m m 𝕂) (N : ℕ
         matrix_norm_sub_triangle _ _ _                             -- 三角不等式（`matrix_norm_triangle_inequality` (3)）
     _ = ‖matrixExpPartialSum A N * (matrixExpPartialSum B N - NormedSpace.exp B)‖
         + ‖(matrixExpPartialSum A N - NormedSpace.exp A) * NormedSpace.exp B‖ := by
-        rw [Matrix.mul_sub, Matrix.sub_mul]                                 -- 積の分配律
+        rw [real_or_complex_matrix_mul_sub, real_or_complex_matrix_sub_mul]                                 -- 積の分配律
     _ ≤ ‖matrixExpPartialSum A N‖ * ‖matrixExpPartialSum B N - NormedSpace.exp B‖
         + ‖matrixExpPartialSum A N - NormedSpace.exp A‖ * ‖NormedSpace.exp B‖ :=
         -- 行列ノルムの劣乗法性（`matrix_norm_submultiplicativity`）を 2 つの項へ当てる
@@ -453,7 +695,7 @@ theorem tendsto_norm_matrix_exp_partial_sums_mul_sub (A B : Matrix m m 𝕂) :
     tendsto_iff_norm_sub_tendsto_zero.mp (matrix_exp_series_converges B).1
   have hbound := ((tendsto_const_nhds (x := ‖(1 : Matrix m m 𝕂)‖ + realExpSeriesSum ‖A‖)).mul hTB).add
     ((tendsto_const_nhds (x := ‖(1 : Matrix m m 𝕂)‖ + realExpSeriesSum ‖B‖)).mul hSA)
-  rw [mul_zero, mul_zero, add_zero] at hbound
+  rw [real_times_zero_is_zero, real_times_zero_is_zero, add_zero] at hbound
   exact squeeze_zero (fun _ => norm_nonneg _) (norm_matrix_exp_partial_sums_mul_sub_le A B) hbound
 
 set_option backward.isDefEq.respectTransparency false in
@@ -495,7 +737,7 @@ theorem matrix_exp_product (A B : Matrix m m 𝕂) (h : A * B = B * A) :
   have hzero : ‖NormedSpace.exp A * NormedSpace.exp B - NormedSpace.exp (A + B)‖ = 0 :=
     le_antisymm (ge_of_tendsto' hlim h8) (norm_nonneg _)
   -- `matrix_norm_triangle_inequality` (1)（`‖X‖ = 0 ⟺ X = O`）
-  exact sub_eq_zero.mp ((matrix_norm_nonneg_and_eq_zero_iff _).2.mp hzero)
+  exact real_or_complex_matrix_eq_of_sub_eq_zero ((matrix_norm_nonneg_and_eq_zero_iff _).2.mp hzero)
 
 end Frobenius
 

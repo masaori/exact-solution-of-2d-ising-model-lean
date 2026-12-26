@@ -25,11 +25,12 @@
 - 人手の `(s, 0)`（`inclusion_rr_to_cc`）は Lean の `(⟨s, 0⟩ : ℂ)` で、`(s : ℂ)` とは定義で一致する（`rfl`）。
   `definition_of_cc` の和の段 `⟨s, 0⟩ + ⟨t, 0⟩ = ⟨s + t, 0 + 0⟩` も mathlib の `ℂ` の和の定義で `rfl` である。
 - 有限和は `Fin (r + 1)` の上の和で、人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる（`finite_sum_transpose_of_matrices` と同じ）。
-  `def_finite_sum_of_matrices` の 2 つの式は `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す。
+  `def_finite_sum_of_matrices` の 2 つの式は `Fin.sum_univ_one`・`finset_sum_fin_matrix_succ` で出す。
 
 必要十分版は `Ising2D/NecSuf/SumsOfClosedEntries.lean`、具体版をその特殊化として得るのは
 `ClaimSumsOfRealEntryMatricesFromNecSuf.lean` である。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealScalarMultipleOfRealEntryMatrixHasRealEntries
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
@@ -116,7 +117,7 @@ theorem finite_sum_hasRealEntries {α β : Type*} [Fintype α] [Fintype β] {hm 
     rw [Fin.sum_univ_one]                                 -- `def_finite_sum_of_matrices`（`Σ_{j=1}^{1} X_j = X_1`）
     exact hX 0                                            -- 仮定
   | r + 1, X, hX => by
-    rw [Fin.sum_univ_castSucc X]                          -- `def_finite_sum_of_matrices`（`Σ_{j=1}^{r+1} X_j = (Σ_{j=1}^{r} X_j) + X_{r+1}`）
+    rw [finset_sum_fin_matrix_succ _ X]                       -- `def_finite_sum_of_matrices`（`Σ_{j=1}^{r+1} X_j = (Σ_{j=1}^{r} X_j) + X_{r+1}`）
     exact matrix_add_hasRealEntries _ _
       (finite_sum_hasRealEntries r (fun j => X j.castSucc) fun j => hX j.castSucc)  -- 帰納法の仮定
       (hX (Fin.last _))                                   -- 仮定。`sum_of_real_entry_matrices_has_real_entries`（`A → Σ_{j=1}^{r} X_j`, `B → X_{r+1}`）

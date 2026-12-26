@@ -1983,7 +1983,7 @@ X - O
 &= \sum_{j=1}^{r} c_j\,A_{ik}
 &&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\text{ applied to the }r\text{ terms simultaneously}\bigr)\\
 &= \Bigl(\sum_{j=1}^{r} c_j\Bigr)A_{ik}
-&&\bigl(\because\ \mathbb{C}\text{: distributivity for finite sums}\bigr)\\
+&&\bigl(\because\ \mathbb{C}\text{: distributivity, repeated over the }r\text{ terms. }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(\Bigl(\sum_{j=1}^{r} c_j\Bigr)A\Bigr)_{ik}
 &&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\bigr)
 \end{aligned}`),
@@ -5036,7 +5036,7 @@ G(X - W)
 &= \sum_{t=1}^{2}\sum_{K\in\mathcal{I}_M}\left(\prod_{k=1}^{M}c_k(t_k)\right)c_{M+1}(t)
    &&(\because \text{splitting the finite sum by cases according to the last entry } t_{M+1}=t \text{}) \\
 &= \left(\sum_{K\in\mathcal{I}_M}\prod_{k=1}^{M}c_k(t_k)\right)\left(\sum_{t=1}^{2}c_{M+1}(t)\right)
-   &&(\because \text{distributivity}) \\
+   &&(\because \text{distributivity}\text{. }\blkref{complex_numbers_form_a_field}) \\
 &= \left(\prod_{k=1}^{M}\left(\sum_{s=1}^{2}c_k(s)\right)\right)\left(\sum_{t=1}^{2}c_{M+1}(t)\right)
    &&(\because \text{induction hypothesis}) \\
 &= \prod_{k=1}^{M+1}\left(\sum_{t=1}^{2}c_k(t)\right)
@@ -7238,7 +7238,15 @@ I\neq K \text{ gives } i_k\neq k_k \text{ for some } k \text{, and that factor i
         math(String.raw`A=(a_{pq})\in\mathrm{Mat}(2^M,\mathbb{C})`),
         " can be written uniquely as ",
         math(String.raw`A=\sum_{p,q=1}^{2^M}a_{pq}\,(\text{the }(p,q)\text{ matrix unit})`),
-        " by comparing entries, so this is a basis, and the number of its elements is ",
+        " by comparing entries (the entries of the right-hand side follow from ",
+        ref("finite_sum_of_matrices_entrywise"),
+        ", ",
+        ref("finite_sum_with_single_nonzero_term"),
+        ", ",
+        ref("complex_times_zero_is_zero"),
+        ", ",
+        ref("complex_numbers_form_a_field"),
+        "), so this is a basis, and the number of its elements is ",
         math(String.raw`2^M\cdot 2^M=4^M`),
         ". Hence ",
         math(String.raw`\dim_{\mathbb{C}}\mathrm{Mat}(2^M,\mathbb{C})=4^M`),
@@ -7797,9 +7805,9 @@ E_{IJ} E_{KL}
 &= (E_{i_1 j_1}E_{k_1 l_1})\boxtimes\cdots\boxtimes(E_{i_M j_M}E_{k_M l_M})
 &&(\because \blkref{kronecker_product_rule}\ (1)) \\
 &= (\delta_{j_1 k_1}E_{i_1 l_1})\boxtimes\cdots\boxtimes(\delta_{j_M k_M}E_{i_M l_M})
-&&(\because \text{by Step 1, } E_{ij}E_{kl}=\delta_{jk}E_{il}) \\
+&&(\because \text{by Step 1, } E_{ij}E_{kl}=\delta_{jk}E_{il}\text{. }\blkref{scalar_multiple_by_one}\text{, }\blkref{zero_scalar_multiple_is_zero_matrix}) \\
 &= \left(\prod_{r=1}^M \delta_{j_r k_r}\right)E_{IL}
-&&(\because \blkref{kronecker_multilinear}\ \text{applied to each factor, } M \text{ times})
+&&(\because \blkref{kronecker_multilinear}\ \text{applied to each factor, } M \text{ times}\text{. }\blkref{scalar_multiple_is_associative})
 \end{aligned}`,
       ),
       paragraph([
@@ -7852,11 +7860,11 @@ W E_{KL}
 &= \left(\sum_{I,J} w_{IJ}E_{IJ}\right)E_{KL}
 &&(\because W \text{: expansion in the basis } \mathcal{E} \text{}) \\
 &= \sum_{I,J} w_{IJ}(E_{IJ}E_{KL})
-&&(\because \text{bilinearity of the product}) \\
+&&(\because \text{bilinearity of the product}\text{. }\blkref{finite_sum_of_matrices_distributes_in_left_factor}) \\
 &= \sum_{I,J} w_{IJ}\delta_{JK}E_{IL}
 &&(\because \text{the product formula of Step 2}) \\
 &= \sum_{I\in\{1,2\}^M} w_{IK}E_{IL}
-&&(\because \delta_{JK} \text{ is nonzero only for } J=K \text{})
+&&(\because \delta_{JK} \text{ is nonzero only for } J=K \text{}\text{. }\blkref{finite_sum_of_matrices_with_single_nonzero_term})
 \end{aligned}`,
       ),
       paragraph(["The right-hand side is"]),
@@ -7866,17 +7874,17 @@ E_{KL} W
 &= E_{KL}\left(\sum_{I,J} w_{IJ}E_{IJ}\right)
 &&(\because W \text{: expansion in the basis } \mathcal{E} \text{}) \\
 &= \sum_{I,J} w_{IJ}(E_{KL}E_{IJ})
-&&(\because \text{bilinearity of the product}) \\
+&&(\because \text{bilinearity of the product}\text{. }\blkref{finite_sum_of_matrices_distributes_in_right_factor}) \\
 &= \sum_{I,J} w_{IJ}\delta_{LI}E_{KJ}
 &&(\because \text{the product formula of Step 2}) \\
 &= \sum_{J\in\{1,2\}^M} w_{LJ}E_{KJ}
-&&(\because \delta_{LI} \text{ is nonzero only for } I=L \text{})
+&&(\because \delta_{LI} \text{ is nonzero only for } I=L \text{}\text{. }\blkref{finite_sum_of_matrices_with_single_nonzero_term})
 \end{aligned}`,
       ),
       paragraph([
         "Since ",
         math(String.raw`\mathcal{E}`),
-        " is a basis, the coefficients on both sides agree. Fix arbitrary ",
+        " is a basis, the coefficients on both sides agree (compare the entries of both sides: ", ref("finite_sum_of_matrices_entrywise"), ", ", ref("finite_sum_with_single_nonzero_term"), ", ", ref("complex_times_zero_is_zero"), "). Fix arbitrary ",
         math(String.raw`P,Q\in\{1,2\}^M`),
         " and compare the coefficients of ",
         math(String.raw`E_{PQ}`),
@@ -7939,11 +7947,11 @@ W
 &= \sum_{I,J\in\{1,2\}^M} w_{IJ}E_{IJ}
 &&(\because \text{the expansion of } W \text{ in the basis } \mathcal{E} \text{ from Step 3}) \\
 &= \sum_{P\in\{1,2\}^M} w_{PP}E_{PP}
-&&(\because \text{Step 3: the off-diagonal coefficients are } 0) \\
+&&(\because \text{Step 3: the off-diagonal coefficients are } 0\text{. }\blkref{zero_scalar_multiple_is_zero_matrix}\text{, }\blkref{finite_sum_of_matrices_with_single_nonzero_term}) \\
 &= \sum_{P\in\{1,2\}^M} c\,E_{PP}
 &&(\because \text{Step 3: the diagonal coefficients are the common } c) \\
 &= c\sum_{P\in\{1,2\}^M} E_{PP}
-&&(\because \text{scalar multiple of a sum}) \\
+&&(\because \text{scalar multiple of a sum}\text{. }\blkref{finite_sum_of_scalar_multiples}) \\
 &= c\cdot I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &&(\because I_{\mathrm{Mat}(2^M,\mathbb{C})}=\sum_{P\in\{1,2\}^M} E_{PP})
 \end{aligned}`,
@@ -8257,8 +8265,10 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
         math(String.raw`v_k=0`),
         ", so ",
         math(String.raw`R=0`),
+        " (", ref("real_times_zero_is_zero"), ")",
         " and hence ",
         math(String.raw`R^2=0=PQ`),
+        " (", ref("square_of_real_number_is_product"), ", ", ref("real_times_zero_is_zero"), ")",
         ". When ",
         math(String.raw`Q>0`),
         ", for any ",
@@ -8273,7 +8283,7 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
 &= \sum_{k=1}^{m}\left(u_k^2-2tu_kv_k+t^2v_k^2\right)
 &&(\because \text{distributivity}) \\
 &= P-2tR+t^2Q
-&&(\because P,\ Q,\ R \text{: their definitions, and splitting of the finite sum})
+&&(\because P,\ Q,\ R \text{: their definitions, and splitting of the finite sum}\text{. }\blkref{finite_sum_of_real_sums}\text{, }\blkref{finite_sum_of_real_differences}\text{, }\blkref{finite_sum_of_real_scalar_multiples})
 \end{aligned}`,
       ),
       paragraph([
@@ -8453,13 +8463,13 @@ R^2
 &= \sum_{i,j}\left(|c|\,|a_{ij}|\right)^2
 &&(\because \text{multiplicativity in Step 1, } |zw|=|z||w|) \\
 &= \sum_{i,j}|c|^2\,|a_{ij}|^2
-&&(\because \text{the square of a product is the product of the squares}) \\
+&&(\because \text{the square of a product is the product of the squares}\text{. }\blkref{product_of_real_powers_is_power_of_product}) \\
 &= |c|^2\sum_{i,j}|a_{ij}|^2
-&&(\because \text{distributivity for finite sums}) \\
+&&(\because \text{distributivity for finite sums}\text{. }\blkref{finite_sum_of_real_scalar_multiples}) \\
 &= |c|^2\,\|A\|^2
 &&(\because \text{definition of the norm}) \\
 &= \left(|c|\,\|A\|\right)^2
-&&(\because \text{the square of a product is the product of the squares})
+&&(\because \text{the square of a product is the product of the squares}\text{. }\blkref{product_of_real_powers_is_power_of_product})
 \end{aligned}`,
       ),
       paragraph([
@@ -8510,9 +8520,9 @@ R^2
 &= \sum_{i,j}|a_{ij}+b_{ij}|^2
 &&(\because \text{definition of the norm and } (A+B)_{ij}=a_{ij}+b_{ij}) \\
 &\le \sum_{i,j}\left(|a_{ij}|^2+2|a_{ij}||b_{ij}|+|b_{ij}|^2\right)
-&&(\because \text{adding the termwise inequalities above over } i,j \text{}) \\
+&&(\because \text{adding the termwise inequalities above over } i,j \text{}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}) \\
 &= \sum_{i,j}|a_{ij}|^2+2\sum_{i,j}|a_{ij}||b_{ij}|+\sum_{i,j}|b_{ij}|^2
-&&(\because \text{splitting of finite sums and distributivity}) \\
+&&(\because \text{splitting of finite sums and distributivity}\text{. }\blkref{finite_sum_of_real_sums}\text{, }\blkref{finite_sum_of_real_scalar_multiples}) \\
 &= \|A\|^2+2\sum_{i,j}|a_{ij}||b_{ij}|+\|B\|^2
 &&(\because \text{definition of the norm})
 \end{aligned}`,
@@ -8534,7 +8544,7 @@ R^2
 &= \|A\|^2\|B\|^2
 &&(\because \text{definition of the norm}) \\
 &= \left(\|A\|\,\|B\|\right)^2
-&&(\because \text{the square of a product is the product of the squares})
+&&(\because \text{the square of a product is the product of the squares}\text{. }\blkref{product_of_real_powers_is_power_of_product})
 \end{aligned}`,
       ),
       paragraph(["Also,"]),
@@ -8591,7 +8601,7 @@ R^2
 &\le\|A-A_N\|+\|A_N-A'\|
 &&(\because \text{applying Step 5 to } A-A'=(A-A_N)+(A_N-A') \text{}) \\
 &= \|A_N-A\|+\|A_N-A'\|
-&&(\because\ A-A_N=(-1)(A_N-A) \text{ and Step 3 (} c=-1 \text{), and } |-1|=1 \text{ (when } K=\mathbb{C} \text{, } \blkref{abs_basic_properties} \text{ (5) gives } |-1_{\mathbb{C}}|=|-1|=1 \text{)})
+&&(\because\ A-A_N=(-1)(A_N-A) \text{ and Step 3 (} c=-1 \text{), and } |-1|=1 \text{ (when } K=\mathbb{C} \text{, } \blkref{abs_basic_properties} \text{ (5) gives } |-1_{\mathbb{C}}|=|-1|=1 \text{)}\text{. }\blkref{real_minus_one_times_is_negation}\text{, }\blkref{reversed_difference_is_negation_of_difference_in_cc})
 \end{aligned}`,
       ),
       paragraph([
@@ -8613,6 +8623,7 @@ R^2
         math(String.raw`A-A'=O`),
         ", that is, ",
         math(String.raw`A=A'`),
+        " (", ref("matrix_difference_zero_iff_equal"), ")",
         ".",
       ]),
       paragraph([
@@ -8766,11 +8777,11 @@ R^2
 \|AB\|^2
 &= \sum_{i=1}^{n}\sum_{j=1}^{n}\left|(AB)_{ij}\right|^2 &&(\because\ \|\cdot\| \text{: definition, and } \left(\sqrt{a}^{(\mathbb{R}_{\ge 0})}\right)^2=a) \\
 &\le \sum_{i=1}^{n}\sum_{j=1}^{n}
-\left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{Step 2}) \\
+\left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{Step 2}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}) \\
 &= \left(\sum_{i=1}^{n}\sum_{k=1}^{n}|a_{ik}|^2\right)
    \left(\sum_{j=1}^{n}\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{distributivity of finite sums}) \\
-&= \|A\|^2\,\|B\|^2 &&(\because\ \|\cdot\| \text{: definition, and } \left(\sqrt{a}^{(\mathbb{R}_{\ge 0})}\right)^2=a) \\
-&= \left(\|A\|\cdot\|B\|\right)^2 &&(\because\ \text{square of a product of nonnegative real numbers, } (xy)^2=x^2y^2)
+&= \|A\|^2\,\|B\|^2 &&(\because\ \|\cdot\| \text{: definition, and } \left(\sqrt{a}^{(\mathbb{R}_{\ge 0})}\right)^2=a\text{. }\blkref{finite_double_sum_of_real_numbers_interchange}) \\
+&= \left(\|A\|\cdot\|B\|\right)^2 &&(\because\ \text{square of a product of nonnegative real numbers, } (xy)^2=x^2y^2\text{. }\blkref{product_of_real_powers_is_power_of_product})
 \end{aligned}`,
       ),
       paragraph([
@@ -9109,7 +9120,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
         String.raw`\begin{aligned}
 |a_{ij}|^2
 &\le\sum_{k=1}^{n}\sum_{l=1}^{n}|a_{kl}|^2
-&& (\because \text{a finite sum of nonnegative terms is at least each of its terms})\\
+&& (\because \text{a finite sum of nonnegative terms is at least each of its terms}\text{. }\blkref{finite_sum_of_nonnegative_reals_is_at_least_each_term})\\
 &=\|A\|^2
 && (\because \text{definition of the matrix norm})
 \end{aligned}`,
@@ -9148,7 +9159,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &\ge x^2
 && (\because y^2\ge0)\\
 &=|x|^2
-&& (\because \text{definition of the absolute value of a real number})
+&& (\because \text{definition of the absolute value of a real number}\text{. }\blkref{square_of_real_absolute_value})
 \end{aligned}`),
       paragraph([
         "The last equality follows from the definition of the absolute value of a real number, ",
@@ -9202,7 +9213,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
 &=(x_N-x)^2+(y_N-y)^2
 && (\because \text{square of the absolute value of a complex number})\\
 &\longrightarrow 0
-&& (\because x_N\to x\text{ and }y_N\to y)
+&& (\because x_N\to x\text{ and }y_N\to y\text{. }\blkref{square_of_real_number_is_product}\text{, }\blkref{real_times_zero_is_zero})
 \end{aligned}`,
       ),
       paragraph([
@@ -9216,6 +9227,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
         math(String.raw`N`),
         " with ",
         math(String.raw`u_N^2<\varepsilon^2`),
+        " (", ref("real_minus_zero_is_self"), ")",
         " onward, the contrapositive of ",
         ref("nonnegative_real_square_is_monotone"),
         " (",
@@ -9292,6 +9304,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
       paragraph([
         "so ",
         math(String.raw`(S_N)`),
+        " (", ref("real_number_is_at_most_its_absolute_value"), ")",
         " is a Cauchy sequence, and by (1) ",
         math(String.raw`S:=\lim_{N\to\infty}S_N`),
         " exists. That is, ",
@@ -9388,11 +9401,11 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
         String.raw`\begin{aligned}
 \|A_N B - AB\|
 &= \|(A_N - A)B\|
-&&(\because\ \text{right distributivity of the matrix product})\\
+&&(\because\ \text{right distributivity of the matrix product}\text{. }\blkref{matrix_difference_mul_vector})\\
 &\leq \|A_N - A\| \cdot \|B\|
 &&(\because\ \text{submultiplicativity of the matrix norm, }\blkref{matrix_norm_submultiplicativity})\\
 &\to 0
-&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant})
+&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant}\text{. }\blkref{real_zero_times_is_zero})
 \end{aligned}`,
       ),
     ],
@@ -9433,11 +9446,11 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
         String.raw`\begin{aligned}
 \|B A_N - BA\|
 &= \|B(A_N - A)\|
-&&(\because\ \text{left distributivity of the matrix product})\\
+&&(\because\ \text{left distributivity of the matrix product}\text{. }\blkref{mat_mult_vector_difference})\\
 &\leq \|B\| \cdot \|A_N - A\|
 &&(\because\ \blkref{matrix_norm_submultiplicativity}\ (K \to \mathbb{C},\ A \to B,\ B \to A_N - A))\\
 &\to 0
-&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant; since the left-hand side is nonnegative, by squeezing with the estimate above})
+&&(\because\ \|A_N - A\| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant; since the left-hand side is nonnegative, by squeezing with the estimate above}\text{. }\blkref{real_times_zero_is_zero})
 \end{aligned}`,
       ),
     ],
@@ -9495,7 +9508,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
 &= |c_N - c| \cdot \|A\|
 &&(\because\ \blkref{matrix_norm_triangle_inequality}\ (2)\ (K \to \mathbb{C},\ c \to c_N - c))\\
 &\to 0
-&&(\because\ |c_N - c| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant})
+&&(\because\ |c_N - c| \to 0\ \text{and the limit of a convergent sequence of real numbers multiplied by a constant}\text{. }\blkref{real_zero_times_is_zero})
 \end{aligned}`,
       ),
     ],

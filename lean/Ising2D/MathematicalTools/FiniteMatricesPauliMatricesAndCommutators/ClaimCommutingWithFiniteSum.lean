@@ -9,10 +9,11 @@
 * 人手の `n ∈ ℤ_{≥1}` の `Mat(n, ℂ)` は Lean の `Matrix (Fin n) (Fin n) ℂ`、人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる
   （`Fin (r + 1)` の上の和）。人手の帰納法の `r = 1` の 3 行と `r → r + 1` の 6 行は、`commuting_with_finite_sum` の 2 つの節の
   `calc` と 1 対 1 である。
-* 行列の有限和 `def_finite_sum_of_matrices` の 2 つの式は、`Fin` の上の `Finset.sum` の `Fin.sum_univ_one` と `Fin.sum_univ_castSucc`
+* 行列の有限和 `def_finite_sum_of_matrices` の 2 つの式は、`Fin` の上の `Finset.sum` の `Fin.sum_univ_one` と `finset_sum_fin_matrix_succ`
   で引く。
 * `mat_mult_distributes_over_sum_in_right_factor`・`mat_mult_distributes_over_sum_in_left_factor` は `mul_add_matrix`・`add_mul_matrix`。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
 import Mathlib.Algebra.BigOperators.Fin
 
@@ -31,7 +32,7 @@ theorem commuting_with_finite_sum {n : ℕ} :
   | r + 1, G, X, h =>
     calc G * (∑ j, X j)
         = G * ((∑ j : Fin (r + 1), X (Fin.castSucc j)) + X (Fin.last (r + 1))) := by
-          rw [Fin.sum_univ_castSucc X]                        -- `def_finite_sum_of_matrices`
+          rw [finset_sum_fin_matrix_succ _ X]                        -- `def_finite_sum_of_matrices`
       _ = G * (∑ j : Fin (r + 1), X (Fin.castSucc j)) + G * X (Fin.last (r + 1)) :=
           mul_add_matrix _ _ _                                -- `mat_mult_distributes_over_sum_in_right_factor`
       _ = (∑ j : Fin (r + 1), X (Fin.castSucc j)) * G + G * X (Fin.last (r + 1)) := by
@@ -41,6 +42,6 @@ theorem commuting_with_finite_sum {n : ℕ} :
           rw [h (Fin.last (r + 1))]                           -- 仮定 `GX_{r+1} = X_{r+1}G`
       _ = ((∑ j : Fin (r + 1), X (Fin.castSucc j)) + X (Fin.last (r + 1))) * G :=
           (add_mul_matrix _ _ _).symm                         -- `mat_mult_distributes_over_sum_in_left_factor`
-      _ = (∑ j, X j) * G := by rw [Fin.sum_univ_castSucc X]    -- `def_finite_sum_of_matrices`
+      _ = (∑ j, X j) * G := by rw [finset_sum_fin_matrix_succ _ X]    -- `def_finite_sum_of_matrices`
 
 end Ising2D

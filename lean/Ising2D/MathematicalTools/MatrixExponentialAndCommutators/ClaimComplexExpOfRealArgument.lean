@@ -106,8 +106,8 @@ theorem complex_exp_of_real_argument_sub (a b : ℝ) : (a : ℂ) - (b : ℂ) = (
                                         -- 上の積の鎖
     _ = ((a + (-1) * b : ℝ) : ℂ) := complex_exp_of_real_argument_add _ _
                                         -- 上の和の鎖
-    _ = ((a - b : ℝ) : ℂ) := by rw [neg_one_mul, ← sub_eq_add_neg]
-                                        -- 実数の四則
+    _ = ((a - b : ℝ) : ℂ) := by rw [real_minus_one_times_is_negation, ← sub_eq_add_neg]
+                                        -- `real_minus_one_times_is_negation`、実数の差の定義
 
 /-- **`complex_exp_of_real_argument` の冪の帰納法**: `m ∈ ℤ_{≥0}` について `(x_ℂ)^m = (x^m)_ℂ`。 -/
 theorem complex_exp_of_real_argument_pow (x : ℝ) : ∀ m : ℕ, (x : ℂ) ^ m = ((x ^ m : ℝ) : ℂ)
@@ -188,7 +188,7 @@ theorem complex_exp_of_real_argument_tendsto_real (x : ℝ) :
   refine hR.congr fun N => ?_
   calc ‖∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) - Real.exp x‖
       = ‖((∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) - Real.exp x : ℝ) : ℂ)‖ := by
-        rw [Real.norm_eq_abs, abs_basic_properties_ofReal]
+        rw [abs_basic_properties_ofReal]; rfl
                                         -- `abs_basic_properties` (6) を右辺から左辺へ
     _ = ‖((∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) : ℝ) : ℂ) - ((Real.exp x : ℝ) : ℂ)‖ := by
         rw [complex_exp_of_real_argument_sub]

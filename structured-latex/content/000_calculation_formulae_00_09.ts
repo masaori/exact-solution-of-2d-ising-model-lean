@@ -4165,7 +4165,7 @@ q
 &= -(-q)
 &&\bigl(\because\ \blkref{def_real_absolute_value}\ (q < 0)\bigr)\\
 &= q
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-q) = q\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-q) = q\text{。}\blkref{real_double_negation}\bigr)
 \end{aligned}`),
       paragraph(["である。"]),
     ],
@@ -4266,14 +4266,14 @@ q
 &\leq -(-|a|)
 &&\bigl(\because\ \blkref{negative_absolute_value_is_at_most_real_number}\ (q \to a)\ \text{の}\ -|a| \leq a\ \text{の両辺の符号を反転する}\bigr)\\
 &= |a|
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-|a|) = |a|\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-|a|) = |a|\text{。}\blkref{real_double_negation}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 -b
 &\leq -(-|b|)
 &&\bigl(\because\ \blkref{negative_absolute_value_is_at_most_real_number}\ (q \to b)\ \text{の}\ -|b| \leq b\ \text{の両辺の符号を反転する}\bigr)\\
 &= |b|
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-|b|) = |b|\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-|b|) = |b|\text{。}\blkref{real_double_negation}\bigr)
 \end{aligned}`),
       paragraph([
         "である。",
@@ -4552,7 +4552,7 @@ r^2
 &= (-q)(-q)
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -q)\bigr)\\
 &= q\,q
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ (-a)(-b) = ab\ (a, b \to q)\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ (-a)(-b) = ab\ (a, b \to q)\text{。}\blkref{real_negation_times_negation_is_product}\bigr)\\
 &= q^2
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to q)\ \text{を右辺から左辺へ}\bigr)
 \end{aligned}`),
@@ -4870,7 +4870,7 @@ y_{\mathbb{C}} - z_{\mathbb{C}}
 &= \bigl(y + (-1)\,z\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_sum})\\
 &= \bigl(y + (-z)\bigr)_{\mathbb{C}}
-&&(\because\ \text{実数の四則（順序体}\ \mathbb{R}\ \text{で}\ (-1)\,z\ \text{は}\ z\ \text{の加法の逆元}\ -z\text{）})\\
+&&(\because\ \text{実数の四則（順序体}\ \mathbb{R}\ \text{で}\ (-1)\,z\ \text{は}\ z\ \text{の加法の逆元}\ -z\text{）}\text{。}\blkref{real_minus_one_times_is_negation})\\
 &= (y - z)_{\mathbb{C}}
 &&(\because\ \blkref{def_real_difference}\ \text{を右辺から左辺へ})
 \end{aligned}`),

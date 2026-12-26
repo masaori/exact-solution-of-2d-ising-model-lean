@@ -33,6 +33,7 @@
 平方和の正値性（`ℝ` の順序）を使う。抽象度を上げると、群であることの一般論へ丸投げする形になるか、ここで使う `ℝ` の順序体の構造を
 そのまま仮定に書き写すかのどちらかで、何が効いているかを新しく示さない。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
@@ -102,7 +103,7 @@ theorem multiplicative_group_of_cc_chain_mul_ne_zero (z w : ℂ) (hz : z ≠ 0) 
   have h1 : 0 < a ^ 2 + b ^ 2 := (multiplicative_group_of_cc_chain_ne_zero_iff a b).1 hz
   have h2 : 0 < c ^ 2 + d ^ 2 := (multiplicative_group_of_cc_chain_ne_zero_iff c d).1 hw
   have h12 : 0 < (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2) :=
-    mul_pos h1 h2                -- `ℝ` では正の元どうしの積は正
+    real_product_of_positives_is_positive _ _ h1 h2                -- `ℝ` では正の元どうしの積は正
   have hsum : 0 < (a * c - b * d) ^ 2 + (a * d + b * c) ^ 2 := by
     rw [product_of_sums_of_two_squares_identity a b c d]; exact h12  -- `product_of_sums_of_two_squares_identity`
   rw [complex_mk_mul_mk]                                           -- `z w = (ac − bd, ad + bc)`（`definition_of_cc` の積）

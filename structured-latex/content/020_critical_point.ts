@@ -557,11 +557,11 @@ export default defineBlocks([
  + \sinh\!\left(\tfrac{x}{2}\right)\sinh\!\left(\tfrac{x}{2}\right)
 &&(\because\ \blkref{cosh_addition_formula}\ \text{の複号 }+\text{ を }x \to \tfrac{x}{2},\ y \to \tfrac{x}{2}\text{ で})\\
 &= \left(\cosh\tfrac{x}{2}\right)^2 + \left(\sinh\tfrac{x}{2}\right)^2
-&&(\because\ \text{二乗の記法})\\
+&&(\because\ \text{二乗の記法}\text{。}\blkref{square_of_real_number_is_product})\\
 &= \left(1 + \left(\sinh\tfrac{x}{2}\right)^2\right) + \left(\sinh\tfrac{x}{2}\right)^2
 &&(\because\ \blkref{cosh_sinh_basic_properties}\ \text{(2) を }\tfrac{x}{2}\text{ で移項})\\
 &= 1 + 2\sinh^2\!\left(\tfrac{x}{2}\right)
-&&(\because\ \text{同類項をまとめる})
+&&(\because\ \text{同類項をまとめる}\text{。}\blkref{real_sum_of_two_equal_terms_is_twice})
 \end{aligned}`),
     ],
     conversion: {
@@ -602,7 +602,7 @@ export default defineBlocks([
  + \sinh\!\left(\tfrac{x}{2}\right)\cosh\!\left(\tfrac{x}{2}\right)
 &&(\because\ \mathbb{R}\ \text{の乗法の交換律})\\
 &= 2\sinh\!\left(\tfrac{x}{2}\right)\cosh\!\left(\tfrac{x}{2}\right)
-&&(\because\ \text{同類項をまとめる})
+&&(\because\ \text{同類項をまとめる}\text{。}\blkref{real_sum_of_two_equal_terms_is_twice})
 \end{aligned}`),
     ],
     conversion: {
@@ -687,7 +687,7 @@ x < y
 &&(\because\ \blkref{real_exp_strictly_increasing})\\
 x < y
 &\Longrightarrow -y < -x
-&&(\because\ \text{両辺に }-1<0\text{ を掛けると不等号の向きが反転する})\\
+&&(\because\ \text{両辺に }-1<0\text{ を掛けると不等号の向きが反転する}\text{。}\blkref{real_minus_one_times_is_negation})\\
 &\Longrightarrow \exp(-y) < \exp(-x)
 &&(\because\ \blkref{real_exp_strictly_increasing})
 \end{aligned}`),
@@ -819,7 +819,7 @@ u \neq v
 &= \tfrac12\left(\exp(x) - \exp(-x)\cdot n'(x)\right)
 &&(\because\ n(x) = -x)\\
 &= \tfrac12\left(\exp(x) - \exp(-x)\cdot(-1)\right)
-&&(\because\ n = (-1)\cdot\mathrm{id}\text{ に微分の公式の定数倍と恒等関数の導関数 }1)\\
+&&(\because\ n = (-1)\cdot\mathrm{id}\text{ に微分の公式の定数倍と恒等関数の導関数 }1\text{。}\blkref{real_minus_one_times_is_negation})\\
 &= \frac{\exp(x)+\exp(-x)}{2}
 &&(\because\ \mathbb{R}\ \text{の四則})\\
 &= \cosh x
@@ -884,7 +884,7 @@ u \neq v
 &= \tfrac12\left(\exp(x) + \exp(-x)\cdot n'(x)\right)
 &&(\because\ n(x) = -x)\\
 &= \tfrac12\left(\exp(x) + \exp(-x)\cdot(-1)\right)
-&&(\because\ n = (-1)\cdot\mathrm{id}\text{ に微分の公式の定数倍と恒等関数の導関数 }1)\\
+&&(\because\ n = (-1)\cdot\mathrm{id}\text{ に微分の公式の定数倍と恒等関数の導関数 }1\text{。}\blkref{real_minus_one_times_is_negation})\\
 &= \frac{\exp(x)-\exp(-x)}{2}
 &&(\because\ \mathbb{R}\ \text{の四則})\\
 &= \sinh x
@@ -1055,7 +1055,7 @@ p + q
       displayMath(String.raw`\begin{aligned}
 p \leq 0\ \land\ pq = 1
 &\Longrightarrow p < 0
-&&(\because\ p = 0\ \text{なら}\ pq = 0 \neq 1)\\
+&&(\because\ p = 0\ \text{なら}\ pq = 0 \neq 1\text{。}\blkref{real_zero_times_is_zero})\\
 p < 0\ \land\ pq = 1
 &\Longrightarrow q < 0
 &&(\because\ q \geq 0\ \text{なら}\ pq \leq 0 < 1)\\
@@ -1365,7 +1365,7 @@ s'(y)
 &\geq 1 + 2\cdot 0
 &&(\because\ \text{上の含意の鎖})\\
 &= 1
-&&(\because\ \mathbb{R}\ \text{の四則})
+&&(\because\ \mathbb{R}\ \text{の四則}\text{。}\blkref{real_times_zero_is_zero})
 \end{aligned}`),
     ],
     conversion: {
@@ -1846,7 +1846,7 @@ c_0
         " で正の数どうしの積は正（",
         math(String.raw`\mathbb{R}`),
         " は順序体 ",
-        ref("set_and_algebra_notation"),
+        ref("set_and_algebra_notation"), "、", ref("real_product_of_positives_is_positive"),
         "）なので ",
         math(String.raw`0 < \tfrac{\pi}{2}`),
         " である。これから次を得る。",
@@ -1926,6 +1926,7 @@ c_0
         math(String.raw`b > 0`),
         " より、正の数の積は正なので ",
         math(String.raw`ab > 0`),
+        "（", ref("real_product_of_positives_is_positive"), "）",
         " である。",
         math(String.raw`\log a, \log b \in \mathbb{R}`),
         " である（",
@@ -2566,7 +2567,7 @@ y + s
 &= 2y\cdot\frac{1}{(y+s)\,2y}
 &&(\because\ \mathbb{R}\ \text{の四則。}y+s \neq 0,\ 2y \neq 0)\\
 &\leq (y+s)\cdot\frac{1}{(y+s)\,2y}
-&&(\because\ 2y \leq y+s\ \text{の両辺に正の数}\ \tfrac{1}{(y+s)\,2y}\ \text{を掛ける})\\
+&&(\because\ 2y \leq y+s\ \text{の両辺に正の数}\ \tfrac{1}{(y+s)\,2y}\ \text{を掛ける}\text{。}\blkref{real_product_of_positives_is_positive})\\
 &= \frac{1}{2y}
 &&(\because\ \text{約分})
 \end{aligned}`),
@@ -2620,6 +2621,7 @@ y + s
         math(String.raw`s := \sqrt{y^2+1} \in \mathbb{R}_{\geq 0}`),
         " と置く。",
         math(String.raw`2y > 0`),
+        "（", ref("real_product_of_positives_is_positive"), "）",
         "、",
         math(String.raw`y + s > 0`),
         "（",
@@ -2773,7 +2775,7 @@ F(0)
 &= 2\log\left(0 + \sqrt{0^2+1}\right)
 &&(\because\ \blkref{def_arcsinh})\\
 &= 2\log\left(\sqrt{1}\right)
-&&(\because\ \mathbb{R}\ \text{の四則})\\
+&&(\because\ \mathbb{R}\ \text{の四則}\text{。}\blkref{square_of_real_number_is_product}\text{、}\blkref{real_times_zero_is_zero})\\
 &= 2\log 1
 &&(\because\ \blkref{sqrt_of_real_one_is_one})\\
 &= 2\log(\exp 0)
@@ -2781,6 +2783,7 @@ F(0)
 &= 2\cdot 0
 &&(\because\ \blkref{def_real_logarithm_positive}\ \text{の }\log(\exp x) = x)\\
 &= 0
+&&(\because\ \blkref{real_times_zero_is_zero})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \int_0^{\pi}\frac{d\theta}{\sqrt{\delta^2+\theta^2/4}}
@@ -2842,6 +2845,7 @@ F(0)
         math(String.raw`\pi > 0`),
         " である。",
         math(String.raw`y := \dfrac{\pi}{2\delta} \in \mathbb{R}_{>0}`),
+        "（", ref("real_product_of_positives_is_positive"), "）",
         " と置くと、",
         math(String.raw`\mathbb{R}`),
         " の四則より ",
@@ -3015,7 +3019,7 @@ G'(\theta)
         " で正の数どうしの積は正（",
         math(String.raw`\mathbb{R}`),
         " は順序体 ",
-        ref("set_and_algebra_notation"),
+        ref("set_and_algebra_notation"), "、", ref("real_product_of_positives_is_positive"),
         "）なので ",
         math(String.raw`0 < a\pi`),
         "、したがって ",
@@ -3026,6 +3030,7 @@ G'(\theta)
         math(String.raw`0 < \tfrac{1}{2}`),
         "（有理数の大小比較）から同じ理由で ",
         math(String.raw`0 < \tfrac{a\pi}{2}`),
+        "（", ref("real_times_half_is_quotient_by_two"), "）",
         " である。",
         math(String.raw`0 < a\pi`),
         " と準備の ",
@@ -3098,7 +3103,7 @@ r(\pi)^2
 &= \frac{\pi}{\delta^2\,r(\pi)} - \frac{0}{\delta^2\,r(0)}
 &&(\because\ G\ \text{の置き方})\\
 &= \frac{\pi}{\delta^2}\cdot\frac{1}{r(\pi)}
-&&(\because\ \mathbb{R}\ \text{の四則})\\
+&&(\because\ \mathbb{R}\ \text{の四則}\text{。}\blkref{real_minus_zero_is_self})\\
 &\leq \frac{\pi}{\delta^2}\cdot\frac{2}{a\pi}
 &&(\because\ \tfrac{1}{r(\pi)} \leq \tfrac{2}{a\pi}\ \text{の両辺に上の}\ \tfrac{\pi}{\delta^2} > 0\ \text{を掛ける})\\
 &= \frac{2}{a\,\delta^2}
@@ -3375,6 +3380,7 @@ B
         math(String.raw`[0,\pi]`),
         " 上微分可能（平方根の中身は ",
         math(String.raw`\delta^2 > 0`),
+        "（", ref("sqrt_of_positive_real_is_positive"), "）",
         " 以上、分母は ",
         math(String.raw`\delta > 0`),
         " 以上）、したがって連続である。",
@@ -3425,7 +3431,7 @@ D_2^2
 &= D_2\cdot\frac{1}{D_1D_2}
 &&(\because\ \mathbb{R}\ \text{の四則。}D_1D_2 \neq 0)\\
 &\leq D_1\cdot\frac{1}{D_1D_2}
-&&(\because\ D_2 \leq D_1\ \text{の両辺に}\ \tfrac{1}{D_1D_2} > 0\ \text{を掛ける})\\
+&&(\because\ D_2 \leq D_1\ \text{の両辺に}\ \tfrac{1}{D_1D_2} > 0\ \text{を掛ける}\text{。}\blkref{real_product_of_positives_is_positive})\\
 &= \frac{1}{D_2}
 &&(\because\ \text{約分})
 \end{aligned}`),

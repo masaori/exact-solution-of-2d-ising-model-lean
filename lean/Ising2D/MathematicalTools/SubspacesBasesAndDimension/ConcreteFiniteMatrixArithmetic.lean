@@ -48,10 +48,13 @@ private theorem toFinMatrix_neg (X : Matrix ι κ ℂ) :
 
 private theorem toFinMatrix_sum {α : Type*} [Fintype α] (X : α → Matrix ι κ ℂ) :
     toFinMatrix (∑ a, X a) = ∑ a, toFinMatrix (X a) := by
-  ext i j
-  simpa only [toFinMatrix, Matrix.sum_apply] using
-    (finite_sum_of_matrices_entrywise_fintype X
-      ((Fintype.equivFin ι).symm i) ((Fintype.equivFin κ).symm j))
+  classical
+  have h : ∀ s : Finset α, toFinMatrix (∑ a ∈ s, X a) = ∑ a ∈ s, toFinMatrix (X a) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty, toFinMatrix_zero]
+    | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, toFinMatrix_add, ih]
+  exact h Finset.univ
 
 /-- `matrix_sum_is_commutative` を有限添字型の行列へ移す。 -/
 theorem add_comm_finite_matrix (X Y : Matrix ι κ ℂ) : X + Y = Y + X := by
@@ -73,6 +76,13 @@ theorem smul_zero_finite_matrix (a : ℂ) :
   apply toFinMatrix_injective
   rw [toFinMatrix_smul, toFinMatrix_zero]
   exact matrix_smul_zero_matrix a
+
+/-- `scalar_multiple_distributes_over_matrix_sum` を有限添字型の行列へ移す。 -/
+theorem smul_add_finite_matrix (a : ℂ) (X Y : Matrix ι κ ℂ) :
+    a • (X + Y) = a • X + a • Y := by
+  apply toFinMatrix_injective
+  rw [toFinMatrix_smul, toFinMatrix_add, toFinMatrix_add, toFinMatrix_smul, toFinMatrix_smul]
+  exact matrix_smul_add a (toFinMatrix X) (toFinMatrix Y)
 
 /-- `zero_scalar_multiple_is_zero_matrix` を有限添字型の行列へ移す。 -/
 theorem zero_smul_finite_matrix (X : Matrix ι κ ℂ) :

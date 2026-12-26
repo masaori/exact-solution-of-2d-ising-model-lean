@@ -74,9 +74,9 @@ theorem neg_matrix_add_self_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (k 
     _ = (-1) * A k l + 1 * A k l := by rw [complex_numbers_form_a_field_one_mul]                            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
     _ = ((-1) + 1) * A k l := (complex_numbers_form_a_field_add_mul _ _ _).symm                             -- 分配律（`complex_numbers_form_a_field`）
     _ = ((⟨-1, 0⟩ : ℂ) + ⟨1, 0⟩) * A k l := by                                -- `inclusion_rr_to_cc`
-        -- `1_ℂ = (1, 0)` は定義上の等号。Lean の `-1 : ℂ` は `1_ℂ` の符号反転なので、欄は ℂ の符号反転の定義で読む
+        -- `1_ℂ = (1, 0)` は定義上の等号。Lean の `-1 : ℂ` は `1_ℂ` の符号反転なので、略記 `r_ℂ` の `r = -1` に読み替える
         congr 2
-        exact Complex.ext (by rw [Complex.neg_re, Complex.one_re]) (by rw [Complex.neg_im, Complex.one_im, neg_zero])
+        rw [← Complex.ofReal_one, ← Complex.ofReal_neg]; rfl
     _ = (⟨-1 + 1, 0 + 0⟩ : ℂ) * A k l := rfl                                   -- `definition_of_cc` の和
     _ = (⟨0, 0⟩ : ℂ) * A k l := by                                             -- ℝ の四則
         congr 1; exact Complex.ext (neg_add_cancel (1 : ℝ)) (add_zero (0 : ℝ))

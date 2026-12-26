@@ -24,6 +24,7 @@
   （人手 `star_preserves_norm_and_limits` (2) と同じ扱い）。
 * 人手の `n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixSumsAndScalarMultiples
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Complex.Basic
@@ -42,7 +43,7 @@ theorem matrix_transpose_norm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : ‖A�
     _ = (∑ k, ∑ l, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
         simp only [matrix_transpose_apply]                            -- `def_matrix_transpose` を各項へ
     _ = (∑ l, ∑ k, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
-        rw [Finset.sum_comm]                                          -- `ℝ` の有限和の順序の入れ替え
+        rw [finite_double_sum_of_real_numbers_interchange_fintype]                                     -- `ℝ` の有限和の順序の入れ替え
     _ = ‖A‖ := (Matrix.frobenius_norm_def A).symm                     -- `def_matrix_norm`（`i = l`, `j = k`）
 
 /-- **`transpose_preserves_matrix_limits`**: `‖A_N − A‖ → 0` なら `‖A_N^⊤ − A^⊤‖ → 0`。

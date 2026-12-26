@@ -52,8 +52,8 @@ theorem arcsinh_argument_two_sided_bounds {y : ℝ} (hy : 0 < y) :
         = 2 * y * (1 / ((y + s) * (2 * y))) := by field_simp
                                                         -- ℝ の四則。`y+s ≠ 0`, `2y ≠ 0`
       _ ≤ (y + s) * (1 / ((y + s) * (2 * y))) :=
-            mul_le_mul_of_nonneg_right hlow (le_of_lt (one_div_pos.2 (mul_pos hys h2y)))
-                                                        -- `2y ≤ y+s` の両辺に正の数を掛ける
+            mul_le_mul_of_nonneg_right hlow (le_of_lt (one_div_pos.2 (real_product_of_positives_is_positive _ _ hys h2y)))
+                                                        -- `2y ≤ y+s` の両辺に正の数を掛ける（`real_product_of_positives_is_positive`）
       _ = 1 / (2 * y) := by field_simp                  -- 約分
   have hhigh : y + s ≤ 2 * y + 1 / (2 * y) :=
     calc y + s

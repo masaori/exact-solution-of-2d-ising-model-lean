@@ -41,7 +41,7 @@ theorem square_of_real_absolute_value (q : ℝ) : |q| ^ 2 = q ^ 2 := by
     calc |q| ^ 2
         = (-q) ^ 2 := by rw [(real_abs_of_nonneg_and_of_neg _).2.1 hq]          -- `def_real_absolute_value`（`q < 0`）
       _ = (-q) * (-q) := square_of_real_number_is_product (-q)                -- `square_of_real_number_is_product`（`r → -q`）
-      _ = q * q := neg_mul_neg q q                                            -- ℝ で `(-a)(-b) = ab`（`a, b → q`）
+      _ = q * q := real_negation_times_negation_is_product q q                                            -- ℝ で `(-a)(-b) = ab`（`a, b → q`）
       _ = q ^ 2 := (square_of_real_number_is_product q).symm                  -- `square_of_real_number_is_product`（`r → q`）を右辺から左辺へ
 
 /-- **`square_of_real_sum_is_at_most_twice_sum_of_squares`**: `a, b ∈ ℝ` について `(a + b)^2 ≤ 2a^2 + 2b^2`

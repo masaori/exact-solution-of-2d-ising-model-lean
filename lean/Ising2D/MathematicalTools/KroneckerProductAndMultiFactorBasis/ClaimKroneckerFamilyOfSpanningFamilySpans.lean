@@ -41,28 +41,26 @@ namespace Ising2D
 
 variable {M : ℕ}
 
-private theorem sum_smul_tensorPow_fintype {ι : Type*} [Fintype ι] (c : ℂ)
+private theorem sum_smul_tensorPow_fintype {ι : Type*} [Fintype ι] [Nonempty ι] (c : ℂ)
     (X : ι → TensorPow M) : ∑ i, c • X i = c • ∑ i, X i := by
   classical
-  by_cases h : Fintype.card ι = 0
-  · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp h
-    simp
-  · let r := Fintype.card ι - 1
-    have hr : Fintype.card ι = r + 1 := by
-      dsimp [r]
-      omega
-    let e : ι ≃ Fin (r + 1) := Fintype.equivFinOfCardEq hr
-    calc
-      ∑ i, c • X i = ∑ j, c • X (e.symm j) := (Equiv.sum_comp e.symm _).symm
-      _ = c • ∑ j, X (e.symm j) := finite_sum_smul_tensorPow c r _
-      _ = c • ∑ i, X i := congrArg (c • ·) (Equiv.sum_comp e.symm _)
+  have h : Fintype.card ι ≠ 0 := Fintype.card_ne_zero
+  let r := Fintype.card ι - 1
+  have hr : Fintype.card ι = r + 1 := by
+    dsimp [r]
+    omega
+  let e : ι ≃ Fin (r + 1) := Fintype.equivFinOfCardEq hr
+  calc
+    ∑ i, c • X i = ∑ j, c • X (e.symm j) := (Equiv.sum_comp e.symm _).symm
+    _ = c • ∑ j, X (e.symm j) := finite_sum_smul_tensorPow c r _
+    _ = c • ∑ i, X i := congrArg (c • ·) (Equiv.sum_comp e.symm _)
 
 private theorem sum_smul_one_tensorPow_fintype {ι : Type*} [Fintype ι]
     (c : ι → ℂ) (A : TensorPow M) : ∑ i, c i • A = (∑ i, c i) • A := by
   classical
   by_cases h : Fintype.card ι = 0
   · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp h
-    simp
+    rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty, zero_smul_tensorPow]
   · let r := Fintype.card ι - 1
     have hr : Fintype.card ι = r + 1 := by
       dsimp [r]

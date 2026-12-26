@@ -11,10 +11,11 @@
 
 * 人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる（`Fin (r + 1)` の上の和）。`r` の帰納法で書く。
 * `r = 1` の 2 行と、帰納の段の 4 行は、`mul_finite_sum_of_matrices` の `calc` の 2 段・4 段と 1 対 1 である。
-  `def_finite_sum_of_matrices` の 2 つの式は `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す（mathlib の `Finset.sum` を
+  `def_finite_sum_of_matrices` の 2 つの式は `Fin.sum_univ_one`・`finset_sum_fin_matrix_succ` で出す（mathlib の `Finset.sum` を
   人手の左から足す和の定義へ読み替える段）。`mat_mult_distributes_over_sum_in_right_factor` は具体版 `mul_add_matrix`。
 * 人手の `m, n, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
 import Mathlib.Algebra.BigOperators.Fin
 
@@ -33,12 +34,12 @@ theorem mul_finite_sum_of_matrices {m n p : ℕ} (C : Matrix (Fin m) (Fin n) ℂ
   | r + 1, X =>
     calc C * (∑ j : Fin (r + 2), X j)
         = C * ((∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _)) := by
-          rw [Fin.sum_univ_castSucc X]                                        -- `def_finite_sum_of_matrices`
+          rw [finset_sum_fin_matrix_succ _ X]                                        -- `def_finite_sum_of_matrices`
       _ = C * (∑ j : Fin (r + 1), X j.castSucc) + C * X (Fin.last _) :=
           mul_add_matrix _ _ _                                                -- `mat_mult_distributes_over_sum_in_right_factor`
       _ = (∑ j : Fin (r + 1), C * X j.castSucc) + C * X (Fin.last _) := by
           rw [mul_finite_sum_of_matrices C r (fun j => X j.castSucc)]         -- 帰納法の仮定
       _ = ∑ j : Fin (r + 2), C * X j :=
-          (Fin.sum_univ_castSucc (fun j => C * X j)).symm                     -- `def_finite_sum_of_matrices`（項 `CX_j`）を右辺から左辺へ
+          (finset_sum_fin_matrix_succ _ (fun j => C * X j)).symm                     -- `def_finite_sum_of_matrices`（項 `CX_j`）を右辺から左辺へ
 
 end Ising2D

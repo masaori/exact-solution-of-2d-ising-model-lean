@@ -19,6 +19,7 @@
 （`ClaimAnticommutatorHatZHatY.lean` など）が使うのでこのファイルに置く。必要十分版の側の同じ式
 `NecSuf.acomm'` との一致は導出 `ClaimCommutatorViaAnticommutatorsFromNecSuf.lean` が述べる。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Complex.Basic
@@ -104,6 +105,14 @@ private theorem sum_add_complex_fintype {α : Type*} [Fintype α]
       rw [Fintype.sum_equiv e.symm (fun j => a (e.symm j)) a (fun _ => rfl),
         Fintype.sum_equiv e.symm (fun j => b (e.symm j)) b (fun _ => rfl)]
 
+private theorem sum_mul_complex_fintype {α : Type*} [Fintype α] (a : α → ℂ) (y : ℂ) :
+    (∑ i, a i) * y = ∑ i, a i * y := by
+  let e : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  calc (∑ i, a i) * y = (∑ j, a (e.symm j)) * y := by
+        rw [Fintype.sum_equiv e.symm (fun j => a (e.symm j)) a (fun _ => rfl)]
+    _ = ∑ j, a (e.symm j) * y := finite_sum_complex_mul _ _
+    _ = ∑ i, a i * y := Fintype.sum_equiv e.symm _ _ (fun _ => rfl)
+
 private theorem complex_coeff_reorder (a b x y : ℂ) :
     (a * x) * (b * y) = (a * b) * (x * y) := by
   calc
@@ -146,7 +155,7 @@ theorem matAcomm_sum_smul {m ι κ : Type*} [Fintype m] [Fintype ι] [Fintype κ
       exact hcomm _ _
     _ = (∑ l : m, ∑ i : ι, (c i * X i p l) * (∑ j : κ, d j * W j l q)) +
         ∑ l : m, ∑ i : ι, (c i * X i l q) * (∑ j : κ, d j * W j p l) := by
-      simp only [Finset.sum_mul]
+      simp only [sum_mul_complex_fintype]
     _ = (∑ l : m, ∑ i : ι, ∑ j : κ, (c i * X i p l) * (d j * W j l q)) +
         ∑ l : m, ∑ i : ι, ∑ j : κ, (c i * X i l q) * (d j * W j p l) := by
       simp only [Finset.mul_sum]
@@ -228,13 +237,13 @@ theorem matComm_mul_eq_matAcomm_sub_matAcomm (hn : 1 ≤ n)
   calc matrixCommutatorComplex ⟨n, hn⟩ (a * b) c
       = (a * b) * c - c * (a * b) := matrixCommutatorComplex_def ⟨n, hn⟩ _ _ -- 交換子の定義
     _ = a * (b * c) - c * a * b := by
-        rw [Matrix.mul_assoc a b c, ← Matrix.mul_assoc c a b]                -- 行列の積の結合律
+        rw [mat_mult_associative a b c, ← mat_mult_associative c a b]        -- 行列の積の結合律
     _ = a * (b * c) + a * (c * b) - a * (c * b) - c * a * b := by
         rw [add_sub_cancel_right]                                            -- acb - acb = O
     _ = a * (b * c + c * b) - a * (c * b) - c * a * b := by
-        rw [Matrix.mul_add]                                                  -- 行列の積の分配律
+        rw [mul_add_matrix]                                                  -- 行列の積の分配律
     _ = a * (b * c + c * b) - (a * c + c * a) * b := by
-        rw [sub_sub, Matrix.add_mul, Matrix.mul_assoc a c b]                 -- 行列の積の分配律（人手が括弧を書かない x - y - z = x - (y + z) と結合律も使う）
+        rw [sub_sub, add_mul_matrix, mat_mult_associative a c b]             -- 行列の積の分配律（人手が括弧を書かない x - y - z = x - (y + z) と結合律も使う）
     _ = a * matAcomm b c - matAcomm a c * b := by
         rw [matAcomm_def, matAcomm_def]                                      -- 反交換子の定義
 

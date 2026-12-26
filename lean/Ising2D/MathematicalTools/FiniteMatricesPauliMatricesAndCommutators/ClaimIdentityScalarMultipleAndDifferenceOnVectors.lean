@@ -40,6 +40,7 @@
   `k` 列目を 1 列だけにしたものである）。
 * 人手の `n, m, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -142,6 +143,14 @@ theorem vec_sub_eq_zero_iff {m : ℕ} (u w : Fin m → ℂ) : u - w = 0 ↔ u = 
         exact sub_eq_zero                                             -- 成分ごとの移項
     _ ↔ u = w := funext_iff.symm                                        -- 数ベクトルの等号は成分ごと
 
+/-- `0` が加法の単位元であることを、`0` の項の数だけ繰り返す: `x + (0 + ⋯ + 0) = x`。 -/
+theorem complex_add_repeated_zeros {ι : Type*} (s : Finset ι) (x : ℂ) : x + ∑ _j ∈ s, (0 : ℂ) = x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, complex_numbers_form_a_field_add_zero]
+  | @insert a s ha ih =>
+      rw [Finset.sum_insert ha, ← complex_numbers_form_a_field_add_assoc, complex_numbers_form_a_field_add_zero, ih]
+
 /-- **`identity_matrix_is_left_unit_of_mat_mult`**（右の因子が数ベクトル）の成分の鎖: `(I v)_i = v_i`。 -/
 theorem identity_matrix_mulVec_apply {n : ℕ} (v : Fin n → ℂ) (i : Fin n) :
     ((1 : Matrix (Fin n) (Fin n) ℂ) *ᵥ v) i = v i :=
@@ -155,9 +164,10 @@ theorem identity_matrix_mulVec_apply {n : ℕ} (v : Fin n → ℂ) (i : Fin n) :
         · rw [kroneckerDelta_self]                                             -- `def_kronecker_delta`
         · refine Finset.sum_congr rfl fun j hj => ?_
           rw [kroneckerDelta_of_ne (Finset.ne_of_mem_erase hj).symm]           -- `def_kronecker_delta`
-    _ = v i + ∑ j ∈ Finset.univ.erase i, 0 * v j := by rw [one_mul]           -- `1` は積の単位元
+    _ = v i + ∑ j ∈ Finset.univ.erase i, 0 * v j := by
+        rw [complex_numbers_form_a_field_one_mul]                              -- `1` は積の単位元
     _ = v i + ∑ j ∈ Finset.univ.erase i, (0 : ℂ) := by simp only [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero` を各項へ
-    _ = v i := by rw [Finset.sum_const_zero, add_zero]                         -- `0` は加法の単位元
+    _ = v i := complex_add_repeated_zeros _ _                                  -- `0` は加法の単位元（項の数だけ繰り返す）
 
 /-- **`identity_matrix_is_left_unit_of_mat_mult`**（右の因子が数ベクトル）: `I v = v`。 -/
 theorem identity_matrix_mulVec {n : ℕ} (v : Fin n → ℂ) : (1 : Matrix (Fin n) (Fin n) ℂ) *ᵥ v = v :=
@@ -169,7 +179,8 @@ theorem smul_mulVec_eq_apply {m n : ℕ} (lam : ℂ) (B : Matrix (Fin m) (Fin n)
   calc ((lam • B) *ᵥ v) i
       = ∑ j, (lam • B) i j * v j := mulVec_apply_sum _ _ _                 -- `mat_mult`
     _ = ∑ j, (lam * B i j) * v j := by simp only [matrix_smul_apply]       -- `def_matrix_scalar_multiple`
-    _ = ∑ j, lam * (B i j * v j) := by simp only [mul_assoc]               -- 積の結合律
+    _ = ∑ j, lam * (B i j * v j) := by
+        simp only [complex_numbers_form_a_field_mul_assoc]                 -- 積の結合律
     _ = lam * ∑ j, B i j * v j := (Finset.mul_sum _ _ _).symm              -- 分配律
     _ = lam * (B *ᵥ v) i := by rw [mulVec_apply_sum]                       -- `mat_mult`
     _ = (lam • (B *ᵥ v)) i := (vec_smul_apply _ _ _).symm                  -- `def_matrix_scalar_multiple`

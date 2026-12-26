@@ -37,11 +37,11 @@ theorem finite_sum_smul_one_tensorPow {M : ℕ} (r : ℕ) (c : Fin (r + 1) → �
   -- 全ての成分が一致する（`def_complex_matrices`）
   refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
   calc (∑ j, c j • A) (σ i) (σ k)
-      = ∑ j, (c j • A) (σ i) (σ k) := Matrix.sum_apply _ _ _ _                 -- `finite_sum_of_matrices_entrywise`（mathlib の `Matrix.sum_apply`）
+      = ∑ j, (c j • A) (σ i) (σ k) := finite_sum_of_matrices_entrywise r _ _ _ -- `finite_sum_of_matrices_entrywise`
     _ = ∑ j, c j * A (σ i) (σ k) := by simp only [tensorPow_smul_apply]        -- `def_matrix_scalar_multiple` を各項へ
     _ = ∑ j, c j * Aν i k := by simp only [hAν]                                -- 番号で読んだ成分の行列 `Aν` の定義
     _ = ∑ j, (c j • Aν) i k := by simp only [matrix_smul_apply]               -- `def_matrix_scalar_multiple` を各項へ
-    _ = (∑ j, c j • Aν) i k := (Matrix.sum_apply _ _ _ _).symm                 -- `finite_sum_of_matrices_entrywise`
+    _ = (∑ j, c j • Aν) i k := (finite_sum_of_matrices_entrywise r _ _ _).symm -- `finite_sum_of_matrices_entrywise`
     _ = ((∑ j, c j) • Aν) i k := by rw [finite_sum_smul_one_matrix r c Aν]     -- `finite_sum_of_scalar_multiples_of_one_matrix`
     _ = (∑ j, c j) * Aν i k := matrix_smul_apply _ _ _ _                       -- `def_matrix_scalar_multiple`
     _ = (∑ j, c j) * A (σ i) (σ k) := by rw [hAν]                              -- 番号で読んだ成分の行列 `Aν` の定義

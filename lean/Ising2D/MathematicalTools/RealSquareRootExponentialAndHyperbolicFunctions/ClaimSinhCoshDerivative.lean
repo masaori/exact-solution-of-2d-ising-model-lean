@@ -15,6 +15,7 @@
 
 必要十分版は置かない。証明が使うのは実数の `exp` の微分の公式だけで、取り除ける構造が無い。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace Ising2D
@@ -25,7 +26,11 @@ theorem hasDerivAt_exp_comp_neg (x : ℝ) :
     HasDerivAt (fun t : ℝ => Real.exp (-t)) (Real.exp (-x) * (-1)) x := by
   -- `n = (−1)·id` に微分の公式の定数倍と恒等関数の導関数 `1`: `n'(x) = −1`
   have hn : HasDerivAt (fun t : ℝ => -t) (-1) x := by
-    simpa using (hasDerivAt_id x).const_mul (-1 : ℝ)
+    have h : HasDerivAt (fun t : ℝ => (-1 : ℝ) * t) ((-1 : ℝ) * 1) x := (hasDerivAt_id' x).const_mul (-1 : ℝ)
+    rw [mul_one] at h
+    rw [show (fun t : ℝ => -t) = fun t : ℝ => (-1 : ℝ) * t from
+      funext fun t => (real_minus_one_times_is_negation t).symm]  -- `real_minus_one_times_is_negation`
+    exact h
   -- 微分の公式の合成と `exp' = exp`: `(exp∘n)'(x) = exp(n(x))·n'(x) = exp(−x)·(−1)`
   exact (Real.hasDerivAt_exp (-x)).comp x hn
 

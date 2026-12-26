@@ -3671,7 +3671,7 @@ Z_j^*
 &= \sigma_j^z\,\sigma_{j-1}^x\cdots\sigma_1^x
    \quad (\because \left(\sigma_k^a\right)^* = \sigma_k^a) \\
 &= \sigma_1^x\cdots\sigma_{j-1}^x\sigma_j^z
-   \quad (\because \blkref{distinct_site_pauli_matrices_commute}\text{ の反復適用}) \\
+   \quad (\because \blkref{distinct_site_pauli_matrices_commute}\text{ と }\blkref{mat_mult_associative}\text{ の反復適用}) \\
 &= Z_j
    \quad (\because \blkref{def_jordan_wigner_Z_matrices})
 \end{aligned}`,
@@ -4791,7 +4791,7 @@ x^\top W_{\mathbb{R}}x
 &= \check\Lambda_{\max}\,\|x\|^2
  &&\left(\because\ \text{直前の}\ \mathbb{R}\ \text{の等式}\right)\\
 &= \check\Lambda_{\max}
- &&\left(\because\ \|x\| = 1\right)
+ &&\left(\because\ \|x\| = 1\text{。}\blkref{power_of_real_one_is_one}\right)
 \end{aligned}`,
       ),
       paragraph([
@@ -5089,6 +5089,7 @@ p' &= i\left(q - zq\right)
         math(String.raw`y^2 = x`),
         " より ",
         math(String.raw`\|x_0\|^2 = \sum_k |a_k|^2/\|r\|^2 = \|r\|^2/\|r\|^2 = 1`),
+        "（", ref("product_of_real_powers_is_power_of_product"), "、", ref("finite_sum_of_real_scalar_multiples"), "）",
         " であり、",
         ref("real_inclusion_preserves_product"),
         " より ",
@@ -5149,6 +5150,7 @@ p' &= i\left(q - zq\right)
         math(String.raw`\iota^{n}(x_0) \in \mathcal{F}^{(+)}`),
         "、",
         math(String.raw`\|x_0\| = 1`),
+        "（", ref("sqrt_of_real_one_is_one"), "）",
         " なので ",
         math(String.raw`\check\Lambda_{\max} \in \mathcal{R}_+`),
         " であり、上限は上界なので ",

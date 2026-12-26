@@ -23,6 +23,7 @@
   `ClaimTransposeOfMatrixSumsAndScalarMultiples.lean` の `matrix_transpose_smul`・`matrix_transpose_sub`・`finite_sum_transpose_of_matrices`）を引く。
   人手の主張は任意の行数・列数について述べてあり、ここはその行数・列数を共に `2^M` とした場合である。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixSumsAndScalarMultiples
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -81,22 +82,12 @@ theorem transpose_smul_tensorPow {M : ℕ} (c : ℂ) (A : TensorPow M) : (c • 
 theorem finite_sum_transpose_tensorPow {M : ℕ} (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
     (∑ j, X j)ᵀ = ∑ j, (X j)ᵀ := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  -- 番号で読んだ成分の行列 `(X_j)_{ab}`（`Mat(2^M, ℂ)` の元）
-  obtain ⟨Xν, hXν⟩ : ∃ Xν : Fin (r + 1) → Matrix (Fin n) (Fin n) ℂ, ∀ j a b, Xν j a b = X j (σ a) (σ b) :=
-    ⟨fun j => Matrix.of fun a b => X j (σ a) (σ b), fun _ _ _ => rfl⟩
-  -- 全ての成分が一致する（`def_complex_matrices`）
-  refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
-  calc (∑ j, X j)ᵀ (σ i) (σ k)
-      = (∑ j, X j) (σ k) (σ i) := matrix_conf_transpose_apply _ _ _             -- `def_matrix_transpose`
-    _ = ∑ j, X j (σ k) (σ i) := Matrix.sum_apply _ _ _ _                        -- `finite_sum_of_matrices_entrywise`（mathlib の `Matrix.sum_apply`）
-    _ = ∑ j, Xν j k i := by simp only [hXν]                                     -- 番号で読んだ成分の行列 `Xν` の定義
-    _ = (∑ j, Xν j) k i := (Matrix.sum_apply _ _ _ _).symm                      -- `finite_sum_of_matrices_entrywise`
-    _ = (∑ j, Xν j)ᵀ i k := (matrix_transpose_apply _ _ _).symm                 -- `def_matrix_transpose`
-    _ = (∑ j, (Xν j)ᵀ) i k := by rw [finite_sum_transpose_of_matrices r Xν]     -- `transpose_of_finite_sum_of_matrices`
-    _ = ∑ j, (Xν j)ᵀ i k := Matrix.sum_apply _ _ _ _                            -- `finite_sum_of_matrices_entrywise`
-    _ = ∑ j, Xν j k i := by simp only [matrix_transpose_apply]                  -- `def_matrix_transpose` を各項へ
-    _ = ∑ j, (X j)ᵀ (σ i) (σ k) := by
-        simp only [hXν, matrix_conf_transpose_apply]                            -- 番号で読んだ成分の行列の定義、`def_matrix_transpose`
-    _ = (∑ j, (X j)ᵀ) (σ i) (σ k) := (Matrix.sum_apply _ _ _ _).symm            -- `finite_sum_of_matrices_entrywise`
+  apply numberedMatrix_injective hord hσ                                        -- `def_complex_matrices`
+  calc numberedMatrix σ (∑ j, X j)ᵀ
+      = (numberedMatrix σ (∑ j, X j))ᵀ := rfl                                   -- `def_matrix_transpose`
+    _ = (∑ j, numberedMatrix σ (X j))ᵀ := by rw [numberedMatrix_finite_sum]     -- `def_finite_sum_of_matrices`
+    _ = ∑ j, (numberedMatrix σ (X j))ᵀ := finite_sum_transpose_of_matrices r _  -- `transpose_of_finite_sum_of_matrices`
+    _ = ∑ j, numberedMatrix σ (X j)ᵀ := rfl                                     -- `def_matrix_transpose` を各項へ
+    _ = numberedMatrix σ (∑ j, (X j)ᵀ) := by rw [numberedMatrix_finite_sum]     -- `def_finite_sum_of_matrices`
 
 end Ising2D

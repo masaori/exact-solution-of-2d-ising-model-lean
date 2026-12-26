@@ -1215,12 +1215,12 @@ q(t)
 +\sum_{k=1}^{n}\sum_{l=1}^{n} t\,y_kP_{kl}x_l\\
 &\qquad+\sum_{k=1}^{n}\sum_{l=1}^{n} t\,x_kP_{kl}y_l
 +\sum_{k=1}^{n}\sum_{l=1}^{n} t^2\,x_kP_{kl}x_l
-&&\bigl(\because\ \mathbb{R}\ \text{: rearranging the terms of the finite sums by associativity and commutativity of addition}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{: rearranging the terms of the finite sums by associativity and commutativity of addition}\text{. }\blkref{finite_sum_of_real_sums}\bigr)\\
 &=\sum_{k=1}^{n}\sum_{l=1}^{n} y_kP_{kl}y_l
 +t\sum_{k=1}^{n}\sum_{l=1}^{n} y_kP_{kl}x_l\\
 &\qquad+t\sum_{k=1}^{n}\sum_{l=1}^{n} x_kP_{kl}y_l
 +t^2\sum_{k=1}^{n}\sum_{l=1}^{n} x_kP_{kl}x_l
-&&\bigl(\because\ \mathbb{R}\ \text{: by distributivity, moving}\ t,\ t^2\ \text{out of the finite sums}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{: by distributivity, moving}\ t,\ t^2\ \text{out of the finite sums}\text{. }\blkref{finite_sum_of_real_scalar_multiples}\bigr)\\
 &=y^\top Py+t\,y^\top Px+t\,x^\top Py+t^2\,x^\top Px
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &=y^\top Py+t\,y^\top Px+t\,y^\top Px+t^2\,x^\top Px
@@ -1265,7 +1265,7 @@ q(t)
 &=a\left(-\frac{b}{a}\right)^2+2b\left(-\frac{b}{a}\right)+c
 &&\bigl(\because\ \text{the expression for}\ q(t)\ \text{above with}\ t=-b/a\ \text{substituted}\bigr)\\
 &=\frac{b^2}{a}-\frac{2b^2}{a}+c
-&&\bigl(\because\ a\neq0\ \text{and the arithmetic operations of}\ \mathbb{R}\ \text{under it}\bigr)\\
+&&\bigl(\because\ a\neq0\ \text{and the arithmetic operations of}\ \mathbb{R}\ \text{under it}\text{. }\blkref{real_times_negation_is_negation_of_product}\bigr)\\
 &=c-\frac{b^2}{a}
 &&\bigl(\because\ \mathbb{R}\ \text{: arithmetic operations}\bigr)
 \end{aligned}`),
@@ -1294,7 +1294,7 @@ q(t_0)
 &=2b\left(-\frac{c+1}{2b}\right)+c
 &&\bigl(\because\ q(t)=2bt+c\ \text{with}\ t=t_0\ \text{substituted}\bigr)\\
 &=-(c+1)+c
-&&\bigl(\because\ b\neq0\ \text{and the arithmetic operations of}\ \mathbb{R}\ \text{under it}\bigr)\\
+&&\bigl(\because\ b\neq0\ \text{and the arithmetic operations of}\ \mathbb{R}\ \text{under it}\text{. }\blkref{real_times_negation_is_negation_of_product}\bigr)\\
 &=-1
 &&\bigl(\because\ \mathbb{R}\ \text{: arithmetic operations}\bigr)\\
 &<0

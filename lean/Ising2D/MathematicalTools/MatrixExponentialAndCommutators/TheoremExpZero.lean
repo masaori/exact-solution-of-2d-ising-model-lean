@@ -22,6 +22,7 @@
 - 零行列の積は添字 `m` を `Fin (Fintype.card m)` へ読み替えて `matrix_mul_zero_matrix` を引く。
   スカラー倍と和は、各成分で `matrix_smul_zero_matrix_apply`・`matrix_add_zero_matrix_apply` を引く。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Normed
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
@@ -57,8 +58,8 @@ theorem summable_inv_factorial_succ : Summable fun n : ℕ => (((n + 1) ! : ℝ)
       ≤ ∑ n ∈ Finset.range k, (((n + 1) ! : ℝ))⁻¹ + 1 := le_add_of_nonneg_right zero_le_one
     _ = realExpPartialSum 1 k := by
         -- `E_k(1)` の第 0 項 `1^0/0! = 1` を分ける
-        rw [realExpPartialSum, Finset.sum_range_succ']
-        simp
+        rw [realExpPartialSum, Finset.sum_range_succ', pow_zero, Nat.factorial_zero, Nat.cast_one, div_one]
+        simp only [power_of_real_one_is_one, one_div]                   -- `power_of_real_one_is_one`
     _ ≤ realExpSeriesSum 1 := hE k
 
 set_option backward.isDefEq.respectTransparency false in
@@ -72,6 +73,11 @@ theorem matrix_exp_zero : NormedSpace.exp (0 : Matrix m m ℂ) = 1 := by
     intro i j
     simpa only [Matrix.smul_apply, Matrix.zero_apply] using
       (matrix_smul_zero_matrix_apply a (Fintype.equivFin m i) (Fintype.equivFin m j))
+  have hone_smul (A : Matrix m m ℂ) : (1 : ℂ) • A = A := by
+    apply Matrix.ext
+    intro i j
+    exact matrix_one_smul_apply (fun _ _ => A i j : Matrix (Fin (Fintype.card m)) (Fin (Fintype.card m)) ℂ)
+      (Fintype.equivFin m i) (Fintype.equivFin m j)
   have hsum : Summable fun n : ℕ => ((n ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) ^ n := by
     apply (summable_nat_add_iff 1).1
     have htail : (fun n : ℕ => (((n + 1) ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) ^ (n + 1)) =
@@ -93,7 +99,7 @@ theorem matrix_exp_zero : NormedSpace.exp (0 : Matrix m m ℂ) = 1 := by
     _ = ((0 ! : ℂ)⁻¹) • (1 : Matrix m m ℂ) + ∑' n, (((n + 1) ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) := by
         simp_rw [zero_matrix_pow_succ]                                  -- 準備の `O^k = O` を `n ≥ 1` の各項へ
     _ = 1 + ∑' n, (((n + 1) ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) := by
-        rw [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul]         -- `0! = 1`
+        rw [Nat.factorial_zero, Nat.cast_one, inv_one, hone_smul]        -- `0! = 1` と `scalar_multiple_by_one`
     _ = 1 + ((∑' n, (((n + 1) ! : ℝ))⁻¹ : ℝ) : ℂ) • (0 : Matrix m m ℂ) := by
         -- 収束級数のスカラー倍は各項のスカラー倍の和。実数の係数は `inclusion_rr_to_cc` の記法で `ℂ` へ移す
         congr 1
@@ -101,8 +107,8 @@ theorem matrix_exp_zero : NormedSpace.exp (0 : Matrix m m ℂ) = 1 := by
         rw [Complex.ofReal_tsum, ← hc.tsum_smul_const]
         congr 1
         funext n
-        push_cast
-        rfl
+        rw [← Complex.ofReal_natCast]
+        exact congrArg (· • (0 : Matrix m m ℂ)) (map_inv₀ Complex.ofRealHom _).symm
     _ = 1 + 0 := by rw [hzero_smul]                                      -- `scalar_multiple_of_zero_matrix`
     _ = 1 := by
         apply Matrix.ext

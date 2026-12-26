@@ -25,6 +25,14 @@ import Mathlib.Data.Complex.Basic
 
 namespace Ising2D
 
+/-- 本文にブロックの無い補助: `def_finite_sum_of_matrices` の帰納の式（最後の項を右から足す）。添字の集合が `Fin n` でない行列にも使う。
+`Fin (r + 2)` の上の `Finset.sum` を、番号の順に並べた列の和（`Finset.sum` の定義）に開き、列の最後の項を分ける。 -/
+theorem finset_sum_fin_matrix_succ {α β : Type*} (r : ℕ) (X : Fin (r + 2) → Matrix α β ℂ) :
+    ∑ j, X j = (∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _) := by
+  rw [Fin.sum_univ_def, List.finRange_succ_last, List.map_append, List.sum_append, List.map_map, List.map_singleton,
+    List.sum_singleton, Fin.sum_univ_def]
+  rfl
+
 /-- **`def_finite_sum_of_matrices`**: `Fin` の上の `Mat(m,n,ℂ)` の `Finset.sum` は、本文の行列の有限和の帰納の二つの式
 （一項の式と、最後の項を右から足す帰納の式）を満たす（Lean だけの段の補題。上の説明を見よ）。 -/
 theorem finset_sum_fin_matrix_eq_finite_sum_of_matrices {m n : ℕ} :
@@ -32,6 +40,6 @@ theorem finset_sum_fin_matrix_eq_finite_sum_of_matrices {m n : ℕ} :
       ∀ (r : ℕ) (X : Fin (r + 2) → Matrix (Fin m) (Fin n) ℂ),
         ∑ j, X j = (∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _) :=
   ⟨fun X => Fin.sum_univ_one X,                -- 一項の式（`Fin 1` の元は `0` だけ）
-    fun _ X => Fin.sum_univ_castSucc X⟩        -- 帰納の式（最後の元とそれ以外に分ける）
+    finset_sum_fin_matrix_succ⟩                 -- 帰納の式（最後の元とそれ以外に分ける）
 
 end Ising2D

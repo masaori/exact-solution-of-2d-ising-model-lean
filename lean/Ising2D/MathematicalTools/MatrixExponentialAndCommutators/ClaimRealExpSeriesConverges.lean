@@ -25,6 +25,7 @@
 
 必要十分版は置かない。主張は `ℝ` の順序と完備性（上限の存在）についてのもので、取り払える構造は無い。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
@@ -130,10 +131,13 @@ theorem realExpPartialSum_bddAbove {a : ℝ} (ha : 0 ≤ a) : BddAbove (Set.rang
       rw [hm₀def]
     have hchain : ∑ k ∈ Finset.range (j + 1), a ^ (m₀ + k) / (Nat.factorial (m₀ + k) : ℝ) ≤ 2 * t₀ :=
       calc ∑ k ∈ Finset.range (j + 1), a ^ (m₀ + k) / (Nat.factorial (m₀ + k) : ℝ)
-          ≤ ∑ k ∈ Finset.range (j + 1), (1 / 2 : ℝ) ^ k * t₀ :=
-            Finset.sum_le_sum fun k _ => real_exp_term_le_geometric ha hm₀ k  -- 各項へ直前の評価
+          ≤ ∑ k ∈ Finset.range (j + 1), t₀ * (1 / 2 : ℝ) ^ k := by
+            rw [Finset.sum_range, Finset.sum_range]
+            exact finite_sum_of_real_numbers_is_monotone _ _ _ fun k =>
+              (real_exp_term_le_geometric ha hm₀ k).trans_eq (mul_comm _ _)   -- 各項へ直前の評価
         _ = t₀ * (2 - (1 / 2) ^ j) := by
-            rw [← Finset.sum_mul, geometric_sum_half j, mul_comm]           -- 等比数列の和の公式
+            rw [← geometric_sum_half j, Finset.sum_range, Finset.sum_range]
+            exact finite_sum_of_real_scalar_multiples_succ j t₀ _          -- 等比数列の和の公式
         _ ≤ 2 * t₀ := by
             have : (0 : ℝ) ≤ (1 / 2) ^ j := by positivity              -- `(1/2)^{N−m_0} ≥ 0`
             nlinarith

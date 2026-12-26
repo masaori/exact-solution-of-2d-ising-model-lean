@@ -206,13 +206,13 @@ theorem commute_jwPrefix_of_commute_sigmaX (A : TensorPow M) :
   | r + 1, h, hc =>
     calc A * jwPrefix M (r + 1)
         = A * (jwPrefix M r * sigmaX ⟨r, h⟩) := by rw [jwPrefix_succ r h]   -- `P_{r+1} = P_rσ_{r+1}^x`
-      _ = (A * jwPrefix M r) * sigmaX ⟨r, h⟩ := (mul_assoc _ _ _).symm      -- `mat_mult_associative` にあたる
+      _ = (A * jwPrefix M r) * sigmaX ⟨r, h⟩ := (mat_mult_associative_tensorPow _ _ _).symm      -- `mat_mult_associative` にあたる
       _ = (jwPrefix M r * A) * sigmaX ⟨r, h⟩ := by
           rw [commute_jwPrefix_of_commute_sigmaX A r (Nat.le_of_succ_le h)
             (fun i hi => hc i (Nat.lt_succ_of_lt hi))]                       -- 帰納法の仮定
-      _ = jwPrefix M r * (A * sigmaX ⟨r, h⟩) := mul_assoc _ _ _               -- `mat_mult_associative` にあたる
+      _ = jwPrefix M r * (A * sigmaX ⟨r, h⟩) := mat_mult_associative_tensorPow _ _ _               -- `mat_mult_associative` にあたる
       _ = jwPrefix M r * (sigmaX ⟨r, h⟩ * A) := by rw [hc r (Nat.lt_succ_self r)]   -- `A` と `σ_{r+1}^x` の可換性
-      _ = (jwPrefix M r * sigmaX ⟨r, h⟩) * A := (mul_assoc _ _ _).symm      -- `mat_mult_associative` にあたる
+      _ = (jwPrefix M r * sigmaX ⟨r, h⟩) * A := (mat_mult_associative_tensorPow _ _ _).symm      -- `mat_mult_associative` にあたる
       _ = jwPrefix M (r + 1) * A := by rw [jwPrefix_succ r h]                  -- `P_{r+1} = P_rσ_{r+1}^x`
 
 /-- 人手の「`σ_j^a` を `σ_1^x⋯σ_{j-1}^x` の右へ移す」（人手の添字）: `distinct_site_pauli_matrices_commute`（Lean のサイト `j` と `i < j`。人手のサイト `j+1` と `i+1 ≤ j`）の反復適用。 -/

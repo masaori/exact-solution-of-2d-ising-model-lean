@@ -29,6 +29,7 @@
 単調性は mathlib の `Real.sinh_lt_sinh` / `Real.sinh_le_sinh` を使わず、人手 `sinh_strictly_increasing` の具体版
 （`ClaimSinhStrictlyIncreasing.lean`）で引く。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
@@ -161,18 +162,20 @@ theorem cosh_eq_one_add_two_sinh_half_sq (x : ℝ) :
     _ = Real.cosh (x / 2) * Real.cosh (x / 2) + Real.sinh (x / 2) * Real.sinh (x / 2) :=
           cosh_add_formula (x / 2) (x / 2)
           -- `cosh_addition_formula` の複号 `+` を `x → x/2`, `y → x/2` で
-    _ = Real.cosh (x / 2) ^ 2 + Real.sinh (x / 2) ^ 2 := by rw [← pow_two, ← pow_two]
+    _ = Real.cosh (x / 2) ^ 2 + Real.sinh (x / 2) ^ 2 := by 
+          rw [← square_of_real_number_is_product, ← square_of_real_number_is_product]
           -- 二乗の記法
     _ = (1 + Real.sinh (x / 2) ^ 2) + Real.sinh (x / 2) ^ 2 := by
           rw [cosh_sq_eq_one_add_sinh_sq (x / 2)]
           -- `cosh_sinh_basic_properties` (2) を `x/2` で移項
-    _ = 1 + 2 * Real.sinh (x / 2) ^ 2 := by ring
+    _ = 1 + 2 * Real.sinh (x / 2) ^ 2 := by
+          rw [add_assoc, real_sum_of_two_equal_terms_is_twice]
           -- 同類項をまとめる
 
 /-- **人手 `sinh_double_angle_formula`**: `sinh x = 2 sinh(x/2) cosh(x/2)`。人手の 4 行の鎖と 1 対 1 の `calc`。
 mathlib の `Real.sinh_two_mul` は使わない。
 人手の右辺 `2 sinh(x/2) cosh(x/2)` は括弧を書かないが、Lean の `2 * a * b` は `(2 * a) * b` と読まれるので、
-最後の行の「同類項をまとめる」（`a b + a b = 2 (a b)`、`two_mul`）の後に、Lean にだけ乗法の結合律（`mul_assoc`）の段がある。 -/
+最後の行の「同類項をまとめる」（`a b + a b = 2 (a b)`、`real_sum_of_two_equal_terms_is_twice`）の後に、Lean にだけ乗法の結合律（`mul_assoc`）の段がある。 -/
 theorem sinh_eq_two_sinh_half_mul_cosh_half (x : ℝ) :
     Real.sinh x = 2 * Real.sinh (x / 2) * Real.cosh (x / 2) :=
   calc Real.sinh x
@@ -185,7 +188,7 @@ theorem sinh_eq_two_sinh_half_mul_cosh_half (x : ℝ) :
           rw [mul_comm (Real.cosh (x / 2)) (Real.sinh (x / 2))]
           -- `ℝ` の乗法の交換律
     _ = 2 * Real.sinh (x / 2) * Real.cosh (x / 2) := by
-          rw [← two_mul, ← mul_assoc]
+          rw [real_sum_of_two_equal_terms_is_twice, ← mul_assoc]
           -- 同類項をまとめる（`two_mul`）。続く `mul_assoc` は上の docstring の Lean にだけある段
 
 /-- **人手 `sinh_is_injective`**: `sinh u = sinh v` ならば `u = v`。人手の対偶の 3 行の鎖と 1 対 1。
@@ -256,7 +259,7 @@ theorem arcsinh_argument_is_positive (y : ℝ) : y + Real.sqrt (y ^ 2 + 1) > 0 :
   have hp0 : y + Real.sqrt (y ^ 2 + 1) ≤ 0 := not_lt.1 hp  -- p ≤ 0 と仮定する
   have hpneg : y + Real.sqrt (y ^ 2 + 1) < 0 := by     -- p = 0 なら pq = 0 ≠ 1
     refine lt_of_le_of_ne hp0 (fun h => ?_)
-    rw [h, zero_mul] at hpq
+    rw [h, real_zero_times_is_zero] at hpq
     exact zero_ne_one hpq
   have hqneg : Real.sqrt (y ^ 2 + 1) - y < 0 := by     -- q ≥ 0 なら pq ≤ 0 < 1
     by_contra hq
@@ -285,7 +288,7 @@ theorem hasDerivAt_arsinh_form (y : ℝ) :
     exact hr0
   -- s' の鎖: 微分の公式の合成と平方根（r(y) = s(y)² ≠ 0）で (1/(2√r(y)))·r'(y) = 2y/(2√(y²+1))
   have hr_ne : y ^ 2 + 1 ≠ 0 := by
-    rw [← Real.sq_sqrt (sqrt_of_square_plus_one_is_positive y).1]
+    rw [← (real_sqrt_nonneg_and_sq _ (sqrt_of_square_plus_one_is_positive y).1).2]
     exact pow_ne_zero 2 (ne_of_gt hs)
   have hsd0 : HasDerivAt (fun x : ℝ => Real.sqrt (x ^ 2 + 1)) (2 * y / (2 * Real.sqrt (y ^ 2 + 1))) y :=
     hr.sqrt hr_ne

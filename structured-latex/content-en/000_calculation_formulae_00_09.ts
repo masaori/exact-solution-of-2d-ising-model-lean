@@ -4252,7 +4252,7 @@ q
 &= -(-q)
 &&\bigl(\because\ \blkref{def_real_absolute_value}\ (q < 0)\bigr)\\
 &= q
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ -(-q) = q\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{:}\ -(-q) = q\text{. }\blkref{real_double_negation}\bigr)
 \end{aligned}`),
       paragraph(["holds."]),
     ],
@@ -4357,14 +4357,14 @@ q
 &\leq -(-|a|)
 &&\bigl(\because\ \blkref{negative_absolute_value_is_at_most_real_number}\ (q \to a)\ \text{:}\ -|a| \leq a\ \text{with both sides negated}\bigr)\\
 &= |a|
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ -(-|a|) = |a|\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{:}\ -(-|a|) = |a|\text{. }\blkref{real_double_negation}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 -b
 &\leq -(-|b|)
 &&\bigl(\because\ \blkref{negative_absolute_value_is_at_most_real_number}\ (q \to b)\ \text{:}\ -|b| \leq b\ \text{with both sides negated}\bigr)\\
 &= |b|
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ -(-|b|) = |b|\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{:}\ -(-|b|) = |b|\text{. }\blkref{real_double_negation}\bigr)
 \end{aligned}`),
       paragraph([
         "hold. If ",
@@ -4652,7 +4652,7 @@ r^2
 &= (-q)(-q)
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -q)\bigr)\\
 &= q\,q
-&&\bigl(\because\ \mathbb{R}\ \text{:}\ (-a)(-b) = ab\ (a, b \to q)\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{:}\ (-a)(-b) = ab\ (a, b \to q)\text{. }\blkref{real_negation_times_negation_is_product}\bigr)\\
 &= q^2
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to q)\ \text{from right to left}\bigr)
 \end{aligned}`),
@@ -4979,7 +4979,7 @@ y_{\mathbb{C}} - z_{\mathbb{C}}
 &= \bigl(y + (-1)\,z\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_sum})\\
 &= \bigl(y + (-z)\bigr)_{\mathbb{C}}
-&&(\because\ \text{the arithmetic operations on real numbers (in the ordered field}\ \mathbb{R}\ \text{,}\ (-1)\,z\ \text{is the additive inverse of}\ z\ \text{, written}\ -z\text{)})\\
+&&(\because\ \text{the arithmetic operations on real numbers (in the ordered field}\ \mathbb{R}\ \text{,}\ (-1)\,z\ \text{is the additive inverse of}\ z\ \text{, written}\ -z\text{)}\text{. }\blkref{real_minus_one_times_is_negation})\\
 &= (y - z)_{\mathbb{C}}
 &&(\because\ \blkref{def_real_difference}\ \text{from right to left})
 \end{aligned}`),

@@ -31,6 +31,8 @@
 
 必要十分版は置かない。主張はこのノルムの式についての評価で、取り払える構造は無い。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimRealFiniteSequenceCauchySchwarz
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsoluteValueOfRealOrComplexBasicProperties
@@ -64,7 +66,7 @@ theorem matrix_norm_eq_sqrt_sum_sq (A : Matrix n n 𝕂) : ‖A‖ = Real.sqrt (
 /-- `def_matrix_norm` と `definition_of_sqrt_r_positive` の `(√t)² = t`: `‖A‖² = Σ_i Σ_j |a_{ij}|²`。 -/
 theorem matrix_norm_sq_eq_sum_sq (A : Matrix n n 𝕂) : ‖A‖ ^ 2 = ∑ i, ∑ j, ‖A i j‖ ^ 2 := by
   rw [matrix_norm_eq_sqrt_sum_sq]
-  exact Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).2
 
 /-- 人手 Step 2 の (1): `‖A‖ ≥ 0`、`‖A‖ = 0 ⟺ A = O`。 -/
 theorem matrix_norm_nonneg_and_eq_zero_iff (A : Matrix n n 𝕂) : 0 ≤ ‖A‖ ∧ (‖A‖ = 0 ↔ A = 0) := by
@@ -97,11 +99,12 @@ theorem matrix_norm_smul (c : 𝕂) (A : Matrix n n 𝕂) : ‖c • A‖ = ‖c
       _ = ∑ i, ∑ j, (‖c‖ * ‖A i j‖) ^ 2 := by
           refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
           rw [(absolute_value_of_real_or_complex_basic_properties c (A i j)).1]
-      _ = ∑ i, ∑ j, ‖c‖ ^ 2 * ‖A i j‖ ^ 2 := by simp only [mul_pow] -- 積の平方は平方の積
+      _ = ∑ i, ∑ j, ‖c‖ ^ 2 * ‖A i j‖ ^ 2 := by simp only [← product_of_real_powers_is_power_of_product] -- 積の平方は平方の積
       _ = ‖c‖ ^ 2 * ∑ i, ∑ j, ‖A i j‖ ^ 2 := by                    -- 有限和についての分配律
-          rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
+          rw [← finite_sum_of_real_scalar_multiples_fintype]
+          exact Finset.sum_congr rfl fun i _ => finite_sum_of_real_scalar_multiples_fintype _ _
       _ = ‖c‖ ^ 2 * ‖A‖ ^ 2 := by rw [matrix_norm_sq_eq_sum_sq]     -- ノルムの定め方
-      _ = (‖c‖ * ‖A‖) ^ 2 := (mul_pow _ _ _).symm                   -- 積の平方は平方の積
+      _ = (‖c‖ * ‖A‖) ^ 2 := product_of_real_powers_is_power_of_product 2 _ _                   -- 積の平方は平方の積
   have h1 : 0 ≤ ‖c • A‖ := (matrix_norm_nonneg_and_eq_zero_iff _).1
   have h2 : 0 ≤ ‖c‖ * ‖A‖ := mul_nonneg (norm_nonneg _) (matrix_norm_nonneg_and_eq_zero_iff _).1
   exact le_antisymm ((nonneg_real_le_iff_sq_le h1 h2).2 hsq.le)
@@ -125,9 +128,10 @@ theorem matrix_norm_add_le (A B : Matrix n n 𝕂) : ‖A + B‖ ≤ ‖A‖ + �
         = ∑ i, ∑ j, ‖A i j + B i j‖ ^ 2 := by rw [matrix_norm_sq_eq_sum_sq]; rfl
                                                            -- ノルムの定め方と `(A+B)_{ij} = a_{ij} + b_{ij}`
       _ ≤ ∑ i, ∑ j, (‖A i j‖ ^ 2 + 2 * (‖A i j‖ * ‖B i j‖) + ‖B i j‖ ^ 2) :=
-          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hentry i j  -- 各項の不等式を加えた
+          finite_sum_of_real_numbers_is_monotone_fintype _ _ fun i =>
+            finite_sum_of_real_numbers_is_monotone_fintype _ _ fun j => hentry i j  -- 各項の不等式を加えた
       _ = ∑ i, ∑ j, ‖A i j‖ ^ 2 + 2 * S + ∑ i, ∑ j, ‖B i j‖ ^ 2 := by          -- 有限和の分解と分配律
-          simp only [Finset.sum_add_distrib, S, Finset.mul_sum]
+          simp only [finite_sum_of_real_sums_fintype, S, finite_sum_of_real_scalar_multiples_fintype]
       _ = ‖A‖ ^ 2 + 2 * S + ‖B‖ ^ 2 := by rw [matrix_norm_sq_eq_sum_sq, matrix_norm_sq_eq_sum_sq]
                                                            -- ノルムの定め方
   -- Step 4 を `n²` 個の添字 `(i,j)` に当てる
@@ -141,7 +145,7 @@ theorem matrix_norm_add_le (A B : Matrix n n 𝕂) : ‖A + B‖ ≤ ‖A‖ + �
           rw [Fintype.sum_prod_type' (fun i j => ‖A i j‖ ^ 2), Fintype.sum_prod_type' (fun i j => ‖B i j‖ ^ 2),
             matrix_norm_sq_eq_sum_sq,
             matrix_norm_sq_eq_sum_sq]                      -- ノルムの定め方
-      _ = (‖A‖ * ‖B‖) ^ 2 := (mul_pow _ _ _).symm          -- 積の平方は平方の積
+      _ = (‖A‖ * ‖B‖) ^ 2 := product_of_real_powers_is_power_of_product 2 _ _          -- 積の平方は平方の積
   have hS0 : 0 ≤ S :=
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)
                                                            -- 非負実数の有限和は非負
@@ -154,6 +158,37 @@ theorem matrix_norm_add_le (A B : Matrix n n 𝕂) : ‖A + B‖ ≤ ‖A‖ + �
       _ = (‖A‖ + ‖B‖) ^ 2 := by ring                       -- 分配律
   exact (nonneg_real_le_iff_sq_le (matrix_norm_nonneg_and_eq_zero_iff _).1 (add_nonneg hA0 hB0)).2 hsq
                                                            -- 両辺の平方根をとる（Step 0）
+
+/-- 人手 Step 6 の `A - A_N = (-1)(A_N - A)` の成分の式を、`K = ℝ`・`K = ℂ` のそれぞれで読む。 -/
+private theorem real_or_complex_difference_eq_minus_one_mul (a b : 𝕂) : a - b = (-1) * (b - a) := by
+  rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
+  · let e : 𝕂 ≃+* ℝ := RCLike.realRingEquiv hI
+    apply e.injective
+    rw [map_mul, map_neg, map_one, map_sub, map_sub, real_minus_one_times_is_negation, neg_sub]
+  · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
+    apply e.injective
+    rw [map_mul, map_neg, map_one, map_sub, map_sub, complex_reversed_difference (e b) (e a),
+      complex_neg_eq_ofReal_neg_one_mul, Complex.ofReal_neg, Complex.ofReal_one]
+
+/-- 人手 Step 6 の末尾の「`A - A' = O` すなわち `A = A'`」を、`K = ℝ`・`K = ℂ` のそれぞれで読む。 -/
+private theorem real_or_complex_matrix_eq_of_difference_eq_zero {A A' : Matrix n n 𝕂} (h : A - A' = 0) :
+    A = A' := by
+  have hent (i j : n) : A i j - A' i j = 0 := congrFun (congrFun h i) j
+  rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
+  · let e : 𝕂 ≃+* ℝ := RCLike.realRingEquiv hI
+    refine Matrix.ext fun i j => e.injective ?_
+    exact sub_eq_zero.1 (by rw [← map_sub, hent, map_zero])
+  · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
+    let f := Fintype.equivFin n                              -- 添字に番号を付ける
+    have hmat := (matrix_sub_eq_zero_iff
+      (Matrix.of fun i j => e (A (f.symm i) (f.symm j)))
+      (Matrix.of fun i j => e (A' (f.symm i) (f.symm j)))).1
+      (Matrix.ext fun i j => by
+        change e (A (f.symm i) (f.symm j)) - e (A' (f.symm i) (f.symm j)) = 0
+        rw [← map_sub, hent, map_zero])                      -- `matrix_difference_zero_iff_equal`
+    refine Matrix.ext fun i j => e.injective ?_
+    have hij := congrFun (congrFun hmat (f i)) (f j)
+    simpa only [Matrix.of_apply, Equiv.symm_apply_apply] using hij
 
 /-- 人手 Step 6 の (4): `A_N → A` かつ `A_N → A'` ならば `A = A'`（収束は `‖A_N − A‖ → 0`）。 -/
 theorem matrix_limit_unique (AN : ℕ → Matrix n n 𝕂) (A A' : Matrix n n 𝕂)
@@ -173,14 +208,15 @@ theorem matrix_limit_unique (AN : ℕ → Matrix n n 𝕂) (A A' : Matrix n n �
         = ‖(A - AN N) + (AN N - A')‖ := by rw [sub_add_sub_cancel]
       _ ≤ ‖A - AN N‖ + ‖AN N - A'‖ := matrix_norm_add_le _ _   -- Step 5
       _ = ‖AN N - A‖ + ‖AN N - A'‖ := by                         -- Step 3（`c = −1`）と `|−1| = 1`
-          rw [show A - AN N = (-1 : 𝕂) • (AN N - A) by rw [neg_one_smul, neg_sub], matrix_norm_smul,
+          rw [show A - AN N = (-1 : 𝕂) • (AN N - A) 
+            from Matrix.ext fun i j => real_or_complex_difference_eq_minus_one_mul _ _, matrix_norm_smul,
             hneg_one, one_mul]
   have hsum : Tendsto (fun N => ‖AN N - A‖ + ‖AN N - A'‖) atTop (𝓝 0) := by
     simpa using h.add h'
   -- 非負の定数が `0` に収束する列で上から抑えられるなら、その定数は `0`
   have hle : ‖A - A'‖ ≤ 0 := ge_of_tendsto hsum (Eventually.of_forall hbound)
   have hzero : ‖A - A'‖ = 0 := le_antisymm hle (matrix_norm_nonneg_and_eq_zero_iff _).1
-  exact sub_eq_zero.1 ((matrix_norm_nonneg_and_eq_zero_iff _).2.1 hzero)   -- Step 2
+  exact real_or_complex_matrix_eq_of_difference_eq_zero ((matrix_norm_nonneg_and_eq_zero_iff _).2.1 hzero)   -- Step 2
 
 end Frobenius
 
@@ -194,7 +230,7 @@ theorem vector_norm_eq_sqrt_sum_sq (w : n → 𝕂) :
 /-- `def_matrix_norm` と `definition_of_sqrt_r_positive` の `(√t)² = t`: `‖w‖² = Σ_i |w_i|²`。 -/
 theorem vector_norm_sq_eq_sum_sq (w : n → 𝕂) : ‖WithLp.toLp 2 w‖ ^ 2 = ∑ i, ‖w i‖ ^ 2 := by
   rw [vector_norm_eq_sqrt_sum_sq]
-  exact Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  exact (real_sqrt_nonneg_and_sq _ (Finset.sum_nonneg fun _ _ => sq_nonneg _)).2
 
 /-- 人手 Step 7 の (1)（Step 2 の添字 `(i,j)` を `i` にしたもの）: `‖w‖ ≥ 0`、`‖w‖ = 0 ⟺ w = 0`。 -/
 theorem vector_norm_nonneg_and_eq_zero_iff (w : n → 𝕂) :
@@ -226,10 +262,10 @@ theorem vector_norm_smul (c : 𝕂) (w : n → 𝕂) :
       _ = ∑ i, (‖c‖ * ‖w i‖) ^ 2 := by
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [(absolute_value_of_real_or_complex_basic_properties c (w i)).1]
-      _ = ∑ i, ‖c‖ ^ 2 * ‖w i‖ ^ 2 := by simp only [mul_pow]      -- 積の平方は平方の積
-      _ = ‖c‖ ^ 2 * ∑ i, ‖w i‖ ^ 2 := by rw [Finset.mul_sum]      -- 有限和についての分配律
+      _ = ∑ i, ‖c‖ ^ 2 * ‖w i‖ ^ 2 := by simp only [← product_of_real_powers_is_power_of_product]      -- 積の平方は平方の積
+      _ = ‖c‖ ^ 2 * ∑ i, ‖w i‖ ^ 2 := finite_sum_of_real_scalar_multiples_fintype _ _    -- 有限和についての分配律
       _ = ‖c‖ ^ 2 * ‖WithLp.toLp 2 w‖ ^ 2 := by rw [vector_norm_sq_eq_sum_sq]  -- ノルムの定め方
-      _ = (‖c‖ * ‖WithLp.toLp 2 w‖) ^ 2 := (mul_pow _ _ _).symm  -- 積の平方は平方の積
+      _ = (‖c‖ * ‖WithLp.toLp 2 w‖) ^ 2 := product_of_real_powers_is_power_of_product 2 _ _  -- 積の平方は平方の積
   have h1 : 0 ≤ ‖WithLp.toLp 2 (c • w)‖ := (vector_norm_nonneg_and_eq_zero_iff _).1
   have h2 : 0 ≤ ‖c‖ * ‖WithLp.toLp 2 w‖ := mul_nonneg (norm_nonneg _) (vector_norm_nonneg_and_eq_zero_iff _).1
   exact le_antisymm ((nonneg_real_le_iff_sq_le h1 h2).2 hsq.le)
@@ -253,9 +289,9 @@ theorem vector_norm_add_le (v w : n → 𝕂) :
         = ∑ i, ‖v i + w i‖ ^ 2 := by rw [vector_norm_sq_eq_sum_sq]; rfl
                                                            -- ノルムの定め方と `(v+w)_i = v_i + w_i`
       _ ≤ ∑ i, (‖v i‖ ^ 2 + 2 * (‖v i‖ * ‖w i‖) + ‖w i‖ ^ 2) :=
-          Finset.sum_le_sum fun i _ => hentry i             -- 各項の不等式を加えた
+          finite_sum_of_real_numbers_is_monotone_fintype _ _ fun i => hentry i             -- 各項の不等式を加えた
       _ = ∑ i, ‖v i‖ ^ 2 + 2 * S + ∑ i, ‖w i‖ ^ 2 := by    -- 有限和の分解と分配律
-          simp only [Finset.sum_add_distrib, S, Finset.mul_sum]
+          simp only [finite_sum_of_real_sums_fintype, S, finite_sum_of_real_scalar_multiples_fintype]
       _ = ‖WithLp.toLp 2 v‖ ^ 2 + 2 * S + ‖WithLp.toLp 2 w‖ ^ 2 := by
           rw [vector_norm_sq_eq_sum_sq, vector_norm_sq_eq_sum_sq]   -- ノルムの定め方
   -- Step 4 を `d` 個の添字 `i` に当てる
@@ -264,7 +300,7 @@ theorem vector_norm_add_le (v w : n → 𝕂) :
         ≤ (∑ i, ‖v i‖ ^ 2) * (∑ i, ‖w i‖ ^ 2) := real_finite_sum_cauchy_schwarz _ _ _  -- Step 4
       _ = ‖WithLp.toLp 2 v‖ ^ 2 * ‖WithLp.toLp 2 w‖ ^ 2 := by
           rw [vector_norm_sq_eq_sum_sq, vector_norm_sq_eq_sum_sq]   -- ノルムの定め方
-      _ = (‖WithLp.toLp 2 v‖ * ‖WithLp.toLp 2 w‖) ^ 2 := (mul_pow _ _ _).symm  -- 積の平方は平方の積
+      _ = (‖WithLp.toLp 2 v‖ * ‖WithLp.toLp 2 w‖) ^ 2 := product_of_real_powers_is_power_of_product 2 _ _  -- 積の平方は平方の積
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun i _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)
                                                            -- 非負実数の有限和は非負
   have hvw0 : 0 ≤ ‖WithLp.toLp 2 v‖ * ‖WithLp.toLp 2 w‖ := mul_nonneg hv0 hw0  -- 非負実数の積は非負

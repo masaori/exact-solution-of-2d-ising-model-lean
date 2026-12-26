@@ -3725,7 +3725,7 @@ Z_j^*
 &= \sigma_j^z\,\sigma_{j-1}^x\cdots\sigma_1^x
    \quad (\because \left(\sigma_k^a\right)^* = \sigma_k^a) \\
 &= \sigma_1^x\cdots\sigma_{j-1}^x\sigma_j^z
-   \quad (\because \blkref{distinct_site_pauli_matrices_commute}\text{ applied repeatedly}) \\
+   \quad (\because \blkref{distinct_site_pauli_matrices_commute}\text{ and }\blkref{mat_mult_associative}\text{ applied repeatedly}) \\
 &= Z_j
    \quad (\because \blkref{def_jordan_wigner_Z_matrices})
 \end{aligned}`,
@@ -4869,7 +4869,7 @@ x^\top W_{\mathbb{R}}x
 &= \check\Lambda_{\max}\,\|x\|^2
  &&\left(\because\ \text{the preceding equality in}\ \mathbb{R}\ \text{}\right)\\
 &= \check\Lambda_{\max}
- &&\left(\because\ \|x\| = 1\right)
+ &&\left(\because\ \|x\| = 1\text{. }\blkref{power_of_real_one_is_one}\right)
 \end{aligned}`,
       ),
       paragraph([
@@ -5180,6 +5180,7 @@ p' &= i\left(q - zq\right)
         ref("definition_of_sqrt_r_positive"),
         " we have ",
         math(String.raw`\|x_0\|^2 = \sum_k |a_k|^2/\|r\|^2 = \|r\|^2/\|r\|^2 = 1`),
+        " (", ref("product_of_real_powers_is_power_of_product"), ", ", ref("finite_sum_of_real_scalar_multiples"), ")",
         ", and by ",
         ref("real_inclusion_preserves_product"),
         ", ",
@@ -5242,6 +5243,7 @@ p' &= i\left(q - zq\right)
         math(String.raw`\iota^{n}(x_0) \in \mathcal{F}^{(+)}`),
         ", ",
         math(String.raw`\|x_0\| = 1`),
+        " (", ref("sqrt_of_real_one_is_one"), ")",
         ", we have ",
         math(String.raw`\check\Lambda_{\max} \in \mathcal{R}_+`),
         ", and since the supremum is an upper bound, ",

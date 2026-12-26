@@ -29,7 +29,9 @@ open Matrix
 theorem finite_sum_complex_mul {n : ℕ} (a : Fin n → ℂ) (b : ℂ) :
     (∑ j, a j) * b = ∑ j, a j * b := by
   induction n with
-  | zero => simp
+  | zero =>
+      rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty]
+      exact (AddMonoidHom.mk' (fun x : ℂ => x * b) fun x y => complex_numbers_form_a_field_add_mul x y b).map_zero
   | succ n ih =>
       rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
         complex_numbers_form_a_field_add_mul,
@@ -39,7 +41,9 @@ theorem finite_sum_complex_mul {n : ℕ} (a : Fin n → ℂ) (b : ℂ) :
 theorem complex_mul_finite_sum {n : ℕ} (a : ℂ) (b : Fin n → ℂ) :
     a * (∑ j, b j) = ∑ j, a * b j := by
   induction n with
-  | zero => simp
+  | zero =>
+      rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty]
+      exact (AddMonoidHom.mk' (fun x : ℂ => a * x) fun x y => complex_numbers_form_a_field_mul_add a x y).map_zero
   | succ n ih =>
       rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
         complex_numbers_form_a_field_mul_add,
@@ -64,7 +68,9 @@ private theorem complex_add_four_swap (a b c d : ℂ) :
 private theorem finite_sum_complex_add {n : ℕ} (a b : Fin n → ℂ) :
     (∑ j, a j) + (∑ j, b j) = ∑ j, (a j + b j) := by
   induction n with
-  | zero => simp
+  | zero =>
+      rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty, Finset.sum_empty]
+      exact complex_numbers_form_a_field_add_zero 0
   | succ n ih =>
       rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
         ← ih (fun j => a j.castSucc) (fun j => b j.castSucc)]
@@ -74,7 +80,12 @@ private theorem finite_sum_complex_add {n : ℕ} (a b : Fin n → ℂ) :
 theorem finite_double_sum_complex_swap {m n : ℕ} (a : Fin m → Fin n → ℂ) :
     (∑ i, ∑ j, a i j) = ∑ j, ∑ i, a i j := by
   induction m with
-  | zero => simp
+  | zero =>
+      rw [Finset.univ_eq_empty, Finset.sum_empty]
+      simp only [Finset.sum_empty]
+      calc (0 : ℂ) = 0 + ∑ _j : Fin n, (0 : ℂ) := (complex_add_repeated_zeros _ 0).symm
+        _ = (∑ _j : Fin n, (0 : ℂ)) + 0 := complex_numbers_form_a_field_add_comm _ _
+        _ = ∑ _j : Fin n, (0 : ℂ) := complex_numbers_form_a_field_add_zero _
   | succ m ih =>
       calc
         (∑ i : Fin (m + 1), ∑ j, a i j)

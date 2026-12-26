@@ -562,11 +562,11 @@ export default defineBlocks([
  + \sinh\!\left(\tfrac{x}{2}\right)\sinh\!\left(\tfrac{x}{2}\right)
 &&(\because\ \blkref{cosh_addition_formula}\ \text{with the upper sign }+\text{ and }x \to \tfrac{x}{2},\ y \to \tfrac{x}{2}\text{})\\
 &= \left(\cosh\tfrac{x}{2}\right)^2 + \left(\sinh\tfrac{x}{2}\right)^2
-&&(\because\ \text{notation for squares})\\
+&&(\because\ \text{notation for squares}\text{. }\blkref{square_of_real_number_is_product})\\
 &= \left(1 + \left(\sinh\tfrac{x}{2}\right)^2\right) + \left(\sinh\tfrac{x}{2}\right)^2
 &&(\because\ \blkref{cosh_sinh_basic_properties}\ \text{(2) at }\tfrac{x}{2}\text{, moving a term to the other side})\\
 &= 1 + 2\sinh^2\!\left(\tfrac{x}{2}\right)
-&&(\because\ \text{collecting like terms})
+&&(\because\ \text{collecting like terms}\text{. }\blkref{real_sum_of_two_equal_terms_is_twice})
 \end{aligned}`),
     ],
     conversion: {
@@ -608,7 +608,7 @@ export default defineBlocks([
  + \sinh\!\left(\tfrac{x}{2}\right)\cosh\!\left(\tfrac{x}{2}\right)
 &&(\because\ \mathbb{R}\ \text{: commutativity of multiplication})\\
 &= 2\sinh\!\left(\tfrac{x}{2}\right)\cosh\!\left(\tfrac{x}{2}\right)
-&&(\because\ \text{collecting like terms})
+&&(\because\ \text{collecting like terms}\text{. }\blkref{real_sum_of_two_equal_terms_is_twice})
 \end{aligned}`),
     ],
     conversion: {
@@ -696,7 +696,7 @@ x < y
 &&(\because\ \blkref{real_exp_strictly_increasing})\\
 x < y
 &\Longrightarrow -y < -x
-&&(\because\ \text{multiplying both sides by }-1<0\text{ reverses the inequality})\\
+&&(\because\ \text{multiplying both sides by }-1<0\text{ reverses the inequality}\text{. }\blkref{real_minus_one_times_is_negation})\\
 &\Longrightarrow \exp(-y) < \exp(-x)
 &&(\because\ \blkref{real_exp_strictly_increasing})
 \end{aligned}`),
@@ -831,7 +831,7 @@ u \neq v
 &= \tfrac12\left(\exp(x) - \exp(-x)\cdot n'(x)\right)
 &&(\because\ n(x) = -x)\\
 &= \tfrac12\left(\exp(x) - \exp(-x)\cdot(-1)\right)
-&&(\because\ n = (-1)\cdot\mathrm{id}\text{: the constant multiple rule for derivatives, and the derivative of the identity function, }1)\\
+&&(\because\ n = (-1)\cdot\mathrm{id}\text{: the constant multiple rule for derivatives, and the derivative of the identity function, }1\text{. }\blkref{real_minus_one_times_is_negation})\\
 &= \frac{\exp(x)+\exp(-x)}{2}
 &&(\because\ \mathbb{R}\ \text{: arithmetic operations})\\
 &= \cosh x
@@ -897,7 +897,7 @@ u \neq v
 &= \tfrac12\left(\exp(x) + \exp(-x)\cdot n'(x)\right)
 &&(\because\ n(x) = -x)\\
 &= \tfrac12\left(\exp(x) + \exp(-x)\cdot(-1)\right)
-&&(\because\ n = (-1)\cdot\mathrm{id}\text{: the constant multiple rule for derivatives, and the derivative of the identity function, }1)\\
+&&(\because\ n = (-1)\cdot\mathrm{id}\text{: the constant multiple rule for derivatives, and the derivative of the identity function, }1\text{. }\blkref{real_minus_one_times_is_negation})\\
 &= \frac{\exp(x)-\exp(-x)}{2}
 &&(\because\ \mathbb{R}\ \text{: arithmetic operations})\\
 &= \sinh x
@@ -1073,7 +1073,7 @@ p + q
       displayMath(String.raw`\begin{aligned}
 p \leq 0\ \land\ pq = 1
 &\Longrightarrow p < 0
-&&(\because\ p = 0\ \text{would give}\ pq = 0 \neq 1)\\
+&&(\because\ p = 0\ \text{would give}\ pq = 0 \neq 1\text{. }\blkref{real_zero_times_is_zero})\\
 p < 0\ \land\ pq = 1
 &\Longrightarrow q < 0
 &&(\because\ q \geq 0\ \text{would give}\ pq \leq 0 < 1)\\
@@ -1387,7 +1387,7 @@ s'(y)
 &\geq 1 + 2\cdot 0
 &&(\because\ \text{the chain of implications above})\\
 &= 1
-&&(\because\ \mathbb{R}\ \text{: arithmetic operations})
+&&(\because\ \mathbb{R}\ \text{: arithmetic operations}\text{. }\blkref{real_times_zero_is_zero})
 \end{aligned}`),
     ],
     conversion: {
@@ -1883,7 +1883,7 @@ c_0
         " a product of positive numbers is positive (",
         math(String.raw`\mathbb{R}`),
         " is an ordered field, ",
-        ref("set_and_algebra_notation"),
+        ref("set_and_algebra_notation"), ", ", ref("real_product_of_positives_is_positive"),
         "), we have ",
         math(String.raw`0 < \tfrac{\pi}{2}`),
         ". From these we obtain the following.",
@@ -1965,6 +1965,7 @@ c_0
         math(String.raw`b > 0`),
         ", since a product of positive numbers is positive, ",
         math(String.raw`ab > 0`),
+        " (", ref("real_product_of_positives_is_positive"), ")",
         ". Also ",
         math(String.raw`\log a, \log b \in \mathbb{R}`),
         " (",
@@ -2619,7 +2620,7 @@ y + s
 &= 2y\cdot\frac{1}{(y+s)\,2y}
 &&(\because\ \mathbb{R}\ \text{: arithmetic operations; }y+s \neq 0,\ 2y \neq 0)\\
 &\leq (y+s)\cdot\frac{1}{(y+s)\,2y}
-&&(\because\ 2y \leq y+s\ \text{with both sides multiplied by the positive number}\ \tfrac{1}{(y+s)\,2y}\ \text{})\\
+&&(\because\ 2y \leq y+s\ \text{with both sides multiplied by the positive number}\ \tfrac{1}{(y+s)\,2y}\ \text{}\text{. }\blkref{real_product_of_positives_is_positive})\\
 &= \frac{1}{2y}
 &&(\because\ \text{cancellation})
 \end{aligned}`),
@@ -2675,6 +2676,7 @@ y + s
         math(String.raw`s := \sqrt{y^2+1} \in \mathbb{R}_{\geq 0}`),
         ". Since ",
         math(String.raw`2y > 0`),
+        " (", ref("real_product_of_positives_is_positive"), ")",
         ", ",
         math(String.raw`y + s > 0`),
         " (",
@@ -2829,7 +2831,7 @@ F(0)
 &= 2\log\left(0 + \sqrt{0^2+1}\right)
 &&(\because\ \blkref{def_arcsinh})\\
 &= 2\log\left(\sqrt{1}\right)
-&&(\because\ \mathbb{R}\ \text{: arithmetic operations})\\
+&&(\because\ \mathbb{R}\ \text{: arithmetic operations}\text{. }\blkref{square_of_real_number_is_product}\text{, }\blkref{real_times_zero_is_zero})\\
 &= 2\log 1
 &&(\because\ \blkref{sqrt_of_real_one_is_one})\\
 &= 2\log(\exp 0)
@@ -2837,6 +2839,7 @@ F(0)
 &= 2\cdot 0
 &&(\because\ \blkref{def_real_logarithm_positive}\ \text{: }\log(\exp x) = x)\\
 &= 0
+&&(\because\ \blkref{real_times_zero_is_zero})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \int_0^{\pi}\frac{d\theta}{\sqrt{\delta^2+\theta^2/4}}
@@ -2899,6 +2902,7 @@ F(0)
         math(String.raw`\pi > 0`),
         ". Setting ",
         math(String.raw`y := \dfrac{\pi}{2\delta} \in \mathbb{R}_{>0}`),
+        " (", ref("real_product_of_positives_is_positive"), ")",
         ", the arithmetic operations of ",
         math(String.raw`\mathbb{R}`),
         " give ",
@@ -3075,7 +3079,7 @@ G'(\theta)
         " a product of positive numbers is positive (",
         math(String.raw`\mathbb{R}`),
         " is an ordered field, ",
-        ref("set_and_algebra_notation"),
+        ref("set_and_algebra_notation"), ", ", ref("real_product_of_positives_is_positive"),
         "), we have ",
         math(String.raw`0 < a\pi`),
         ", hence ",
@@ -3086,6 +3090,7 @@ G'(\theta)
         math(String.raw`0 < \tfrac{1}{2}`),
         " (comparison of rational numbers), for the same reason, ",
         math(String.raw`0 < \tfrac{a\pi}{2}`),
+        " (", ref("real_times_half_is_quotient_by_two"), ")",
         ". From ",
         math(String.raw`0 < a\pi`),
         " and ",
@@ -3158,7 +3163,7 @@ r(\pi)^2
 &= \frac{\pi}{\delta^2\,r(\pi)} - \frac{0}{\delta^2\,r(0)}
 &&(\because\ G\ \text{: as set in the Preparation})\\
 &= \frac{\pi}{\delta^2}\cdot\frac{1}{r(\pi)}
-&&(\because\ \mathbb{R}\ \text{: arithmetic operations})\\
+&&(\because\ \mathbb{R}\ \text{: arithmetic operations}\text{. }\blkref{real_minus_zero_is_self})\\
 &\leq \frac{\pi}{\delta^2}\cdot\frac{2}{a\pi}
 &&(\because\ \tfrac{1}{r(\pi)} \leq \tfrac{2}{a\pi}\ \text{with both sides multiplied by}\ \tfrac{\pi}{\delta^2} > 0\ \text{above})\\
 &= \frac{2}{a\,\delta^2}
@@ -3440,6 +3445,7 @@ B
         math(String.raw`[0,\pi]`),
         " (the expression under the square root is at least ",
         math(String.raw`\delta^2 > 0`),
+        " (", ref("sqrt_of_positive_real_is_positive"), ")",
         ", and the denominator is at least ",
         math(String.raw`\delta > 0`),
         "), hence continuous. By the continuity in ",
@@ -3490,7 +3496,7 @@ D_2^2
 &= D_2\cdot\frac{1}{D_1D_2}
 &&(\because\ \mathbb{R}\ \text{: arithmetic operations; }D_1D_2 \neq 0)\\
 &\leq D_1\cdot\frac{1}{D_1D_2}
-&&(\because\ D_2 \leq D_1\ \text{with both sides multiplied by}\ \tfrac{1}{D_1D_2} > 0\ \text{})\\
+&&(\because\ D_2 \leq D_1\ \text{with both sides multiplied by}\ \tfrac{1}{D_1D_2} > 0\ \text{}\text{. }\blkref{real_product_of_positives_is_positive})\\
 &= \frac{1}{D_2}
 &&(\because\ \text{cancellation})
 \end{aligned}`),

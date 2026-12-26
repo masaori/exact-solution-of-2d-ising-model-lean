@@ -84,7 +84,7 @@ theorem CheckFermiSetup.complex_exp_partial_sum_tendsto (z : ℂ) :
   -- Step 2: `(S_N([z]))_{11} = Σ_{m=0}^{N} z^m/m!`
   have hentry : ∀ N, matrixExpPartialSum Z N 0 0 = ∑ k ∈ Finset.range (N + 1), z ^ k / (k.factorial : ℂ) := by
     intro N
-    rw [matrixExpPartialSum, Matrix.sum_apply]
+    rw [matrixExpPartialSum, Finset.sum_range, finite_sum_of_matrices_entrywise, Finset.sum_range]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Matrix.smul_apply, hpow, Matrix.of_apply, smul_eq_mul, inv_mul_eq_div]
   -- Step 3 の 2 行目: `exp(z) = (exp([z]))_{11}`（`def_scalar_exp`）

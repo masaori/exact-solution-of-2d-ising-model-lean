@@ -35,6 +35,7 @@ theorem smul_matrix_tendsto {n : ℕ} (c : ℕ → ℂ) (clim : ℂ) (A : Matrix
                                                         -- `matrix_norm_triangle_inequality` (2)（`c → c_N − c`）
   -- `|c_N − c| → 0` と、収束する実数列に定数を掛けた列の極限
   simp_rw [heq]
-  simpa using h.mul_const ‖A‖
+  have h1 := h.mul_const ‖A‖
+  rwa [real_zero_times_is_zero] at h1
 
 end Ising2D

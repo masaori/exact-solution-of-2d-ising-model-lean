@@ -17,13 +17,17 @@ Lean の `Real.sqrt x` を人手の `√x` として使い、`x ≥ 0` のとき
 
 定義であり、主張に固有の構造は定義の条件だけなので、必要十分版は置かない。
 -/
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 namespace Ising2D
 
 /-- **`definition_of_sqrt_r_positive`**: `x ∈ ℝ_{≥0}` なら、`y := √x` は `y ≥ 0` と `y^2 = x` を満たす。 -/
 theorem real_sqrt_nonneg_and_sq (x : ℝ) (hx : x ≥ 0) :
-    Real.sqrt x ≥ 0 ∧ Real.sqrt x ^ 2 = x :=
-  ⟨Real.sqrt_nonneg x, Real.sq_sqrt hx⟩
+    Real.sqrt x ≥ 0 ∧ Real.sqrt x ^ 2 = x := by
+  obtain ⟨y, ⟨hy, hyx⟩, -⟩ := sqrt_nonnegative_existence_uniqueness x hx  -- `y ≥ 0`、`y^2 = x` なる `y` の存在（`sqrt_nonnegative_existence_uniqueness`）
+  have hdef : Real.sqrt x = y := by rw [← hyx]; exact Real.sqrt_sq hy     -- `√x` はその `y`（mathlib の `Real.sqrt` の読み替え）
+  rw [hdef]
+  exact ⟨hy, hyx⟩
 
 end Ising2D

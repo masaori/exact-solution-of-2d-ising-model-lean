@@ -84,13 +84,13 @@ theorem exp_of_i_two_pi_integer_is_one (n : ℤ) :
                 (complex_numbers_form_a_field_mul_add _ _ _).symm
           _ = Complex.I * ((2 * Real.pi * ((Int.negSucc m : ℤ) : ℝ) +
                   2 * Real.pi * (k : ℝ) : ℝ) : ℂ) := by rw [real_inclusion_add]
-          _ = Complex.I * ((2 * Real.pi * (((Int.negSucc m : ℤ) : ℝ) + (k : ℝ)) : ℝ) : ℂ) := by ring
+          _ = Complex.I * ((2 * Real.pi * (((Int.negSucc m : ℤ) : ℝ) + (k : ℝ)) : ℝ) : ℂ) := by rw [mul_add (2 * Real.pi)]
           _ = Complex.I * ((2 * Real.pi * (-(k : ℝ) + (k : ℝ)) : ℝ) : ℂ) := by rw [hcast]
           _ = Complex.I * ((2 * Real.pi * (0 : ℝ) : ℝ) : ℂ) := by rw [neg_add_cancel]
           _ = Complex.I * ((0 : ℝ) : ℂ) := by rw [real_times_zero_is_zero]
           _ = Complex.I * (0 : ℂ) := by rw [← complex_zero_eq_ofReal_zero]
           _ = 0 := complex_times_zero_is_zero _
-      have hk : Complex.exp (phase k) = 1 := by simpa [k] using hnonneg (m + 1)
+      have hk : Complex.exp (phase k) = 1 := hnonneg (m + 1)
       calc
         Complex.exp (phase (Int.negSucc m))
             = Complex.exp (phase (Int.negSucc m)) * 1 :=

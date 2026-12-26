@@ -22,8 +22,8 @@
   `RealMatrixIsSymmetric` と同じものを使う）、
   `realBilinearValue_apply`（`RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。
 - 人手の「`P` が対称」（`def_real_symmetric_matrix`）は Lean の `RealMatrixIsSymmetric`。
-- 人手の `ℝ` の四則演算・分配律・有限和の項の並べ替えは、mathlib の `ring`・`field_simp`・`Finset.sum_add_distrib`・
-  `Finset.mul_sum` で行う（人手もこれらを本文の主張ではなく `ℝ` の演算律として引く）。
+- 人手の `ℝ` の四則演算・分配律・有限和の項の並べ替えは、mathlib の `ring`・`field_simp` と、
+  `finite_sum_of_real_sums`・`finite_sum_of_real_scalar_multiples`・`real_times_negation_is_negation_of_product` の具体版で行う。
 -/
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealBilinearValueOfSymmetricMatrixIsSymmetric
 
@@ -50,10 +50,10 @@ theorem psd_cauchy_schwarz_q_expand {hn : 1 ≤ Fintype.card n} {P : Matrix n n 
           ring                                                        -- 2 行目: ℝ の分配律・乗法の結合律・可換律を各項へ
     _ = ∑ k, ∑ l, y k * P k l * y l + ∑ k, ∑ l, t * (y k * P k l * x l)
           + ∑ k, ∑ l, t * (x k * P k l * y l) + ∑ k, ∑ l, t ^ 2 * (x k * P k l * x l) := by
-        simp only [Finset.sum_add_distrib]                            -- 3 行目: ℝ の加法の結合律・可換律による有限和の項の並べ替え
+        simp only [finite_sum_of_real_sums_fintype]                    -- 3 行目: ℝ の加法の結合律・可換律による有限和の項の並べ替え
     _ = ∑ k, ∑ l, y k * P k l * y l + t * ∑ k, ∑ l, y k * P k l * x l
           + t * ∑ k, ∑ l, x k * P k l * y l + t ^ 2 * ∑ k, ∑ l, x k * P k l * x l := by
-        simp only [Finset.mul_sum]                                    -- 4 行目: ℝ の分配律で `t`・`t^2` を有限和の外へ出す
+        simp only [finite_sum_of_real_scalar_multiples_fintype]           -- 4 行目: ℝ の分配律で `t`・`t^2` を有限和の外へ出す
     _ = realBilinearValue hn y P y + t * (realBilinearValue hn y P x) + t * (realBilinearValue hn x P y) + t ^ 2 * (realBilinearValue hn x P x) := by
         rw [realBilinearValue_apply hn y y P, realBilinearValue_apply hn y x P,
           realBilinearValue_apply hn x y P,
@@ -85,7 +85,11 @@ theorem psd_cauchy_schwarz {hn : 1 ≤ Fintype.card n} {P : Matrix n n ℝ} (hP 
       calc (0 : ℝ)
           ≤ a * (-b / a) ^ 2 + 2 * b * (-b / a) + c := hq0 (-b / a)   -- 半正定値性を `w(-b/a)` に当てはめる
         _ = b ^ 2 / a - 2 * b ^ 2 / a + c := by
-            field_simp; ring                                            -- `a ≠ 0` のもとでの ℝ の四則演算
+            rw [neg_div, neg_sq, real_times_negation_is_negation_of_product]
+                                                                        -- `real_times_negation_is_negation_of_product`
+            have e1 : a * (b / a) ^ 2 = b ^ 2 / a := by field_simp      -- `a ≠ 0` のもとでの ℝ の四則演算
+            have e2 : 2 * b * (b / a) = 2 * b ^ 2 / a := by field_simp  -- `a ≠ 0` のもとでの ℝ の四則演算
+            rw [e1, e2, ← sub_eq_add_neg]
         _ = c - b ^ 2 / a := by ring                                    -- ℝ の四則演算
     calc (realBilinearValue hn y P x) ^ 2
         = b ^ 2 := rfl                                                  -- `b = y^⊤Px`
@@ -102,7 +106,9 @@ theorem psd_cauchy_schwarz {hn : 1 ≤ Fintype.card n} {P : Matrix n n ℝ} (hP 
       by_contra hb_ne                                                   -- `b ≠ 0` と仮定し、`t_0 := -(c+1)/(2b)` と置く
       have hneg : 2 * b * (-(c + 1) / (2 * b)) + c < 0 :=
         calc 2 * b * (-(c + 1) / (2 * b)) + c
-            = -(c + 1) + c := by field_simp                             -- `b ≠ 0` のもとでの ℝ の四則演算
+            = -(c + 1) + c := by
+              have e : 2 * b * ((c + 1) / (2 * b)) = c + 1 := by field_simp
+              rw [neg_div, real_times_negation_is_negation_of_product, e]                            -- `b ≠ 0` のもとでの ℝ の四則演算
           _ = -1 := by ring                                             -- ℝ の四則演算
           _ < 0 := by norm_num                                          -- `-1 < 0`
       have h0 := hq0 (-(c + 1) / (2 * b))                               -- `0 ≤ q(t_0)`

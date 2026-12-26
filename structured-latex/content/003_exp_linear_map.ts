@@ -159,7 +159,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \sum_{m=m_0}^{N}\frac{a^m}{m!}
 &\le \frac{a^{m_0}}{m_0!}\sum_{k=0}^{N-m_0}\left(\frac{1}{2}\right)^k
-&&\bigl(\because\ \text{各項へ直前の評価 } a^{m_0+k}/(m_0+k)!\le (1/2)^k a^{m_0}/m_0! \text{ を適用した}\bigr)\\
+&&\bigl(\because\ \text{各項へ直前の評価 } a^{m_0+k}/(m_0+k)!\le (1/2)^k a^{m_0}/m_0! \text{ を適用した}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone}\text{、}\blkref{finite_sum_of_real_scalar_multiples}\bigr)\\
 &= \frac{a^{m_0}}{m_0!}\left(2-\left(\frac{1}{2}\right)^{N-m_0}\right)
 &&\bigl(\because\ \text{等比数列の和の公式}\bigr)\\
 &\le \frac{2a^{m_0}}{m_0!}
@@ -412,7 +412,7 @@ export default defineBlocks([
 &= \|I\| + \sum_{m=1}^{N}\frac{\|A^m\|}{m!}
 &&\bigl(\because\ m=0 \text{ の項は } \|A^0\|=\|I\| \text{、他の項は上の等式}\bigr) \\
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
-&&\bigl(\because\ \text{Step 1}\bigr) \\
+&&\bigl(\because\ \text{Step 1}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone}\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
 &&\bigl(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
@@ -640,7 +640,7 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
         String.raw`\begin{aligned}
 |b_{ij}|^2
 &\le \sum_{k=1}^{n}\sum_{l=1}^{n}|b_{kl}|^2
-&&(\because\ \text{非負項の有限和は各項以上である})\\
+&&(\because\ \text{非負項の有限和は各項以上である}\text{。}\blkref{finite_sum_of_nonnegative_reals_is_at_least_each_term})\\
 &= \|B\|^2
 &&(\because\ \text{ノルムの定義と}\ \left(\sqrt{a}^{(\mathbb{R}_{\ge 0})}\right)^2=a)
 \end{aligned}`,
@@ -688,7 +688,19 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
       paragraph([
         "Step 3: (1a)。",
         math(String.raw`v\in K^n`),
-        " を固定する。行列と数ベクトルの積は分配律を満たすから ",
+        " を固定する。",
+        math(String.raw`K=\mathbb{R}`),
+        " のときは、行列と数ベクトルの成分を、単射（",
+        ref("inclusion_rr_to_cc_is_injective"),
+        "）で和と積を保つ ",
+        math(String.raw`\mathbb{R}`),
+        " から ",
+        math(String.raw`\mathbb{C}`),
+        " への包含で ",
+        math(String.raw`\mathbb{C}`),
+        " の元と読んで、",
+        math(String.raw`\mathbb{C}`),
+        " の行列の計算の主張を当てる。行列と数ベクトルの積は分配律を満たすから ",
         math(String.raw`S_Nv-Sv=(S_N-S)v`),
         " であり、",
         ref("matrix_norm_vector_bound"),
@@ -700,7 +712,7 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
 &\le \|S_Nv-Sv\|
 &&(\because\ \text{ノルムは非負である})\\
 &= \|(S_N-S)v\|
-&&(\because\ \text{行列と数ベクトルの積の分配律})\\
+&&(\because\ \text{行列と数ベクトルの積の分配律}\text{。}\blkref{matrix_difference_mul_vector})\\
 &\le \|S_N-S\|\cdot\|v\|
 &&(\because\ \text{行列のノルムによる数ベクトルの評価})
 \end{aligned}`,
@@ -712,8 +724,8 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
         " によらない非負定数であり、Step 2 より ",
         math(String.raw`\|S_N-S\|\to 0`),
         " であるから右辺は ",
-        math(String.raw`0`),
-        " に収束する。よって ",
+        math(String.raw`0\cdot\|v\| = 0`),
+        "（", ref("real_zero_times_is_zero"), "）に収束する。よって ",
         math(String.raw`\|S_Nv-Sv\|\to 0`),
         " すなわち ",
         math(String.raw`S_Nv\to Sv`),
@@ -787,7 +799,7 @@ s_i
 &= \sum_{l=1}^{n} t_{il}
 &&\bigl(\because\ \text{上の}\ s_k\ \text{の置き方}\ (k \to i)\bigr)\\
 &= t_{ij}
-&&\bigl(\because\ l \neq j\ \text{なら}\ (i,l) \neq (i,j)\ \text{なので上の鎖より}\ t_{il} = 0\text{。}K = \mathbb{R}\ \text{なら一つの項のほかが}\ 0\ \text{の有限和はその項、}K = \mathbb{C}\ \text{なら}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to n,\ \text{和の添字}\ j \to l,\ z_l \to t_{il},\ \text{主張の}\ n \to j)\bigr)\\
+&&\bigl(\because\ l \neq j\ \text{なら}\ (i,l) \neq (i,j)\ \text{なので上の鎖より}\ t_{il} = 0\text{。}K = \mathbb{R}\ \text{なら}\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\text{、}K = \mathbb{C}\ \text{なら}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to n,\ \text{和の添字}\ j \to l,\ z_l \to t_{il},\ \text{主張の}\ n \to j)\bigr)\\
 &= y_{ij}
 &&\bigl(\because\ \text{上の}\ t_{ij}\ \text{の鎖}\bigr)
 \end{aligned}`),
@@ -805,7 +817,7 @@ s_i
 &= \sum_{k=1}^{n}s_k
 &&\bigl(\because\ \text{上の}\ s_k\ \text{の置き方}\bigr)\\
 &= s_i
-&&\bigl(\because\ k \neq i\ \text{なら上の鎖より}\ s_k = 0\text{。}K = \mathbb{R}\ \text{なら一つの項のほかが}\ 0\ \text{の有限和はその項、}K = \mathbb{C}\ \text{なら}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to n,\ \text{和の添字}\ j \to k,\ z_k \to s_k,\ \text{主張の}\ n \to i)\bigr)\\
+&&\bigl(\because\ k \neq i\ \text{なら上の鎖より}\ s_k = 0\text{。}K = \mathbb{R}\ \text{なら}\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\text{、}K = \mathbb{C}\ \text{なら}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to n,\ \text{和の添字}\ j \to k,\ z_k \to s_k,\ \text{主張の}\ n \to i)\bigr)\\
 &= y_{ij}
 &&\bigl(\because\ \text{上の}\ s_i\ \text{の鎖}\bigr)\\
 &= Y_{ij}
@@ -834,7 +846,7 @@ s_i
 &= \left\|\sum_{k=1}^{n}\sum_{l=1}^{n}y_{kl}\,\Phi\!\left(E^{(k,l)}\right)\right\|
 &&(\because\ \text{直前の等式})\\
 &\le \sum_{k=1}^{n}\sum_{l=1}^{n}\left\|y_{kl}\,\Phi\!\left(E^{(k,l)}\right)\right\|
-&&(\because\ \text{三角不等式を有限個の項に繰り返し用いる})\\
+&&(\because\ \text{三角不等式を有限個の項に繰り返し用いる}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone})\\
 &= \sum_{k=1}^{n}\sum_{l=1}^{n}|y_{kl}|\,\left\|\Phi\!\left(E^{(k,l)}\right)\right\|
 &&(\because\ \text{スカラー倍のノルム})
 \end{aligned}`,
@@ -970,7 +982,7 @@ s_i
 &= \sum_{m=0}^{N}\frac{\left\|\Phi^m(Y)\right\|}{m!}
 &&(\because\ \text{スカラー倍のノルムと}\ |1/m!|=1/m!)\\
 &\le \|Y\|\sum_{m=0}^{N}\frac{c_{\Phi}^{\,m}}{m!}
-&&(\because\ \text{(2b) を各項に適用する})\\
+&&(\because\ \text{(2b) を各項に適用する}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone}\text{、}\blkref{finite_sum_of_real_scalar_multiples})\\
 &\le \|Y\|\,E(c_{\Phi})
 &&(\because\ \blkref{real_exp_series_converges}\ \text{(2) を}\ a=c_{\Phi}\ \text{に適用し（}E\ \text{は}\ \blkref{def_real_exp_series}\ \text{の極限）、}\ \|Y\|\ge 0)
 \end{aligned}`,
@@ -995,7 +1007,11 @@ s_i
         math(String.raw`T_N`),
         " は線型である。実際 (2b) より各 ",
         math(String.raw`\Phi^m`),
-        " は線型であり、行列の和とスカラー倍の性質から ",
+        " は線型であり、行列の和とスカラー倍の性質（",
+        ref("scalar_multiple_distributes_over_matrix_sum"),
+        "、",
+        ref("finite_sum_of_scalar_multiples"),
+        "）から ",
         math(String.raw`T_N(Y+Z)=T_N(Y)+T_N(Z)`),
         "、",
         math(String.raw`T_N(cY)=c\,T_N(Y)`),
@@ -1054,7 +1070,7 @@ s_i
 &\le \left\|T_N(cY)-c\,T(Y)\right\|
 &&(\because\ \text{ノルムは非負である})\\
 &= \left\|c\left(T_N(Y)-T(Y)\right)\right\|
-&&(\because\ T_N\ \text{の線型性})\\
+&&(\because\ T_N\ \text{の線型性}\text{。}\blkref{scalar_multiple_distributes_over_matrix_difference})\\
 &= |c|\cdot\left\|T_N(Y)-T(Y)\right\|
 &&(\because\ \text{スカラー倍のノルム})
 \end{aligned}`,
@@ -1610,6 +1626,16 @@ C_N := \sum_{k=0}^{N}\frac{1}{k!}(A+B)^k`,
         " と定め、",
         math(String.raw`a:=\|A\|,\ b:=\|B\|\in\mathbb{R}_{\ge 0}`),
         " とおく。",
+        math(String.raw`K=\mathbb{R}`),
+        " のときは、行列の成分を ",
+        ref("inclusion_rr_to_cc"),
+        " で ",
+        math(String.raw`\mathbb{C}`),
+        " の元と読んで、",
+        math(String.raw`\mathbb{C}`),
+        " の行列の計算の主張を当てる（この包含は、",
+        ref("inclusion_rr_to_cc_is_injective"),
+        " より単射で、和と積を保つ）。",
       ]),
       paragraph([
         "Step 1: ",
@@ -1630,9 +1656,9 @@ C_N := \sum_{k=0}^{N}\frac{1}{k!}(A+B)^k`,
         String.raw`\begin{aligned}
 AI
 &= A
-&&(\because\ I\ \text{は単位行列である})\\
+&&(\because\ I\ \text{は単位行列である}\text{。}\blkref{identity_matrix_is_right_unit_of_mat_mult})\\
 &= IA
-&&(\because\ I\ \text{は単位行列である})
+&&(\because\ I\ \text{は単位行列である}\text{。}\blkref{identity_matrix_is_left_unit_of_mat_mult})
 \end{aligned}`,
       ),
       paragraph([
@@ -1643,15 +1669,15 @@ AI
         String.raw`\begin{aligned}
 AB^{m+1}
 &= (AB^m)B
-&&(\because\ B^{m+1}=B^mB\ \text{と積の結合律})\\
+&&(\because\ B^{m+1}=B^mB\ \text{と積の結合律}\text{。}\blkref{mat_mult_associative})\\
 &= (B^mA)B
 &&(\because\ \text{帰納法の仮定})\\
 &= B^m(AB)
-&&(\because\ \text{積の結合律})\\
+&&(\because\ \text{積の結合律}\text{。}\blkref{mat_mult_associative})\\
 &= B^m(BA)
 &&(\because\ AB=BA)\\
 &= B^{m+1}A
-&&(\because\ \text{積の結合律と}\ B^mB=B^{m+1})
+&&(\because\ \text{積の結合律と}\ B^mB=B^{m+1}\text{。}\blkref{mat_mult_associative})
 \end{aligned}`,
       ),
       paragraph([
@@ -1669,7 +1695,9 @@ AB^{m+1}
         math(String.raw`k=0`),
         " のときは両辺とも ",
         math(String.raw`I`),
-        "。",
+        "（",
+        ref("scalar_multiple_by_one"),
+        "）。",
         math(String.raw`k`),
         " で成り立つとすると、",
       ]),
@@ -1682,7 +1710,7 @@ AB^{m+1}
 &&(\because\ \text{帰納法の仮定})\\
 &= \sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}A
  + \sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}B
-&&(\because\ \text{積の分配律})\\
+&&(\because\ \text{積の分配律}\text{。}\blkref{mat_mult_distributes_over_sum_in_right_factor}\text{、}\blkref{finite_sum_of_matrices_distributes_in_left_factor}\text{、}\blkref{scalar_multiple_factors_out_of_left_factor})\\
 &= \sum_{j=0}^{k}\binom{k}{j}A^{j+1}B^{k-j}
  + \sum_{j=0}^{k}\binom{k}{j}A^{j}B^{k-j+1}
 &&(\because\ \text{Step 1 を第 1 和の各項へ当てる})\\
@@ -1690,7 +1718,7 @@ AB^{m+1}
  + \sum_{j=0}^{k}\binom{k}{j}A^{j}B^{k+1-j}
 &&(\because\ \text{第 1 和で}\ j \to j-1\ \text{と添字を付け替えた})\\
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
-&&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{として和をまとめた}\right)\\
+&&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{として和をまとめた}\text{。}\blkref{zero_scalar_multiple_is_zero_matrix}\text{、}\blkref{matrix_plus_zero_matrix}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
 &&(\because\ \text{Pascal の関係式。}\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j))
 \end{aligned}`,
@@ -1706,7 +1734,7 @@ C_N
 &= \sum_{k=0}^{N}\frac{1}{k!}\sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}
 &&(\because\ \text{Step 2 を各}\ k\ \text{へ当てる})\\
 &= \sum_{k=0}^{N}\sum_{j=0}^{k}\frac{1}{j!\,(k-j)!}A^jB^{k-j}
-&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\right)\\
+&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\text{。}\blkref{finite_sum_of_scalar_multiples}\text{、}\blkref{scalar_multiple_is_associative}\right)\\
 &= \sum_{(j,l)\in D_N}\frac{1}{j!\,l!}A^jB^{l}
 &&(\because\ l:=k-j\ \text{と置くと添字は}\ D_N:=\{(j,l)\in\mathbb{Z}_{\ge 0}^2 \mid j+l\le N\}\ \text{を走る})
 \end{aligned}`,
@@ -1770,9 +1798,9 @@ S_NT_N
         String.raw`\begin{aligned}
 \left\|\frac{1}{j!\,l!}A^jB^{l}\right\|
 &= \frac{\|A^jB^l\|}{j!\,l!}
-&&(\because\ \text{ノルムのスカラー倍についての等式と}\ 1/(j!\,l!)>0)\\
+&&(\because\ \text{ノルムのスカラー倍についての等式と}\ 1/(j!\,l!)>0\text{。}\blkref{absolute_value_of_real_or_complex_basic_properties})\\
 &\le \frac{\|A^j\|\,\|B^l\|}{j!\,l!}
-&&(\because\ \text{行列ノルムの劣乗法性と}\ 1/(j!\,l!)>0)\\
+&&(\because\ \text{行列ノルムの劣乗法性と}\ 1/(j!\,l!)>0\text{。}\blkref{real_product_of_positives_is_positive})\\
 &\le \|I\|^2\cdot\frac{a^j}{j!}\cdot\frac{b^l}{l!}
 &&(\because\ \|A^j\|\le\|I\|\,a^j\ \text{と}\ \|B^l\|\le\|I\|\,b^l)
 \end{aligned}`,
@@ -1825,8 +1853,10 @@ S_NT_N
 \|S_NT_N-C_N\|
 &\le \sum_{(j,l)\in Q_N\setminus D_N}\left\|\frac{1}{j!\,l!}A^jB^{l}\right\|
 &&(\because\ \text{三角不等式を有限個の項に繰り返し用いる})\\
-&\le \|I\|^2\sum_{(j,l)\in Q_N\setminus D_N}\frac{a^j}{j!}\cdot\frac{b^l}{l!}
-&&(\because\ \text{Step 4 を各項へ当てる})\\
+&\le \sum_{(j,l)\in Q_N\setminus D_N}\|I\|^2\left(\frac{a^j}{j!}\cdot\frac{b^l}{l!}\right)
+&&(\because\ \text{Step 4 を各項へ当てる}\text{。}\blkref{finite_sum_of_real_numbers_is_monotone})\\
+&= \|I\|^2\sum_{(j,l)\in Q_N\setminus D_N}\frac{a^j}{j!}\cdot\frac{b^l}{l!}
+&&(\because\ \blkref{finite_sum_of_real_scalar_multiples})\\
 &\le \|I\|^2\left(
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=0}^{N}\frac{b^l}{l!}\right)
 +\left(\sum_{j=0}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
@@ -1857,7 +1887,11 @@ S_NT_N
         math(String.raw`\|I\|^2,\ E(a),\ E(b)`),
         " は ",
         math(String.raw`N`),
-        " によらない定数であるから ",
+        " によらない定数であるから（0 との積は ",
+        ref("real_times_zero_is_zero"),
+        "・",
+        ref("real_zero_times_is_zero"),
+        "）",
         math(String.raw`\|S_NT_N-C_N\|\to 0`),
         "。",
       ]),
@@ -1892,7 +1926,7 @@ S_NT_N
 &\le \left\|S_NT_N-S_N\exp(B)\right\|+\left\|S_N\exp(B)-\exp(A)\exp(B)\right\|
 &&(\because\ \text{三角不等式})\\
 &= \left\|S_N\left(T_N-\exp(B)\right)\right\|+\left\|\left(S_N-\exp(A)\right)\exp(B)\right\|
-&&(\because\ \text{積の分配律})\\
+&&(\because\ \text{積の分配律}\text{。各列へ }\blkref{mat_mult_vector_difference}\text{、}\blkref{matrix_difference_mul_vector})\\
 &\le \|S_N\|\cdot\left\|T_N-\exp(B)\right\|+\left\|S_N-\exp(A)\right\|\cdot\|\exp(B)\|
 &&(\because\ \text{行列ノルムの劣乗法性を 2 つの項へ当てる})\\
 &\le M_A\left\|T_N-\exp(B)\right\|+M_B\left\|S_N-\exp(A)\right\|
@@ -1957,6 +1991,8 @@ S_NT_N
         math(String.raw`c=-1`),
         " に適用し ",
         math(String.raw`|-1|=1`),
+        " と ",
+        ref("negation_is_scalar_multiple_by_minus_one"),
         " を用いて得られる）。左辺は ",
         math(String.raw`N`),
         " によらない非負定数であるから ",
@@ -1968,7 +2004,7 @@ S_NT_N
       displayMath(String.raw`\begin{aligned}
 \exp(A)\exp(B)
 &=\exp(A+B)
-&&(\because\ \text{直前のノルム零の結論と}\ \blkref{matrix_norm_triangle_inequality}\text{ (1)})
+&&(\because\ \text{直前のノルム零の結論と}\ \blkref{matrix_norm_triangle_inequality}\text{ (1)、}\blkref{matrix_difference_zero_iff_equal})
 \end{aligned}`),
       paragraph([
         "なお、この証明で用いたのは行列の積・和の計算と ",
@@ -2000,7 +2036,7 @@ S_NT_N
     labels: ["theorem_exp_zero"],
     lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
-      paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する。"]),
+      paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する（", ref("power_of_real_one_is_one"), " より $1^m/m! = 1/m!$ である）。"]),
       paragraph([math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " とし、", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), " とする。"]),
       paragraph([
         math(String.raw`O`),
@@ -2038,7 +2074,7 @@ O^k
 &= \frac{I}{0!} + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ \text{準備の}\ O^k = O\ (k \to n)\ \text{を}\ n \geq 1\ \text{の各項へ})\\
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
-&&(\because\ 0! = 1)\\
+&&(\because\ 0! = 1\text{。}\blkref{scalar_multiple_by_one})\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
 &&(\because\ \text{収束級数のスカラー倍は各項のスカラー倍の和である。実数の係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の記法}\ r_{\mathbb{C}}\ \text{で}\ \mathbb{C}\ \text{へ移す})\\
 &= I + O
@@ -2393,7 +2429,7 @@ a
         String.raw`\begin{aligned}
 \left(S_N([x]_K)\right)_{11}
 &= \sum_{m=0}^{N}\frac{1}{m!}\left([x]_K^{\,m}\right)_{11}
-   \quad (\because \text{行列の和とスカラー倍は成分ごと}) \\
+   \quad (\because \text{行列の和とスカラー倍は成分ごと}\text{。}K = \mathbb{C} \text{ では }\blkref{finite_sum_of_matrices_entrywise}) \\
 &= \sum_{m=0}^{N}\frac{1}{m!}\left([x^m]_K\right)_{11}
    \quad (\because \text{Step 1 を各項へ適用}) \\
 &= \sum_{m=0}^{N}\frac{x^m}{m!}
@@ -2468,7 +2504,7 @@ a
 &= xy
    \quad (\because \blkref{def_one_by_one_matrix}) \\
 &= yx
-   \quad (\because K \text{ の積の可換性}) \\
+   \quad (\because K \text{ の積の可換性}\text{。}K = \mathbb{C} \text{ では }\blkref{complex_numbers_form_a_field}) \\
 &= \left([y]_K\right)_{11}\left([x]_K\right)_{11}
    \quad (\because \blkref{def_one_by_one_matrix}) \\
 &= \left([y]_K[x]_K\right)_{11}
@@ -2595,7 +2631,7 @@ S_0([0]_K)
 &= \frac{1}{0!}I
    \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_exp}) \\
 &= I
-   \quad (\because 0! = 1) \\
+   \quad (\because 0! = 1\text{。}K = \mathbb{C} \text{ では }\blkref{scalar_multiple_by_one}) \\
 &= \left[I_{11}\right]_K
    \quad (\because \text{1 行 1 列の行列は成分だけで決まる。}\blkref{def_one_by_one_matrix}) \\
 &= [1]_K
@@ -2617,7 +2653,7 @@ S_N([0]_K)
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_exp}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because 0! = 1) \\
+   \quad (\because 0! = 1\text{。}K = \mathbb{C} \text{ では }\blkref{scalar_multiple_by_one}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}O
    \quad (\because \text{上の } [0]_K^{\,m} = O\ (m \ge 1)) \\
 &= I + \sum_{m=1}^{N}O
@@ -3125,7 +3161,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \left(a + (-1)\,b\right)_{\mathbb{C}}
    \quad (\because \text{上の和の鎖}) \\
 &= (a-b)_{\mathbb{C}}
-   \quad (\because \text{実数の四則})
+   \quad (\because \text{実数の四則}\text{。}\blkref{real_minus_one_times_is_negation})
 \end{aligned}`,
       ),
       paragraph([
@@ -3404,9 +3440,9 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \frac{\bigl(\exp(x) + \exp(-x)\bigr) - \bigl(\exp(x) - \exp(-x)\bigr)}{2}
 &&(\because\ \text{分母の等しい分数の差})\\
 &= \frac{2\exp(-x)}{2}
-&&(\because\ \text{分子の整理})\\
+&&(\because\ \text{分子の整理}\text{。}\blkref{real_sum_of_two_equal_terms_is_twice})\\
 &= \exp(-x)
-&&(\because\ \text{約分})
+&&(\because\ \text{約分}\text{。}\blkref{real_twice_quotient_by_two_is_original})
 \end{aligned}`,
       ),
       displayMath(
@@ -3417,9 +3453,9 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \frac{\bigl(\exp(x) + \exp(-x)\bigr) + \bigl(\exp(x) - \exp(-x)\bigr)}{2}
 &&(\because\ \text{分母の等しい分数の和})\\
 &= \frac{2\exp(x)}{2}
-&&(\because\ \text{分子の整理})\\
+&&(\because\ \text{分子の整理}\text{。}\blkref{real_sum_of_two_equal_terms_is_twice})\\
 &= \exp(x)
-&&(\because\ \text{約分})
+&&(\because\ \text{約分}\text{。}\blkref{real_twice_quotient_by_two_is_original})
 \end{aligned}`,
       ),
       displayMath(
@@ -3442,7 +3478,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 2\cosh x
 &= (\cosh x - \sinh x) + (\cosh x + \sinh x)
-&&(\because\ \text{右辺の整理})\\
+&&(\because\ \text{右辺の整理}\text{。}\blkref{real_sum_of_two_equal_terms_is_twice})\\
 &= \exp(-x) + \exp(x)
 &&(\because\ \text{上の 2 式})\\
 &> 0
@@ -3477,7 +3513,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 x>0
 &\Longrightarrow -x<0
-&&(\because\ \text{両辺に }-1<0\text{ を掛けると不等号の向きが反転する})\\
+&&(\because\ \text{両辺に }-1<0\text{ を掛けると不等号の向きが反転する}\text{。}\blkref{real_minus_one_times_is_negation}\text{、}\blkref{real_times_zero_is_zero})\\
 x>0
 &\Longrightarrow 0<x
 &&(\because\ \text{同じ不等式の左右を入れ替える})

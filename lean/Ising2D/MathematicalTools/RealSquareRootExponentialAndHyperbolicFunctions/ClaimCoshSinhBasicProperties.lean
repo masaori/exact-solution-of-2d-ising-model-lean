@@ -33,6 +33,8 @@
 必要十分版は `Ising2D/NecSuf/HyperbolicBasicPropertiesFromMonotoneMap.lean`、具体版をその特殊化として得る導出は
 `ClaimCoshSinhBasicPropertiesFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwiceQuotientByTwoIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
@@ -53,9 +55,9 @@ theorem cosh_sub_sinh_eq_exp_neg (x : ℝ) : Real.cosh x - Real.sinh x = Real.ex
     _ = ((Real.exp x + Real.exp (-x)) - (Real.exp x - Real.exp (-x))) / 2 :=
         div_sub_div_same _ _ _                          -- 分母の等しい分数の差
     _ = (2 * Real.exp (-x)) / 2 := by
-        congr 1; rw [two_mul]; abel                     -- 分子の整理
+        congr 1; rw [← real_sum_of_two_equal_terms_is_twice]; ring                     -- 分子の整理
     _ = Real.exp (-x) :=
-        by rw [two_mul, ← mul_two]; exact mul_div_cancel_right₀ _ two_ne_zero
+        by rw [mul_div_assoc]; exact real_twice_quotient_by_two_is_original _
                                                         -- 約分（`2b = b + b = b·2` と直してから約分するので、乗法の可換律は使わない）
 
 /-- **人手 `cosh_sinh_basic_properties` (1) の 2 本目の鎖**: `cosh x + sinh x = exp(x)`。 -/
@@ -66,9 +68,9 @@ theorem cosh_add_sinh_eq_exp (x : ℝ) : Real.cosh x + Real.sinh x = Real.exp x 
     _ = ((Real.exp x + Real.exp (-x)) + (Real.exp x - Real.exp (-x))) / 2 :=
         (add_div _ _ _).symm                            -- 分母の等しい分数の和
     _ = (2 * Real.exp x) / 2 := by
-        congr 1; rw [two_mul]; abel                     -- 分子の整理
+        congr 1; rw [← real_sum_of_two_equal_terms_is_twice]; ring                     -- 分子の整理
     _ = Real.exp x :=
-        by rw [two_mul, ← mul_two]; exact mul_div_cancel_right₀ _ two_ne_zero
+        by rw [mul_div_assoc]; exact real_twice_quotient_by_two_is_original _
                                                         -- 約分（`2b = b + b = b·2` と直してから約分するので、乗法の可換律は使わない）
 
 /-- **人手 `cosh_sinh_basic_properties` (1) の 3 本目の鎖**: `cosh x − sinh x = exp(−x) > 0`。 -/
@@ -88,7 +90,7 @@ theorem real_cosh_gt_sinh (x : ℝ) : Real.cosh x > Real.sinh x := by
 theorem two_cosh_pos (x : ℝ) : 2 * Real.cosh x > 0 :=
   calc 2 * Real.cosh x
       = (Real.cosh x - Real.sinh x) + (Real.cosh x + Real.sinh x) := by
-        rw [two_mul]; abel                              -- 右辺の整理
+        rw [← real_sum_of_two_equal_terms_is_twice]; ring                              -- 右辺の整理
     _ = Real.exp (-x) + Real.exp x := by
         rw [cosh_sub_sinh_eq_exp_neg, cosh_add_sinh_eq_exp]
                                                         -- 上の 2 式
@@ -134,7 +136,7 @@ theorem cosh_sq_eq_one_add_sinh_sq (x : ℝ) : Real.cosh x ^ 2 = 1 + Real.sinh x
 theorem real_neg_lt_zero_of_pos {x : ℝ} (hx : x > 0) : -x < 0 := by
   have h : (-1) * x < (-1) * 0 := mul_lt_mul_of_neg_left hx (by norm_num)
                                                         -- 両辺に `−1 < 0` を掛けると不等号の向きが反転する
-  rwa [neg_one_mul, mul_zero] at h
+  rwa [real_minus_one_times_is_negation, real_times_zero_is_zero] at h
 
 /-- **人手 `cosh_sinh_basic_properties` (3) の 1 本目の鎖**: `exp(−x) < exp(0) = 1`。 -/
 theorem real_exp_neg_lt_one {x : ℝ} (hx : x > 0) : Real.exp (-x) < 1 :=

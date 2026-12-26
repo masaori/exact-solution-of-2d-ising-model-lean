@@ -46,6 +46,7 @@
 差は「和を保つ・積を保つ・`\overline{-1} = -1`・`-x = (-1)x`・`x - y = x + (-y)`」を 1 回ずつ当てるだけで、
 `NecSuf/MatrixConjugationNegSub.lean` が同じ形の仮定（`hsub`・和と積を保つこと）で行列の共役について既に示している。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Mathlib.Algebra.BigOperators.Fin
@@ -120,7 +121,7 @@ theorem complex_conjugate_of_product_eq (z w : ℂ) :
         complex_star_mk _ _
                                                   -- 2 行目: `def_complex_conjugate`
     _ = (⟨z.re * w.re - (-z.im) * (-w.im), -(z.re * w.im + z.im * w.re)⟩ : ℂ) := by
-        rw [neg_mul_neg]                          -- 3 行目: ℝ で `(-y)(-v) = yv`
+        rw [real_negation_times_negation_is_product]                          -- 3 行目: ℝ で `(-y)(-v) = yv`
     _ = (⟨z.re * w.re - (-z.im) * (-w.im), (-(z.re * w.im)) + (-(z.im * w.re))⟩ : ℂ) := by
         rw [real_negation_of_sum_is_sum_of_negations]
                                                   -- 4 行目: `real_negation_of_sum_is_sum_of_negations`（文字を `p, q` に替え `p → xv`、`q → yu`）

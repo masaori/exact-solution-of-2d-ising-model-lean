@@ -34,6 +34,7 @@
   `|z|` は `ℂ` のノルム `‖z‖` である。(2)(3) で `ℝ` へ脱出する（人手の主張に書いてある）。
 * 人手の `n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いか和が空なだけで、主張はそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
@@ -101,7 +102,7 @@ theorem matrix_conjTranspose_norm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : �
     _ = (∑ k, ∑ l, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
         simp only [abs_of_complex_conjugate]                                       -- `abs_of_complex_conjugate` を各項へ
     _ = (∑ l, ∑ k, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
-        rw [Finset.sum_comm]                                                  -- `ℝ` の有限和の順序の入れ替え
+        rw [finite_double_sum_of_real_numbers_interchange_fintype]                                                  -- `ℝ` の有限和の順序の入れ替え
     _ = ‖A‖ := (Matrix.frobenius_norm_def A).symm                             -- `def_matrix_norm` の `i = l`, `j = k`
 
 /-- **`star_preserves_norm_and_limits` (3) の準備**の成分の鎖: `(A_N^* − A^*)_{kl} = ((A_N − A)^*)_{kl}`（人手の 5 行）。

@@ -371,9 +371,9 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{j=1}^{n} P_{kj}Q_{jl}
    \quad (\because \blkref{mat_mult}) \\
 &= P_{kk}Q_{kl}
-   \quad (\because j \neq k \text{ in the other terms, where } P_{kj} = 0) \\
+   \quad (\because j \neq k \text{ in the other terms, where } P_{kj} = 0\text{. }\blkref{complex_zero_times_is_zero}\text{, }\blkref{finite_sum_with_single_nonzero_term}) \\
 &= 0
-   \quad (\because k \neq l \text{ gives } Q_{kl} = 0)
+   \quad (\because k \neq l \text{ gives } Q_{kl} = 0\text{. }\blkref{complex_times_zero_is_zero})
 \end{aligned}`,
       ),
       paragraph(["and"]),
@@ -383,7 +383,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{j=1}^{n} P_{kj}Q_{jk}
    \quad (\because \blkref{mat_mult}) \\
 &= P_{kk}Q_{kk}
-   \quad (\because j \neq k \text{ in the other terms, where } P_{kj} = 0)
+   \quad (\because j \neq k \text{ in the other terms, where } P_{kj} = 0\text{. }\blkref{complex_zero_times_is_zero}\text{, }\blkref{finite_sum_with_single_nonzero_term})
 \end{aligned}`,
       ),
       paragraph(["hold. That is, a product of diagonal matrices is a diagonal matrix, and its diagonal entries are the products of the diagonal entries."]),
@@ -485,6 +485,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{p=0}^{N}\frac{1}{p!}\cdot 0
    \quad (\because \text{by the powers of a diagonal matrix above, } D^p \text{ is a diagonal matrix}) \\
 &= 0
+   \quad (\because \blkref{complex_times_zero_is_zero}\ \text{applied to each term. }\blkref{finite_sum_of_complex_zeros})
 \end{aligned}`,
       ),
       paragraph([
@@ -695,7 +696,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
       paragraph([
         "Since ",
         math(String.raw`(f_I)`),
-        " is a basis, ",
+        " is a basis (reading off the ", math(String.raw`I`), "-th entry by ", ref("finite_sum_of_matrices_entrywise"), ", ", ref("finite_sum_with_single_nonzero_term"), " and ", ref("complex_numbers_form_a_field"), "), ",
         math(String.raw`c_{I,K}=0`),
         " for all ",
         math(String.raw`I`),
@@ -720,7 +721,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         math(String.raw`\mathbb{C}`),
         "-bilinear in ",
         math(String.raw`(A,B)`),
-        " (the left-hand side by the bilinearity of the product and the linearity of ",
+        " (the left-hand side by the bilinearity of the product (", ref("finite_sum_of_matrices_distributes_in_left_factor"), ", ", ref("finite_sum_of_matrices_distributes_in_right_factor"), ") and the linearity of ",
         math(String.raw`\mathbf{end}`),
         ", the right-hand side by the bilinearity of composition of maps), so it suffices to show it for basis elements ",
         math(String.raw`A=E_{I,J},\ B=E_{K,L}`),
@@ -728,7 +729,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
         " is ",
         math(String.raw`E_{ij}E_{kl} = \delta_{j,k}E_{il}`),
-        " (entrywise computation), so by the multiplication rule for Kronecker products (",
+        " (entrywise computation: ", ref("complex_numbers_form_a_field"), ", ", ref("scalar_multiple_by_one"), ", ", ref("zero_scalar_multiple_is_zero_matrix"), "), so by the multiplication rule for Kronecker products (",
         ref("kronecker_product_rule"),
         " (1)) and the ",
         math(String.raw`\mathbb{C}`),
@@ -745,7 +746,7 @@ E_{I,J}E_{K,L}
 &&(\because\ E_{ij}E_{kl}=\delta_{j,k}E_{il}\ \text{applied to each factor simultaneously})\\
 &= \left(\prod_{m=1}^{M}\delta_{j_m,k_m}\right)
    \bigl(E_{i_1l_1}\boxtimes\cdots\boxtimes E_{i_Ml_M}\bigr)
-&&(\because\ \text{the}\ \mathbb{C}\text{-linearity in each factor})\\
+&&(\because\ \text{the}\ \mathbb{C}\text{-linearity in each factor}\text{. }\blkref{scalar_multiple_is_associative})\\
 &= \left(\prod_{m=1}^{M}\delta_{j_m,k_m}\right) E_{I,L}
 &&(\because\ E_{I,L}\ \text{as defined})\\
 &= \delta_{J,K}E_{I,L}
@@ -1009,7 +1010,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{I,J\in\mathcal{I}}A_{\nu(I),\nu(J)}\,\delta_{I,K}\,\delta_{J,L}
 &&(\because\ \text{above:}\ (E_{I,J})_{\nu(K),\nu(L)}=\delta_{I,K}\delta_{J,L})\\
 &= A_{\nu(K),\nu(L)}
-&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{is nonzero only when}\ (I,J)=(K,L)\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0)
+&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{is nonzero only when}\ (I,J)=(K,L)\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0\text{. }\blkref{finite_sum_with_single_nonzero_term}\text{, }\blkref{complex_times_zero_is_zero}\text{, }\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       paragraph([
@@ -1034,7 +1035,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{K\in\mathcal{I}}v_{\nu(K)}\,\delta_{K,L}
 &&(\because\ \text{above:}\ (f_K)_{\nu(L)}=\delta_{K,L})\\
 &= v_{\nu(L)}
-&&(\because\ \delta_{K,L}\ \text{is nonzero only when}\ K=L\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0)
+&&(\because\ \delta_{K,L}\ \text{is nonzero only when}\ K=L\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0\text{. }\blkref{finite_sum_with_single_nonzero_term}\text{, }\blkref{complex_times_zero_is_zero}\text{, }\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       paragraph([
@@ -1077,7 +1078,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{I,J\in\mathcal{I}}A_{\nu(I),\nu(J)}v_{\nu(J)}\,\delta_{I,L}
 &&(\because\ \text{above:}\ (f_I)_{\nu(L)}=\delta_{I,L})\\
 &= \sum_{J\in\mathcal{I}}A_{\nu(L),\nu(J)}v_{\nu(J)}
-&&(\because\ \delta_{I,L}\ \text{is nonzero only when}\ I=L\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0)\\
+&&(\because\ \delta_{I,L}\ \text{is nonzero only when}\ I=L\ \text{, where it equals}\ 1\ \text{; otherwise it is}\ 0\text{. }\blkref{finite_sum_with_single_nonzero_term}\text{, }\blkref{complex_times_zero_is_zero}\text{, }\blkref{complex_numbers_form_a_field})\\
 &= \sum_{l=1}^{2^M}A_{\nu(L),l}\,v_l
 &&(\because\ \nu\ \text{is a bijection, so we rename the summation index as}\ l=\nu(J)\ \text{ })
 \end{aligned}`,

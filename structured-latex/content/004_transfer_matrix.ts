@@ -371,9 +371,9 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{j=1}^{n} P_{kj}Q_{jl}
    \quad (\because \blkref{mat_mult}) \\
 &= P_{kk}Q_{kl}
-   \quad (\because j \neq k \text{ の項は } P_{kj} = 0) \\
+   \quad (\because j \neq k \text{ の項は } P_{kj} = 0\text{。}\blkref{complex_zero_times_is_zero}\text{、}\blkref{finite_sum_with_single_nonzero_term}) \\
 &= 0
-   \quad (\because k \neq l \text{ より } Q_{kl} = 0)
+   \quad (\because k \neq l \text{ より } Q_{kl} = 0\text{。}\blkref{complex_times_zero_is_zero})
 \end{aligned}`,
       ),
       paragraph(["であり、"]),
@@ -383,7 +383,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{j=1}^{n} P_{kj}Q_{jk}
    \quad (\because \blkref{mat_mult}) \\
 &= P_{kk}Q_{kk}
-   \quad (\because j \neq k \text{ の項は } P_{kj} = 0)
+   \quad (\because j \neq k \text{ の項は } P_{kj} = 0\text{。}\blkref{complex_zero_times_is_zero}\text{、}\blkref{finite_sum_with_single_nonzero_term})
 \end{aligned}`,
       ),
       paragraph(["である。すなわち対角行列どうしの積は対角行列で、対角成分は対角成分どうしの積である。"]),
@@ -487,6 +487,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{p=0}^{N}\frac{1}{p!}\cdot 0
    \quad (\because \text{上の対角行列の冪より } D^p \text{ は対角行列}) \\
 &= 0
+   \quad (\because \blkref{complex_times_zero_is_zero}\ \text{を各項へ適用。}\blkref{finite_sum_of_complex_zeros})
 \end{aligned}`,
       ),
       paragraph([
@@ -698,7 +699,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
       ),
       paragraph([
         math(String.raw`(f_I)`),
-        " が基底だからすべての ",
+        " が基底だから（第 ", math(String.raw`I`), " 成分を取り、", ref("finite_sum_of_matrices_entrywise"), "、", ref("finite_sum_with_single_nonzero_term"), "、", ref("complex_numbers_form_a_field"), " による）すべての ",
         math(String.raw`I`),
         " で ",
         math(String.raw`c_{I,K}=0`),
@@ -723,7 +724,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         math(String.raw`(A,B)`),
         " について ",
         math(String.raw`\mathbb{C}`),
-        "-双線型（左辺は積の双線型性と ",
+        "-双線型（左辺は積の双線型性（", ref("finite_sum_of_matrices_distributes_in_left_factor"), "、", ref("finite_sum_of_matrices_distributes_in_right_factor"), "）と ",
         math(String.raw`\mathbf{end}`),
         " の線型性、右辺は写像の合成の双線型性）だから、基底の元 ",
         math(String.raw`A=E_{I,J},\ B=E_{K,L}`),
@@ -731,7 +732,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
         " の行列単位の積は ",
         math(String.raw`E_{ij}E_{kl} = \delta_{j,k}E_{il}`),
-        "（成分計算）であるから、クロネッカー積の積の規則（",
+        "（成分計算。", ref("complex_numbers_form_a_field"), "、", ref("scalar_multiple_by_one"), "、", ref("zero_scalar_multiple_is_zero_matrix"), "）であるから、クロネッカー積の積の規則（",
         ref("kronecker_product_rule"),
         " (1)）と各因子についての ",
         math(String.raw`\mathbb{C}`),
@@ -748,7 +749,7 @@ E_{I,J}E_{K,L}
 &&(\because\ E_{ij}E_{kl}=\delta_{j,k}E_{il}\ \text{を各因子へ同時に適用})\\
 &= \left(\prod_{m=1}^{M}\delta_{j_m,k_m}\right)
    \bigl(E_{i_1l_1}\boxtimes\cdots\boxtimes E_{i_Ml_M}\bigr)
-&&(\because\ \text{各因子についての}\ \mathbb{C}\text{-線型性})\\
+&&(\because\ \text{各因子についての}\ \mathbb{C}\text{-線型性}\text{。}\blkref{scalar_multiple_is_associative})\\
 &= \left(\prod_{m=1}^{M}\delta_{j_m,k_m}\right) E_{I,L}
 &&(\because\ E_{I,L}\ \text{の定義})\\
 &= \delta_{J,K}E_{I,L}
@@ -1015,7 +1016,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{I,J\in\mathcal{I}}A_{\nu(I),\nu(J)}\,\delta_{I,K}\,\delta_{J,L}
 &&(\because\ \text{上の}\ (E_{I,J})_{\nu(K),\nu(L)}=\delta_{I,K}\delta_{J,L})\\
 &= A_{\nu(K),\nu(L)}
-&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{は}\ (I,J)=(K,L)\ \text{のときだけ}\ 1\ \text{で他は}\ 0)
+&&(\because\ \delta_{I,K}\delta_{J,L}\ \text{は}\ (I,J)=(K,L)\ \text{のときだけ}\ 1\ \text{で他は}\ 0\text{。}\blkref{finite_sum_with_single_nonzero_term}\text{、}\blkref{complex_times_zero_is_zero}\text{、}\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       paragraph([
@@ -1041,7 +1042,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{K\in\mathcal{I}}v_{\nu(K)}\,\delta_{K,L}
 &&(\because\ \text{上の}\ (f_K)_{\nu(L)}=\delta_{K,L})\\
 &= v_{\nu(L)}
-&&(\because\ \delta_{K,L}\ \text{は}\ K=L\ \text{のときだけ}\ 1\ \text{で他は}\ 0)
+&&(\because\ \delta_{K,L}\ \text{は}\ K=L\ \text{のときだけ}\ 1\ \text{で他は}\ 0\text{。}\blkref{finite_sum_with_single_nonzero_term}\text{、}\blkref{complex_times_zero_is_zero}\text{、}\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       paragraph([
@@ -1084,7 +1085,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \sum_{I,J\in\mathcal{I}}A_{\nu(I),\nu(J)}v_{\nu(J)}\,\delta_{I,L}
 &&(\because\ \text{上の}\ (f_I)_{\nu(L)}=\delta_{I,L})\\
 &= \sum_{J\in\mathcal{I}}A_{\nu(L),\nu(J)}v_{\nu(J)}
-&&(\because\ \delta_{I,L}\ \text{は}\ I=L\ \text{のときだけ}\ 1\ \text{で他は}\ 0)\\
+&&(\because\ \delta_{I,L}\ \text{は}\ I=L\ \text{のときだけ}\ 1\ \text{で他は}\ 0\text{。}\blkref{finite_sum_with_single_nonzero_term}\text{、}\blkref{complex_times_zero_is_zero}\text{、}\blkref{complex_numbers_form_a_field})\\
 &= \sum_{l=1}^{2^M}A_{\nu(L),l}\,v_l
 &&(\because\ \nu\ \text{は全単射なので和の添字を}\ l=\nu(J)\ \text{と付け替える})
 \end{aligned}`,

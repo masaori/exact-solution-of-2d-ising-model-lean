@@ -27,6 +27,6 @@ theorem cosh_at_least_one (x : ℝ) : Real.cosh x ≥ 1 := by
       = 1 + 2 * Real.sinh (x / 2) ^ 2 := cosh_eq_one_add_two_sinh_half_sq x
                                                         -- `cosh_half_angle_formula`
     _ ≥ 1 + 2 * 0 := h2                                 -- 上の含意の鎖
-    _ = 1 := by rw [mul_zero, add_zero]                 -- ℝ の四則
+    _ = 1 := by rw [real_times_zero_is_zero, add_zero]                 -- ℝ の四則
 
 end Ising2D

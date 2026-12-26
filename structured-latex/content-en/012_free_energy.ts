@@ -151,7 +151,7 @@ I_\mu := \left[x_{\mu-1},\ x_\mu\right] \subset \mathbb{R} \quad (\mu \in \{1,\d
 x_0&=\frac{2\pi\cdot0}{M}
 &&\left(\because\ x_\nu\text{: definition}\right)\\
 &=0
-&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\right),\\[4pt]
+&&\left(\because\ \mathbb{R}\text{: arithmetic operations}\text{. }\blkref{real_times_zero_is_zero}\right),\\[4pt]
 x_M&=\frac{2\pi M}{M}
 &&\left(\because\ x_\nu\text{: definition}\right)\\
 &=2\pi
@@ -170,7 +170,7 @@ x_\mu-x_{\mu-1}&=\frac{2\pi\mu}{M}-\frac{2\pi(\mu-1)}{M}
         " (",
         math(String.raw`0 < \pi`),
         " is ",
-        ref("pi_is_positive"),
+        ref("pi_is_positive"), " and ", ref("real_product_of_positives_is_positive"),
         "), and the right endpoint ",
         math(String.raw`x_\mu`),
         " of ",
@@ -333,17 +333,17 @@ u_j&=\left(1-\tfrac{j}{K}\right)s+\tfrac{j}{K}\,t
 &&\left(\because\ 2\pi\leq K\eta_1\text{ with both sides divided by }K\text{, which is positive}\right)
 \end{aligned}`,
       ),
-      paragraph([", and since ", math(String.raw`u_0 = s`), " and ", math(String.raw`u_K = t`), ","]),
+      paragraph([", and since ", math(String.raw`u_0 = s`), " (", ref("real_minus_zero_is_self"), ", ", ref("real_zero_times_is_zero"), ")", " and ", math(String.raw`u_K = t`), ","]),
       displayMath(
         String.raw`\begin{aligned}
 |g(t)-g(s)|&=\left|\sum_{j=0}^{K-1}\bigl(g(u_{j+1})-g(u_j)\bigr)\right|
 &&\left(\because\ \text{telescoping sum}\right)\\
 &\leq\sum_{j=0}^{K-1}\bigl|g(u_{j+1})-g(u_j)\bigr|
-&&\left(\because\ \text{triangle inequality}\right)\\
+&&\left(\because\ \text{triangle inequality}\text{. }\blkref{finite_sum_of_real_numbers_triangle_inequality}\right)\\
 &\leq\sum_{j=0}^{K-1}1
-&&\left(\because\ u_j,u_{j+1}\in[0,2\pi],\ |u_{j+1}-u_j|\leq\eta_1\text{ and the choice of }\eta_1\text{ above}\right)\\
+&&\left(\because\ u_j,u_{j+1}\in[0,2\pi],\ |u_{j+1}-u_j|\leq\eta_1\text{ and the choice of }\eta_1\text{ above}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\right)\\
 &=K
-&&\left(\because\ 1\text{ summed }K\text{ times}\right).
+&&\left(\because\ 1\text{ summed }K\text{ times}\text{. }\blkref{finite_sum_of_constant_real_number}\right).
 \end{aligned}`,
       ),
       paragraph([
@@ -504,15 +504,15 @@ t^{(M)}_\mu&=\frac{2\pi(\mu-\delta)}{M}
 ={}&\left|\sum_{\mu=1}^{M}\int_{I_\mu}g(t)\,dt - \frac{2\pi}{M}\sum_{\mu=1}^{M} g\!\left(t^{(M)}_\mu\right)\right|
 &&\left(\because\ \text{the equation in Step 0 that splits the integral interval by interval}\right)\\
 ={}&\left|\sum_{\mu=1}^{M}\int_{I_\mu}g(t)\,dt - \sum_{\mu=1}^{M}\frac{2\pi}{M}\,g\!\left(t^{(M)}_\mu\right)\right|
-&&\left(\because\ \text{distributivity}\right)\\
+&&\left(\because\ \text{distributivity}\text{. }\blkref{finite_sum_of_real_scalar_multiples}\right)\\
 ={}&\left|\sum_{\mu=1}^{M}\left(\int_{I_\mu}g(t)\,dt - \frac{2\pi}{M}\,g\!\left(t^{(M)}_\mu\right)\right)\right|
-&&\left(\because\ \text{the difference of sums is the sum of differences}\right)\\
+&&\left(\because\ \text{the difference of sums is the sum of differences}\text{. }\blkref{finite_sum_of_real_differences}\right)\\
 \leq{}&\sum_{\mu=1}^{M}\left|\int_{I_\mu}g(t)\,dt - \frac{2\pi}{M}\,g\!\left(t^{(M)}_\mu\right)\right|
-&&\left(\because\ \text{triangle inequality}\right)\\
+&&\left(\because\ \text{triangle inequality}\text{. }\blkref{finite_sum_of_real_numbers_triangle_inequality}\right)\\
 \leq{}&\sum_{\mu=1}^{M}\frac{2\pi}{M}\,\omega\!\left(\frac{2\pi}{M}\right)
-&&\left(\because\ \text{the estimate of Step 3}\right)\\
+&&\left(\because\ \text{the estimate of Step 3}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\right)\\
 ={}&M\cdot\frac{2\pi}{M}\,\omega\!\left(\frac{2\pi}{M}\right)
-&&\left(\because\ \mu\text{-independent identical term summed }M\text{ times}\right)\\
+&&\left(\because\ \mu\text{-independent identical term summed }M\text{ times}\text{. }\blkref{finite_sum_of_constant_real_number}\right)\\
 ={}&2\pi\,\omega\!\left(\frac{2\pi}{M}\right)
 &&\left(\because\ \mathbb{R}\text{: arithmetic operations}\right).
 \end{aligned}`,
@@ -526,7 +526,7 @@ t^{(M)}_\mu&=\frac{2\pi(\mu-\delta)}{M}
 ={}&\left|\frac{1}{2\pi}\left(\frac{2\pi}{M}\sum_{\mu=1}^{M} g\!\left(t^{(M)}_\mu\right) - \int_{0}^{2\pi} g(t)\,dt\right)\right|
 &&\left(\because\ \text{distributivity}\right)\\
 ={}&\frac{1}{2\pi}\left|\frac{2\pi}{M}\sum_{\mu=1}^{M} g\!\left(t^{(M)}_\mu\right) - \int_{0}^{2\pi} g(t)\,dt\right|
-&&\left(\because\ |cy|=c|y|\ (c=\tfrac{1}{2\pi}>0)\right)\\
+&&\left(\because\ |cy|=c|y|\ (c=\tfrac{1}{2\pi}>0)\text{. }\blkref{real_abs_of_product}\right)\\
 ={}&\frac{1}{2\pi}\left|\int_{0}^{2\pi} g(t)\,dt - \frac{2\pi}{M}\sum_{\mu=1}^{M} g\!\left(t^{(M)}_\mu\right)\right|
 &&\left(\because\ |-y|=|y|\right)\\
 \leq{}&\frac{1}{2\pi}\cdot2\pi\,\omega\!\left(\frac{2\pi}{M}\right)
@@ -606,7 +606,7 @@ M&\geq\left\lfloor\frac{2\pi}{\eta_0}\right\rfloor+1
       paragraph([
         "Since ",
         math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
-        " was arbitrary, the limit in the claim holds in the sense of the definition of the limit given before the claim.",
+        " was arbitrary, the limit in the claim holds in the sense of the definition of the limit given before the claim. The value of the limit is unique by ", ref("scalar_limit_is_unique"), ", so it is the same for every value of ", math(String.raw`\delta`), ".",
       ]),
       paragraph([
         "(In the proof, the only property of ",

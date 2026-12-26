@@ -440,7 +440,7 @@ i\cdot(-i)
 &= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 &&(\because \blkref{def_pauli_matrices}) \\
 &= \begin{pmatrix}0&-1\\1&0\end{pmatrix}
-&&(\because \blkref{mat_mult}) \\
+&&(\because \blkref{mat_mult}\text{; the entries are computed by }\blkref{complex_numbers_form_a_field}\text{ and }\blkref{complex_times_zero_is_zero}) \\
 &= \begin{pmatrix}(-i)\cdot 0&-1\\1&(-i)\cdot 0\end{pmatrix}
 &&(\because \blkref{complex_times_zero_is_zero}\ \text{applied at 2 places simultaneously, from the right-hand side to the left-hand side}) \\
 &= \begin{pmatrix}(-i)\cdot 0&(-i)\cdot(-i)\\1&(-i)\cdot 0\end{pmatrix}

@@ -1,4 +1,5 @@
 /- 本文 `kronecker_product_rule` の準備: 多重添字の和を各因子の和の積へ直す。 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
@@ -14,7 +15,8 @@ theorem complex_product_mul_pairwise {n : ℕ} (a b : Fin n → ℂ) :
       s.prod a * s.prod b = s.prod (fun k => a k * b k) := by
     intro s
     induction s using Finset.induction_on with
-    | empty => simp
+    | empty =>
+      rw [Finset.prod_empty, Finset.prod_empty, Finset.prod_empty, complex_numbers_form_a_field_mul_one]
     | @insert k s hk ih =>
       simp only [Finset.prod_insert hk]
       calc (a k * s.prod a) * (b k * s.prod b)
@@ -75,8 +77,12 @@ theorem sum_over_multi_index_of_product_eq_product_of_sums :
           sum_conf_succ_eq_sum_last_sum_init M c                              -- 最後の成分で場合分けした有限和の分割
       _ = (∑ K : Conf (M + 1), ∏ k : Fin (M + 1), c (Fin.castSucc k) (K k))
             * ∑ t : Fin 2, c (Fin.last (M + 1)) t := by
-          rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl fun t _ => (Finset.sum_mul _ _ _).symm   -- 分配律
+          rw [complex_mul_finite_sum]                                         -- 分配律
+          refine Finset.sum_congr rfl fun t _ => ?_
+          rw [← (Fintype.equivFin (Conf (M + 1))).symm.sum_comp fun K => ∏ k : Fin (M + 1), c (Fin.castSucc k) (K k),
+            ← (Fintype.equivFin (Conf (M + 1))).symm.sum_comp fun K =>
+              (∏ k : Fin (M + 1), c (Fin.castSucc k) (K k)) * c (Fin.last (M + 1)) t]
+          exact (finite_sum_complex_mul _ _).symm
       _ = (∏ k : Fin (M + 1), ∑ s : Fin 2, c (Fin.castSucc k) s)
             * ∑ t : Fin 2, c (Fin.last (M + 1)) t := by
           rw [sum_over_multi_index_of_product_eq_product_of_sums M (fun k => c (Fin.castSucc k))]

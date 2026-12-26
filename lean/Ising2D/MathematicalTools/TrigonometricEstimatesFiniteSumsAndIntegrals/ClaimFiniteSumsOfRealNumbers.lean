@@ -130,6 +130,18 @@ theorem finite_sum_of_real_differences (m : ℕ) (a b : Fin m → ℝ) :
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → a_j`; `r_j → b_j`）を右辺から左辺へ 2 か所同時適用
   | succ m => exact finite_sum_of_real_differences_succ m a b
 
+/-- `finite_sum_of_real_differences`（Lean だけの有限型添字への補助）。
+`κ` に `Fintype.equivFin κ` で番号を付け、`Fin (card κ)` の上の和として `finite_sum_of_real_differences` を当てる。 -/
+theorem finite_sum_of_real_differences_fintype {κ : Type*} [Fintype κ] (a b : κ → ℝ) :
+    ∑ j, (a j - b j) = (∑ j, a j) - ∑ j, b j := by
+  set e := Fintype.equivFin κ
+  calc ∑ j, (a j - b j)
+      = ∑ j : Fin (Fintype.card κ), (a (e.symm j) - b (e.symm j)) :=
+        (e.symm.sum_comp (fun j => a j - b j)).symm                           -- `κ` に番号を付ける
+    _ = (∑ j : Fin (Fintype.card κ), a (e.symm j)) - ∑ j : Fin (Fintype.card κ), b (e.symm j) :=
+        finite_sum_of_real_differences _ (fun j => a (e.symm j)) (fun j => b (e.symm j))   -- `finite_sum_of_real_differences`（`a_j → a(e^{-1}(j))`、`b_j → b(e^{-1}(j))`）
+    _ = (∑ j, a j) - ∑ j, b j := by rw [e.symm.sum_comp a, e.symm.sum_comp b]       -- 番号を外す
+
 /-- **`finite_sum_of_real_sums`** の帰納法の段の 5 行: `(α + β) + (x + y) = (α + x) + (β + y)`（人手の `a_{m+1}, b_{m+1}` が `x, y`）。ℝ の加法の結合律と交換律を 1 段ずつ。 -/
 theorem finite_sum_of_real_sums_step (α β x y : ℝ) :
     (α + β) + (x + y) = (α + x) + (β + y) :=

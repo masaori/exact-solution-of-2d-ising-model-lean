@@ -107,17 +107,15 @@ private theorem scalar_norm_zero_sq_from_real_or_complex : ‖(0 : 𝕂)‖ ^ 2 
   · let e := RCLike.realRingEquiv hR
     calc ‖(0 : 𝕂)‖ ^ 2
         = |e (0 : 𝕂)| ^ 2 := by
-          rw [RCLike.norm_sq_eq_def, map_zero]
-          simp
+          have h : ‖((0 : ℝ) : 𝕂)‖ = |(0 : ℝ)| := RCLike.norm_ofReal 0
+          rw [map_zero, ← h, RCLike.ofReal_zero]
       _ = (0 : ℝ) ^ 2 := by
           rw [map_zero, (real_abs_of_nonneg_and_of_neg 0).1 le_rfl]
       _ = (0 : ℝ) * 0 := square_of_real_number_is_product 0
       _ = 0 := real_times_zero_is_zero 0
   · let e := RCLike.complexRingEquiv hC
     calc ‖(0 : 𝕂)‖ ^ 2
-        = ‖e (0 : 𝕂)‖ ^ 2 := by
-          rw [RCLike.norm_sq_eq_def, RCLike.norm_sq_eq_def, map_zero]
-          simp
+        = ‖e (0 : 𝕂)‖ ^ 2 := by rw [← RCLike.norm_to_complex (0 : 𝕂)]; rfl
       _ = (0 : ℝ) ^ 2 + (0 : ℝ) ^ 2 := by
           rw [map_zero]
           exact abs_basic_properties_sq 0 0
@@ -163,7 +161,7 @@ theorem matrix_norm_vector_bound (A : Matrix n n 𝕂) (w : n → 𝕂) :
     ‖WithLp.toLp 2 (A *ᵥ w)‖ ≤ ‖A‖ * ‖WithLp.toLp 2 w‖ := by
   rcases isEmpty_or_nonempty n with hn | ⟨⟨j₀⟩⟩
   · -- 添字が一つも無いときは `‖Aw‖ = 0`
-    rw [vector_norm_eq_sqrt_sum_sq, Finset.univ_eq_empty, Finset.sum_empty, Real.sqrt_zero]
+    rw [Subsingleton.elim (WithLp.toLp 2 (A *ᵥ w)) 0, norm_zero]
     exact mul_nonneg (norm_nonneg _) (norm_nonneg _)
   calc ‖WithLp.toLp 2 (A *ᵥ w)‖
       = ‖A * vectorAsFirstColumn w j₀‖ := (norm_mul_vectorAsFirstColumn A w j₀).symm  -- 第 1 の等式

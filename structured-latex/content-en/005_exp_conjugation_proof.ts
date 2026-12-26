@@ -152,7 +152,7 @@ export default defineBlocks([
 &= \bigl(xu - yv,\ -(xv + yu)\bigr)
 &&(\because\ \blkref{def_complex_conjugate})\\
 &= \bigl(xu - (-y)(-v),\ -(xv + yu)\bigr)
-&&(\because\ \mathbb{R}\ \text{satisfies}\ (-y)(-v) = yv)\\
+&&(\because\ \mathbb{R}\ \text{satisfies}\ (-y)(-v) = yv\text{. }\blkref{real_negation_times_negation_is_product})\\
 &= \bigl(xu - (-y)(-v),\ (-(xv)) + (-(yu))\bigr)
 &&(\because\ \blkref{real_negation_of_sum_is_sum_of_negations}\ \text{with its letters renamed to}\ p, q\ \text{:}\ -(p+q) = (-p)+(-q)\ (p \to xv,\ q \to yu))\\
 &= \bigl(xu - (-y)(-v),\ x(-v) + (-(yu))\bigr)

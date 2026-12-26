@@ -745,7 +745,7 @@ z(-w)
 &= \bigl((-1_{\mathbb{C}}) + 1_{\mathbb{C}}\bigr)\,x
    &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{(right distributivity) from right to left})\\
 &= \bigl((-1,0) + (1,0)\bigr)\,x
-   &&(\because\ \blkref{inclusion_rr_to_cc}\ \text{applied at 2 places simultaneously})\\
+   &&(\because\ \blkref{inclusion_rr_to_cc}\ \text{applied at 2 places simultaneously}\text{. }\blkref{real_negation_of_zero_is_zero})\\
 &= (-1+1,\ 0+0)\,x
    &&(\because\ \blkref{definition_of_cc}\ \text{(sum)})\\
 &= (0,0)\,x
@@ -808,7 +808,7 @@ z(-w)
       displayMath(String.raw`\begin{aligned}
 i(-\theta)_{\mathbb C}
 &= i\bigl((-1)\theta\bigr)_{\mathbb C}
-&&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ -a = (-1)a\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ a \to \theta\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ -a = (-1)a\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ a \to \theta\text{. }\blkref{real_minus_one_times_is_negation}\bigr)\\
 &= i\bigl((-1_{\mathbb{C}})\theta_{\mathbb C}\bigr)
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to -1,\ b \to \theta)\ \text{from right to left}\bigr)\\
 &= \bigl(i(-1_{\mathbb{C}})\bigr)\theta_{\mathbb C}

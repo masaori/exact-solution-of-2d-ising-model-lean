@@ -16,10 +16,11 @@
   `ℂ` の分配律（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_mul_add` である。最後の「全ての成分が一致する」は `Matrix.ext`。
 * `finite_sum_of_negated_matrices` の帰納法は、Lean では `r + 1` 項の和（`Fin (r + 1)` の上の和）について `r` の帰納法で書く
   （`neg_finite_sum_of_matrices`）。人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる。`def_finite_sum_of_matrices` の 2 つの式は
-  `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す（mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段）。
+  `Fin.sum_univ_one`・`finset_sum_fin_matrix_succ` で出す（mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段）。
   帰納法の段の 4 行（有限和の定義 → 帰納法の仮定 → `negation_distributes_over_matrix_sum` → 有限和の定義）は `calc` の 4 段と 1 対 1 である。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 
@@ -55,11 +56,11 @@ theorem neg_finite_sum_of_matrices {m n : ℕ} :
   | r + 1, X =>
     calc ∑ j : Fin (r + 2), -X j
         = (∑ j : Fin (r + 1), -X j.castSucc) + -X (Fin.last _) :=
-          Fin.sum_univ_castSucc (fun j => -X j)                              -- `def_finite_sum_of_matrices`（項 `-X_j`）
+          finset_sum_fin_matrix_succ _ (fun j => -X j)                              -- `def_finite_sum_of_matrices`（項 `-X_j`）
       _ = (-∑ j : Fin (r + 1), X j.castSucc) + -X (Fin.last _) := by
           rw [neg_finite_sum_of_matrices r (fun j => X j.castSucc)]          -- 帰納法の仮定
       _ = -((∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _)) :=
           (neg_add_matrix _ _).symm                                          -- `negation_distributes_over_matrix_sum`
-      _ = -∑ j : Fin (r + 2), X j := by rw [Fin.sum_univ_castSucc X]          -- `def_finite_sum_of_matrices`
+      _ = -∑ j : Fin (r + 2), X j := by rw [finset_sum_fin_matrix_succ _ X]          -- `def_finite_sum_of_matrices`
 
 end Ising2D

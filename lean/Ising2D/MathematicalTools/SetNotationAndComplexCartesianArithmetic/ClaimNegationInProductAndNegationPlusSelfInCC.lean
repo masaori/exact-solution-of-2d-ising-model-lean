@@ -87,9 +87,11 @@ theorem neg_add_self_complex (x : ℂ) : (-x) + x = 0 :=
     _ = (-1) * x + 1 * x := by rw [complex_numbers_form_a_field_one_mul]                       -- 2 行目: 積の単位元を右辺から左辺へ
     _ = ((-1) + 1) * x := (complex_numbers_form_a_field_add_mul _ _ _).symm                    -- 3 行目: 右からの分配律を右辺から左辺へ
     _ = ((⟨-1, 0⟩ : ℂ) + ⟨1, 0⟩) * x := by
-        congr 2 <;> apply Complex.ext <;> simp                    -- 4 行目: `inclusion_rr_to_cc` を 2 箇所へ同時適用
+        have h1 : (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) := Complex.ext rfl real_negation_of_zero_is_zero
+        have h2 : (1 : ℂ) = (⟨1, 0⟩ : ℂ) := rfl
+        rw [h1, h2]                    -- 4 行目: `inclusion_rr_to_cc` を 2 箇所へ同時適用
     _ = (⟨-1 + 1, 0 + 0⟩ : ℂ) * x := rfl                          -- 5 行目: `definition_of_cc` の和
-    _ = (⟨0, 0⟩ : ℂ) * x := by norm_num                           -- 6 行目: `ℝ` の四則
+    _ = (⟨0, 0⟩ : ℂ) * x := by rw [neg_add_cancel, add_zero]                           -- 6 行目: `ℝ` の四則
     _ = 0 * x := rfl                                              -- 7 行目: `inclusion_rr_to_cc` を右辺から左辺へ
     _ = 0 := complex_zero_times_is_zero _                         -- 8 行目: `complex_zero_times_is_zero`
 

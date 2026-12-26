@@ -18,9 +18,10 @@
   `mul_smul_matrix`・`smul_mul_matrix`（`scalar_multiple_factors_out_of_right_factor`・`..._left_factor`））。
 * `matrix_conjugation_preserves_finite_sum` の帰納法は、Lean では `r + 1` 項の和（`Fin (r + 1)` の上の和）について `r` の帰納法で書く
   （`conj_finite_sum_of_matrices`）。人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる。`def_finite_sum_of_matrices` の 2 つの式は
-  `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す（mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段）。
+  `Fin.sum_univ_one`・`finset_sum_fin_matrix_succ` で出す（mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段）。
 * 人手の `n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimConjugationIsRingHom
@@ -67,12 +68,12 @@ theorem conj_finite_sum_of_matrices {n : ℕ} (B : (Matrix (Fin n) (Fin n) ℂ)�
   | r + 1, X =>
     calc Conjugation.T B (∑ j : Fin (r + 2), X j)
         = Conjugation.T B ((∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _)) := by
-          rw [Fin.sum_univ_castSucc]                                          -- `def_finite_sum_of_matrices`
+          rw [finset_sum_fin_matrix_succ]                                          -- `def_finite_sum_of_matrices`
       _ = Conjugation.T B (∑ j : Fin (r + 1), X j.castSucc) + Conjugation.T B (X (Fin.last _)) :=
           conj_add_matrix _ _ _                                               -- `mat_conj` の和を保つこと
       _ = (∑ j : Fin (r + 1), Conjugation.T B (X j.castSucc)) + Conjugation.T B (X (Fin.last _)) := by
           rw [conj_finite_sum_of_matrices B r (fun j => X j.castSucc)]        -- 帰納法の仮定
       _ = ∑ j : Fin (r + 2), Conjugation.T B (X j) :=
-          (Fin.sum_univ_castSucc (fun j => Conjugation.T B (X j))).symm      -- `def_finite_sum_of_matrices`（項 `T_B(X_j)`）
+          (finset_sum_fin_matrix_succ _ (fun j => Conjugation.T B (X j))).symm      -- `def_finite_sum_of_matrices`（項 `T_B(X_j)`）
 
 end Ising2D

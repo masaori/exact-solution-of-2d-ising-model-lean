@@ -35,6 +35,7 @@
 必要十分版は置かない。主張は完備なノルム空間での絶対収束判定と劣乗法的なノルムの評価で、
 `Mat(n, K)` から取り払ってよい構造（行列であること）を外しても、証明の手順は変わらず新しい情報を与えない。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
@@ -110,8 +111,10 @@ theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
         rw [pow_zero]
         simp
     _ ≤ ∑ m ∈ Finset.range N, ‖A‖ ^ (m + 1) / (Nat.factorial (m + 1) : ℝ) + ‖(1 : Matrix n n 𝕂)‖ := by
-        gcongr with m _                                     -- Step 1
-        exact norm_matrix_pow_le A (m + 1) (by omega)
+        refine add_le_add ?_ le_rfl                         -- Step 1
+        rw [Finset.sum_range, Finset.sum_range]
+        exact finite_sum_of_real_numbers_is_monotone _ _ _ fun m =>
+          div_le_div_of_nonneg_right (norm_matrix_pow_le A (m + 1) (by omega)) (Nat.cast_nonneg _)
     _ = ‖(1 : Matrix n n 𝕂)‖ + (realExpPartialSum ‖A‖ N - 1) := by
         rw [hEN]; ring                                      -- `real_exp_series_converges` の `E_N(a)` の定義（`a → ‖A‖`）
     _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpPartialSum ‖A‖ N := by linarith  -- `1 ≥ 0`

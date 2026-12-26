@@ -134,10 +134,22 @@ theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B)
             = ‖A * (matrixExpPartialSumComplex B N - matExp B)‖ := by rw [hdiff N]  -- `AS_N − AE = A(S_N − E)` の鎖
           _ ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ := matrix_norm_submultiplicativity _ _
                                                                       -- `matrix_norm_submultiplicativity`
-    have h0 : Tendsto (fun N => ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖) atTop (𝓝 0) := by
-      simpa using hSE0.const_mul ‖A‖
-    exact squeeze_zero (fun N => (matrix_norm_nonneg_and_eq_zero_iff
-      (A * matrixExpPartialSumComplex B N - A * matExp B)).1) hle h0
+    refine Metric.tendsto_atTop.2 fun η hη => ?_
+    have hA : 0 < ‖A‖ + 1 := add_pos_of_nonneg_of_pos (matrix_norm_nonneg_and_eq_zero_iff A).1 one_pos
+                                                                      -- `matrix_norm_triangle_inequality` (1)
+    obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.1 hSE0 (η / (‖A‖ + 1)) (div_pos hη hA)
+                                                                      -- `η' := η/(‖A‖ + 1)` に対する番号
+    refine ⟨N₀, fun N hN => ?_⟩
+    have hN' : ‖matrixExpPartialSumComplex B N - matExp B‖ < η / (‖A‖ + 1) := by
+      simpa only [dist_zero_right, norm_norm] using hN₀ N hN
+    rw [dist_zero_right, norm_norm]
+    calc ‖A * matrixExpPartialSumComplex B N - A * matExp B‖
+        ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ := hle N   -- 上の鎖と `matrix_norm_submultiplicativity`
+      _ ≤ (‖A‖ + 1) * ‖matrixExpPartialSumComplex B N - matExp B‖ :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
+            (matrix_norm_nonneg_and_eq_zero_iff _).1                  -- `matrix_norm_triangle_inequality` (1)
+      _ < (‖A‖ + 1) * (η / (‖A‖ + 1)) := mul_lt_mul_of_pos_left hN' hA
+      _ = η := by rw [mul_comm, div_mul_cancel₀ η hA.ne']                         -- `η'` の定義
   -- Step 4: `S_NA → EA`（`matrix_multiplication_continuity` を `A_N → S_N`、`A → E`、`B → A` で）
   have hR : Tendsto (fun N => matrixExpPartialSumComplex B N * A) atTop (𝓝 (matExp B * A)) :=
     tendsto_iff_norm_sub_tendsto_zero.mpr (mul_right_tendsto_tensorPow A (matrixExpPartialSumComplex B) (matExp B) hSE0)

@@ -26,7 +26,7 @@ namespace Ising2D
 theorem real_neg_lt_neg_of_lt {x y : ℝ} (h : x < y) : -y < -x := by
   have h1 : (-1) * y < (-1) * x := mul_lt_mul_of_neg_left h (by norm_num)
                                                         -- 両辺に `−1 < 0` を掛けると不等号の向きが反転する
-  rwa [neg_one_mul, neg_one_mul] at h1
+  rwa [real_minus_one_times_is_negation, real_minus_one_times_is_negation] at h1
 
 /-- **人手 `sinh_strictly_increasing`**: `x < y` ならば `sinh x < sinh y`。 -/
 theorem sinh_strictly_increasing {x y : ℝ} (h : x < y) : Real.sinh x < Real.sinh y := by

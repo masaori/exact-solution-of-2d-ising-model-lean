@@ -238,10 +238,10 @@ T_B(I)
         String.raw`\begin{aligned}
 [ab, c]
 &= (ab)c - c(ab) &&\bigl(\because\ \blkref{def_matrix_commutator}\bigr) \\
-&= abc - cab &&\bigl(\because \text{associativity of matrix multiplication}\bigr) \\
+&= abc - cab &&\bigl(\because \text{associativity of matrix multiplication: }\blkref{mat_mult_associative}\bigr) \\
 &= abc + acb - acb - cab &&\bigl(\because\ acb - acb = O\bigr) \\
-&= a(bc + cb) - acb - cab &&\bigl(\because \text{distributivity of matrix multiplication}\bigr) \\
-&= a(bc + cb) - (ac + ca)b &&\bigl(\because \text{distributivity of matrix multiplication}\bigr) \\
+&= a(bc + cb) - acb - cab &&\bigl(\because \text{distributivity of matrix multiplication: }\blkref{mat_mult_distributes_over_sum_in_right_factor}\bigr) \\
+&= a(bc + cb) - (ac + ca)b &&\bigl(\because \text{distributivity of matrix multiplication: }\blkref{mat_mult_distributes_over_sum_in_left_factor}\bigr) \\
 &= a[b, c]_+ - [a, c]_+ b &&\bigl(\because\ \blkref{def_matrix_anticommutator}\bigr)
 \end{aligned}`,
       ),

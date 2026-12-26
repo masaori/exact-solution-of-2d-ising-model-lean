@@ -34,6 +34,7 @@
   「逆元の一意性」でそれが `h` に等しいことは `inv_eq_detInv_smul_adjTwo`（一意性の 5 行の鎖を `h_1 → B⁻¹` で書いたもの。
   mathlib との接点は `B⁻¹` が左逆元であること `Matrix.nonsing_inv_mul` の 1 段だけ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
@@ -265,8 +266,8 @@ theorem inv_eq_detInv_smul_adjTwo (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B.det �
           -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = B⁻¹ * (B * (B.det⁻¹ • adjTwo B)) := by rw [(two_sided_inverse_of_two_by_two B hB).1]
           -- `B h_2 = I`（`two_sided_inverse_of_two_by_two_with_nonzero_det`）
-    _ = (B⁻¹ * B) * (B.det⁻¹ • adjTwo B) := (Matrix.mul_assoc _ _ _).symm
-          -- `mat_mult_associative`（既存の慣行どおり mathlib の `Matrix.mul_assoc`）
+    _ = (B⁻¹ * B) * (B.det⁻¹ • adjTwo B) := (mat_mult_associative _ _ _).symm
+          -- `mat_mult_associative`
     _ = 1 * (B.det⁻¹ • adjTwo B) := by rw [Matrix.nonsing_inv_mul B (isUnit_iff_ne_zero.2 hB)]
           -- `h_1 B = I`（mathlib の逆行列が左逆元であること）
     _ = B.det⁻¹ • adjTwo B := identity_matrix_mul _

@@ -24,6 +24,9 @@ Lean は (1)・(2) の「基底である」を「係数がただ一つ存在す�
 直接使わないので、導出のファイル `TheoremTensorBasisFromNecSuf.lean` に置く（参照用ノート
 `structured-latex/notes/002_linear_space_general.ts` が抽象版の置き場として指す）。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionKroneckerProductOfVectors
 
@@ -92,22 +95,21 @@ theorem tensor_basis :
       (∑ IJ, c IJ • siteProd M (fun k => Matrix.single (IJ.1 k) (IJ.2 k) (1 : ℂ))) K L = c (K, L) := by
     intro c K L
     simp_rw [← E_eq_siteProd_single]                                      -- Step 2: `E_{I,J}` は行列単位
-    rw [Matrix.sum_apply, Finset.sum_eq_single (K, L)]
+    rw [finite_sum_of_matrices_entrywise_fintype, finite_sum_with_single_nonzero_term_fintype _ (K, L)]
+                                                                          -- `finite_sum_of_matrices_entrywise`・`finite_sum_with_single_nonzero_term`
     · show c (K, L) * Matrix.single K L (1 : ℂ) K L = c (K, L)
-      rw [Matrix.single_apply, if_pos ⟨rfl, rfl⟩, mul_one]
-    · intro IJ _ hIJ
+      rw [Matrix.single_apply, if_pos ⟨rfl, rfl⟩, complex_numbers_form_a_field_mul_one]
+    · intro IJ hIJ
       show c IJ * Matrix.single IJ.1 IJ.2 (1 : ℂ) K L = 0
-      rw [Matrix.single_apply, if_neg (fun h => hIJ (Prod.ext h.1 h.2)), mul_zero]
-    · exact fun h => absurd (Finset.mem_univ (K, L)) h
+      rw [Matrix.single_apply, if_neg (fun h => hIJ (Prod.ext h.1 h.2)), complex_times_zero_is_zero]
   -- Step 1 の結び: 成分比較 `(Σ c_I f_I)_{ν(K)} = c_K`
   have hvec : ∀ (c : Conf M → ℂ) (K : Conf M),
       (∑ I, c I • vecKron M (fun k => Pi.single (I k) (1 : ℂ))) K = c K := by
     intro c K
-    rw [Finset.sum_apply, Finset.sum_eq_single K]
-    · rw [Pi.smul_apply, vecKron_single_apply, if_pos rfl, smul_eq_mul, mul_one]
-    · intro I _ hIK
-      rw [Pi.smul_apply, vecKron_single_apply, if_neg hIK, smul_eq_mul, mul_zero]
-    · exact fun h => absurd (Finset.mem_univ K) h
+    rw [Finset.sum_apply, finite_sum_with_single_nonzero_term_fintype _ K]
+    · rw [Pi.smul_apply, vecKron_single_apply, if_pos rfl, smul_eq_mul, complex_numbers_form_a_field_mul_one]
+    · intro I hIK
+      rw [Pi.smul_apply, vecKron_single_apply, if_neg hIK, smul_eq_mul, complex_times_zero_is_zero]
   refine ⟨⟨fun X => ⟨fun IJ => X IJ.1 IJ.2, ?_, ?_⟩, ?_⟩, ⟨fun w => ⟨w, ?_, ?_⟩, ?_⟩⟩
   · ext K L
     rw [hmat]                                                             -- 係数 `X_{ν(I)ν(J)}` で書ける

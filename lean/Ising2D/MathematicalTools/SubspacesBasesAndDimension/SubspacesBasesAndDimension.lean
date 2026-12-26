@@ -19,6 +19,7 @@
 `SubspacesBasesAndDimensionFromNecSuf.lean`、`def_dimension` の次元と mathlib の `Module.finrank` の一致は
 `DimensionAgreesWithFinrankFromNecSuf.lean`。各宣言の段のコメントの根拠名は人手の行の根拠のラベルである。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Matrix.Basic
@@ -123,7 +124,8 @@ theorem finite_sum_of_complex_numbers_times_complex_number :
 theorem finite_sum_of_complex_numbers_times_complex_number' {m : ℕ} (y : Fin m → ℂ) (w : ℂ) :
     ∑ j, y j * w = (∑ j, y j) * w := by
   cases m with
-  | zero => simp
+  | zero =>
+    rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty, complex_zero_times_is_zero]
   | succ m => exact finite_sum_of_complex_numbers_times_complex_number m y w
 
 section MatrixSpace
@@ -140,7 +142,7 @@ theorem linear_combination_splits_off_last_term {p : ℕ} (c : Fin (p + 1) → �
         rw [Fin.sum_univ_one]
         exact (zero_add_finite_matrix (c (Fin.last 0) • u (Fin.last 0))).symm -- `zero_matrix_plus_matrix`
     | succ p =>
-        exact Fin.sum_univ_castSucc _                         -- `def_finite_sum_of_matrices`
+        exact finset_sum_fin_matrix_succ _ _                    -- `def_finite_sum_of_matrices`
 
 /-- 本文にブロックの無い補助（行列の和の結合律）（成分ごとの `ℂ` の和の結合律）。 -/
 theorem matrix_sum_is_associative (A B C : Matrix ι κ ℂ) : (A + B) + C = A + (B + C) := by
@@ -561,16 +563,16 @@ theorem eigenvalue_equation_solution_set_is_subspace (A : Matrix κ κ ℂ) (lam
     IsSubspaceMat {x : Matrix κ (Fin 1) ℂ | A * x = lam • x} where
   zero_mem := by
     show A * 0 = lam • (0 : Matrix κ (Fin 1) ℂ)
-    rw [Matrix.mul_zero, smul_zero]                           -- `zero_matrix_is_right_zero_of_mat_mult`・`scalar_multiple_of_zero_matrix`
+    rw [image_kernel_mul_zero_fintype, smul_zero_finite_matrix]                    -- `zero_matrix_is_right_zero_of_mat_mult`・`scalar_multiple_of_zero_matrix`
   add_mem := by
     intro x y hx hy
     show A * (x + y) = lam • (x + y)
-    rw [Matrix.mul_add, hx, hy, smul_add]                     -- `mat_mult_distributes_over_sum_in_right_factor`・`scalar_multiple_distributes_over_matrix_sum`
+    rw [image_kernel_mul_add_fintype, hx, hy, smul_add_finite_matrix]                 -- `mat_mult_distributes_over_sum_in_right_factor`・`scalar_multiple_distributes_over_matrix_sum`
   smul_mem := by
     intro a x hx
     show A * (a • x) = lam • (a • x)
-    rw [Matrix.mul_smul, hx,                                  -- `scalar_multiple_factors_out_of_right_factor`
-      smul_smul, complex_numbers_form_a_field_mul_comm, ← smul_smul]  -- `scalar_multiple_is_associative`・`complex_numbers_form_a_field` の積の交換律
+    rw [image_kernel_mul_smul_fintype, hx,                                  -- `scalar_multiple_factors_out_of_right_factor`
+      smul_smul_finite_matrix, complex_numbers_form_a_field_mul_comm, ← smul_smul_finite_matrix]  -- `scalar_multiple_is_associative`・`complex_numbers_form_a_field` の積の交換律
 
 end ImageKernel
 
@@ -734,7 +736,7 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [Nonempty n]
               (fun k hk => by
                 simp only [e', Matrix.of_apply, if_neg (Ne.symm hk)]
                 exact complex_times_zero_is_zero _)
-        _ = (C * P) j l * 1 := by simp [e']
+        _ = (C * P) j l * 1 := by rw [show (e' l) l 0 = 1 from if_pos rfl]
         _ = (C * P) j l := complex_numbers_form_a_field_mul_one _
     have hdiff : ((C * P) * e' l) j 0 - (e' l) j 0 = 0 := by
       simpa only [y, Matrix.sub_apply] using hy j

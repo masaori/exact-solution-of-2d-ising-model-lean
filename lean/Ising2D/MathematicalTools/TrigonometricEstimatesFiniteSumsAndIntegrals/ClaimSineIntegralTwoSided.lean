@@ -56,7 +56,7 @@ theorem continuous_sineIntegrand (hδ : 0 < δ) :
   apply Continuous.inv₀
   · exact (continuous_const.add (hsinarg.pow 2)).sqrt
   · intro θ
-    exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
+    exact ne_of_gt (sqrt_of_positive_real_is_positive _ (by positivity))
 
 /-- 比較対象 `1/√(δ²+θ²/4)` は連続。 -/
 theorem continuous_quadIntegrand (hδ : 0 < δ) :
@@ -64,7 +64,7 @@ theorem continuous_quadIntegrand (hδ : 0 < δ) :
   apply Continuous.inv₀
   · fun_prop
   · intro θ
-    exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
+    exact ne_of_gt (sqrt_of_positive_real_is_positive _ (by positivity))
 
 /-- **人手証明 `sine_integral_two_sided`**。 -/
 theorem sine_integral_two_sided (hδ : 0 < δ) :
@@ -126,7 +126,7 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
     have hD2pos : 0 < D2 := lt_of_lt_of_le hδ hδD2
     have hD1ne : D1 ≠ 0 := ne_of_gt hD1pos
     have hD2ne : D2 ≠ 0 := ne_of_gt hD2pos
-    have hD12pos : 0 < D1 * D2 := mul_pos hD1pos hD2pos
+    have hD12pos : 0 < D1 * D2 := real_product_of_positives_is_positive _ _ hD1pos hD2pos
     -- 各点の大小: `s² ≤ p²`
     have hss : s ^ 2 ≤ p ^ 2 :=
       calc s ^ 2
@@ -175,13 +175,13 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
     -- `p + c₀p ≤ D₁ + D₂`（辺ごとに足す）
     have hsumle : p + c0 * p ≤ D1 + D2 := add_le_add hpD1 hcpD2
     have hsumpos : 0 < D1 + D2 := add_pos hD1pos hD2pos
-    have hDDDpos : 0 < D1 * D2 * (D1 + D2) := mul_pos hD12pos hsumpos
+    have hDDDpos : 0 < D1 * D2 * (D1 + D2) := real_product_of_positives_is_positive _ _ hD12pos hsumpos
     -- `D₁D₂(D₁+D₂) ≥ c₀(1+c₀)p³`
     have hden : D1 * D2 * (D1 + D2) ≥ c0 * (1 + c0) * p ^ 3 :=
       calc D1 * D2 * (D1 + D2)
           = D1 * (D2 * (D1 + D2)) := by ring
         _ ≥ p * (D2 * (D1 + D2)) :=                          -- `p ≤ D₁` の両辺に `D₂(D₁+D₂) > 0` を掛ける
-            mul_le_mul_of_nonneg_right hpD1 (mul_pos hD2pos hsumpos).le
+            mul_le_mul_of_nonneg_right hpD1 (real_product_of_positives_is_positive _ _ hD2pos hsumpos).le
         _ = p * (D1 + D2) * D2 := by ring
         _ ≥ p * (D1 + D2) * (c0 * p) :=                      -- `c₀p ≤ D₂` の両辺に `p(D₁+D₂) ≥ 0` を掛ける
             mul_le_mul_of_nonneg_left hcpD2 (mul_nonneg hp0 hsumpos.le)
@@ -194,7 +194,7 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
       rcases lt_or_eq_of_le hp0 with hppos | hpz
       · -- `p > 0` のとき
         have hK : 0 < c0 * (1 + c0) * p ^ 3 :=
-          mul_pos (mul_pos hc0 (by linarith)) (pow_pos hppos 3)
+          real_product_of_positives_is_positive _ _ (real_product_of_positives_is_positive _ _ hc0 (by linarith)) (pow_pos hppos 3)
         -- 分母の逆数の評価
         have hrecip : 1 / (D1 * D2 * (D1 + D2)) ≤ 1 / (c0 * (1 + c0) * p ^ 3) :=
           calc 1 / (D1 * D2 * (D1 + D2))

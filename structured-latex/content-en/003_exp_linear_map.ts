@@ -161,7 +161,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \sum_{m=m_0}^{N}\frac{a^m}{m!}
 &\le \frac{a^{m_0}}{m_0!}\sum_{k=0}^{N-m_0}\left(\frac{1}{2}\right)^k
-&&\bigl(\because\ \text{applying the preceding estimate } a^{m_0+k}/(m_0+k)!\le (1/2)^k a^{m_0}/m_0! \text{ to each term}\bigr)\\
+&&\bigl(\because\ \text{applying the preceding estimate } a^{m_0+k}/(m_0+k)!\le (1/2)^k a^{m_0}/m_0! \text{ to each term}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\text{, }\blkref{finite_sum_of_real_scalar_multiples}\bigr)\\
 &= \frac{a^{m_0}}{m_0!}\left(2-\left(\frac{1}{2}\right)^{N-m_0}\right)
 &&\bigl(\because\ \text{the formula for the sum of a geometric sequence}\bigr)\\
 &\le \frac{2a^{m_0}}{m_0!}
@@ -418,7 +418,7 @@ export default defineBlocks([
 &= \|I\| + \sum_{m=1}^{N}\frac{\|A^m\|}{m!}
 &&\bigl(\because\ m=0 \text{: the term is } \|A^0\|=\|I\| \text{; the other terms by the equality above}\bigr) \\
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
-&&\bigl(\because\ \text{Step 1}\bigr) \\
+&&\bigl(\because\ \text{Step 1}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
 &&\bigl(\because\ \blkref{def_real_exp_series}\ \text{:}\ E_N(a)\ \text{as defined there}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{, in which the term for}\ m=0\ \text{is}\ \|A\|^0/0! = 1\text{. For }N=0\ \text{the sum on the left is the empty sum}\ 0\ \text{and}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
@@ -647,7 +647,7 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
         String.raw`\begin{aligned}
 |b_{ij}|^2
 &\le \sum_{k=1}^{n}\sum_{l=1}^{n}|b_{kl}|^2
-&&(\because\ \text{a finite sum of nonnegative terms is at least each of its terms})\\
+&&(\because\ \text{a finite sum of nonnegative terms is at least each of its terms}\text{. }\blkref{finite_sum_of_nonnegative_reals_is_at_least_each_term})\\
 &= \|B\|^2
 &&(\because\ \text{definition of the norm and}\ \left(\sqrt{a}^{(\mathbb{R}_{\ge 0})}\right)^2=a)
 \end{aligned}`,
@@ -696,6 +696,18 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
       paragraph([
         "Step 3: (1a). Fix ",
         math(String.raw`v\in K^n`),
+        ". When ",
+        math(String.raw`K=\mathbb{R}`),
+        ", we read the entries of matrices and column vectors as elements of ",
+        math(String.raw`\mathbb{C}`),
+        " by the inclusion of ",
+        math(String.raw`\mathbb{R}`),
+        " into ",
+        math(String.raw`\mathbb{C}`),
+        ", which is injective (",
+        ref("inclusion_rr_to_cc_is_injective"),
+        ") and preserves sums and products, and apply the claims on computations with matrices over ",
+        math(String.raw`\mathbb{C}`),
         ". The product of a matrix and a column vector satisfies distributivity, so ",
         math(String.raw`S_Nv-Sv=(S_N-S)v`),
         ", and by ",
@@ -708,7 +720,7 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
 &\le \|S_Nv-Sv\|
 &&(\because\ \text{the norm is nonnegative})\\
 &= \|(S_N-S)v\|
-&&(\because\ \text{distributivity of the product of a matrix and a column vector})\\
+&&(\because\ \text{distributivity of the product of a matrix and a column vector}\text{. }\blkref{matrix_difference_mul_vector})\\
 &\le \|S_N-S\|\cdot\|v\|
 &&(\because\ \text{the estimate of a column vector by the matrix norm})
 \end{aligned}`,
@@ -720,8 +732,8 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
         ", and by Step 2 ",
         math(String.raw`\|S_N-S\|\to 0`),
         ", so the right-hand side converges to ",
-        math(String.raw`0`),
-        ". Hence ",
+        math(String.raw`0\cdot\|v\| = 0`),
+        " (", ref("real_zero_times_is_zero"), "). Hence ",
         math(String.raw`\|S_Nv-Sv\|\to 0`),
         ", that is, ",
         math(String.raw`S_Nv\to Sv`),
@@ -795,7 +807,7 @@ s_i
 &= \sum_{l=1}^{n} t_{il}
 &&\bigl(\because\ \text{how}\ s_k\ \text{was put above}\ (k \to i)\bigr)\\
 &= t_{ij}
-&&\bigl(\because\ l \neq j\ \text{implies}\ (i,l) \neq (i,j)\ \text{, so by the chain above}\ t_{il} = 0\text{. }K = \mathbb{R}\ \text{: a finite sum whose terms other than one are}\ 0\ \text{equals that term; }K = \mathbb{C}\ \text{:}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{the claim's}\ m \to n,\ \text{the summation index}\ j \to l,\ z_l \to t_{il},\ \text{the claim's}\ n \to j)\bigr)\\
+&&\bigl(\because\ l \neq j\ \text{implies}\ (i,l) \neq (i,j)\ \text{, so by the chain above}\ t_{il} = 0\text{. }K = \mathbb{R}\ \text{:}\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\text{; }K = \mathbb{C}\ \text{:}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{the claim's}\ m \to n,\ \text{the summation index}\ j \to l,\ z_l \to t_{il},\ \text{the claim's}\ n \to j)\bigr)\\
 &= y_{ij}
 &&\bigl(\because\ \text{the chain above for}\ t_{ij}\ \text{}\bigr)
 \end{aligned}`),
@@ -813,7 +825,7 @@ s_i
 &= \sum_{k=1}^{n}s_k
 &&\bigl(\because\ \text{how}\ s_k\ \text{was put above}\bigr)\\
 &= s_i
-&&\bigl(\because\ k \neq i\ \text{implies, by the chain above,}\ s_k = 0\text{. }K = \mathbb{R}\ \text{: a finite sum whose terms other than one are}\ 0\ \text{equals that term; }K = \mathbb{C}\ \text{:}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{the claim's}\ m \to n,\ \text{the summation index}\ j \to k,\ z_k \to s_k,\ \text{the claim's}\ n \to i)\bigr)\\
+&&\bigl(\because\ k \neq i\ \text{implies, by the chain above,}\ s_k = 0\text{. }K = \mathbb{R}\ \text{:}\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\text{; }K = \mathbb{C}\ \text{:}\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{the claim's}\ m \to n,\ \text{the summation index}\ j \to k,\ z_k \to s_k,\ \text{the claim's}\ n \to i)\bigr)\\
 &= y_{ij}
 &&\bigl(\because\ \text{the chain above for}\ s_i\ \text{}\bigr)\\
 &= Y_{ij}
@@ -843,7 +855,7 @@ s_i
 &= \left\|\sum_{k=1}^{n}\sum_{l=1}^{n}y_{kl}\,\Phi\!\left(E^{(k,l)}\right)\right\|
 &&(\because\ \text{the preceding equality})\\
 &\le \sum_{k=1}^{n}\sum_{l=1}^{n}\left\|y_{kl}\,\Phi\!\left(E^{(k,l)}\right)\right\|
-&&(\because\ \text{the triangle inequality used repeatedly on finitely many terms})\\
+&&(\because\ \text{the triangle inequality used repeatedly on finitely many terms}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone})\\
 &= \sum_{k=1}^{n}\sum_{l=1}^{n}|y_{kl}|\,\left\|\Phi\!\left(E^{(k,l)}\right)\right\|
 &&(\because\ \text{the norm of a scalar multiple})
 \end{aligned}`,
@@ -980,7 +992,7 @@ s_i
 &= \sum_{m=0}^{N}\frac{\left\|\Phi^m(Y)\right\|}{m!}
 &&(\because\ \text{the norm of a scalar multiple and}\ |1/m!|=1/m!)\\
 &\le \|Y\|\sum_{m=0}^{N}\frac{c_{\Phi}^{\,m}}{m!}
-&&(\because\ \text{applying (2b) to each term})\\
+&&(\because\ \text{applying (2b) to each term}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone}\text{, }\blkref{finite_sum_of_real_scalar_multiples})\\
 &\le \|Y\|\,E(c_{\Phi})
 &&(\because\ \blkref{real_exp_series_converges}\ \text{(2) applied to}\ a=c_{\Phi}\ \text{(}E\ \text{is the limit of}\ \blkref{def_real_exp_series}\ \text{), and}\ \|Y\|\ge 0)
 \end{aligned}`,
@@ -1005,7 +1017,11 @@ s_i
         math(String.raw`T_N`),
         " is linear. Indeed, by (2b) each ",
         math(String.raw`\Phi^m`),
-        " is linear, and from the properties of the sum and scalar multiple of matrices, ",
+        " is linear, and from the properties of the sum and scalar multiple of matrices (",
+        ref("scalar_multiple_distributes_over_matrix_sum"),
+        ", ",
+        ref("finite_sum_of_scalar_multiples"),
+        "), ",
         math(String.raw`T_N(Y+Z)=T_N(Y)+T_N(Z)`),
         " and ",
         math(String.raw`T_N(cY)=c\,T_N(Y)`),
@@ -1065,7 +1081,7 @@ s_i
 &\le \left\|T_N(cY)-c\,T(Y)\right\|
 &&(\because\ \text{the norm is nonnegative})\\
 &= \left\|c\left(T_N(Y)-T(Y)\right)\right\|
-&&(\because\ T_N\ \text{: linearity})\\
+&&(\because\ T_N\ \text{: linearity}\text{. }\blkref{scalar_multiple_distributes_over_matrix_difference})\\
 &= |c|\cdot\left\|T_N(Y)-T(Y)\right\|
 &&(\because\ \text{the norm of a scalar multiple})
 \end{aligned}`,
@@ -1628,7 +1644,17 @@ C_N := \sum_{k=0}^{N}\frac{1}{k!}(A+B)^k`,
       paragraph([
         ", and put ",
         math(String.raw`a:=\|A\|,\ b:=\|B\|\in\mathbb{R}_{\ge 0}`),
-        ".",
+        ". When ",
+        math(String.raw`K=\mathbb{R}`),
+        ", we read the entries of the matrices as elements of ",
+        math(String.raw`\mathbb{C}`),
+        " by ",
+        ref("inclusion_rr_to_cc"),
+        " and apply the claims on computations with matrices over ",
+        math(String.raw`\mathbb{C}`),
+        " (this inclusion is injective by ",
+        ref("inclusion_rr_to_cc_is_injective"),
+        " and preserves sums and products).",
       ]),
       paragraph([
         "Step 1: ",
@@ -1649,9 +1675,9 @@ C_N := \sum_{k=0}^{N}\frac{1}{k!}(A+B)^k`,
         String.raw`\begin{aligned}
 AI
 &= A
-&&(\because\ I\ \text{is the identity matrix})\\
+&&(\because\ I\ \text{is the identity matrix}\text{. }\blkref{identity_matrix_is_right_unit_of_mat_mult})\\
 &= IA
-&&(\because\ I\ \text{is the identity matrix})
+&&(\because\ I\ \text{is the identity matrix}\text{. }\blkref{identity_matrix_is_left_unit_of_mat_mult})
 \end{aligned}`,
       ),
       paragraph([
@@ -1663,15 +1689,15 @@ AI
         String.raw`\begin{aligned}
 AB^{m+1}
 &= (AB^m)B
-&&(\because\ B^{m+1}=B^mB\ \text{and associativity of the product})\\
+&&(\because\ B^{m+1}=B^mB\ \text{and associativity of the product}\text{. }\blkref{mat_mult_associative})\\
 &= (B^mA)B
 &&(\because\ \text{induction hypothesis})\\
 &= B^m(AB)
-&&(\because\ \text{associativity of the product})\\
+&&(\because\ \text{associativity of the product}\text{. }\blkref{mat_mult_associative})\\
 &= B^m(BA)
 &&(\because\ AB=BA)\\
 &= B^{m+1}A
-&&(\because\ \text{associativity of the product and}\ B^mB=B^{m+1})
+&&(\because\ \text{associativity of the product and}\ B^mB=B^{m+1}\text{. }\blkref{mat_mult_associative})
 \end{aligned}`,
       ),
       paragraph([
@@ -1689,7 +1715,9 @@ AB^{m+1}
         math(String.raw`k=0`),
         " both sides are ",
         math(String.raw`I`),
-        ". If it holds for ",
+        " (",
+        ref("scalar_multiple_by_one"),
+        "). If it holds for ",
         math(String.raw`k`),
         ", then",
       ]),
@@ -1702,7 +1730,7 @@ AB^{m+1}
 &&(\because\ \text{induction hypothesis})\\
 &= \sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}A
  + \sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}B
-&&(\because\ \text{distributivity of the product})\\
+&&(\because\ \text{distributivity of the product}\text{. }\blkref{mat_mult_distributes_over_sum_in_right_factor}\text{, }\blkref{finite_sum_of_matrices_distributes_in_left_factor}\text{, }\blkref{scalar_multiple_factors_out_of_left_factor})\\
 &= \sum_{j=0}^{k}\binom{k}{j}A^{j+1}B^{k-j}
  + \sum_{j=0}^{k}\binom{k}{j}A^{j}B^{k-j+1}
 &&(\because\ \text{applying Step 1 to each term of the first sum})\\
@@ -1710,7 +1738,7 @@ AB^{m+1}
  + \sum_{j=0}^{k}\binom{k}{j}A^{j}B^{k+1-j}
 &&(\because\ \text{in the first sum the index was shifted by}\ j \to j-1\ \text{})\\
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
-&&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{are set, and the sums are combined}\right)\\
+&&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{are set, and the sums are combined}\text{. }\blkref{zero_scalar_multiple_is_zero_matrix}\text{, }\blkref{matrix_plus_zero_matrix}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
 &&(\because\ \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j))
 \end{aligned}`,
@@ -1726,7 +1754,7 @@ C_N
 &= \sum_{k=0}^{N}\frac{1}{k!}\sum_{j=0}^{k}\binom{k}{j}A^jB^{k-j}
 &&(\because\ \text{applying Step 2 to each}\ k\ \text{})\\
 &= \sum_{k=0}^{N}\sum_{j=0}^{k}\frac{1}{j!\,(k-j)!}A^jB^{k-j}
-&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\right)\\
+&&\left(\because\ \binom{k}{j}\frac{1}{k!}=\frac{1}{j!\,(k-j)!}\text{. }\blkref{finite_sum_of_scalar_multiples}\text{, }\blkref{scalar_multiple_is_associative}\right)\\
 &= \sum_{(j,l)\in D_N}\frac{1}{j!\,l!}A^jB^{l}
 &&(\because\ l:=k-j\ \text{: with this, the index runs over}\ D_N:=\{(j,l)\in\mathbb{Z}_{\ge 0}^2 \mid j+l\le N\}\ \text{})
 \end{aligned}`,
@@ -1792,9 +1820,9 @@ S_NT_N
         String.raw`\begin{aligned}
 \left\|\frac{1}{j!\,l!}A^jB^{l}\right\|
 &= \frac{\|A^jB^l\|}{j!\,l!}
-&&(\because\ \text{the equality for the norm of a scalar multiple and}\ 1/(j!\,l!)>0)\\
+&&(\because\ \text{the equality for the norm of a scalar multiple and}\ 1/(j!\,l!)>0\text{. }\blkref{absolute_value_of_real_or_complex_basic_properties})\\
 &\le \frac{\|A^j\|\,\|B^l\|}{j!\,l!}
-&&(\because\ \text{submultiplicativity of the matrix norm and}\ 1/(j!\,l!)>0)\\
+&&(\because\ \text{submultiplicativity of the matrix norm and}\ 1/(j!\,l!)>0\text{. }\blkref{real_product_of_positives_is_positive})\\
 &\le \|I\|^2\cdot\frac{a^j}{j!}\cdot\frac{b^l}{l!}
 &&(\because\ \|A^j\|\le\|I\|\,a^j\ \text{and}\ \|B^l\|\le\|I\|\,b^l)
 \end{aligned}`,
@@ -1847,8 +1875,10 @@ S_NT_N
 \|S_NT_N-C_N\|
 &\le \sum_{(j,l)\in Q_N\setminus D_N}\left\|\frac{1}{j!\,l!}A^jB^{l}\right\|
 &&(\because\ \text{the triangle inequality used repeatedly on finitely many terms})\\
-&\le \|I\|^2\sum_{(j,l)\in Q_N\setminus D_N}\frac{a^j}{j!}\cdot\frac{b^l}{l!}
-&&(\because\ \text{applying Step 4 to each term})\\
+&\le \sum_{(j,l)\in Q_N\setminus D_N}\|I\|^2\left(\frac{a^j}{j!}\cdot\frac{b^l}{l!}\right)
+&&(\because\ \text{applying Step 4 to each term}\text{. }\blkref{finite_sum_of_real_numbers_is_monotone})\\
+&= \|I\|^2\sum_{(j,l)\in Q_N\setminus D_N}\frac{a^j}{j!}\cdot\frac{b^l}{l!}
+&&(\because\ \blkref{finite_sum_of_real_scalar_multiples})\\
 &\le \|I\|^2\left(
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=0}^{N}\frac{b^l}{l!}\right)
 +\left(\sum_{j=0}^{N}\frac{a^j}{j!}\right)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
@@ -1880,7 +1910,11 @@ S_NT_N
         math(String.raw`\|I\|^2,\ E(a),\ E(b)`),
         " are constants independent of ",
         math(String.raw`N`),
+        " (for the products with 0, ",
+        ref("real_times_zero_is_zero"),
         ", ",
+        ref("real_zero_times_is_zero"),
+        "), ",
         math(String.raw`\|S_NT_N-C_N\|\to 0`),
         ".",
       ]),
@@ -1916,7 +1950,7 @@ S_NT_N
 &\le \left\|S_NT_N-S_N\exp(B)\right\|+\left\|S_N\exp(B)-\exp(A)\exp(B)\right\|
 &&(\because\ \text{triangle inequality})\\
 &= \left\|S_N\left(T_N-\exp(B)\right)\right\|+\left\|\left(S_N-\exp(A)\right)\exp(B)\right\|
-&&(\because\ \text{distributivity of the product})\\
+&&(\because\ \text{distributivity of the product}\text{. For each column, }\blkref{mat_mult_vector_difference}\text{, }\blkref{matrix_difference_mul_vector})\\
 &\le \|S_N\|\cdot\left\|T_N-\exp(B)\right\|+\left\|S_N-\exp(A)\right\|\cdot\|\exp(B)\|
 &&(\because\ \text{submultiplicativity of the matrix norm applied to the 2 terms})\\
 &\le M_A\left\|T_N-\exp(B)\right\|+M_B\left\|S_N-\exp(A)\right\|
@@ -1982,6 +2016,8 @@ S_NT_N
         math(String.raw`c=-1`),
         " and using ",
         math(String.raw`|-1|=1`),
+        " and ",
+        ref("negation_is_scalar_multiple_by_minus_one"),
         "). The left-hand side is a nonnegative constant independent of ",
         math(String.raw`N`),
         ", so ",
@@ -1993,7 +2029,7 @@ S_NT_N
       displayMath(String.raw`\begin{aligned}
 \exp(A)\exp(B)
 &=\exp(A+B)
-&&(\because\ \text{the preceding conclusion that the norm is zero, and}\ \blkref{matrix_norm_triangle_inequality}\text{ (1)})
+&&(\because\ \text{the preceding conclusion that the norm is zero, and}\ \blkref{matrix_norm_triangle_inequality}\text{ (1) and }\blkref{matrix_difference_zero_iff_equal})
 \end{aligned}`),
       paragraph([
         "Note that this proof uses only computations with products and sums of matrices and estimates for the norm of ",
@@ -2025,7 +2061,7 @@ S_NT_N
     labels: ["theorem_exp_zero"],
     lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
-      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1."]),
+      paragraph(["The matrix exponential is that of ", ref("def_exp"), ", the product of entries is that of ", ref("mat_mult"), ", and the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ". For the convergence of the real series we apply ", ref("real_exp_series_converges"), " with the argument 1 (by ", ref("power_of_real_one_is_one"), ", $1^m/m! = 1/m!$)."]),
       paragraph(["Let ", math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " and ", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), "."]),
       paragraph([
         "When ",
@@ -2064,7 +2100,7 @@ O^k
 &= \frac{I}{0!} + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ \text{from the Preparation,}\ O^k = O\ (k \to n)\ \text{applied to each term with}\ n \geq 1\ \text{})\\
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
-&&(\because\ 0! = 1)\\
+&&(\because\ 0! = 1\text{. }\blkref{scalar_multiple_by_one})\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
 &&(\because\ \text{a scalar multiple of a convergent series is the sum of the scalar multiples of its terms. The real coefficient is moved, by}\ \blkref{inclusion_rr_to_cc}\ \text{with the notation}\ r_{\mathbb{C}}\ \text{, into}\ \mathbb{C}\ \text{})\\
 &= I + O
@@ -2425,7 +2461,7 @@ a
         String.raw`\begin{aligned}
 \left(S_N([x]_K)\right)_{11}
 &= \sum_{m=0}^{N}\frac{1}{m!}\left([x]_K^{\,m}\right)_{11}
-   \quad (\because \text{the sum and scalar multiple of matrices are taken entrywise}) \\
+   \quad (\because \text{the sum and scalar multiple of matrices are taken entrywise}\text{; for }K = \mathbb{C} \text{ by }\blkref{finite_sum_of_matrices_entrywise}) \\
 &= \sum_{m=0}^{N}\frac{1}{m!}\left([x^m]_K\right)_{11}
    \quad (\because \text{applying Step 1 to each term}) \\
 &= \sum_{m=0}^{N}\frac{x^m}{m!}
@@ -2501,7 +2537,7 @@ a
 &= xy
    \quad (\because \blkref{def_one_by_one_matrix}) \\
 &= yx
-   \quad (\because K \text{: commutativity of the product}) \\
+   \quad (\because K \text{: commutativity of the product}\text{; for }K = \mathbb{C} \text{ by }\blkref{complex_numbers_form_a_field}) \\
 &= \left([y]_K\right)_{11}\left([x]_K\right)_{11}
    \quad (\because \blkref{def_one_by_one_matrix}) \\
 &= \left([y]_K[x]_K\right)_{11}
@@ -2629,7 +2665,7 @@ S_0([0]_K)
 &= \frac{1}{0!}I
    \quad (\because \text{the definition of matrix powers } A^0 := I\text{. }\blkref{def_exp}) \\
 &= I
-   \quad (\because 0! = 1) \\
+   \quad (\because 0! = 1\text{; for }K = \mathbb{C} \text{ by }\blkref{scalar_multiple_by_one}) \\
 &= \left[I_{11}\right]_K
    \quad (\because \text{a matrix with 1 row and 1 column is determined by its entry alone. }\blkref{def_one_by_one_matrix}) \\
 &= [1]_K
@@ -2651,7 +2687,7 @@ S_N([0]_K)
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{the definition of matrix powers } A^0 := I\text{. }\blkref{def_exp}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because 0! = 1) \\
+   \quad (\because 0! = 1\text{; for }K = \mathbb{C} \text{ by }\blkref{scalar_multiple_by_one}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}O
    \quad (\because \text{above, } [0]_K^{\,m} = O\ (m \ge 1)) \\
 &= I + \sum_{m=1}^{N}O
@@ -3165,7 +3201,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \left(a + (-1)\,b\right)_{\mathbb{C}}
    \quad (\because \text{the sum chain above}) \\
 &= (a-b)_{\mathbb{C}}
-   \quad (\because \text{the arithmetic operations on real numbers})
+   \quad (\because \text{the arithmetic operations on real numbers}\text{. }\blkref{real_minus_one_times_is_negation})
 \end{aligned}`,
       ),
       paragraph([
@@ -3446,9 +3482,9 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \frac{\bigl(\exp(x) + \exp(-x)\bigr) - \bigl(\exp(x) - \exp(-x)\bigr)}{2}
 &&(\because\ \text{difference of fractions with equal denominators})\\
 &= \frac{2\exp(-x)}{2}
-&&(\because\ \text{simplifying the numerator})\\
+&&(\because\ \text{simplifying the numerator}\text{. }\blkref{real_sum_of_two_equal_terms_is_twice})\\
 &= \exp(-x)
-&&(\because\ \text{cancellation})
+&&(\because\ \text{cancellation}\text{. }\blkref{real_twice_quotient_by_two_is_original})
 \end{aligned}`,
       ),
       displayMath(
@@ -3459,9 +3495,9 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \frac{\bigl(\exp(x) + \exp(-x)\bigr) + \bigl(\exp(x) - \exp(-x)\bigr)}{2}
 &&(\because\ \text{sum of fractions with equal denominators})\\
 &= \frac{2\exp(x)}{2}
-&&(\because\ \text{simplifying the numerator})\\
+&&(\because\ \text{simplifying the numerator}\text{. }\blkref{real_sum_of_two_equal_terms_is_twice})\\
 &= \exp(x)
-&&(\because\ \text{cancellation})
+&&(\because\ \text{cancellation}\text{. }\blkref{real_twice_quotient_by_two_is_original})
 \end{aligned}`,
       ),
       displayMath(
@@ -3484,7 +3520,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 2\cosh x
 &= (\cosh x - \sinh x) + (\cosh x + \sinh x)
-&&(\because\ \text{simplifying the right-hand side})\\
+&&(\because\ \text{simplifying the right-hand side}\text{. }\blkref{real_sum_of_two_equal_terms_is_twice})\\
 &= \exp(-x) + \exp(x)
 &&(\because\ \text{the 2 equalities above})\\
 &> 0
@@ -3519,7 +3555,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 x>0
 &\Longrightarrow -x<0
-&&(\because\ \text{multiplying both sides by }-1<0\text{ reverses the inequality})\\
+&&(\because\ \text{multiplying both sides by }-1<0\text{ reverses the inequality}\text{. }\blkref{real_minus_one_times_is_negation}\text{, }\blkref{real_times_zero_is_zero})\\
 x>0
 &\Longrightarrow 0<x
 &&(\because\ \text{swapping the two sides of the same inequality})

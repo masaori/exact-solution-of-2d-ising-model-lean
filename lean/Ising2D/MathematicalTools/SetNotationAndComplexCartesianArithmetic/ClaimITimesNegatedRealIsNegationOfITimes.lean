@@ -24,7 +24,7 @@ theorem I_mul_real_neg_eq_neg_I_mul (θ : ℝ) :
     Complex.I * ((-θ : ℝ) : ℂ) = -(Complex.I * (θ : ℂ)) :=
   calc Complex.I * ((-θ : ℝ) : ℂ)
       = Complex.I * (((-1) * θ : ℝ) : ℂ) := by
-        rw [neg_one_mul]                          -- 1 行目: ℝ で `-a = (-1)a`（ℝ は体 `set_and_algebra_notation`、`a → θ`）
+        rw [real_minus_one_times_is_negation]                          -- 1 行目: ℝ で `-a = (-1)a`（ℝ は体 `set_and_algebra_notation`、`a → θ`）
     _ = Complex.I * (((-1 : ℝ) : ℂ) * (θ : ℂ)) := by
         rw [real_inclusion_mul]                   -- 2 行目: `real_inclusion_preserves_product`（`a → -1`, `b → θ`）を右辺から左辺へ
     _ = Complex.I * ((-1 : ℂ) * (θ : ℂ)) := by

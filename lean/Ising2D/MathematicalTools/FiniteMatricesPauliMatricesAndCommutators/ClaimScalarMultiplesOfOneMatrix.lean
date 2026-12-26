@@ -19,6 +19,7 @@
   本文の帰納法に対応する具体版、人手の名前だけの根拠「`ℂ` の有限和の分配律」は mathlib の `Finset.sum_mul` で出す。
 * 最後の「全ての成分が一致する」は `Matrix.ext`。人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
@@ -55,7 +56,7 @@ theorem finite_sum_smul_one_matrix_apply {m n : ℕ} (r : ℕ) (c : Fin (r + 1) 
   calc (∑ j, c j • A) i k
       = ∑ j, (c j • A) i k := finite_sum_of_matrices_entrywise r (fun j => c j • A) i k
     _ = ∑ j, c j * A i k := by simp only [matrix_smul_apply]                  -- `def_matrix_scalar_multiple` を `r` 個の項へ同時適用
-    _ = (∑ j, c j) * A i k := (Finset.sum_mul _ _ _).symm                     -- `ℂ` の有限和の分配律（mathlib の `Finset.sum_mul`）
+    _ = (∑ j, c j) * A i k := (finite_sum_complex_mul _ _).symm               -- `ℂ` の有限和の分配律
     _ = ((∑ j, c j) • A) i k := (matrix_smul_apply _ _ _ _).symm              -- `def_matrix_scalar_multiple`
 
 /-- **`finite_sum_of_scalar_multiples_of_one_matrix`**: `Σ_{j=1}^{r+1} (c_jA) = (Σ_{j=1}^{r+1} c_j)A`（人手の `r` は Lean の `r + 1`）。 -/

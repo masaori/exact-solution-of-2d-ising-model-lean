@@ -26,10 +26,11 @@
   続く `X - O = X + O = X` の 2 行は `matrix_sub_zero_matrix` の 2 段である。
 * `finite_sum_of_zero_matrices` の帰納法は、Lean では `r + 1` 項の和（`Fin (r + 1)` の上の和）について `r` の帰納法で書く。
   人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる。`def_finite_sum_of_matrices` の 2 つの式（`Σ_{j=1}^{1} X_j = X_1` と
-  `Σ_{j=1}^{r+1} X_j = (Σ_{j=1}^{r} X_j) + X_{r+1}`）は、`Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す
+  `Σ_{j=1}^{r+1} X_j = (Σ_{j=1}^{r} X_j) + X_{r+1}`）は、`Fin.sum_univ_one`・`finset_sum_fin_matrix_succ` で出す
   （mathlib の `Finset.sum` を人手の左から足す和の定義へ読み替える段で、計算の内容を委ねるものではない）。
 * 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
@@ -87,7 +88,7 @@ theorem matrix_sub_zero_matrix_apply {m n : ℕ} (X : Matrix (Fin m) (Fin n) ℂ
     _ = X i k + (-1) * (0 : ℂ) := by rw [neg_one_mul]                              -- `multiply_by_minus_one`
     _ = X i k + (⟨-1, 0⟩ : ℂ) * ⟨0, 0⟩ := by
         congr 1
-        exact congrArg₂ (· * ·) (Complex.ext (by simp) (by simp)) rfl             -- `inclusion_rr_to_cc`
+        exact congrArg₂ (· * ·) (by rw [← Complex.ofReal_one, ← Complex.ofReal_neg]; rfl) rfl             -- `inclusion_rr_to_cc`
     _ = X i k + ⟨(-1) * 0 - 0 * 0, (-1) * 0 + 0 * 0⟩ := rfl                       -- `definition_of_cc` の積
     _ = X i k + ⟨0 - 0 * 0, 0 + 0 * 0⟩ := by
         rw [real_times_zero_is_zero (-1)]                                          -- `real_times_zero_is_zero` を 2 箇所へ（`x → -1, -1`）
@@ -115,7 +116,7 @@ theorem finite_sum_of_zero_matrices {m n : ℕ} (r : ℕ) :
   | succ r ih =>
     calc ∑ _j : Fin (r + 1 + 1), (0 : Matrix (Fin m) (Fin n) ℂ)
         = (∑ _j : Fin (r + 1), (0 : Matrix (Fin m) (Fin n) ℂ)) + 0 :=
-          Fin.sum_univ_castSucc _                                          -- `def_finite_sum_of_matrices`
+          finset_sum_fin_matrix_succ _ _                                          -- `def_finite_sum_of_matrices`
       _ = 0 + 0 := by rw [ih]                                              -- 帰納法の仮定
       _ = 0 := matrix_add_zero_matrix 0                                    -- `matrix_plus_zero_matrix`（`X = O`）
 

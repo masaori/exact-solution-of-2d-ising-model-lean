@@ -3,6 +3,8 @@
 #     = ‖I‖^2 ( (Σ_{j=P_N}^{N} a^j/j!) E_N(b) + E_N(a) (Σ_{l=P_N}^{N} b^l/l!) )  (∵ E_N の定義)
 #     ≤ ‖I‖^2 ( R_{P_N-1}(a) E_N(b) + E_N(a) R_{P_N-1}(b) )    (∵ real_exp_series_converges (3)。N = 0 は空の和 0 と R_{P_N-1} ≥ 0)
 #     ≤ ‖I‖^2 ( R_{P_N-1}(a) E(b) + E(a) R_{P_N-1}(b) )        (∵ real_exp_series_converges (2)。R_{P_N-1} ≥ 0)
+# と、その前の段
+#   Σ_{Q_N∖D_N} ‖I‖^2 (a^j/j!・b^l/l!) = ‖I‖^2 Σ_{Q_N∖D_N} a^j/j!・b^l/l!      (∵ finite_sum_of_real_scalar_multiples)
 # を確かめる。P_N は 2j > N を満たす最小の整数 j。部分和は QQ で厳密に、E・R は ℝ の極限なので
 # RealIntervalField の区間で囲む（ℝ への脱出: E(a) は部分和の極限として ℝ にしか住まない）。
 # 等号の段は E_N の定義（QQ で厳密に一致）。(3) の段は p = P_N, q = N（P_N ≤ N のとき）を Σ_{j=P_N}^{N}・Σ_{l=P_N}^{N} に当て、
@@ -47,7 +49,13 @@ for a in [QQ(0), QQ(1)/2, QQ(2), QQ(9)/2]:
             rep.truth(le(RIF(partial(a, 0, N)), E(a)), f"(2) a={a}, N={N}")
             # (2) の段で掛かる因子 R_{P_N-1}(·) ≥ 0（(3) の前半）
             rep.truth(le(RIF(0), R(a, P - 1)) and le(RIF(0), R(b, P - 1)), f"R_(P_N-1) ≥ 0 a={a}, b={b}, N={N}")
+            # Q_N∖D_N（j, l ∈ {0,…,N}、j + l > N）の上の項
+            terms = [QQ(a) ** j / factorial(j) * QQ(b) ** l / factorial(l)
+                     for j in range(N + 1) for l in range(N + 1) if j + l > N]
             for normI2 in [AA(1), AA(4), AA(7)]:
+                # 定数倍を有限和の外へ出す段（厳密に）
+                rep.truth(sum((normI2 * t for t in terms), AA(0)) == normI2 * sum(terms, QQ(0)),
+                          f"定数倍を外へ出す段 a={a}, b={b}, N={N}, ‖I‖^2={normI2}")
                 # 等号の段: Σ_{j=0}^{N} a^j/j!・Σ_{l=0}^{N} b^l/l! を E_N(a)・E_N(b) と読む（QQ で厳密に）
                 EN_a = sum(QQ(a) ** m / factorial(m) for m in range(0, N + 1))
                 EN_b = sum(QQ(b) ** m / factorial(m) for m in range(0, N + 1))

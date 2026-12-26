@@ -68,10 +68,10 @@ theorem trace_linear {n : ℕ} (hd : 1 ≤ Fintype.card (Fin n)) (α β : ℂ) (
     _ = ∑ k, (α * A k k + β * B k k) := by
         refine Finset.sum_congr rfl fun k _ => ?_
         rw [matrix_smul_apply, matrix_smul_apply]                         -- `def_matrix_scalar_multiple`（二つの項へ同時に）
-    _ = ∑ k, α * A k k + ∑ k, β * B k k := Finset.sum_add_distrib
+    _ = ∑ k, α * A k k + ∑ k, β * B k k := finite_sum_of_complex_sums n _ _
                                     -- `ℂ` の加法の結合律・交換律による有限和の並べ替え（`complex_numbers_form_a_field`）
     _ = α * ∑ k, A k k + β * ∑ k, B k k := by
-        rw [Finset.mul_sum, Finset.mul_sum]                               -- `ℂ` の分配律（`complex_numbers_form_a_field`）
+        rw [complex_mul_finite_sum, complex_mul_finite_sum]                   -- `ℂ` の分配律（`complex_numbers_form_a_field`）
     _ = α * tensorPowTrace hd A + β * tensorPowTrace hd B := by
         rw [trace_eq_sum_diag hd A, trace_eq_sum_diag hd B]               -- `def_trace`
 
@@ -335,6 +335,14 @@ theorem idempotentAdaptedBasis_isBasis (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
     (matDim_spec _ (image_of_matrix_is_subspace Q)).choose_spec
     (matDim_spec _ (kernel_of_matrix_is_subspace Q)).choose_spec
 
+/-- `finite_sum_of_complex_zeros` を、項を番号 `1,…,m` で数えて有限集合の上の和へ当てる（項が無い和も含む）。 -/
+private theorem finset_sum_of_complex_zeros {ι : Type*} (s : Finset ι) : ∑ _k ∈ s, (0 : ℂ) = 0 := by
+  rw [← Finset.sum_coe_sort s fun _ => (0 : ℂ), ← s.equivFin.symm.sum_comp fun _ => (0 : ℂ)]
+  generalize s.card = m
+  cases m with
+  | zero => rw [Finset.univ_eq_empty, Finset.sum_empty]
+  | succ m => exact finite_sum_of_complex_zeros m
+
 /-- 人手 Step 2 の `D`: `D_{kl} := 1_ℂ`（`k = l ≤ r`）、`0_ℂ`（それ以外）。添字は `Fin (r + s)` で、`k ≤ r` は `0` 始まりの `k < r`。 -/
 def idempotentDiag (r s : ℕ) : Matrix (Fin (r + s)) (Fin (r + s)) ℂ :=
   fun k l => if k = l ∧ (k : ℕ) < r then 1 else 0
@@ -342,7 +350,7 @@ def idempotentDiag (r s : ℕ) : Matrix (Fin (r + s)) (Fin (r + s)) ℂ :=
 /-- **人手 `trace_of_idempotent` の Step 2**: `P := [v_1 ⋯ v_n]`（`mat_columnwise` の列に並べた行列。`P_{il} := (v_l)_i`）について
 `QP = PD`。成分 `(i, l)` ごとに人手の 11 行と 1 対 1 の `calc`。`mat_columnwise` の具体版 `matrix_mul_columns` は、
 `n` の添字を `Fin (Fintype.card n)` に付け替えて使う。`k = l` の項を分ける段は
-`Finset.add_sum_erase`（人手の「加法の結合律・交換律」）、`0_ℂ` の和を消す段は `Finset.sum_const_zero`（人手は根拠を書いていない）。 -/
+`Finset.add_sum_erase`（人手の「加法の結合律・交換律」）、`0_ℂ` の和を消す段は `finite_sum_of_complex_zeros` の具体版（`finset_sum_of_complex_zeros`）。 -/
 theorem idempotent_mul_columns_eq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
     Q * Matrix.of (fun j l => idempotentAdaptedBasis Q l j 0)
       = Matrix.of (fun j l => idempotentAdaptedBasis Q l j 0)
@@ -372,7 +380,7 @@ theorem idempotent_mul_columns_eq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
         rw [show D k l = 0 from if_neg fun h => (Finset.ne_of_mem_erase hk) h.1]  -- `k ≠ l` では `D_{kl} = 0_ℂ`
     _ = P i l * D l l + ∑ _k ∈ Finset.univ.erase l, (0 : ℂ) := by
         simp only [complex_times_zero_is_zero]                                   -- `complex_times_zero_is_zero`
-    _ = P i l * D l l := by rw [Finset.sum_const_zero, complex_numbers_form_a_field_add_zero]  -- `0_ℂ` は加法の単位元
+    _ = P i l * D l l := by rw [finset_sum_of_complex_zeros, complex_numbers_form_a_field_add_zero]  -- `0_ℂ` は加法の単位元
     _ = v l i 0 * D l l := rfl                                                   -- `P` の定め方
     _ = (if (l : ℕ) < r then v l i 0 * 1 else v l i 0 * 0) := by                 -- `D` の定め方
         by_cases hl : (l : ℕ) < r
@@ -489,7 +497,7 @@ theorem trace_of_idempotent (hd : 1 ≤ Fintype.card n) (Q : Matrix n n ℂ) (hQ
         congr 1
         · exact Finset.sum_congr rfl fun k _ => if_pos ⟨rfl, k.isLt⟩
         · exact Finset.sum_congr rfl fun k _ => if_neg fun h => by simp at h
-    _ = ∑ _k : Fin r, (1 : ℂ) := by rw [Finset.sum_const_zero, complex_numbers_form_a_field_add_zero]   -- `0_ℂ` は加法の単位元
+    _ = ∑ _k : Fin r, (1 : ℂ) := by rw [finset_sum_of_complex_zeros, complex_numbers_form_a_field_add_zero]   -- `0_ℂ` は加法の単位元
     _ = (r : ℂ) := by                                       -- `r` の定め方と、主張の右辺の読み方（`1_ℂ` を `r` 個足した元）
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_one]
 

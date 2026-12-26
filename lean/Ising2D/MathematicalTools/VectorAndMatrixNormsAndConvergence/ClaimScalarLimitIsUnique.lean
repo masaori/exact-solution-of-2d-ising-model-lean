@@ -61,9 +61,7 @@ theorem norm_oneByOneReal (w : ℝ) : ‖oneByOneReal w‖ = |w| := by
         exact Real.rpow_two _                         -- `def_matrix_norm` を `n = 1` で
     _ = Real.sqrt (‖oneByOneReal w 0 0‖ ^ 2) := by
         rw [Fin.sum_univ_one, Fin.sum_univ_one]       -- 和は `i = j = 1` の 1 項だけ
-    _ = Real.sqrt (|w| ^ 2) := by
-        rw [Real.norm_eq_abs]
-        rfl                                           -- `def_one_by_one_matrix`
+    _ = Real.sqrt (|w| ^ 2) := rfl                    -- `def_one_by_one_matrix`
     _ = |w| := (sqrt_nonnegative_existence_uniqueness _ (sq_nonneg _)).unique
         (real_sqrt_nonneg_and_sq _ (sq_nonneg _)) ⟨abs_nonneg w, rfl⟩
 

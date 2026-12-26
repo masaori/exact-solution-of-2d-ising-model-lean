@@ -33,6 +33,9 @@
 
 必要十分版は置かない。主張はこのノルムの式についての評価と実数の完備性で、取り払える構造は無い。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsoluteValueOfRealOrComplexBasicProperties
@@ -52,14 +55,17 @@ variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n]
 theorem real_or_complex_norm_sq_components (z : 𝕂) :
     ‖z‖ ^ 2 = RCLike.re z ^ 2 + RCLike.im z ^ 2 := by
   rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
-  · rw [RCLike.im_eq_zero hI]
-    rw [← RCLike.re_add_im z, RCLike.im_eq_zero hI, hI]
-    simp [sq_abs]
+  · have hz : ((RCLike.re z : ℝ) : 𝕂) = z := (RCLike.realRingEquiv hI).symm_apply_apply z
+    calc ‖z‖ ^ 2 = ‖((RCLike.re z : ℝ) : 𝕂)‖ ^ 2 := by rw [hz]
+      _ = |RCLike.re z| ^ 2 := by rw [RCLike.norm_ofReal]
+      _ = RCLike.re z ^ 2 := square_of_real_absolute_value _
+      _ = RCLike.re z ^ 2 + 0 := (add_zero _).symm
+      _ = RCLike.re z ^ 2 + 0 ^ 2 := by rw [square_of_real_number_is_product 0, real_times_zero_is_zero]
+      _ = RCLike.re z ^ 2 + RCLike.im z ^ 2 := by rw [RCLike.im_eq_zero hI z]
   · have hnorm := RCLike.norm_to_complex z
     have hsq := abs_basic_properties_sq (RCLike.re z) (RCLike.im z)
     have hrepr : (⟨RCLike.re z, RCLike.im z⟩ : ℂ) =
-        (RCLike.re z : ℂ) + (RCLike.im z : ℂ) * Complex.I := by
-      apply Complex.ext <;> simp
+        (RCLike.re z : ℂ) + (RCLike.im z : ℂ) * Complex.I := Complex.mk_eq_add_mul_I _ _
     rw [hrepr, hnorm] at hsq
     exact hsq
 
@@ -71,13 +77,14 @@ theorem matrix_completeness_sub_components (z w : 𝕂) :
   rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
   · constructor
     · exact map_sub RCLike.re z w
-    · simp [RCLike.im_eq_zero hI]
+    · rw [RCLike.im_eq_zero hI, RCLike.im_eq_zero hI, RCLike.im_eq_zero hI]
+      exact (real_minus_zero_is_self 0).symm
   · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
+    have hinv : w + e.symm (-(e w)) = 0 := by
+      apply e.injective
+      rw [map_add, e.apply_symm_apply, complex_numbers_form_a_field_add_neg, map_zero]
     have hneg : e (-w) = -(e w) := by
-      apply add_left_cancel (a := e w)
-      calc e w + e (-w) = e (w + -w) := (map_add e w (-w)).symm
-        _ = 0 := by rw [add_neg_cancel, map_zero]
-        _ = e w + -(e w) := (complex_numbers_form_a_field_add_neg (e w)).symm
+      rw [neg_eq_of_add_eq_zero_right hinv, e.apply_symm_apply]
     have hsub : e (z - w) = e z - e w := by
       rw [sub_eq_add_neg, map_add, hneg, sub_eq_add_neg]
     constructor
@@ -96,12 +103,12 @@ theorem matrix_completeness_tendsto_zero_of_sq (u : ℕ → ℝ) (hu : ∀ N, 0 
   refine ⟨N₀, fun N hN => ?_⟩
   have hsq : u N ^ 2 < ε ^ 2 := by
     have := hN₀ N hN
-    rwa [Real.dist_eq, sub_zero, abs_of_nonneg (sq_nonneg _)] at this
+    rwa [Real.dist_eq, real_minus_zero_is_self, abs_of_nonneg (sq_nonneg _)] at this
   have hlt : u N < ε := by
     by_contra hge
     exact absurd (nonnegative_real_square_is_monotone hε.le (hu N) (not_lt.1 hge)) (not_le.2 hsq)
                                                             -- `matrix_norm_triangle_inequality` の Step 0
-  rwa [Real.dist_eq, sub_zero, abs_of_nonneg (hu N)]
+  rwa [Real.dist_eq, real_minus_zero_is_self, abs_of_nonneg (hu N)]
 
 /-- 人手 Step 2 の評価: `z = (x, y) ∈ K` について `|x| ≤ |z|`。
 `|z|² = x² + y² ≥ x² = |x|²` と `matrix_norm_triangle_inequality` の Step 0。 -/
@@ -157,11 +164,10 @@ theorem matrix_completeness_scalar (z : ℕ → 𝕂)
       _ < ε := hN₀ N hN M hM
   -- `ℝ` の完備性
   obtain ⟨x, hx⟩ := cauchySeq_tendsto_of_complete hre
-  obtain ⟨y, hy⟩ := cauchySeq_tendsto_of_complete him
-  -- 極限 `w := (x, y)`。`K = ℝ`（`i = 0`）では虚部がいつも `0` なので `y = 0` で、`w = x`
-  have hlim : ∀ w : 𝕂, RCLike.re w = x → RCLike.im w = y →
+  -- 極限 `w := (x, y)`。`K = ℝ`（`i = 0`）では虚部がいつも `0` なので `y := 0` に取り、`w = x`
+  have hlim : ∀ (w : 𝕂) (y : ℝ), Tendsto (fun N => RCLike.im (z N)) atTop (𝓝 y) → RCLike.re w = x → RCLike.im w = y →
       Tendsto (fun N => ‖z N - w‖) atTop (𝓝 0) := by
-    intro w hwx hwy
+    intro w y hy hwx hwy
     refine matrix_completeness_tendsto_zero_of_sq _ (fun N => norm_nonneg _) ?_
     have hsq : ∀ N, ‖z N - w‖ ^ 2 = (RCLike.re (z N) - x) ^ 2 + (RCLike.im (z N) - y) ^ 2 := fun N =>
       calc ‖z N - w‖ ^ 2
@@ -175,12 +181,16 @@ theorem matrix_completeness_scalar (z : ℕ → 𝕂)
     have h0 : Tendsto (fun N => (RCLike.re (z N) - x) ^ 2 + (RCLike.im (z N) - y) ^ 2) atTop
         (𝓝 ((x - x) ^ 2 + (y - y) ^ 2)) :=
       ((hx.sub_const x).pow 2).add ((hy.sub_const y).pow 2)  -- `x_N → x` と `y_N → y`
-    simpa using h0
+    have hv : (x - x) ^ 2 + (y - y) ^ 2 = 0 := by
+      rw [sub_self, sub_self, square_of_real_number_is_product 0, real_times_zero_is_zero, add_zero]
+    rwa [hv] at h0
   rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
   · have h0 : ∀ v : 𝕂, RCLike.im v = 0 := RCLike.im_eq_zero hI
-    have hy0 : y = 0 := tendsto_nhds_unique hy (by simp only [h0]; exact tendsto_const_nhds)
-    exact ⟨(x : 𝕂), hlim _ (RCLike.ofReal_re x) (by rw [h0, hy0])⟩
-  · exact ⟨(x : 𝕂) + (y : 𝕂) * RCLike.I, hlim _ (by simp [hI]) (by simp [hI])⟩   -- `w = (x, y)` の成分
+    exact ⟨(x : 𝕂), hlim _ 0 (by simp only [h0]; exact tendsto_const_nhds) (RCLike.ofReal_re x) (h0 _)⟩
+  · obtain ⟨y, hy⟩ := cauchySeq_tendsto_of_complete him
+    exact ⟨(x : 𝕂) + (y : 𝕂) * RCLike.I, hlim _ y hy
+      (by rw [map_add, RCLike.ofReal_re, RCLike.re_ofReal_mul, RCLike.I_re, real_times_zero_is_zero, add_zero])
+      (by rw [map_add, RCLike.ofReal_im, RCLike.im_ofReal_mul, hI, mul_one, zero_add])⟩   -- `w = (x, y)` の成分
 
 section Frobenius
 
@@ -191,11 +201,11 @@ theorem matrix_completeness_entry_le (A : Matrix n n 𝕂) (i j : n) : ‖A i j�
   have hsq : ‖A i j‖ ^ 2 ≤ ‖A‖ ^ 2 :=
     calc ‖A i j‖ ^ 2
         ≤ ∑ l, ‖A i l‖ ^ 2 :=
-          Finset.single_le_sum (f := fun l => ‖A i l‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ j)
+          finite_sum_of_nonnegative_reals_ge_term_fintype (fun l => ‖A i l‖ ^ 2) (fun _ => sq_nonneg _) j
       _ ≤ ∑ k, ∑ l, ‖A k l‖ ^ 2 :=
-          Finset.single_le_sum (f := fun k => ∑ l, ‖A k l‖ ^ 2)
-            (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ i)
-                                                            -- 非負項の有限和は各項以上
+          finite_sum_of_nonnegative_reals_ge_term_fintype (fun k => ∑ l, ‖A k l‖ ^ 2)
+            (fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) i
+                                                            -- `finite_sum_of_nonnegative_reals_is_at_least_each_term`
       _ = ‖A‖ ^ 2 := (matrix_norm_sq_eq_sum_sq A).symm       -- 行列ノルムの定義
   exact nonnegative_real_order_from_squares (norm_nonneg _) (norm_nonneg _) hsq
                                                             -- `matrix_norm_triangle_inequality` の Step 0
@@ -263,11 +273,11 @@ theorem matrix_completeness_series (B : ℕ → Matrix n n 𝕂) (hB : Summable 
     refine ⟨N₀, fun N hN M hM => ?_⟩
     rcases le_total M N with hMN | hNM
     · calc ‖S N - S M‖ ≤ T N - T M := hdiff N M hMN
-        _ ≤ |T N - T M| := le_abs_self _
+        _ ≤ |T N - T M| := real_number_is_at_most_its_absolute_value _
         _ < ε := by rw [← Real.dist_eq]; exact hN₀ N hN M hM
     · calc ‖S N - S M‖ = ‖S M - S N‖ := by rw [← norm_neg, neg_sub]
         _ ≤ T M - T N := hdiff M N hNM
-        _ ≤ |T M - T N| := le_abs_self _
+        _ ≤ |T M - T N| := real_number_is_at_most_its_absolute_value _
         _ < ε := by rw [← Real.dist_eq]; exact hN₀ M hM N hN
   -- (1) より極限 `S` が存在する
   obtain ⟨S₀, hS₀⟩ := matrix_completeness_cauchy S hSc

@@ -29,7 +29,7 @@
   `matrix_conjTranspose_mul`（`ClaimStarPreservesNormAndLimits.lean`）を引く。`mat_mult_associative` は具体版 `mat_mult_associative`
   （`ClaimMatMultAssociative.lean`。行列と数ベクトルの積では同じファイルの `q = 1` の場合 `mat_mult_associative_mulVec`）を 1 段に 1 回ずつ引く。
 - 人手の鎖の「分配律を項の数だけ繰り返す」「加法の結合律・交換律による有限和の順序の入れ替え」（`complex_numbers_form_a_field`）は、
-  mathlib の `Finset.mul_sum`・`Finset.sum_mul`・`Finset.sum_comm` を、人手と同じ 1 行に当たる段の中でだけ使う。
+  `complex_mul_finite_sum`・`finite_sum_complex_mul`（複素数の分配律を有限個の項へ順に当てる補題）と mathlib の `Finset.sum_comm` を、人手と同じ 1 行に当たる段の中でだけ使う。
 - 人手の `n ∈ ℤ_{≥1}` は `0 < n` として仮定に置く。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -57,7 +57,7 @@ theorem conjugate_bilinear_value_of_congruence {n : ℕ} (hn : 0 < n) (A B : Mat
     _ = ∑ k, ∑ l, (star (x k) * ∑ j, star (B j k) * ∑ m, A j m * B m l) * y l := by
         simp only [matrix_mul_apply_sum A B]                                      -- `mat_mult` を各項へ
     _ = ∑ k, ∑ l, ∑ j, ∑ m, (star (x k) * (star (B j k) * (A j m * B m l))) * y l := by
-        simp only [Finset.mul_sum, Finset.sum_mul]                                -- 分配律を項の数だけ繰り返す
+        simp only [complex_mul_finite_sum, finite_sum_complex_mul]                           -- 分配律を項の数だけ繰り返す
     _ = ∑ k, ∑ l, ∑ j, ∑ m, star (x k) * star (B j k) * A j m * B m l * y l := by
         simp only [← complex_numbers_form_a_field_mul_assoc]                                        -- 積の結合律を各項へ
     _ = ∑ j, ∑ m, ∑ k, ∑ l, star (x k) * star (B j k) * A j m * B m l * y l := by
@@ -74,7 +74,8 @@ theorem conjugate_bilinear_value_of_congruence {n : ℕ} (hn : 0 < n) (A B : Mat
     _ = ∑ j, ∑ m, (∑ k, star (B j k) * star (x k)) * A j m * (∑ l, B m l * y l) := by
         -- 分配律を項の数だけ繰り返す
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun m _ => ?_
-        rw [Finset.sum_mul, Finset.sum_mul_sum]
+        rw [finite_sum_complex_mul, finite_sum_complex_mul]
+        exact Finset.sum_congr rfl fun k _ => (complex_mul_finite_sum _ _).symm
     _ = ∑ j, ∑ m, (∑ k, star (B j k * x k)) * A j m * (∑ l, B m l * y l) := by
         simp only [complex_conjugate_of_product_eq]                                    -- `complex_conjugate_of_product` を各項へ
     _ = ∑ j, ∑ m, star (∑ k, B j k * x k) * A j m * (∑ l, B m l * y l) := by
@@ -93,7 +94,7 @@ theorem conjTranspose_conjTranspose_apply {n : ℕ} (B : Matrix (Fin n) (Fin n) 
     _ = star (⟨(B k l).re, -(B k l).im⟩ : ℂ) := congrArg star (complex_star_mk (B k l).re (B k l).im)
                                                                                   -- `def_complex_conjugate`
     _ = ⟨(B k l).re, -(-(B k l).im)⟩ := complex_star_mk _ _                         -- `def_complex_conjugate`
-    _ = ⟨(B k l).re, (B k l).im⟩ := by rw [neg_neg]                              -- `ℝ` で `-(-b) = b`
+    _ = ⟨(B k l).re, (B k l).im⟩ := by rw [real_double_negation]                              -- `ℝ` で `-(-b) = b`
     _ = B k l := rfl                                                              -- `B_{kl} = (a,b)` の置き方
 
 /-- 人手の準備の `(B^*)^* = B`（全ての成分が等しい）。 -/
@@ -109,7 +110,7 @@ theorem mulVec_zero_apply {n : ℕ} (B' : Matrix (Fin n) (Fin n) ℂ) (k : Fin n
     _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [complex_times_zero_is_zero]       -- `complex_times_zero_is_zero` を各項へ
     _ = 0 := by                                                                 -- `finite_sum_of_complex_zeros`
       cases n with
-      | zero => simp
+      | zero => rw [Finset.univ_eq_empty, Finset.sum_empty]
       | succ m => exact finite_sum_of_complex_zeros m
     _ = (0 : Fin n → ℂ) k := (vec_zero_apply k).symm                              -- `def_zero_matrix`
 

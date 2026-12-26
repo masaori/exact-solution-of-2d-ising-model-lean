@@ -3,6 +3,9 @@
 正本: `structured-latex/content/002_linear_space_general.ts` の `real_finite_sequence_cauchy_schwarz`。
 非負二次式に `R/Q` を代入する本文の証明に対応する。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -18,9 +21,8 @@ theorem real_finite_sum_cauchy_schwarz {α : Type*} (s : Finset α) (u v : α �
     have hv : ∀ k ∈ s, v k = 0 := fun k hk =>
       pow_eq_zero_iff (two_ne_zero) |>.1
         ((Finset.sum_eq_zero_iff_of_nonneg (fun k _ => sq_nonneg (v k))).1 hQ.symm k hk)
-    have hR : ∑ k ∈ s, u k * v k = 0 := Finset.sum_eq_zero fun k hk => by rw [hv k hk, mul_zero]
-    rw [hR, ← hQ]
-    norm_num
+    have hR : ∑ k ∈ s, u k * v k = 0 := Finset.sum_eq_zero fun k hk => by rw [hv k hk, real_times_zero_is_zero]
+    rw [hR, ← hQ, real_times_zero_is_zero, square_of_real_number_is_product 0, real_times_zero_is_zero]
   · -- `Q > 0`
     set P := ∑ k ∈ s, u k ^ 2
     set Q := ∑ k ∈ s, v k ^ 2
@@ -32,7 +34,9 @@ theorem real_finite_sum_cauchy_schwarz {α : Type*} (s : Finset α) (u v : α �
         _ = ∑ k ∈ s, (u k ^ 2 - 2 * t * (u k * v k) + t ^ 2 * v k ^ 2) :=
             Finset.sum_congr rfl fun k _ => by ring        -- 分配律
         _ = P - 2 * t * R + t ^ 2 * Q := by                 -- `P, Q, R` の置き方と有限和の分解
-            rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+            simp only [P, Q, R, ← Finset.sum_coe_sort s]
+            rw [finite_sum_of_real_sums_fintype, finite_sum_of_real_differences_fintype,
+              finite_sum_of_real_scalar_multiples_fintype, finite_sum_of_real_scalar_multiples_fintype]
     have hQne : Q ≠ 0 := hQ.ne'
     have h1 : 0 ≤ P - R ^ 2 / Q :=
       calc (0 : ℝ)

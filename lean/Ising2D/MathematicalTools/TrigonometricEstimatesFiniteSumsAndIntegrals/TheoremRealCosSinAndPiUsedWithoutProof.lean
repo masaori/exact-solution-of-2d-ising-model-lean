@@ -44,8 +44,8 @@ theorem imported_real_sin_pi_sub (θ : ℝ) : Real.sin (Real.pi - θ) = Real.sin
 /-- **人手 `real_cos_sin_and_pi_used_without_proof`**: 半角の公式。 -/
 theorem imported_real_cos_half_angle (θ : ℝ) :
     Real.cos θ = 1 - 2 * Real.sin (θ / 2) ^ 2 := by
-  simpa only [mul_div_cancel₀ θ (by norm_num : (2 : ℝ) ≠ 0)] using
-    Real.cos_two_mul_eq_one_sub (θ / 2)
+  have harg : θ = 2 * (θ / 2) := by ring
+  exact (congrArg Real.cos harg).trans (Real.cos_two_mul_eq_one_sub (θ / 2))
 
 /-- **人手 `real_cos_sin_and_pi_used_without_proof`**: 余弦と正弦の二乗の上界。 -/
 theorem imported_real_cos_le_one (θ : ℝ) : Real.cos θ ≤ 1 := Real.cos_le_one θ

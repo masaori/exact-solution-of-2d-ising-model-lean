@@ -1196,12 +1196,12 @@ q(t)
 +\sum_{k=1}^{n}\sum_{l=1}^{n} t\,y_kP_{kl}x_l\\
 &\qquad+\sum_{k=1}^{n}\sum_{l=1}^{n} t\,x_kP_{kl}y_l
 +\sum_{k=1}^{n}\sum_{l=1}^{n} t^2\,x_kP_{kl}x_l
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律・可換律による有限和の項の並べ替え}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律・可換律による有限和の項の並べ替え}\text{。}\blkref{finite_sum_of_real_sums}\bigr)\\
 &=\sum_{k=1}^{n}\sum_{l=1}^{n} y_kP_{kl}y_l
 +t\sum_{k=1}^{n}\sum_{l=1}^{n} y_kP_{kl}x_l\\
 &\qquad+t\sum_{k=1}^{n}\sum_{l=1}^{n} x_kP_{kl}y_l
 +t^2\sum_{k=1}^{n}\sum_{l=1}^{n} x_kP_{kl}x_l
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律で}\ t,\ t^2\ \text{を有限和の外へ出す}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律で}\ t,\ t^2\ \text{を有限和の外へ出す}\text{。}\blkref{finite_sum_of_real_scalar_multiples}\bigr)\\
 &=y^\top Py+t\,y^\top Px+t\,x^\top Py+t^2\,x^\top Px
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &=y^\top Py+t\,y^\top Px+t\,y^\top Px+t^2\,x^\top Px
@@ -1246,7 +1246,7 @@ q(t)
 &=a\left(-\frac{b}{a}\right)^2+2b\left(-\frac{b}{a}\right)+c
 &&\bigl(\because\ \text{上の}\ q(t)\ \text{の表示へ}\ t=-b/a\ \text{を代入}\bigr)\\
 &=\frac{b^2}{a}-\frac{2b^2}{a}+c
-&&\bigl(\because\ a\neq0\ \text{のもとでの}\ \mathbb{R}\ \text{の四則演算}\bigr)\\
+&&\bigl(\because\ a\neq0\ \text{のもとでの}\ \mathbb{R}\ \text{の四則演算}\text{。}\blkref{real_times_negation_is_negation_of_product}\bigr)\\
 &=c-\frac{b^2}{a}
 &&\bigl(\because\ \mathbb{R}\ \text{の四則演算}\bigr)
 \end{aligned}`),
@@ -1275,7 +1275,7 @@ q(t_0)
 &=2b\left(-\frac{c+1}{2b}\right)+c
 &&\bigl(\because\ q(t)=2bt+c\ \text{へ}\ t=t_0\ \text{を代入}\bigr)\\
 &=-(c+1)+c
-&&\bigl(\because\ b\neq0\ \text{のもとでの}\ \mathbb{R}\ \text{の四則演算}\bigr)\\
+&&\bigl(\because\ b\neq0\ \text{のもとでの}\ \mathbb{R}\ \text{の四則演算}\text{。}\blkref{real_times_negation_is_negation_of_product}\bigr)\\
 &=-1
 &&\bigl(\because\ \mathbb{R}\ \text{の四則演算}\bigr)\\
 &<0

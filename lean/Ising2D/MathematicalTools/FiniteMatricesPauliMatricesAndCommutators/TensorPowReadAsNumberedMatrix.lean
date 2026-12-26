@@ -13,6 +13,7 @@
 演算の成分の式（`def_matrix_sum`・`def_matrix_negation`・`def_matrix_difference`・`def_matrix_scalar_multiple`・`mat_mult`・
 `def_finite_sum_of_matrices`・`def_finite_product_of_matrices`・`def_sum_over_binary_words`）を両側で並べる。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
@@ -78,13 +79,13 @@ theorem numberedMatrix_mul
     rfl
 
 /-- 本文にブロックの無い補助（`def_finite_sum_of_matrices`）: `r + 1` 項の有限和を番号で読むと、番号で読んだ行列の有限和である。
-`r` についての帰納法（`Fin.sum_univ_one`・`Fin.sum_univ_castSucc` が本文の有限和の 2 つの式）。 -/
+`r` についての帰納法（`Fin.sum_univ_one`・`finset_sum_fin_matrix_succ` が本文の有限和の 2 つの式）。 -/
 theorem numberedMatrix_finite_sum :
     ∀ (r : ℕ) (X : Fin (r + 1) → TensorPow M),
       numberedMatrix σ (∑ j, X j) = ∑ j, numberedMatrix σ (X j)
   | 0, X => by rw [Fin.sum_univ_one, Fin.sum_univ_one]
   | r + 1, X => by
-    rw [Fin.sum_univ_castSucc X, Fin.sum_univ_castSucc (fun j => numberedMatrix σ (X j)), numberedMatrix_add,
+    rw [finset_sum_fin_matrix_succ _ X, finset_sum_fin_matrix_succ _ (fun j => numberedMatrix σ (X j)), numberedMatrix_add,
       numberedMatrix_finite_sum r (fun j => X j.castSucc)]
 
 /-- 本文にブロックの無い補助（`def_finite_product_of_matrices`）: 有限積を番号で読むと、番号で読んだ行列の有限積である。`r` についての帰納法。 -/

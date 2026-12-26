@@ -92,7 +92,7 @@ export default defineBlocks([
 &= \sum_{k=1}^{n} \bigl(\alpha A_{kk} + \beta B_{kk}\bigr)
 &&(\because \blkref{def_matrix_scalar_multiple}) \\
 &= \sum_{k=1}^{n} \alpha A_{kk} + \sum_{k=1}^{n} \beta B_{kk}
-&&(\because \mathbb{C}\ \text{の加法の結合法則・交換法則による有限和の並べ替え。}\blkref{complex_numbers_form_a_field}) \\
+&&(\because \mathbb{C}\ \text{の加法の結合法則・交換法則による有限和の並べ替え。}\blkref{complex_numbers_form_a_field}\text{。}\blkref{finite_sum_of_complex_sums}) \\
 &= \alpha \sum_{k=1}^{n} A_{kk} + \beta \sum_{k=1}^{n} B_{kk}
 &&(\because \mathbb{C}\ \text{の分配法則。}\blkref{complex_numbers_form_a_field}) \\
 &= \alpha\,\mathrm{tr}(A) + \beta\,\mathrm{tr}(B)
@@ -596,7 +596,7 @@ Qv_j
 &= P_{il}\,D_{ll} + \sum_{k \neq l} 0_{\mathbb{C}}
 &&(\because\ \blkref{complex_times_zero_is_zero})\\
 &= P_{il}\,D_{ll}
-&&(\because\ 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field})\\
+&&(\because\ 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}\text{。}\blkref{finite_sum_of_complex_zeros})\\
 &= (v_l)_i\,D_{ll}
 &&(\because\ P\ \text{の定め方})\\
 &= \begin{cases}
@@ -649,7 +649,7 @@ Qv_j
 &= \sum_{k=1}^{r} 1_{\mathbb{C}} + \sum_{k=r+1}^{n} 0_{\mathbb{C}}
 &&(\because\ D\ \text{の定め方})\\
 &= \sum_{k=1}^{r} 1_{\mathbb{C}}
-&&(\because\ 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field})\\
+&&(\because\ 0_{\mathbb{C}}\ \text{は加法の単位元。}\blkref{complex_numbers_form_a_field}\text{。}\blkref{finite_sum_of_complex_zeros})\\
 &= \dim_{\mathbb{C}} \mathrm{im}\,Q
 &&(\because\ r\ \text{の定め方と、主張の右辺の読み方})
 \end{aligned}`),
@@ -1582,7 +1582,7 @@ A^1
 &= \sqrt{\textstyle\sum_{k=1}^{n}\sum_{l=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
 &&(\because\ \blkref{abs_of_complex_conjugate}\ \text{を各項へ})\\
 &= \sqrt{\textstyle\sum_{l=1}^{n}\sum_{k=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
-&&(\because\ \mathbb{R}\ \text{の有限和の順序の入れ替え})\\
+&&(\because\ \mathbb{R}\ \text{の有限和の順序の入れ替え}\text{。}\blkref{finite_double_sum_of_real_numbers_interchange})\\
 &= \|A\|
 &&(\because\ \blkref{def_matrix_norm}\ \text{の}\ i = l,\ j = k)
 \end{aligned}`,
@@ -1690,7 +1690,7 @@ A^1
 &= \sqrt{\textstyle\sum_{k=1}^{n}\sum_{l=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
 &&(\because\ \blkref{def_matrix_transpose}\ (m, n \to n,\ B \to A,\ p \to k,\ q \to l)\ \text{を各項へ})\\
 &= \sqrt{\textstyle\sum_{l=1}^{n}\sum_{k=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
-&&(\because\ \mathbb{R}\ \text{の有限和の順序の入れ替え})\\
+&&(\because\ \mathbb{R}\ \text{の有限和の順序の入れ替え}\text{。}\blkref{finite_double_sum_of_real_numbers_interchange})\\
 &= \|A\|
 &&(\because\ \blkref{def_matrix_norm}\ \text{の}\ i = l,\ j = k)
 \end{aligned}`,
@@ -1934,7 +1934,7 @@ x^*\bigl(B^*(AB)\bigr)y
 &= (a,-(-b))
 &&(\because\ \blkref{def_complex_conjugate})\\
 &= (a,b)
-&&(\because\ \mathbb{R}\ \text{で}\ -(-b) = b)\\
+&&(\because\ \mathbb{R}\ \text{で}\ -(-b) = b\text{。}\blkref{real_double_negation})\\
 &= B_{kl}
 &&(\because\ B_{kl} = (a,b)\ \text{の置き方})
 \end{aligned}`),
@@ -2122,7 +2122,7 @@ x^*Ix
       displayMath(String.raw`\begin{aligned}
 \sum_{k=1}^{n} |x_k|^2
 &\ge |x_{k_0}|^2
-&&(\because\ k \ne k_0\ \text{の項は実数の二乗で}\ \ge 0)\\
+&&(\because\ k \ne k_0\ \text{の項は実数の二乗で}\ \ge 0\text{。}\blkref{finite_sum_of_nonnegative_reals_is_at_least_each_term})\\
 &> 0
 &&(\because\ \text{非零の実数の二乗は正})
 \end{aligned}`),
@@ -2201,7 +2201,7 @@ x^*(\alpha_{\mathbb{C}}A)x
 &= (\alpha r - 0\cdot 0,\ \alpha\cdot 0 + 0\cdot r)
 &&(\because\ \blkref{definition_of_cc}\ \text{の積})\\
 &= (\alpha r,\ 0)
-&&(\because\ \mathbb{R}\ \text{の四則})\\
+&&(\because\ \mathbb{R}\ \text{の四則}\text{。}\blkref{real_times_zero_is_zero}\text{、}\blkref{real_zero_times_is_zero}\text{、}\blkref{real_minus_zero_is_self})\\
 &= (\alpha r)_{\mathbb{C}}
 &&(\because\ \blkref{inclusion_rr_to_cc})
 \end{aligned}`),
@@ -2209,6 +2209,7 @@ x^*(\alpha_{\mathbb{C}}A)x
         math(String.raw`\alpha, r \in \mathbb{R}_{>0}`),
         " なので ",
         math(String.raw`\alpha r \in \mathbb{R}_{>0}`),
+        "（", ref("real_product_of_positives_is_positive"), "）",
         "（正の実数の積は正）であり、",
         math(String.raw`x^*(\alpha_{\mathbb{C}}A)x \in \mathbb{R}_{>0}`),
         " である。よって ",
@@ -2562,8 +2563,8 @@ SS^{m+1}
         "、",
         ref("inclusion_rr_to_cc"),
         "）と置く。",
-        ref("def_matrix_sum"),
-        " を項の数についての帰納法で、",
+        ref("finite_sum_of_matrices_entrywise"),
+        " と、",
         ref("def_matrix_scalar_multiple"),
         " を各項へ当てはめると、",
         math(String.raw`k, l \in \{1,\dots,n\}`),
@@ -2760,8 +2761,8 @@ SS^{m+1}
         "、",
         ref("inclusion_rr_to_cc"),
         "）と置く。",
-        ref("def_matrix_sum"),
-        " を項の数についての帰納法で、",
+        ref("finite_sum_of_matrices_entrywise"),
+        " と、",
         ref("def_matrix_scalar_multiple"),
         " を各項へ当てはめると、",
         math(String.raw`k, l \in \{1,\dots,n\}`),

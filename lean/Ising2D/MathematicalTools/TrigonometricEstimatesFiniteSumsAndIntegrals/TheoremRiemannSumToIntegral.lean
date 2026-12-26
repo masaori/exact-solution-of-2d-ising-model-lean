@@ -28,6 +28,10 @@
 
 Lean の `Tendsto` は `dist < ε` の形なので、Step 6 の結論（`≤ ε`）は人手の議論を `ε/2` で行って `< ε` へ移す。
 -/
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -49,6 +53,11 @@ theorem sum_Icc_one_eq_sum_range (f : ℕ → ℝ) (M : ℕ) :
   | succ n ih =>
     rw [Finset.sum_range_succ, ← ih, ← Finset.Ico_add_one_right_eq_Icc,
       ← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_succ_top (by omega)]
+
+/-- 人手の `Σ_{μ=1}^{M}` を `Fin M` の上の和（`μ = k+1`）で読む。 -/
+theorem sum_Icc_one_eq_sum_fin (f : ℕ → ℝ) (M : ℕ) :
+    ∑ μ ∈ Finset.Icc 1 M, f μ = ∑ k : Fin M, f (k + 1) :=
+  (sum_Icc_one_eq_sum_range f M).trans (Finset.sum_range _)
 
 /-- 人手証明 Step 0 の分点 `x_ν := 2πν/M`（`ν ∈ {0,…,M}`）。 -/
 noncomputable def riemannNode (M : ℕ) (ν : ℕ) : ℝ := 2 * Real.pi * ν / M
@@ -76,12 +85,12 @@ theorem uniform_continuity_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g) 
 `K` 個の刻み `u_j` でつないで、`|g(t)-g(s)| ≤ K` を示す。 -/
 theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g) :
     ∃ K : ℕ, ∀ s ∈ Icc 0 (2 * Real.pi), ∀ t ∈ Icc 0 (2 * Real.pi), |g t - g s| ≤ K := by
-  have hpi : (0 : ℝ) < 2 * Real.pi := mul_pos (by norm_num) pi_is_positive
+  have hpi : (0 : ℝ) < 2 * Real.pi := real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive
   -- 一様連続性を `ε = 1` で適用して `η_1` を取る
   obtain ⟨η₁, hη₁, hη₁g⟩ := uniform_continuity_on_zero_two_pi hg one_pos
   -- `ℝ` のアルキメデス性より `K η_1 ≥ 2π` となる `K` を取る（`2π/η_1 ≤ K`）
   obtain ⟨K, hK⟩ := exists_nat_ge (2 * Real.pi / η₁)
-  have hKpos : (0 : ℝ) < K := lt_of_lt_of_le (by positivity) hK
+  have hKpos : (0 : ℝ) < K := lt_of_lt_of_le (div_pos hpi hη₁) hK
   have hKη : 2 * Real.pi ≤ K * η₁ := by
     rw [div_le_iff₀ hη₁] at hK
     exact hK
@@ -131,19 +140,27 @@ theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g)
       _ = |t - s| / K := by rw [abs_div, abs_of_pos hKpos]        -- `K > 0` による絶対値の商
       _ ≤ 2 * Real.pi / K := div_le_div_of_nonneg_right hts hKpos.le  -- `|t-s| ≤ 2π` を `K` で割る
       _ ≤ η₁ := by rw [div_le_iff₀ hKpos]; linarith                -- `2π ≤ K η_1` を `K` で割る
-  have hu0 : u 0 = s := by simp [hu]
-  have huK : u K = t := by simp [hu, div_self (ne_of_gt hKpos)]
+  have hu0 : u 0 = s := by
+    simp only [hu]
+    rw [Nat.cast_zero, zero_div, real_minus_zero_is_self, one_mul, real_zero_times_is_zero, add_zero]
+  have huK : u K = t := by
+    simp only [hu]
+    rw [div_self (ne_of_gt hKpos), sub_self, real_zero_times_is_zero, one_mul, zero_add]
   -- 隣り合う項が打ち消し合う和と三角不等式
   calc |g t - g s| = |∑ j ∈ Finset.range K, (g (u (j + 1)) - g (u j))| := by
           rw [Finset.sum_range_sub (fun j => g (u j)) K, hu0, huK]  -- 隣り合う項が打ち消し合う和
-    _ ≤ ∑ j ∈ Finset.range K, |g (u (j + 1)) - g (u j)| :=
-          Finset.abs_sum_le_sum_abs _ _                              -- 三角不等式
+    _ ≤ ∑ j ∈ Finset.range K, |g (u (j + 1)) - g (u j)| := by
+          rw [Finset.sum_range, Finset.sum_range]
+          exact finite_sum_of_real_numbers_triangle_inequality K _   -- `finite_sum_of_real_numbers_triangle_inequality`
     _ ≤ ∑ _j ∈ Finset.range K, (1 : ℝ) := by
-          refine Finset.sum_le_sum fun j hj => ?_
-          have hjK : j + 1 ≤ K := Finset.mem_range.1 hj
+          rw [Finset.sum_range, Finset.sum_range]
+          refine finite_sum_of_real_numbers_is_monotone K _ _ fun j => ?_
+          have hjK : (j : ℕ) + 1 ≤ K := j.2
           exact hη₁g _ (humem _ hjK) _ (humem _ (Nat.le_of_succ_le hjK)) (hustep j)
                                                                      -- `η_1` の取り方
-    _ = K := by simp                                                 -- `1` の `K` 個の和
+    _ = K := by
+          rw [Finset.sum_range, finite_sum_of_constant_real_number K 1 (by exact_mod_cast hKpos), Int.cast_natCast,
+            mul_one]                                         -- `1` の `K` 個の和
 
 /-- **`riemann_sum_to_integral` の主張「`ω(h)` は `ℝ_{≥0}` の元として定まる」**（人手証明 Step 1）:
 `h > 0` について、`ω(h)` の定義の集合は上に有界で空でなく（よって上限 `ω(h) ∈ ℝ` が定まり）、`0 ≤ ω(h)` である。 -/
@@ -151,7 +168,7 @@ theorem continuityModulus_well_defined_nonneg {g : ℝ → ℝ} (hg : Continuous
     (hh : 0 < h) :
     BddAbove (continuityModulusSet g h) ∧ (continuityModulusSet g h).Nonempty ∧
       0 ≤ continuityModulus g h := by
-  have hpi : (0 : ℝ) ≤ 2 * Real.pi := (mul_pos (by norm_num) pi_is_positive).le
+  have hpi : (0 : ℝ) ≤ 2 * Real.pi := (real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive).le
   have h0mem : (0 : ℝ) ∈ Icc 0 (2 * Real.pi) := ⟨le_refl 0, hpi⟩
   -- Step 1 の前半: 集合は上に `K` で抑えられる
   obtain ⟨K, hK⟩ := abs_sub_le_of_steps_on_zero_two_pi hg
@@ -174,20 +191,23 @@ theorem riemann_sum_to_integral_error
     |1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, g (tagPoint δ M μ)
       - 1 / (2 * Real.pi) * ∫ t in (0:ℝ)..(2 * Real.pi), g t|
       ≤ continuityModulus g (2 * Real.pi / M) := by
-  have hpi : (0 : ℝ) < 2 * Real.pi := mul_pos (by norm_num) pi_is_positive
+  have hpi : (0 : ℝ) < 2 * Real.pi := real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive
   have hMpos : (0 : ℝ) < M := by exact_mod_cast Nat.pos_of_ne_zero hM
   have hMne : (M : ℝ) ≠ 0 := ne_of_gt hMpos
-  have hL : (0 : ℝ) < 2 * Real.pi / M := by positivity
+  have hL : (0 : ℝ) < 2 * Real.pi / M := div_pos hpi hMpos
   set x := riemannNode M with hxdef
   set ω := continuityModulus g (2 * Real.pi / M) with hωdef
   -- Step 0: 分点の両端と区間の長さ
-  have hx0 : x 0 = 0 := by simp [hxdef, riemannNode]                         -- `x_ν` の定義と四則
+  have hx0 : x 0 = 0 := by
+    change 2 * Real.pi * ((0 : ℕ) : ℝ) / M = 0
+    rw [Nat.cast_zero, real_times_zero_is_zero, zero_div]                       -- `x_ν` の定義と四則
   have hxM : x M = 2 * Real.pi := by
-    simp only [hxdef, riemannNode]; field_simp                                -- `x_ν` の定義と四則
+    simp only [hxdef, riemannNode]; generalize 2 * Real.pi = L; field_simp                                -- `x_ν` の定義と四則
   have hxstep : ∀ μ, 1 ≤ μ → x μ - x (μ - 1) = 2 * Real.pi / M := by
     intro μ hμ
     simp only [hxdef, riemannNode]
     rw [Nat.cast_sub hμ, Nat.cast_one]
+    generalize 2 * Real.pi = L
     field_simp
     ring                                                                      -- `x_ν` の定義と四則
   -- Step 0: 積分を区間ごとに分ける（積分の基本性質の区間加法性）
@@ -211,7 +231,7 @@ theorem riemann_sum_to_integral_error
             simp only [hxdef, riemannNode]; ring                              -- `x_ν` の定義
         _ ≤ 2 * Real.pi / M * (M : ℝ) :=
             mul_le_mul_of_nonneg_left (by exact_mod_cast h2) hL.le           -- `μ ≤ M` に `2π/M` を掛ける
-        _ = 2 * Real.pi := by field_simp                                      -- `ℝ` の四則
+        _ = 2 * Real.pi := by generalize 2 * Real.pi = L; field_simp                                      -- `ℝ` の四則
   -- Step 2: 代表点が区間に入ること
   have htag : ∀ μ ∈ Finset.Icc 1 M,
       x (μ - 1) ≤ tagPoint δ M μ ∧ tagPoint δ M μ ≤ x μ := by
@@ -221,10 +241,11 @@ theorem riemann_sum_to_integral_error
     have q1 : 0 ≤ 2 * Real.pi / M * (1 - δ) := mul_nonneg hL.le (by linarith)
     have q2 : 2 * Real.pi / M * (1 - δ) ≤ 2 * Real.pi / M := by
       have := mul_le_mul_of_nonneg_left (show 1 - δ ≤ 1 by linarith) hL.le
-      simpa using this
+      rwa [mul_one] at this
     have hdecomp : tagPoint δ M μ = x (μ - 1) + 2 * Real.pi / M * (1 - δ) := by
       simp only [tagPoint, hxdef, riemannNode]
       rw [Nat.cast_sub h1, Nat.cast_one]
+      generalize 2 * Real.pi = L
       field_simp
       ring                                                                    -- 定義と `ℝ` の四則
     refine ⟨?_, ?_⟩
@@ -274,10 +295,10 @@ theorem riemann_sum_to_integral_error
     have hbound : ∀ t ∈ Set.uIoc (x (μ - 1)) (x μ), ‖g t - g (tagPoint δ M μ)‖ ≤ s := by
       intro t ht
       rw [Set.uIoc_of_le hle] at ht
-      rw [Real.norm_eq_abs]
       exact le_csSup hSbdd ⟨t, ⟨ht.1.le, ht.2⟩, rfl⟩
-    have hnorm := intervalIntegral.norm_integral_le_of_norm_le_const hbound
-    rw [Real.norm_eq_abs, hlen, abs_of_pos hL] at hnorm
+    have hnorm : |∫ t in (x (μ - 1))..(x μ), (g t - g (tagPoint δ M μ))| ≤ s * |x μ - x (μ - 1)| :=
+      intervalIntegral.norm_integral_le_of_norm_le_const hbound
+    rw [hlen, abs_of_pos hL] at hnorm
     calc |(∫ t in (x (μ - 1))..(x μ), g t) - 2 * Real.pi / M * g (tagPoint δ M μ)|
         = |(∫ t in (x (μ - 1))..(x μ), g t)
             - ∫ _t in (x (μ - 1))..(x μ), g (tagPoint δ M μ)| := by
@@ -298,32 +319,44 @@ theorem riemann_sum_to_integral_error
           rw [hsplit]                                                        -- Step 0 の分けた式
       _ = |(∑ μ ∈ Finset.Icc 1 M, ∫ t in (x (μ - 1))..(x μ), g t)
             - ∑ μ ∈ Finset.Icc 1 M, 2 * Real.pi / M * g (tagPoint δ M μ)| := by
-          rw [Finset.mul_sum]                                                -- 分配法則
+          rw [sum_Icc_one_eq_sum_fin (fun μ => 2 * Real.pi / M * g (tagPoint δ M μ)),
+            sum_Icc_one_eq_sum_fin (fun μ => g (tagPoint δ M μ)), finite_sum_of_real_scalar_multiples]
+                                            -- 分配法則
       _ = |∑ μ ∈ Finset.Icc 1 M, ((∫ t in (x (μ - 1))..(x μ), g t)
             - 2 * Real.pi / M * g (tagPoint δ M μ))| := by
-          rw [Finset.sum_sub_distrib]                                        -- 和の差は差の和
+          rw [sum_Icc_one_eq_sum_fin (fun μ => ∫ t in (x (μ - 1))..(x μ), g t),
+            sum_Icc_one_eq_sum_fin (fun μ => 2 * Real.pi / M * g (tagPoint δ M μ)),
+            sum_Icc_one_eq_sum_fin (fun μ => (∫ t in (x (μ - 1))..(x μ), g t)
+              - 2 * Real.pi / M * g (tagPoint δ M μ)), finite_sum_of_real_differences]
+                                    -- 和の差は差の和
       _ ≤ ∑ μ ∈ Finset.Icc 1 M, |(∫ t in (x (μ - 1))..(x μ), g t)
-            - 2 * Real.pi / M * g (tagPoint δ M μ)| :=
-          Finset.abs_sum_le_sum_abs _ _                                      -- 三角不等式
-      _ ≤ ∑ _μ ∈ Finset.Icc 1 M, 2 * Real.pi / M * ω :=
-          Finset.sum_le_sum hterm                                            -- Step 3 の評価
+            - 2 * Real.pi / M * g (tagPoint δ M μ)| := by
+          rw [sum_Icc_one_eq_sum_fin, sum_Icc_one_eq_sum_fin]
+          exact finite_sum_of_real_numbers_triangle_inequality M _           -- `finite_sum_of_real_numbers_triangle_inequality`
+      _ ≤ ∑ _μ ∈ Finset.Icc 1 M, 2 * Real.pi / M * ω := by
+          rw [sum_Icc_one_eq_sum_fin, sum_Icc_one_eq_sum_fin]
+          exact finite_sum_of_real_numbers_is_monotone M _ _ fun k =>
+            hterm (k + 1) (Finset.mem_Icc.2 ⟨Nat.le_add_left 1 k, k.2⟩)
+                                      -- Step 3 の評価
       _ = M * (2 * Real.pi / M * ω) := by
-          rw [Finset.sum_const, Nat.card_Icc, nsmul_eq_mul]; simp            -- 同一の項の `M` 個の和
-      _ = 2 * Real.pi * ω := by field_simp                                   -- `ℝ` の四則
+          rw [sum_Icc_one_eq_sum_fin, finite_sum_of_constant_real_number M _ (Nat.pos_of_ne_zero hM),
+            Int.cast_natCast]
+          -- 同一の項の `M` 個の和
+      _ = 2 * Real.pi * ω := by generalize 2 * Real.pi = L; field_simp                                   -- `ℝ` の四則
   -- Step 5: 主張の評価
   set S := ∑ μ ∈ Finset.Icc 1 M, g (tagPoint δ M μ) with hS
   set I := ∫ t in (0:ℝ)..(2 * Real.pi), g t with hI
   have hpine : (2 : ℝ) * Real.pi ≠ 0 := ne_of_gt hpi
   calc |1 / (M : ℝ) * S - 1 / (2 * Real.pi) * I|
       = |1 / (2 * Real.pi) * (2 * Real.pi / M) * S - 1 / (2 * Real.pi) * I| := by
-        congr 2; field_simp                                                  -- `1/M = (1/2π)(2π/M)`
+        congr 2; generalize 2 * Real.pi = L at hpine ⊢; field_simp                                                  -- `1/M = (1/2π)(2π/M)`
     _ = |1 / (2 * Real.pi) * (2 * Real.pi / M * S - I)| := by ring_nf        -- 分配法則
     _ = 1 / (2 * Real.pi) * |2 * Real.pi / M * S - I| := by
-        rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 1 / (2 * Real.pi))]  -- `|cy| = c|y|`
+        rw [real_abs_of_product, abs_of_pos (one_div_pos.2 hpi)]  -- `|cy| = c|y|`
     _ = 1 / (2 * Real.pi) * |I - 2 * Real.pi / M * S| := by rw [abs_sub_comm]  -- `|-y| = |y|`
     _ ≤ 1 / (2 * Real.pi) * (2 * Real.pi * ω) :=
-        mul_le_mul_of_nonneg_left htotal (by positivity)                     -- Step 4 に `1/2π` を掛ける
-    _ = ω := by field_simp                                                   -- `ℝ` の四則
+        mul_le_mul_of_nonneg_left htotal (one_div_pos.2 hpi).le                     -- Step 4 に `1/2π` を掛ける
+    _ = ω := by generalize 2 * Real.pi = L at hpine ⊢; field_simp                                                   -- `ℝ` の四則
 
 /-- **`riemann_sum_to_integral` の主張「`ω(h) → 0 (h → +0)`」**（人手証明 Step 6 の前半）:
 任意の `ε > 0` に `η > 0` があり、`0 < h ≤ η` なら `0 ≤ ω(h) ≤ ε`。 -/
@@ -347,7 +380,7 @@ theorem riemann_sum_to_integral
     {g : ℝ → ℝ} (hg : Continuous g) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) :
     Tendsto (fun M : ℕ => 1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, g (tagPoint δ M μ))
       atTop (𝓝 (1 / (2 * Real.pi) * ∫ t in (0:ℝ)..(2 * Real.pi), g t)) := by
-  have hpi : (0 : ℝ) < 2 * Real.pi := mul_pos (by norm_num) pi_is_positive
+  have hpi : (0 : ℝ) < 2 * Real.pi := real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive
   rw [Metric.tendsto_atTop]
   intro ε hε
   -- `ω(h) → 0` を `ε/2` で適用して `η_0` を取る（Lean の `Tendsto` は `< ε` の形なので `ε/2` で行う）
@@ -357,12 +390,12 @@ theorem riemann_sum_to_integral
   -- `M ≥ ⌊2π/η_0⌋ + 1 > 2π/η_0`
   have hMgt : 2 * Real.pi / η₀ < M :=
     lt_of_lt_of_le (Nat.lt_floor_add_one _) (by exact_mod_cast hM)
-  have hMpos : (0 : ℝ) < M := lt_trans (by positivity) hMgt
+  have hMpos : (0 : ℝ) < M := lt_trans (div_pos hpi hη₀) hMgt
   have hM0 : M ≠ 0 := by
     intro h; rw [h, Nat.cast_zero] at hMpos; exact lt_irrefl _ hMpos
   -- `2π/M < η_0`
   have hlt : 2 * Real.pi / M < η₀ := by
-    calc 2 * Real.pi / M = η₀ / M * (2 * Real.pi / η₀) := by field_simp      -- `ℝ` の四則
+    calc 2 * Real.pi / M = η₀ / M * (2 * Real.pi / η₀) := by generalize 2 * Real.pi = L; field_simp      -- `ℝ` の四則
       _ < η₀ / M * M := mul_lt_mul_of_pos_left hMgt (by positivity)          -- `2π/η_0 < M` に `η_0/M` を掛ける
       _ = η₀ := by field_simp                                                -- `ℝ` の四則
   rw [Real.dist_eq]
@@ -370,7 +403,7 @@ theorem riemann_sum_to_integral
         - 1 / (2 * Real.pi) * ∫ t in (0:ℝ)..(2 * Real.pi), g t|
       ≤ continuityModulus g (2 * Real.pi / M) :=
         riemann_sum_to_integral_error hg hδ0 hδ1 hM0                          -- Step 5 の評価
-    _ ≤ ε / 2 := (hω _ (by positivity) hlt.le).2                             -- 上の `ω` の評価
+    _ ≤ ε / 2 := (hω _ (div_pos hpi hMpos) hlt.le).2                             -- 上の `ω` の評価
     _ < ε := half_lt_self hε
 
 /-- 人手証明の「とくに `δ = 0` と `δ = 1/2` のどちらでも極限は同じ値である」。 -/
@@ -381,8 +414,8 @@ theorem riemann_sum_to_integral_indep_delta
       atTop (𝓝 L₁))
     (hL₂ : Tendsto (fun M : ℕ => 1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, g (tagPoint δ₂ M μ))
       atTop (𝓝 L₂)) : L₁ = L₂ := by
-  have e1 := tendsto_nhds_unique hL₁ (riemann_sum_to_integral hg h1 h1')
-  have e2 := tendsto_nhds_unique hL₂ (riemann_sum_to_integral hg h2 h2')
+  have e1 := real_scalar_limit_is_unique hL₁ (riemann_sum_to_integral hg h1 h1')
+  have e2 := real_scalar_limit_is_unique hL₂ (riemann_sum_to_integral hg h2 h2')
   rw [e1, e2]
 
 end Ising2D

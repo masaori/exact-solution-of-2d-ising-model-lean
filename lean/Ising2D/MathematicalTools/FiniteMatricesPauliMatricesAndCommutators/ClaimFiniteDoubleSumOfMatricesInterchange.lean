@@ -22,6 +22,7 @@
 - 3 段目は、`complex_numbers_form_a_field_add_assoc`・`complex_numbers_form_a_field_add_comm` を
   有限和の項へ順に当て、二重和の順序を入れ替える。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Data.Matrix.Basic
@@ -48,7 +49,9 @@ private theorem complex_sum_add_finite {ι : Type*} (s : Finset ι) (f g : ι �
     (∑ b ∈ s, f b) + (∑ b ∈ s, g b) = ∑ b ∈ s, (f b + g b) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty =>
+      rw [Finset.sum_empty, Finset.sum_empty, Finset.sum_empty]
+      exact complex_numbers_form_a_field_add_zero 0
   | @insert b s hb ih =>
       simp only [Finset.sum_insert hb]
       calc
@@ -64,7 +67,11 @@ private theorem complex_double_sum_swap_finite {κ ι : Type*} [Fintype κ] [Fin
   have h (s : Finset κ) :
       (∑ a ∈ s, ∑ b, f a b) = ∑ b, ∑ a ∈ s, f a b := by
     induction s using Finset.induction_on with
-    | empty => simp
+    | empty =>
+        simp only [Finset.sum_empty]
+        calc (0 : ℂ) = 0 + ∑ _b : ι, (0 : ℂ) := (complex_add_repeated_zeros _ 0).symm
+          _ = (∑ _b : ι, (0 : ℂ)) + 0 := complex_numbers_form_a_field_add_comm _ _
+          _ = ∑ _b : ι, (0 : ℂ) := complex_numbers_form_a_field_add_zero _
     | @insert a s ha ih =>
         simp only [Finset.sum_insert ha]
         calc

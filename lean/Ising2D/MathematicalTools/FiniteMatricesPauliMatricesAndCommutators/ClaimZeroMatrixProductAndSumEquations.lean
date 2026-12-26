@@ -50,7 +50,7 @@ theorem zero_matrix_mul_apply {m n p : ℕ} (B : Matrix (Fin n) (Fin p) ℂ) (i 
     _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [complex_zero_times_is_zero]             -- `complex_zero_times_is_zero` を各項へ
     _ = 0 := by
       cases n with
-      | zero => simp
+      | zero => exact Finset.sum_empty
       | succ n => exact finite_sum_of_complex_zeros n                                 -- `finite_sum_of_complex_zeros`
     _ = (0 : Matrix (Fin m) (Fin p) ℂ) i k := (matrix_zero_apply _ _).symm             -- `def_zero_matrix`
 

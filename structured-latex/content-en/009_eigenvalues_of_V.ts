@@ -94,7 +94,7 @@ export default defineBlocks([
 &= \sum_{k=1}^{n} \bigl(\alpha A_{kk} + \beta B_{kk}\bigr)
 &&(\because \blkref{def_matrix_scalar_multiple}) \\
 &= \sum_{k=1}^{n} \alpha A_{kk} + \sum_{k=1}^{n} \beta B_{kk}
-&&(\because \mathbb{C}\ \text{: rearranging the finite sum by associativity and commutativity of addition. }\blkref{complex_numbers_form_a_field}) \\
+&&(\because \mathbb{C}\ \text{: rearranging the finite sum by associativity and commutativity of addition. }\blkref{complex_numbers_form_a_field}\text{. }\blkref{finite_sum_of_complex_sums}) \\
 &= \alpha \sum_{k=1}^{n} A_{kk} + \beta \sum_{k=1}^{n} B_{kk}
 &&(\because \mathbb{C}\ \text{: distributivity. }\blkref{complex_numbers_form_a_field}) \\
 &= \alpha\,\mathrm{tr}(A) + \beta\,\mathrm{tr}(B)
@@ -604,7 +604,7 @@ Qv_j
 &= P_{il}\,D_{ll} + \sum_{k \neq l} 0_{\mathbb{C}}
 &&(\because\ \blkref{complex_times_zero_is_zero})\\
 &= P_{il}\,D_{ll}
-&&(\because\ 0_{\mathbb{C}}\ \text{is the additive identity. }\blkref{complex_numbers_form_a_field})\\
+&&(\because\ 0_{\mathbb{C}}\ \text{is the additive identity. }\blkref{complex_numbers_form_a_field}\text{. }\blkref{finite_sum_of_complex_zeros})\\
 &= (v_l)_i\,D_{ll}
 &&(\because\ P\ \text{: its definition})\\
 &= \begin{cases}
@@ -657,7 +657,7 @@ Qv_j
 &= \sum_{k=1}^{r} 1_{\mathbb{C}} + \sum_{k=r+1}^{n} 0_{\mathbb{C}}
 &&(\because\ D\ \text{: its definition})\\
 &= \sum_{k=1}^{r} 1_{\mathbb{C}}
-&&(\because\ 0_{\mathbb{C}}\ \text{is the additive identity. }\blkref{complex_numbers_form_a_field})\\
+&&(\because\ 0_{\mathbb{C}}\ \text{is the additive identity. }\blkref{complex_numbers_form_a_field}\text{. }\blkref{finite_sum_of_complex_zeros})\\
 &= \dim_{\mathbb{C}} \mathrm{im}\,Q
 &&(\because\ r\ \text{: its definition, and the reading of the right-hand side of the claim})
 \end{aligned}`),
@@ -1606,7 +1606,7 @@ A^1
 &= \sqrt{\textstyle\sum_{k=1}^{n}\sum_{l=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
 &&(\because\ \blkref{abs_of_complex_conjugate}\ \text{applied to each term})\\
 &= \sqrt{\textstyle\sum_{l=1}^{n}\sum_{k=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
-&&(\because\ \mathbb{R}\ \text{: interchanging the order of finite sums})\\
+&&(\because\ \mathbb{R}\ \text{: interchanging the order of finite sums}\text{. }\blkref{finite_double_sum_of_real_numbers_interchange})\\
 &= \|A\|
 &&(\because\ \blkref{def_matrix_norm}\ \text{with}\ i = l,\ j = k)
 \end{aligned}`,
@@ -1715,7 +1715,7 @@ A^1
 &= \sqrt{\textstyle\sum_{k=1}^{n}\sum_{l=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
 &&(\because\ \blkref{def_matrix_transpose}\ (m, n \to n,\ B \to A,\ p \to k,\ q \to l)\ \text{applied to each term})\\
 &= \sqrt{\textstyle\sum_{l=1}^{n}\sum_{k=1}^{n}|A_{lk}|^2}^{\,(\mathbb{R}_{\ge 0})}
-&&(\because\ \mathbb{R}\ \text{: interchanging the order of finite sums})\\
+&&(\because\ \mathbb{R}\ \text{: interchanging the order of finite sums}\text{. }\blkref{finite_double_sum_of_real_numbers_interchange})\\
 &= \|A\|
 &&(\because\ \blkref{def_matrix_norm}\ \text{with}\ i = l,\ j = k)
 \end{aligned}`,
@@ -1964,7 +1964,7 @@ x^*\bigl(B^*(AB)\bigr)y
 &= (a,-(-b))
 &&(\because\ \blkref{def_complex_conjugate})\\
 &= (a,b)
-&&(\because\ \mathbb{R}\ \text{satisfies}\ -(-b) = b)\\
+&&(\because\ \mathbb{R}\ \text{satisfies}\ -(-b) = b\text{. }\blkref{real_double_negation})\\
 &= B_{kl}
 &&(\because\ B_{kl} = (a,b)\ \text{as written above})
 \end{aligned}`),
@@ -2154,7 +2154,7 @@ x^*Ix
       displayMath(String.raw`\begin{aligned}
 \sum_{k=1}^{n} |x_k|^2
 &\ge |x_{k_0}|^2
-&&(\because\ k \ne k_0\ \text{: these terms are squares of real numbers and hence}\ \ge 0)\\
+&&(\because\ k \ne k_0\ \text{: these terms are squares of real numbers and hence}\ \ge 0\text{. }\blkref{finite_sum_of_nonnegative_reals_is_at_least_each_term})\\
 &> 0
 &&(\because\ \text{the square of a nonzero real number is positive})
 \end{aligned}`),
@@ -2234,7 +2234,7 @@ x^*(\alpha_{\mathbb{C}}A)x
 &= (\alpha r - 0\cdot 0,\ \alpha\cdot 0 + 0\cdot r)
 &&(\because\ \blkref{definition_of_cc}\ \text{ (the product)})\\
 &= (\alpha r,\ 0)
-&&(\because\ \mathbb{R}\ \text{: the arithmetic operations})\\
+&&(\because\ \mathbb{R}\ \text{: the arithmetic operations}\text{. }\blkref{real_times_zero_is_zero}\text{, }\blkref{real_zero_times_is_zero}\text{, }\blkref{real_minus_zero_is_self})\\
 &= (\alpha r)_{\mathbb{C}}
 &&(\because\ \blkref{inclusion_rr_to_cc})
 \end{aligned}`),
@@ -2243,6 +2243,7 @@ x^*(\alpha_{\mathbb{C}}A)x
         math(String.raw`\alpha, r \in \mathbb{R}_{>0}`),
         ", ",
         math(String.raw`\alpha r \in \mathbb{R}_{>0}`),
+        " (", ref("real_product_of_positives_is_positive"), ")",
         " (a product of positive real numbers is positive), and ",
         math(String.raw`x^*(\alpha_{\mathbb{C}}A)x \in \mathbb{R}_{>0}`),
         ". Hence ",
@@ -2602,8 +2603,8 @@ SS^{m+1}
         ", ",
         ref("inclusion_rr_to_cc"),
         "). Applying ",
-        ref("def_matrix_sum"),
-        " by induction on the number of terms and ",
+        ref("finite_sum_of_matrices_entrywise"),
+        " and ",
         ref("def_matrix_scalar_multiple"),
         " to each term, we have ",
         math(String.raw`(E_N)_{kl} = \sum_{m=0}^{N}(1/m!)_{\mathbb{C}}\,(S^m)_{kl}`),
@@ -2802,8 +2803,8 @@ SS^{m+1}
         ", ",
         ref("inclusion_rr_to_cc"),
         "). Applying ",
-        ref("def_matrix_sum"),
-        " by induction on the number of terms and ",
+        ref("finite_sum_of_matrices_entrywise"),
+        " and ",
         ref("def_matrix_scalar_multiple"),
         " to each term, we have ",
         math(String.raw`(E_N)_{kl} = \sum_{m=0}^{N}(1/m!)_{\mathbb{C}}\,(S^m)_{kl}`),

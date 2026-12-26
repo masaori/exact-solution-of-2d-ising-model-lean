@@ -66,8 +66,16 @@ theorem pauli_y_times_pauli_x : pauliY * pauliX = (-Complex.I) • pauliZ := by
     -- 2 行目 `mat_mult`
     _ = !![-Complex.I, 0; 0, Complex.I] := by
       ext i j
-      rw [mul_two_apply]
-      fin_cases i <;> fin_cases j <;> simp
+      fin_cases i <;> fin_cases j
+      · refine (mul_two_apply _ _ 0 0).trans (show (0 : ℂ) * 0 + -Complex.I * 1 = -Complex.I from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_add_comm,
+          complex_numbers_form_a_field_add_zero]
+      · refine (mul_two_apply _ _ 0 1).trans (show (0 : ℂ) * 1 + -Complex.I * 0 = 0 from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_add_zero]
+      · refine (mul_two_apply _ _ 1 0).trans (show Complex.I * 0 + (0 : ℂ) * 1 = 0 from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_add_zero]
+      · refine (mul_two_apply _ _ 1 1).trans (show Complex.I * 1 + (0 : ℂ) * 0 = Complex.I from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_add_zero]
     -- 3 行目 `1_ℂ` は積の単位元（`complex_numbers_form_a_field` を右辺から左辺へ）
     _ = !![(-Complex.I) * 1, 0; 0, Complex.I] := by
       rw [complex_numbers_form_a_field_mul_one]
@@ -93,8 +101,17 @@ theorem pauli_x_times_pauli_z : pauliX * pauliZ = (-Complex.I) • pauliY := by
     -- 2 行目 `mat_mult`
     _ = !![0, -1; 1, 0] := by
       ext i j
-      rw [mul_two_apply]
-      fin_cases i <;> fin_cases j <;> simp
+      fin_cases i <;> fin_cases j
+      · refine (mul_two_apply _ _ 0 0).trans (show (0 : ℂ) * 1 + 1 * 0 = 0 from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_add_zero]
+      · refine (mul_two_apply _ _ 0 1).trans (show (0 : ℂ) * 0 + 1 * (-1) = -1 from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_one_mul, complex_numbers_form_a_field_add_comm,
+          complex_numbers_form_a_field_add_zero]
+      · refine (mul_two_apply _ _ 1 0).trans (show (1 : ℂ) * 1 + 0 * 0 = 1 from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_add_zero]
+      · refine (mul_two_apply _ _ 1 1).trans (show (1 : ℂ) * 0 + 0 * (-1) = 0 from ?_)
+        rw [complex_times_zero_is_zero, complex_numbers_form_a_field_mul_comm 0 (-1), complex_times_zero_is_zero,
+          complex_numbers_form_a_field_add_zero]
     -- 3 行目 `complex_times_zero_is_zero` を 2 箇所へ右辺から左辺へ同時適用
     _ = !![(-Complex.I) * 0, -1; 1, (-Complex.I) * 0] := by
       rw [complex_times_zero_is_zero]
