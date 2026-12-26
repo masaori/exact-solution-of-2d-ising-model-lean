@@ -51,7 +51,9 @@ theorem W_on_weighted_check_Q (P : IsingParam) (r : ℕ)
       simp
     simp only [CheckFermi.coefFactor, CheckFermiSetup.coefFactor, CheckFermi.epsC,
       CheckFermiSetup.epsC, hn]
-    split_ifs with h1 h2 <;> simp_all
+    by_cases hT : j ∈ T
+    · rw [if_pos hT, if_pos (hm.1 hT)]
+    · rw [if_neg hT, if_neg (fun h => hT (hm.2 h))]
   have hLam : checkBigLambda Fs (fun i => gammaTilde P M i.1)
       (Real.sinh (2 * P.K2)) (T.map (finCheckIdxEquiv M).toEmbedding) =
       checkLambda C gam T := by

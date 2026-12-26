@@ -1833,8 +1833,12 @@ W\left(\chi\hat{Q}_\epsilon\right)
 \chi^{(-)}_{(\epsilon',1)} + \chi^{(-)}_{(\epsilon',0)}
 &= \tfrac12\left(1_{\mathbb{C}} - \hat\eta_{(\epsilon',1)}\right) + \tfrac12\left(1_{\mathbb{C}} - \hat\eta_{(\epsilon',0)}\right)
 &&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}) \\
-&= \tfrac12\left(1_{\mathbb{C}} + \hat\eta_{(\epsilon',0)}\right) + \tfrac12\left(1_{\mathbb{C}} - \hat\eta_{(\epsilon',0)}\right)
+&= \tfrac12\left(1_{\mathbb{C}} - \left(-\hat\eta_{(\epsilon',0)}\right)\right) + \tfrac12\left(1_{\mathbb{C}} - \hat\eta_{(\epsilon',0)}\right)
 &&(\because\ \hat\eta_{(\epsilon',1)} = -\hat\eta_{(\epsilon',0)}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + \left(-\left(-\hat\eta_{(\epsilon',0)}\right)\right)\right) + \tfrac12\left(1_{\mathbb{C}} - \hat\eta_{(\epsilon',0)}\right)
+&&(\because\ \blkref{def_complex_difference}\ \text{を第一の項へ}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + \hat\eta_{(\epsilon',0)}\right) + \tfrac12\left(1_{\mathbb{C}} - \hat\eta_{(\epsilon',0)}\right)
+&&(\because\ \blkref{double_negation_in_cc}\ (z \to \hat\eta_{(\epsilon',0)})) \\
 &= 1_{\mathbb{C}}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の四則と}\ \tfrac12 + \tfrac12 = 1_{\mathbb{C}})
 \end{aligned}`),
@@ -4114,11 +4118,11 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
 &= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(\left(-\hat\eta_{(\epsilon',0)}\right)\left(\hat\Lambda_{(\epsilon',0)}^{\,n}\right)_{\mathbb{C}} + h_{\epsilon'}\right)
 &&(\because\ \hat\Lambda_{(\epsilon',1)} = \hat\Lambda_{(\epsilon',0)}\ \text{を各項へ同時に}) \\
 &= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(-\left(\hat\eta_{(\epsilon',0)}\left(\hat\Lambda_{(\epsilon',0)}^{\,n}\right)_{\mathbb{C}}\right) + h_{\epsilon'}\right)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{から従う}\ (-z)w = -(zw)\ \text{を各項へ同時に}) \\
+&&(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ \text{を各項へ同時に}) \\
 &= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(\left(-h_{\epsilon'}\right) + h_{\epsilon'}\right)
 &&(\because\ h_{\epsilon'}\ \text{の置き方を右辺から左辺へ、各項へ同時に}) \\
 &= \sum_{\epsilon' \in \{0,1\}^{M-1}}0_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元を各項へ同時に}) \\
+&&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to h_{\epsilon'})\ \text{を各項へ同時に}) \\
 &= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(0_{\mathbb{C}} + 0_{\mathbb{C}}\right)
 &&(\because\ \blkref{complex_zero_plus_is_original}\ (z \to 0_{\mathbb{C}})\ \text{を右辺から左辺へ、各項へ同時に}) \\
 &= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(0_{\mathbb{C}}0_{\mathbb{C}} + 0_{\mathbb{C}}0_{\mathbb{C}}\right)
@@ -4142,19 +4146,19 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
 &= 2\sinh\frac{n\cdot 0}{2}
 &&(\because\ e(0) = 0) \\
 &= 2\sinh\frac{0}{2}
-&&(\because\ \mathbb{R}\ \text{で}\ n\cdot 0 = 0) \\
+&&(\because\ \blkref{real_times_zero_is_zero}\ (x \to n)) \\
 &= 2\sinh 0
 &&(\because\ \mathbb{R}\ \text{で}\ \tfrac{0}{2} = 0) \\
 &= 2\cdot\frac{\exp(0) - \exp(-0)}{2}
 &&(\because\ \blkref{def_cosh_sinh}\ \text{の}\ \sinh\ (x \to 0)) \\
 &= 2\cdot\frac{\exp(0) - \exp(0)}{2}
-&&(\because\ \mathbb{R}\ \text{で}\ -0 = 0) \\
+&&(\because\ \blkref{real_negation_of_zero_is_zero}) \\
 &= 2\cdot\frac{0}{2}
 &&(\because\ \mathbb{R}\ \text{で}\ r - r = 0) \\
 &= 2\cdot 0
 &&(\because\ \mathbb{R}\ \text{で}\ \tfrac{0}{2} = 0) \\
 &= 0
-&&(\because\ \mathbb{R}\ \text{で}\ 2\cdot 0 = 0)
+&&(\because\ \blkref{real_times_zero_is_zero}\ (x \to 2))
 \end{aligned}`),
       paragraph(["なので"]),
       displayMath(String.raw`\begin{aligned}

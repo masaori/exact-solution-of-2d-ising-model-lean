@@ -8,7 +8,7 @@ rep = FSReport("count_of_minus_sector_weights")
 for S in all_sel():
     M = S.M; chi = {e: (1 - S.eta[e]) / 2 for e in S.words}
     rep.check(all(S.eta[e + (1,)] == -S.eta[e + (0,)] for e in bw_words(M - 1)), f"{S.tag()}: 準備 η̂_(ϵ',1) = −η̂_(ϵ',0)")
-    ok_pc = all(chain_ok([chi[e + (1,)] + chi[e + (0,)], (1 + S.eta[e + (0,)]) / 2 + (1 - S.eta[e + (0,)]) / 2, 1]) for e in bw_words(M - 1))
+    ok_pc = all(chain_ok([chi[e + (1,)] + chi[e + (0,)], (1 - (-S.eta[e + (0,)])) / 2 + (1 - S.eta[e + (0,)]) / 2, (1 + (-(-S.eta[e + (0,)]))) / 2 + (1 - S.eta[e + (0,)]) / 2, (1 + S.eta[e + (0,)]) / 2 + (1 - S.eta[e + (0,)]) / 2, 1]) for e in bw_words(M - 1))
     rep.check(ok_pc, f"{S.tag()}: 対ごとの和の鎖 χ_(ϵ',1) + χ_(ϵ',0) = 1")
     rows = [bw_sum(M, lambda e: chi[e]), bw_sum(M - 1, lambda e: chi[e + (1,)] + chi[e + (0,)]), bw_sum(M - 1, lambda e: QQ(1)), QQ(2**(M - 1))]
     rep.check(chain_ok(rows), f"{S.tag()}: 本体の鎖 Σχ^(−) = 2^(M−1) の各行")

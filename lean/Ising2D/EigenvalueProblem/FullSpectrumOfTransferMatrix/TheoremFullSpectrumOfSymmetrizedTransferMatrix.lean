@@ -199,23 +199,6 @@ theorem set_of_eigenvalues_of_W_is_finite (r : ℕ)
     (Finset.finite_toSet (words.image hatMu)).subset hhat
   exact (hfiniteCheck.union hfiniteHat).subset hsubset
 
-private theorem binaryWordComplexSum_zero_terms :
-    ∀ (r : ℕ) (z : (Fin (r + 1) → Fin 2) → ℂ),
-      (∀ ε, z ε = 0) → binaryWordComplexSum r z = 0
-  | 0, z, hz => by
-      calc
-        binaryWordComplexSum 0 z = z (fun _ => 1) + z (fun _ => 0) := binaryWordComplexSum_zero z
-        _ = (0 : ℂ) + 0 := by rw [hz, hz]
-        _ = 0 := zero_add 0
-  | r + 1, z, hz => by
-      calc
-        binaryWordComplexSum (r + 1) z = binaryWordComplexSum r (fun ε' =>
-          z (Fin.snoc (α := fun _ => Fin 2) ε' 1) +
-            z (Fin.snoc (α := fun _ => Fin 2) ε' 0)) := binaryWordComplexSum_succ r z
-        _ = 0 := binaryWordComplexSum_zero_terms r _ (by
-          intro ε'
-          rw [hz, hz, zero_add])
-
 private theorem complex_zero_sum_over_finite_eigenvalues (s : Finset ℂ)
     (hsne : s.Nonempty) : (∑ _j ∈ s, (0 : ℂ)) = 0 := by
   obtain ⟨k, hk⟩ := hsne
@@ -238,14 +221,11 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
       IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam}) := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
   have hcount := (count_of_plus_sector_weights Fplus).1
-  have hpositive : (0 : ℝ) < (2 : ℝ) ^ (r + 1) :=
-    pow_pos (by norm_num : (0 : ℝ) < 2) _
-  have hnonzero : ((2 : ℝ) ^ (r + 1) : ℂ) ≠ 0 := by
+  have htwo : ((2 : ℝ) : ℂ) ≠ 0 := by
     intro hzero
-    have hcast : (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) = ((0 : ℝ) : ℂ) := by
-      simpa using hzero
-    have hreal : (2 : ℝ) ^ (r + 1) = 0 := inclusion_rr_to_cc_is_injective hcast
-    exact (ne_of_gt hpositive) hreal
+    have hreal : (2 : ℝ) = 0 := inclusion_rr_to_cc_is_injective hzero
+    exact (ne_of_gt (by norm_num : (0 : ℝ) < 2)) hreal
+  have hnonzero : ((2 : ℝ) ^ (r + 1) : ℂ) ≠ 0 := pow_ne_zero _ htwo
   have hex : ∃ ε : Fin (r + 2) → Fin 2,
       plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) = 1 := by
     by_contra h
@@ -263,7 +243,7 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
           binaryWordComplexSum (r + 1) (fun _ => (0 : ℂ)) := by
             congr 1; funext ε; exact hz ε
         _ = binaryWordComplexSum (r + 1) (fun _ => (0 : ℂ) + 0) := by
-          congr 1; funext ε; rw [zero_add]
+          congr 1; funext ε; exact (complex_zero_plus_is_original 0).symm
         _ = binaryWordComplexSum (r + 1) (fun _ =>
             (0 : ℂ) * 0 + (0 : ℂ) * 0) := by
           congr 1; funext ε; simp only [complex_zero_times_is_zero]
@@ -287,22 +267,23 @@ private theorem binaryWordComplexSum_add_terms (r : ℕ)
       binaryWordComplexSum r z + binaryWordComplexSum r w := by
   calc
     binaryWordComplexSum r (fun ε => z ε + w ε) =
-        binaryWordComplexSum r (fun ε => 1 * z ε + 1 * w ε) := by simp
+        binaryWordComplexSum r (fun ε => 1 * z ε + 1 * w ε) := by
+          simp only [complex_one_is_multiplicative_identity_left]
     _ = 1 * binaryWordComplexSum r z + 1 * binaryWordComplexSum r w :=
       linearity_of_sum_over_binary_words_of_complex_numbers r 1 1 z w
-    _ = binaryWordComplexSum r z + binaryWordComplexSum r w := by simp
+    _ = binaryWordComplexSum r z + binaryWordComplexSum r w := by
+      simp only [complex_one_is_multiplicative_identity_left]
 
 private theorem finite_sum_binaryWordComplexSum_interchange (r : ℕ) (s : Finset ℂ)
+    (hsne : s.Nonempty)
     (z w : ℂ → (Fin (r + 1) → Fin 2) → ℂ) :
     (∑ lam ∈ s, (binaryWordComplexSum r (z lam) + binaryWordComplexSum r (w lam))) =
       binaryWordComplexSum r (fun ε => ∑ lam ∈ s, z lam ε) +
         binaryWordComplexSum r (fun ε => ∑ lam ∈ s, w lam ε) := by
-  induction s using Finset.induction_on with
-  | empty =>
-      have hzero : binaryWordComplexSum r (fun _ => (0 : ℂ)) = 0 :=
-        binaryWordComplexSum_zero_terms r _ (by intro; rfl)
-      simpa only [Finset.sum_empty, hzero, zero_add]
-  | @insert a s ha ih =>
+  induction hsne using Finset.Nonempty.cons_induction with
+  | singleton a => simp only [Finset.sum_singleton]
+  | cons a s ha hs ih =>
+      rw [Finset.cons_eq_insert]
       let A := binaryWordComplexSum r (z a)
       let B := binaryWordComplexSum r (w a)
       let C := binaryWordComplexSum r (fun ε => ∑ lam ∈ s, z lam ε)
@@ -476,7 +457,7 @@ private theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset (
           ∑ lam ∈ s, plusWeight ε * indicatorComplexValue lam (checkMu ε)) +
         binaryWordComplexSum (r + 1) (fun ε =>
           ∑ lam ∈ s, minusWeight ε * indicatorComplexValue lam (hatMu ε)) :=
-      finite_sum_binaryWordComplexSum_interchange (r + 1) s _ _
+      finite_sum_binaryWordComplexSum_interchange (r + 1) s hsne _ _
     _ = binaryWordComplexSum (r + 1) plusWeight +
         binaryWordComplexSum (r + 1) (fun ε =>
           ∑ lam ∈ s, minusWeight ε * indicatorComplexValue lam (hatMu ε)) := by

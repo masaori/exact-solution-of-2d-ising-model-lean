@@ -186,10 +186,11 @@ theorem sum_over_binary_words_of_exponentials_is_product_of_cosh
   have hfactor (j : Fin (r + 1)) : v j 1 + v j 0 = 2 * Real.cosh (a j / 2) := by
     calc v j 1 + v j 0
         = Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
-            Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by simp [v]
+            Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
+          simp only [v, Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero]
       _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
         rw [real_one_minus_half_is_half]
-      _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * (-(1 / 2))) := by norm_num
+      _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * (-(1 / 2))) := by rw [zero_sub]
       _ = Real.exp (a j * (1 / 2)) + Real.exp (-(a j * (1 / 2))) := by
         rw [real_times_negation_is_negation_of_product]
       _ = Real.exp (a j / 2) + Real.exp (-(a j / 2)) := by
@@ -221,7 +222,8 @@ theorem signed_sum_over_binary_words_of_exponentials_is_product_of_sinh
   have hfactor (j : Fin (r + 1)) : v j 1 + v j 0 = 2 * Real.sinh (a j / 2) := by
     calc v j 1 + v j 0
         = binaryWordSign 1 * Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
-            binaryWordSign 0 * Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by simp [v]
+            binaryWordSign 0 * Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
+          simp only [v, Fin.val_one, Fin.val_zero, Nat.cast_one, Nat.cast_zero]
       _ = (1 : ℝ) * Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
             binaryWordSign 0 * Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by rw [show binaryWordSign 1 = 1 from rfl]
       _ = (1 : ℝ) * Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
@@ -238,7 +240,7 @@ theorem signed_sum_over_binary_words_of_exponentials_is_product_of_sinh
             Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
         rw [real_one_minus_half_is_half]
       _ = Real.exp (a j * (1 / 2)) -
-            Real.exp (a j * (-(1 / 2))) := by norm_num
+            Real.exp (a j * (-(1 / 2))) := by rw [zero_sub]
       _ = Real.exp (a j * (1 / 2)) -
             Real.exp (-(a j * (1 / 2))) := by
         rw [real_times_negation_is_negation_of_product]

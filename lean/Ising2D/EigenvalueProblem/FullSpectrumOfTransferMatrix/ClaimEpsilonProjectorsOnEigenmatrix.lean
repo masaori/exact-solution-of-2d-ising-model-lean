@@ -67,7 +67,7 @@ theorem epsilon_minus_projector_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow
       _ = 1 + (-((1 / 2 : ℂ) * 1) + -((1 / 2 : ℂ) * η)) := by
         rw [neg_add_rev]
         congr 1
-        exact add_comm (-((1 / 2 : ℂ) * η)) (-((1 / 2 : ℂ) * 1))
+        exact complex_numbers_form_a_field_add_comm _ _
       _ = (1 + -((1 / 2 : ℂ) * 1)) + -((1 / 2 : ℂ) * η) := by
         rw [complex_numbers_form_a_field_add_assoc]
       _ = (1 - (1 / 2 : ℂ) * 1) - (1 / 2 : ℂ) * η := by rw [sub_eq_add_neg, sub_eq_add_neg]

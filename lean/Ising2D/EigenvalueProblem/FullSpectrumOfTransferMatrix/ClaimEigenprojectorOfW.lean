@@ -60,7 +60,7 @@ private theorem weighted_eigen_term {M : ℕ} (W Q : TensorPow M) (χ μ lam : �
   calc
     W * ((χ * δ) • Q) = W * ((δ * χ) • Q) := by
       rw [complex_multiplication_is_commutative δ χ]
-    _ = W * (δ • (χ • Q)) := by rw [smul_smul]
+    _ = W * (δ • (χ • Q)) := by rw [scalar_multiple_is_associative_tensorPow]
     _ = δ • (W * (χ • Q)) := mul_smul_matrix_tensorPow _ _ _
     _ = δ • ((χ * μ) • Q) := by rw [h]
     _ = (δ * (χ * μ)) • Q := scalar_multiple_is_associative_tensorPow _ _ _
@@ -224,6 +224,10 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
 private def constantColumns {M : ℕ} (v : Conf M → ℂ) : TensorPow M :=
   fun i _ => v i
 
+private theorem product_every_column {M : ℕ} (A : TensorPow M) (v : Conf M → ℂ)
+    (i j : Conf M) :
+    (A * constantColumns v) i j = (A *ᵥ v) i := rfl
+
 private theorem product_column {M : ℕ} (A : TensorPow M) (v : Conf M → ℂ)
     (i : Conf M) :
     (A * constantColumns v) i default = (A *ᵥ v) i := by
@@ -274,24 +278,37 @@ private theorem binaryWordMatrixSum_mul_tensorPow {M : ℕ} (r : ℕ)
       rw [numberedMatrix_binaryWordMatrixSum]
       simp only [numberedMatrix_mul hord hσ]
 
-private theorem binaryWordMatrixSum_mulVec_tensorPow {M : ℕ} (r : ℕ)
-    (X : (Fin (r + 1) → Fin 2) → TensorPow M) (v : Conf M → ℂ) :
-    (binaryWordMatrixSum_tensorPow r X) *ᵥ v = ∑ ε, X ε *ᵥ v := by
-  have h := binaryWordMatrixSum_mul_tensorPow r X (constantColumns v)
+/-- 本文 `eigenprojector_fixes_eigenvectors_of_W` の、和を各項の列ベクトルへ配り、
+(P3) を各項へ入れ、和を戻す段。列ベクトルは、全ての列がそのベクトルである行列で表す。 -/
+private theorem binaryWordMatrixSum_mulVec_congr {M : ℕ} (r : ℕ)
+    (X Y : (Fin (r + 1) → Fin 2) → TensorPow M) (v : Conf M → ℂ)
+    (h : ∀ ε, X ε *ᵥ v = Y ε *ᵥ v) :
+    (binaryWordMatrixSum_tensorPow r X) *ᵥ v = (binaryWordMatrixSum_tensorPow r Y) *ᵥ v := by
+  have hterm (ε : Fin (r + 1) → Fin 2) :
+      X ε * constantColumns v = Y ε * constantColumns v := by
+    ext i j
+    calc
+      (X ε * constantColumns v) i j = (X ε *ᵥ v) i := product_every_column _ v i j
+      _ = (Y ε *ᵥ v) i := by rw [h ε]
+      _ = (Y ε * constantColumns v) i j := (product_every_column _ v i j).symm
+  have hsum : binaryWordMatrixSum_tensorPow r X * constantColumns v =
+      binaryWordMatrixSum_tensorPow r Y * constantColumns v := by
+    calc
+      binaryWordMatrixSum_tensorPow r X * constantColumns v =
+          binaryWordMatrixSum_tensorPow r (fun ε => X ε * constantColumns v) :=
+        binaryWordMatrixSum_mul_tensorPow r X _
+      _ = binaryWordMatrixSum_tensorPow r (fun ε => Y ε * constantColumns v) := by
+        congr 1; funext ε; exact hterm ε
+      _ = binaryWordMatrixSum_tensorPow r Y * constantColumns v :=
+        (binaryWordMatrixSum_mul_tensorPow r Y _).symm
   funext i
   calc
     (binaryWordMatrixSum_tensorPow r X *ᵥ v) i =
         (binaryWordMatrixSum_tensorPow r X * constantColumns v) i default :=
       (product_column _ v i).symm
-    _ = (binaryWordMatrixSum_tensorPow r (fun ε => X ε * constantColumns v)) i default :=
-      congrArg (fun T : TensorPow M => T i default) h
-    _ = ∑ ε, (X ε * constantColumns v) i default := by
-      rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
-    _ = ∑ ε, (X ε *ᵥ v) i := by
-      apply Finset.sum_congr rfl
-      intro ε _
-      exact product_column (X ε) v i
-    _ = (∑ ε, X ε *ᵥ v) i := by rw [Finset.sum_apply]
+    _ = (binaryWordMatrixSum_tensorPow r Y * constantColumns v) i default :=
+      congrArg (fun T : TensorPow M => T i default) hsum
+    _ = (binaryWordMatrixSum_tensorPow r Y *ᵥ v) i := product_column _ v i
 
 private theorem zero_matrix_mulVec {M : ℕ} (v : Conf M → ℂ) :
     (0 : TensorPow M) *ᵥ v = 0 := by
@@ -305,7 +322,7 @@ private theorem vector_smul_zero {M : ℕ} (a : ℂ) :
   have h := matrix_smul_zero_matrix (m := 1) (n := 1) a
   have h00 := congrArg (fun A : Matrix (Fin 1) (Fin 1) ℂ => A 0 0) h
   funext i
-  simpa [Pi.smul_apply] using h00
+  exact h00
 
 private theorem vector_smul_sub_smul {M : ℕ} (a b : ℂ) (v : Conf M → ℂ) :
     a • v - b • v = (a - b) • v := by
@@ -319,7 +336,7 @@ private theorem vector_one_smul {M : ℕ} (v : Conf M → ℂ) :
   have h := one_smul_tensorPow (constantColumns v)
   funext i
   have hi := congrArg (fun A : TensorPow M => A i (default : Conf M)) h
-  simpa [constantColumns, Pi.smul_apply] using hi
+  exact hi
 
 private theorem vector_smul_assoc {M : ℕ} (a b : ℂ) (v : Conf M → ℂ) :
     (a * b) • v = a • (b • v) := by
@@ -418,17 +435,12 @@ theorem eigenprojector_fixes_eigenvectors_of_W (r : ℕ)
           binaryWordMatrixSum_tensorPow (r + 1) minusWeight) *ᵥ x := by rw [hidentity]
     _ = (binaryWordMatrixSum_tensorPow (r + 1) plusWeight) *ᵥ x +
           (binaryWordMatrixSum_tensorPow (r + 1) minusWeight) *ᵥ x := matrix_add_mulVec _ _ _
-    _ = (∑ ε, plusWeight ε *ᵥ x) + (∑ ε, minusWeight ε *ᵥ x) := by
-          rw [binaryWordMatrixSum_mulVec_tensorPow,
-            binaryWordMatrixSum_mulVec_tensorPow]
-    _ = (∑ ε, plusTerm ε *ᵥ x) + (∑ ε, minusWeight ε *ᵥ x) := by
-          simp only [hp]
-    _ = (∑ ε, plusTerm ε *ᵥ x) + (∑ ε, minusTerm ε *ᵥ x) := by
-          simp only [hm]
+    _ = (binaryWordMatrixSum_tensorPow (r + 1) plusTerm) *ᵥ x +
+          (binaryWordMatrixSum_tensorPow (r + 1) minusWeight) *ᵥ x := by
+          rw [binaryWordMatrixSum_mulVec_congr (r + 1) plusWeight plusTerm x hp]
     _ = (binaryWordMatrixSum_tensorPow (r + 1) plusTerm) *ᵥ x +
           (binaryWordMatrixSum_tensorPow (r + 1) minusTerm) *ᵥ x := by
-          rw [binaryWordMatrixSum_mulVec_tensorPow,
-            binaryWordMatrixSum_mulVec_tensorPow]
+          rw [binaryWordMatrixSum_mulVec_congr (r + 1) minusWeight minusTerm x hm]
     _ = (binaryWordMatrixSum_tensorPow (r + 1) plusTerm +
           binaryWordMatrixSum_tensorPow (r + 1) minusTerm) *ᵥ x := (matrix_add_mulVec _ _ _).symm
 

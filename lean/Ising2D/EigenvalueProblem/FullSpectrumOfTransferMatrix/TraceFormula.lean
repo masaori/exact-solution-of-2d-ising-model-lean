@@ -25,10 +25,16 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 
 namespace Ising2D
 
 open Matrix
+
+/-- `inclusion_rr_to_cc` の略記 `-1_ℂ = (-1)_ℂ`。 -/
+private theorem trace_neg_one_eq_ofReal_neg_one : (-1 : ℂ) = ((-1 : ℝ) : ℂ) :=
+  (complex_neg_eq_ofReal_neg_one_mul 1).trans (complex_numbers_form_a_field_mul_one _)
 
 /-- 本文 `trace_of_W_power_via_full_spectrum` の Step 1。 -/
 theorem power_mul_eigenprojector {M : ℕ} (V Q : TensorPow M) (lam : ℝ)
@@ -195,10 +201,10 @@ theorem signed_eigenvalue_sum_vanishes_at_zero_mode (r n : ℕ)
             congr 1; funext e; rw [hLam e]
     _ = binaryWordComplexSum r (fun e =>
           -(eta (Fin.snoc e 0) * ((lam (Fin.snoc e 0) ^ n : ℝ) : ℂ)) + h e) := by
-            congr 1; funext e; rw [neg_mul]
+            congr 1; funext e; rw [neg_mul_eq_neg_mul_complex]
     _ = binaryWordComplexSum r (fun e => -h e + h e) := rfl
     _ = binaryWordComplexSum r (fun _ => (0 : ℂ)) := by
-          congr 1; funext e; exact neg_add_cancel (h e)
+          congr 1; funext e; exact neg_add_self_complex (h e)
     _ = binaryWordComplexSum r (fun _ => (0 : ℂ) + 0) := by
           congr 1; funext _; exact (complex_zero_plus_is_original 0).symm
     _ = binaryWordComplexSum r (fun _ => (0 : ℂ) * 0 + 0 * 0) := by
@@ -308,24 +314,23 @@ theorem weighted_eigenvalue_sum_at_zero_mode (r n : ℕ)
           (fun e => eta e * ((lam e ^ n : ℝ) : ℂ)) := by rw [hUnsigned]
     _ = (1 / 2 : ℂ) * (C : ℂ) + (-1 / 2 : ℂ) * 0 := by rw [hEtaSum]
     _ = (1 / 2 : ℂ) * (C : ℂ) + 0 := by rw [complex_times_zero_is_zero]
-    _ = (1 / 2 : ℂ) * (C : ℂ) := by rw [add_zero]
+    _ = (1 / 2 : ℂ) * (C : ℂ) := complex_numbers_form_a_field_add_zero _
 
-/-- 本文の臨界点での Step 6。符号つき零モードが零なら、sinh の積も零になる。 -/
+/-- 本文の臨界点での Step 6。符号つき零モードが零なら、sinh の積の `ℂ` での像も零になる。 -/
 theorem sinh_product_vanishes_at_zero_mode (r n : ℕ)
     (b : Fin (r + 2) → ℝ) (hZero : b (Fin.last (r + 1)) = 0) :
-    (∏ i : Fin (r + 2), 2 * Real.sinh ((n : ℝ) * b i / 2)) = 0 := by
+    (((∏ i : Fin (r + 2), 2 * Real.sinh ((n : ℝ) * b i / 2)) : ℝ) : ℂ) = 0 := by
   have hfactor : 2 * Real.sinh ((n : ℝ) * b (Fin.last (r + 1)) / 2) = 0 := by
     calc
       2 * Real.sinh ((n : ℝ) * b (Fin.last (r + 1)) / 2)
           = 2 * Real.sinh ((n : ℝ) * 0 / 2) := by rw [hZero]
-      _ = 2 * Real.sinh (0 / 2) := by rw [mul_zero]
+      _ = 2 * Real.sinh (0 / 2) := by rw [real_times_zero_is_zero]
       _ = 2 * Real.sinh 0 := by rw [zero_div]
       _ = 2 * ((Real.exp 0 - Real.exp (-0)) / 2) := by rw [Real.sinh_eq]
-      _ = 2 * ((Real.exp 0 - Real.exp 0) / 2) := by rw [neg_zero]
+      _ = 2 * ((Real.exp 0 - Real.exp 0) / 2) := by rw [real_negation_of_zero_is_zero]
       _ = 2 * (0 / 2) := by rw [sub_self]
       _ = 2 * 0 := by rw [zero_div]
-      _ = 0 := by rw [mul_zero]
-  apply Complex.ofReal_injective
+      _ = 0 := real_times_zero_is_zero 2
   calc
     (((∏ i : Fin (r + 2), 2 * Real.sinh ((n : ℝ) * b i / 2)) : ℝ) : ℂ) =
         ∏ i : Fin (r + 2), ((2 * Real.sinh ((n : ℝ) * b i / 2) : ℝ) : ℂ) :=
@@ -333,36 +338,28 @@ theorem sinh_product_vanishes_at_zero_mode (r n : ℕ)
     _ = 0 := finite_product_with_zero_factor_is_zero (r + 2) (by omega)
           (fun i => ((2 * Real.sinh ((n : ℝ) * b i / 2) : ℝ) : ℂ))
           (Fin.last (r + 1)) (by rw [hfactor]; rfl)
-    _ = ((0 : ℝ) : ℂ) := rfl
 
 /-- 本文 `trace_of_W_power_four_term_formula` の Step 1。
 固有値の指数表示を `n` 乗したときの指数の中の係数を移す。 -/
-theorem eigenvalue_power_from_exponential (r n : ℕ) (c : ℝ)
+theorem eigenvalue_power_from_exponential (r n : ℕ) (hn : 1 ≤ n) (c : ℝ)
     (a : Fin (r + 1) → ℝ) (e : Fin (r + 1) → Fin 2) :
     (c * Real.exp (∑ j, a j * (((e j).val : ℝ) - 1 / 2))) ^ n =
       c ^ n * Real.exp
         (∑ j, ((n : ℝ) * a j) * (((e j).val : ℝ) - 1 / 2)) := by
   let g : ℝ := ∑ j, a j * (((e j).val : ℝ) - 1 / 2)
+  obtain ⟨k, hk⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   calc
     (c * Real.exp (∑ j, a j * (((e j).val : ℝ) - 1 / 2))) ^ n =
         c ^ n * (Real.exp g) ^ n :=
           (product_of_real_powers_is_power_of_product n c (Real.exp g)).symm
     _ = c ^ n * (∏ _j : Fin n, Real.exp g) := by
-          congr 1
-          cases n with
-          | zero => simp
-          | succ k => exact (finite_product_of_constant_real_is_power k (Real.exp g)).symm
+          subst hk; rw [finite_product_of_constant_real_is_power k (Real.exp g)]
     _ = c ^ n * Real.exp (∑ _j : Fin n, g) := by
-          congr 1
-          cases n with
-          | zero => simp
-          | succ k => exact (real_exp_of_finite_sum k (fun _ => g)).symm
+          subst hk; rw [real_exp_of_finite_sum k (fun _ => g)]
     _ = c ^ n * Real.exp ((n : ℝ) * g) := by
-          cases n with
-          | zero => simp
-          | succ k =>
-              rw [finite_sum_of_constant_real_number (k + 1) g (Nat.succ_pos k)]
-              norm_cast
+          subst hk
+          rw [finite_sum_of_constant_real_number (k + 1) g (Nat.succ_pos k),
+            inclusion_zz_to_rr_of_natCast]
     _ = c ^ n * Real.exp ((n : ℝ) * ∑ j, a j * (((e j).val : ℝ) - 1 / 2)) := rfl
     _ = c ^ n * Real.exp
           (∑ j, (n : ℝ) * (a j * (((e j).val : ℝ) - 1 / 2))) := by
@@ -376,7 +373,7 @@ theorem eigenvalue_power_from_exponential (r n : ℕ) (c : ℝ)
           rw [mul_assoc]
 
 /-- 本文 `trace_of_W_power_four_term_formula` の Steps 2–4 の符号なしの和。 -/
-theorem eigenvalue_power_sum_eq_cosh_product (r n : ℕ) (c : ℝ)
+theorem eigenvalue_power_sum_eq_cosh_product (r n : ℕ) (hn : 1 ≤ n) (c : ℝ)
     (a : Fin (r + 1) → ℝ) :
     binaryWordRealSum r (fun e =>
       (c * Real.exp (∑ j, a j * (((e j).val : ℝ) - 1 / 2))) ^ n) =
@@ -386,7 +383,7 @@ theorem eigenvalue_power_sum_eq_cosh_product (r n : ℕ) (c : ℝ)
         (c * Real.exp (∑ j, a j * (((e j).val : ℝ) - 1 / 2))) ^ n) =
       binaryWordRealSum r (fun e => c ^ n * Real.exp
         (∑ j, ((n : ℝ) * a j) * (((e j).val : ℝ) - 1 / 2))) := by
-          congr 1; funext e; exact eigenvalue_power_from_exponential r n c a e
+          congr 1; funext e; exact eigenvalue_power_from_exponential r n hn c a e
     _ = binaryWordRealSum r (fun e => Real.exp
           (∑ j, ((n : ℝ) * a j) * (((e j).val : ℝ) - 1 / 2)) * c ^ n) := by
           congr 1; funext e; ring
@@ -398,7 +395,7 @@ theorem eigenvalue_power_sum_eq_cosh_product (r n : ℕ) (c : ℝ)
     _ = c ^ n * ∏ j, 2 * Real.cosh (((n : ℝ) * a j) / 2) := by ring
 
 /-- 本文 `trace_of_W_power_four_term_formula` の Steps 2–4 の符号つきの和。 -/
-theorem signed_eigenvalue_power_sum_eq_sinh_product (r n : ℕ) (c : ℝ)
+theorem signed_eigenvalue_power_sum_eq_sinh_product (r n : ℕ) (hn : 1 ≤ n) (c : ℝ)
     (a : Fin (r + 1) → ℝ) :
     binaryWordRealSum r (fun e =>
       (-1 : ℝ) ^ ((r + 1) - (CheckFermi.finsetOfWord e).card) *
@@ -412,7 +409,7 @@ theorem signed_eigenvalue_power_sum_eq_sinh_product (r n : ℕ) (c : ℝ)
         (-1 : ℝ) ^ ((r + 1) - (CheckFermi.finsetOfWord e).card) *
           (c ^ n * Real.exp
             (∑ j, ((n : ℝ) * a j) * (((e j).val : ℝ) - 1 / 2)))) := by
-          congr 1; funext e; rw [eigenvalue_power_from_exponential r n c a e]
+          congr 1; funext e; rw [eigenvalue_power_from_exponential r n hn c a e]
     _ = binaryWordRealSum r (fun e =>
         ((-1 : ℝ) ^ ((r + 1) - (CheckFermi.finsetOfWord e).card) *
           Real.exp (∑ j, ((n : ℝ) * a j) * (((e j).val : ℝ) - 1 / 2))) * c ^ n) := by
@@ -476,7 +473,7 @@ theorem trace_four_term_of_sector_sums (M n : ℕ) (K1 K2 c : ℝ)
         (1 / 2 : ℂ) * ((Cm : ℂ) + (-(Sm : ℂ))) := by rw [sub_eq_add_neg]
     _ = ((1 / 2 : ℂ) * (Cp : ℂ) + (1 / 2 : ℂ) * (Sp : ℂ)) +
         ((1 / 2 : ℂ) * (Cm : ℂ) + (1 / 2 : ℂ) * (-(Sm : ℂ))) := by
-          rw [mul_add, mul_add]
+          rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
     _ = ((1 / 2 : ℂ) * (Cp : ℂ) + (1 / 2 : ℂ) * (Sp : ℂ)) +
         ((1 / 2 : ℂ) * (Cm : ℂ) + (-1 / 2 : ℂ) * (Sm : ℂ)) := by ring
     _ = ((((1 / 2 : ℝ) * Cp + (1 / 2 : ℝ) * Sp) +
@@ -512,7 +509,7 @@ theorem trace_four_term_of_sector_sums (M n : ℕ) (K1 K2 c : ℝ)
 
 /-- 本文 `trace_of_W_power_four_term_formula` の非臨界点での組み立て。
 二つのセクターの具体的な固有射影と選択則を当てはめるための形。 -/
-theorem trace_four_term_of_eigenvalue_data_offcritical (r n : ℕ)
+theorem trace_four_term_of_eigenvalue_data_offcritical (r n : ℕ) (hn : 1 ≤ n)
     (K1 K2 c : ℝ) (a b : Fin (r + 2) → ℝ)
     (chiPlus chiMinus etaPlus etaMinus : (Fin (r + 2) → Fin 2) → ℂ)
     (lamPlus lamMinus : (Fin (r + 2) → Fin 2) → ℝ)
@@ -541,30 +538,31 @@ theorem trace_four_term_of_eigenvalue_data_offcritical (r n : ℕ)
   let Sm := c ^ n * (∏ j : Fin (r + 2), 2 * Real.sinh ((n : ℝ) * b j / 2))
   have hCp : binaryWordRealSum (r + 1) (fun e => lamPlus e ^ n) = Cp := by
     simp_rw [hPlusExp]
-    exact eigenvalue_power_sum_eq_cosh_product (r + 1) n c a
+    exact eigenvalue_power_sum_eq_cosh_product (r + 1) n hn c a
   have hSp : binaryWordRealSum (r + 1) (fun e => s e * lamPlus e ^ n) = Sp := by
     simp_rw [hPlusExp]
-    exact signed_eigenvalue_power_sum_eq_sinh_product (r + 1) n c a
+    exact signed_eigenvalue_power_sum_eq_sinh_product (r + 1) n hn c a
   have hCm : binaryWordRealSum (r + 1) (fun e => lamMinus e ^ n) = Cm := by
     simp_rw [hMinusExp]
-    exact eigenvalue_power_sum_eq_cosh_product (r + 1) n c b
+    exact eigenvalue_power_sum_eq_cosh_product (r + 1) n hn c b
   have hSm : binaryWordRealSum (r + 1) (fun e => s e * lamMinus e ^ n) = Sm := by
     simp_rw [hMinusExp]
-    exact signed_eigenvalue_power_sum_eq_sinh_product (r + 1) n c b
+    exact signed_eigenvalue_power_sum_eq_sinh_product (r + 1) n hn c b
   have hWeightedPlus : binaryWordComplexSum (r + 1)
       (fun e => chiPlus e * ((lamPlus e ^ n : ℝ) : ℂ)) =
       (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) := by
-    simpa [s] using weighted_eigenvalue_sum_from_unsigned_and_signed
+    have h := weighted_eigenvalue_sum_from_unsigned_and_signed
       (r + 1) n chiPlus etaPlus s lamPlus 1 Cp Sp
-      (by intro e; simpa using hChiPlus e)
-      (by intro e; simpa only [s, Complex.ofReal_pow] using hEtaPlus e) hCp hSp
+      (by intro e; rw [complex_one_is_multiplicative_identity_left]; exact hChiPlus e)
+      (fun e => (hEtaPlus e).trans (real_inclusion_of_power (-1) _).symm) hCp hSp
+    rwa [complex_one_is_multiplicative_identity_left] at h
   have hWeightedMinus : binaryWordComplexSum (r + 1)
       (fun e => chiMinus e * ((lamMinus e ^ n : ℝ) : ℂ)) =
       (1 / 2 : ℂ) * ((Cm : ℂ) - (Sm : ℂ)) := by
     convert weighted_eigenvalue_sum_from_unsigned_and_signed
       (r + 1) n chiMinus etaMinus s lamMinus (-1) Cm Sm
       (by intro e; rw [hChiMinus e]; ring)
-      (by intro e; simpa only [s, Complex.ofReal_pow] using hEtaMinus e) hCm hSm using 1
+      (fun e => (hEtaMinus e).trans (real_inclusion_of_power (-1) _).symm) hCm hSm using 1
     ring
   have hSectorTrace : (physicalSymTransferC (r + 2) K1 K2 ^ n).trace =
       (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) +
@@ -589,7 +587,7 @@ theorem trace_four_term_of_eigenvalue_data_offcritical (r n : ℕ)
 
 /-- 本文 `trace_of_W_power_four_term_formula` の臨界点での組み立て。
 零モードの符号を特定せず、対になる語の相殺から求める。 -/
-theorem trace_four_term_of_eigenvalue_data_at_critical_point (r n : ℕ)
+theorem trace_four_term_of_eigenvalue_data_at_critical_point (r n : ℕ) (hn : 1 ≤ n)
     (K1 K2 c : ℝ) (a b : Fin (r + 2) → ℝ)
     (chiPlus chiMinus etaMinus : (Fin (r + 2) → Fin 2) → ℂ)
     (lamPlus lamMinus : (Fin (r + 2) → Fin 2) → ℝ)
@@ -622,7 +620,7 @@ theorem trace_four_term_of_eigenvalue_data_at_critical_point (r n : ℕ)
       (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) at hPlusSum
   have hCm : binaryWordRealSum (r + 1) (fun e => lamMinus e ^ n) = Cm := by
     simp_rw [hMinusExp]
-    exact eigenvalue_power_sum_eq_cosh_product (r + 1) n c b
+    exact eigenvalue_power_sum_eq_cosh_product (r + 1) n hn c b
   have hEtaSum : binaryWordComplexSum (r + 1)
       (fun e => etaMinus e * ((lamMinus e ^ n : ℝ) : ℂ)) = 0 :=
     signed_eigenvalue_sum_vanishes_at_zero_mode r n etaMinus lamMinus hEtaPair hLamPair
@@ -635,10 +633,9 @@ theorem trace_four_term_of_eigenvalue_data_at_critical_point (r n : ℕ)
     calc
       (Sm : ℂ) = ((c ^ n : ℝ) : ℂ) *
           (((∏ j : Fin (r + 2), 2 * Real.sinh ((n : ℝ) * b j / 2)) : ℝ) : ℂ) := by
-            simp only [Sm, Complex.ofReal_mul]
+            exact (real_inclusion_mul _ _).symm
       _ = ((c ^ n : ℝ) : ℂ) * 0 := by
             rw [sinh_product_vanishes_at_zero_mode r n b hZero]
-            simp
       _ = 0 := by rw [complex_times_zero_is_zero]
   have hSectorTrace : (physicalSymTransferC (r + 2) K1 K2 ^ n).trace =
       (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) +
@@ -729,7 +726,7 @@ theorem trace_hatIdxOfFin_last_val (r : ℕ) :
   ring
 
 /-- 非臨界点で、本文の固有値式と両セクターの選択則を四項式へ代入する。 -/
-theorem trace_of_W_power_four_term_formula_offcritical (r n : ℕ) (P : IsingParam)
+theorem trace_of_W_power_four_term_formula_offcritical (r n : ℕ) (hn : 1 ≤ n) (P : IsingParam)
     (h0 : zeroModeEnergy P ≠ 0) :
     (physicalSymTransferC (r + 2) P.K1 P.K2 ^ n).trace =
       (fourTermValue (r + 2) n
@@ -738,7 +735,7 @@ theorem trace_of_W_power_four_term_formula_offcritical (r n : ℕ) (P : IsingPar
         (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1) : ℂ) := by
   let Fp : CheckFermi (r + 2) := checkFermiOf P (by omega)
   let Fm : HatFermiSetup (r + 2) := ⟨P, by omega⟩
-  apply trace_four_term_of_eigenvalue_data_offcritical r n P.K1 P.K2
+  apply trace_four_term_of_eigenvalue_data_offcritical r n hn P.K1 P.K2
     ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
     (checkGam P (r + 2))
     (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1)
@@ -766,7 +763,8 @@ theorem trace_of_W_power_four_term_formula_offcritical (r n : ℕ) (P : IsingPar
     calc
       Fp.eta (CheckFermi.finsetOfWord e) =
           (-1 : ℂ) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := h
-      _ = (((-1 : ℝ) : ℂ)) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := by norm_cast
+      _ = (((-1 : ℝ) : ℂ)) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := by
+            rw [trace_neg_one_eq_ofReal_neg_one]
       _ = (((-1 : ℝ) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card)) : ℂ) := by
             rw [← real_inclusion_of_power (-1 : ℝ)]
   · intro e
@@ -777,7 +775,8 @@ theorem trace_of_W_power_four_term_formula_offcritical (r n : ℕ) (P : IsingPar
     calc
       Fm.eta (HatFermiSetup.finsetOfBinWord e) =
           (-1 : ℂ) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := h
-      _ = (((-1 : ℝ) : ℂ)) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := by norm_cast
+      _ = (((-1 : ℝ) : ℂ)) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := by
+            rw [trace_neg_one_eq_ofReal_neg_one]
       _ = (((-1 : ℝ) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card)) : ℂ) := by
             rw [← real_inclusion_of_power (-1 : ℝ)]
 
@@ -819,7 +818,7 @@ theorem hat_zero_mode_pair_at_critical_point (r : ℕ) (P : IsingParam)
   exact ⟨hLam, hEta⟩
 
 /-- 臨界点でも正セクターの寄与は通常の cosh と sinh の和である。 -/
-theorem plus_sector_weighted_sum_physical (r n : ℕ) (P : IsingParam) :
+theorem plus_sector_weighted_sum_physical (r n : ℕ) (hn : 1 ≤ n) (P : IsingParam) :
     binaryWordComplexSum (r + 1) (fun e =>
       plusSectorWeight (checkFermiOf P (by omega : r + 2 ≠ 0))
         (CheckFermi.finsetOfWord e) *
@@ -851,7 +850,7 @@ theorem plus_sector_weighted_sum_physical (r n : ℕ) (P : IsingParam) :
     sign lam 1
     (c ^ n * ∏ j, 2 * Real.cosh ((n : ℝ) * a j / 2))
     (c ^ n * ∏ j, 2 * Real.sinh ((n : ℝ) * a j / 2))
-    (by intro e; simp [plusSectorWeight])
+    (by intro e; rw [complex_one_is_multiplicative_identity_left]; rfl)
     (by
       intro e
       have hu := vPlusDataOf_eta_univ_eq_one P (by omega : 2 ≤ r + 2)
@@ -860,24 +859,23 @@ theorem plus_sector_weighted_sum_physical (r n : ℕ) (P : IsingParam) :
       calc
         (checkFermiOf P (by omega : r + 2 ≠ 0)).eta (CheckFermi.finsetOfWord e) =
             (-1 : ℂ) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := h
-        _ = (((-1 : ℝ) : ℂ)) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := by norm_cast
-        _ = (sign e : ℂ) := by
-              simpa [sign] using (real_inclusion_of_power (-1 : ℝ)
-                ((r + 2) - (CheckFermi.finsetOfWord e).card)).symm)
+        _ = (((-1 : ℝ) : ℂ)) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card) := by
+            rw [trace_neg_one_eq_ofReal_neg_one]
+        _ = (sign e : ℂ) := (real_inclusion_of_power (-1 : ℝ) _).symm)
     (by
       simp_rw [show ∀ e, lam e = c * Real.exp
           (∑ j, a j * (((e j).val : ℝ) - 1 / 2)) from
           fun e => checkLambda_word_explicit r P e]
-      exact eigenvalue_power_sum_eq_cosh_product (r + 1) n c a)
+      exact eigenvalue_power_sum_eq_cosh_product (r + 1) n hn c a)
     (by
       simp_rw [show ∀ e, lam e = c * Real.exp
           (∑ j, a j * (((e j).val : ℝ) - 1 / 2)) from
           fun e => checkLambda_word_explicit r P e]
-      exact signed_eigenvalue_power_sum_eq_sinh_product (r + 1) n c a)
-  simpa only [one_mul] using hweighted
+      exact signed_eigenvalue_power_sum_eq_sinh_product (r + 1) n hn c a)
+  simpa only [complex_one_is_multiplicative_identity_left] using hweighted
 
 /-- 臨界点では零モードの符号つき寄与が対消滅し、本文の四項式に一致する。 -/
-theorem trace_of_W_power_four_term_formula_critical (r n : ℕ) (P : IsingParam)
+theorem trace_of_W_power_four_term_formula_critical (r n : ℕ) (hn : 1 ≤ n) (P : IsingParam)
     (h0 : zeroModeEnergy P = 0) :
     (physicalSymTransferC (r + 2) P.K1 P.K2 ^ n).trace =
       (fourTermValue (r + 2) n
@@ -886,7 +884,7 @@ theorem trace_of_W_power_four_term_formula_critical (r n : ℕ) (P : IsingParam)
         (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1) : ℂ) := by
   let Fp : CheckFermi (r + 2) := checkFermiOf P (by omega)
   let Fm : HatFermiSetup (r + 2) := ⟨P, by omega⟩
-  apply trace_four_term_of_eigenvalue_data_at_critical_point r n P.K1 P.K2
+  apply trace_four_term_of_eigenvalue_data_at_critical_point r n hn P.K1 P.K2
     ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
     (checkGam P (r + 2))
     (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1)
@@ -898,7 +896,7 @@ theorem trace_of_W_power_four_term_formula_critical (r n : ℕ) (P : IsingParam)
       (checkGam P (r + 2)) (CheckFermi.finsetOfWord e))
     (fun e => Fm.minusLambda P.K2 (HatFermiSetup.finsetOfBinWord e))
   · exact trace_of_W_power_via_full_spectrum r P n
-  · exact plus_sector_weighted_sum_physical r n P
+  · exact plus_sector_weighted_sum_physical r n hn P
   · intro e
     exact minusLambda_word_explicit r P e
   · intro e
@@ -911,15 +909,15 @@ theorem trace_of_W_power_four_term_formula_critical (r n : ℕ) (P : IsingParam)
 
 /-- 本文 `trace_of_W_power_four_term_formula`。零モードが零かどうかで選択則を分ける。 -/
 theorem trace_of_W_power_four_term_formula (r n : ℕ) (P : IsingParam)
-    (_hn : 1 ≤ n) :
+    (hn : 1 ≤ n) :
     (physicalSymTransferC (r + 2) P.K1 P.K2 ^ n).trace =
       (fourTermValue (r + 2) n
         ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
         (checkGam P (r + 2))
         (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1) : ℂ) := by
   by_cases h0 : zeroModeEnergy P = 0
-  · exact trace_of_W_power_four_term_formula_critical r n P h0
-  · exact trace_of_W_power_four_term_formula_offcritical r n P h0
+  · exact trace_of_W_power_four_term_formula_critical r n hn P h0
+  · exact trace_of_W_power_four_term_formula_offcritical r n hn P h0
 
 /-- 本文 `partition_function_four_term_formula` の実数の等式。 -/
 theorem partition_function_four_term_formula (r Nrow : ℕ) (P : IsingParam)
