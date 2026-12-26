@@ -45,8 +45,8 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 ### 公開する範囲
 
 - `lean/` の Lean のソース（`Ising2D.lean`、`Ising2D/`）、ツールチェーンと依存の固定
-  （`lean-toolchain`、`lakefile.toml`、`lake-manifest.json`）、検証のスクリプト2本
-  （`check-end-to-end.sh`、`check-no-sorry.sh`）。
+  （`lean-toolchain`、`lakefile.toml`、`lake-manifest.json`）、検証のスクリプト3本
+  （`check-end-to-end.sh`、`check-full-spectrum.sh`、`check-no-sorry.sh`）。
 - 人手証明の PDF の日本語版と英語版（`paper/human-written-proof-ja.pdf`・`paper/human-written-proof-en.pdf`）。
   git が追跡しない組み上がりなので、`export.sh` が `structured-latex/build/` の `document.pdf`・`document-en.pdf` を写す。
   書き出す前に、同じ中身から `structured-latex` で `npm run build:pdf` と `npm run build:pdf:en` を打って組む。
@@ -58,7 +58,7 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 
 - `MEMORY.md`、`docs/`: 作業の記録と手順書である。
 - `lean/*ledger*.txt`、`lean/mathlib-symbols-*.txt` と、それを読む検査のスクリプト: 改修の管理の台帳である。
-  主定理の正しさは `check-end-to-end.sh` と `check-no-sorry.sh` で確かめられる。
+  二つの主定理の正しさは `check-end-to-end.sh`・`check-full-spectrum.sh`・`check-no-sorry.sh` で確かめられる。
 - `lean/README.md`、`lean/docs/`: 元のリポジトリ（masaori/math）の道筋を指していて、このリポジトリ単独では辿れない。
 - `structured-latex/`（人手証明の正本）: 組むには submodule `structured-latex-system/` と tectonic・和文フォントが要り、
   主定理の検証には要らない。PDF は組んだものを公開に足す（上の「公開する範囲」）。
@@ -82,5 +82,5 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 
 ### 3〜5. Lean Zulip、arXiv、査読付き論文
 
-DOI が出てから行う。紹介文と論文には、主定理（`Ising2D.onsager_exact_solution_end_to_end`）、
-検証手順、DOI を書く。
+DOI が出てから行う。紹介文と論文には、二つの主定理（`Ising2D.onsager_exact_solution_end_to_end`・
+`Ising2D.transfer_matrix_full_spectrum_end_to_end`）、検証手順、DOI を書く。

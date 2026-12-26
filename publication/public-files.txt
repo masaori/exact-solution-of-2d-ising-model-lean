@@ -6,4 +6,5 @@ lean/lakefile.toml
 lean/lake-manifest.json
 lean/lean-toolchain
 lean/scripts/check-end-to-end.sh
+lean/scripts/check-full-spectrum.sh
 lean/scripts/check-no-sorry.sh

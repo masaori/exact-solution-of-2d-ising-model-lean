@@ -25,6 +25,9 @@ jobs:
       - name: Check the end-to-end theorem statement and its axioms
         working-directory: lean
         run: ./scripts/check-end-to-end.sh
+      - name: Check the full-spectrum theorem statement and its axioms
+        working-directory: lean
+        run: ./scripts/check-full-spectrum.sh
       - name: Check that no sorry remains
         working-directory: lean
         run: ./scripts/check-no-sorry.sh
