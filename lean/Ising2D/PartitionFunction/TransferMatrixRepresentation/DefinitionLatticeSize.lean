@@ -20,7 +20,9 @@ import Mathlib.Data.Fin.Basic
 namespace Ising2D
 
 /-- **人手 `def_lattice_size` の格子**: `N_row` 本の行と `M_col` 本の列からなる格子のサイトの全体
-`{1,…,N_row}×{1,…,M_col}`（Lean では `Fin Nrow × Fin M`。第 1 成分が行、第 2 成分が列）。 -/
+`{1,…,N_row}×{1,…,M_col}`（Lean では `Fin Nrow × Fin M`。第 1 成分が行、第 2 成分が列）。
+
+English: The sites of the lattice, given as pairs (row, column). -/
 abbrev LatticeSites (Nrow M : ℕ) : Type := Fin Nrow × Fin M
 
 end Ising2D

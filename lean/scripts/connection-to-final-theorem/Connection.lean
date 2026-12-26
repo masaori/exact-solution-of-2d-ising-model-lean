@@ -1,8 +1,10 @@
 /-
-具体版の宣言が、二つの最終定理の依存に入っているかの検査が読む、依存の書き出し。
+具体版の宣言が、最終定理の依存に入っているかの検査が読む、依存の書き出し。
 `check.sh` が `lake env lean` で実行する。ライブラリの一部ではない。
 
-最終定理は `Ising2D.onsager_exact_solution_end_to_end` と `Ising2D.transfer_matrix_full_spectrum_end_to_end` である。
+最終定理は `Ising2D.onsager_exact_solution_end_to_end` と `Ising2D.transfer_matrix_full_spectrum_end_to_end` と、後者の分配関数の部分を
+定義を展開して読める形で述べ直した `Ising2D.partitionFunction_eq_trace_rowTransferMatrix_pow`・`Ising2D.partitionFunction_eq_four_products` である。
+どれも主張を `check-end-to-end.sh`・`check-full-spectrum.sh` が固定する。同じ述べ直しの `Ising2D.spectrum_of_rowTransferMatrix` は導出なので、起点に入れない。
 その主張と証明から、Ising2D の定数の主張・本体・帰納型の構成子を推移的にたどり、届いた定数を集める。
 本体のうち、使わない束縛の値（`have _h := 補題` の `補題`）はたどらない（`liveConstants`）。
 mathlib の定数は Ising2D の定数を使わないので、たどるのは Ising2D のモジュールの定数だけでよい。
@@ -147,7 +149,9 @@ def usedConstants (ci : ConstantInfo) : Array Name :=
   let env ← getEnv
   let finalTheorems : Array Name := #[
     `Ising2D.onsager_exact_solution_end_to_end,
-    `Ising2D.transfer_matrix_full_spectrum_end_to_end]
+    `Ising2D.transfer_matrix_full_spectrum_end_to_end,
+    `Ising2D.partitionFunction_eq_trace_rowTransferMatrix_pow,
+    `Ising2D.partitionFunction_eq_four_products]
   for finalTheorem in finalTheorems do
     unless (env.find? finalTheorem).isSome do
       throwError "最終定理 {finalTheorem} が無い"

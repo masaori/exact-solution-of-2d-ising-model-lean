@@ -1516,6 +1516,8 @@ targets=(
   Ising2D.checkZ_period_of_necSuf
   Ising2D.checkY_period_of_necSuf
   Ising2D.acomm_checkZ_checkZ_of_necSuf
+  Ising2D.acomm_integerHatZ_integerHatZ_of_necSuf
+  Ising2D.acomm_integerHatY_integerHatY_of_necSuf
   Ising2D.acomm_checkY_checkY_of_necSuf
   Ising2D.inverse_dft_check_of_necSuf
   Ising2D.recover_checkZ_of_necSuf
@@ -3492,6 +3494,15 @@ targets=(
   Ising2D.gammaFn_eq_arcosh_Kstar
   Ising2D.onsager_exact_solution_end_to_end
   Ising2D.transfer_matrix_full_spectrum_end_to_end
+  Ising2D.NecSuf.finrank_jointEigenspace_eq_ncard
+  Ising2D.NecSuf.finrank_eigenspace_eq_add_of_involution
+  Ising2D.finrank_even_eigenspace_eq_ncard
+  Ising2D.finrank_odd_eigenspace_eq_ncard
+  Ising2D.finrank_eigenspace_eq_ncard_add_ncard
+  Ising2D.isGreatest_odd_eigenvalue
+  Ising2D.spectrum_of_rowTransferMatrix
+  Ising2D.partitionFunction_eq_trace_rowTransferMatrix_pow
+  Ising2D.partitionFunction_eq_four_products
   # --- 020 章（比熱の対数発散：章の到達点）---
   Ising2D.gammaFn_isoParam_eq_gammaK
   Ising2D.integral_gammaFn_isoParam

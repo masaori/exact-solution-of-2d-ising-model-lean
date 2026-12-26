@@ -19,7 +19,9 @@ import Mathlib.Tactic.NormNum
 
 namespace Ising2D
 
-/-- 人手の `{-1, 1} ⊂ ℝ`。 -/
+/-- 人手の `{-1, 1} ⊂ ℝ`。
+
+English: The two spin values, the real numbers `1` and `-1`. -/
 abbrev SpinVal : Type := {r : ℝ // r = 1 ∨ r = -1}
 
 /-- `{-1, 1}` は有限集合（元は `1` と `-1` の 2 つ）。 -/

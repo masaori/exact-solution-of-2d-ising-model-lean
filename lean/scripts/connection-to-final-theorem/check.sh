@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 具体版の宣言が全て、二つの最終定理 `Ising2D.onsager_exact_solution_end_to_end` と `Ising2D.transfer_matrix_full_spectrum_end_to_end` の依存に入っていることを確かめる
+# 具体版の宣言が全て、最終定理 `Ising2D.onsager_exact_solution_end_to_end` と `Ising2D.transfer_matrix_full_spectrum_end_to_end`、
+# 後者の分配関数の部分を述べ直した `Ising2D.partitionFunction_eq_trace_rowTransferMatrix_pow`・`Ising2D.partitionFunction_eq_four_products` の依存に入っていることを確かめる
 # （docs/tasks/lean-end-to-end-runbook.md のゴールラインの条件「繋がり」）。
 #
 # 使い方（lean/ で lake build の後）:

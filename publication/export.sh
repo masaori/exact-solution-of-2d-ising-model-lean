@@ -45,7 +45,7 @@ if [ -n "$(git -C "$root" status --porcelain -- structured-latex structured-late
 fi
 source_time=$(git -C "$root" log -1 --format=%ct -- structured-latex structured-latex-system)
 mkdir -p "$out/paper"
-for pair in document.pdf:human-written-proof-ja.pdf document-en.pdf:human-written-proof-en.pdf; do
+for pair in document.pdf:informal-proof-ja.pdf document-en.pdf:informal-proof-en.pdf; do
   src="$root/structured-latex/build/${pair%%:*}"
   if [ ! -f "$src" ]; then
     pdf_problem "$src が無い"

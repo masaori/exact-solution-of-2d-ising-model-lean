@@ -47,7 +47,7 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 - `lean/` の Lean のソース（`Ising2D.lean`、`Ising2D/`）、ツールチェーンと依存の固定
   （`lean-toolchain`、`lakefile.toml`、`lake-manifest.json`）、検証のスクリプト3本
   （`check-end-to-end.sh`、`check-full-spectrum.sh`、`check-no-sorry.sh`）。
-- 人手証明の PDF の日本語版と英語版（`paper/human-written-proof-ja.pdf`・`paper/human-written-proof-en.pdf`）。
+- 人手証明の PDF の日本語版と英語版（`paper/informal-proof-ja.pdf`・`paper/informal-proof-en.pdf`）。
   git が追跡しない組み上がりなので、`export.sh` が `structured-latex/build/` の `document.pdf`・`document-en.pdf` を写す。
   書き出す前に、同じ中身から `structured-latex` で `npm run build:pdf` と `npm run build:pdf:en` を打って組む。
 
@@ -68,10 +68,12 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 
 ### 1. GitHub
 
-1. `overlay/README.md` と `overlay/CITATION.cff` の著者・所属が最新であることを確かめる。ORCID iD は任意で、取った著者の分だけ `orcid:` に足す。
-2. `bash publication/export.sh <出力先>` で組み立てる。
-3. 公開用のリポジトリを作り、出力先を1つのコミットにして push する。
-4. GitHub Actions の `Lean` が通ることを確かめる。
+1. 先行する形式化として Terminal-Bench-Science の課題に触れるので、公開の前に同プロジェクトの責任者へ連絡する
+   （根拠は [docs/research/existing-lean-formalizations.md](../docs/research/existing-lean-formalizations.md)）。
+2. `overlay/README.md` と `overlay/CITATION.cff` の著者・所属が最新であることを確かめる。ORCID iD は任意で、取った著者の分だけ `orcid:` に足す。
+3. `bash publication/export.sh <出力先>` で組み立てる。
+4. 公開用のリポジトリを作り、出力先を1つのコミットにして push する。
+5. GitHub Actions の `Lean` が通ることを確かめる。
 
 ### 2. Zenodo
 

@@ -104,7 +104,9 @@ variable {M : ℕ}
 /-! ## site 添字の巡回と端点 -/
 
 /-- 原文の `m ↦ m + 1`（`m = M` のときは `1` へ巻き戻る）。
-Lean の `Fin M` は `0` 始まりなので、`(m : ℕ) + 1` を `M` で割った余りをとる。 -/
+Lean の `Fin M` は `0` 始まりなので、`(m : ℕ) + 1` を `M` で割った余りをとる。
+
+English: The cyclic successor of a site; the last site is followed by the first one. -/
 def nextSite (m : Fin M) : Fin M := ⟨((m : ℕ) + 1) % M, Nat.mod_lt _ m.pos⟩
 
 theorem nextSite_val_of_lt {m : Fin M} (h : (m : ℕ) + 1 < M) :

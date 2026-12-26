@@ -54,7 +54,9 @@ theorem gammaFn_eq_arcosh_Kstar (K1 K2 : ℝ) (hK1 : 0 < K1) (hK2 : 0 < K2) (θ 
    `|F''(K) - (8/π)log(1/|K-K_c|)| ≤ 49`。
 
 `Z` は具体的な分配関数 `partitionFunction N M K1 K2`、`K_2^*` は `Kstar K2` である。
-結合定数の正値性のほかに仮定を取らない。 -/
+結合定数の正値性のほかに仮定を取らない。
+
+English: Onsager's free energy as an iterated limit for independent positive couplings, the critical coupling, and a two-sided estimate of the logarithmic singularity. -/
 theorem onsager_exact_solution_end_to_end :
     (∀ K1 K2 : ℝ, 0 < K1 → 0 < K2 →
       ∃ f : ℕ → ℝ,

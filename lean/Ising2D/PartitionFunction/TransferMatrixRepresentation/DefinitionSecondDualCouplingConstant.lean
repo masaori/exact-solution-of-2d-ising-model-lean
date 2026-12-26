@@ -28,7 +28,9 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 namespace Ising2D
 
 /-- **人手 `def_second_dual_coupling_constant` の `K_2^* = -(1/2) log(tanh K_2)`。**
-同じ式 `−(1/2) log(tanh K_1)` の人手 `def_first_dual_coupling_constant` の `K_1^*` にも `Kstar K1` として使う。 -/
+同じ式 `−(1/2) log(tanh K_1)` の人手 `def_first_dual_coupling_constant` の `K_1^*` にも `Kstar K1` として使う。
+
+English: The dual coupling `K2* = -(1/2) log tanh K2`. -/
 noncomputable def Kstar (K2 : ℝ) : ℝ := -(1 / 2) * Real.log (Real.tanh K2)
 
 /-- `K_2 > 0` なら `tanh K_2 > 0`（実対数の引数が正であること）。 -/

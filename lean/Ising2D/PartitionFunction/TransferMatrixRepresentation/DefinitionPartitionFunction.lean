@@ -30,7 +30,9 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 
 namespace Ising2D
 
-/-- **人手 `def_partition_function_2d_ising` の `Z(K_1, K_2)`**（格子サイズは `Nrow` 行 `M` 列）。 -/
+/-- **人手 `def_partition_function_2d_ising` の `Z(K_1, K_2)`**（格子サイズは `Nrow` 行 `M` 列）。
+
+English: The partition function of the Ising model on the periodic lattice with `Nrow` rows and `M` columns: the sum over all spin configurations of the exponential of `K1` times the horizontal bonds plus `K2` times the vertical bonds. -/
 noncomputable def partitionFunction (Nrow M : ℕ) (K1 K2 : ℝ) : ℝ :=
   ∑ s : LatticeSites Nrow M → SpinVal,
     Real.exp (∑ p : LatticeSites Nrow M,

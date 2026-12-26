@@ -12,7 +12,7 @@
 | `anticommutator_of_hat_Z_Y` | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean` |
 | （使う 2 つの材料）`anticommutator_of_Z_and_Y`, `exp_sum` | `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZY.lean`, `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean` |
 
-具体版を本ファイルの必要十分版の特殊化として得る導出は置いていない。
+`Ẑ` どうしと `Ŷ` どうしの式を本ファイルの必要十分版の特殊化として得る導出は `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZYFromNecSuf.lean` に置く。`Ẑ` と `Ŷ` の式の導出は置いていない。
 
 ## 必要十分版が何を明らかにするか
 
