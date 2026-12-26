@@ -34,6 +34,8 @@
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 
 namespace Ising2D
 
@@ -44,12 +46,12 @@ theorem cosh_two_eq_cosh_sq_add_sinh_sq (x : ℝ) :
   have hexpSq : Real.exp x ^ 2 = Real.exp (2 * x) := by
     calc
       Real.exp x ^ 2 = Real.exp x * Real.exp x := by ring
-      _ = Real.exp (x + x) := by rw [Real.exp_add]
+      _ = Real.exp (x + x) := real_scalar_exp_product x x
       _ = Real.exp (2 * x) := by congr 1; ring
   have hexpNegSq : Real.exp (-x) ^ 2 = Real.exp (-(2 * x)) := by
     calc
       Real.exp (-x) ^ 2 = Real.exp (-x) * Real.exp (-x) := by ring
-      _ = Real.exp ((-x) + (-x)) := by rw [Real.exp_add]
+      _ = Real.exp ((-x) + (-x)) := real_scalar_exp_product (-x) (-x)
       _ = Real.exp (-(2 * x)) := by congr 1; ring
   symm
   calc
@@ -66,9 +68,8 @@ theorem exp_two_Kstar_eq_inv_exp_neg {K2 : ℝ} (hK2 : 0 < K2) :
   calc
     Real.exp (2 * Kstar K2) = 1 / Real.exp (-2 * Kstar K2) := by
       -- `exp(a) · exp(-a) = 1`
-      rw [eq_div_iff (Real.exp_pos _).ne', ← Real.exp_add]
-      ring_nf
-      exact Real.exp_zero
+      rw [eq_div_iff (real_exp_positive _).ne', real_scalar_exp_product,
+        show 2 * Kstar K2 + -2 * Kstar K2 = 0 by ring, real_scalar_exp_zero]
     _ = 1 / Real.tanh K2 := by
       -- 直前の等式 `exp(-2K_2^*) = tanh K_2`
       rw [exp_neg_two_Kstar_eq_tanh hK2]
@@ -116,7 +117,7 @@ theorem s2star_eq_inv_s2 {K2 : ℝ} (hK2 : 0 < K2) :
       ring
     _ = (Real.cosh K2 ^ 2 - Real.sinh K2 ^ 2) / (2 * Real.sinh K2 * Real.cosh K2) := by
       -- 通分（分母 `sinh K_2 cosh K_2 ≠ 0`）
-      field_simp
+      rw [div_sub_div _ _ hs hc, div_mul_div_comm, one_mul, ← mul_assoc, ← sq, ← sq]
     _ = 1 / Real.sinh (2 * K2) := by
       -- `cosh² x - sinh² x = 1`、`2 sinh x cosh x = sinh 2x`
       have hdouble : Real.sinh (2 * K2) = 2 * Real.sinh K2 * Real.cosh K2 := by
@@ -139,7 +140,7 @@ theorem c2star_eq_c2_div_s2 {K2 : ℝ} (hK2 : 0 < K2) :
       ring
     _ = (Real.cosh K2 ^ 2 + Real.sinh K2 ^ 2) / (2 * Real.sinh K2 * Real.cosh K2) := by
       -- 通分（分母 `sinh K_2 cosh K_2 ≠ 0`）
-      field_simp
+      rw [div_add_div _ _ hs hc, div_mul_div_comm, one_mul, ← mul_assoc, ← sq, ← sq]
     _ = Real.cosh (2 * K2) / Real.sinh (2 * K2) := by
       -- `cosh² x + sinh² x = cosh 2x`、`2 sinh x cosh x = sinh 2x`
       have hdouble : Real.sinh (2 * K2) = 2 * Real.sinh K2 * Real.cosh K2 := by
@@ -155,7 +156,7 @@ theorem duality_c2_star_eq_s2_star_c2 {K2 : ℝ} (hK2 : 0 < K2) :
       c2star_eq_c2_div_s2 hK2
     _ = Real.cosh (2 * K2) * (1 / Real.sinh (2 * K2)) := by
       -- `ℝ` の除法は逆数との積
-      rw [mul_one_div]
+      rw [div_eq_mul_one_div]
     _ = Real.cosh (2 * K2) * Real.sinh (2 * Kstar K2) := by
       -- もう一方の鎖の `s_2^* = 1/s_2`
       rw [s2star_eq_inv_s2 hK2]

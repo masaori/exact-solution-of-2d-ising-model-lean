@@ -22,6 +22,7 @@
 一致することを明示するだけにする（原文との突き合わせ）。
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 
@@ -50,5 +51,13 @@ namespace Ising2D
 
 @[simp] theorem B2mat_one_one (K2star : ℂ) :
     B2mat K2star 1 1 = Complex.cosh (2 * K2star) := rfl
+
+/-- `B_2` を本文 `def_B1_theta_B2` の成分の書き方（実数の `cosh 2K_2^*`・`sinh 2K_2^*` の像）で読む。 -/
+theorem B2mat_ofReal (k : ℝ) :
+    B2mat ((k : ℝ) : ℂ) =
+      !![((Real.cosh (2 * k) : ℝ) : ℂ), Complex.I * ((Real.sinh (2 * k) : ℝ) : ℂ);
+         -Complex.I * ((Real.sinh (2 * k) : ℝ) : ℂ), ((Real.cosh (2 * k) : ℝ) : ℂ)] := by
+  simp only [B2mat, Complex.ofReal_cosh, Complex.ofReal_sinh, ← real_inclusion_mul,
+    ← complex_two_eq_ofReal_two]
 
 end Ising2D

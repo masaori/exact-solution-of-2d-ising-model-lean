@@ -20,16 +20,8 @@
 
 ## 形式化の方針
 
-* 位相因子は既存の `Ising2D.expPhase`（`expPhase N k = exp(-2π√-1 k/N)`、
-  `EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean`）を `N = 2M` で使う:
-
-    `e^{-i j θ~_μ} = exp(-π√-1 j(2μ-1)/M) = expPhase (2M) (j(2μ-1))`
-
-  これを `Ising2D.checkPhase M j μ` と名づける。**`e^{-iθ~}` は 1 の `2M` 乗根であり、
-  半整数運動量とはその奇数周波数のことである**、というのがこの書き方の中身である
-  （必要十分版の冒頭コメント参照）。
-* 実数の `θ~_μ` は `Ising2D.thetaTilde` として定義し、
-  `checkPhase_eq_exp` で `checkPhase` と一致することを示す（原文の記号との橋渡し）。
+* 実数の `θ~_μ` は `Ising2D.thetaTilde` として定義し、位相 `exp(-(i j_ℂ (θ~_μ)_ℂ))` を
+  `Ising2D.checkPhase M j μ` と名づける。
 * 和の添字は `Fin M`（`0,…,M-1`）で、原文の `μ` の整数像 `μ_ℤ` は名前を付けた写像の像 `finIndexToZZ M μ`（`ι_{ℕ→ℤ}(μ.val) + 1_ℤ`、
   `def_index_set_from_one_to_n`）と書く。
 * 原文は `M ≥ 2` を仮定しているが、本ファイルの主張に必要なのは `M ≠ 0` だけである。
@@ -52,16 +44,16 @@
 * 人手の準備の鎖（`(2n)_ℤ = 2_ℤ·n_ℤ`、`(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`、`(2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ`、`(2μ − 1)_ℤ = 2_ℤμ_ℤ − 1_ℤ`、
   `((2μ − 1)_ℤ)_ℝ = 2_ℝ(μ_ℤ)_ℝ − 1_ℝ`）は、使う証明の中の `have`（`htwoZ`・`htwoR`・`h2MR`・`hoddZ`・`hoddR`）として
   `ι_{ℕ→ℤ}`・`ι_{ℤ→ℝ}` の主張を引いて示す（主張の形の定理にすると、その型の ℕ・ℤ の数字と `Int.cast` が未定義の記号の台帳に行を足すため）。
-  使う所は、`expPhase_two_mul`（T_{2M} の分母と偶数番目の周波数）、奇偶の分割（`hodd`・`heven`）、`antiperiodic_complex_exp_sum_eq_checkPhase`
+  使う所は、奇偶の分割（`hodd`・`heven`）、`antiperiodic_complex_exp_sum_eq_checkPhase`
   （奇数番目の項と分母）、整除の段の `(2M)_ℝ` である。`checkPhase_eq_exp` はほかの章の主張も使うので、`push_cast` のまま残す。
   `antiperiodic_complex_exp_sum_eq_checkPhase` で `((-k)(2μ − 1))_ℝ` を `inclusion_zz_to_rr_preserves_product` で積に割る段は Lean だけの段
   （人手は `k_ℝ` と `(r_ℤ)_ℝ` を初めから別に書く）で、その後の `field_simp` は人手の `k_ℝθ~_μ` の 6 行の鎖を 1 手でまとめており、未対応である。
   人手の ℕ の差 `2μ − 1` が定まることの段（`2μ = 1 + (d + μ)` の 5 行と `(2μ − 1) + 1 = 2μ` の 2 行）は、Lean が `2μ + 1` と書いて差を使わないので持たない。
-  人手の証明の `N_ℝ ≥ ((1_ℕ)_ℤ)_ℝ = 1_ℝ > 0_ℝ` の段は、`expPhase_two_mul` の `M_ℂ ≠ 0`（`hMR`。`N → M`）で `inclusion_nn_to_zz_preserves_order`・
+  人手の証明の `N_ℝ ≥ ((1_ℕ)_ℤ)_ℝ = 1_ℝ > 0_ℝ` の段は、`antiperiodic_exp_sum_delta_difference` の `M_ℂ ≠ 0`（`hMR`。`N → M`）で `inclusion_nn_to_zz_preserves_order`・
   `inclusion_nn_to_zz_image_is_nonnegative`・`inclusion_zz_to_rr_is_monotone_on_nonnegatives` を引いて示す。ほかの補題の `M_ℂ ≠ 0` は `Nat.cast_ne_zero` のままである。
   人手の前置きの `(M_col)_ℝ ≥ 2_ℝ` の段は、Lean が `M ≠ 0` だけを使うので持たない。
-  残りの `push_cast`（`k` の像、`expPhase_zpow` の周波数、`2_ℝ` による約分の前の整理）は、
-  `expPhase` で書くための Lean 側の橋の計算である。
+  残りの `push_cast`（`k` の像、`2_ℝ` による約分の前の整理）は、
+  `checkPhase` で書くための Lean 側の橋の計算である。
   ただし整除の補題（`antiperiodic_exp_sum_dvd` の 2 本の `hdelta2`、`antiperiodic_exp_sum_not_dvd` の `hk2`）の
   `push_cast`・`ring` は、人手の整除の行（`2M ∣ lM ⟺ 2 ∣ l`・`M ≠ 0` による約分・`2M ∣ k` なら `M ∣ k` の対偶）と未対応である。
 -/
@@ -90,78 +82,12 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
 
 namespace Ising2D
 
 variable {M : ℕ}
-
-/-! ## 位相因子の補助（`expPhase` を `2M` で使う） -/
-
-/-- `2M` 乗根の偶数周波数は `M` 乗根そのもの: `expPhase (2M) (2n) = expPhase M n`。 -/
-theorem expPhase_two_mul (hM : M ≠ 0) (n : ℤ) : expPhase (2 * M) (2 * n) = expPhase M n := by
-  -- 人手証明の「正の自然数 `N` について `((1_ℕ)_ℤ)_ℝ ≤ N_ℝ`、`((1_ℕ)_ℤ)_ℝ = 1_ℝ` なので `N_ℝ ≥ 1_ℝ > 0_ℝ`、`N_ℝ ≠ 0_ℝ`」（`N → M`）。
-  have hMR : ((inclusionNNtoZZ M : ℤ) : ℝ) ≠ 0 := by
-    have h1M : 1 ≤ M := Nat.one_le_iff_ne_zero.mpr hM                    -- `M ≠ 0` から `1_ℕ ≤ M`（Lean は `M ≠ 0` で受け取るので、Lean だけの段）
-    have hge : ((inclusionNNtoZZ 1 : ℤ) : ℝ) ≤ ((inclusionNNtoZZ M : ℤ) : ℝ) :=
-      inclusion_zz_to_rr_is_monotone_on_nonnegatives _ _
-        (inclusion_nn_to_zz_image_is_nonnegative 1) (inclusion_nn_to_zz_image_is_nonnegative M)
-        (inclusion_nn_to_zz_preserves_order 1 M h1M)
-        -- `inclusion_nn_to_zz_preserves_order`（`x → 1_ℕ, y → N`）・`inclusion_nn_to_zz_image_is_nonnegative`（`n → 1_ℕ`、`n → N`）・
-        -- `inclusion_zz_to_rr_is_monotone_on_nonnegatives`（`a → (1_ℕ)_ℤ, b → N_ℤ`）
-    have hone : ((inclusionNNtoZZ 1 : ℤ) : ℝ) = 1 :=
-      calc ((inclusionNNtoZZ 1 : ℤ) : ℝ)
-          = ((inclusionNNtoZZ (0 + 1) : ℤ) : ℝ) := by rw [Nat.zero_add 1]   -- ℕ の加法の単位元 `0 + x = x`（`x → 1_ℕ`）を右辺から左辺へ
-        _ = ((inclusionNNtoZZ 0 + 1 : ℤ) : ℝ) := rfl                        -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
-        _ = (((0 : ℤ) + 1 : ℤ) : ℝ) := rfl                                  -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
-        _ = ((1 : ℤ) : ℝ) := by rw [zero_add (1 : ℤ)]                       -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-        _ = 1 := inclusion_zz_to_rr_of_one_intCast                          -- `inclusion_zz_to_rr_of_one`
-    have hge1 : (1 : ℝ) ≤ ((inclusionNNtoZZ M : ℤ) : ℝ) := by rw [← hone]; exact hge
-    exact ne_of_gt (lt_of_lt_of_le zero_lt_one hge1)                       -- `N_ℝ ≥ 1_ℝ > 0_ℝ` なので `N_ℝ ≠ 0_ℝ`
-  -- `n_ℂ := (n_ℝ)_ℂ` と `(M_col)_ℕ` の像の読み替え（Lean の `(M : ℂ)` は `Nat.cast` なので、Lean だけの段）。
-  have hMC : ((M : ℕ) : ℂ) ≠ 0 := by
-    rw [← Complex.ofReal_natCast, Complex.ofReal_ne_zero, ← Int.cast_natCast (R := ℝ) M,
-      ← inclusionNNtoZZ_eq_natCast M]
-    exact hMR
-  -- 人手証明の準備の鎖 `(2n)_ℤ = 2_ℤ·n_ℤ`（`n ∈ ℕ`）。
-  have htwoZ : ∀ n : ℕ, inclusionNNtoZZ (2 * n) = 2 * inclusionNNtoZZ n := fun n =>
-    calc inclusionNNtoZZ (2 * n)
-        = inclusionNNtoZZ 2 * inclusionNNtoZZ n :=
-          inclusion_nn_to_zz_preserves_product 2 n                          -- `inclusion_nn_to_zz_preserves_product`（`x → 2, y → n`）
-      _ = inclusionNNtoZZ (1 + 1) * inclusionNNtoZZ n := rfl               -- ℕ の数字 `2 := 1 + 1`
-      _ = (inclusionNNtoZZ 1 + 1) * inclusionNNtoZZ n := rfl               -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 1_ℕ`）
-      _ = (inclusionNNtoZZ (0 + 1) + 1) * inclusionNNtoZZ n := by
-          rw [Nat.zero_add 1]                                               -- ℕ の加法の単位元 `0 + x = x`（`x → 1_ℕ`）を右辺から左辺へ
-      _ = ((inclusionNNtoZZ 0 + 1) + 1) * inclusionNNtoZZ n := rfl         -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
-      _ = ((0 + 1) + 1) * inclusionNNtoZZ n := rfl                         -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
-      _ = (1 + 1) * inclusionNNtoZZ n := by rw [zero_add (1 : ℤ)]          -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-      _ = 2 * inclusionNNtoZZ n := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
-  -- 人手証明の準備の鎖 `(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`（`a ∈ ℤ`）。
-  have htwoR : ∀ a : ℤ, (((2 : ℤ) * a : ℤ) : ℝ) = 2 * (a : ℝ) := fun a =>
-    calc (((2 : ℤ) * a : ℤ) : ℝ)
-        = ((2 : ℤ) : ℝ) * (a : ℝ) := inclusion_zz_to_rr_preserves_product 2 a  -- `inclusion_zz_to_rr_preserves_product`（`a → 2_ℤ, b → a`）
-      _ = (((1 : ℤ) + 1 : ℤ) : ℝ) * (a : ℝ) := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
-      _ = (((1 : ℤ) : ℝ) + ((1 : ℤ) : ℝ)) * (a : ℝ) := by
-          rw [inclusion_zz_to_rr_preserves_sum 1 1]                         -- `inclusion_zz_to_rr_preserves_sum`（`a, b → 1_ℤ`）
-      _ = ((1 : ℝ) + 1) * (a : ℝ) := by
-          rw [inclusion_zz_to_rr_of_one_intCast]                            -- `inclusion_zz_to_rr_of_one` を 2 か所へ
-      _ = 2 * (a : ℝ) := by rw [← real_two_eq_one_add_one]                 -- `def_real_two` の `2 := 1 + 1` を右辺から左辺へ
-  -- 人手証明の準備の鎖 `(2(M_col)_ℕ)_ℝ = ((2(M_col)_ℕ)_ℤ)_ℝ = (2_ℤM_col)_ℝ = 2_ℝ(M_col)_ℝ`。Lean の `(n : ℝ)` は `Nat.cast` なので、
-  -- 人手の略記 `n_ℝ := (n_ℤ)_ℝ` へは `Int.cast_natCast` と `inclusionNNtoZZ_eq_natCast` で移す（Lean だけの段）。
-  have h2MR : ((2 * M : ℕ) : ℝ) = 2 * (M : ℝ) :=
-    calc ((2 * M : ℕ) : ℝ)
-        = ((inclusionNNtoZZ (2 * M) : ℤ) : ℝ) := by
-          rw [inclusionNNtoZZ_eq_natCast, Int.cast_natCast]                 -- 略記 `n_ℝ := (n_ℤ)_ℝ`（`n → 2(M_col)_ℕ`）
-      _ = (((2 : ℤ) * inclusionNNtoZZ M : ℤ) : ℝ) := by rw [htwoZ M]       -- `(2(M_col)_ℕ)_ℤ = 2_ℤ·M_col`
-      _ = 2 * ((inclusionNNtoZZ M : ℤ) : ℝ) := htwoR (inclusionNNtoZZ M)    -- `(2M_col)_ℝ = 2_ℝ(M_col)_ℝ`
-      _ = 2 * (M : ℝ) := by
-          rw [inclusionNNtoZZ_eq_natCast, Int.cast_natCast]                 -- `(M_col)_ℕ` の定義と略記 `n_ℝ` を右辺から左辺へ
-  rw [expPhase, expPhase]
-  congr 1
-  -- 人手の T_{2M} の鎖の `(2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ` と、奇偶の分割の行の `((2μ)_ℤ)_ℝ = 2_ℝ(μ_ℤ)_ℝ`（周波数 `2n`）。
-  -- `n_ℂ := (n_ℝ)_ℂ` の読みは `Complex.ofReal_natCast`・`Complex.ofReal_intCast`。残りの `push_cast`・`field_simp` は人手の「`2_ℝ ≠ 0_ℝ` による約分」の段である。
-  rw [← Complex.ofReal_natCast (2 * M), h2MR, ← Complex.ofReal_intCast (2 * n), htwoR n]
-  push_cast
-  field_simp
 
 /-! ## 半整数運動量 `θ~_μ` と位相因子 `check` -/
 
@@ -173,28 +99,34 @@ Lean の `M : ℕ` は `M_ℕ` を表すので、分母は名前を付けた写�
 noncomputable def thetaTilde (M : ℕ) (μ : ℤ) : ℝ :=
   2 * Real.pi * ((μ : ℝ) - 1 / 2) / ((inclusionNNtoZZ M : ℤ) : ℝ)
 
-/-- **原文の位相因子 `e^{-i k θ~_μ}`**。`2M` 乗根の**奇数**周波数 `k(2μ-1)` である。 -/
-noncomputable def checkPhase (M : ℕ) (k μ : ℤ) : ℂ := expPhase (2 * M) (k * (2 * μ - 1))
+/-- **原文の位相因子 `e^{-i k θ~_μ}`**（`def_half_integer_checkZ`・`def_half_integer_checkY` の係数）。 -/
+noncomputable def checkPhase (M : ℕ) (k μ : ℤ) : ℂ :=
+  Complex.exp (-(Complex.I * (k : ℂ) * (thetaTilde M μ : ℂ)))
 
-/-- `checkPhase` が原文の `e^{-i k θ~_μ}` そのものであること。 -/
-theorem checkPhase_eq_exp (hM : M ≠ 0) (k μ : ℤ) :
-    checkPhase M k μ = Complex.exp (-(Complex.I * (k : ℂ) * (thetaTilde M μ : ℂ))) := by
-  have hMC : ((M : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
-  -- Lean だけの段: 分母の像 `ι_{ℕ→ℤ}(M)` を、以下の `push_cast` が使う Lean の `Nat.cast` へ移す
-  rw [checkPhase, expPhase, thetaTilde, inclusionNNtoZZ_eq_natCast]
-  congr 1
-  push_cast
-  field_simp
+/-- `checkPhase` は原文の `e^{-i k θ~_μ}` そのものである（定義の式）。 -/
+theorem checkPhase_eq_exp (_hM : M ≠ 0) (k μ : ℤ) :
+    checkPhase M k μ = Complex.exp (-(Complex.I * (k : ℂ) * (thetaTilde M μ : ℂ))) := rfl
+
+/-- `checkPhase M k l` を `def_half_integer_checkZ`・`def_half_integer_checkY` の係数の書き方
+`exp(-i(k_ℝ θ~_l)_ℂ)`（`-i(·)_ℂ` は `(-i)(·)_ℂ` の読み）で読む。`checkPhase` の `-(i · k_ℂ · θ~_ℂ)` を、
+積の像 `real_inclusion_mul`（`real_inclusion_preserves_product`）を右辺から左辺へ当てて直す。 -/
+theorem checkPhase_eq_exp_neg_I_mul (hM : M ≠ 0) (k l : ℤ) :
+    checkPhase M k l = Complex.exp ((-Complex.I) * (((k : ℝ) * thetaTilde M l : ℝ) : ℂ)) := by
+  rw [checkPhase_eq_exp hM k _, ← real_inclusion_mul, Complex.ofReal_intCast, neg_I_mul_eq_neg_of_I_mul,
+    complex_numbers_form_a_field_mul_assoc]
 
 @[simp]
 theorem checkPhase_zero_left (M : ℕ) (μ : ℤ) : checkPhase M 0 μ = 1 := by
-  simp [checkPhase]
+  have h : -(Complex.I * ((0 : ℤ) : ℂ) * (thetaTilde M μ : ℂ)) = 0 := by
+    rw [Int.cast_zero]
+    ring
+  rw [checkPhase, h, complex_scalar_exp_zero]
 
 /-- 位相因子は掛けると周波数が足される: `e^{-i(k+l)θ~_μ} = e^{-ikθ~_μ}e^{-ilθ~_μ}`
 （`theorem_exp_product` の `n = 1`、`K = ℂ` の具体版 `complex_exp_add_of_exp_product`）。 -/
 theorem checkPhase_add_left (M : ℕ) (k l μ : ℤ) :
     checkPhase M (k + l) μ = checkPhase M k μ * checkPhase M l μ := by
-  rw [checkPhase, checkPhase, checkPhase, expPhase, expPhase, expPhase, ← complex_exp_add_of_exp_product]
+  rw [checkPhase, checkPhase, checkPhase, ← complex_exp_add_of_exp_product]
   congr 1
   push_cast
   ring
@@ -210,7 +142,8 @@ theorem checkPhase_M (hM : M ≠ 0) (μ : ℤ) : checkPhase M (inclusionNNtoZZ M
       (M : ℝ) * thetaTilde M μ
           = (M : ℝ) * (2 * Real.pi * ((μ : ℝ) - 1 / 2) / (M : ℝ)) := by
               rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast]
-      _ = 2 * Real.pi * ((μ : ℝ) - 1 / 2) := by field_simp
+      _ = 2 * Real.pi * ((μ : ℝ) - 1 / 2) := by
+            rw [← mul_div_assoc]; exact mul_div_cancel_left₀ _ hMR
       _ = 2 * Real.pi * (μ : ℝ) - 2 * Real.pi * (1 / 2) := by rw [mul_sub]
       _ = 2 * Real.pi * (μ : ℝ) - (Real.pi * 2) * (1 / 2) := by
             rw [mul_comm (2 : ℝ) Real.pi]
@@ -235,10 +168,8 @@ theorem checkPhase_M (hM : M ≠ 0) (μ : ℤ) : checkPhase M (inclusionNNtoZZ M
   calc
     checkPhase M (inclusionNNtoZZ M) μ
         = Complex.exp ((-Complex.I) * (((M : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
-          rw [inclusionNNtoZZ_eq_natCast, checkPhase_eq_exp hM]
-          congr 1
-          push_cast
-          ring
+          rw [inclusionNNtoZZ_eq_natCast, checkPhase_eq_exp_neg_I_mul hM, Int.cast_natCast]
+          -- `def_half_integer_checkZ` の係数の読み
     _ = Complex.exp (-(Complex.I * (((M : ℝ) * thetaTilde M μ : ℝ) : ℂ))) := by
           rw [neg_I_mul_eq_neg_of_I_mul]
     _ = Complex.exp (Complex.I * ((-((M : ℝ) * thetaTilde M μ) : ℝ) : ℂ)) := by
@@ -258,130 +189,57 @@ theorem checkPhase_M (hM : M ≠ 0) (μ : ℤ) : checkPhase M (inclusionNNtoZZ M
     _ = -1 := complex_numbers_form_a_field_one_mul _
 
 /-- 長さ `2M` の有限和を、偶数番目と奇数番目へ分ける。人手証明の有限和の奇偶分割に対応する。 -/
-private theorem sum_range_even_odd {A : Type*} [AddCommMonoid A] (f : ℕ → A) (M : ℕ) :
+private theorem sum_range_even_odd (f : ℕ → ℂ) (M : ℕ) :
     ∑ r ∈ Finset.range (2 * M), f r =
       (∑ μ ∈ Finset.range M, f (2 * μ)) + ∑ μ ∈ Finset.range M, f (2 * μ + 1) := by
   induction M with
-  | zero => simp
+  | zero =>
+      rw [Nat.mul_zero, Finset.sum_range_zero, Finset.sum_range_zero, Finset.sum_range_zero,
+        complex_zero_plus_is_original]
   | succ M ih =>
       rw [show 2 * (M + 1) = 2 * M + 2 by omega]
       simp only [Finset.sum_range_succ]
       rw [ih]
-      abel
+      ring
+
+/-- `checkPhase M (-k) m` は人手の `S_{M,k}` の項 `exp(i(k_ℝ θ~_m)_ℂ)` である
+（`k_ℝ θ~_m` の像を `real_inclusion_preserves_product` で積に直し、符号を外す読み替え）。 -/
+private theorem checkPhase_neg_eq_exp_I_mul_real (k m : ℤ) :
+    checkPhase M (-k) m = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M m : ℝ) : ℂ)) := by
+  rw [checkPhase, ← real_inclusion_mul, Complex.ofReal_intCast, Int.cast_neg]
+  congr 1
+  ring
 
 /-- 人手証明の奇偶分割そのもの:
 
-`2M` 項の整数運動量指数和から偶数番目の `M` 項を引くと、半整数運動量指数和になる。 -/
+`2M` 項の整数運動量指数和 `T_{2M,k}` から偶数番目の `M` 項 `T_{M,k}` を引くと、半整数運動量指数和 `S_{M,k}` になる。 -/
 theorem antiperiodic_exp_sum_delta_difference (hM : M ≠ 0) (k : ℤ) :
     ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ) =
       ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 - (M : ℂ) * deltaMod M k 0 := by
   have h2M : 2 * M ≠ 0 := by omega
-  -- 人手証明の準備の鎖 `(2n)_ℤ = 2_ℤ·n_ℤ`（`n ∈ ℕ`）。
-  have htwoZ : ∀ n : ℕ, inclusionNNtoZZ (2 * n) = 2 * inclusionNNtoZZ n := fun n =>
-    calc inclusionNNtoZZ (2 * n)
-        = inclusionNNtoZZ 2 * inclusionNNtoZZ n :=
-          inclusion_nn_to_zz_preserves_product 2 n                          -- `inclusion_nn_to_zz_preserves_product`（`x → 2, y → n`）
-      _ = inclusionNNtoZZ (1 + 1) * inclusionNNtoZZ n := rfl               -- ℕ の数字 `2 := 1 + 1`
-      _ = (inclusionNNtoZZ 1 + 1) * inclusionNNtoZZ n := rfl               -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 1_ℕ`）
-      _ = (inclusionNNtoZZ (0 + 1) + 1) * inclusionNNtoZZ n := by
-          rw [Nat.zero_add 1]                                               -- ℕ の加法の単位元 `0 + x = x`（`x → 1_ℕ`）を右辺から左辺へ
-      _ = ((inclusionNNtoZZ 0 + 1) + 1) * inclusionNNtoZZ n := rfl         -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
-      _ = ((0 + 1) + 1) * inclusionNNtoZZ n := rfl                         -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
-      _ = (1 + 1) * inclusionNNtoZZ n := by rw [zero_add (1 : ℤ)]          -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-      _ = 2 * inclusionNNtoZZ n := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
-  -- 人手証明の準備の鎖 `(2μ - 1)_ℤ = 2_ℤ·μ_ℤ - 1_ℤ`（`μ ∈ ℕ`, `1 ≤ μ`）の 7 行と、Lean だけの 1 段（下の 8 段目）。以下のコードの束縛変数 `μ` は Lean の和の添字 `μ' ∈ {0,…,M-1}` で、人手の `μ` は `μ' + 1_ℕ` で、
-  -- その像 `μ_ℤ = ι_{ℕ→ℤ}(μ' + 1_ℕ)` は `inclusion_nn_to_zz` の定義の式で `ι_{ℕ→ℤ}(μ') + 1_ℤ`（`finIndexToZZ` の値）。人手の ℕ の差 `2μ - 1` は
-  -- ℕ の差を使わずに `2μ' + 1` と書く（人手の `(2μ - 1) + 1 = 2μ` は、Lean では ℕ の和と積の再帰の式で `(2μ' + 1) + 1 = 2(μ' + 1)` が定義として成り立つこと）。
-  -- コメントの中では Lean の添字を `μ'`、人手の添字を `μ` と書き分ける。
-  have hoddZ : ∀ μ : ℕ, inclusionNNtoZZ (2 * μ + 1) = 2 * (inclusionNNtoZZ μ + 1) - 1 := fun μ =>
-    calc inclusionNNtoZZ (2 * μ + 1)
-        = inclusionNNtoZZ (2 * μ + 1) + 0 := (add_zero _).symm             -- ℤ の和の単位元
-      _ = inclusionNNtoZZ (2 * μ + 1) + (1 + (-1)) := by
-          rw [add_neg_cancel (1 : ℤ)]                                       -- ℤ の加法の逆元
-      _ = (inclusionNNtoZZ (2 * μ + 1) + 1) + (-1) := (add_assoc _ _ _).symm  -- ℤ の加法の結合律
-      _ = inclusionNNtoZZ (2 * μ + 1 + 1) + (-1) := rfl                    -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ` を右辺から左辺へ
-      _ = inclusionNNtoZZ (2 * (μ + 1)) + (-1) := rfl                      -- `(2μ - 1) + 1 = 2μ`
-      _ = 2 * inclusionNNtoZZ (μ + 1) + (-1) := by rw [htwoZ (μ + 1)]      -- 準備の鎖 `(2n)_ℤ = 2_ℤ·n_ℤ`（`n → μ`。人手の `μ` は Lean の `μ' + 1_ℕ`）
-      _ = 2 * (inclusionNNtoZZ μ + 1) + (-1) := rfl                        -- Lean だけの段: 人手の `μ_ℤ` を `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → μ'`）で `finIndexToZZ` の値の形に書く
-      _ = 2 * (inclusionNNtoZZ μ + 1) - 1 := (int_sub_eq_add_neg _ _).symm -- `def_int_difference` を右辺から左辺へ
-  -- 人手の `T_{2M}` の項の番号 `r ∈ {1,…,2(M_col)_ℕ}` の像 `r_ℤ` は、Lean の添字 `r'` に対して `ι_{ℕ→ℤ}(r') + 1_ℤ` と書く。
-  have hsplit := sum_range_even_odd
-    (fun r : ℕ => expPhase (2 * M) ((inclusionNNtoZZ r + 1) * (-k))) M
-  have hodd :
-      ∑ μ ∈ Finset.range M,
-          expPhase (2 * M) ((inclusionNNtoZZ (2 * μ) + 1) * (-k)) =
-        ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ) := by
-    -- 和の添字を、Lean の `Fin M` から ℕ の範囲 `{0,…,M-1}` へ移す（`finIndexToZZ` の定義 `i ↦ ι(i.val) + 1_ℤ`。Lean だけの段）
-    rw [show (∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ))
-        = ∑ μ ∈ Finset.range M, checkPhase M (-k) (inclusionNNtoZZ μ + 1) from
-      Fin.sum_univ_eq_sum_range (fun μ : ℕ => checkPhase M (-k) (inclusionNNtoZZ μ + 1)) M]
-    apply Finset.sum_congr rfl
-    intro μ _
-    rw [checkPhase]
-    congr 1
-    -- 人手の奇偶の分割の行の `(2μ - 1)_ℤ = 2_ℤμ_ℤ - 1_ℤ`（準備の鎖）。`ι(2μ') + 1_ℤ = ι(2μ' + 1_ℕ)` は `inclusion_nn_to_zz` の定義の式、
-    -- 最後は ℤ の乗法の交換律。
-    rw [show inclusionNNtoZZ (2 * μ) + 1 = inclusionNNtoZZ (2 * μ + 1) from rfl, hoddZ μ, mul_comm]
-  have heven :
-      ∑ μ ∈ Finset.range M,
-          expPhase (2 * M) ((inclusionNNtoZZ (2 * μ + 1) + 1) * (-k)) =
-        ∑ μ : Fin M, expPhase M (finIndexToZZ M μ * (-k)) := by
-    -- 和の添字を、Lean の `Fin M` から ℕ の範囲へ移す（`finIndexToZZ` の定義。Lean だけの段）
-    rw [show (∑ μ : Fin M, expPhase M (finIndexToZZ M μ * (-k)))
-        = ∑ μ ∈ Finset.range M, expPhase M ((inclusionNNtoZZ μ + 1) * (-k)) from
-      Fin.sum_univ_eq_sum_range (fun μ : ℕ => expPhase M ((inclusionNNtoZZ μ + 1) * (-k))) M]
-    apply Finset.sum_congr rfl
-    intro μ _
-    rw [← expPhase_two_mul hM]
-    congr 1
-    -- 人手の奇偶の分割の行の `(2μ)_ℤ = 2_ℤμ_ℤ`（準備の鎖）。`ι(2μ' + 1) + 1_ℤ = ι(2(μ' + 1))` と `ι(μ' + 1) = ι(μ') + 1_ℤ` は
-    -- `inclusion_nn_to_zz` の定義の式、最後は ℤ の乗法の結合律。
-    rw [show inclusionNNtoZZ (2 * μ + 1) + 1 = inclusionNNtoZZ (2 * (μ + 1)) from rfl, htwoZ (μ + 1),
-      show inclusionNNtoZZ (μ + 1) = inclusionNNtoZZ μ + 1 from rfl, mul_assoc]
-  have hfull :
-      ∑ r ∈ Finset.range (2 * M),
-          expPhase (2 * M) ((inclusionNNtoZZ r + 1) * (-k)) =
-        ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 := by
-    -- 和の添字を ℕ の範囲から Lean の `Fin (2M)` へ移し（`finIndexToZZ` の定義。Lean だけの段）、`exp_sum` を `2(M_col)_ℕ` に当てる
-    rw [show (∑ r ∈ Finset.range (2 * M), expPhase (2 * M) ((inclusionNNtoZZ r + 1) * (-k)))
-        = ∑ r : Fin (2 * M), expPhase (2 * M) (finIndexToZZ (2 * M) r * (-k)) from
-      (Fin.sum_univ_eq_sum_range
-        (fun r : ℕ => expPhase (2 * M) ((inclusionNNtoZZ r + 1) * (-k))) (2 * M)).symm,
-      expPhase_sum h2M (-k), deltaMod, deltaMod, sub_zero, sub_zero]
-    simp only [dvd_neg]   -- Lean だけの段: `expPhase` の符号の向き（`k ↦ -k`）を `M ∣ -k ⟺ M ∣ k` で戻す
-  -- `exp_sum` を `(M_col)_ℕ` に当てる
-  have hMsum :
-      ∑ μ : Fin M, expPhase M (finIndexToZZ M μ * (-k)) =
-        (M : ℂ) * deltaMod M k 0 := by
-    rw [expPhase_sum hM (-k), deltaMod, deltaMod, sub_zero, sub_zero]
-    simp only [dvd_neg]   -- Lean だけの段: `expPhase` の符号の向き（`k ↦ -k`）を `M ∣ -k ⟺ M ∣ k` で戻す
-  calc
-    ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ)
-        = ∑ μ ∈ Finset.range M,
-            expPhase (2 * M) ((inclusionNNtoZZ (2 * μ) + 1) * (-k)) := hodd.symm
-    _
-        = (∑ r ∈ Finset.range (2 * M),
-            expPhase (2 * M) ((inclusionNNtoZZ r + 1) * (-k))) -
-          ∑ μ ∈ Finset.range M,
-            expPhase (2 * M) ((inclusionNNtoZZ (2 * μ + 1) + 1) * (-k)) := by
-              rw [hsplit]
-              ring
-    _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 -
-          ∑ μ ∈ Finset.range M,
-            expPhase (2 * M) ((inclusionNNtoZZ (2 * μ + 1) + 1) * (-k)) := by rw [hfull]
-    _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 -
-          ∑ μ : Fin M, expPhase M (finIndexToZZ M μ * (-k)) := by rw [heven]
-    _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 -
-          (M : ℂ) * deltaMod M k 0 := by rw [hMsum]
-
-/-! ## `antiperiodic_exp_sum` 本体 -/
-
-/-- 原文の `Complex.exp` の有限和と、計算に使う `checkPhase` の有限和は同じである。 -/
-theorem antiperiodic_complex_exp_sum_eq_checkPhase (hM : M ≠ 0) (k : ℤ) :
-    ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
-        (thetaTilde M (finIndexToZZ M μ) : ℂ))
-      = ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ) := by
-  have hMC : ((M : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
+  -- 人手証明の「正の自然数 `N` について `((1_ℕ)_ℤ)_ℝ ≤ N_ℝ`、`((1_ℕ)_ℤ)_ℝ = 1_ℝ` なので `N_ℝ ≥ 1_ℝ > 0_ℝ`、`N_ℝ ≠ 0_ℝ`」（`N → M`）。
+  have hMR : ((inclusionNNtoZZ M : ℤ) : ℝ) ≠ 0 := by
+    have h1M : 1 ≤ M := Nat.one_le_iff_ne_zero.mpr hM                    -- `M ≠ 0` から `1_ℕ ≤ M`（Lean は `M ≠ 0` で受け取るので、Lean だけの段）
+    have hge : ((inclusionNNtoZZ 1 : ℤ) : ℝ) ≤ ((inclusionNNtoZZ M : ℤ) : ℝ) :=
+      inclusion_zz_to_rr_is_monotone_on_nonnegatives _ _
+        (inclusion_nn_to_zz_image_is_nonnegative 1) (inclusion_nn_to_zz_image_is_nonnegative M)
+        (inclusion_nn_to_zz_preserves_order 1 M h1M)
+        -- `inclusion_nn_to_zz_preserves_order`（`x → 1_ℕ, y → N`）・`inclusion_nn_to_zz_image_is_nonnegative`（`n → 1_ℕ`、`n → N`）・
+        -- `inclusion_zz_to_rr_is_monotone_on_nonnegatives`（`a → (1_ℕ)_ℤ, b → N_ℤ`）
+    have hone : ((inclusionNNtoZZ 1 : ℤ) : ℝ) = 1 :=
+      calc ((inclusionNNtoZZ 1 : ℤ) : ℝ)
+          = ((inclusionNNtoZZ (0 + 1) : ℤ) : ℝ) := by rw [Nat.zero_add 1]   -- ℕ の加法の単位元 `0 + x = x`（`x → 1_ℕ`）を右辺から左辺へ
+        _ = ((inclusionNNtoZZ 0 + 1 : ℤ) : ℝ) := rfl                        -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
+        _ = (((0 : ℤ) + 1 : ℤ) : ℝ) := rfl                                  -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
+        _ = ((1 : ℤ) : ℝ) := by rw [zero_add (1 : ℤ)]                       -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
+        _ = 1 := inclusion_zz_to_rr_of_one_intCast                          -- `inclusion_zz_to_rr_of_one`
+    have hge1 : (1 : ℝ) ≤ ((inclusionNNtoZZ M : ℤ) : ℝ) := by rw [← hone]; exact hge
+    exact ne_of_gt (lt_of_lt_of_le zero_lt_one hge1)                       -- `N_ℝ ≥ 1_ℝ > 0_ℝ` なので `N_ℝ ≠ 0_ℝ`
+  -- `(M_col)_ℕ` の像の読み替え（Lean の `(M : ℝ)` は `Nat.cast` なので、Lean だけの段）。
+  have hM0 : (M : ℝ) ≠ 0 := by
+    rw [← Int.cast_natCast (R := ℝ) M, ← inclusionNNtoZZ_eq_natCast M]
+    exact hMR
+  have h2M0 : ((2 * M : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   -- 人手証明の準備の鎖 `(2n)_ℤ = 2_ℤ·n_ℤ`（`n ∈ ℕ`）。
   have htwoZ : ∀ n : ℕ, inclusionNNtoZZ (2 * n) = 2 * inclusionNNtoZZ n := fun n =>
     calc inclusionNNtoZZ (2 * n)
@@ -422,18 +280,95 @@ theorem antiperiodic_complex_exp_sum_eq_checkPhase (hM : M ≠ 0) (k : ℤ) :
           inclusion_zz_to_rr_preserves_difference _ _                       -- `inclusion_zz_to_rr_preserves_difference`（`a → 2_ℤm, b → 1_ℤ`）
       _ = 2 * (m : ℝ) - ((1 : ℤ) : ℝ) := by rw [htwoR m]                   -- 準備の鎖 `(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`（`a → m`）
       _ = 2 * (m : ℝ) - 1 := by rw [inclusion_zz_to_rr_of_one_intCast]      -- `inclusion_zz_to_rr_of_one`
+  -- 人手証明の準備の鎖 `(2μ - 1)_ℤ = 2_ℤ·μ_ℤ - 1_ℤ`（`μ ∈ ℕ`, `1 ≤ μ`）の 7 行と、Lean だけの 1 段（下の 8 段目）。以下のコードの束縛変数 `μ` は Lean の和の添字 `μ' ∈ {0,…,M-1}` で、人手の `μ` は `μ' + 1_ℕ` で、
+  -- その像 `μ_ℤ = ι_{ℕ→ℤ}(μ' + 1_ℕ)` は `inclusion_nn_to_zz` の定義の式で `ι_{ℕ→ℤ}(μ') + 1_ℤ`（`finIndexToZZ` の値）。人手の ℕ の差 `2μ - 1` は
+  -- ℕ の差を使わずに `2μ' + 1` と書く（人手の `(2μ - 1) + 1 = 2μ` は、Lean では ℕ の和と積の再帰の式で `(2μ' + 1) + 1 = 2(μ' + 1)` が定義として成り立つこと）。
+  -- コメントの中では Lean の添字を `μ'`、人手の添字を `μ` と書き分ける。
+  have hoddZ : ∀ μ : ℕ, inclusionNNtoZZ (2 * μ + 1) = 2 * (inclusionNNtoZZ μ + 1) - 1 := fun μ =>
+    calc inclusionNNtoZZ (2 * μ + 1)
+        = inclusionNNtoZZ (2 * μ + 1) + 0 := (add_zero _).symm             -- ℤ の和の単位元
+      _ = inclusionNNtoZZ (2 * μ + 1) + (1 + (-1)) := by
+          rw [add_neg_cancel (1 : ℤ)]                                       -- ℤ の加法の逆元
+      _ = (inclusionNNtoZZ (2 * μ + 1) + 1) + (-1) := (add_assoc _ _ _).symm  -- ℤ の加法の結合律
+      _ = inclusionNNtoZZ (2 * μ + 1 + 1) + (-1) := rfl                    -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ` を右辺から左辺へ
+      _ = inclusionNNtoZZ (2 * (μ + 1)) + (-1) := rfl                      -- `(2μ - 1) + 1 = 2μ`
+      _ = 2 * inclusionNNtoZZ (μ + 1) + (-1) := by rw [htwoZ (μ + 1)]      -- 準備の鎖 `(2n)_ℤ = 2_ℤ·n_ℤ`（`n → μ`。人手の `μ` は Lean の `μ' + 1_ℕ`）
+      _ = 2 * (inclusionNNtoZZ μ + 1) + (-1) := rfl                        -- Lean だけの段: 人手の `μ_ℤ` を `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → μ'`）で `finIndexToZZ` の値の形に書く
+      _ = 2 * (inclusionNNtoZZ μ + 1) - 1 := (int_sub_eq_add_neg _ _).symm -- `def_int_difference` を右辺から左辺へ
+  -- 人手の `T_{N,k}` の項 `exp(i(2π r_ℝ k_ℝ / N_ℝ)_ℂ)`。人手の `r ∈ {1,…,N}` の像 `r_ℤ` は、Lean の添字 `r'` に対して `ι_{ℕ→ℤ}(r') + 1_ℤ` と書く。
+  let term : ℕ → ℤ → ℂ := fun N t =>
+    Complex.exp (Complex.I * ((((2 : ℝ) * Real.pi * (t : ℝ) * (k : ℝ) / (N : ℝ) : ℝ) : ℂ)))
+  have hsplit := sum_range_even_odd (fun r : ℕ => term (2 * M) (inclusionNNtoZZ r + 1)) M
+  have hodd : ∑ μ ∈ Finset.range M, term (2 * M) (inclusionNNtoZZ (2 * μ) + 1) =
+      ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ) := by
+    -- 和の添字を、Lean の `Fin M` から ℕ の範囲 `{0,…,M-1}` へ移す（`finIndexToZZ` の定義 `i ↦ ι(i.val) + 1_ℤ`。Lean だけの段）
+    rw [show (∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ))
+        = ∑ μ ∈ Finset.range M, checkPhase M (-k) (inclusionNNtoZZ μ + 1) from
+      Fin.sum_univ_eq_sum_range (fun μ : ℕ => checkPhase M (-k) (inclusionNNtoZZ μ + 1)) M]
+    apply Finset.sum_congr rfl
+    intro μ _
+    -- 人手の `k_ℝθ~_μ` の鎖。分母を払った後の `ring` は ℝ の積の交換律・結合律である。
+    have hreal : (2 : ℝ) * Real.pi * ((2 * (inclusionNNtoZZ μ + 1) - 1 : ℤ) : ℝ) * (k : ℝ) / ((2 * M : ℕ) : ℝ)
+        = (k : ℝ) * thetaTilde M (inclusionNNtoZZ μ + 1) := by
+      rw [thetaTilde, hoddR, h2MR, inclusionNNtoZZ_eq_natCast M, Int.cast_natCast, ← mul_div_assoc,
+        div_eq_div_iff (by rw [← h2MR]; exact h2M0) hM0]
+      ring
+    -- 人手の奇偶の分割の行の `(2μ - 1)_ℤ = 2_ℤμ_ℤ - 1_ℤ`（準備の鎖）。`ι(2μ') + 1_ℤ = ι(2μ' + 1_ℕ)` は `inclusion_nn_to_zz` の定義の式。
+    rw [show inclusionNNtoZZ (2 * μ) + 1 = inclusionNNtoZZ (2 * μ + 1) from rfl, hoddZ μ,
+      checkPhase_neg_eq_exp_I_mul_real]
+    exact congrArg (fun x : ℝ => Complex.exp (Complex.I * (x : ℂ))) hreal
+  have heven : ∑ μ ∈ Finset.range M, term (2 * M) (inclusionNNtoZZ (2 * μ + 1) + 1) =
+      ∑ μ : Fin M, term M (finIndexToZZ M μ) := by
+    -- 和の添字を、Lean の `Fin M` から ℕ の範囲へ移す（`finIndexToZZ` の定義。Lean だけの段）
+    rw [show (∑ μ : Fin M, term M (finIndexToZZ M μ))
+        = ∑ μ ∈ Finset.range M, term M (inclusionNNtoZZ μ + 1) from
+      Fin.sum_univ_eq_sum_range (fun μ : ℕ => term M (inclusionNNtoZZ μ + 1)) M]
+    apply Finset.sum_congr rfl
+    intro μ _
+    -- 人手の「`2_ℝ ≠ 0_ℝ`, `(M_col)_ℝ ≠ 0_ℝ` による約分」。分母を払って示す。
+    have hreal : (2 : ℝ) * Real.pi * ((2 * (inclusionNNtoZZ μ + 1) : ℤ) : ℝ) * (k : ℝ) / ((2 * M : ℕ) : ℝ)
+        = (2 : ℝ) * Real.pi * ((inclusionNNtoZZ μ + 1 : ℤ) : ℝ) * (k : ℝ) / (M : ℝ) := by
+      rw [htwoR, div_eq_div_iff h2M0 hM0, h2MR]
+      ring
+    -- 人手の奇偶の分割の行の `(2μ)_ℤ = 2_ℤμ_ℤ`（準備の鎖）。`ι(2μ' + 1) + 1_ℤ = ι(2(μ' + 1))` と `ι(μ' + 1) = ι(μ') + 1_ℤ` は
+    -- `inclusion_nn_to_zz` の定義の式。
+    rw [show inclusionNNtoZZ (2 * μ + 1) + 1 = inclusionNNtoZZ (2 * (μ + 1)) from rfl, htwoZ (μ + 1),
+      show inclusionNNtoZZ (μ + 1) = inclusionNNtoZZ μ + 1 from rfl]
+    exact congrArg (fun x : ℝ => Complex.exp (Complex.I * (x : ℂ))) hreal
+  have hfull : ∑ r ∈ Finset.range (2 * M), term (2 * M) (inclusionNNtoZZ r + 1) =
+      ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 := by
+    -- 和の添字を ℕ の範囲から Lean の `Fin (2M)` へ移し（`finIndexToZZ` の定義。Lean だけの段）、`exp_sum` を `2(M_col)_ℕ` に当てる
+    rw [show (∑ r ∈ Finset.range (2 * M), term (2 * M) (inclusionNNtoZZ r + 1))
+        = ∑ r : Fin (2 * M), term (2 * M) (finIndexToZZ (2 * M) r) from
+      (Fin.sum_univ_eq_sum_range (fun r : ℕ => term (2 * M) (inclusionNNtoZZ r + 1)) (2 * M)).symm]
+    exact expPhasePositive_sum h2M k
+  -- `exp_sum` を `(M_col)_ℕ` に当てる
+  have hMsum : ∑ μ : Fin M, term M (finIndexToZZ M μ) = (M : ℂ) * deltaMod M k 0 :=
+    expPhasePositive_sum hM k
+  calc
+    ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ)
+        = ∑ μ ∈ Finset.range M, term (2 * M) (inclusionNNtoZZ (2 * μ) + 1) := hodd.symm
+    _ = (∑ r ∈ Finset.range (2 * M), term (2 * M) (inclusionNNtoZZ r + 1)) -
+          ∑ μ ∈ Finset.range M, term (2 * M) (inclusionNNtoZZ (2 * μ + 1) + 1) := by
+              rw [hsplit]
+              ring
+    _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 -
+          ∑ μ ∈ Finset.range M, term (2 * M) (inclusionNNtoZZ (2 * μ + 1) + 1) := by rw [hfull]
+    _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 - ∑ μ : Fin M, term M (finIndexToZZ M μ) := by rw [heven]
+    _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 - (M : ℂ) * deltaMod M k 0 := by rw [hMsum]
+
+/-! ## `antiperiodic_exp_sum` 本体 -/
+
+/-- 原文の `Complex.exp` の有限和と、計算に使う `checkPhase` の有限和は同じである。 -/
+theorem antiperiodic_complex_exp_sum_eq_checkPhase (_hM : M ≠ 0) (k : ℤ) :
+    ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
+        (thetaTilde M (finIndexToZZ M μ) : ℂ))
+      = ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ) := by
   apply Finset.sum_congr rfl
   intro μ _
-  -- Lean だけの段: `θ~` の分母の像 `ι_{ℕ→ℤ}(M)` を、`h2MR` と `push_cast` が使う Lean の `Nat.cast` へ移す
-  rw [checkPhase, expPhase, thetaTilde, inclusionNNtoZZ_eq_natCast]
+  rw [checkPhase, Int.cast_neg]
   congr 1
-  -- 人手の奇偶の分割の行の `((2μ - 1)_ℤ)_ℝ = 2_ℝ(μ_ℤ)_ℝ - 1_ℝ` と T_{2M} の鎖の `(2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ`
-  -- （`inclusion_zz_to_rr_preserves_product` で `((-k)(2μ - 1))_ℝ = (-k)_ℝ((2μ - 1))_ℝ`）。残りの `push_cast`・`field_simp` は、
-  -- 人手の `k_ℝθ~_μ` の鎖（分子と分母に `2_ℝ` を掛ける段と ℝ の積の交換律・結合律）である。
-  rw [← Complex.ofReal_intCast (-k * (2 * (finIndexToZZ M μ) - 1)), inclusion_zz_to_rr_preserves_product,
-    hoddR, ← Complex.ofReal_natCast (2 * M), h2MR]
-  push_cast
-  field_simp
+  ring
 
 /-- 人手 `antiperiodic_exp_sum` の `l` が偶数の鎖の 8 行目の根拠
 `2_ℂ - 1_ℂ = (2_ℝ - 1_ℝ, 0_ℝ) = (1_ℝ, 0_ℝ) = 1_ℂ`（`inclusion_rr_to_cc`・`definition_of_cc`・
@@ -488,7 +423,7 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
           rw [inclusionNNtoZZ_eq_natCast, Int.cast_natCast]                 -- `(M_col)_ℕ` の定義と略記 `n_ℝ` を右辺から左辺へ
   have hminus_square : (-1 : ℂ) ^ (2 : ℤ) = 1 := by
     calc
-      (-1 : ℂ) ^ (2 : ℤ) = (-1 : ℂ) * (-1 : ℂ) := by simp only [zpow_ofNat, pow_two]
+      (-1 : ℂ) ^ (2 : ℤ) = (-1 : ℂ) * (-1 : ℂ) := zpow_two _   -- 整数冪の定義
       _ = 1 := by simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
   have hminus_period (n : ℤ) : (-1 : ℂ) ^ (n + 2) = (-1 : ℂ) ^ n := by
     rw [zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0), hminus_square,
@@ -552,7 +487,7 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
     have hpow : (-1 : ℂ) ^ l = -1 := by
       rcases hodd with ⟨q, hq⟩
       rw [hq, zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0),
-        hminus_even_power, zpow_one, one_mul]
+        hminus_even_power, zpow_one, complex_numbers_form_a_field_one_mul]
     calc
       ∑ μ : Fin M, checkPhase M (-(l * (M : ℤ))) (finIndexToZZ M μ) =
           ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) (l * (M : ℤ)) 0 -
@@ -700,7 +635,7 @@ theorem antiperiodic_exp_sum_real_form (k : ℤ) (v : ℂ)
           apply Finset.sum_congr rfl
           intro μ _
           congr 1
-          rw [← real_inclusion_mul, Complex.ofReal_intCast, mul_assoc]
+          rw [← real_inclusion_mul, Complex.ofReal_intCast, complex_numbers_form_a_field_mul_assoc]
     _ = v := h
 
 /-- **本文の「とくに」の非零の場合**を、本文と同じ実数の積の像で述べる。 -/

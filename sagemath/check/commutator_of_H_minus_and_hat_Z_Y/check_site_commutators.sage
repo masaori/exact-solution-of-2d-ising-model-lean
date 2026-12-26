@@ -31,6 +31,43 @@ for M in range(2, 6):
     Ysh = lambda l: Y[M] if l == 0 else Y[l]
     Zsh = lambda l: Z[1] if l == M + 1 else Z[l]
     rng = range(1, M + 1)
+    # 準備: 交換子の第 2 引数の加法性とスカラー倍の鎖（互いに交換しない行列と、実部・虚部とも 0 でない数で）
+    iK = KG.gen()
+    A, B, C, c = Z[1] * Y[1] + 2 * Y[2], (1 + 2 * iK) * Y[1] * Z[2] + Z[1], Z[1] + 3 * iK * Y[2], 2 - 3 * iK
+    run_chain([
+        ("[C,A+B]", comm_body(C, A + B)),
+        ("C(A+B)-(A+B)C", C * (A + B) - (A + B) * C),
+        ("(CA+CB)-(A+B)C", (C * A + C * B) - (A + B) * C),
+        ("(CA+CB)-(AC+BC)", (C * A + C * B) - (A * C + B * C)),
+        ("(CA+CB)+(-(AC+BC))", (C * A + C * B) + (-(A * C + B * C))),
+        ("(CA+CB)+((-AC)+(-BC))", (C * A + C * B) + ((-(A * C)) + (-(B * C)))),
+        ("(CA+(-AC))+(CB+(-BC))", (C * A + (-(A * C))) + (C * B + (-(B * C)))),
+        ("(CA-AC)+(CB-BC)", (C * A - A * C) + (C * B - B * C)),
+        ("[C,A]+[C,B]", comm_body(C, A) + comm_body(C, B)),
+    ], f"M={M} 準備 [C,A+B]")
+    run_chain([
+        ("[C,cA]", comm_body(C, c * A)),
+        ("C(cA)-(cA)C", C * (c * A) - (c * A) * C),
+        ("c(CA)-(cA)C", c * (C * A) - (c * A) * C),
+        ("c(CA)-c(AC)", c * (C * A) - c * (A * C)),
+        ("c(CA-AC)", c * (C * A - A * C)),
+        ("c[C,A]", c * comm_body(C, A)),
+    ], f"M={M} 準備 [C,cA]")
+    # 準備: 移項の前の式と、両辺を 2 で割る鎖
+    half = KG(2)**(-1)
+    for name, W in (("Z", Z), ("Y", Y)):
+        for j in rng:
+            for k in rng:
+                if j != k:
+                    run_chain([
+                        ("W_jW_k+W_kW_j", W[j] * W[k] + W[k] * W[j]), ("(2·0)I", KG(2 * 0) * I), ("0I", KG(0) * I), ("O", O),
+                    ], f"M={M} j={j} k={k} W={name} 移項の前の式")
+            Q = W[j] * W[j]
+            run_chain([
+                ("W_jW_j", Q), ("1(W_jW_j)", KG(1) * Q), ("(2^{-1}·2)(W_jW_j)", (half * 2) * Q), ("2^{-1}(2(W_jW_j))", half * (2 * Q)),
+                ("2^{-1}((2·1)I)", half * (KG(2 * 1) * I)), ("2^{-1}(2I)", half * (2 * I)), ("(2^{-1}·2)I", (half * 2) * I),
+                ("1I", KG(1) * I), ("I", I),
+            ], f"M={M} j={j} W={name} 両辺を 2 で割る")
     # 準備: anticommutator_of_Z_and_Y の 3 式（δ^{(M)}_{(j,k)} を合同式で作る）と、そこから従う 3 行
     for j in rng:
         for k in rng:

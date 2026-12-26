@@ -1045,7 +1045,7 @@ YX
 &= (-1)\,(XY)
 &&(\because\ \text{the computation of } XY \text{ above}) \\
 &= -\,XY
-&&(\because\ \text{the scalar multiple by } -1 \text{ is the additive inverse})
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one})
 \end{aligned}`,
       ),
       displayMath(

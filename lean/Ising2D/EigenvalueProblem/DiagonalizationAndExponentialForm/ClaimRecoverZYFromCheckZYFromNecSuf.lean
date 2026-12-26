@@ -33,7 +33,7 @@ theorem inverse_dft_check_of_necSuf (hM : M ≠ 0) (x : Fin M → TensorPow M) (
   have houter : checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ)
       = (expPhase (2 * M) (-1)) ^ ((((m : ℕ) : ℤ) + 1) * (2 * ((μ : ℕ) : ℤ) + 1)) := by
     -- 必要十分版の指数は Lean の添字の値で書いてあるので、像 `finIndexToZZ` を値へ戻す（Lean だけの段）
-    rw [checkPhase, ← expPhase_neg_eq_zpow_neg_one]
+    rw [checkPhase_eq_expPhase hM, ← expPhase_neg_eq_zpow_neg_one]
     simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     congr 1
     ring
@@ -43,7 +43,7 @@ theorem inverse_dft_check_of_necSuf (hM : M ≠ 0) (x : Fin M → TensorPow M) (
   have hinner : checkPhase M (finIndexToZZ M j) (finIndexToZZ M μ)
       = (expPhase (2 * M) (-1)) ^ (-((((j : ℕ) : ℤ) + 1) * (2 * ((μ : ℕ) : ℤ) + 1))) := by
     -- `houter` と同じく、像 `finIndexToZZ` を値へ戻す（Lean だけの段）
-    rw [checkPhase, ← expPhase_neg_eq_zpow_neg_one]
+    rw [checkPhase_eq_expPhase hM, ← expPhase_neg_eq_zpow_neg_one]
     simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     congr 1
     ring

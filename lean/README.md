@@ -363,7 +363,7 @@ cd lean
   | `006_Z_Y_anticommutation.ts` の `<identity_matrix_of_order_two_has_real_entries>`・`<pauli_x_has_real_entries>`・`<pauli_z_has_real_entries>`・`<def_real_factor_of_pauli_y>`・`<pauli_y_is_i_times_real_factor>`・`<real_factor_of_pauli_y_has_real_entries>`（Typst の原本なし。2026-11-03 に本文へ足した。証明の鎖と 1 段ずつ対応） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimPauliMatricesHaveRealEntries.lean` |
   | `006_Z_Y_anticommutation.ts` の `<pauli_x_times_pauli_z>`・`<pauli_y_times_pauli_x>` | `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimPauliXTimesPauliZAndPauliYTimesPauliX.lean`（`Ising2D.pauli_x_times_pauli_z`・`Ising2D.pauli_y_times_pauli_x`。必要十分版は置かない。2×2 の成分の計算だけで、取り除ける構造が無い） |
   | `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ` | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` |
-  | `<def_integer_momentum_hatZ>`・`<def_integer_momentum_hatY>`・`<exp_sum>` に共通する複素位相因子 | `Ising2D/EigenvalueProblem/ReductionToATheta/DefinitionExpPhase.lean` |
+  | 参照用に退避した整数運動量の経路と、必要十分版からの導出に共通する複素位相因子（本文に対応するブロックは無い） | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/DefinitionExpPhase.lean` |
   | `parts/004_転送行列/008_claim_指数関数の和とクロネッカーのデルタの関係.typ` | `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean` |
   | `parts/004_転送行列/009_definition_Zhat_Yhatの定義.typ` | `Ising2D/RoutesNotAdopted/IntegerMomentum/DefinitionHatZHatY.lean` |
   | `parts/004_転送行列/010_definition_H1_H2の定義とV1V2の表式.typ` | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionH1H2V1V2.lean` |

@@ -1404,7 +1404,7 @@ Q_{s+1}
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 7 },
     title: { tex: String.raw`\check{\mathcal{M}} \text{ の内側で共役添字を取る}` },
     labels: ["conjugate_index_of_check_Z_Y"],
-    lean: ["Ising2D.thetaTilde_conj", "Ising2D.checkPhase_conj'", "Ising2D.checkPhase_conj"],
+    lean: ["Ising2D.thetaTilde_conj", "Ising2D.checkPhase_conj_exp"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \check{\mathcal{M}}`),
@@ -1742,9 +1742,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         math(String.raw`-i(x)_{\mathbb C}`),
         " は積 ",
         math(String.raw`(-i)(x)_{\mathbb C}`),
-        " を表す。指数の中の実数の積を複素数の積として読むときは ",
-        ref("real_inclusion_preserves_product"),
-        " を用いる。周期デルタ ",
+        " を表す。周期デルタ ",
         math(String.raw`\delta^{(M_{\mathrm{col}})}`),
         "（",
         ref("def_delta_M"),
@@ -2128,11 +2126,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         math(String.raw`\check{Z}_{\mu_{\mathbb Z}} = \sum_{k=1}^{N} e_{k,\mu}Z_{k_{\mathbb Z}}`),
         "、",
         math(String.raw`\check{Y}_{\mu_{\mathbb Z}} = \sum_{k=1}^{N} e_{k,\mu}Y_{k_{\mathbb Z}}`),
-        " である。係数の指数をこの形で読むときは ",
-        math(String.raw`(k_{\mathbb R}\tilde\theta_{\mu_{\mathbb Z}})_{\mathbb C}=(k_{\mathbb R})_{\mathbb C}(\tilde\theta_{\mu_{\mathbb Z}})_{\mathbb C}`),
-        "（",
-        ref("real_inclusion_preserves_product"),
-        "）を使う。",
+        " である。",
       ]),
       paragraph([
         "準備 1（",
@@ -3344,7 +3338,7 @@ s_1c_2
 &= \cos\theta + (-i)\sin\theta
 &&(\because\ \text{上の}\ \bar i = -i)\\
 &= \cos\theta + \bigl(-(i\sin\theta)\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i,\ y \to \sin\theta\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ \text{の}\ z \to i,\ w \to \sin\theta\bigr)\\
 &= \cos\theta - i\sin\theta
 &&(\because\ \blkref{def_complex_difference}\ \text{を右辺から左辺へ})\\
 &= \exp(-i\theta)
@@ -3404,15 +3398,15 @@ s_1c_2
 &= (-i)\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta - (-i)\sin\theta - s_1c_2\bigr)
 &&(\because\ \text{上の}\ \bar i = -i)\\
 &= (-i)\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta - \bigl(-(i\sin\theta)\bigr) - s_1c_2\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i,\ y \to \sin\theta\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ \text{の}\ z \to i,\ w \to \sin\theta\bigr)\\
 &= (-i)\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
 &&\bigl(\because\ \mathbb{C}\ \text{で}\ a - (-b) = a + b\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ a \to c_1\cos\theta,\ b \to i\sin\theta\bigr)\\
 &= \bigl(-(i\,\exp(-i\theta))\bigr)\,s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i,\ y \to \exp(-i\theta)\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ \text{の}\ z \to i,\ w \to \exp(-i\theta)\bigr)\\
 &= \bigl(-(i\,\exp(-i\theta)\,s_2^*)\bigr)\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i\,\exp(-i\theta),\ y \to s_2^*\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ \text{の}\ z \to i\,\exp(-i\theta),\ w \to s_2^*\bigr)\\
 &= -\Bigl(i\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i\,\exp(-i\theta)\,s_2^*,\ y \to c_1\cos\theta + i\sin\theta - s_1c_2\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ \text{の}\ z \to i\,\exp(-i\theta)\,s_2^*,\ w \to c_1\cos\theta + i\sin\theta - s_1c_2\bigr)\\
 &= -\gamma_2(-\theta)
 &&(\because\ \text{上の}\ \gamma_2(-\theta)\ \text{の表示})
 \end{aligned}`),
@@ -3422,7 +3416,7 @@ s_1c_2
       displayMath(String.raw`\begin{aligned}
 \gamma_2(-\theta)
 &= -\bigl(-\gamma_2(-\theta)\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ -(-z) = z\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ z \to \gamma_2(-\theta)\ \text{を右辺から左辺へ}\bigr)\\
+&&\bigl(\because\ \blkref{double_negation_in_cc}\ \text{の}\ z \to \gamma_2(-\theta)\ \text{を右辺から左辺へ}\bigr)\\
 &= -\overline{\gamma_2(\theta)}
 &&(\because\ \text{上の}\ \overline{\gamma_2(\theta)} = -\gamma_2(-\theta))
 \end{aligned}`),

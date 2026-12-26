@@ -1029,7 +1029,7 @@ YX
 &= (-1)\,(XY)
 &&(\because\ \text{上の } XY \text{ の計算}) \\
 &= -\,XY
-&&(\because\ \text{スカラー } -1 \text{ 倍は加法の逆元})
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one})
 \end{aligned}`,
       ),
       displayMath(

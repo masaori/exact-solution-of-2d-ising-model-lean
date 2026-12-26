@@ -59,6 +59,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 
 namespace Ising2D
 
@@ -269,14 +270,11 @@ theorem actsBy_TConj_V2_check {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
       (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
   constructor
   · change TConj (V2Units M hK2) (checkZ M μ) = _
-    rw [TConj_V2_checkZ hK2 μ, B2mat_zero_zero, B2mat_one_zero]
-    -- Lean の `B2mat` の成分は複素数の `cosh`・`sinh` で、人手 `def_B1_theta_B2` の像 `(cosh 2K_2^*)_ℂ` と定義が違う。
-    -- その読み替えの段（人手の行ではない）
-    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two]
+    rw [TConj_V2_checkZ hK2 μ, B2mat_ofReal]                -- `def_B1_theta_B2` の成分
+    rfl
   · change TConj (V2Units M hK2) (checkY M μ) = _
-    rw [TConj_V2_checkY hK2 μ, B2mat_zero_one, B2mat_one_one]
-    -- `B2mat` の成分の読み替えの段（上と同じ。人手の行ではない）
-    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two]
+    rw [TConj_V2_checkY hK2 μ, B2mat_ofReal]
+    rfl
 
 /-! ## 共役写像の一般線型性と半指数行列への特殊化 -/
 

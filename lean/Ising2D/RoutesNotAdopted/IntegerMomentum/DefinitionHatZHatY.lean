@@ -33,7 +33,7 @@
   （`hatZ M η μ`）。`hat(Z)^{(+)}` は `η = -1`、`hat(Z)^{(-)}` は `η = 1`。
   以降の反交換関係で本質的に効くのは `η^2 = 1` だけである。
 -/
-import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionExpPhase
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionExpPhase
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
 

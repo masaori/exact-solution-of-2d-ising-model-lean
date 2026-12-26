@@ -82,24 +82,12 @@ private theorem conjTranspose_finite_sum {ι : Type*} (s : Finset ι) (f : ι �
           conjTranspose_add_from_linear _ _
         _ = (f a)ᴴ + ∑ i ∈ s, (f i)ᴴ := by rw [ih]
 
-/-- 位相因子の複素共役: `\overline{e^{-2πik/M}} = e^{2πik/M}`。 -/
-theorem expPhase_conj (M : ℕ) (k : ℤ) :
-    star (expPhase M k) = expPhase M (-k) := by
-  let x : ℝ := 2 * Real.pi * (k : ℝ) / (M : ℝ)
-  have hphase : expPhase M k = Complex.exp ((-Complex.I) * (x : ℂ)) := by
-    unfold expPhase x
-    congr 1
-    push_cast
-    ring
-  have hphaseNeg : expPhase M (-k) = Complex.exp (Complex.I * (x : ℂ)) := by
-    unfold expPhase x
-    congr 1
-    push_cast
-    ring
+/-- `\overline{exp((-i)x_ℂ)} = exp(ix_ℂ)`（`x ∈ ℝ`）。 -/
+theorem conj_exp_neg_I_mul_real (x : ℝ) :
+    star (Complex.exp ((-Complex.I) * (x : ℂ))) = Complex.exp (Complex.I * (x : ℂ)) := by
   calc
-    star (expPhase M k)
-        = star (Complex.exp ((-Complex.I) * (x : ℂ))) := by rw [hphase]
-    _ = star (Complex.exp (-(Complex.I * (x : ℂ)))) := by
+    star (Complex.exp ((-Complex.I) * (x : ℂ)))
+        = star (Complex.exp (-(Complex.I * (x : ℂ)))) := by
       rw [neg_I_mul_eq_neg_of_I_mul]
     _ = star (((Real.cos x : ℝ) : ℂ) - Complex.I * ((Real.sin x : ℝ) : ℂ)) := by
       rw [exp_neg_I_mul_real_eq_cos_sub_I_mul_sin]
@@ -127,11 +115,11 @@ theorem expPhase_conj (M : ℕ) (k : ℤ) :
         _ = ((Real.cos x : ℝ) : ℂ) + z := by rw [hneg]
     _ = Complex.exp (Complex.I * (x : ℂ)) := (imported_real_euler x).symm
       -- `real_cos_sin_and_pi_used_without_proof` の Euler の公式（`θ → x`）を右辺から左辺へ
-    _ = expPhase M (-k) := hphaseNeg.symm
 
+/-- 位相因子の複素共役と共役添字: `\overline{e^{-ikθ~_μ}} = e^{-ikθ~_{M+1-μ}}`。 -/
 theorem checkPhase_conj_star (hM : M ≠ 0) (k μ : ℤ) :
     star (checkPhase M k μ) = checkPhase M k ((M : ℤ) + 1 - μ) := by
-  rw [checkPhase, expPhase_conj, checkPhase_conj hM]
+  rw [checkPhase_conj_exp hM, checkPhase_eq_exp_neg_I_mul hM k, conj_exp_neg_I_mul_real]
 
 /-- **人手証明 (2)**: `Ž_μ^* = Ž_{M+1-μ}`。 -/
 theorem checkZ_conjTranspose (hM : M ≠ 0) (μ : ℤ) :

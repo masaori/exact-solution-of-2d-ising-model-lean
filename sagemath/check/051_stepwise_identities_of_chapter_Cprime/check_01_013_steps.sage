@@ -83,6 +83,43 @@ for M in STEP_M:
         S.add("commutator Step1 準備 (3) Z_jZ_j = I", O.Z[j] * O.Z[j], Id)
         S.add("commutator Step1 準備 (3) Y_jY_j = I", O.Y[j] * O.Y[j], Id)
 
+    # 準備: 交換子の線型性の鎖（A, B, C と c は一般の値の代わりに、互いに交換しない行列と実部・虚部とも 0 でない数を取る）
+    A, B, C = O.Z[1] * O.Y[1] + 2 * O.Y[2], CDF(1, 2) * O.Y[1] * O.Z[2] + O.Z[1], O.Z[1] + CDF(0, 3) * O.Y[2]
+    c = CDF(2, -3)
+    chain("commutator 準備 [A+B,C]", [
+        comm(A + B, C), (A + B) * C - C * (A + B), (A * C + B * C) - C * (A + B), (A * C + B * C) - (C * A + C * B),
+        (A * C + B * C) + (-(C * A + C * B)), (A * C + B * C) + ((-(C * A)) + (-(C * B))),
+        (A * C + (-(C * A))) + (B * C + (-(C * B))), (A * C - C * A) + (B * C - C * B), comm(A, C) + comm(B, C),
+    ], ["交換子の定義", "左因子の分配", "右因子の分配", "差は符号反転との和", "和の符号反転", "C の四則", "差は符号反転との和", "交換子の定義"])
+    chain("commutator 準備 [C,A+B]", [
+        comm(C, A + B), C * (A + B) - (A + B) * C, (C * A + C * B) - (A + B) * C, (C * A + C * B) - (A * C + B * C),
+        (C * A + C * B) + (-(A * C + B * C)), (C * A + C * B) + ((-(A * C)) + (-(B * C))),
+        (C * A + (-(A * C))) + (C * B + (-(B * C))), (C * A - A * C) + (C * B - B * C), comm(C, A) + comm(C, B),
+    ], ["交換子の定義", "右因子の分配", "左因子の分配", "差は符号反転との和", "和の符号反転", "C の四則", "差は符号反転との和", "交換子の定義"])
+    chain("commutator 準備 [-A,C]", [
+        comm(-A, C), (-A) * C - C * (-A), -(A * C) - C * (-A), -(A * C) - (-(C * A)), -(A * C - C * A), -comm(A, C),
+    ], ["交換子の定義", "左因子の符号反転", "右因子の符号反転", "符号反転どうしの差", "交換子の定義"])
+    chain("commutator 準備 [A-B,C]", [
+        comm(A - B, C), comm(A + (-B), C), comm(A, C) + comm(-B, C), comm(A, C) + (-comm(B, C)), comm(A, C) - comm(B, C),
+    ], ["差は符号反転との和", "第 1 引数の加法性", "[-A,C]=-[A,C]", "差は符号反転との和"])
+    chain("commutator 準備 [C,cA]", [
+        comm(C, c * A), C * (c * A) - (c * A) * C, c * (C * A) - (c * A) * C, c * (C * A) - c * (A * C),
+        c * (C * A - A * C), c * comm(C, A),
+    ], ["交換子の定義", "右因子のスカラー倍", "左因子のスカラー倍", "差のスカラー倍", "交換子の定義"])
+    for W in (O.Z, O.Y):
+        for j in range(1, M + 1):
+            for k in range(1, M + 1):
+                if j != k:
+                    chain("commutator Step1 準備 W_jW_k+W_kW_j (j!=k, W=Z,Y)", [
+                        W[j] * W[k] + W[k] * W[j], CDF(2 * 0) * Id, CDF(0) * Id, Zero,
+                    ], ["anticommutator_of_Z_and_Y", "z 0 = 0", "0 I = O"])
+            Q = W[j] * W[j]
+            half = CDF(2) ** (-1)
+            chain("commutator Step1 準備 W_jW_j = I (W=Z,Y)", [
+                Q, CDF(1) * Q, (half * 2) * Q, half * (2 * Q), half * (CDF(2 * 1) * Id), half * (2 * Id),
+                (half * 2) * Id, CDF(1) * Id, Id,
+            ], ["1A=A", "2^{-1}2=1", "スカラー倍の結合", "anticommutator_of_Z_and_Y", "2·1=2", "スカラー倍の結合", "2^{-1}2=1", "1A=A"])
+
     # 相異なる添字の項が消えること（a, b, j は {1..M}）
     for j in range(1, M + 1):
         Zj, Yj = O.Z[j], O.Y[j]
@@ -693,7 +730,15 @@ for M in STEP_M:
         S.add("commutator (A) (2) Step 1 の第 3 式", a0, a1)
         S.add("commutator (A) (3) 添字の付け替え l = j-1", a1, a2)
         S.add("commutator (A) (4) 指数法則 [theorem_exp_product n=1]", a2, a3)
-        S.add("commutator (A) (5) l=0 の項と l=M の項の入れ替え", a3, a4)
+        a_mid = sum([eiph(-l * t) * Yflat(O, l) for l in range(1, M)], matrix(CDF, O.d, O.d, 0))
+        a_first, a_last = eiph(-0 * t) * Yflat(O, 0), eiph(-M * t) * Yflat(O, M)
+        chain("commutator (A) (5) l=0 の項と l=M の項の入れ替え", [
+            a3, 2 * eiph(-t) * (a_first + a_mid), 2 * eiph(-t) * (a_last + a_mid), 2 * eiph(-t) * (a_mid + a_last), a4,
+        ], ["l=0 の項を分ける", "境界の二項の等式", "和の交換", "最後の項を分ける"])
+        chain("commutator (A) (5\") 境界の二項", [
+            eiph(-0 * t) * Yflat(O, 0), 1 * Yflat(O, 0), 1 * (-O.Y[M]), -O.Y[M], (-1) * O.Y[M],
+            eiph(-M * t) * O.Y[M], eiph(-M * t) * Yflat(O, M),
+        ], ["exp(0)=1", "Y^flat_0 := -Y_M", "1A=A", "-A=(-1)A", "half_integer_phase_antiperiodicity", "Y^flat_M := Y_M"])
         S.add("commutator (A) (5') 入れ替えの根拠: e^{0} Y^flat_0 = e^{-iM theta~} Y^flat_M",
               Yflat(O, 0), eiph(-M * t) * Yflat(O, M))
         S.add("commutator (A) (6) = 2 e^{-i theta~} checkY_mu", a4, 2 * eiph(-t) * Yc)
@@ -713,7 +758,17 @@ for M in STEP_M:
         S.add("commutator (B) (2) Step 1 の第 4 式", b0, b1)
         S.add("commutator (B) (3) 添字の付け替え l = j+1", b1, b2)
         S.add("commutator (B) (4) 指数法則 [theorem_exp_product n=1]", b2, b3)
-        S.add("commutator (B) (5) l=M+1 の項と l=1 の項の入れ替え", b3, b4)
+        b_mid = sum([eiph(-l * t) * Zflat(O, l) for l in range(2, M + 1)], matrix(CDF, O.d, O.d, 0))
+        b_last, b_first = eiph(-(M + 1) * t) * Zflat(O, M + 1), eiph(-1 * t) * Zflat(O, 1)
+        chain("commutator (B) (5) l=M+1 の項と l=1 の項の入れ替え", [
+            b3, -2 * eiph(t) * (b_mid + b_last), -2 * eiph(t) * (b_mid + b_first), -2 * eiph(t) * (b_first + b_mid), b4,
+        ], ["最後の項を分ける", "境界の二項の等式", "和の交換", "l=1 の項を分ける"])
+        chain("commutator (B) (5\") 境界の二項", [
+            eiph(-(M + 1) * t) * Zflat(O, M + 1), eiph(-M * t) * eiph(-t) * Zflat(O, M + 1),
+            eiph(-M * t) * eiph(-t) * (-O.Z[1]), (-1) * eiph(-t) * (-O.Z[1]), -(((-1) * eiph(-t)) * O.Z[1]),
+            eiph(-t) * O.Z[1], eiph(-1 * t) * Zflat(O, 1),
+        ], ["theorem_exp_product (n=1)", "Z^flat_{M+1} := -Z_1", "half_integer_phase_antiperiodicity", "a(-A)=-(aA)",
+            "C の四則", "Z^flat_1 := Z_1"])
         S.add("commutator (B) (5') 入れ替えの根拠: e^{-i(M+1)theta~} Z^flat_{M+1} = e^{-i theta~} Z_1",
               eiph(-(M + 1) * t) * Zflat(O, M + 1), eiph(-t) * O.Z[1])
         S.add("commutator (B) (6) = -2 e^{i theta~} checkZ_mu", b4, -2 * eiph(t) * Zc)

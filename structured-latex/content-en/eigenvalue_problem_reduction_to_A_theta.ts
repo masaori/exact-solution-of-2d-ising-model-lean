@@ -379,7 +379,9 @@ r^{(M_{\mathrm{col}})_{\mathbb Z}}
         math(String.raw`0 < 1`),
         ", from which ",
         math(String.raw`0 < 2`),
-        " follows. Hence ",
+        " follows. By ",
+        ref("real_product_of_positives_is_positive"),
+        ", ",
         math(String.raw`0 < 2\pi`),
         " and therefore ",
         math(String.raw`2\pi \neq 0`),
@@ -662,6 +664,8 @@ Z_\mu Z_\mu
 &&(\because\ \text{the computation above applied at 2 places}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
 &&(\because\ \text{sum of the same matrix}) \\
+&= (2\cdot 1_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_numbers_form_a_field}\text{: the multiplicative identity}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\mu)}
 &&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\mu)} = 1)
 \end{aligned}`,
@@ -750,17 +754,35 @@ Z_\nu Z_\mu
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \text{the computation above}) \\
 &= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(-(-\,\sigma^x\sigma^z))}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{matrix_double_negation}) \\
+&= I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(-\,\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
-&&(\because\ \sigma^x\sigma^z = -\,\sigma^z\sigma^x.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&&(\because\ \sigma^z\sigma^x = -\,\sigma^x\sigma^z.\ \blkref{pauli_matrix_products}) \\
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{: linearity in the }\mu\text{-th factor}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Z_\nu
 &&(\because\ \text{the computation above})
 \end{aligned}`,
@@ -858,12 +880,24 @@ Z_\nu Z_\mu
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^z\sigma^x = -\,\sigma^x\sigma^z.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^x\sigma^z)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^x\sigma^z)}^{\nu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{: linearity in the }\nu\text{-th factor}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^x\sigma^z)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Z_\nu
 &&(\because\ \text{the computation above})
 \end{aligned}`,
@@ -885,10 +919,22 @@ Z_\nu Z_\mu
       paragraph([
         "Hence for ",
         math(String.raw`\mu \neq \nu`),
-        " we have ",
-        math(String.raw`[Z_\mu,Z_\nu]_+ = 0 = 2I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
-        ", and the first formula is proved.",
+        ", we have",
       ]),
+      displayMath(
+        String.raw`\begin{aligned}
+[Z_\mu, Z_\nu]_+
+&= O
+&&(\because\ \text{the two cases above}) \\
+&= 0_{\mathbb{C}}\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}) \\
+&= (2\cdot 0_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_times_zero_is_zero}) \\
+&= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}
+&&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\nu)} = 0)
+\end{aligned}`,
+      ),
+      paragraph(["and the first formula is proved."]),
 
       paragraph([
         "Second formula: ",
@@ -985,10 +1031,18 @@ Y_\mu Z_\mu
 \boxtimes\overbrace{(-\,\sigma^z\sigma^y)}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^y\sigma^z = -\,\sigma^z\sigma^y.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^z\sigma^y)}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^z\sigma^y)}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{: linearity in the }\mu\text{-th factor}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^z\sigma^y)}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Y_\mu
 &&(\because\ \text{the computation above})
 \end{aligned}`,
@@ -1144,17 +1198,35 @@ Y_\nu Z_\mu
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \text{the computation above}) \\
 &= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(-(-\,\sigma^x\sigma^z))}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{matrix_double_negation}) \\
+&= I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(-\,\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
-&&(\because\ \sigma^x\sigma^z = -\,\sigma^z\sigma^x.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&&(\because\ \sigma^z\sigma^x = -\,\sigma^x\sigma^z.\ \blkref{pauli_matrix_products}) \\
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{: linearity in the }\mu\text{-th factor}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Y_\nu
 &&(\because\ \text{the computation above})
 \end{aligned}`,
@@ -1298,12 +1370,24 @@ Y_\nu Z_\mu
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^y\sigma^x = -\,\sigma^x\sigma^y.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{: linearity in the }\nu\text{-th factor}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Y_\nu
 &&(\because\ \text{the computation above})
 \end{aligned}`,
@@ -1371,6 +1455,8 @@ Y_\mu Y_\mu
 &&(\because\ \text{the computation above applied at 2 places}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
 &&(\because\ \text{sum of the same matrix}) \\
+&= (2\cdot 1_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_numbers_form_a_field}\text{: the multiplicative identity}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\mu)}
 &&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\mu)} = 1)
 \end{aligned}`,
@@ -1459,17 +1545,35 @@ Y_\nu Y_\mu
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \text{the computation above}) \\
 &= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(-(-\,\sigma^x\sigma^y))}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{matrix_double_negation}) \\
+&= I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(-\,\sigma^y\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
-&&(\because\ \sigma^x\sigma^y = -\,\sigma^y\sigma^x.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&&(\because\ \sigma^y\sigma^x = -\,\sigma^x\sigma^y.\ \blkref{pauli_matrix_products}) \\
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^y\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^y\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{: linearity in the }\mu\text{-th factor}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^y\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Y_\mu Y_\nu
 &&(\because\ \text{the computation above})
 \end{aligned}`,
@@ -1565,12 +1669,24 @@ Y_\nu Y_\mu
 \boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^y\sigma^x = -\,\sigma^x\sigma^y.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{: linearity in the }\nu\text{-th factor}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Y_\mu Y_\nu
 &&(\because\ \text{the computation above})
 \end{aligned}`,
@@ -1592,10 +1708,22 @@ Y_\nu Y_\mu
       paragraph([
         "Hence for ",
         math(String.raw`\mu \neq \nu`),
-        " we have ",
-        math(String.raw`[Y_\mu,Y_\nu]_+ = 0 = 2I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
-        ", and the third formula is proved. This completes the proof of all 3 formulas.",
+        ", we have",
       ]),
+      displayMath(
+        String.raw`\begin{aligned}
+[Y_\mu, Y_\nu]_+
+&= O
+&&(\because\ \text{the two cases above}) \\
+&= 0_{\mathbb{C}}\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}) \\
+&= (2\cdot 0_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_times_zero_is_zero}) \\
+&= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}
+&&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\nu)} = 0)
+\end{aligned}`,
+      ),
+      paragraph(["and the third formula is proved. This completes the proof of all 3 formulas."]),
     ],
     conversion: {
       status: "converted",
@@ -1817,9 +1945,18 @@ Y_\nu Y_\mu
 &&(\because\ \text{exponential of both sides of the preceding equality})\\
 &=\tanh K_2
 &&(\because\ 0<\tanh K_2\text{ and the fact that the real logarithm and the exponential are inverse to each other})\\
+\exp(2K_2^*)\exp(-2K_2^*)
+&=\exp\bigl(2K_2^*+(-2K_2^*)\bigr)
+&&(\because\ \blkref{scalar_exp_product}\ (K=\mathbb R))\\
+&=\exp(0)
+&&(\because\ \mathbb R\text{: additive inverse})\\
+&=1
+&&(\because\ \blkref{scalar_exp_zero}\ (K=\mathbb R))\\
 \exp(2K_2^*)
+&=\bigl(\exp(-2K_2^*)\bigr)^{-1}
+&&(\because\ \text{the preceding equality; by }\blkref{real_exp_positive}\text{ we have }\exp(-2K_2^*)\ne0)\\
 &=(\tanh K_2)^{-1}
-&&(\because\ \text{reciprocal of the preceding equality, and }\tanh K_2\ne0).
+&&(\because\ \exp(-2K_2^*)=\tanh K_2).
 \end{aligned}`),
       paragraph([
         "Since ",
@@ -2780,7 +2917,7 @@ k
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
     title: { tex: String.raw`\check{Z}_\mu \text{ (discrete Fourier transform, by }\tilde\theta_\mu\text{, of }Z_j\text{)}` },
     labels: ["def_half_integer_checkZ"],
-    lean: ["Ising2D.checkZ"],
+    lean: ["Ising2D.checkZ", "Ising2D.checkPhase_eq_exp_neg_I_mul"],
     statement: [
       paragraph([
         "In the notation of ",
@@ -3249,6 +3386,51 @@ k
     ],
     proof: [
       paragraph([
+        "As a preparation, we show the linearity of the commutator for ",
+        math(String.raw`A,B,C \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " and ",
+        math(String.raw`c \in \mathbb{C}`),
+        ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[A+B,C]
+&= (A+B)C-C(A+B) &&(\because \blkref{def_matrix_commutator}) \\
+&= (AC+BC)-C(A+B) &&(\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+&= (AC+BC)-(CA+CB) &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
+&= (AC+BC)+(-(CA+CB)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= (AC+BC)+((-CA)+(-CB)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
+&= (AC+(-CA))+(BC+(-CB)) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= (AC-CA)+(BC-CB) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [A,C]+[B,C] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[C,A+B]
+&= C(A+B)-(A+B)C &&(\because \blkref{def_matrix_commutator}) \\
+&= (CA+CB)-(A+B)C &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
+&= (CA+CB)-(AC+BC) &&(\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+&= (CA+CB)+(-(AC+BC)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= (CA+CB)+((-AC)+(-BC)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
+&= (CA+(-AC))+(CB+(-BC)) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= (CA-AC)+(CB-BC) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [C,A]+[C,B] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[-A,C]
+&= (-A)C-C(-A) &&(\because \blkref{def_matrix_commutator}) \\
+&= -(AC)-C(-A) &&(\because \blkref{negation_factors_out_of_left_factor}) \\
+&= -(AC)-(-(CA)) &&(\because \blkref{negation_factors_out_of_right_factor}) \\
+&= -(AC-CA) &&(\because \blkref{difference_of_negated_matrices}) \\
+&= -[A,C] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[A-B,C]
+&= [A+(-B),C] &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [A,C]+[-B,C] &&(\because [A+B,C]=[A,C]+[B,C]) \\
+&= [A,C]+(-[B,C]) &&(\because [-A,C]=-[A,C]) \\
+&= [A,C]-[B,C] &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\[2mm]
+[C,cA]
+&= C(cA)-(cA)C &&(\because \blkref{def_matrix_commutator}) \\
+&= c(CA)-(cA)C &&(\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
+&= c(CA)-c(AC) &&(\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
+&= c(CA-AC) &&(\because \blkref{scalar_multiple_distributes_over_matrix_difference}) \\
+&= c[C,A] &&(\because \blkref{def_matrix_commutator})
+\end{aligned}`),
+      paragraph(["For finite sums, we apply these repeatedly, once for each term."]),
+      paragraph([
         "Step 1 (site-wise commutation relations). For ",
         math(String.raw`j \in \{1,\dots,M_{\mathrm{col}}\}`),
         ", we show the following.",
@@ -3313,6 +3495,30 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 \end{aligned}`,
       ),
       paragraph([
+        "The equation before moving the term, and the division of both sides by ",
+        math(String.raw`2`),
+        ", are as follows for ",
+        math(String.raw`Z_j`),
+        " (the same lines show them for ",
+        math(String.raw`Y_j`),
+        ").",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Z_jZ_k+Z_kZ_j
+&= \left(2\cdot 0\right)I &&(\because \blkref{anticommutator_of_Z_and_Y},\ j\ne k) \\
+&= 0\,I &&(\because \blkref{complex_times_zero_is_zero}) \\
+&= O &&(\because \blkref{zero_scalar_multiple_is_zero_matrix}) \\[2mm]
+Z_jZ_j
+&= 1\left(Z_jZ_j\right) &&(\because \blkref{scalar_multiple_by_one}) \\
+&= \left(2^{-1}\cdot 2\right)\left(Z_jZ_j\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= 2^{-1}\left(2\left(Z_jZ_j\right)\right) &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 2^{-1}\left(\left(2\cdot 1\right)I\right) &&(\because \blkref{anticommutator_of_Z_and_Y},\ \delta^{(M_{\mathrm{col}})}_{(j,j)}=1) \\
+&= 2^{-1}\left(2\,I\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= \left(2^{-1}\cdot 2\right)I &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 1\,I &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= I &&(\because \blkref{scalar_multiple_by_one})
+\end{aligned}`),
+      paragraph([
         "In the chains below, each line justified by ",
         ref("anticommutator_of_Z_and_Y"),
         " applies one of these 3 lines.",
@@ -3330,17 +3536,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Z_j - Z_j\left(Z_aY_a\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_a\left(Y_aZ_j\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Z_jY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= -\left(Z_aZ_j\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aZ_j = -Z_jZ_a,\ a \neq j)) \\
 &= \left(Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Z_aY_a\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Z_j\left(Z_aY_a\right)\ \text{substituted})
 \end{aligned}`,
@@ -3356,17 +3562,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Y_j - Y_j\left(Z_aY_a\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_a\left(Y_aY_j\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Y_jY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= -\left(Z_aY_j\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aY_j = -Y_jZ_a)) \\
 &= \left(Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Z_aY_a\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Y_j\left(Z_aY_a\right)\ \text{substituted})
 \end{aligned}`,
@@ -3382,17 +3588,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Z_j - Z_j\left(Y_aZ_b\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_a\left(Z_bZ_j\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Z_jZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bZ_j = -Z_jZ_b,\ b \neq j)) \\
 &= -\left(Y_aZ_j\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= \left(Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Y_aZ_b\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Z_j\left(Y_aZ_b\right)\ \text{substituted})
 \end{aligned}`,
@@ -3408,17 +3614,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Y_j - Y_j\left(Y_aZ_b\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_a\left(Z_bY_j\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Y_jZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bY_j = -Y_jZ_b)) \\
 &= -\left(Y_aY_j\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= \left(Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Y_aZ_b\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Y_j\left(Y_aZ_b\right)\ \text{substituted})
 \end{aligned}`,
@@ -3434,11 +3640,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Z_j - Z_j\left(Z_jY_j\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_j\left(Y_jZ_j\right) - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\left(-Z_jY_j\right) - \left(Z_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= -\left(Z_jZ_j\right)Y_j - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -I\,Y_j - I\,Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_jZ_j = I)) \\
 &= -Y_j - Y_j
@@ -3454,7 +3660,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Y_j - Y_j\left(Z_jY_j\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_j\left(Y_jY_j\right) - \left(Y_jZ_j\right)Y_j
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\,I - \left(Y_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j - \left(Y_jZ_j\right)Y_j
@@ -3462,7 +3668,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Z_j - \left(-Z_jY_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= Z_j + Z_j\left(Y_jY_j\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= Z_j + Z_j\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j + Z_j
@@ -3482,7 +3688,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Z_{m+1} - Z_{m+1}\left(Y_mZ_{m+1}\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_m\left(Z_{m+1}Z_{m+1}\right) - \left(Z_{m+1}Y_m\right)Z_{m+1}
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\,I - \left(Z_{m+1}Y_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m - \left(Z_{m+1}Y_m\right)Z_{m+1}
@@ -3490,7 +3696,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Y_m - \left(-Y_mZ_{m+1}\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= Y_m + Y_m\left(Z_{m+1}Z_{m+1}\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= Y_m + Y_m\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m + Y_m
@@ -3506,11 +3712,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Y_m - Y_m\left(Y_mZ_{m+1}\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_m\left(Z_{m+1}Y_m\right) - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\left(-Y_mZ_{m+1}\right) - \left(Y_mY_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= -\left(Y_mY_m\right)Z_{m+1} - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -I\,Z_{m+1} - I\,Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_mY_m = I)) \\
 &= -Z_{m+1} - Z_{m+1}
@@ -3530,7 +3736,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(\left(Y_{M_{\mathrm{col}}}Z_1\right)Z_1 - Z_1\left(Y_{M_{\mathrm{col}}}Z_1\right)\right)
    &&(\because \text{definition of the commutator}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right) - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\,I - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= -\left(Y_{M_{\mathrm{col}}} - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
@@ -3538,7 +3744,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(Y_{M_{\mathrm{col}}} - \left(-Y_{M_{\mathrm{col}}}Z_1\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right)\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\,I\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\right)
@@ -3560,11 +3766,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(\left(Y_{M_{\mathrm{col}}}Z_1\right)Y_{M_{\mathrm{col}}} - Y_{M_{\mathrm{col}}}\left(Y_{M_{\mathrm{col}}}Z_1\right)\right)
    &&(\because \text{definition of the commutator}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(Z_1Y_{M_{\mathrm{col}}}\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(-Y_{M_{\mathrm{col}}}Z_1\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(-\left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1 - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-I\,Z_1 - I\,Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}} = I)) \\
 &= -\left(-Z_1 - Z_1\right)
@@ -3755,7 +3961,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\left(-2Y_j\right)
    &&(\because \text{the first formula of Step 1}) \\
 &= -2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)Y_j
-   &&(\because \text{taking the scalar multiple out of the sum}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\,\check{Y}_\mu
    &&(\because \blkref{def_half_integer_checkY})
 \end{aligned}`,
@@ -3773,7 +3979,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\cdot 2Z_j
    &&(\because \text{the second formula of Step 1}) \\
 &= 2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)Z_j
-   &&(\because \text{taking the scalar multiple out of the sum}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\,\check{Z}_\mu
    &&(\because \blkref{def_half_integer_checkZ})
 \end{aligned}`,
@@ -3794,11 +4000,13 @@ Z_jZ_j &= I,\quad Y_jY_j = I
         String.raw`\begin{aligned}
 \exp(-i\cdot 0\cdot\tilde\theta_\mu)\,Y_0^{\flat}
 &= 1\cdot Y_0^{\flat}
-   &&(\because \exp(0)=1) \\
+   &&(\because \blkref{scalar_exp_zero}\ (K = \mathbb{C})) \\
 &= 1\cdot\left(-Y_{M_{\mathrm{col}}}\right)
    &&(\because Y_0^{\flat} := -Y_{M_{\mathrm{col}}}) \\
+&= -Y_{M_{\mathrm{col}}}
+   &&(\because \blkref{scalar_multiple_by_one}) \\
 &= \left(-1\right)Y_{M_{\mathrm{col}}}
-   &&(\because \mathbb{C}\text{: the arithmetic operations}) \\
+   &&(\because \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= \exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}
    &&(\because \blkref{half_integer_phase_antiperiodicity}) \\
 &= \exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}^{\flat}
@@ -3818,15 +4026,21 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\cdot 2\,Y_{j-1}^{\flat}
    &&(\because \text{the third formula of Step 1}) \\
 &= 2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\,Y_{j-1}^{\flat}
-   &&(\because \text{taking the scalar multiple out of the sum}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i(l+1)\tilde\theta_\mu)\,Y_l^{\flat}
    &&(\because \text{reindexing the finite sum: } l=j-1) \\
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i\tilde\theta_\mu)\exp(-il\tilde\theta_\mu)\,Y_l^{\flat}
    &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}
-   &&(\because \text{distributivity}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
+&= 2\,\exp(-i\tilde\theta_\mu)\left(\exp(-i\cdot 0\cdot\tilde\theta_\mu)\,Y_0^{\flat} + \sum_{l=1}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}\right)
+   &&(\because l=0 \text{: splitting this term off the finite sum}) \\
+&= 2\,\exp(-i\tilde\theta_\mu)\left(\exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}^{\flat} + \sum_{l=1}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}\right)
+   &&(\because \text{the preceding displayed equation}) \\
+&= 2\,\exp(-i\tilde\theta_\mu)\left(\sum_{l=1}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat} + \exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}^{\flat}\right)
+   &&(\because \blkref{matrix_sum_is_commutative}) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}
-   &&(\because \text{by the preceding displayed equation, replacing the term with } l=0 \text{ by the term with } l=M_{\mathrm{col}} \text{ in the sum}) \\
+   &&(\because \blkref{linear_combination_splits_off_last_term}) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Y_l
    &&(\because 1 \leq l \leq M_{\mathrm{col}} \text{ holds, and in this range } Y_l^{\flat} = Y_l) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\,\check{Y}_\mu
@@ -3851,6 +4065,8 @@ Z_jZ_j &= I,\quad Y_jY_j = I
    &&(\because Z_{M_{\mathrm{col}}+1}^{\flat} := -Z_1) \\
 &= \left(-1\right)\exp(-i\tilde\theta_\mu)\left(-Z_1\right)
    &&(\because \blkref{half_integer_phase_antiperiodicity}) \\
+&= -\left(\left(\left(-1\right)\exp(-i\tilde\theta_\mu)\right)Z_1\right)
+   &&(\because \blkref{scalar_multiple_of_negated_matrix}) \\
 &= \exp(-i\tilde\theta_\mu)\,Z_1
    &&(\because \mathbb{C}\text{: the arithmetic operations}) \\
 &= \exp(-i\cdot 1\cdot\tilde\theta_\mu)\,Z_1^{\flat}
@@ -3870,15 +4086,21 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\left(-2\,Z_{j+1}^{\flat}\right)
    &&(\because \text{the fourth formula of Step 1}) \\
 &= -2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\,Z_{j+1}^{\flat}
-   &&(\because \text{taking the scalar multiple out of the sum}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-i(l-1)\tilde\theta_\mu)\,Z_{l}^{\flat}
    &&(\because \text{reindexing the finite sum: } l = j+1) \\
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(i\tilde\theta_\mu)\exp(-il\tilde\theta_\mu)\,Z_{l}^{\flat}
    &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
 &= -2\,\exp(i\tilde\theta_\mu)\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat}
-   &&(\because \text{distributivity}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
+&= -2\,\exp(i\tilde\theta_\mu)\left(\sum_{l=2}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat} + \exp(-i(M_{\mathrm{col}}+1)\tilde\theta_\mu)\,Z_{M_{\mathrm{col}}+1}^{\flat}\right)
+   &&(\because \blkref{linear_combination_splits_off_last_term}) \\
+&= -2\,\exp(i\tilde\theta_\mu)\left(\sum_{l=2}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat} + \exp(-i\cdot 1\cdot\tilde\theta_\mu)\,Z_1^{\flat}\right)
+   &&(\because \text{the preceding displayed equation}) \\
+&= -2\,\exp(i\tilde\theta_\mu)\left(\exp(-i\cdot 1\cdot\tilde\theta_\mu)\,Z_1^{\flat} + \sum_{l=2}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat}\right)
+   &&(\because \blkref{matrix_sum_is_commutative}) \\
 &= -2\,\exp(i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat}
-   &&(\because \text{by the preceding displayed equation, replacing the term with } l=M_{\mathrm{col}}+1 \text{ by the term with } l=1 \text{ in the sum}) \\
+   &&(\because l=1 \text{: splitting this term off the finite sum}) \\
 &= -2\,\exp(i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l
    &&(\because 1 \leq l \leq M_{\mathrm{col}} \text{ holds, and in this range } Z_l^{\flat} = Z_l) \\
 &= -2\,\exp(i\tilde\theta_\mu)\,\check{Z}_\mu
@@ -5305,13 +5527,17 @@ i\,i
 &&\bigl(\because\ \blkref{definition_of_cc}\text{: product}\bigr)\\
 &= (-1_{\mathbb{R}}, 0_{\mathbb{R}})
 &&\bigl(\because\ \mathbb{R}\text{: arithmetic operations}\bigr)\\
+&= (-1_{\mathbb{R}}, -0_{\mathbb{R}})
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\bigr)\\
 &= -1_{\mathbb{C}}
 &&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ and its additive inverse; }\blkref{complex_numbers_form_a_field}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (-1_{\mathbb{C}})(-1_{\mathbb{C}})
-&= (-1_{\mathbb{R}}, 0_{\mathbb{R}})(-1_{\mathbb{R}}, 0_{\mathbb{R}})
+&= (-1_{\mathbb{R}}, -0_{\mathbb{R}})(-1_{\mathbb{R}}, -0_{\mathbb{R}})
 &&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ and its additive inverse; }\blkref{complex_numbers_form_a_field}\bigr)\\
+&= (-1_{\mathbb{R}}, 0_{\mathbb{R}})(-1_{\mathbb{R}}, 0_{\mathbb{R}})
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\bigr)\\
 &= \bigl((-1_{\mathbb{R}})(-1_{\mathbb{R}}) - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)
 &&\bigl(\because\ \blkref{definition_of_cc}\text{: product}\bigr)\\
 &= \bigl(1_{\mathbb{R}}1_{\mathbb{R}} - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)
@@ -5713,7 +5939,7 @@ a_n
 &= \frac{x^n + x^n}{2\cdot n!}
 &&(\because n\ \text{even, so}\ (-1)^n = 1) \\
 &= \frac{x^n}{n!}
-&&(\because \text{arithmetic operations of real numbers}),
+&&(\because \blkref{real_two_is_nonzero}\ \text{(cancellation)}),
 \\[4pt]
 b_n
 &= \frac{x^n - (-1)^n x^n}{2\cdot n!}
@@ -5745,7 +5971,7 @@ b_n
 &= \frac{x^n - (-1)x^n}{2\cdot n!}
 &&(\because n\ \text{odd, so}\ (-1)^n = -1) \\
 &= \frac{x^n}{n!}
-&&(\because \text{arithmetic operations of real numbers})
+&&(\because \blkref{real_two_is_nonzero}\ \text{(cancellation)})
 \end{aligned}`,
       ),
       paragraph(["hold."]),
@@ -5838,12 +6064,21 @@ b_n
 &= \sum_{n=0}^{N}(a_n)_{\mathbb{C}}\,A_{pq} + \sum_{n=0}^{N}\bigl(c\,(b_n)_{\mathbb{C}}\bigr)B_{pq}
 &&(\because \blkref{finite_sum_of_complex_sums}) \\
 &= \Bigl(\sum_{n=0}^{N}(a_n)_{\mathbb{C}}\Bigr)A_{pq} + \Bigl(c\sum_{n=0}^{N}(b_n)_{\mathbb{C}}\Bigr)B_{pq}
-&&(\because \mathbb{C}\ \text{: distributivity over finite sums}) \\
+&&(\because \blkref{finite_sum_of_complex_numbers_times_complex_number}\ \text{and}\ c\ \text{being taken out of the finite sum by distributivity}) \\
 &= \Bigl(\sum_{n=0}^{N}a_n\Bigr)_{\mathbb{C}}A_{pq} + \Bigl(c\Bigl(\sum_{n=0}^{N}b_n\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}\ \text{applied at 2 places simultaneously}) \\
+&= \Bigl(\sum_{n=0}^{N}\frac{1}{2}\Bigl(\frac{x^n}{n!} + \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
+ + \Bigl(c\Bigl(\sum_{n=0}^{N}\frac{1}{2}\Bigl(\frac{x^n}{n!} - \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
+&&(\because a_n, b_n\ \text{: their definitions and the arithmetic operations of real numbers}) \\
+&= \Bigl(\frac{1}{2}\sum_{n=0}^{N}\Bigl(\frac{x^n}{n!} + \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
+ + \Bigl(c\Bigl(\frac{1}{2}\sum_{n=0}^{N}\Bigl(\frac{x^n}{n!} - \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
+&&(\because \blkref{finite_sum_of_real_scalar_multiples}\ \text{applied at 2 places simultaneously}) \\
+&= \Bigl(\frac{1}{2}\Bigl(\sum_{n=0}^{N}\frac{x^n}{n!} + \sum_{n=0}^{N}\frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
+ + \Bigl(c\Bigl(\frac{1}{2}\sum_{n=0}^{N}\Bigl(\frac{x^n}{n!} - \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
+&&(\because \blkref{finite_sum_of_real_sums}) \\
 &= \Bigl(\frac{1}{2}\Bigl(\sum_{n=0}^{N}\frac{x^n}{n!} + \sum_{n=0}^{N}\frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
  + \Bigl(c\Bigl(\frac{1}{2}\Bigl(\sum_{n=0}^{N}\frac{x^n}{n!} - \sum_{n=0}^{N}\frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
-&&(\because \text{distributivity over finite sums of real numbers}) \\
+&&(\because \blkref{finite_sum_of_real_differences}) \\
 &= (\alpha_N)_{\mathbb{C}}\,A_{pq} + \bigl(c\,(\beta_N)_{\mathbb{C}}\bigr)B_{pq}
 &&(\because E_N, \alpha_N, \beta_N\ \text{: definition}) \\
 &= \bigl((\alpha_N)_{\mathbb{C}}\,A\bigr)_{pq} + \Bigl(\bigl(c\,(\beta_N)_{\mathbb{C}}\bigr)B\Bigr)_{pq}
@@ -5913,7 +6148,7 @@ b_n
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) + \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
 &&(\because \text{the absolute value of real numbers commutes with division by a positive number}) \\
 &\leq \frac{u_N + v_N}{2}
-&&(\because \text{triangle inequality for the absolute value of real numbers, and}\ |{-y}| = |y|),
+&&(\because \blkref{real_abs_triangle_inequality}\ \text{and}\ |{-y}| = |y|),
 \\[4pt]
 \bigl|\beta_N - \sinh x\bigr|
 &= \Bigl|\frac{E_N(x) - E_N(-x)}{2} - \sinh x\Bigr|
@@ -5925,7 +6160,7 @@ b_n
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) - \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
 &&(\because \text{the absolute value of real numbers commutes with division by a positive number}) \\
 &\leq \frac{u_N + v_N}{2}
-&&(\because \text{triangle inequality for the absolute value of real numbers, and}\ |{-y}| = |y|)
+&&(\because \blkref{real_abs_triangle_inequality}\ \text{and}\ |{-y}| = |y|)
 \end{aligned}`,
       ),
       paragraph([
@@ -6888,7 +7123,7 @@ T_{V_2}\!\left(a\check Z_\mu+b\check Y_\mu\right)
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 9 },
     title: { tex: String.raw`B_1(\theta), B_2 \text{}` },
     labels: ["def_B1_theta_B2"],
-    lean: ["Ising2D.B1mat", "Ising2D.B2mat"],
+    lean: ["Ising2D.B1mat", "Ising2D.B2mat", "Ising2D.B2mat_ofReal"],
     statement: [
       paragraph([
         "Using ",
@@ -7315,7 +7550,19 @@ e_- := \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr) \in \mathbb{C}
         math(String.raw`\theta`),
         " is a real momentum.",
       ]),
-      paragraph(["As preparation, we set up the following seven equalities."]),
+      paragraph([
+        "From ",
+        math(String.raw`2 \neq 0`),
+        " (",
+        ref("real_two_is_nonzero"),
+        ") and ",
+        ref("inclusion_rr_to_cc_is_injective"),
+        " (",
+        math(String.raw`a \to 2,\ b \to 0`),
+        ") we obtain ",
+        math(String.raw`(2)_{\mathbb{C}} \neq (0)_{\mathbb{C}} = 0_{\mathbb{C}}`),
+        ". As preparation, we set up the following seven equalities.",
+      ]),
       displayMath(String.raw`\begin{aligned}
 a^2 + b^2
 &= (\cosh K_1)_{\mathbb{C}}(\cosh K_1)_{\mathbb{C}} + (\sinh K_1)_{\mathbb{C}}(\sinh K_1)_{\mathbb{C}}
@@ -7327,7 +7574,7 @@ a^2 + b^2
 &= \bigl(\cosh (K_1 + K_1)\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{cosh_addition_formula}\ \text{: the case of the sign }+\text{, with }x = y = K_1\text{})\\
 &= \bigl(\cosh 2K_1\bigr)_{\mathbb{C}}
-&&(\because\ K_1 + K_1 = 2K_1)\\
+&&(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to K_1))\\
 &= (c_1)_{\mathbb{C}}
 &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations})
 \end{aligned}`),
@@ -7342,7 +7589,7 @@ a^2 + b^2
 &= \bigl(2 \sinh K_1 \cosh K_1\bigr)_{\mathbb{C}}
 &&(\because\ \mathbb{R}\ \text{: commutativity of multiplication})\\
 &= \Bigl(2 \sinh\!\left(\tfrac{2K_1}{2}\right) \cosh\!\left(\tfrac{2K_1}{2}\right)\Bigr)_{\mathbb{C}}
-&&(\because\ K_1 = \tfrac{2K_1}{2})\\
+&&(\because\ \blkref{real_two_is_nonzero}\ \text{(cancellation)})\\
 &= \bigl(\sinh 2K_1\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{sinh_double_angle_formula}\ \text{at }x = 2K_1\text{})\\
 &= (s_1)_{\mathbb{C}}
@@ -7362,6 +7609,8 @@ a^2 - b^2
 &&(\because\ \blkref{real_inclusion_preserves_product})\\
 &= \bigl(\cosh K_1 \cosh K_1 + (-1)\sinh K_1 \sinh K_1\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_finite_sum}\ (m = 2))\\
+&= \bigl(\cosh K_1 \cosh K_1 + (-(\sinh K_1 \sinh K_1))\bigr)_{\mathbb{C}}
+&&(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \sinh K_1 \sinh K_1))\\
 &= \bigl((\cosh K_1)^2 - (\sinh K_1)^2\bigr)_{\mathbb{C}}
 &&(\because\ \mathbb{R}\ \text{: notation for differences and squares})\\
 &= (1)_{\mathbb{C}}

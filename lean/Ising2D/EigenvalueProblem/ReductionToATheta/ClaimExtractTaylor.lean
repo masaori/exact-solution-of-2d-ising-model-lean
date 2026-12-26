@@ -53,6 +53,9 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExponentialSeriesOfEvenOddPowerTerms
 import Ising2D.Representation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.EigenvalueProblem.ReductionToATheta.SeriesSumUnderReindexToFin
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 
 namespace Ising2D
 
@@ -66,11 +69,6 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNo
 private noncomputable def finReindex (M : ℕ) :
     TensorPow M ≃ Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ :=
   Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
-
-private theorem finReindex_sum {M : ℕ} {ι : Type*} (s : Finset ι) (f : ι → TensorPow M) :
-    finReindex M (∑ i ∈ s, f i) = ∑ i ∈ s, finReindex M (f i) := by
-  ext p q
-  simp [finReindex, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.sum_apply]
 
 private theorem finReindex_smul {M : ℕ} (c : ℂ) (A : TensorPow M) :
     finReindex M (c • A) = c • finReindex M A := by
@@ -92,17 +90,8 @@ private theorem finReindex_symm_add {M : ℕ}
 
 private theorem finReindex_tsum {M : ℕ} {T : ℕ → TensorPow M} {S : TensorPow M}
     (h : HasSum (fun n => ((n ! : ℂ))⁻¹ • T n) S) :
-    finReindex M S = evenOddSeriesSum (fun n => finReindex M (T n)) := by
-  have hΦ : Continuous (finReindex M) := continuous_id.matrix_reindex _ _
-  have h' : Tendsto (fun N => evenOddPartialSum (fun n => finReindex M (T n)) N) atTop
-      (𝓝 (finReindex M S)) := by
-    refine ((tendsto_add_atTop_iff_nat 1).2
-      ((hΦ.tendsto _).comp h.tendsto_sum_nat)).congr fun N => ?_
-    rw [Function.comp_apply, finReindex_sum, evenOddPartialSum,
-      ← Fin.sum_univ_eq_sum_range (fun n => finReindex M (((n.factorial : ℂ))⁻¹ • T n))]
-    refine Finset.sum_congr rfl fun n _ => ?_
-    rw [finReindex_smul, one_div, Complex.ofReal_inv, Complex.ofReal_natCast]
-  exact (limUnder_matrix_eq_of_tendsto _ _ h').symm
+    finReindex M S = evenOddSeriesSum (fun n => finReindex M (T n)) :=
+  toFinPow_eq_evenOddSeriesSum_of_hasSum h
 
 /-! ## 準備 -/
 

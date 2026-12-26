@@ -378,7 +378,9 @@ r^{(M_{\mathrm{col}})_{\mathbb Z}}
         math(String.raw`0 < 1`),
         " から従う ",
         math(String.raw`0 < 2`),
-        " より ",
+        " に ",
+        ref("real_product_of_positives_is_positive"),
+        " を当てて ",
         math(String.raw`0 < 2\pi`),
         "、したがって ",
         math(String.raw`2\pi \neq 0`),
@@ -655,6 +657,8 @@ Z_\mu Z_\mu
 &&(\because\ \text{上の計算を 2 箇所へ適用}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
 &&(\because\ \text{同じ行列の和}) \\
+&= (2\cdot 1_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の単位元}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\mu)}
 &&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\mu)} = 1)
 \end{aligned}`,
@@ -742,17 +746,35 @@ Z_\nu Z_\mu
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \text{上の計算}) \\
 &= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(-(-\,\sigma^x\sigma^z))}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{matrix_double_negation}) \\
+&= I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(-\,\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
-&&(\because\ \sigma^x\sigma^z = -\,\sigma^z\sigma^x.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&&(\because\ \sigma^z\sigma^x = -\,\sigma^x\sigma^z.\ \blkref{pauli_matrix_products}) \\
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{ の第 }\mu\text{ 因子についての線型性}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Z_\nu
 &&(\because\ \text{上の計算})
 \end{aligned}`,
@@ -847,12 +869,24 @@ Z_\nu Z_\mu
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^z\sigma^x = -\,\sigma^x\sigma^z.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^x\sigma^z)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^x\sigma^z)}^{\nu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{ の第 }\nu\text{ 因子についての線型性}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^x\sigma^z)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Z_\nu
 &&(\because\ \text{上の計算})
 \end{aligned}`,
@@ -872,10 +906,22 @@ Z_\nu Z_\mu
       paragraph([
         "よって ",
         math(String.raw`\mu \neq \nu`),
-        " では ",
-        math(String.raw`[Z_\mu,Z_\nu]_+ = 0 = 2I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
-        " であり、第 1 式が示された。",
+        " では",
       ]),
+      displayMath(
+        String.raw`\begin{aligned}
+[Z_\mu, Z_\nu]_+
+&= O
+&&(\because\ \text{上の 2 つの場合}) \\
+&= 0_{\mathbb{C}}\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}) \\
+&= (2\cdot 0_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_times_zero_is_zero}) \\
+&= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}
+&&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\nu)} = 0)
+\end{aligned}`,
+      ),
+      paragraph(["であり、第 1 式が示された。"]),
 
       paragraph([
         "【第 2 式】",
@@ -971,10 +1017,18 @@ Y_\mu Z_\mu
 \boxtimes\overbrace{(-\,\sigma^z\sigma^y)}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^y\sigma^z = -\,\sigma^z\sigma^y.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^z\sigma^y)}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^z\sigma^y)}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{ の第 }\mu\text{ 因子についての線型性}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^z\sigma^y)}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Y_\mu
 &&(\because\ \text{上の計算})
 \end{aligned}`,
@@ -1127,17 +1181,35 @@ Y_\nu Z_\mu
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \text{上の計算}) \\
 &= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(-(-\,\sigma^x\sigma^z))}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{matrix_double_negation}) \\
+&= I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(-\,\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
-&&(\because\ \sigma^x\sigma^z = -\,\sigma^z\sigma^x.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&&(\because\ \sigma^z\sigma^x = -\,\sigma^x\sigma^z.\ \blkref{pauli_matrix_products}) \\
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{ の第 }\mu\text{ 因子についての線型性}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^z\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Y_\nu
 &&(\because\ \text{上の計算})
 \end{aligned}`,
@@ -1278,12 +1350,24 @@ Y_\nu Z_\mu
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^y\sigma^x = -\,\sigma^x\sigma^y.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
 \boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{ の第 }\nu\text{ 因子についての線型性}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^z}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Z_\mu Y_\nu
 &&(\because\ \text{上の計算})
 \end{aligned}`,
@@ -1343,6 +1427,8 @@ Y_\mu Y_\mu
 &&(\because\ \text{上の計算を 2 箇所へ適用}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
 &&(\because\ \text{同じ行列の和}) \\
+&= (2\cdot 1_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の単位元}) \\
 &= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\mu)}
 &&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\mu)} = 1)
 \end{aligned}`,
@@ -1427,17 +1513,35 @@ Y_\nu Y_\mu
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \text{上の計算}) \\
 &= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(-(-\,\sigma^x\sigma^y))}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{matrix_double_negation}) \\
+&= I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(-\,\sigma^y\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
-&&(\because\ \sigma^x\sigma^y = -\,\sigma^y\sigma^x.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&&(\because\ \sigma^y\sigma^x = -\,\sigma^x\sigma^y.\ \blkref{pauli_matrix_products}) \\
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^y\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^y\sigma^x)}^{\mu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{ の第 }\mu\text{ 因子についての線型性}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^y\sigma^x)}^{\mu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\mu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\nu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\nu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Y_\mu Y_\nu
 &&(\because\ \text{上の計算})
 \end{aligned}`,
@@ -1530,12 +1634,24 @@ Y_\nu Y_\mu
 \boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I
 &&(\because\ \sigma^y\sigma^x = -\,\sigma^x\sigma^y.\ \blkref{pauli_matrix_products}) \\
-&= -\left(I\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{((-1_{\mathbb{C}})\,\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes I
 \boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
 \boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
 \boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
 \boxtimes I\boxtimes\cdots\boxtimes I\right)
 &&(\because\ \blkref{kronecker_multilinear}\text{ の第 }\nu\text{ 因子についての線型性}) \\
+&= -\left(I\boxtimes\cdots\boxtimes I
+\boxtimes\overbrace{(\sigma^x\sigma^y)}^{\nu\text{th}}
+\boxtimes\overbrace{\sigma^x}^{(\nu+1)\text{th}}\boxtimes\cdots\boxtimes\overbrace{\sigma^x}^{(\mu-1)\text{th}}
+\boxtimes\overbrace{\sigma^y}^{\mu\text{th}}
+\boxtimes I\boxtimes\cdots\boxtimes I\right)
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= -\,Y_\mu Y_\nu
 &&(\because\ \text{上の計算})
 \end{aligned}`,
@@ -1555,10 +1671,22 @@ Y_\nu Y_\mu
       paragraph([
         "よって ",
         math(String.raw`\mu \neq \nu`),
-        " では ",
-        math(String.raw`[Y_\mu,Y_\nu]_+ = 0 = 2I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
-        " であり、第 3 式が示された。以上で 3 式すべてが証明された。",
+        " では",
       ]),
+      displayMath(
+        String.raw`\begin{aligned}
+[Y_\mu, Y_\nu]_+
+&= O
+&&(\because\ \text{上の 2 つの場合}) \\
+&= 0_{\mathbb{C}}\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}) \\
+&= (2\cdot 0_{\mathbb{C}})\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \blkref{complex_times_zero_is_zero}) \\
+&= 2 I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}
+&&(\because\ \delta^{(M_{\mathrm{col}})}_{(\mu,\nu)} = 0)
+\end{aligned}`,
+      ),
+      paragraph(["であり、第 3 式が示された。以上で 3 式すべてが証明された。"]),
     ],
     conversion: {
       status: "converted",
@@ -1776,9 +1904,18 @@ Y_\nu Y_\mu
 &&(\because\ \text{直前の等式の両辺の指数})\\
 &=\tanh K_2
 &&(\because\ 0<\tanh K_2\text{ と実対数・指数の逆写像性})\\
+\exp(2K_2^*)\exp(-2K_2^*)
+&=\exp\bigl(2K_2^*+(-2K_2^*)\bigr)
+&&(\because\ \blkref{scalar_exp_product}\ (K=\mathbb R))\\
+&=\exp(0)
+&&(\because\ \mathbb R\text{ の加法の逆元})\\
+&=1
+&&(\because\ \blkref{scalar_exp_zero}\ (K=\mathbb R))\\
 \exp(2K_2^*)
+&=\bigl(\exp(-2K_2^*)\bigr)^{-1}
+&&(\because\ \text{直前の等式と、}\blkref{real_exp_positive}\text{ による }\exp(-2K_2^*)\ne0)\\
 &=(\tanh K_2)^{-1}
-&&(\because\ \text{直前の等式の逆数と }\tanh K_2\ne0).
+&&(\because\ \exp(-2K_2^*)=\tanh K_2).
 \end{aligned}`),
       paragraph([
         math(String.raw`\sinh K_2 > 0,\ \cosh K_2 > 0`),
@@ -2728,7 +2865,7 @@ k
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
     title: { tex: String.raw`\check{Z}_\mu \text{（}\tilde\theta_\mu\text{ による }Z_j\text{ の離散 Fourier 変換）}` },
     labels: ["def_half_integer_checkZ"],
-    lean: ["Ising2D.checkZ"],
+    lean: ["Ising2D.checkZ", "Ising2D.checkPhase_eq_exp_neg_I_mul"],
     statement: [
       paragraph([
         ref("set_and_algebra_notation"),
@@ -3190,6 +3327,51 @@ k
     ],
     proof: [
       paragraph([
+        "準備として、",
+        math(String.raw`A,B,C \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        math(String.raw`c \in \mathbb{C}`),
+        " に対する交換子の線型性を示す。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[A+B,C]
+&= (A+B)C-C(A+B) &&(\because \blkref{def_matrix_commutator}) \\
+&= (AC+BC)-C(A+B) &&(\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+&= (AC+BC)-(CA+CB) &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
+&= (AC+BC)+(-(CA+CB)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= (AC+BC)+((-CA)+(-CB)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
+&= (AC+(-CA))+(BC+(-CB)) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= (AC-CA)+(BC-CB) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [A,C]+[B,C] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[C,A+B]
+&= C(A+B)-(A+B)C &&(\because \blkref{def_matrix_commutator}) \\
+&= (CA+CB)-(A+B)C &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
+&= (CA+CB)-(AC+BC) &&(\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+&= (CA+CB)+(-(AC+BC)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= (CA+CB)+((-AC)+(-BC)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
+&= (CA+(-AC))+(CB+(-BC)) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= (CA-AC)+(CB-BC) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [C,A]+[C,B] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[-A,C]
+&= (-A)C-C(-A) &&(\because \blkref{def_matrix_commutator}) \\
+&= -(AC)-C(-A) &&(\because \blkref{negation_factors_out_of_left_factor}) \\
+&= -(AC)-(-(CA)) &&(\because \blkref{negation_factors_out_of_right_factor}) \\
+&= -(AC-CA) &&(\because \blkref{difference_of_negated_matrices}) \\
+&= -[A,C] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[A-B,C]
+&= [A+(-B),C] &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [A,C]+[-B,C] &&(\because [A+B,C]=[A,C]+[B,C]) \\
+&= [A,C]+(-[B,C]) &&(\because [-A,C]=-[A,C]) \\
+&= [A,C]-[B,C] &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\[2mm]
+[C,cA]
+&= C(cA)-(cA)C &&(\because \blkref{def_matrix_commutator}) \\
+&= c(CA)-(cA)C &&(\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
+&= c(CA)-c(AC) &&(\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
+&= c(CA-AC) &&(\because \blkref{scalar_multiple_distributes_over_matrix_difference}) \\
+&= c[C,A] &&(\because \blkref{def_matrix_commutator})
+\end{aligned}`),
+      paragraph(["有限和については、これらを項の個数だけ繰り返し適用する。"]),
+      paragraph([
         "Step 1（サイトごとの交換関係）。",
         math(String.raw`j \in \{1,\dots,M_{\mathrm{col}}\}`),
         " について次を示す。",
@@ -3254,7 +3436,31 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 \end{aligned}`,
       ),
       paragraph([
-        "を得る。以下の鎖で ",
+        "を得る。移項の前の式と、両辺を ",
+        math(String.raw`2`),
+        " で割る計算は、",
+        math(String.raw`Z_j`),
+        " について次のとおりである（",
+        math(String.raw`Y_j`),
+        " についても同じ行で示す）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Z_jZ_k+Z_kZ_j
+&= \left(2\cdot 0\right)I &&(\because \blkref{anticommutator_of_Z_and_Y},\ j\ne k) \\
+&= 0\,I &&(\because \blkref{complex_times_zero_is_zero}) \\
+&= O &&(\because \blkref{zero_scalar_multiple_is_zero_matrix}) \\[2mm]
+Z_jZ_j
+&= 1\left(Z_jZ_j\right) &&(\because \blkref{scalar_multiple_by_one}) \\
+&= \left(2^{-1}\cdot 2\right)\left(Z_jZ_j\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= 2^{-1}\left(2\left(Z_jZ_j\right)\right) &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 2^{-1}\left(\left(2\cdot 1\right)I\right) &&(\because \blkref{anticommutator_of_Z_and_Y},\ \delta^{(M_{\mathrm{col}})}_{(j,j)}=1) \\
+&= 2^{-1}\left(2\,I\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= \left(2^{-1}\cdot 2\right)I &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 1\,I &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= I &&(\because \blkref{scalar_multiple_by_one})
+\end{aligned}`),
+      paragraph([
+        "以下の鎖で ",
         ref("anticommutator_of_Z_and_Y"),
         " を根拠とする行は、この 3 行のいずれかを適用している。",
       ]),
@@ -3271,17 +3477,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Z_j - Z_j\left(Z_aY_a\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_a\left(Y_aZ_j\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Z_jY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= -\left(Z_aZ_j\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aZ_j = -Z_jZ_a,\ a \neq j)) \\
 &= \left(Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Z_aY_a\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Z_j\left(Z_aY_a\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3297,17 +3503,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Y_j - Y_j\left(Z_aY_a\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_a\left(Y_aY_j\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Y_jY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= -\left(Z_aY_j\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aY_j = -Y_jZ_a)) \\
 &= \left(Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Z_aY_a\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Y_j\left(Z_aY_a\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3323,17 +3529,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Z_j - Z_j\left(Y_aZ_b\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_a\left(Z_bZ_j\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Z_jZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bZ_j = -Z_jZ_b,\ b \neq j)) \\
 &= -\left(Y_aZ_j\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= \left(Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Y_aZ_b\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Z_j\left(Y_aZ_b\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3349,17 +3555,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Y_j - Y_j\left(Y_aZ_b\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_a\left(Z_bY_j\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Y_jZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bY_j = -Y_jZ_b)) \\
 &= -\left(Y_aY_j\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= \left(Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Y_aZ_b\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Y_j\left(Y_aZ_b\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3375,11 +3581,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Z_j - Z_j\left(Z_jY_j\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_j\left(Y_jZ_j\right) - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\left(-Z_jY_j\right) - \left(Z_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= -\left(Z_jZ_j\right)Y_j - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -I\,Y_j - I\,Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_jZ_j = I)) \\
 &= -Y_j - Y_j
@@ -3395,7 +3601,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Y_j - Y_j\left(Z_jY_j\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_j\left(Y_jY_j\right) - \left(Y_jZ_j\right)Y_j
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\,I - \left(Y_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j - \left(Y_jZ_j\right)Y_j
@@ -3403,7 +3609,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Z_j - \left(-Z_jY_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= Z_j + Z_j\left(Y_jY_j\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= Z_j + Z_j\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j + Z_j
@@ -3423,7 +3629,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Z_{m+1} - Z_{m+1}\left(Y_mZ_{m+1}\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_m\left(Z_{m+1}Z_{m+1}\right) - \left(Z_{m+1}Y_m\right)Z_{m+1}
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\,I - \left(Z_{m+1}Y_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m - \left(Z_{m+1}Y_m\right)Z_{m+1}
@@ -3431,7 +3637,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Y_m - \left(-Y_mZ_{m+1}\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= Y_m + Y_m\left(Z_{m+1}Z_{m+1}\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= Y_m + Y_m\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m + Y_m
@@ -3447,11 +3653,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Y_m - Y_m\left(Y_mZ_{m+1}\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_m\left(Z_{m+1}Y_m\right) - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\left(-Y_mZ_{m+1}\right) - \left(Y_mY_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= -\left(Y_mY_m\right)Z_{m+1} - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -I\,Z_{m+1} - I\,Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_mY_m = I)) \\
 &= -Z_{m+1} - Z_{m+1}
@@ -3471,7 +3677,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(\left(Y_{M_{\mathrm{col}}}Z_1\right)Z_1 - Z_1\left(Y_{M_{\mathrm{col}}}Z_1\right)\right)
    &&(\because \text{交換子の定義}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right) - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\,I - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= -\left(Y_{M_{\mathrm{col}}} - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
@@ -3479,7 +3685,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(Y_{M_{\mathrm{col}}} - \left(-Y_{M_{\mathrm{col}}}Z_1\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right)\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\,I\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\right)
@@ -3501,11 +3707,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(\left(Y_{M_{\mathrm{col}}}Z_1\right)Y_{M_{\mathrm{col}}} - Y_{M_{\mathrm{col}}}\left(Y_{M_{\mathrm{col}}}Z_1\right)\right)
    &&(\because \text{交換子の定義}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(Z_1Y_{M_{\mathrm{col}}}\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(-Y_{M_{\mathrm{col}}}Z_1\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(-\left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1 - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-I\,Z_1 - I\,Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}} = I)) \\
 &= -\left(-Z_1 - Z_1\right)
@@ -3694,7 +3900,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\left(-2Y_j\right)
    &&(\because \text{Step 1 の第 1 式}) \\
 &= -2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)Y_j
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\,\check{Y}_\mu
    &&(\because \blkref{def_half_integer_checkY})
 \end{aligned}`,
@@ -3712,7 +3918,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\cdot 2Z_j
    &&(\because \text{Step 1 の第 2 式}) \\
 &= 2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)Z_j
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\,\check{Z}_\mu
    &&(\because \blkref{def_half_integer_checkZ})
 \end{aligned}`,
@@ -3733,11 +3939,13 @@ Z_jZ_j &= I,\quad Y_jY_j = I
         String.raw`\begin{aligned}
 \exp(-i\cdot 0\cdot\tilde\theta_\mu)\,Y_0^{\flat}
 &= 1\cdot Y_0^{\flat}
-   &&(\because \exp(0)=1) \\
+   &&(\because \blkref{scalar_exp_zero}\ (K = \mathbb{C})) \\
 &= 1\cdot\left(-Y_{M_{\mathrm{col}}}\right)
    &&(\because Y_0^{\flat} := -Y_{M_{\mathrm{col}}}) \\
+&= -Y_{M_{\mathrm{col}}}
+   &&(\because \blkref{scalar_multiple_by_one}) \\
 &= \left(-1\right)Y_{M_{\mathrm{col}}}
-   &&(\because \mathbb{C}\text{ の四則}) \\
+   &&(\because \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= \exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}
    &&(\because \blkref{half_integer_phase_antiperiodicity}) \\
 &= \exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}^{\flat}
@@ -3757,15 +3965,21 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\cdot 2\,Y_{j-1}^{\flat}
    &&(\because \text{Step 1 の第 3 式}) \\
 &= 2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\,Y_{j-1}^{\flat}
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i(l+1)\tilde\theta_\mu)\,Y_l^{\flat}
    &&(\because \text{有限和の添字の付け替え } l=j-1) \\
 &= 2\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-i\tilde\theta_\mu)\exp(-il\tilde\theta_\mu)\,Y_l^{\flat}
    &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\sum_{l=0}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}
-   &&(\because \text{分配律}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
+&= 2\,\exp(-i\tilde\theta_\mu)\left(\exp(-i\cdot 0\cdot\tilde\theta_\mu)\,Y_0^{\flat} + \sum_{l=1}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}\right)
+   &&(\because l=0 \text{ の項を有限和から分ける}) \\
+&= 2\,\exp(-i\tilde\theta_\mu)\left(\exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}^{\flat} + \sum_{l=1}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}\right)
+   &&(\because \text{直前の displayMath}) \\
+&= 2\,\exp(-i\tilde\theta_\mu)\left(\sum_{l=1}^{M_{\mathrm{col}}-1} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat} + \exp(-iM_{\mathrm{col}}\tilde\theta_\mu)\,Y_{M_{\mathrm{col}}}^{\flat}\right)
+   &&(\because \blkref{matrix_sum_is_commutative}) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Y_l^{\flat}
-   &&(\because \text{直前の displayMath による } l=0 \text{ の項と } l=M_{\mathrm{col}} \text{ の項の入れ替え}) \\
+   &&(\because \blkref{linear_combination_splits_off_last_term}) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Y_l
    &&(\because 1 \leq l \leq M_{\mathrm{col}} \text{ では } Y_l^{\flat} = Y_l) \\
 &= 2\,\exp(-i\tilde\theta_\mu)\,\check{Y}_\mu
@@ -3790,6 +4004,8 @@ Z_jZ_j &= I,\quad Y_jY_j = I
    &&(\because Z_{M_{\mathrm{col}}+1}^{\flat} := -Z_1) \\
 &= \left(-1\right)\exp(-i\tilde\theta_\mu)\left(-Z_1\right)
    &&(\because \blkref{half_integer_phase_antiperiodicity}) \\
+&= -\left(\left(\left(-1\right)\exp(-i\tilde\theta_\mu)\right)Z_1\right)
+   &&(\because \blkref{scalar_multiple_of_negated_matrix}) \\
 &= \exp(-i\tilde\theta_\mu)\,Z_1
    &&(\because \mathbb{C}\text{ の四則}) \\
 &= \exp(-i\cdot 1\cdot\tilde\theta_\mu)\,Z_1^{\flat}
@@ -3809,15 +4025,21 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\left(-2\,Z_{j+1}^{\flat}\right)
    &&(\because \text{Step 1 の第 4 式}) \\
 &= -2\sum_{j=1}^{M_{\mathrm{col}}} \exp(-ij\tilde\theta_\mu)\,Z_{j+1}^{\flat}
-   &&(\because \text{スカラー倍を和の外へ出す}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-i(l-1)\tilde\theta_\mu)\,Z_{l}^{\flat}
    &&(\because \text{有限和の添字の付け替え } l = j+1) \\
 &= -2\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(i\tilde\theta_\mu)\exp(-il\tilde\theta_\mu)\,Z_{l}^{\flat}
    &&(\because \blkref{theorem_exp_product}\ (n=1)) \\
 &= -2\,\exp(i\tilde\theta_\mu)\sum_{l=2}^{M_{\mathrm{col}}+1} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat}
-   &&(\because \text{分配律}) \\
+   &&(\because \blkref{finite_sum_of_scalar_multiples}) \\
+&= -2\,\exp(i\tilde\theta_\mu)\left(\sum_{l=2}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat} + \exp(-i(M_{\mathrm{col}}+1)\tilde\theta_\mu)\,Z_{M_{\mathrm{col}}+1}^{\flat}\right)
+   &&(\because \blkref{linear_combination_splits_off_last_term}) \\
+&= -2\,\exp(i\tilde\theta_\mu)\left(\sum_{l=2}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat} + \exp(-i\cdot 1\cdot\tilde\theta_\mu)\,Z_1^{\flat}\right)
+   &&(\because \text{直前の displayMath}) \\
+&= -2\,\exp(i\tilde\theta_\mu)\left(\exp(-i\cdot 1\cdot\tilde\theta_\mu)\,Z_1^{\flat} + \sum_{l=2}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat}\right)
+   &&(\because \blkref{matrix_sum_is_commutative}) \\
 &= -2\,\exp(i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l^{\flat}
-   &&(\because \text{直前の displayMath による } l=M_{\mathrm{col}}+1 \text{ の項と } l=1 \text{ の項の入れ替え}) \\
+   &&(\because l=1 \text{ の項を有限和から分ける}) \\
 &= -2\,\exp(i\tilde\theta_\mu)\sum_{l=1}^{M_{\mathrm{col}}} \exp(-il\tilde\theta_\mu)\,Z_l
    &&(\because 1 \leq l \leq M_{\mathrm{col}} \text{ では } Z_l^{\flat} = Z_l) \\
 &= -2\,\exp(i\tilde\theta_\mu)\,\check{Z}_\mu
@@ -5228,13 +5450,17 @@ i\,i
 &&\bigl(\because\ \blkref{definition_of_cc}\text{ の積}\bigr)\\
 &= (-1_{\mathbb{R}}, 0_{\mathbb{R}})
 &&\bigl(\because\ \mathbb{R}\text{ の四則}\bigr)\\
+&= (-1_{\mathbb{R}}, -0_{\mathbb{R}})
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\bigr)\\
 &= -1_{\mathbb{C}}
 &&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ の加法の逆元。}\blkref{complex_numbers_form_a_field}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (-1_{\mathbb{C}})(-1_{\mathbb{C}})
-&= (-1_{\mathbb{R}}, 0_{\mathbb{R}})(-1_{\mathbb{R}}, 0_{\mathbb{R}})
+&= (-1_{\mathbb{R}}, -0_{\mathbb{R}})(-1_{\mathbb{R}}, -0_{\mathbb{R}})
 &&\bigl(\because\ 1_{\mathbb{C}} = (1_{\mathbb{R}}, 0_{\mathbb{R}})\text{ の加法の逆元。}\blkref{complex_numbers_form_a_field}\bigr)\\
+&= (-1_{\mathbb{R}}, 0_{\mathbb{R}})(-1_{\mathbb{R}}, 0_{\mathbb{R}})
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\bigr)\\
 &= \bigl((-1_{\mathbb{R}})(-1_{\mathbb{R}}) - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)
 &&\bigl(\because\ \blkref{definition_of_cc}\text{ の積}\bigr)\\
 &= \bigl(1_{\mathbb{R}}1_{\mathbb{R}} - 0_{\mathbb{R}}0_{\mathbb{R}},\ (-1_{\mathbb{R}})0_{\mathbb{R}} + 0_{\mathbb{R}}(-1_{\mathbb{R}})\bigr)
@@ -5634,7 +5860,7 @@ a_n
 &= \frac{x^n + x^n}{2\cdot n!}
 &&(\because n\ \text{偶数より}\ (-1)^n = 1) \\
 &= \frac{x^n}{n!}
-&&(\because \text{実数の四則}),
+&&(\because \blkref{real_two_is_nonzero}\ \text{による約分}),
 \\[4pt]
 b_n
 &= \frac{x^n - (-1)^n x^n}{2\cdot n!}
@@ -5666,7 +5892,7 @@ b_n
 &= \frac{x^n - (-1)x^n}{2\cdot n!}
 &&(\because n\ \text{奇数より}\ (-1)^n = -1) \\
 &= \frac{x^n}{n!}
-&&(\because \text{実数の四則})
+&&(\because \blkref{real_two_is_nonzero}\ \text{による約分})
 \end{aligned}`,
       ),
       paragraph(["である。"]),
@@ -5759,12 +5985,21 @@ b_n
 &= \sum_{n=0}^{N}(a_n)_{\mathbb{C}}\,A_{pq} + \sum_{n=0}^{N}\bigl(c\,(b_n)_{\mathbb{C}}\bigr)B_{pq}
 &&(\because \blkref{finite_sum_of_complex_sums}) \\
 &= \Bigl(\sum_{n=0}^{N}(a_n)_{\mathbb{C}}\Bigr)A_{pq} + \Bigl(c\sum_{n=0}^{N}(b_n)_{\mathbb{C}}\Bigr)B_{pq}
-&&(\because \mathbb{C}\ \text{の有限和の分配律}) \\
+&&(\because \blkref{finite_sum_of_complex_numbers_times_complex_number}\ \text{と}\ c\ \text{を有限和の外へ出す分配律}) \\
 &= \Bigl(\sum_{n=0}^{N}a_n\Bigr)_{\mathbb{C}}A_{pq} + \Bigl(c\Bigl(\sum_{n=0}^{N}b_n\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
 &&(\because \blkref{real_inclusion_preserves_finite_sum}\ \text{を 2 箇所へ同時適用}) \\
+&= \Bigl(\sum_{n=0}^{N}\frac{1}{2}\Bigl(\frac{x^n}{n!} + \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
+ + \Bigl(c\Bigl(\sum_{n=0}^{N}\frac{1}{2}\Bigl(\frac{x^n}{n!} - \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
+&&(\because a_n, b_n\ \text{の定義と実数の四則}) \\
+&= \Bigl(\frac{1}{2}\sum_{n=0}^{N}\Bigl(\frac{x^n}{n!} + \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
+ + \Bigl(c\Bigl(\frac{1}{2}\sum_{n=0}^{N}\Bigl(\frac{x^n}{n!} - \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
+&&(\because \blkref{finite_sum_of_real_scalar_multiples}\ \text{を 2 箇所へ同時適用}) \\
+&= \Bigl(\frac{1}{2}\Bigl(\sum_{n=0}^{N}\frac{x^n}{n!} + \sum_{n=0}^{N}\frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
+ + \Bigl(c\Bigl(\frac{1}{2}\sum_{n=0}^{N}\Bigl(\frac{x^n}{n!} - \frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
+&&(\because \blkref{finite_sum_of_real_sums}) \\
 &= \Bigl(\frac{1}{2}\Bigl(\sum_{n=0}^{N}\frac{x^n}{n!} + \sum_{n=0}^{N}\frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}A_{pq}
  + \Bigl(c\Bigl(\frac{1}{2}\Bigl(\sum_{n=0}^{N}\frac{x^n}{n!} - \sum_{n=0}^{N}\frac{(-x)^n}{n!}\Bigr)\Bigr)_{\mathbb{C}}\Bigr)B_{pq}
-&&(\because \text{実数の有限和の分配律}) \\
+&&(\because \blkref{finite_sum_of_real_differences}) \\
 &= (\alpha_N)_{\mathbb{C}}\,A_{pq} + \bigl(c\,(\beta_N)_{\mathbb{C}}\bigr)B_{pq}
 &&(\because E_N, \alpha_N, \beta_N\ \text{の定義}) \\
 &= \bigl((\alpha_N)_{\mathbb{C}}\,A\bigr)_{pq} + \Bigl(\bigl(c\,(\beta_N)_{\mathbb{C}}\bigr)B\Bigr)_{pq}
@@ -5834,7 +6069,7 @@ b_n
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) + \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
 &&(\because \text{実数の絶対値は正の数で割ることと交換する}) \\
 &\leq \frac{u_N + v_N}{2}
-&&(\because \text{実数の絶対値の三角不等式と}\ |{-y}| = |y|),
+&&(\because \blkref{real_abs_triangle_inequality}\ \text{と}\ |{-y}| = |y|),
 \\[4pt]
 \bigl|\beta_N - \sinh x\bigr|
 &= \Bigl|\frac{E_N(x) - E_N(-x)}{2} - \sinh x\Bigr|
@@ -5846,7 +6081,7 @@ b_n
 &= \frac{\bigl|\bigl(E_N(x) - \exp(x)\bigr) - \bigl(E_N(-x) - \exp(-x)\bigr)\bigr|}{2}
 &&(\because \text{実数の絶対値は正の数で割ることと交換する}) \\
 &\leq \frac{u_N + v_N}{2}
-&&(\because \text{実数の絶対値の三角不等式と}\ |{-y}| = |y|)
+&&(\because \blkref{real_abs_triangle_inequality}\ \text{と}\ |{-y}| = |y|)
 \end{aligned}`,
       ),
       paragraph([
@@ -6800,7 +7035,7 @@ T_{V_2}\!\left(a\check Z_\mu+b\check Y_\mu\right)
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 9 },
     title: { tex: String.raw`B_1(\theta), B_2 \text{ の定義}` },
     labels: ["def_B1_theta_B2"],
-    lean: ["Ising2D.B1mat", "Ising2D.B2mat"],
+    lean: ["Ising2D.B1mat", "Ising2D.B2mat", "Ising2D.B2mat_ofReal"],
     statement: [
       paragraph([
         math(String.raw`\theta \in \mathbb{R}`),
@@ -7221,7 +7456,18 @@ e_- := \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr) \in \mathbb{C}
         math(String.raw`\theta`),
         " が実数の運動量だからである。",
       ]),
-      paragraph(["準備として、次の七本の等式を置く。"]),
+      paragraph([
+        ref("real_two_is_nonzero"),
+        " の ",
+        math(String.raw`2 \neq 0`),
+        " と ",
+        ref("inclusion_rr_to_cc_is_injective"),
+        "（",
+        math(String.raw`a \to 2,\ b \to 0`),
+        "）より ",
+        math(String.raw`(2)_{\mathbb{C}} \neq (0)_{\mathbb{C}} = 0_{\mathbb{C}}`),
+        " である。準備として、次の七本の等式を置く。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 a^2 + b^2
 &= (\cosh K_1)_{\mathbb{C}}(\cosh K_1)_{\mathbb{C}} + (\sinh K_1)_{\mathbb{C}}(\sinh K_1)_{\mathbb{C}}
@@ -7233,7 +7479,7 @@ a^2 + b^2
 &= \bigl(\cosh (K_1 + K_1)\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{cosh_addition_formula}\ \text{の複号 }+\text{ を }x = y = K_1\text{ で})\\
 &= \bigl(\cosh 2K_1\bigr)_{\mathbb{C}}
-&&(\because\ K_1 + K_1 = 2K_1)\\
+&&(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to K_1))\\
 &= (c_1)_{\mathbb{C}}
 &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations})
 \end{aligned}`),
@@ -7248,7 +7494,7 @@ a^2 + b^2
 &= \bigl(2 \sinh K_1 \cosh K_1\bigr)_{\mathbb{C}}
 &&(\because\ \mathbb{R}\ \text{の積の交換律})\\
 &= \Bigl(2 \sinh\!\left(\tfrac{2K_1}{2}\right) \cosh\!\left(\tfrac{2K_1}{2}\right)\Bigr)_{\mathbb{C}}
-&&(\because\ K_1 = \tfrac{2K_1}{2})\\
+&&(\because\ \blkref{real_two_is_nonzero}\ \text{による約分})\\
 &= \bigl(\sinh 2K_1\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{sinh_double_angle_formula}\ \text{を }x = 2K_1\text{ で})\\
 &= (s_1)_{\mathbb{C}}
@@ -7268,6 +7514,8 @@ a^2 - b^2
 &&(\because\ \blkref{real_inclusion_preserves_product})\\
 &= \bigl(\cosh K_1 \cosh K_1 + (-1)\sinh K_1 \sinh K_1\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_finite_sum}\ (m = 2))\\
+&= \bigl(\cosh K_1 \cosh K_1 + (-(\sinh K_1 \sinh K_1))\bigr)_{\mathbb{C}}
+&&(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to \sinh K_1 \sinh K_1))\\
 &= \bigl((\cosh K_1)^2 - (\sinh K_1)^2\bigr)_{\mathbb{C}}
 &&(\because\ \mathbb{R}\ \text{の差と二乗の記法})\\
 &= (1)_{\mathbb{C}}

@@ -2531,6 +2531,31 @@ X^{k+1}P
 &= [A,C]+[B,C] &&(\because \blkref{def_matrix_commutator})
 \end{aligned}`),
       paragraph([
+        "同じ ",
+        math(String.raw`A,B,C`),
+        " と ",
+        math(String.raw`c \in \mathbb{C}`),
+        " について、第 2 引数の加法性とスカラー倍を示す。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[C,A+B]
+&= C(A+B)-(A+B)C &&(\because \blkref{def_matrix_commutator}) \\
+&= (CA+CB)-(A+B)C &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
+&= (CA+CB)-(AC+BC) &&(\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+&= (CA+CB)+(-(AC+BC)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= (CA+CB)+((-AC)+(-BC)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
+&= (CA+(-AC))+(CB+(-BC)) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= (CA-AC)+(CB-BC) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [C,A]+[C,B] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[C,cA]
+&= C(cA)-(cA)C &&(\because \blkref{def_matrix_commutator}) \\
+&= c(CA)-(cA)C &&(\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
+&= c(CA)-c(AC) &&(\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
+&= c(CA-AC) &&(\because \blkref{scalar_multiple_distributes_over_matrix_difference}) \\
+&= c[C,A] &&(\because \blkref{def_matrix_commutator})
+\end{aligned}`),
+      paragraph(["有限和については、これらを項の個数だけ繰り返し適用する。"]),
+      paragraph([
         "Step 1（サイトごとの交換関係）。",
         math(String.raw`j \in \{1,\dots,M_{\mathrm{col}}\}`),
         " について次を示す。",
@@ -2595,7 +2620,31 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 \end{aligned}`,
       ),
       paragraph([
-        "を得る。以下の鎖で ",
+        "を得る。移項の前の式と、両辺を ",
+        math(String.raw`2`),
+        " で割る計算は、",
+        math(String.raw`Z_j`),
+        " について次のとおりである（",
+        math(String.raw`Y_j`),
+        " についても同じ行で示す）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Z_jZ_k+Z_kZ_j
+&= \left(2\cdot 0\right)I &&(\because \blkref{anticommutator_of_Z_and_Y},\ j\ne k) \\
+&= 0\,I &&(\because \blkref{complex_times_zero_is_zero}) \\
+&= O &&(\because \blkref{zero_scalar_multiple_is_zero_matrix}) \\[2mm]
+Z_jZ_j
+&= 1\left(Z_jZ_j\right) &&(\because \blkref{scalar_multiple_by_one}) \\
+&= \left(2^{-1}\cdot 2\right)\left(Z_jZ_j\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= 2^{-1}\left(2\left(Z_jZ_j\right)\right) &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 2^{-1}\left(\left(2\cdot 1\right)I\right) &&(\because \blkref{anticommutator_of_Z_and_Y},\ \delta^{(M_{\mathrm{col}})}_{(j,j)}=1) \\
+&= 2^{-1}\left(2\,I\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= \left(2^{-1}\cdot 2\right)I &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 1\,I &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= I &&(\because \blkref{scalar_multiple_by_one})
+\end{aligned}`),
+      paragraph([
+        "以下の鎖で ",
         ref("anticommutator_of_Z_and_Y"),
         " を根拠とする行は、この 3 行のいずれかを適用している。",
       ]),
@@ -2612,17 +2661,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Z_j - Z_j\left(Z_aY_a\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_a\left(Y_aZ_j\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Z_jY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= -\left(Z_aZ_j\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aZ_j = -Z_jZ_a,\ a \neq j)) \\
 &= \left(Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Z_aY_a\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Z_j\left(Z_aY_a\right)\ \text{へ適用})
 \end{aligned}`,
@@ -2638,17 +2687,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Y_j - Y_j\left(Z_aY_a\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_a\left(Y_aY_j\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Y_jY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= -\left(Z_aY_j\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aY_j = -Y_jZ_a)) \\
 &= \left(Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Z_aY_a\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Y_j\left(Z_aY_a\right)\ \text{へ適用})
 \end{aligned}`,
@@ -2664,17 +2713,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Z_j - Z_j\left(Y_aZ_b\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_a\left(Z_bZ_j\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Z_jZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bZ_j = -Z_jZ_b,\ b \neq j)) \\
 &= -\left(Y_aZ_j\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= \left(Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Y_aZ_b\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Z_j\left(Y_aZ_b\right)\ \text{へ適用})
 \end{aligned}`,
@@ -2690,17 +2739,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Y_j - Y_j\left(Y_aZ_b\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_a\left(Z_bY_j\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Y_jZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bY_j = -Y_jZ_b)) \\
 &= -\left(Y_aY_j\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -\left(-Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= \left(Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{ の符号の消去}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Y_aZ_b\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Y_j\left(Y_aZ_b\right)\ \text{へ適用})
 \end{aligned}`,
@@ -2716,11 +2765,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Z_j - Z_j\left(Z_jY_j\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_j\left(Y_jZ_j\right) - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\left(-Z_jY_j\right) - \left(Z_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= -\left(Z_jZ_j\right)Y_j - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -I\,Y_j - I\,Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_jZ_j = I)) \\
 &= -Y_j - Y_j
@@ -2736,7 +2785,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Y_j - Y_j\left(Z_jY_j\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_j\left(Y_jY_j\right) - \left(Y_jZ_j\right)Y_j
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\,I - \left(Y_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j - \left(Y_jZ_j\right)Y_j
@@ -2744,7 +2793,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Z_j - \left(-Z_jY_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= Z_j + Z_j\left(Y_jY_j\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= Z_j + Z_j\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j + Z_j
@@ -2764,7 +2813,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Z_{m+1} - Z_{m+1}\left(Y_mZ_{m+1}\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_m\left(Z_{m+1}Z_{m+1}\right) - \left(Z_{m+1}Y_m\right)Z_{m+1}
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\,I - \left(Z_{m+1}Y_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m - \left(Z_{m+1}Y_m\right)Z_{m+1}
@@ -2772,7 +2821,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Y_m - \left(-Y_mZ_{m+1}\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= Y_m + Y_m\left(Z_{m+1}Z_{m+1}\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= Y_m + Y_m\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m + Y_m
@@ -2788,11 +2837,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Y_m - Y_m\left(Y_mZ_{m+1}\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_m\left(Z_{m+1}Y_m\right) - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\left(-Y_mZ_{m+1}\right) - \left(Y_mY_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= -\left(Y_mY_m\right)Z_{m+1} - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -I\,Z_{m+1} - I\,Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_mY_m = I)) \\
 &= -Z_{m+1} - Z_{m+1}
@@ -2810,7 +2859,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_{M_{\mathrm{col}}}Z_1\right)Z_1 - Z_1\left(Y_{M_{\mathrm{col}}}Z_1\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right) - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_{M_{\mathrm{col}}}\,I - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= Y_{M_{\mathrm{col}}} - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1
@@ -2818,7 +2867,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Y_{M_{\mathrm{col}}} - \left(-Y_{M_{\mathrm{col}}}Z_1\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right)
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}
@@ -2836,11 +2885,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_{M_{\mathrm{col}}}Z_1\right)Y_{M_{\mathrm{col}}} - Y_{M_{\mathrm{col}}}\left(Y_{M_{\mathrm{col}}}Z_1\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_{M_{\mathrm{col}}}\left(Z_1Y_{M_{\mathrm{col}}}\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
-   &&(\because \text{行列の積の結合法則}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_{M_{\mathrm{col}}}\left(-Y_{M_{\mathrm{col}}}Z_1\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1 - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
-   &&(\because \text{結合法則とスカラー倍}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{とスカラー倍}) \\
 &= -I\,Z_1 - I\,Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}} = I)) \\
 &= -Z_1 - Z_1
@@ -9279,9 +9328,6 @@ j_{\mathbb R}\theta_\mu + j_{\mathbb R}\theta_\nu
         math(String.raw`\frac{2\pi i j \kappa}{N}`),
         " は ",
         math(String.raw`i\,(y_j)_{\mathbb C}`),
-        "（",
-        ref("real_inclusion_preserves_product"),
-        "）",
         "、右辺の係数 ",
         math(String.raw`N`),
         " は ",

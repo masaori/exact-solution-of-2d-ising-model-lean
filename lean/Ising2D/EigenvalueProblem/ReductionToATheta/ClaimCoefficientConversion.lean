@@ -42,6 +42,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 
 namespace Ising2D
 
@@ -125,20 +126,24 @@ theorem coefficient_power_induction (k : ℂ) : ∀ m : ℕ,
             rw [(complex_pow_zero_and_succ Complex.I).2,
               (complex_pow_zero_and_succ k).2]
 
+/-- `-1_ℂ = (-1_ℝ, 0_ℝ)`。第 2 成分は `real_negation_of_zero_is_zero`。 -/
+private theorem complex_negative_one_eq_mk : (-1 : ℂ) = ⟨(-1 : ℝ), 0⟩ :=
+  Complex.ext rfl real_negation_of_zero_is_zero
+
 /-- 人手の準備での `i i = -1` を複素数の二成分の積で確かめる。 -/
 private theorem imaginary_unit_mul_self : Complex.I * Complex.I = (-1 : ℂ) := by
   calc
     Complex.I * Complex.I = (⟨0, 1⟩ : ℂ) * ⟨0, 1⟩ := by rw [complex_I_eq_mk]
     _ = (⟨(0 : ℝ) * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) := complex_mk_mul_mk 0 1 0 1
     _ = (⟨(-1 : ℝ), 0⟩ : ℂ) := by congr 1 <;> norm_num
-    _ = (-1 : ℂ) := by apply Complex.ext <;> norm_num [Complex.neg_re, Complex.neg_im]
+    _ = (-1 : ℂ) := complex_negative_one_eq_mk.symm
 
 /-- 人手の準備での `(-1_ℂ)(-1_ℂ) = 1_ℂ` の成分計算。 -/
 private theorem complex_negative_one_mul_self : (-1 : ℂ) * (-1 : ℂ) = 1 := by
   calc
     (-1 : ℂ) * (-1 : ℂ)
         = (⟨(-1 : ℝ), 0⟩ : ℂ) * ⟨(-1 : ℝ), 0⟩ := by
-          congr 1 <;> apply Complex.ext <;> norm_num [Complex.neg_re, Complex.neg_im]
+          rw [complex_negative_one_eq_mk]
     _ = (⟨(-1 : ℝ) * (-1) - 0 * 0, (-1) * 0 + 0 * (-1)⟩ : ℂ) :=
           complex_mk_mul_mk (-1) 0 (-1) 0
     _ = (⟨(1 : ℝ) * 1 - 0 * 0, (-1) * 0 + 0 * (-1)⟩ : ℂ) := by
@@ -209,7 +214,7 @@ theorem conversion_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) * K1 ^ (2 * k)) • checkZ M μ := by
         congr 1
         ring
-    _ = (K1 ^ (2 * k)) • checkZ M μ := by rw [imaginary_even_power_induction, one_mul]
+    _ = (K1 ^ (2 * k)) • checkZ M μ := by rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h1.z) 奇数側**: `n = 2k+1` のとき `i K_1^{2k+1} e^{-iθ~_μ} check(Y)_μ`。 -/
 theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
@@ -244,7 +249,7 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
         congr 1
         ring
     _ = (Complex.I * K1 ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
-        rw [imaginary_even_power_induction, one_mul]
+        rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h1.y) 偶数側**: `n = 2k` のとき `K_1^{2k} check(Y)_μ`。 -/
 theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
@@ -272,7 +277,7 @@ theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) * K1 ^ (2 * k)) • checkY M μ := by
         congr 1
         ring
-    _ = (K1 ^ (2 * k)) • checkY M μ := by rw [imaginary_even_power_induction, one_mul]
+    _ = (K1 ^ (2 * k)) • checkY M μ := by rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h1.y) 奇数側**: `n = 2k+1` のとき `-i K_1^{2k+1} e^{iθ~_μ} check(Z)_μ`。 -/
 theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
@@ -309,7 +314,7 @@ theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
         congr 1
         ring
     _ = (-Complex.I * K1 ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [imaginary_even_power_induction, one_mul]
+        rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-! ## 人手 (h2.z)・(h2.y): `α = i`、`X = K_2^* H_2`（`2` の冪は現れない） -/
 
@@ -332,7 +337,7 @@ theorem conversion_H2_checkZ_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         congr 1
         ring
     _ = ((2 * K2star) ^ (2 * k)) • checkZ M μ := by
-        rw [imaginary_even_power_induction, one_mul]
+        rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h2.z) 奇数側**: `n = 2k+1` のとき `-i (2K_2^*)^{2k+1} check(Y)_μ`。 -/
 theorem conversion_H2_checkZ_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
@@ -358,7 +363,7 @@ theorem conversion_H2_checkZ_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         congr 1
         ring
     _ = (-Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkY M μ := by
-        rw [imaginary_even_power_induction, one_mul]
+        rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h2.y) 偶数側**: `n = 2k` のとき `(2K_2^*)^{2k} check(Y)_μ`。 -/
 theorem conversion_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
@@ -379,7 +384,7 @@ theorem conversion_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         congr 1
         ring
     _ = ((2 * K2star) ^ (2 * k)) • checkY M μ := by
-        rw [imaginary_even_power_induction, one_mul]
+        rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h2.y) 奇数側**: `n = 2k+1` のとき `i (2K_2^*)^{2k+1} check(Z)_μ`。 -/
 theorem conversion_H2_checkY_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
@@ -404,6 +409,6 @@ theorem conversion_H2_checkY_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         congr 1
         ring
     _ = (Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ := by
-        rw [imaginary_even_power_induction, one_mul]
+        rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 end Ising2D

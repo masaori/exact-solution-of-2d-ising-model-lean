@@ -36,6 +36,30 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- **(2)** の右辺 `e^{ij θ~_μ}` を `e^{-i(-j) θ~_μ} = checkPhase M (-j) μ` と読んだ形。 -/
+theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
+    checkPhase M k ((M : ℤ) + 1 - μ) = checkPhase M (-k) μ := by
+  calc checkPhase M k ((M : ℤ) + 1 - μ)
+      = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := checkPhase_conj_exp hM k μ
+    _ = checkPhase M (-k) μ := by
+        rw [checkPhase_eq_exp hM, ← real_inclusion_mul, Complex.ofReal_intCast]
+        congr 1
+        have hk : ((-k : ℤ) : ℝ) = -(k : ℝ) := by
+          calc
+            ((-k : ℤ) : ℝ) = (((0 : ℤ) - k : ℤ) : ℝ) := by rw [zero_sub]
+            _ = -(k : ℝ) := conj_index_int_neg_real_chain k
+        have hkc : ((-k : ℤ) : ℂ) = -(k : ℂ) := by exact_mod_cast hk
+        rw [hkc]
+        ring
+
+/-- (2) を `2M` 乗根の位相因子で書いた形: `e^{-ij θ~_{M+1-μ}} = exp(2π√-1 · j(2μ-1)/(2M))`。
+`(2)` の右辺 `checkPhase M (-j) μ` を `checkPhase` の定義で開いたものである。 -/
+theorem checkPhase_conj (hM : M ≠ 0) (k μ : ℤ) :
+    checkPhase M k ((M : ℤ) + 1 - μ) = expPhase (2 * M) (-(k * (2 * μ - 1))) := by
+  rw [checkPhase_conj' hM, checkPhase_eq_expPhase hM]
+  congr 1
+  ring
+
 /-- 参照用の指数位相経路で使う `expPhase (2M) M = -1`。 -/
 theorem expPhase_two_mul_half (hM : M ≠ 0) : expPhase (2 * M) (M : ℤ) = -1 := by
   have hMC : ((M : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hM
@@ -104,7 +128,7 @@ theorem antiperiodic_exp_sum_closed_form (hM : M ≠ 0) (k : ℤ) :
       checkPhase M (-k) (finIndexToZZ M μ)
         = expPhase (2 * M) (-k) * expPhase M (((μ : ℕ) : ℤ) * (-k)) := by
     intro μ
-    rw [checkPhase, ← expPhase_two_mul hM (((μ : ℕ) : ℤ) * (-k)), ← expPhase_add]
+    rw [checkPhase_eq_expPhase hM, ← expPhase_two_mul hM (((μ : ℕ) : ℤ) * (-k)), ← expPhase_add]
     congr 1
     rw [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     ring
@@ -170,7 +194,7 @@ theorem H2_eq_check_sum (hM : M ≠ 0) :
     refine Finset.sum_congr rfl fun k₂ _ => ?_
     congr 1
     -- `checkZ`・`checkY` の位相の添字は人手の添字の像 `finIndexToZZ M k`。この退避した経路は値で書くので値へ戻す
-    simp only [checkPhase, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+    simp only [checkPhase_eq_expPhase hM, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     rw [← expPhase_add]
     congr 1
     ring
@@ -224,7 +248,7 @@ theorem H1Plus_eq_check_sum (hM : M ≠ 0) :
     rw [smul_smul]
     congr 1
     -- `checkZ`・`checkY` の位相の添字は人手の添字の像 `finIndexToZZ M k`。この退避した経路は値で書くので値へ戻す
-    simp only [checkPhase, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+    simp only [checkPhase_eq_expPhase hM, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
     rw [← expPhase_add, ← expPhase_add]
     congr 1
     ring

@@ -99,6 +99,10 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Order.Filter.AtTopBot.Basic
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 
 namespace Ising2D
 
@@ -153,8 +157,8 @@ theorem evenOddCoeffB_of_odd (x : ℝ) {n : ℕ} (hn : Odd n) :
     _ = (x ^ n - (-1) * x ^ n) / (2 * (n ! : ℝ)) := by
         rw [hn.neg_one_pow]                                   -- `n` 奇数より `(-1)^n = -1`
     _ = x ^ n / (n ! : ℝ) := by
-        have h : (n ! : ℝ) ≠ 0 := by exact_mod_cast nat_factorial_ne_zero n  -- `n! ≠ 0`（`def_factorial` から。Lean だけの段）
-        field_simp; ring                                      -- 実数の四則
+        rw [show x ^ n - (-1) * x ^ n = 2 * x ^ n by ring]
+        exact mul_div_mul_left _ _ real_two_is_nonzero        -- 実数の四則
 
 /-! ## 中間目標「各項」 -/
 
@@ -276,8 +280,9 @@ theorem evenOddPartialSum_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c 
         finite_sum_of_complex_sums _ _ _                      -- 人手 5: `finite_sum_of_complex_sums`
     _ = (∑ n : Fin (N + 1), ((evenOddCoeffA x n : ℝ) : ℂ)) * A p q
           + (c * ∑ n : Fin (N + 1), ((evenOddCoeffB x n : ℝ) : ℂ)) * B p q := by
-        rw [← Finset.sum_mul, ← Finset.sum_mul, ← Finset.mul_sum]
-                                                              -- 人手 6: ℂ の有限和の分配律（mathlib の `Finset.sum_mul`・`Finset.mul_sum`）
+        rw [finite_sum_of_complex_numbers_times_complex_number, finite_sum_of_complex_numbers_times_complex_number,
+          ← Finset.mul_sum]
+                                                              -- 人手 6: ℂ の有限和の分配律（`finite_sum_of_complex_numbers_times_complex_number` と mathlib の `Finset.mul_sum`）
     _ = ((∑ n : Fin (N + 1), evenOddCoeffA x n : ℝ) : ℂ) * A p q
           + (c * ((∑ n : Fin (N + 1), evenOddCoeffB x n : ℝ) : ℂ)) * B p q := by
         rw [← real_inclusion_of_finite_sum_fintype, ← real_inclusion_of_finite_sum_fintype]           -- 人手 7: `real_inclusion_preserves_finite_sum` を 2 箇所へ同時適用
@@ -294,7 +299,8 @@ theorem evenOddPartialSum_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c 
             = 1 / 2 * (x ^ (n : ℕ) / ((n : ℕ) ! : ℝ) - (-x) ^ (n : ℕ) / ((n : ℕ) ! : ℝ)) := fun n => by
           rw [evenOddCoeffB]; ring
         simp only [ha, hb]
-        rw [← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+        rw [finite_sum_of_real_scalar_multiples_succ, finite_sum_of_real_scalar_multiples_succ,
+          finite_sum_of_real_sums_succ, finite_sum_of_real_differences_succ]
     _ = ((evenOddAlpha x N : ℝ) : ℂ) * A p q + (c * ((evenOddBeta x N : ℝ) : ℂ)) * B p q := by
         -- 人手 9: `E_N, α_N, β_N` の定義（人手 8 行目の `(1/2)(…)` と定義の `(…)/2` の並べ替え `1/2·y = y/2` は ℝ の四則）
         rw [evenOddAlpha, evenOddBeta, expPartialSumReal, expPartialSumReal, one_div_mul_eq_div, one_div_mul_eq_div]
@@ -388,7 +394,7 @@ theorem evenOddAlpha_sub_cosh_abs_le (x : ℝ) (N : ℕ) :
     _ = |(expPartialSumReal x N - Real.exp x) + (expPartialSumReal (-x) N - Real.exp (-x))| / 2 := by
         rw [abs_div, abs_two]                                 -- 人手 4: 実数の絶対値は正の数で割ることと交換する
     _ ≤ (evenOddErrPlus x N + evenOddErrMinus x N) / 2 := by
-        gcongr; exact abs_add_le _ _                          -- 人手 5: 実数の絶対値の三角不等式（人手が添えた `|−y| = |y|` はこの段では使わない）
+        gcongr; exact real_abs_triangle_inequality _ _                          -- 人手 5: 実数の絶対値の三角不等式（人手が添えた `|−y| = |y|` はこの段では使わない）
 
 /-- **人手の中間目標「実数の評価」の 2 本目**: `|β_N − sinh x| ≤ (u_N + v_N)/2`。人手の 5 行と calc の 5 段が 1 対 1 である。 -/
 theorem evenOddBeta_sub_sinh_abs_le (x : ℝ) (N : ℕ) :
@@ -504,7 +510,7 @@ theorem evenOddPartialSum_sub_limit_norm_tendsto (A B : Matrix (Fin d) (Fin d) �
   obtain ⟨N0, hN0⟩ := evenOddErr_eventually_lt x hδ
   refine ⟨N0, fun N hN => ?_⟩
   obtain ⟨hu, hv⟩ := hN0 N hN
-  rw [Real.dist_eq, sub_zero, abs_norm]                     -- 人手の行ではない。`def_matrix_norm` の収束の定義の読み替え
+  rw [dist_zero_right, norm_norm]                     -- 人手の行ではない。`def_matrix_norm` の収束の定義の読み替え
   calc ‖evenOddPartialSum T N - evenOddLimit A B x c‖
       ≤ (evenOddErrPlus x N + evenOddErrMinus x N) / 2 * evenOddKappa A B c :=
         evenOddPartialSum_sub_limit_norm_le A B x c T hTe hTo N   -- 人手 1: ノルムの評価の中間目標

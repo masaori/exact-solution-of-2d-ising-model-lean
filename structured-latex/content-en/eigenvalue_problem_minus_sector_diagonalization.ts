@@ -2577,6 +2577,31 @@ X^{k+1}P
 &= [A,C]+[B,C] &&(\because \blkref{def_matrix_commutator})
 \end{aligned}`),
       paragraph([
+        "For the same ",
+        math(String.raw`A,B,C`),
+        " and ",
+        math(String.raw`c \in \mathbb{C}`),
+        ", we show the additivity in the second slot and the scalar multiple.",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[C,A+B]
+&= C(A+B)-(A+B)C &&(\because \blkref{def_matrix_commutator}) \\
+&= (CA+CB)-(A+B)C &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
+&= (CA+CB)-(AC+BC) &&(\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
+&= (CA+CB)+(-(AC+BC)) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= (CA+CB)+((-AC)+(-BC)) &&(\because \blkref{negation_distributes_over_matrix_sum}) \\
+&= (CA+(-AC))+(CB+(-BC)) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= (CA-AC)+(CB-BC) &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
+&= [C,A]+[C,B] &&(\because \blkref{def_matrix_commutator}) \\[2mm]
+[C,cA]
+&= C(cA)-(cA)C &&(\because \blkref{def_matrix_commutator}) \\
+&= c(CA)-(cA)C &&(\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
+&= c(CA)-c(AC) &&(\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
+&= c(CA-AC) &&(\because \blkref{scalar_multiple_distributes_over_matrix_difference}) \\
+&= c[C,A] &&(\because \blkref{def_matrix_commutator})
+\end{aligned}`),
+      paragraph(["For finite sums, we apply these repeatedly, once for each term."]),
+      paragraph([
         "Step 1 (site-wise commutation relations). For ",
         math(String.raw`j \in \{1,\dots,M_{\mathrm{col}}\}`),
         ", we show the following.",
@@ -2641,6 +2666,30 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 \end{aligned}`,
       ),
       paragraph([
+        "The equation before moving the term, and the division of both sides by ",
+        math(String.raw`2`),
+        ", are as follows for ",
+        math(String.raw`Z_j`),
+        " (the same lines show them for ",
+        math(String.raw`Y_j`),
+        ").",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Z_jZ_k+Z_kZ_j
+&= \left(2\cdot 0\right)I &&(\because \blkref{anticommutator_of_Z_and_Y},\ j\ne k) \\
+&= 0\,I &&(\because \blkref{complex_times_zero_is_zero}) \\
+&= O &&(\because \blkref{zero_scalar_multiple_is_zero_matrix}) \\[2mm]
+Z_jZ_j
+&= 1\left(Z_jZ_j\right) &&(\because \blkref{scalar_multiple_by_one}) \\
+&= \left(2^{-1}\cdot 2\right)\left(Z_jZ_j\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= 2^{-1}\left(2\left(Z_jZ_j\right)\right) &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 2^{-1}\left(\left(2\cdot 1\right)I\right) &&(\because \blkref{anticommutator_of_Z_and_Y},\ \delta^{(M_{\mathrm{col}})}_{(j,j)}=1) \\
+&= 2^{-1}\left(2\,I\right) &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= \left(2^{-1}\cdot 2\right)I &&(\because \blkref{scalar_multiple_is_associative}) \\
+&= 1\,I &&(\because \blkref{complex_numbers_form_a_field}) \\
+&= I &&(\because \blkref{scalar_multiple_by_one})
+\end{aligned}`),
+      paragraph([
         "In the chains below, each line justified by ",
         ref("anticommutator_of_Z_and_Y"),
         " applies one of these 3 lines.",
@@ -2658,17 +2707,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Z_j - Z_j\left(Z_aY_a\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_a\left(Y_aZ_j\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Z_jY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= -\left(Z_aZ_j\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aZ_j = -Z_jZ_a,\ a \neq j)) \\
 &= \left(Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Z_aY_a\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Z_j\left(Z_aY_a\right)\ \text{substituted})
 \end{aligned}`,
@@ -2684,17 +2733,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Y_j - Y_j\left(Z_aY_a\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_a\left(Y_aY_j\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_a\left(-Y_jY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= -\left(Z_aY_j\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aY_j = -Y_jZ_a)) \\
 &= \left(Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Z_aY_a\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Y_j\left(Z_aY_a\right)\ \text{substituted})
 \end{aligned}`,
@@ -2710,17 +2759,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Z_j - Z_j\left(Y_aZ_b\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_a\left(Z_bZ_j\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Z_jZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bZ_j = -Z_jZ_b,\ b \neq j)) \\
 &= -\left(Y_aZ_j\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= \left(Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Z_j\left(Y_aZ_b\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Z_j\left(Y_aZ_b\right)\ \text{substituted})
 \end{aligned}`,
@@ -2736,17 +2785,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Y_j - Y_j\left(Y_aZ_b\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_a\left(Z_bY_j\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_a\left(-Y_jZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bY_j = -Y_jZ_b)) \\
 &= -\left(Y_aY_j\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -\left(-Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= \left(Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because -(-1) = 1 \text{: removing the sign}) \\
+   &&(\because \blkref{matrix_double_negation}) \\
 &= Y_j\left(Y_aZ_b\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{in the direction}\ \Leftarrow\ \text{with}\ A = B = Y_j\left(Y_aZ_b\right)\ \text{substituted})
 \end{aligned}`,
@@ -2762,11 +2811,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Z_j - Z_j\left(Z_jY_j\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_j\left(Y_jZ_j\right) - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\left(-Z_jY_j\right) - \left(Z_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= -\left(Z_jZ_j\right)Y_j - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -I\,Y_j - I\,Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_jZ_j = I)) \\
 &= -Y_j - Y_j
@@ -2782,7 +2831,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Y_j - Y_j\left(Z_jY_j\right)
    &&(\because \text{definition of the commutator}) \\
 &= Z_j\left(Y_jY_j\right) - \left(Y_jZ_j\right)Y_j
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Z_j\,I - \left(Y_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j - \left(Y_jZ_j\right)Y_j
@@ -2790,7 +2839,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Z_j - \left(-Z_jY_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= Z_j + Z_j\left(Y_jY_j\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= Z_j + Z_j\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j + Z_j
@@ -2810,7 +2859,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Z_{m+1} - Z_{m+1}\left(Y_mZ_{m+1}\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_m\left(Z_{m+1}Z_{m+1}\right) - \left(Z_{m+1}Y_m\right)Z_{m+1}
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\,I - \left(Z_{m+1}Y_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m - \left(Z_{m+1}Y_m\right)Z_{m+1}
@@ -2818,7 +2867,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Y_m - \left(-Y_mZ_{m+1}\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= Y_m + Y_m\left(Z_{m+1}Z_{m+1}\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= Y_m + Y_m\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m + Y_m
@@ -2834,11 +2883,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Y_m - Y_m\left(Y_mZ_{m+1}\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_m\left(Z_{m+1}Y_m\right) - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_m\left(-Y_mZ_{m+1}\right) - \left(Y_mY_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= -\left(Y_mY_m\right)Z_{m+1} - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -I\,Z_{m+1} - I\,Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_mY_m = I)) \\
 &= -Z_{m+1} - Z_{m+1}
@@ -2856,7 +2905,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_{M_{\mathrm{col}}}Z_1\right)Z_1 - Z_1\left(Y_{M_{\mathrm{col}}}Z_1\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right) - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_{M_{\mathrm{col}}}\,I - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= Y_{M_{\mathrm{col}}} - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1
@@ -2864,7 +2913,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Y_{M_{\mathrm{col}}} - \left(-Y_{M_{\mathrm{col}}}Z_1\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right)
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}
@@ -2882,11 +2931,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_{M_{\mathrm{col}}}Z_1\right)Y_{M_{\mathrm{col}}} - Y_{M_{\mathrm{col}}}\left(Y_{M_{\mathrm{col}}}Z_1\right)
    &&(\because \text{definition of the commutator}) \\
 &= Y_{M_{\mathrm{col}}}\left(Z_1Y_{M_{\mathrm{col}}}\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
-   &&(\because \text{associativity of matrix multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}) \\
 &= Y_{M_{\mathrm{col}}}\left(-Y_{M_{\mathrm{col}}}Z_1\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1 - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1
-   &&(\because \text{associativity and scalar multiplication}) \\
+   &&(\because \blkref{mat_mult_associative}\ \text{and scalar multiplication}) \\
 &= -I\,Z_1 - I\,Z_1
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}} = I)) \\
 &= -Z_1 - Z_1
@@ -9377,9 +9426,6 @@ j_{\mathbb R}\theta_\mu + j_{\mathbb R}\theta_\nu
         math(String.raw`\frac{2\pi i j \kappa}{N}`),
         " on the left-hand side is ",
         math(String.raw`i\,(y_j)_{\mathbb C}`),
-        " (",
-        ref("real_inclusion_preserves_product"),
-        ")",
         ", the coefficient ",
         math(String.raw`N`),
         " on the right-hand side is ",

@@ -7,12 +7,13 @@
 添字が `Conf M` で、級数は mathlib の `HasSum`（係数 `(n! : ℂ)⁻¹`）で書かれている。
 
 添字の付け替え `Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv` で `HasSum` の和 `S` と各項を移す。
-連続性は `Continuous.matrix_reindex` を使う。部分和の等式は成分ごとの有限和で示し、
+連続性は `Continuous.matrix_reindex` を使う。部分和の等式は、付け替えが有限和を保つことで示し、
 `Finset.range (N + 1)` と `Fin (N + 1)` の添字、係数 `(n! : ℂ)⁻¹` と `(1/n!)_ℂ` を読み替える。
 最後に `def_matrix_norm` の極限の値を `limUnder_matrix_eq_of_tendsto` で読む。これらは人手の行ではない。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExponentialSeriesOfEvenOddPowerTerms
 import Ising2D.Representation
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 
@@ -21,6 +22,24 @@ open Nat Filter Topology
 variable {M : ℕ}
 
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormSMulClass
+
+/-- `(1/n!)_ℂ = (n!)^{-1}`: 実数の積 `(1/n!) n! = 1` の像（`real_inclusion_preserves_product`）で、`n!` の逆数の一意性を使う。 -/
+theorem real_inclusion_one_div_factorial (n : ℕ) :
+    ((1 / (n ! : ℝ) : ℝ) : ℂ) = ((n ! : ℂ))⁻¹ := by
+  refine eq_inv_of_mul_eq_one_left ?_
+  rw [← Complex.ofReal_natCast, real_inclusion_mul,
+    one_div_mul_cancel (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero n)), Complex.ofReal_one]
+
+/-- 添字の付け替えは有限和を保つ（和の項の個数についての帰納法で、各段は行列の和の定義）。 -/
+private theorem reindex_finite_sum : ∀ (n : ℕ) (f : Fin n → TensorPow M),
+    Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (∑ i, f i) =
+      ∑ i, Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (f i)
+  | 0, _ => by
+      rw [Fin.sum_univ_zero, Fin.sum_univ_zero]
+      rfl
+  | n + 1, f => by
+      rw [Fin.sum_univ_succ, Fin.sum_univ_succ, ← reindex_finite_sum n]
+      rfl
 
 /-- `Σ_n (n!)^{-1} T_n` が `S` に収束する（`HasSum`）とき、添字を付け替えた `S` は
 添字を付け替えた列の級数の和（部分和 `Σ_{n=0}^{N}(1/n!)_ℂ T_n` の極限 `evenOddSeriesSum`）に等しい。 -/
@@ -38,10 +57,10 @@ theorem toFinPow_eq_evenOddSeriesSum_of_hasSum {T : ℕ → TensorPow M} {S : Te
       ((hΦ.tendsto _).comp h.tendsto_sum_nat)).congr fun N => ?_
     rw [Function.comp_apply, evenOddPartialSum,
       ← Fin.sum_univ_eq_sum_range (fun n => ((n.factorial : ℂ))⁻¹ • T n)]
-    ext i j
-    simp only [Matrix.reindex_apply, Matrix.submatrix_apply,
-      Matrix.sum_apply, Matrix.smul_apply, one_div,
-      Complex.ofReal_inv, Complex.ofReal_natCast]
+    rw [reindex_finite_sum]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [real_inclusion_one_div_factorial]
+    rfl
   exact (limUnder_matrix_eq_of_tendsto _ _ h').symm
 
 end Ising2D

@@ -11,7 +11,7 @@
 | | 定理 | 何を仮定しているか |
 | --- | --- | --- |
 | **本文と対応する具体版** | `Ising2D.expPhasePositive_sum`（`ClaimExpSum.lean`） | 複素指数関数 `exp(+2π√-1 k/M)` |
-| **符号反転で得る補助** | `Ising2D.expPhase_sum`（`ClaimExpSum.lean`） | 複素指数関数 `exp(-2π√-1 k/M)` |
+| **符号反転で得る補助** | `Ising2D.expPhase_sum`（`ClaimExpPhaseAuxiliary.lean`） | 複素指数関数 `exp(-2π√-1 k/M)` |
 | **必要十分版** | `NecSuf.sum_zpow_primitiveRoot`（`NecSuf/RootOfUnitySum.lean`） | 任意の体 `K` と、その中の 1 の原始 `M` 乗根 `ζ` |
 
 本ファイルは、負の虚指数版を必要十分版の特殊化として導出する

@@ -178,10 +178,10 @@ theorem conj_index_int_neg_real_chain (k : ℤ) :
 
 /-- **(2)**: `e^{-ij θ~_{M+1-μ}} = e^{ij θ~_μ}`（`j ∈ ℤ`）。
 
-人手の整数 `j` は Lean の `k` である。右辺の `e^{ij θ~_μ}` は `e^{-i(-j) θ~_μ} = checkPhase M (-j) μ` である。
+人手の整数 `j` は Lean の `k` である。
 本体の `calc` の 2 段目から 12 段目が人手の主張の左辺から始まる鎖の 11 行に 1 段ずつ対応する。
-1 段目と最後の段は、`checkPhase` を人手の `exp(-i(j_ℝ θ~)_ℂ)` の形で読む書き換えで、人手の行ではない
-（`checkPhase_eq_exp` は `-(i · k_ℂ · θ~_ℂ)` の形で、人手の `(-i)(j_ℝ θ~)_ℂ` に `real_inclusion_mul` で直す）。
+1 段目は、`checkPhase` を人手の `exp(-i(j_ℝ θ~)_ℂ)` の形で読む書き換えで、人手の行ではない
+（`checkPhase_eq_exp_neg_I_mul`）。
 
 - 人手の `real_inclusion_preserves_finite_sum` を `m = 2` で当てる行（二項の和の像）は、
   具体版 `real_inclusion_of_finite_sum_succ` を `m = 2` で右辺から左辺へ当てる。
@@ -191,12 +191,13 @@ theorem conj_index_int_neg_real_chain (k : ℤ) :
   `exp_of_i_two_pi_integer_is_one` を当てる。
 - 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
 - 整数 `0-j` の像は `conj_index_int_neg_real_chain` の四段で導く。 -/
-theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
-    checkPhase M k ((M : ℤ) + 1 - μ) = checkPhase M (-k) μ := by
+theorem checkPhase_conj_exp (hM : M ≠ 0) (k μ : ℤ) :
+    checkPhase M k ((M : ℤ) + 1 - μ) =
+      Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
   calc checkPhase M k ((M : ℤ) + 1 - μ)
       -- （読み）checkPhase は e^{-ik θ~_{M+1-μ}} そのもの。人手の形 `(-i)(j_ℝ θ~)_ℂ` に直す
       = Complex.exp ((-Complex.I) * (((k : ℝ) * thetaTilde M ((M : ℤ) + 1 - μ) : ℝ) : ℂ)) := by
-        rw [checkPhase_eq_exp_neg_I_mul hM]
+        exact checkPhase_eq_exp_neg_I_mul hM k _
       -- (∵ 準備の第一の鎖)
     _ = Complex.exp ((-Complex.I)
           * ((2 * Real.pi * (k : ℝ) + (-((k : ℝ) * thetaTilde M μ)) : ℝ) : ℂ)) := by
@@ -211,7 +212,7 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
           let r : Fin 2 → ℝ := ![2 * Real.pi * (k : ℝ), -((k : ℝ) * thetaTilde M μ)]
           calc
             ((2 * Real.pi * (k : ℝ) + -((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ)
-                = ((∑ j, r j : ℝ) : ℂ) := by rw [Fin.sum_univ_two]; rfl
+                = ((∑ j, r j : ℝ) : ℂ) := by rw [Fin.sum_univ_two r]; rfl
             _ = ∑ j, ((r j : ℝ) : ℂ) := (real_inclusion_of_finite_sum_succ 1 r).symm
             _ = ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ) +
                 ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ) := by
@@ -251,22 +252,5 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
       -- (∵ 1_ℂ は積の単位元)
     _ = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) :=
         complex_numbers_form_a_field_one_mul _
-      -- （読み）checkPhase は e^{-i(-k) θ~_μ} そのもの
-    _ = checkPhase M (-k) μ := by
-        have hk : ((-k : ℤ) : ℝ) = -(k : ℝ) := by
-          calc
-            ((-k : ℤ) : ℝ) = (((0 : ℤ) - k : ℤ) : ℝ) := by rw [zero_sub]
-            _ = -(k : ℝ) := conj_index_int_neg_real_chain k
-        rw [checkPhase_eq_exp_neg_I_mul hM, hk, mul_comm (-(k : ℝ)),
-          real_times_negation_is_negation_of_product, neg_I_mul_real_inclusion_neg,
-          mul_comm (thetaTilde M μ)]
-
-/-- (2) を `2M` 乗根の位相因子で書いた形: `e^{-ij θ~_{M+1-μ}} = exp(2π√-1 · j(2μ-1)/(2M))`。
-`(2)` の右辺 `checkPhase M (-j) μ` を `checkPhase` の定義で開いたものである。 -/
-theorem checkPhase_conj (hM : M ≠ 0) (k μ : ℤ) :
-    checkPhase M k ((M : ℤ) + 1 - μ) = expPhase (2 * M) (-(k * (2 * μ - 1))) := by
-  rw [checkPhase_conj' hM, checkPhase]
-  congr 1
-  ring
 
 end Ising2D

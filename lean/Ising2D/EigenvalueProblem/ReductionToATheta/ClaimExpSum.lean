@@ -12,8 +12,6 @@
 ## 形式化の方針
 
 本文の正の虚指数の主張を `Complex.exp` で直接述べる。
-`<def_hatZ_pm>` と `<def_hatY>` の負の虚指数で使う `expPhase_sum` は、
-正の虚指数の主張から `k ↦ -k` で導く。
 
 和の添字は人手が添字の集合 `{1, …, M}`（`def_index_set_from_one_to_n`）の元、Lean が `Fin M` の元である。
 二つは別の集合なので、人手の `j` は Lean の `(j : Fin M)` の名前を付けた写像 `finIndexToZZ M` による像
@@ -23,7 +21,8 @@
 複素指数の周期式、有限等比和、Euler の公式は本文と同じ具体版の補題を使う。
 -/
 import Mathlib.Algebra.BigOperators.Fin
-import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionExpPhase
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfNaturalNumberMultipleIsPower
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimFiniteGeometricSumInCC
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfITwoPiIntegerIsOne
@@ -41,6 +40,9 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 
 namespace Ising2D
 
@@ -78,8 +80,8 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
     apply Finset.sum_congr rfl
     intro j _
     dsimp [positivePhase]
-    rw [inclusion_zz_to_rr_preserves_product]
-    ring
+    congr 3
+    rw [inclusion_zz_to_rr_preserves_product, ← mul_assoc]
   rw [hstatement]
   have positivePhase_natCast_mul (n : ℕ) (t : ℤ) :
       positivePhase ((n : ℤ) * t) = positivePhase t ^ n := by
@@ -207,7 +209,8 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
         rw [finite_sum_of_constant_real_number M 1 (Nat.pos_of_ne_zero hM)]
         exact (real_inclusion_mul _ _).symm
       _ = ((((M : ℤ) : ℝ) : ℂ)) := complex_numbers_form_a_field_mul_one _
-      _ = (M : ℂ) * 1 := by simp
+      _ = (M : ℂ) * 1 := by
+        rw [complex_numbers_form_a_field_mul_one, Int.cast_natCast, Complex.ofReal_natCast]
       _ = (M : ℂ) * deltaMod M k 0 := by rw [deltaMod, sub_zero, if_pos ⟨l, hl⟩]
   · -- (b) その他: 等比数列の和
     have hpow : ∀ j : Fin M,
@@ -255,7 +258,7 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
           (inclusion_zz_to_rr_of_positive_is_at_least_one M
             (Nat.one_le_iff_ne_zero.mpr hM))
       have hpi : (2 : ℝ) * Real.pi ≠ 0 :=
-        ne_of_gt (mul_pos (by norm_num) pi_is_positive)
+        ne_of_gt (real_product_of_positives_is_positive _ _ (by norm_num) pi_is_positive)
       have hM0 : (M : ℝ) ≠ 0 := ne_of_gt hMpos
       have hMx : (M : ℝ) * x = (2 : ℝ) * Real.pi * (k : ℝ) := by
         calc
@@ -347,23 +350,5 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
       _ = 0 := complex_zero_times_is_zero _
       _ = (M : ℂ) * 0 := (complex_times_zero_is_zero _).symm
       _ = (M : ℂ) * deltaMod M k 0 := by rw [deltaMod, sub_zero, if_neg hdvd]
-
-/-- 正の虚指数の和から得る、転送行列の負の虚指数に使う形。
-`expPhase M t` を指数の実部の積の形に読み直す段だけが Lean の段で、和は `expPhasePositive_sum` を `-k` で当てる。 -/
-theorem expPhase_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
-    ∑ j : Fin M, expPhase M (finIndexToZZ M j * k) = (M : ℂ) * deltaMod M k 0 := by
-  calc
-    (∑ j : Fin M, expPhase M (finIndexToZZ M j * k)) =
-        ∑ j : Fin M, Complex.exp (Complex.I *
-          ((((2 : ℝ) * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ) * ((-k : ℤ) : ℝ) /
-            (M : ℝ) : ℝ) : ℂ))) := by
-          apply Finset.sum_congr rfl
-          intro j _
-          dsimp [expPhase]
-          congr 1
-          push_cast
-          ring
-    _ = (M : ℂ) * deltaMod M (-k) 0 := expPhasePositive_sum hM (-k)
-    _ = (M : ℂ) * deltaMod M k 0 := by simp [deltaMod]
 
 end Ising2D

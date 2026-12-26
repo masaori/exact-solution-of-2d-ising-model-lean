@@ -24,10 +24,8 @@
 手本との違い:
 * 位相を `checkPhase` で書かず、`integerHatZ`・`integerHatY` の定義どおり `exp((-i)(k_ℝ θ_μ)_ℂ)` と `exp(i(j_ℝ θ_μ)_ℂ)` で書く。
   このため手本の「`checkPhase` を `exp` の形に読む」段は無い。
-* 指数和は `antiperiodic_exp_sum` ではなく `exp_sum`（具体版 `expPhase_sum`）を引く。人手の準備 1 の読みは
-  `integer_exp_sum_reading` で、`exp(i(l_ℝ θ_μ)_ℂ)` を `expPhase M (μ_ℤ · (-l))` と読み、`expPhase_sum` を `-l` で当て、
-  `δ^{(M)}_{(-l,0)} = δ^{(M)}_{(l,0)}`（`M ∣ -l ⟺ M ∣ l`）と読む。`expPhase_sum` の Lean の主張は本文の `exp_sum` の
-  位相の符号を反転した形で述べてあるので、この符号の読みが要る。
+* 指数和は `antiperiodic_exp_sum` ではなく `exp_sum`（具体版 `expPhasePositive_sum`）を引く。人手の準備 1 の読みは
+  `integer_exp_sum_reading` で、指数の中の実数を `exp_sum` の形に並べ替える。
 * `j = k` の項は `exp_sum` を `l = 0` で当てた後、`def_delta_M` で `δ^{(M)}_{(0,0)} = 1_ℂ`、`1_ℂ` を外す行の 2 行が増える。
 * 人手の準備 2（`k ≠ j` の項）は `integer_recover_off_diagonal_term`、準備 3 の 2 本の鎖は
   `integer_recover_exponent_real_chain`・`integer_recover_exponent_complex_chain` である。
@@ -75,23 +73,13 @@ theorem integer_exp_sum_real_chain (l μ : ℤ) :
         rw [mul_comm (l : ℝ)]
 
 /-- **準備 1 の読み**: `∑_{μ=1}^{N} exp(i(l_ℝ θ_{μ_ℤ})_ℂ) = (M_col)_ℂ δ^{(M_col)}_{(l,0)}`。
-各項を `expPhase M (μ_ℤ · (-l))` と読み、`expPhase_sum` を `-l` で当て、`δ^{(M)}_{(-l,0)} = δ^{(M)}_{(l,0)}` と読む。 -/
+各項の実数を `integer_exp_sum_real_chain` で `2π μ_ℝ l_ℝ / (M_col)_ℝ` に直し、`exp_sum` の具体版 `expPhasePositive_sum` を当てる。 -/
 theorem integer_exp_sum_reading (hM : M ≠ 0) (l : ℤ) :
     ∑ μ : Fin M, Complex.exp (Complex.I
         * ((((l : ℤ) : ℝ) * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ))
       = (M : ℂ) * deltaMod M l 0 := by
-  have hterm : ∀ μ : Fin M,
-      Complex.exp (Complex.I * ((((l : ℤ) : ℝ) * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ))
-        = expPhase M (finIndexToZZ M μ * (-l)) := by
-    intro μ
-    rw [integer_exp_sum_real_chain, expPhase, inclusionNNtoZZ_eq_natCast]
-    congr 1
-    push_cast
-    ring
-  simp_rw [hterm]
-  rw [expPhase_sum hM (-l)]
-  congr 1
-  simp only [deltaMod, sub_zero, dvd_neg]
+  simp only [integer_exp_sum_real_chain, inclusionNNtoZZ_eq_natCast, Int.cast_natCast]
+  exact expPhasePositive_sum hM l
 
 /-- **準備 3 の実数の鎖**: `j_ℝx + (-(k_ℝx)) = (j_ℤ - k_ℤ)_ℝ x`。
 人手の `j`・`k` は Lean の `k`・`l`（`ℤ` の元）。人手の 4 行に 1 段ずつ対応する。 -/

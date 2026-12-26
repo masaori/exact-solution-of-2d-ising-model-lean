@@ -759,8 +759,10 @@ y
    \quad (\because \binom{0}{0}=1) \\
 &= 1\cdot I\,Y\,I
    \quad (\because P^{0}:=I \text{ という約束}) \\
+&= 1\cdot Y
+   \quad (\because \text{単位行列との積}) \\
 &= Y
-   \quad (\because \text{単位行列との積とスカラー } 1 \text{ 倍}) \\
+   \quad (\because \blkref{scalar_multiple_by_one}) \\
 &= \mathrm{ad}_X^{0}(Y)
    \quad (\because \mathrm{ad}_X^{0} \text{ の定義。}\blkref{def_iterated_commutator})
 \end{aligned}`,
@@ -788,9 +790,21 @@ y
 &= X\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
    -\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
    \quad (\because \text{帰納法の仮定}) \\
+&= \sum_{k=0}^{m}X\left(\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
+   -\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
+   \quad (\because \blkref{finite_sum_of_matrices_distributes_in_right_factor}) \\
+&= \sum_{k=0}^{m}X\left(\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
+   -\sum_{k=0}^{m}\left(\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
+   \quad (\because \blkref{finite_sum_of_matrices_distributes_in_left_factor}) \\
+&= \sum_{k=0}^{m}\binom{m}{k}\,X\left(X^{k}Y(-X)^{m-k}\right)
+   -\sum_{k=0}^{m}\binom{m}{k}\left(X^{k}Y(-X)^{m-k}\right)X
+   \quad (\because \text{スカラー } \binom{m}{k} \text{ を行列の積の外へ出す}) \\
+&= \sum_{k=0}^{m}\binom{m}{k}\,(X\,X^{k})Y(-X)^{m-k}
+   -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y\left((-X)^{m-k}X\right)
+   \quad (\because \blkref{mat_mult_associative}) \\
 &= \sum_{k=0}^{m}\binom{m}{k}X^{k+1}Y(-X)^{m-k}
    -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}X
-   \quad (\because \text{分配律・結合律・スカラーの可換性})
+   \quad (\because \text{冪の定義})
 \end{aligned}`,
       ),
       paragraph(["第 2 項に Step 0 を ", math(String.raw`l=m-k`), " として適用すると"]),
@@ -799,8 +813,14 @@ y
 -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}X
 &= -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y\left(-(-X)^{m+1-k}\right)
    \quad (\because \text{Step 0}) \\
+&= -\sum_{k=0}^{m}\binom{m}{k}\left(-\left(X^{k}Y(-X)^{m+1-k}\right)\right)
+   \quad (\because \text{行列の積の符号を外へ出す}) \\
+&= -\sum_{k=0}^{m}\left(-\left(\binom{m}{k}X^{k}Y(-X)^{m+1-k}\right)\right)
+   \quad (\because \blkref{scalar_multiple_of_negated_matrix}) \\
+&= -\left(-\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m+1-k}\right)
+   \quad (\because \text{有限和の符号を外へ出す}) \\
 &= \sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m+1-k}
-   \quad (\because \text{符号の反転が 2 度で打ち消し合うこと})
+   \quad (\because \blkref{matrix_double_negation})
 \end{aligned}`,
       ),
       paragraph([
@@ -835,9 +855,18 @@ y
       displayMath(
         String.raw`\begin{aligned}
 \mathrm{ad}_X^{m+1}(Y)
+&= \sum_{j=1}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}
+   +\sum_{j=0}^{m}\binom{m}{j}X^{j}Y(-X)^{m+1-j}
+   \quad (\because \text{第 1 項と第 2 項の上の 2 式}) \\
+&= \left(\sum_{j=1}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}+O\right)
+   +\left(\sum_{j=0}^{m}\binom{m}{j}X^{j}Y(-X)^{m+1-j}+O\right)
+   \quad (\because \blkref{matrix_plus_zero_matrix}) \\
+&= \left(\sum_{j=1}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}+0\cdot X^{0}Y(-X)^{m+1}\right)
+   +\left(\sum_{j=0}^{m}\binom{m}{j}X^{j}Y(-X)^{m+1-j}+0\cdot X^{m+1}Y(-X)^{0}\right)
+   \quad (\because \blkref{zero_scalar_multiple_is_zero_matrix}) \\
 &= \sum_{j=0}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}
    +\sum_{j=0}^{m+1}\binom{m}{j}X^{j}Y(-X)^{m+1-j}
-   \quad (\because \binom{m}{-1}=0,\ \binom{m}{m+1}=0 \text{ の約束により足した項が } 0 \text{ である。}\blkref{def_binomial_coefficient}) \\
+   \quad (\because \binom{m}{-1}=0,\ \binom{m}{m+1}=0 \text{ の約束。}\blkref{def_binomial_coefficient}) \\
 &= \sum_{j=0}^{m+1}\left(\binom{m}{j-1}+\binom{m}{j}\right)X^{j}Y(-X)^{m+1-j}
    \quad (\because \text{分配律}) \\
 &= \sum_{j=0}^{m+1}\binom{m+1}{j}X^{j}Y(-X)^{m+1-j}
@@ -1209,7 +1238,7 @@ P_N := \sum_{m=0}^{N}\frac{1}{m!}\,\mathrm{ad}_X^{m}(Y)`,
         String.raw`\begin{aligned}
 \left\|C_N\right\|
 &= \left\|C+(C_N-C)\right\|
-   \quad (\because C_N=C+(C_N-C)) \\
+   \quad (\because \blkref{matrix_plus_difference_cancels}\ (A=C,\ B=C_N)) \\
 &\le \left\|C\right\|+\left\|C_N-C\right\|
    \quad (\because \text{三角不等式。}\blkref{matrix_norm_triangle_inequality})
 \end{aligned}`,
@@ -1224,6 +1253,22 @@ P_N := \sum_{m=0}^{N}\frac{1}{m!}\,\mathrm{ad}_X^{m}(Y)`,
         " なので ",
         math(String.raw`\|C_N\|\le\|C\|+1`),
         "）だから、右辺は ",
+        math(String.raw`(\|C\|+1)\|D_N-D\|+\|C_N-C\|\|D\|`),
+        " で上から抑えられる。その極限は",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(\|C\|+1)\cdot 0+0\cdot\|D\|
+&= 0+0\cdot\|D\|
+   \quad (\because \blkref{real_times_zero_is_zero}) \\
+&= 0+0
+   \quad (\because \blkref{real_zero_times_is_zero}) \\
+&= 0
+   \quad (\because \text{実数の加法の単位元})
+\end{aligned}`,
+      ),
+      paragraph([
+        "であるから、右辺は ",
         math(String.raw`0`),
         " に収束する。これを 2 回使って",
       ]),
@@ -1286,8 +1331,10 @@ P_N
    \quad (\because P_N \text{ の定義（Step 1）}) \\
 &= \sum_{m=0}^{N}\frac{1}{m!}\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}
    \quad (\because \text{ad の二項展開。}\blkref{ad_binomial}) \\
-&= \sum_{m=0}^{N}\sum_{k=0}^{m}\frac{1}{m!}\binom{m}{k}\,X^{k}\,Y\,(-X)^{m-k}
-   \quad (\because \text{有限和の分配律}) \\
+&= \sum_{m=0}^{N}\sum_{k=0}^{m}\frac{1}{m!}\left(\binom{m}{k}\,X^{k}\,Y\,(-X)^{m-k}\right)
+   \quad (\because \blkref{finite_sum_of_scalar_multiples}) \\
+&= \sum_{m=0}^{N}\sum_{k=0}^{m}\left(\frac{1}{m!}\binom{m}{k}\right)X^{k}\,Y\,(-X)^{m-k}
+   \quad (\because \blkref{scalar_multiple_is_associative}) \\
 &= \sum_{m=0}^{N}\sum_{k=0}^{m}\frac{1}{k!\,(m-k)!}\,X^{k}\,Y\,(-X)^{m-k}
    \quad (\because \tfrac{1}{m!}\tbinom{m}{k}=\tfrac{1}{k!\,(m-k)!}) \\
 &= \sum_{(p,q)\in T_N}\frac{1}{p!\,q!}\,X^{p}\,Y\,(-X)^{q},
@@ -1352,11 +1399,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
         "である。符号を付けたものは、",
         math(String.raw`-X=(-1)X`),
         "（",
-        ref("def_matrix_negation"),
-        " の成分 ",
-        math(String.raw`(-X)_{ik}=-X_{ik}`),
-        " と ",
-        ref("multiply_by_minus_one"),
+        ref("negation_is_scalar_multiple_by_minus_one"),
         "）を使って",
       ]),
       displayMath(
@@ -1364,8 +1407,10 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 \left\|(-X)^{l}\right\|
 &\le \|-X\|^{l}
    \quad (\because \blkref{matrix_power_norm_bound}\ (A=-X)) \\
+&= \|(-1)X\|^{l}
+   \quad (\because \blkref{negation_is_scalar_multiple_by_minus_one}) \\
 &= \left(|-1|\,\|X\|\right)^{l}
-   \quad (\because -X=(-1)X,\ \blkref{matrix_norm_triangle_inequality}\ \text{(2)}\ (c=-1)) \\
+   \quad (\because \blkref{matrix_norm_triangle_inequality}\ \text{(2)}\ (c=-1)) \\
 &= a^{l}
    \quad (\because |-1|=1\ \text{（}\ \blkref{abs_basic_properties}\ \text{(5) より}\ |-1_{\mathbb{C}}|=|-1|=1\text{）と}\ a \text{ の定義})
 \end{aligned}`,
@@ -1502,8 +1547,10 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 \left\|Q_N-P_N\right\|
 &\le \sum_{(p,q)\in D_N}\frac{1}{p!\,q!}\left\|X^{p}Y(-X)^{q}\right\|
    \quad (\because \text{三角不等式・斉次性。}\blkref{matrix_norm_triangle_inequality}) \\
-&\le \|Y\|\sum_{(p,q)\in D_N}\frac{a^{p}}{p!}\cdot\frac{a^{q}}{q!}
-   \quad (\because \text{Step 4}) \\
+&\le \sum_{(p,q)\in D_N}\|Y\|\left(\frac{a^{p}}{p!}\cdot\frac{a^{q}}{q!}\right)
+   \quad (\because \text{Step 4 の各項の評価と }\blkref{finite_sum_of_real_numbers_is_monotone}) \\
+&= \|Y\|\sum_{(p,q)\in D_N}\frac{a^{p}}{p!}\cdot\frac{a^{q}}{q!}
+   \quad (\because \blkref{finite_sum_of_real_scalar_multiples}) \\
 &\le \|Y\|\left(\sum_{(p,q)\in A_N}\frac{a^{p}}{p!}\frac{a^{q}}{q!}
    +\sum_{(p,q)\in B_N}\frac{a^{p}}{p!}\frac{a^{q}}{q!}\right)
    \quad (\because D_N\subset A_N\cup B_N,\ \text{各項} \ge 0)

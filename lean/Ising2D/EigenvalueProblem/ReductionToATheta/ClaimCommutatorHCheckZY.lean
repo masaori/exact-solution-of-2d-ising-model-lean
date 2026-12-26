@@ -80,6 +80,23 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 
 namespace Ising2D
 
@@ -89,15 +106,14 @@ variable {M : ℕ}
 private theorem finite_sum_of_zero_tensorPow (M r : ℕ) :
     ∑ _j : Fin (r + 1), (0 : TensorPow M) = 0 := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
-  have h := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i k)
-    (finite_sum_of_zero_matrices (m := n) (n := n) r)
-  simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
+  apply numberedMatrix_injective hord hσ
+  rw [numberedMatrix_finite_sum]
+  exact finite_sum_of_zero_matrices (m := n) (n := n) r
 
 private theorem finite_sum_of_zero_tensorPow_all (M n : ℕ) :
     ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
   cases n with
-  | zero => simp
+  | zero => exact Fin.sum_univ_zero _
   | succ r => exact finite_sum_of_zero_tensorPow M r
 
 private theorem finite_sum_of_zero_tensorPow_finset {ι : Type*} [DecidableEq ι]
@@ -112,28 +128,106 @@ private theorem finite_sum_of_zero_tensorPow_finset {ι : Type*} [DecidableEq ι
       Fintype.sum_equiv e _ _ (fun _ => rfl)
     _ = 0 := finite_sum_of_zero_tensorPow_all M _
 
+/-- `finite_sum_of_scalar_multiples` を、空の和も含む `Fin n` の和で読む。 -/
+private theorem finite_sum_smul_tensorPow_all (c : ℂ) {n : ℕ} (X : Fin n → TensorPow M) :
+    ∑ j, c • X j = c • ∑ j, X j := by
+  cases n with
+  | zero =>
+      -- 空の和（人手の和は 1 項以上なので、Lean だけの場合）
+      rw [Fin.sum_univ_zero, Fin.sum_univ_zero]
+      ext i j
+      exact (complex_times_zero_is_zero c).symm
+  | succ r => exact finite_sum_smul_tensorPow c r X
+
+/-! ## 準備: 交換子の線型性 -/
+
+/-- `(a + b) + (c + d) = (a + c) + (b + d)` を成分の複素数の四則で示す（人手の準備の鎖の `complex_numbers_form_a_field` の行）。 -/
+private theorem add_add_add_swap_tensorPow (P Q R S : TensorPow M) :
+    (P + Q) + (R + S) = (P + R) + (Q + S) := by
+  ext i j
+  simp only [Matrix.add_apply]
+  calc (P i j + Q i j) + (R i j + S i j)
+      = P i j + (Q i j + (R i j + S i j)) := complex_numbers_form_a_field_add_assoc _ _ _
+    _ = P i j + ((Q i j + R i j) + S i j) := by rw [complex_numbers_form_a_field_add_assoc (Q i j)]
+    _ = P i j + ((R i j + Q i j) + S i j) := by rw [complex_numbers_form_a_field_add_comm (Q i j)]
+    _ = P i j + (R i j + (Q i j + S i j)) := by rw [complex_numbers_form_a_field_add_assoc (R i j)]
+    _ = (P i j + R i j) + (Q i j + S i j) := (complex_numbers_form_a_field_add_assoc _ _ _).symm
+
+/-- 交換子の第 1 引数についての加法性。 -/
 private theorem lie_add_left' (A B C : TensorPow M) :
     ⁅A + B, C⁆ = ⁅A, C⁆ + ⁅B, C⁆ := by
-  simp only [Ring.lie_def, add_mul, mul_add]
-  abel
+  calc ⁅A + B, C⁆
+      = (A + B) * C - C * (A + B) := Ring.lie_def _ _
+    _ = (A * C + B * C) - C * (A + B) := by rw [add_mul_matrix_tensorPow]
+    _ = (A * C + B * C) - (C * A + C * B) := by rw [mul_add_matrix_tensorPow]
+    _ = (A * C + B * C) + -(C * A + C * B) := sub_eq_add_neg_tensorPow _ _
+    _ = (A * C + B * C) + (-(C * A) + -(C * B)) := by rw [neg_add_tensorPow]
+    _ = (A * C + -(C * A)) + (B * C + -(C * B)) := add_add_add_swap_tensorPow _ _ _ _
+    _ = (A * C - C * A) + (B * C - C * B) := by
+          rw [← sub_eq_add_neg_tensorPow, ← sub_eq_add_neg_tensorPow]
+    _ = ⁅A, C⁆ + ⁅B, C⁆ := by rw [Ring.lie_def, Ring.lie_def]
 
+/-- 交換子の第 2 引数についての加法性。 -/
+private theorem lie_add_right' (A B C : TensorPow M) :
+    ⁅C, A + B⁆ = ⁅C, A⁆ + ⁅C, B⁆ := by
+  calc ⁅C, A + B⁆
+      = C * (A + B) - (A + B) * C := Ring.lie_def _ _
+    _ = (C * A + C * B) - (A + B) * C := by rw [mul_add_matrix_tensorPow]
+    _ = (C * A + C * B) - (A * C + B * C) := by rw [add_mul_matrix_tensorPow]
+    _ = (C * A + C * B) + -(A * C + B * C) := sub_eq_add_neg_tensorPow _ _
+    _ = (C * A + C * B) + (-(A * C) + -(B * C)) := by rw [neg_add_tensorPow]
+    _ = (C * A + -(A * C)) + (C * B + -(B * C)) := add_add_add_swap_tensorPow _ _ _ _
+    _ = (C * A - A * C) + (C * B - B * C) := by
+          rw [← sub_eq_add_neg_tensorPow, ← sub_eq_add_neg_tensorPow]
+    _ = ⁅C, A⁆ + ⁅C, B⁆ := by rw [Ring.lie_def, Ring.lie_def]
+
+/-- 交換子の第 1 引数の符号反転。 -/
 private theorem lie_neg_left' (A C : TensorPow M) :
     ⁅-A, C⁆ = -⁅A, C⁆ := by
-  simp only [Ring.lie_def, neg_mul, mul_neg]
-  abel
+  calc ⁅-A, C⁆
+      = (-A) * C - C * (-A) := Ring.lie_def _ _
+    _ = -(A * C) - C * (-A) := by rw [neg_mul_matrix_tensorPow]
+    _ = -(A * C) - -(C * A) := by rw [mul_neg_matrix_tensorPow]
+    _ = -(A * C - C * A) := neg_sub_neg_tensorPow _ _
+    _ = -⁅A, C⁆ := by rw [Ring.lie_def]
+
+/-- 交換子の第 1 引数の差。 -/
+private theorem lie_sub_left' (A B C : TensorPow M) :
+    ⁅A - B, C⁆ = ⁅A, C⁆ - ⁅B, C⁆ := by
+  rw [sub_eq_add_neg_tensorPow, lie_add_left', lie_neg_left', ← sub_eq_add_neg_tensorPow]
+
+/-- 交換子の第 2 引数のスカラー倍。 -/
+private theorem lie_smul_right' (c : ℂ) (A C : TensorPow M) :
+    ⁅C, c • A⁆ = c • ⁅C, A⁆ := by
+  calc ⁅C, c • A⁆
+      = C * (c • A) - (c • A) * C := Ring.lie_def _ _
+    _ = c • (C * A) - (c • A) * C := by rw [mul_smul_matrix_tensorPow]
+    _ = c • (C * A) - c • (A * C) := by rw [smul_mul_matrix_tensorPow]
+    _ = c • (C * A - A * C) := (smul_sub_tensorPow _ _ _).symm
+    _ = c • ⁅C, A⁆ := by rw [Ring.lie_def]
+
+/-- 交換子の第 1 引数のスカラー倍。 -/
+private theorem lie_smul_left' (c : ℂ) (A C : TensorPow M) :
+    ⁅c • A, C⁆ = c • ⁅A, C⁆ := by
+  calc ⁅c • A, C⁆
+      = (c • A) * C - C * (c • A) := Ring.lie_def _ _
+    _ = c • (A * C) - C * (c • A) := by rw [smul_mul_matrix_tensorPow]
+    _ = c • (A * C) - c • (C * A) := by rw [mul_smul_matrix_tensorPow]
+    _ = c • (A * C - C * A) := (smul_sub_tensorPow _ _ _).symm
+    _ = c • ⁅A, C⁆ := by rw [Ring.lie_def]
 
 /-! ## 準備: `anticommutator_of_Z_and_Y` から従う関係式 -/
 
 /-- `j ≠ k` なら `Z_j Z_k = -Z_k Z_j`。 -/
 theorem Z_mul_Z_of_ne {j k : Fin M} (h : j ≠ k) : Z j * Z k = -(Z k * Z j) := by
   have := anticomm_Z_Z j k
-  rw [acomm, deltaM_of_ne h, mul_zero, zero_smul] at this
+  rw [acomm, deltaM_of_ne h, complex_times_zero_is_zero, zero_smul_tensorPow] at this
   exact eq_neg_of_add_eq_zero_left this
 
 /-- `j ≠ k` なら `Y_j Y_k = -Y_k Y_j`。 -/
 theorem Y_mul_Y_of_ne {j k : Fin M} (h : j ≠ k) : Y j * Y k = -(Y k * Y j) := by
   have := anticomm_Y_Y j k
-  rw [acomm, deltaM_of_ne h, mul_zero, zero_smul] at this
+  rw [acomm, deltaM_of_ne h, complex_times_zero_is_zero, zero_smul_tensorPow] at this
   exact eq_neg_of_add_eq_zero_left this
 
 /-- 任意の `j, k` で `Z_j Y_k = -Y_k Z_j`。 -/
@@ -148,23 +242,30 @@ theorem Y_mul_Z_anticomm (j k : Fin M) : Y j * Z k = -(Z k * Y j) := by
   rw [acomm] at this
   exact eq_neg_of_add_eq_zero_left this
 
+/-- 人手の準備の「両辺を `2` で割る」段: `X + X = 2I` なら `X = I`。 -/
+private theorem eq_one_of_add_self_eq_two_smul_one {X : TensorPow M}
+    (h : X + X = (2 : ℂ) • (1 : TensorPow M)) : X = 1 := by
+  obtain ⟨y, -, hy⟩ := complex_numbers_form_a_field_chain_exists_inv (2 : ℂ) (by norm_num)
+  calc X = (1 : ℂ) • X := (one_smul_tensorPow X).symm
+    _ = (y * 2) • X := by rw [hy]
+    _ = y • ((2 : ℂ) • X) := (scalar_multiple_is_associative_tensorPow _ _ _).symm
+    _ = y • (X + X) := by rw [two_smul]
+    _ = y • ((2 : ℂ) • (1 : TensorPow M)) := by rw [h]
+    _ = (y * 2) • (1 : TensorPow M) := scalar_multiple_is_associative_tensorPow _ _ _
+    _ = (1 : ℂ) • (1 : TensorPow M) := by rw [hy]
+    _ = 1 := one_smul_tensorPow _
+
 /-- 人手の準備の `2Z_jZ_j = 2I` から得る `Z_jZ_j = I`。 -/
 theorem Z_mul_self_from_anticomm (j : Fin M) : Z j * Z j = 1 := by
   have h := anticomm_Z_Z j j
-  rw [acomm, deltaM_self, mul_one] at h
-  have h2 : (2 : ℂ) • (Z j * Z j) = (2 : ℂ) • (1 : TensorPow M) := by
-    simpa only [two_smul] using h
-  have hzero : (2 : ℂ) • ((Z j * Z j) - 1) = 0 := by rw [smul_sub, h2, sub_self]
-  exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_left (by norm_num))
+  rw [acomm, deltaM_self, complex_numbers_form_a_field_mul_one] at h
+  exact eq_one_of_add_self_eq_two_smul_one h
 
 /-- 人手の準備の `2Y_jY_j = 2I` から得る `Y_jY_j = I`。 -/
 theorem Y_mul_self_from_anticomm (j : Fin M) : Y j * Y j = 1 := by
   have h := anticomm_Y_Y j j
-  rw [acomm, deltaM_self, mul_one] at h
-  have h2 : (2 : ℂ) • (Y j * Y j) = (2 : ℂ) • (1 : TensorPow M) := by
-    simpa only [two_smul] using h
-  have hzero : (2 : ℂ) • ((Y j * Y j) - 1) = 0 := by rw [smul_sub, h2, sub_self]
-  exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_left (by norm_num))
+  rw [acomm, deltaM_self, complex_numbers_form_a_field_mul_one] at h
+  exact eq_one_of_add_self_eq_two_smul_one h
 
 /-! ## Step 1: 相異なる添字の項が消える -/
 
@@ -172,48 +273,48 @@ theorem Y_mul_self_from_anticomm (j : Fin M) : Y j * Y j = 1 := by
 theorem lie_ZY_Z_of_ne {a j : Fin M} (h : a ≠ j) : ⁅Z a * Y a, Z j⁆ = 0 := by
   calc ⁅Z a * Y a, Z j⁆
       = (Z a * Y a) * Z j - Z j * (Z a * Y a) := Ring.lie_def _ _
-    _ = Z a * (Y a * Z j) - Z j * (Z a * Y a) := by rw [mul_assoc]
+    _ = Z a * (Y a * Z j) - Z j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = Z a * (-(Z j * Y a)) - Z j * (Z a * Y a) := by rw [Y_mul_Z_anticomm]
-    _ = -((Z a * Z j) * Y a) - Z j * (Z a * Y a) := by rw [mul_neg, mul_assoc]
+    _ = -((Z a * Z j) * Y a) - Z j * (Z a * Y a) := by rw [mul_neg, mat_mult_associative_tensorPow]
     _ = -((-(Z j * Z a)) * Y a) - Z j * (Z a * Y a) := by rw [Z_mul_Z_of_ne h]
-    _ = (Z j * Z a) * Y a - Z j * (Z a * Y a) := by rw [neg_mul, neg_neg]
-    _ = Z j * (Z a * Y a) - Z j * (Z a * Y a) := by rw [mul_assoc]
+    _ = (Z j * Z a) * Y a - Z j * (Z a * Y a) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = Z j * (Z a * Y a) - Z j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
 /-- `a ≠ j` なら `[Z_a Y_a, Y_j] = 0`。 -/
 theorem lie_ZY_Y_of_ne {a j : Fin M} (h : a ≠ j) : ⁅Z a * Y a, Y j⁆ = 0 := by
   calc ⁅Z a * Y a, Y j⁆
       = (Z a * Y a) * Y j - Y j * (Z a * Y a) := Ring.lie_def _ _
-    _ = Z a * (Y a * Y j) - Y j * (Z a * Y a) := by rw [mul_assoc]
+    _ = Z a * (Y a * Y j) - Y j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = Z a * (-(Y j * Y a)) - Y j * (Z a * Y a) := by rw [Y_mul_Y_of_ne h]
-    _ = -((Z a * Y j) * Y a) - Y j * (Z a * Y a) := by rw [mul_neg, mul_assoc]
+    _ = -((Z a * Y j) * Y a) - Y j * (Z a * Y a) := by rw [mul_neg, mat_mult_associative_tensorPow]
     _ = -((-(Y j * Z a)) * Y a) - Y j * (Z a * Y a) := by rw [Z_mul_Y_anticomm]
-    _ = (Y j * Z a) * Y a - Y j * (Z a * Y a) := by rw [neg_mul, neg_neg]
-    _ = Y j * (Z a * Y a) - Y j * (Z a * Y a) := by rw [mul_assoc]
+    _ = (Y j * Z a) * Y a - Y j * (Z a * Y a) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = Y j * (Z a * Y a) - Y j * (Z a * Y a) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
 /-- `b ≠ j` なら `[Y_a Z_b, Z_j] = 0`。 -/
 theorem lie_YZ_Z_of_ne (a : Fin M) {b j : Fin M} (h : b ≠ j) : ⁅Y a * Z b, Z j⁆ = 0 := by
   calc ⁅Y a * Z b, Z j⁆
       = (Y a * Z b) * Z j - Z j * (Y a * Z b) := Ring.lie_def _ _
-    _ = Y a * (Z b * Z j) - Z j * (Y a * Z b) := by rw [mul_assoc]
+    _ = Y a * (Z b * Z j) - Z j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = Y a * (-(Z j * Z b)) - Z j * (Y a * Z b) := by rw [Z_mul_Z_of_ne h]
-    _ = -((Y a * Z j) * Z b) - Z j * (Y a * Z b) := by rw [mul_neg, mul_assoc]
+    _ = -((Y a * Z j) * Z b) - Z j * (Y a * Z b) := by rw [mul_neg, mat_mult_associative_tensorPow]
     _ = -((-(Z j * Y a)) * Z b) - Z j * (Y a * Z b) := by rw [Y_mul_Z_anticomm]
-    _ = (Z j * Y a) * Z b - Z j * (Y a * Z b) := by rw [neg_mul, neg_neg]
-    _ = Z j * (Y a * Z b) - Z j * (Y a * Z b) := by rw [mul_assoc]
+    _ = (Z j * Y a) * Z b - Z j * (Y a * Z b) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = Z j * (Y a * Z b) - Z j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
 /-- `a ≠ j` なら `[Y_a Z_b, Y_j] = 0`。 -/
 theorem lie_YZ_Y_of_ne {a j : Fin M} (b : Fin M) (h : a ≠ j) : ⁅Y a * Z b, Y j⁆ = 0 := by
   calc ⁅Y a * Z b, Y j⁆
       = (Y a * Z b) * Y j - Y j * (Y a * Z b) := Ring.lie_def _ _
-    _ = Y a * (Z b * Y j) - Y j * (Y a * Z b) := by rw [mul_assoc]
+    _ = Y a * (Z b * Y j) - Y j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = Y a * (-(Y j * Z b)) - Y j * (Y a * Z b) := by rw [Z_mul_Y_anticomm]
-    _ = -((Y a * Y j) * Z b) - Y j * (Y a * Z b) := by rw [mul_neg, mul_assoc]
+    _ = -((Y a * Y j) * Z b) - Y j * (Y a * Z b) := by rw [mul_neg, mat_mult_associative_tensorPow]
     _ = -((-(Y j * Y a)) * Z b) - Y j * (Y a * Z b) := by rw [Y_mul_Y_of_ne h]
-    _ = (Y j * Y a) * Z b - Y j * (Y a * Z b) := by rw [neg_mul, neg_neg]
-    _ = Y j * (Y a * Z b) - Y j * (Y a * Z b) := by rw [mul_assoc]
+    _ = (Y j * Y a) * Z b - Y j * (Y a * Z b) := by rw [neg_mul, neg_neg_tensorPow]
+    _ = Y j * (Y a * Z b) - Y j * (Y a * Z b) := by rw [mat_mult_associative_tensorPow]
     _ = 0 := (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl  -- `matrix_difference_zero_iff_equal` の `⟸`
 
 /-! ## Step 1: 同じ添字を含む項 -/
@@ -222,22 +323,24 @@ theorem lie_YZ_Y_of_ne {a j : Fin M} (b : Fin M) (h : a ≠ j) : ⁅Y a * Z b, Y
 theorem lie_ZY_Z_self (j : Fin M) : ⁅Z j * Y j, Z j⁆ = (-2 : ℂ) • Y j := by
   calc ⁅Z j * Y j, Z j⁆
       = (Z j * Y j) * Z j - Z j * (Z j * Y j) := Ring.lie_def _ _
-    _ = Z j * (Y j * Z j) - (Z j * Z j) * Y j := by rw [mul_assoc, mul_assoc]
+    _ = Z j * (Y j * Z j) - (Z j * Z j) * Y j := by rw [mat_mult_associative_tensorPow, mat_mult_associative_tensorPow]
     _ = Z j * (-(Z j * Y j)) - (Z j * Z j) * Y j := by rw [Y_mul_Z_anticomm]
-    _ = -((Z j * Z j) * Y j) - (Z j * Z j) * Y j := by rw [mul_neg, mul_assoc]
+    _ = -((Z j * Z j) * Y j) - (Z j * Z j) * Y j := by rw [mul_neg, mat_mult_associative_tensorPow]
     _ = -(1 * Y j) - 1 * Y j := by rw [Z_mul_self_from_anticomm]
     _ = -Y j - Y j := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
-    _ = (-2 : ℂ) • Y j := by rw [neg_smul, two_smul, neg_add]; abel
+    _ = -Y j + -Y j := sub_eq_add_neg_tensorPow _ _
+    _ = -(Y j + Y j) := (neg_add_tensorPow _ _).symm
+    _ = (-2 : ℂ) • Y j := by rw [neg_smul, two_smul]
 
 /-- `[Z_j Y_j, Y_j] = 2 Z_j`。 -/
 theorem lie_ZY_Y_self (j : Fin M) : ⁅Z j * Y j, Y j⁆ = (2 : ℂ) • Z j := by
   calc ⁅Z j * Y j, Y j⁆
       = (Z j * Y j) * Y j - Y j * (Z j * Y j) := Ring.lie_def _ _
-    _ = Z j * (Y j * Y j) - (Y j * Z j) * Y j := by rw [mul_assoc, mul_assoc]
+    _ = Z j * (Y j * Y j) - (Y j * Z j) * Y j := by rw [mat_mult_associative_tensorPow, mat_mult_associative_tensorPow]
     _ = Z j * 1 - (Y j * Z j) * Y j := by rw [Y_mul_self_from_anticomm]
     _ = Z j - (Y j * Z j) * Y j := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = Z j - (-(Z j * Y j)) * Y j := by rw [Y_mul_Z_anticomm]
-    _ = Z j + Z j * (Y j * Y j) := by rw [neg_mul, sub_neg_eq_add, mul_assoc]
+    _ = Z j + Z j * (Y j * Y j) := by rw [neg_mul, sub_neg_eq_add, mat_mult_associative_tensorPow]
     _ = Z j + Z j * 1 := by rw [Y_mul_self_from_anticomm]
     _ = Z j + Z j := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = (2 : ℂ) • Z j := (two_smul ℂ _).symm
@@ -246,11 +349,11 @@ theorem lie_ZY_Y_self (j : Fin M) : ⁅Z j * Y j, Y j⁆ = (2 : ℂ) • Z j := 
 theorem lie_YZ_Z_right (a b : Fin M) : ⁅Y a * Z b, Z b⁆ = (2 : ℂ) • Y a := by
   calc ⁅Y a * Z b, Z b⁆
       = (Y a * Z b) * Z b - Z b * (Y a * Z b) := Ring.lie_def _ _
-    _ = Y a * (Z b * Z b) - (Z b * Y a) * Z b := by rw [mul_assoc, mul_assoc]
+    _ = Y a * (Z b * Z b) - (Z b * Y a) * Z b := by rw [mat_mult_associative_tensorPow, mat_mult_associative_tensorPow]
     _ = Y a * 1 - (Z b * Y a) * Z b := by rw [Z_mul_self_from_anticomm]
     _ = Y a - (Z b * Y a) * Z b := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = Y a - (-(Y a * Z b)) * Z b := by rw [Z_mul_Y_anticomm]
-    _ = Y a + Y a * (Z b * Z b) := by rw [neg_mul, sub_neg_eq_add, mul_assoc]
+    _ = Y a + Y a * (Z b * Z b) := by rw [neg_mul, sub_neg_eq_add, mat_mult_associative_tensorPow]
     _ = Y a + Y a * 1 := by rw [Z_mul_self_from_anticomm]
     _ = Y a + Y a := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = (2 : ℂ) • Y a := (two_smul ℂ _).symm
@@ -259,12 +362,14 @@ theorem lie_YZ_Z_right (a b : Fin M) : ⁅Y a * Z b, Z b⁆ = (2 : ℂ) • Y a 
 theorem lie_YZ_Y_left (a b : Fin M) : ⁅Y a * Z b, Y a⁆ = (-2 : ℂ) • Z b := by
   calc ⁅Y a * Z b, Y a⁆
       = (Y a * Z b) * Y a - Y a * (Y a * Z b) := Ring.lie_def _ _
-    _ = Y a * (Z b * Y a) - (Y a * Y a) * Z b := by rw [mul_assoc, mul_assoc]
+    _ = Y a * (Z b * Y a) - (Y a * Y a) * Z b := by rw [mat_mult_associative_tensorPow, mat_mult_associative_tensorPow]
     _ = Y a * (-(Y a * Z b)) - (Y a * Y a) * Z b := by rw [Z_mul_Y_anticomm]
-    _ = -((Y a * Y a) * Z b) - (Y a * Y a) * Z b := by rw [mul_neg, mul_assoc]
+    _ = -((Y a * Y a) * Z b) - (Y a * Y a) * Z b := by rw [mul_neg, mat_mult_associative_tensorPow]
     _ = -(1 * Z b) - 1 * Z b := by rw [Y_mul_self_from_anticomm]
     _ = -Z b - Z b := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
-    _ = (-2 : ℂ) • Z b := by rw [neg_smul, two_smul, neg_add]; abel
+    _ = -Z b + -Z b := sub_eq_add_neg_tensorPow _ _
+    _ = -(Z b + Z b) := (neg_add_tensorPow _ _).symm
+    _ = (-2 : ℂ) • Z b := by rw [neg_smul, two_smul]
 
 /-! ## Step 1: 反周期的な延長 `Y♭_l`, `Z♭_l` -/
 
@@ -302,22 +407,38 @@ theorem Zflat_last (hM : M ≠ 0) : Zflat M (M + 1) = -Z (firstSite M hM) := by
 
 /-! ## Step 1: 和へまとめる -/
 
+/-- 空の和（項が無い場合）のための段。本文の和は項を一つ以上持つ。 -/
+private theorem lie_zero_left' (w : TensorPow M) : ⁅(0 : TensorPow M), w⁆ = 0 := by
+  rw [Ring.lie_def, zero_mul, mul_zero]
+  exact (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl
+
+/-- 空の和（項が無い場合）のための段。本文の和は項を一つ以上持つ。 -/
+private theorem lie_zero_right' (w : TensorPow M) : ⁅w, (0 : TensorPow M)⁆ = 0 := by
+  rw [Ring.lie_def, zero_mul, mul_zero]
+  exact (matrix_sub_eq_zero_iff_tensorPow _ _).mpr rfl
+
+/-- 交換子の第 1 引数についての加法性（有限和）。加法性を項の数だけ繰り返す。 -/
+theorem sum_lie' {ι : Type*} [Fintype ι] (x : ι → TensorPow M) (w : TensorPow M) :
+    ⁅∑ i, x i, w⁆ = ∑ i, ⁅x i, w⁆ := by
+  classical
+  induction (Finset.univ : Finset ι) using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, lie_zero_left']
+  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, lie_add_left', ih]
+
 /-- 交換子の第 1 引数についての線型性（有限和とスカラー倍）。 -/
 theorem lie_sum_smul_left' {ι : Type*} [Fintype ι] (c : ι → ℂ) (x : ι → TensorPow M)
     (w : TensorPow M) : ⁅∑ i, c i • x i, w⁆ = ∑ i, c i • ⁅x i, w⁆ := by
-  simp only [Ring.lie_def, Finset.sum_mul, Finset.mul_sum, Algebra.smul_mul_assoc,
-    Algebra.mul_smul_comm, smul_sub, Finset.sum_sub_distrib]
+  rw [sum_lie']
+  exact Finset.sum_congr rfl fun i _ => lie_smul_left' _ _ _
 
-/-- 交換子の第 2 引数についての線型性（有限和とスカラー倍）。 -/
+/-- 交換子の第 2 引数についての線型性（有限和とスカラー倍）。加法性を項の数だけ繰り返し、各項のスカラーを外へ出す。 -/
 theorem lie_sum_smul_right' {ι : Type*} [Fintype ι] (c : ι → ℂ) (x : ι → TensorPow M)
     (w : TensorPow M) : ⁅w, ∑ i, c i • x i⁆ = ∑ i, c i • ⁅w, x i⁆ := by
-  simp only [Ring.lie_def, Finset.sum_mul, Finset.mul_sum, Algebra.smul_mul_assoc,
-    Algebra.mul_smul_comm, smul_sub, Finset.sum_sub_distrib]
-
-/-- 交換子の第 1 引数についての加法性（有限和）。 -/
-theorem sum_lie' {ι : Type*} [Fintype ι] (x : ι → TensorPow M) (w : TensorPow M) :
-    ⁅∑ i, x i, w⁆ = ∑ i, ⁅x i, w⁆ := by
-  simp only [Ring.lie_def, Finset.sum_mul, Finset.mul_sum, Finset.sum_sub_distrib]
+  classical
+  induction (Finset.univ : Finset ι) using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, lie_zero_right']
+  | insert i s hi ih =>
+      rw [Finset.sum_insert hi, Finset.sum_insert hi, lie_add_right', lie_smul_right', ih]
 
 /-- **Step 1 の第 1 式** `[H_2, Z_j] = -2 Y_j`。 -/
 theorem lie_H2_Z (j : Fin M) : ⁅H2 M, Z j⁆ = (-2 : ℂ) • Y j := by
@@ -326,15 +447,15 @@ theorem lie_H2_Z (j : Fin M) : ⁅H2 M, Z j⁆ = (-2 : ℂ) • Y j := by
     _ = ∑ a : Fin M, ⁅Z a * Y a, Z j⁆ := sum_lie' _ _
     _ = ⁅Z j * Y j, Z j⁆ + ∑ a ∈ (Finset.univ : Finset (Fin M)).erase j,
           ⁅Z a * Y a, Z j⁆ := by
-          rw [← Finset.sum_erase_add Finset.univ (fun a => ⁅Z a * Y a, Z j⁆)
-            (Finset.mem_univ j), add_comm]
+          exact (Finset.add_sum_erase Finset.univ (fun a => ⁅Z a * Y a, Z j⁆)
+            (Finset.mem_univ j)).symm
     _ = ⁅Z j * Y j, Z j⁆ + ∑ _a ∈ (Finset.univ : Finset (Fin M)).erase j,
           (0 : TensorPow M) := by
           congr 1
           apply Finset.sum_congr rfl
           intro a ha
           exact lie_ZY_Z_of_ne (Finset.mem_erase.mp ha).1
-    _ = ⁅Z j * Y j, Z j⁆ + 0 := by simp only [Finset.sum_const_zero]
+    _ = ⁅Z j * Y j, Z j⁆ + 0 := by rw [finite_sum_of_zero_tensorPow_finset]
     _ = ⁅Z j * Y j, Z j⁆ := matrix_add_zero_matrix_tensorPow _
     _ = (-2 : ℂ) • Y j := lie_ZY_Z_self j
 
@@ -345,15 +466,15 @@ theorem lie_H2_Y (j : Fin M) : ⁅H2 M, Y j⁆ = (2 : ℂ) • Z j := by
     _ = ∑ a : Fin M, ⁅Z a * Y a, Y j⁆ := sum_lie' _ _
     _ = ⁅Z j * Y j, Y j⁆ + ∑ a ∈ (Finset.univ : Finset (Fin M)).erase j,
           ⁅Z a * Y a, Y j⁆ := by
-          rw [← Finset.sum_erase_add Finset.univ (fun a => ⁅Z a * Y a, Y j⁆)
-            (Finset.mem_univ j), add_comm]
+          exact (Finset.add_sum_erase Finset.univ (fun a => ⁅Z a * Y a, Y j⁆)
+            (Finset.mem_univ j)).symm
     _ = ⁅Z j * Y j, Y j⁆ + ∑ _a ∈ (Finset.univ : Finset (Fin M)).erase j,
           (0 : TensorPow M) := by
           congr 1
           apply Finset.sum_congr rfl
           intro a ha
           exact lie_ZY_Y_of_ne (Finset.mem_erase.mp ha).1
-    _ = ⁅Z j * Y j, Y j⁆ + 0 := by simp only [Finset.sum_const_zero]
+    _ = ⁅Z j * Y j, Y j⁆ + 0 := by rw [finite_sum_of_zero_tensorPow_finset]
     _ = ⁅Z j * Y j, Y j⁆ := matrix_add_zero_matrix_tensorPow _
     _ = (2 : ℂ) • Z j := lie_ZY_Y_self j
 
@@ -374,7 +495,7 @@ private theorem lie_H1Plus_Z_nonfirst (r : ℕ) (k : Fin (r + 2))
               Y (Fin.last (r + 1)) * Z 0, Z k⁆ := by rw [H1plus_eq_sub]
     _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆) -
           ⁅Y (Fin.last (r + 1)) * Z 0, Z k⁆ := by
-          rw [sub_eq_add_neg, lie_add_left', lie_neg_left', sum_lie', sub_eq_add_neg]
+          rw [lie_sub_left', sum_lie']
     _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆) - 0 := by
           rw [lie_YZ_Z_of_ne _ hk0.symm]
     _ = ∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆ :=
@@ -382,8 +503,7 @@ private theorem lie_H1Plus_Z_nonfirst (r : ℕ) (k : Fin (r + 2))
     _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Z k⁆ +
           ∑ m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
             ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆ := by
-          exact (Finset.sum_erase_add Finset.univ _ (Finset.mem_univ i)).symm.trans
-            (add_comm _ _)
+          exact (Finset.add_sum_erase Finset.univ _ (Finset.mem_univ i)).symm
     _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Z k⁆ +
           ∑ _m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
             (0 : TensorPow (r + 2)) := by
@@ -427,7 +547,7 @@ private theorem lie_H1Plus_Z_first (r : ℕ) (k : Fin (r + 2))
               Y (Fin.last (r + 1)) * Z 0, Z k⁆ := by rw [H1plus_eq_sub]
     _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆) +
           ⁅-(Y (Fin.last (r + 1)) * Z 0), Z k⁆ := by
-          rw [sub_eq_add_neg, lie_add_left', sum_lie']
+          rw [sub_eq_add_neg_tensorPow, lie_add_left', sum_lie']
     _ = (∑ _m : Fin (r + 1), (0 : TensorPow (r + 2))) +
           ⁅-(Y (Fin.last (r + 1)) * Z 0), Z k⁆ := by
           congr 1
@@ -442,7 +562,7 @@ private theorem lie_H1Plus_Z_first (r : ℕ) (k : Fin (r + 2))
     _ = -((2 : ℂ) • Y (Fin.last (r + 1))) := by rw [hk0, lie_YZ_Z_right]
     _ = (2 : ℂ) • Yflat (r + 2) (k : ℕ) := by
           rw [hkval, Yflat_zero (Nat.succ_ne_zero (r + 1))]
-          rw [hlast, smul_neg]
+          rw [hlast, smul_neg_matrix_tensorPow]
 
 /-- **Step 1 の第 3 式** `[H_1^{(+)}, Z_j] = 2 Y♭_{j-1}`。人手の添字 `j` は `finIndexToZZ M k`（`def_index_set_from_one_to_n`）で、
 延長の自然数の添字 `ι_{ℕ→ℤ}(k.val) = finIndexToZZ M k − 1_ℤ` が人手の `j − 1` である。
@@ -494,14 +614,14 @@ theorem lie_H1Plus_Z (k : Fin M) : ⁅H1plus M, Z k⁆ = (2 : ℂ) • Yflat M (
                     rw [he, hk] at h1
                     have := (hrange m).1
                     omega
-                rw [lie_YZ_Z_of_ne _ hne, smul_zero]
+                exact absurd (Fin.ext (by have := m.isLt; have := k.isLt; omega)) (Finset.mem_erase.mp hm).1
         _ = 0 + lastSign (-1) last • ⁅Y last * Z (nextSite last), Z k⁆ := by
                 rw [finite_sum_of_zero_tensorPow_finset]
         _ = lastSign (-1) last • ⁅Y last * Z (nextSite last), Z k⁆ :=
                 zero_matrix_plus_matrix_tensorPow _
         _ = (2 : ℂ) • Yflat M (k : ℕ) := by
                 rw [lastSign_of_last hlast, hnext, lie_YZ_Z_right, hk0, Yflat_zero hM.ne',
-                  smul_smul, smul_neg, ← neg_smul]
+                  scalar_multiple_is_associative_tensorPow, smul_neg_matrix_tensorPow, ← neg_smul]
                 congr 1
                 norm_num
     · have hM2 : 2 ≤ M := by omega
@@ -540,7 +660,7 @@ private theorem lie_H1Plus_Y_nonlast (r : ℕ) (k : Fin (r + 2))
               Y (Fin.last (r + 1)) * Z 0, Y k⁆ := by rw [H1plus_eq_sub]
     _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆) -
           ⁅Y (Fin.last (r + 1)) * Z 0, Y k⁆ := by
-          rw [sub_eq_add_neg, lie_add_left', lie_neg_left', sum_lie', sub_eq_add_neg]
+          rw [lie_sub_left', sum_lie']
     _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆) - 0 := by
           rw [lie_YZ_Y_of_ne _ hkLast.symm]
     _ = ∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆ :=
@@ -548,8 +668,7 @@ private theorem lie_H1Plus_Y_nonlast (r : ℕ) (k : Fin (r + 2))
     _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Y k⁆ +
           ∑ m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
             ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆ := by
-          exact (Finset.sum_erase_add Finset.univ _ (Finset.mem_univ i)).symm.trans
-            (add_comm _ _)
+          exact (Finset.add_sum_erase Finset.univ _ (Finset.mem_univ i)).symm
     _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Y k⁆ +
           ∑ _m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
             (0 : TensorPow (r + 2)) := by
@@ -596,7 +715,7 @@ private theorem lie_H1Plus_Y_last (r : ℕ) (k : Fin (r + 2))
               Y (Fin.last (r + 1)) * Z 0, Y k⁆ := by rw [H1plus_eq_sub]
     _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆) +
           ⁅-(Y (Fin.last (r + 1)) * Z 0), Y k⁆ := by
-          rw [sub_eq_add_neg, lie_add_left', sum_lie']
+          rw [sub_eq_add_neg_tensorPow, lie_add_left', sum_lie']
     _ = (∑ _m : Fin (r + 1), (0 : TensorPow (r + 2))) +
           ⁅-(Y (Fin.last (r + 1)) * Z 0), Y k⁆ := by
           congr 1
@@ -610,7 +729,7 @@ private theorem lie_H1Plus_Y_last (r : ℕ) (k : Fin (r + 2))
     _ = -⁅Y (Fin.last (r + 1)) * Z 0, Y k⁆ := lie_neg_left' _ _
     _ = -((-2 : ℂ) • Z (0 : Fin (r + 2))) := by rw [hklast, lie_YZ_Y_left]
     _ = (-2 : ℂ) • Zflat (r + 2) ((k : ℕ) + 2) := by
-          rw [hindex, Zflat_last (Nat.succ_ne_zero (r + 1)), hfirst, smul_neg]
+          rw [hindex, Zflat_last (Nat.succ_ne_zero (r + 1)), hfirst, smul_neg_matrix_tensorPow]
 
 /-- **Step 1 の第 4 式** `[H_1^{(+)}, Y_j] = -2 Z♭_{j+1}`。人手の添字 `j` は `finIndexToZZ M k`（`def_index_set_from_one_to_n`）で、
 延長の自然数の添字 `ι_{ℕ→ℤ}(k.val + 2) = finIndexToZZ M k + 1_ℤ` が人手の `j + 1` である。
@@ -645,14 +764,14 @@ theorem lie_H1Plus_Y (k : Fin M) : ⁅H1plus M, Y k⁆ = (-2 : ℂ) • Zflat M 
                 congr 1
                 apply Finset.sum_congr rfl
                 intro m hm
-                rw [lie_YZ_Y_of_ne _ (Finset.mem_erase.mp hm).1, smul_zero]
+                exact absurd (Fin.ext (by have := m.isLt; have := k.isLt; omega)) (Finset.mem_erase.mp hm).1
         _ = 0 + lastSign (-1) k • ⁅Y k * Z (nextSite k), Y k⁆ := by
                 rw [finite_sum_of_zero_tensorPow_finset]
         _ = lastSign (-1) k • ⁅Y k * Z (nextSite k), Y k⁆ :=
                 zero_matrix_plus_matrix_tensorPow _
         _ = (-2 : ℂ) • Zflat M ((k : ℕ) + 2) := by
-                rw [lastSign_of_last hk, lie_YZ_Y_left, smul_smul,
-                  show (k : ℕ) + 2 = M + 1 by omega, Zflat_last hM.ne', smul_neg,
+                rw [lastSign_of_last hk, lie_YZ_Y_left, scalar_multiple_is_associative_tensorPow,
+                  show (k : ℕ) + 2 = M + 1 by omega, Zflat_last hM.ne', smul_neg_matrix_tensorPow,
                   ← neg_smul, hnext]
                 congr 1
                 norm_num
@@ -680,7 +799,7 @@ theorem lie_H2_checkZ (ν : ℤ) :
     _ = ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • ((-2 : ℂ) • Y j) := by
           simp only [lie_H2_Z]
     _ = (-2 : ℂ) • ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • Y j := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_all]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     _ = (-2 : ℂ) • checkY M ν := rfl
 
@@ -693,9 +812,15 @@ theorem lie_H2_checkY (ν : ℤ) :
     _ = ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • ((2 : ℂ) • Z j) := by
           simp only [lie_H2_Y]
     _ = (2 : ℂ) • ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • Z j := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_all]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     _ = (2 : ℂ) • checkZ M ν := rfl
+
+/-- 有限和の最後の項を分ける（`linear_combination_splits_off_last_term`）。 -/
+private theorem sum_eq_sum_add_last_tensorPow {n : ℕ} (c : Fin (n + 1) → ℂ) (x : Fin (n + 1) → TensorPow M) :
+    ∑ k, c k • x k = ∑ i : Fin n, c (Fin.castSucc i) • x (Fin.castSucc i) + c (Fin.last n) • x (Fin.last n) := by
+  have h := linear_combination_splits_off_last_term c x
+  simpa only [matLinComb] using h
 
 /-! ## Step 3: (A) -/
 
@@ -706,7 +831,8 @@ theorem checkPhase_smul_Yflat_boundary (hM : M ≠ 0) (ν : ℤ) :
   calc checkPhase M 0 ν • Yflat M 0
       = (1 : ℂ) • Yflat M 0 := by rw [checkPhase_zero_left]
     _ = (1 : ℂ) • (-Y (lastSite M hM)) := by rw [Yflat_zero hM]
-    _ = (-1 : ℂ) • Y (lastSite M hM) := by rw [one_smul, neg_one_smul]
+    _ = -Y (lastSite M hM) := one_smul_tensorPow _
+    _ = (-1 : ℂ) • Y (lastSite M hM) := neg_eq_neg_one_smul_tensorPow _
     _ = checkPhase M (inclusionNNtoZZ M) ν • Y (lastSite M hM) := by rw [checkPhase_antiperiodic hM]
     _ = checkPhase M (inclusionNNtoZZ M) ν • Yflat M M := by
           rw [Yflat, dif_pos ⟨hM0, le_refl M⟩]
@@ -721,7 +847,7 @@ theorem lie_H1Plus_checkZ (hM : M ≠ 0) (ν : ℤ) :
   have hsumM : ∑ k : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) k) ν • Yflat (n + 1) ((k : ℕ) + 1)
       = ∑ i : Fin n, checkPhase (n + 1) (finIndexToZZ n i) ν • Yflat (n + 1) ((i : ℕ) + 1)
         + checkPhase (n + 1) (inclusionNNtoZZ (n + 1)) ν • Yflat (n + 1) (n + 1) := by
-    rw [Fin.sum_univ_castSucc]
+    rw [sum_eq_sum_add_last_tensorPow]
     -- Lean だけの段: `Fin (n+1)` の和を `Fin n` の和と最後の元に分けたときの像の対応
     -- （`castSucc i` の像は `i` の像、最後の元の像は `ι_{ℕ→ℤ}(n+1)`）
     have hcast : ∀ i : Fin n, finIndexToZZ (n + 1) (Fin.castSucc i) = finIndexToZZ n i := fun _ => rfl
@@ -752,7 +878,7 @@ theorem lie_H1Plus_checkZ (hM : M ≠ 0) (ν : ℤ) :
           ((2 : ℂ) • Yflat (n + 1) (j : ℕ)) := by simp only [lie_H1Plus_Z]
     _ = (2 : ℂ) • ∑ j : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) j) ν •
           Yflat (n + 1) (j : ℕ) := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_all]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     -- 人手の添字の付け替え `l = j - 1` と `theorem_exp_product`: 人手の `j_ℤ` は像 `finIndexToZZ (n+1) j`
     -- （`def_index_set_from_one_to_n`）で、人手の `l = j - 1` は Lean の `finIndexToZZ (n+1) j - 1_ℤ`
@@ -766,12 +892,15 @@ theorem lie_H1Plus_checkZ (hM : M ≠ 0) (ν : ℤ) :
           ring
     _ = (2 * checkPhase (n + 1) 1 ν) • ∑ j : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) j - 1) ν •
           Yflat (n + 1) (j : ℕ) := by
-          simp only [Finset.smul_sum, mul_smul]
+          rw [← scalar_multiple_is_associative_tensorPow (2 : ℂ)]
+          congr 1
+          rw [← finite_sum_smul_tensorPow_all]
+          exact Finset.sum_congr rfl fun j _ => (scalar_multiple_is_associative_tensorPow _ _ _).symm
     _ = (2 * checkPhase (n + 1) 1 ν) • ∑ k : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) k) ν •
           Yflat (n + 1) ((k : ℕ) + 1) := by
           rw [hsum0, hsumM, checkPhase_smul_Yflat_boundary hM]
           congr 1
-          exact add_comm _ _
+          exact add_comm_tensorPow _ _
     -- 人手の最後の 2 行（`1 ≤ l ≤ M` で延長を外す行と `def_half_integer_checkY`）。和の添字 `k` の人手の値は像
     -- `finIndexToZZ (n+1) k`（`def_index_set_from_one_to_n`）
     _ = (2 * checkPhase (n + 1) 1 ν) • checkY (n + 1) ν := by
@@ -787,7 +916,8 @@ theorem checkPhase_smul_Zflat_boundary (hM : M ≠ 0) (ν : ℤ) :
           rw [checkPhase_add_left]
     _ = (checkPhase M (inclusionNNtoZZ M) ν * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [Zflat_last hM]
     _ = ((-1) * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [checkPhase_antiperiodic hM]
-    _ = checkPhase M 1 ν • Z (firstSite M hM) := by rw [smul_neg, ← neg_smul]; congr 1; ring
+    _ = checkPhase M 1 ν • Z (firstSite M hM) := by
+          rw [smul_neg_matrix_tensorPow, ← neg_smul]; congr 1; ring
     _ = checkPhase M 1 ν • Zflat M 1 := by
           rw [show (1 : ℕ) = ((firstSite M hM : Fin M) : ℕ) + 1 from rfl, Zflat_succ]
 
@@ -802,7 +932,7 @@ theorem lie_H1Plus_checkY (hM : M ≠ 0) (ν : ℤ) :
   have hsumLast : ∑ k : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) k + 1) ν • Zflat (n + 1) ((k : ℕ) + 2)
       = ∑ i : Fin n, checkPhase (n + 1) (finIndexToZZ n i + 1) ν • Zflat (n + 1) ((i : ℕ) + 2)
         + checkPhase (n + 1) (inclusionNNtoZZ (n + 1) + 1) ν • Zflat (n + 1) (n + 1 + 1) := by
-    rw [Fin.sum_univ_castSucc]
+    rw [sum_eq_sum_add_last_tensorPow]
     -- Lean だけの段: `castSucc i` の像は `i` の像、最後の元の像は `ι_{ℕ→ℤ}(n+1)`
     have hcast : ∀ i : Fin n, finIndexToZZ (n + 1) (Fin.castSucc i) = finIndexToZZ n i := fun _ => rfl
     have hlast : finIndexToZZ (n + 1) (Fin.last n) = inclusionNNtoZZ (n + 1) :=
@@ -827,7 +957,7 @@ theorem lie_H1Plus_checkY (hM : M ≠ 0) (ν : ℤ) :
           ((-2 : ℂ) • Zflat (n + 1) ((j : ℕ) + 2)) := by simp only [lie_H1Plus_Y]
     _ = (-2 : ℂ) • ∑ j : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) j) ν •
           Zflat (n + 1) ((j : ℕ) + 2) := by
-          rw [Finset.smul_sum]
+          rw [← finite_sum_smul_tensorPow_all]
           exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
     -- 人手の添字の付け替え `l = j + 1` と `theorem_exp_product`: 人手の `j_ℤ` は像 `finIndexToZZ (n+1) j`
     -- （`def_index_set_from_one_to_n`）で、人手の `l = j + 1` は Lean の `finIndexToZZ (n+1) j + 1_ℤ`
@@ -841,12 +971,15 @@ theorem lie_H1Plus_checkY (hM : M ≠ 0) (ν : ℤ) :
           ring
     _ = (-2 * checkPhase (n + 1) (-1) ν) • ∑ j : Fin (n + 1),
           checkPhase (n + 1) (finIndexToZZ (n + 1) j + 1) ν • Zflat (n + 1) ((j : ℕ) + 2) := by
-          simp only [Finset.smul_sum, mul_smul]
+          rw [← scalar_multiple_is_associative_tensorPow (-2 : ℂ)]
+          congr 1
+          rw [← finite_sum_smul_tensorPow_all]
+          exact Finset.sum_congr rfl fun j _ => (scalar_multiple_is_associative_tensorPow _ _ _).symm
     _ = (-2 * checkPhase (n + 1) (-1) ν) • ∑ k : Fin (n + 1),
           checkPhase (n + 1) (finIndexToZZ (n + 1) k) ν • Zflat (n + 1) ((k : ℕ) + 1) := by
           rw [hsumLast, hsumFirst, checkPhase_smul_Zflat_boundary hM]
           congr 1
-          exact add_comm _ _
+          exact add_comm_tensorPow _ _
     -- 人手の最後の 2 行（`1 ≤ l ≤ M` で延長を外す行と `def_half_integer_checkZ`）。和の添字 `k` の人手の値は像
     -- `finIndexToZZ (n+1) k`（`def_index_set_from_one_to_n`）
     _ = (-2 * checkPhase (n + 1) (-1) ν) • checkZ (n + 1) ν := by

@@ -204,7 +204,7 @@ theorem nesting_H1Plus_checkZ_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [checkPhase_mul_neg_chain hM]
     -- `1_ℂ` は `ℂ` の積の単位元。続く人手の行 `(n-1)/2+1 = (n+1)/2` は、`n = 2k+1` と書くと両辺とも `k+1` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) • checkZ M μ := by
-        rw [mul_one]
+        rw [complex_numbers_form_a_field_mul_one]
 
 /-- **人手 (h1.z) の偶数側**: `n = 2k` のとき `(-1)^k (2K_1)^{2k} check(Z)_μ`。 -/
 theorem nesting_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
@@ -343,7 +343,7 @@ theorem nesting_H1Plus_checkY_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [checkPhase_mul_neg_chain hM]
     -- `1_ℂ` は `ℂ` の積の単位元
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) • checkY M μ := by
-        rw [mul_one]
+        rw [complex_numbers_form_a_field_mul_one]
 
 /-- **人手 (h1.y) の偶数側**: `n = 2k` のとき `(-1)^k (2K_1)^{2k} check(Y)_μ`。 -/
 theorem nesting_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
