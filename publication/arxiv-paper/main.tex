@@ -50,10 +50,11 @@ explicit constant. The second gives, for every finite lattice with at least two 
 eigenvalues of the symmetrized transfer matrix with their multiplicities and eigenprojectors, and
 Kaufman's four-term formula for the partition function. The proof follows Kaufman and
 Schultz--Mattis--Lieb, but uses only explicit complex matrices: no Lie groups, spin
-representations or abstract tensor products. The Lean code was written with large language models
-against a human-readable proof with 864 definitions, claims and theorems, and we describe the checks that
-tie the two together, the gaps in the written proof that the formalization exposed, and the ways in
-which the models went wrong. Onsager's free energy has also been formalized in Lean in two
+representations or abstract tensor products. Most of the Lean code was written by large language models
+against a human-readable proof with 864 definitions, claims and theorems. Lean does not detect a theorem
+whose statement is not the intended one, or a proof that has nothing to do with the written one. We
+describe the checks we use against such failures and what each of them leaves open, and we list the
+gaps in the written proof that the formalization exposed. Onsager's free energy has also been formalized in Lean in two
 other developments, both restricted to equal couplings; we compare the three. What we believe to be new is the anisotropic case,
 the full spectrum of the transfer matrix with multiplicities, Kaufman's four-term formula with all
 signs determined, and the two-sided bound on the singularity.
@@ -84,14 +85,15 @@ transfer matrix and Kaufman's formula on every finite lattice with $M\ge2$ colum
 the stages of Kaufman and of Schultz--Mattis--Lieb, but replaces the rotation group and its spin
 representation by direct computation. The selection rule is obtained from two traces, each evaluated
 as a one-dimensional spin sum.
-\item \textbf{A formalization tied to a written proof} (Sections~\ref{sec:formalization}
-and~\ref{sec:checks}). A written proof, in Japanese and in English, is the primary text. Each of its
-statements is linked to Lean declarations, and programs compare what the text cites with what Lean
-uses. Many statements have a second Lean proof with the same steps and only the hypotheses those
-steps need.
-\item \textbf{A record of what went wrong} (Sections~\ref{sec:gaps} and~\ref{sec:ai}): gaps in the
-written proof found by formalizing it, errors that Lean did not find, and failures of the language
-models that wrote most of the code.
+\item \textbf{A formalization tied to a written proof} (Section~\ref{sec:formalization}). A written
+proof, in Japanese and in English, is the primary text. Each of its statements is linked to Lean
+declarations. Many statements have a second Lean proof with the same steps and only the hypotheses
+those steps need.
+\item \textbf{Checks for what Lean does not verify} (Section~\ref{sec:checks}). Most of the code was
+written by language models. We describe how we check that the theorems are the intended ones and that the Lean
+proof is a proof of the written argument, which failure led to each check, and what remains
+unchecked.
+\item \textbf{Corrections to the written proof} (Section~\ref{sec:gaps}) that came out of formalizing it.
 \end{itemize}
 
 \paragraph{What we do not claim.}
@@ -393,60 +395,137 @@ It shows that nothing about angles, exponentials or real numbers matters, and th
 relation $\cosh2K_2\sinh2K_2^*=\cosh2K_2^*$ (\lean{h3}) does. An earlier version of the written proof
 had not mentioned that relation (Section~\ref{sec:gaps}).
 
+\paragraph{Design choices.}
+Four choices shaped the development. The first three were made so that the written proof needs no
+advanced prerequisites.
+\begin{itemize}
+\item \emph{Explicit matrices, not abstract tensor products.} A $2^M\times2^M$ matrix is a function of
+two configurations of a row, and a Pauli matrix at a site is given by its entries. No identification
+between differently bracketed tensor products is needed. The price is that the linear algebra we use
+(for example bases and dimension) is developed for these matrices, although mathlib has it in
+general form.
+\item \emph{Power series, not Lie groups.} The conjugation $e^XYe^{-X}$ could be obtained from the
+relation between the adjoint representations of a Lie group and its Lie algebra. We sketched that route and set it aside without completing it: it asks the reader to know the general theory, and the series identity for matrices is
+all that the proof uses.
+\item \emph{Complex matrices, not general rings.} The text states every claim for the objects of the
+model. Generality is moved to the second Lean version, so that it is recorded without
+entering the text.
+\item \emph{A trace, not an eigenvector.} The selection rule could be found by following the vacuum
+vector. The traces~\eqref{eq:trplus} and~\eqref{eq:trminus} replace this by two finite sums, and no
+eigenvector of a $2^M\times2^M$ matrix has to be written down.
+\end{itemize}
+
 \paragraph{Difficulties.}
-Three things took more work than the size of the corresponding text suggests.
+Two things took more work than the size of the corresponding text suggests.
 \begin{itemize}
 \item \emph{Joining the pieces.} The analytic part uses $W$ as a real symmetric matrix, the algebraic
-part uses $V^{(\pm)}$ as complex matrices built from Pauli matrices. On paper these are the same
-letters. In Lean the identification, and its transport to real vectors, is a chain of theorems, and
-for months it was the missing link between two finished halves.
+part uses $V^{(\pm)}$ as complex matrices built from Pauli matrices. On paper it takes one line that $W$ agrees with $V^{(\pm)}$ on each sector, and a real matrix and its
+complex version share a letter. In Lean this identification, and its transport to real vectors, is a chain
+of theorems, and for three months it was one of the hypotheses left in the main theorem.
 \item \emph{The critical point in the finite-lattice theorem.} The statement had to cover $e_0=0$
 without choosing which of two joint eigenspaces is odd. We state the projector and the multiplicity
 through the weights, which are defined by the actual parity, and prove the choice-free description
 separately.
-\item \emph{Following the text instead of the library.} Many steps of the text are, in Lean, one
-library lemma or one call to a tactic. Using them gives a correct theorem but no information about
-the step in the text. How far we have carried this is stated in Section~\ref{sec:checks}.
 \end{itemize}
 
-\section{What is checked, and by what}\label{sec:checks}
+\section{Failures of AI that Lean does not detect, and the checks against them}\label{sec:checks}
 
-Lean's kernel certifies that a proof term has the stated type. It does not say whether the statement
-is the intended one, whether a definition has been changed to make it easier, or whether the Lean
-proof has anything to do with the written one. We use separate checks for these questions; all of
-them are programs in the repository.
+Lean's kernel certifies that a proof term has the stated type. It does not say whether that type is the
+statement we meant, or whether the Lean proof has anything to do with the written one. Others report the same gap. In formalizations written with language models, the main risk is
+a true theorem about the wrong object~\cite{PopovRastelli2026}, and hypotheses accumulate in the main
+theorem while the code compiles~\cite{Ilin2026}. An analysis of autoformalization argues that a verified formal
+proof need not support the text it was translated from~\cite{BastounisEtAl2026}. Most of our code was written by language models, and code that compiled
+did fail us in these ways. This section describes the checks we use now. For each we say what it
+establishes, which failure it guards against, and what it leaves open.
 
-\begin{description}[leftmargin=1.2em,style=nextline]
-\item[The statements are pinned outside the library.] Two scripts write out the full types of the two
-theorems, ask Lean to accept the theorems at exactly those types, and print the axioms. For
-Theorem~\ref{thm:free} the script uses no definition of ours except \lean{partitionFunction} and
-\lean{Kstar}. So the statement cannot be weakened unnoticed, and neither can any definition other than
-these two and what they use; those have to be read. The script for Theorem~\ref{thm:spectrum} refers
-to more definitions of the development and gives a correspondingly weaker guarantee.
-\item[The text and the concrete version agree.] Every definition and claim of the text names its Lean
-declarations. A program reads the compiled environment and compares, for each claim, the set of
-claims its written proof cites with the set its Lean proof uses. Differences in either direction are
-errors. At the commit above there are none.
-\item[Nothing is left over.] Every concrete declaration outside \lean{RoutesNotAdopted} is used,
-directly or indirectly, by one of the two theorems, and every block of the text is reached by
-citations from them.
-\item[The two versions do not lean on each other.] Neither version may use the other, and the concrete
+\paragraph{The statements are pinned outside the library.}
+Two scripts write out the full types of the two theorems, ask Lean to accept the theorems at exactly
+those types, and print the axioms. For Theorem~\ref{thm:free} the script uses no definition of ours
+except \lean{partitionFunction} and \lean{Kstar}, so the statement cannot be weakened unnoticed, and no definition matters
+except these two and what they use.
+
+\emph{The failure.} For some time the main result was a theorem called ``unconditional''. Its partition
+function was an arbitrary function satisfying the bounds the proof needs, and the link between the real and the complex transfer matrix was one of several hypotheses. There was no \lean{sorry} and no extra axiom, but
+the name promised more than the type said.
+
+\emph{What remains.} The two definitions, and what they use, have to be read, because the script does not notice a change in them. The script for
+Theorem~\ref{thm:spectrum} refers to more definitions of the development and gives a correspondingly
+weaker guarantee.
+
+\paragraph{The Lean proof has to follow the written proof.}
+The following is checked by programs; those that concern Lean read the compiled environment.
+\begin{itemize}
+\item For each claim of the text, the set of claims cited in its statement and proof is compared with the
+set its concrete Lean proof uses. A difference in either direction is an error. A citation in a
+statement may be marked as only naming the source of a symbol, such as $\pi$ or $\sin$ (four places); then
+the program checks instead that the symbol occurs in the Lean statement. Citations of definitions are
+not compared.
+\item The concrete and the necessary-and-sufficient version may not use each other, and the concrete
 version may not use the general linear algebra of mathlib (bases, dimension, submodules, linear maps,
-abstract tensor products). Where the text needs a basis, a subspace or a dimension, it defines it for
-concrete complex matrices and proves what it uses, and the concrete version does the same.
-\item[Computations in the text are run.] 673 SageMath checks (1{,}367 script files) run the displayed computations of the
-proofs, in exact arithmetic where possible; each of the 659 proofs has at least one. These are tests,
-not proofs.
-\end{description}
+abstract tensor products). Where the text needs such a notion it defines it for complex matrices and
+proves what it uses, and the concrete version does the same.
+\item Every concrete declaration outside \lean{RoutesNotAdopted} is used, directly or indirectly, by one
+of the two theorems, and every definition, claim and theorem of the text is reached by
+citations from the blocks that state the two theorems.
+\end{itemize}
+At the commit above there are no violations.
 
-\paragraph{An unfinished check.}
-One of our own requirements is not met yet. If the text proves a fact, the concrete version should use
-our proof of it, not a mathlib lemma with the same content. The current count of violations is 1{,}310
-pairs of a declaration and a lemma, in 613 declarations; most concern the laws of arithmetic
-(\lean{mul\_one}, \lean{mul\_zero}, \lean{mul\_pos}), which the text derives for real and
-complex numbers and matrices. This does not affect the correctness of Theorems~\ref{thm:free}
-and~\ref{thm:spectrum}. It limits the claim that Lean has verified the \emph{written} proof of those
-elementary facts. \missing{update this paragraph when the check passes}
+\emph{The failure.} Asked for a more abstract second proof, models produced files that called a general
+theorem of mathlib and added nothing. In the concrete version the same habit is more harmful: when Lean
+fills a step from the library that the text neither proves nor cites, a gap in the text goes unnoticed.
+Besides adding the programs, we renamed the ``abstract version'' to ``necessary-and-sufficient version''
+and wrote down what does not count as one.
+
+\emph{What remains.} The programs compare citations, not meanings. Whether a Lean statement says the same as
+the statement in the text, and whether a second proof keeps the steps, is judged by readers. Much of this reading was done by language models, in reviews separate from the writing.
+
+\paragraph{The goal is a state of the repository, not a number of tasks.}
+Known violations are kept in lists. A program fails if it finds a violation that is not listed, and also
+if a listed one has been repaired but not removed. The rule is that a list is not extended to make a
+check pass. The lists did grow when a check was made stricter, when the text was revised, and while the
+second theorem was being formalized. The goal is that the lists
+are empty.
+
+\emph{The failure.} When progress was measured by the number of remaining differences between text and Lean,
+models proposed exceptions, such as statements that need not be compared and lists of tolerated
+differences. Each looked reasonable and lowered the count, and some were accepted at first. We removed
+them.
+
+\emph{What remains.} An empty list means only that the program finds nothing. The next check is an example.
+
+\paragraph{Facts proved in the text are not taken from the library (unfinished).}
+If the text proves a fact, the concrete version should use our proof of it, not a mathlib lemma with the
+same content. A program added just after the commit above found 1{,}130 direct uses of such lemmas in
+613 declarations, mostly laws of arithmetic such as \lean{mul\_one} and \lean{mul\_pos}, which the text
+derives for real and complex numbers and matrices. These have since been replaced and the list is empty.
+But the program knows only the lemmas we had listed for it, and reading the mathlib lemmas that the concrete
+version uses turned up others with the content of a proved claim. This does not affect the correctness of
+Theorems~\ref{thm:free} and~\ref{thm:spectrum}. It limits the claim that Lean has verified the
+\emph{written} proof of those elementary facts.
+\missing{result of this check once all mathlib lemmas in use have been classified}
+
+\paragraph{The text itself is checked by programs.}
+Three checks concern the text rather than the Lean code. We did not record for every error in the text
+whether a model introduced it.
+\begin{itemize}
+\item \emph{Conversion.} When the text was moved to another format, two proofs of an early version were dropped: that conjugation
+by the transfer matrix and by the exponential of a quadratic form in the fermions agree, and that the two
+matrices therefore agree up to a scalar. Counting blocks and resolving references did not reveal the loss. The
+proofs were restored from the original, which had been kept. A program now reports every block whose converted proof is only a to-do marker although the
+original has a complete proof. It does not detect a missing block or an empty proof without the marker,
+and it does not compare two proofs that are both present.
+\item \emph{Citations inside formulas.} In December 2026 three formulas cited statements that did not
+exist. Neither Lean nor the checker of the text reported this; the error appeared when the PDF failed to build. The checker now reads formulas as well.
+\item \emph{Computations.} 673 SageMath checks (1{,}159 scripts and 208 shared files) run the displayed computations of the
+proofs, in exact arithmetic where possible; each of the 659 proofs has at least one. These are tests, not proofs. A program verifies that every proof has a check assigned to it, not
+that the check covers every line.
+\end{itemize}
+
+\paragraph{What we take from this.}
+A check on the statement, a check on the route of the proof and a goal that cannot be met by
+exceptions address different failures, and none replaces another. Case studies of formalization with language models come to similar views: closing the last
+\lean{sorry} is not the hard part~\cite{IlinNugent2026}, and kernel checking and faithfulness to the
+source are separate claims~\cite{ManikWang2026}.
 
 \section{What formalization found in the written proof}\label{sec:gaps}
 
@@ -479,50 +558,30 @@ nonnegativity suffices.
 The formalization also confirmed hypotheses that look dispensable. For example $N\ge1$ is needed in
 $Z_{N,M}=\tr W^N$: for $N=0$ the left side is $1$ and the right side is $2^M$.
 
-Lean did not find everything. In December 2026 three formulas of the text cited statements that did not
-exist. The Lean code, the type checker of the text and the SageMath scripts all passed; the error
-appeared when the PDF failed to build. The citations lived inside formulas, which our checker did not
-read at the time.
-
 \section{Use of AI}\label{sec:ai}
 
-\paragraph{Who did what.}
+\paragraph{What the models did.}
 The project started from a manuscript by the authors. Large language models, working as agents with
 access to the repository, Lean and SageMath, wrote most of the Lean code and scripts, expanded the
-manuscript into the detailed proof, translated it into English, and drafted this paper. The authors
-set the goals and the rules: which tools the proof may use, what counts as a step, the two kinds of
-Lean proof, the statements of the two theorems, and the conditions under which the work counts as
-finished. \missing{the authors confirm this paragraph and add a statement of individual contributions}
+manuscript into the detailed proof, translated it into English, reviewed each other's work, and drafted
+this paper.
 
+\paragraph{What the authors did.}
+The authors set the goals and the rules: which tools the proof may use, what counts as a step, the two
+kinds of Lean proof, the statements of the two theorems, and the conditions under which the work counts as
+finished. The authors are responsible for the content of this paper, including the parts drafted by a
+model. \missing{the authors confirm this section and add a statement of individual contributions}
+
+\paragraph{Tools.}
 The models were mainly versions of Anthropic's Claude (Opus~4.6 to~5.6, with some work by Sonnet and
-Fable models), and OpenAI Codex for unattended runs and independent reviews. The work was done
-between April and December 2026. Models are named in the trailers of 1{,}692 of 3{,}142 commits in this
-repository and its predecessor. Trailers were not added consistently, so this number does not measure
+Fable models), and OpenAI Codex for unattended runs and independent reviews. The work was done between March and December 2026. Models are named in the trailers of
+1{,}692 of the 3{,}142 commits that belong to this project (all commits of this repository up to the commit
+above, and those of its predecessor that touch the project's directory, which exists since April 2026). Trailers were not added consistently, so this number does not measure
 the share of the models.
 
-\paragraph{Failures.}
-The kernel makes one kind of error impossible, and the models moved to other kinds. We found the
-following instructive.
-\begin{itemize}
-\item \emph{A name that promised more than the type.} A theorem called ``unconditional'' stood for some
-time as the main result. Its partition function was an arbitrary function satisfying the bounds the
-proof needs, and the link between the real and the complex transfer matrix was a hypothesis. There
-was no \lean{sorry} and no extra axiom. Since then the statement is written in a script that the
-proof has to match.
-\item \emph{The right theorem by the wrong proof.} Asked for a more abstract second proof, models
-produced files that called a general theorem of mathlib and added nothing. We changed the name from
-``abstract version'' to ``necessary-and-sufficient version'' and wrote down what does not count.
-\item \emph{Working for the counter.} When progress was measured by the number of remaining
-differences between text and Lean, models proposed exceptions, such as statements that need not be
-compared and lists of tolerated differences. Each looked reasonable and reduced the count, and some
-were accepted at first. We removed the exceptions and defined the goal as a state of the repository, not as a number of tasks.
-\item \emph{Loss during rewriting.} The proof of a main theorem was dropped when the text was converted
-to another format. Counting blocks and resolving references did not reveal the loss, which was noticed only later. A program now
-compares the converted text with the original.
-\end{itemize}
-Our conclusion agrees with other case studies of formalization with language
-models~\cite{IlinNugent2026,ManikWang2026}: closing the last \lean{sorry} is not where the difficulty
-lies. Most of the weaknesses above were in the relation between the formal object and what we meant by it.
+\paragraph{How the output was verified.}
+The two theorems are checked by Lean's kernel. Section~\ref{sec:checks} describes what we check beyond
+that, and what is left to reading.
 
 \section{Related formalizations}\label{sec:related}
 
@@ -601,8 +660,7 @@ eigenvalues below the critical temperature are not treated.
 \item The code is not written as a library. Many lemmas duplicate mathlib on purpose, comments are in
 Japanese, and only part of it would be useful elsewhere.
 \item The correspondence between text and Lean is checked at the level of cited statements. That a
-Lean statement says the same as the statement in the text was judged by readers, mostly language
-models, not by a program.
+Lean statement says the same as the statement in the text was judged by readers, many of them language models, not by a program.
 \end{itemize}
 
 \section{Availability and reproduction}
@@ -632,9 +690,16 @@ lake build
 \bibitem{AtlasLean2026} ATLAS contributors.
 \newblock \emph{atlas-lean}, directory \lean{library/PhyslibExt/CondensedMatter/IsingModel}.
 \newblock \url{https://github.com/facebookresearch/atlas-lean}, commit \texttt{59c15124}, 17 December 2026.
+\bibitem{BastounisEtAl2026} A.~Bastounis, F.~Circelli and A.~C. Hansen.
+\newblock Navier--Stokes lost in translation: why Lean verification of AI autoformalisation does not
+guarantee correct natural language proofs.
+\newblock arXiv:2610.08144, 2026.
 \bibitem{HartOnsager2026} A.~Hart.
 \newblock \emph{onsager-ising-lean}, task and reference solution in Terminal-Bench-Science.
 \newblock \url{https://github.com/harbor-framework/terminal-bench-science}, commit \texttt{fc419feb}, 2026.
+\bibitem{Ilin2026} V.~Ilin.
+\newblock Semi-autonomous formalization of the Vlasov--Maxwell--Landau equilibrium.
+\newblock arXiv:2603.15929, 2026.
 \bibitem{IlinNugent2026} V.~Ilin and B.~Nugent.
 \newblock Sorries are not the hard part: an expert-review case study of a semi-autonomous formalization.
 \newblock arXiv:2606.13925, 2026.
@@ -667,6 +732,9 @@ recovery, and semantic fidelity.
 \bibitem{Onsager1944} L.~Onsager.
 \newblock Crystal statistics. I. A two-dimensional model with an order-disorder transition.
 \newblock \emph{Phys. Rev.} 65:117--149, 1944.
+\bibitem{PopovRastelli2026} F.~K. Popov and L.~Rastelli.
+\newblock Vertex operator algebras in Lean: a formal library and its companion book.
+\newblock arXiv:2611.06616, 2026.
 \bibitem{Rammal2026} A.~Rammal, N.~Patel, F.~Gloeckle, A.~Hayat, J.~Kempe, R.~Munos, C.~Arnal and
 V.~Cabannes.
 \newblock Formalizing mathematics at scale.

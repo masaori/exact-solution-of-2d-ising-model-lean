@@ -12,6 +12,8 @@ Kaufman と Schultz–Mattis–Lieb の方法と我々の論文が対応する�
 
 先行する Lean の形式化との違いは [existing-lean-formalizations.md](existing-lean-formalizations.md) にまとめる。arXiv の論文の関連研究の節の根拠である。
 
+投稿先の要項と、同じ分野の論文の書き方は [formalization-paper-venues-and-conventions.md](formalization-paper-venues-and-conventions.md) にまとめる。原稿の構成の根拠である。
+
 PDF と原著の本文はリポジトリに入れない（著作権）。
 
 論文の対応の節は、SML と Kaufman の両方と段ごとに対応させる（2026-12-05 の代表の指示）。何を入れて何を入れないかの判定は、runbook の「入れるもの・入れないもの」が正本である。Kaufman の第2節以降は原著を読めていないので、Kaufman のファイルの第2節以降は解説論文による。
