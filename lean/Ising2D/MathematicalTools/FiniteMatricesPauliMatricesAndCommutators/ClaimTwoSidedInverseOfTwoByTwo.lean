@@ -34,6 +34,7 @@
   「逆元の一意性」でそれが `h` に等しいことは `inv_eq_detInv_smul_adjTwo`（一意性の 5 行の鎖を `h_1 → B⁻¹` で書いたもの。
   mathlib との接点は `B⁻¹` が左逆元であること `Matrix.nonsing_inv_mul` の 1 段だけ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
@@ -256,9 +257,41 @@ theorem two_sided_inverse_of_two_by_two (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B
     B * (B.det⁻¹ • adjTwo B) = 1 ∧ (B.det⁻¹ • adjTwo B) * B = 1 :=
   ⟨mul_detInv_smul_adjTwo B hB, detInv_smul_adjTwo_mul B hB⟩
 
+/-- mathlib の `B⁻¹` の定義（`Ring.inverse (det B) • adj B`）を開くと `(det B)^{-1} adj B` である。
+`Ring.inverse z`（`z ≠ 0`）は `z v = 1` なる `v` で、`multiplicative_group_of_cc` の逆元の一意性の鎖で `z⁻¹` に等しい。 -/
+private theorem mathlib_inverse_two_by_two (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B.det ≠ 0) :
+    B⁻¹ = B.det⁻¹ • adjTwo B := by
+  have hdet : Ring.inverse B.det = B.det⁻¹ := by
+    have hu : IsUnit B.det := isUnit_iff_ne_zero.2 hB
+    have h1 : Ring.inverse B.det = ((hu.unit⁻¹ : ℂˣ) : ℂ) := dif_pos hu
+    have h2 : B.det * ((hu.unit⁻¹ : ℂˣ) : ℂ) = 1 := by
+      have hu2 : ∀ w : ℂˣ, (w : ℂ) = B.det → B.det * ((w⁻¹ : ℂˣ) : ℂ) = 1 := by
+        rintro ⟨u, v, huv, hvu⟩ hw
+        exact hw ▸ huv
+      exact hu2 hu.unit hu.unit_spec
+    rw [h1]
+    generalize ((hu.unit⁻¹ : ℂˣ) : ℂ) = v at h2 ⊢
+    have h3 : B.det⁻¹ * B.det = 1 := by
+      rw [complex_numbers_form_a_field_mul_comm]
+      exact complex_mul_inv_cancel _ hB
+    calc v = 1 * v := (complex_numbers_form_a_field_one_mul v).symm
+      _ = B.det⁻¹ * B.det * v := by rw [h3]
+      _ = B.det⁻¹ * (B.det * v) := complex_numbers_form_a_field_mul_assoc _ _ _
+      _ = B.det⁻¹ := by rw [h2, complex_numbers_form_a_field_mul_one]
+  have hadj : B.adjugate = adjTwo B := by
+    ext i j
+    rw [Matrix.adjugate_apply, Matrix.det_fin_two]
+    fin_cases i <;> fin_cases j <;>
+      simp only [Matrix.updateRow_apply, Pi.single_apply, adjTwo, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, zero_ne_one,
+        one_ne_zero, if_false] <;>
+      complex_by_components
+  have hdef : B⁻¹ = Ring.inverse B.det • B.adjugate := rfl
+  rw [hdef, hdet, hadj]
+
 /-- `def_invertible_elements_of_R`（`M → 1`）の逆元の一意性の鎖 `h_1 = h_1 I = h_1(B h_2) = (h_1 B) h_2 = I h_2 = h_2` を
 `h_1 → B⁻¹`（mathlib の逆行列）、`h_2 → (det B)^{-1} adj B` で書いたもの。mathlib との接点は `B⁻¹ B = I`
-（`Matrix.nonsing_inv_mul`）の 1 段だけである。 -/
+（mathlib の `B⁻¹` の定義を `(det B)^{-1} adj B` と読む `mathlib_inverse_two_by_two`）の 1 段だけである。 -/
 theorem inv_eq_detInv_smul_adjTwo (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B.det ≠ 0) :
     B⁻¹ = B.det⁻¹ • adjTwo B :=
   calc B⁻¹
@@ -268,7 +301,11 @@ theorem inv_eq_detInv_smul_adjTwo (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B.det �
           -- `B h_2 = I`（`two_sided_inverse_of_two_by_two_with_nonzero_det`）
     _ = (B⁻¹ * B) * (B.det⁻¹ • adjTwo B) := (mat_mult_associative _ _ _).symm
           -- `mat_mult_associative`
-    _ = 1 * (B.det⁻¹ • adjTwo B) := by rw [Matrix.nonsing_inv_mul B (isUnit_iff_ne_zero.2 hB)]
+    _ = 1 * (B.det⁻¹ • adjTwo B) := by
+        have h1 : B⁻¹ * B = 1 := by
+          rw [mathlib_inverse_two_by_two B hB]
+          exact (two_sided_inverse_of_two_by_two B hB).2
+        rw [h1]
           -- `h_1 B = I`（mathlib の逆行列が左逆元であること）
     _ = B.det⁻¹ • adjTwo B := identity_matrix_mul _
           -- `identity_matrix_is_left_unit_of_mat_mult`

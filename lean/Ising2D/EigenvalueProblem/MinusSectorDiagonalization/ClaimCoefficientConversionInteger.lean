@@ -82,6 +82,12 @@ private theorem complex_mul_reorder_last_route_minus_integer (a b c : ℂ) :
     _ = a * (c * b) := by rw [complex_numbers_form_a_field_mul_comm b c]
     _ = (a * c) * b := (complex_numbers_form_a_field_mul_assoc a c b).symm
 
+/-- `2_ℂ ≠ 0_ℂ`（第 1 成分が実数 `2 ≠ 0`）。 -/
+private theorem coefficient_two_ne_zero : (2 : ℂ) ≠ 0 := by
+  intro h
+  have hre : (2 : ℝ) = 0 := congrArg Complex.re h
+  norm_num at hre
+
 /-- 本文の準備 `(i/2)^m (2k)^m = i^m k^m` を `m` の帰納法で示す。 -/
 private theorem coefficient_power_induction_route_minus_integer (k : ℂ) :
     ∀ m : ℕ, ((1 / 2 : ℂ) * Complex.I) ^ m * (2 * k) ^ m = Complex.I ^ m * k ^ m := by
@@ -104,7 +110,7 @@ private theorem coefficient_power_induction_route_minus_integer (k : ℂ) :
               complex_mul_cross_route_minus_integer _ _ _ _
       _ = (Complex.I ^ m * k ^ m) * (((1 / 2 : ℂ) * Complex.I) * (2 * k)) := by rw [ih]
       _ = (Complex.I ^ m * k ^ m) * ((Complex.I * (2 : ℂ)⁻¹) * (2 * k)) := by
-            have htwo : (2 : ℂ) ≠ 0 := by norm_num
+            have htwo : (2 : ℂ) ≠ 0 := coefficient_two_ne_zero
             rw [show (1 / 2 : ℂ) * Complex.I = Complex.I * (2 : ℂ)⁻¹ by
               calc
                 (1 / 2 : ℂ) * Complex.I = (1 * (2 : ℂ)⁻¹) * Complex.I := by

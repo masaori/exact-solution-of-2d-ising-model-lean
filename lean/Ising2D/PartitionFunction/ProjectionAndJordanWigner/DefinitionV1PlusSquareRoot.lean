@@ -57,6 +57,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -106,7 +107,7 @@ theorem c_add_c_eq_I_mul (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)�
 theorem V1plusHalf_coeff_eq (K1 : ℂ) :
     (Complex.I / 2) * K1 = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * K1 := by
   rw [complex_div_eq_mul_inv Complex.I 2 complex_two_ne_zero_by_re]
-  norm_num
+  rw [Complex.ofReal_ofNat]
 
 /-- **人手本文 `V1_plus_square_root_property`**: `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}`（`A^2 := AA`）。
 人手の主張の 9 行と 1 対 1 の `calc`（対応はファイル冒頭の表）。 -/

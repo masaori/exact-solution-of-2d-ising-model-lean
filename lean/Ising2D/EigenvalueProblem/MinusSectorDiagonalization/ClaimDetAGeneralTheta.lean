@@ -4,6 +4,7 @@
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimRelationGamma2GeneralTheta
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDetAGeneralThetaPreparations
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -19,6 +20,16 @@ private theorem det_main_neg_one_mul (z : ℂ) : (-1 : ℂ) * z = -z :=
   (congrArg (· * z) det_main_neg_one_eq_ofReal_neg_one).trans
     (complex_neg_eq_ofReal_neg_one_mul z).symm
 
+/-- 積の結合律・可換律による因子の並べ替え `z(wu) = w(zu)`。 -/
+private theorem det_main_mul_left_comm (z w u : ℂ) : z * (w * u) = w * (z * u) := by
+  rw [← complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm z w,
+    complex_numbers_form_a_field_mul_assoc]
+
+/-- 和の結合律・可換律による項の並べ替え `z + (w + u) = w + (z + u)`。 -/
+private theorem det_main_add_left_comm (z w u : ℂ) : z + (w + u) = w + (z + u) := by
+  rw [← complex_numbers_form_a_field_add_assoc, complex_numbers_form_a_field_add_comm z w,
+    complex_numbers_form_a_field_add_assoc]
+
 private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K : IsingConst) (θ : ℝ)
     (hdual : K.c2 * K.s2star = K.c2star) (a₀ : ℂ)
     (ha : a₀ = (K.c1 : ℂ) * (Real.cos θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) :
@@ -32,7 +43,8 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
           + (K.s2star : ℂ) ^ 2 * (Real.cos θ : ℂ) ^ 2 := by
   have H3 : (K.c2 : ℂ) * (K.s2star : ℂ) = (K.c2star : ℂ) := c2_mul_s2star_inclusion K hdual
   have hv : (Real.sin θ : ℂ) ^ 2 = 1 - (Real.cos θ : ℂ) ^ 2 :=
-    eq_sub_of_add_eq' (cos_sq_add_sin_sq_complex_chain θ)   -- `u^2 + v^2 = 1_ℂ` を移項
+    by
+      rw [← cos_sq_add_sin_sq_complex_chain θ]; complex_by_components   -- `u^2 + v^2 = 1_ℂ` を移項
   set c₁ : ℂ := (K.c1 : ℂ)
   set s₁ : ℂ := (K.s1 : ℂ)
   set c₂ : ℂ := (K.c2 : ℂ)
@@ -77,7 +89,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
     _ = (c₁ * c₁) * (c₂' * c₂') - 2 * c₁ * c₂' * s₁ * s₂' * u + (s₁ * s₁) * (s₂' * s₂') * (u * u)
           - (s₂' * s₂') * ((c₁ * c₁) * (u * u) - 2 * c₁ * s₁ * c₂ * u + (s₁ * s₁) * (c₂ * c₂)
               + 1 - u * u) := by
-        ac_rfl
+        simp only [complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm, det_main_mul_left_comm]
                           -- 11 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           - s₂' ^ 2 * (c₁ ^ 2 * u ^ 2 - 2 * c₁ * s₁ * c₂ * u + s₁ ^ 2 * c₂ ^ 2 + 1 - u ^ 2) := by
@@ -113,7 +125,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + ((-1) * (-1)) * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
           + (-1) * (s₁ ^ 2 * c₂ ^ 2 * s₂' ^ 2) + (-1) * (s₂' ^ 2 * 1)
           + ((-1) * (-1)) * (s₂' ^ 2 * u ^ 2) := by
-        ac_rfl
+        simp only [complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm, det_main_mul_left_comm]
                           -- 18 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + ((-1) * (-1)) * (2 * c₁ * s₁ * c₂ * s₂' ^ 2 * u)
@@ -157,7 +169,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_first_half_minus_general_theta (K
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           - c₁ ^ 2 * s₂' ^ 2 * u ^ 2 + 2 * c₁ * s₁ * (c₂ * s₂') * s₂' * u
           - s₁ ^ 2 * ((c₂ * s₂') * (c₂ * s₂')) - s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        ac_rfl
+        simp only [complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm, det_main_mul_left_comm]
                           -- 26 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = c₁ ^ 2 * c₂' ^ 2 - 2 * c₁ * c₂' * s₁ * s₂' * u + s₁ ^ 2 * s₂' ^ 2 * u ^ 2
           - c₁ ^ 2 * s₂' ^ 2 * u ^ 2 + 2 * c₁ * s₁ * (c₂ * s₂') * s₂' * u
@@ -195,7 +207,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 31 行目: `multiply_by_minus_one` を 4 箇所へ（右辺の 4 つの `(-1)z` を `-z` に戻して一致させる）
     _ = c₁ ^ 2 * c₂' ^ 2 + ((-1) * (2 * c₁ * c₂' * s₁ * s₂' * u) + (2 * c₁ * c₂' * s₁ * s₂' * u)) + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
-        ac_rfl
+        simp only [complex_numbers_form_a_field_add_assoc, complex_numbers_form_a_field_add_comm, det_main_add_left_comm]
                           -- 32 行目: `complex_numbers_form_a_field` の和の結合律・可換律
     _ = c₁ ^ 2 * c₂' ^ 2 + (-(2 * c₁ * c₂' * s₁ * s₂' * u) + (2 * c₁ * c₂' * s₁ * s₂' * u)) + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2)
           + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2 + s₂' ^ 2 * u ^ 2 := by
@@ -211,7 +223,7 @@ private theorem gamma1_sq_add_gamma2_mul_chain_second_half_minus_general_theta (
                           -- 35 行目: `complex_numbers_form_a_field` の零元
     _ = c₁ ^ 2 * c₂' ^ 2 + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2
           + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + s₂' ^ 2 * u ^ 2 := by
-        ac_rfl
+        simp only [complex_numbers_form_a_field_add_assoc, complex_numbers_form_a_field_add_comm, det_main_add_left_comm]
                           -- 36 行目: `complex_numbers_form_a_field` の和の結合律・可換律
     _ = c₁ ^ 2 * c₂' ^ 2 + (-1) * (s₁ ^ 2 * c₂' ^ 2) + (-1) * s₂' ^ 2
           + s₁ ^ 2 * s₂' ^ 2 * u ^ 2 + (-1) * (c₁ ^ 2 * s₂' ^ 2 * u ^ 2) + 1 * (s₂' ^ 2 * u ^ 2) := by

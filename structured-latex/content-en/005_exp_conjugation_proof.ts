@@ -779,8 +779,10 @@ y
    \quad (\because \binom{0}{0}=1\text{ and }\blkref{inclusion_zz_to_rr_of_one}) \\
 &= 1\cdot I\,Y\,I
    \quad (\because P^{0}:=I \text{ by convention}) \\
+&= 1\cdot Y\,I
+   \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
 &= 1\cdot Y
-   \quad (\because \text{product with the identity matrix}) \\
+   \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
 &= Y
    \quad (\because \blkref{scalar_multiple_by_one}) \\
 &= \mathrm{ad}_X^{0}(Y)
@@ -890,7 +892,7 @@ y
 &= \sum_{j=0}^{m+1}\left(\binom{m}{j-1}+\binom{m}{j}\right)X^{j}Y(-X)^{m+1-j}
    \quad (\because \text{distributivity}) \\
 &= \sum_{j=0}^{m+1}\binom{m+1}{j}X^{j}Y(-X)^{m+1-j}
-   \quad (\because \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (k \to j))
+   \quad (\because \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (k \to j)\text{ and }\blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives})
 \end{aligned}`,
       ),
       paragraph([
@@ -1476,7 +1478,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
             String.raw`\begin{aligned}
 \left\|X^{0}\,Y\,(-X)^{q}\right\|
 &= \left\|Y\,(-X)^{q}\right\|
-   \quad (\because X^{0}=I \text{ and } IY=Y) \\
+   \quad (\because X^{0}=I \text{ and } IY=Y\text{; }\blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
 &\le \|Y\|\,\left\|(-X)^{q}\right\|
    \quad (\because \text{submultiplicativity of the norm; }\blkref{matrix_norm_submultiplicativity}) \\
 &\le \|Y\|\,a^{q}
@@ -1494,7 +1496,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
             String.raw`\begin{aligned}
 \left\|X^{p}\,Y\,(-X)^{0}\right\|
 &= \left\|X^{p}\,Y\right\|
-   \quad (\because (-X)^{0}=I \text{ and } YI=Y) \\
+   \quad (\because (-X)^{0}=I \text{ and } YI=Y\text{; }\blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
 &\le \left\|X^{p}\right\|\,\|Y\|
    \quad (\because \text{submultiplicativity of the norm; }\blkref{matrix_norm_submultiplicativity}) \\
 &\le a^{p}\,\|Y\|
@@ -1511,8 +1513,10 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
           displayMath(
             String.raw`\begin{aligned}
 \left\|X^{0}\,Y\,(-X)^{0}\right\|
+&= \left\|Y\,(-X)^{0}\right\|
+   \quad (\because X^{0}=I \text{ and } IY=Y\text{; }\blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
 &= \|Y\|
-   \quad (\because X^{0}=(-X)^{0}=I \text{ and } IYI=Y) \\
+   \quad (\because (-X)^{0}=I \text{ and } YI=Y\text{; }\blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
 &= a^{0}\,\|Y\|\,a^{0}
    \quad (\because a^{0}=1)
 \end{aligned}`,

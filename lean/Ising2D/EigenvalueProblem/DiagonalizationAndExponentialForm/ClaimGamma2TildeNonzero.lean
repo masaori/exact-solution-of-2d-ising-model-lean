@@ -35,6 +35,7 @@
 * **人手証明は `μ ∈ 𝓜̌ = {1,…,M}` に限って述べているが、Lean の証明は `μ ∈ ℤ` 全体で通る**
   （`μ` の範囲はどこにも効かない）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfPositiveIsNegative
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
@@ -196,6 +197,11 @@ theorem gamma2_step1_first_equation_iff (θ : ℝ) :
                                         -- 仮定 `c_1cos θ = s_1c_2`
       _ = 0 := add_neg_cancel _         -- ℝ の加法の逆元（`x → s_1c_2`）
 
+/-- ℂ の積の結合律と可換律による並べ替え `a(bc) = b(ac)`。 -/
+private theorem gamma2_complex_mul_left_comm (a b c : ℂ) : a * (b * c) = b * (a * c) := by
+  rw [← complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm a b,
+    complex_numbers_form_a_field_mul_assoc]
+
 /-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 1**: `a(θ) := i exp(iθ)(s_2^*)_ℂ` と
 `b(θ) := (-i) exp(-iθ)((s_2^*)^{-1})_ℂ` について `a(θ)b(θ) = 1_ℂ`（人手の 13 行の鎖。`(s_2^*)^{-1}` は Step 0 の `s_2^* > 0` から定まる）。 -/
 theorem gamma2_step1_a_mul_b (θ : ℝ) :
@@ -207,11 +213,13 @@ theorem gamma2_step1_a_mul_b (θ : ℝ) :
   set r : ℂ := (P.const.s2star : ℂ) * ((P.const.s2star⁻¹ : ℝ) : ℂ)
   calc (Complex.I * e₁ * (P.const.s2star : ℂ)) * ((-Complex.I) * e₂ * ((P.const.s2star⁻¹ : ℝ) : ℂ))
       = (Complex.I * (-Complex.I)) * (e₁ * e₂) * r := by
-        simp only [r]; ring                              -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
+        simp only [r, complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm, gamma2_complex_mul_left_comm]
+                                                         -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
     _ = (Complex.I * ((-1) * Complex.I)) * (e₁ * e₂) * r := by
         rw [neg_one_mul]                                 -- `multiply_by_minus_one` の `-i := (-1_ℂ)i`
     _ = ((-1) * (Complex.I * Complex.I)) * (e₁ * e₂) * r := by
-        ring                                             -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
+        rw [gamma2_complex_mul_left_comm Complex.I (-1) Complex.I]
+                                                         -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
     _ = ((-1) * (-1)) * (e₁ * e₂) * r := by
         have hI : Complex.I * Complex.I = (-1 : ℂ) :=
           calc Complex.I * Complex.I

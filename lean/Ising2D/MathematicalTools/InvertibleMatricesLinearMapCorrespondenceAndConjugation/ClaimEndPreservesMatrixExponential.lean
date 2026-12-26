@@ -58,10 +58,9 @@ private theorem end_preserves_matrix_exponential_converges (A : TensorPow M) (f 
   have hsum : ∀ N : ℕ, endMap (∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ • A ^ n)
       = ∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ • endMap (A ^ n) := by
     intro N
-    let endHom : TensorPow M →+ ((Conf M → ℂ) → (Conf M → ℂ)) := AddMonoidHom.mk' endMap hiso.1.1
-    change endHom _ = _
-    rw [map_sum]
-    exact Finset.sum_congr rfl fun n _ => hiso.1.2.1 _ _
+    induction N with
+    | zero => rw [Finset.sum_range_one, Finset.sum_range_one, hiso.1.2.1]
+    | succ N ih => rw [Finset.sum_range_succ, hiso.1.1, ih, hiso.1.2.1, ← Finset.sum_range_succ]
   -- 中間目標: 部分和の書き換え
   have hpartial : ∀ N : ℕ, matrixExpPartialSum A N *ᵥ f
       = ∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ • (endMap A)^[n] f := by
@@ -87,22 +86,31 @@ theorem end_preserves_matrix_exponential_unique_limit (A : TensorPow M) (f : Con
     ∀ w : Conf M → ℂ,
       Tendsto (fun N => ‖WithLp.toLp 2 (∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ • (endMap A)^[n] f
         - w)‖) atTop (𝓝 0) → w = endMap (NormedSpace.exp A) f := by
-  classical
   let wN : ℕ → Conf M → ℂ := fun N =>
     ∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ • (endMap A)^[n] f
   have htarget := end_preserves_matrix_exponential_converges A f
   refine ⟨htarget, fun w hw => ?_⟩
-  have hdiag (v : Conf M → ℂ)
-      (hv : Tendsto (fun N => ‖WithLp.toLp 2 (wN N - v)‖) atTop (𝓝 0)) :
-      Tendsto (fun N => ‖Matrix.diagonal (wN N) - Matrix.diagonal v‖) atTop (𝓝 0) := by
-    have hnorm (N : ℕ) :
-        ‖Matrix.diagonal (wN N) - Matrix.diagonal v‖ = ‖WithLp.toLp 2 (wN N - v)‖ := by
-      rw [Matrix.diagonal_sub, Matrix.frobenius_norm_diagonal]
-      rfl
-    simpa only [hnorm] using hv
-  have hmatrix : Matrix.diagonal w = Matrix.diagonal (endMap (NormedSpace.exp A) f) :=
-    matrix_limit_unique (fun N => Matrix.diagonal (wN N)) _ _ (hdiag w hw) (hdiag _ htarget)
-  exact Matrix.diagonal_injective hmatrix
+  let w' := endMap (NormedSpace.exp A) f
+  -- `w - w' = (-1)(w_N - w) + (w_N - w')` に、ノルムの三角不等式とスカラー倍の式と `|-1| = 1` を当てる
+  have hbound : ∀ N, ‖WithLp.toLp 2 (w - w')‖ ≤ ‖WithLp.toLp 2 (wN N - w)‖ + ‖WithLp.toLp 2 (wN N - w')‖ := fun N => by
+    have hsplit : w - w' = (-1 : ℂ) • (wN N - w) + (wN N - w') := by
+      funext I
+      simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      complex_by_components
+    calc ‖WithLp.toLp 2 (w - w')‖
+        = ‖WithLp.toLp 2 ((-1 : ℂ) • (wN N - w) + (wN N - w'))‖ := by rw [← hsplit]
+      _ ≤ ‖WithLp.toLp 2 ((-1 : ℂ) • (wN N - w))‖ + ‖WithLp.toLp 2 (wN N - w')‖ := vector_norm_add_le _ _
+      _ = ‖WithLp.toLp 2 (wN N - w)‖ + ‖WithLp.toLp 2 (wN N - w')‖ := by
+          rw [vector_norm_smul, real_or_complex_norm_neg_one, one_mul]
+  have hsum : Tendsto (fun N => ‖WithLp.toLp 2 (wN N - w)‖ + ‖WithLp.toLp 2 (wN N - w')‖) atTop (𝓝 0) := by
+    have h := hw.add htarget
+    rwa [add_zero] at h
+  -- 非負の定数が `0` に収束する列で上から抑えられるなら、その定数は `0`
+  have hle : ‖WithLp.toLp 2 (w - w')‖ ≤ 0 := ge_of_tendsto hsum (Eventually.of_forall hbound)
+  have hzero : w - w' = 0 :=
+    (vector_norm_nonneg_and_eq_zero_iff _).2.1 (le_antisymm hle (vector_norm_nonneg_and_eq_zero_iff _).1)
+  funext I
+  exact (complex_sub_eq_zero_iff_by_components _ _).1 (congrFun hzero I)
 
 /-- **`end_preserves_matrix_exponential`**: `A ∈ Mat(2^M, ℂ)`、`f ∈ 𝓕` について
 `(end(exp(A)))(f) = lim_{N→∞} Σ_{n=0}^{N} (1/n!)(end(A)^n)(f)`。

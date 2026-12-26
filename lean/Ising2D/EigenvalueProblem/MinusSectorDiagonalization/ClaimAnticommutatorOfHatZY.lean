@@ -58,6 +58,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 
 namespace Ising2D
 
@@ -109,17 +110,7 @@ private theorem hatZY_finite_sum_of_zero_matrices (M n : ℕ) :
     simp only [Finset.univ_eq_empty, Finset.sum_empty]
   · obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero hn
     subst n
-    let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
-    let R : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ ≃+ TensorPow M :=
-      Matrix.reindexAddEquiv ℂ e.symm e.symm
-    calc
-      ∑ _j : Fin (r + 1), (0 : TensorPow M)
-          = ∑ _j : Fin (r + 1), R (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ) := by
-            simp only [R.map_zero]
-      _ = R (∑ _j : Fin (r + 1), (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ)) := by
-            rw [map_sum R]
-      _ = R 0 := by rw [finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r]
-      _ = 0 := R.map_zero
+    exact finite_sum_of_zero_matrices_tensorPow (fun _ : Fin (r + 1) => (0 : TensorPow M)) fun _ => rfl
 
 /-- （読み）本文の `anticommutator_of_Z_and_Y` の行の注「右辺の `2Iδ` を、`2_ℂ I` の `δ` 倍と書いた」:
 `(2_ℂ δ) I = δ (2_ℂ I)`（`ℂ` の積の交換律と `scalar_multiple_is_associative`）。 -/

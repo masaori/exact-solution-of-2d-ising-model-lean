@@ -14,6 +14,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTwoSidedInverseOfTwoByTwo
 
 namespace Ising2D
 
@@ -38,17 +39,8 @@ theorem hatPmat_mul_inv (P : IsingParam) (hM : 2 ≤ M) (i : HatIdx M) :
     have hdet : B.det ≠ 0 := hdiag.2.1
     let h := B.det⁻¹ • adjTwo B
     have hright : B * h = 1 := (two_sided_inverse_of_two_by_two B hdet).1
-    have hinv : B⁻¹ = h := calc
-      B⁻¹ = B⁻¹ * 1 := (mul_identity_matrix _).symm
-        -- `identity_matrix_is_right_unit_of_mat_mult`
-      _ = B⁻¹ * (B * h) := by rw [hright]
-        -- `two_sided_inverse_of_two_by_two_with_nonzero_det` の右逆元
-      _ = (B⁻¹ * B) * h := (mat_mult_associative _ _ _).symm
-        -- `mat_mult_associative`
-      _ = 1 * h := by rw [Matrix.nonsing_inv_mul B (isUnit_iff_ne_zero.2 hdet)]
-        -- `def_invertible_elements_of_R` の逆行列との接点
-      _ = h := identity_matrix_mul _
-        -- `identity_matrix_is_left_unit_of_mat_mult`
+    have hinv : B⁻¹ = h := inv_eq_detInv_smul_adjTwo B hdet
+        -- `two_sided_inverse_of_two_by_two_with_nonzero_det` の逆行列の式
     change B * B⁻¹ = 1
     calc
       B * B⁻¹ = B * h := by rw [hinv]

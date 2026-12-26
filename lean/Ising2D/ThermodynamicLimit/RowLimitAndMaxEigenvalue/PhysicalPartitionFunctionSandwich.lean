@@ -115,6 +115,7 @@
 `NecSuf/StarFixedScalarMultipleOfHermitian.lean`・`NecSuf/HermitianOfStarFixedSymmetricEntries.lean`・
 `NecSuf/ExpNegMulExp.lean`・`NecSuf/RayleighMoments.lean`）に尽きている）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimPartitionFunctionViaTransferMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
@@ -161,10 +162,9 @@ variable {M : ℕ}
 theorem physicalV1halfC_mul_self (K1 : ℝ) :
     physicalV1halfC M K1 * physicalV1halfC M K1 = V1 M K1 := by
   rw [first_transfer_matrix_pauli_form, physicalV1halfC, V1PauliForm, V1PauliForm, matExp, matExp,
-    matrix_exp_product _ _ rfl, ← add_smul]                   -- `theorem_exp_product`（`A, B → ½K_1D`。自分自身と可換）
+    matrix_exp_product _ _ rfl, ← matrix_add_smul_by_components]                   -- `theorem_exp_product`（`A, B → ½K_1D`。自分自身と可換）
   congr 2
-  push_cast
-  ring
+  complex_by_components
 
 /-! ## `Z(K_1,K_2)` を `W` のトレースとして -/
 

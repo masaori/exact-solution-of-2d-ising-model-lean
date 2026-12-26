@@ -1,5 +1,5 @@
 # 対象ラベル: ad_binomial
-# 帰納段階の三つの鎖（交換子の展開・符号の処理・和の範囲の揃え）と、Step 1 の 1·I Y I の行を一行ずつ確かめる。
+# 帰納段階の三つの鎖（交換子の展開・符号の処理・和の範囲の揃え）と、Step 1 の 1·I Y I → 1·Y I → 1·Y の行を一行ずつ確かめる。
 # X, Y の成分は QQ(i) 上の多項式環の独立な不定元（n = 1, 2。m = 0..4）。厳密等号。
 GAUSSIAN = QuadraticField(-1, "i")
 
@@ -28,7 +28,7 @@ for n in (1, 2):
     X, Y = matrix(R, n, n, g[:n * n]), matrix(R, n, n, g[n * n:])
     O, I = zero_matrix(R, n), identity_matrix(R, n)
     msum = lambda ms: sum(ms, O)
-    equal_rows([binom(0, 0) * X^0 * Y * (-X)^0, 1 * (X^0 * Y * (-X)^0), 1 * (I * Y * I), 1 * Y, Y, ad_pow(X, Y, 0)], f"n={n} Step 1")
+    equal_rows([binom(0, 0) * X^0 * Y * (-X)^0, 1 * (X^0 * Y * (-X)^0), 1 * (I * Y * I), 1 * (Y * I), 1 * Y, Y, ad_pow(X, Y, 0)], f"n={n} Step 1")
     for m in range(5):
         K = range(m + 1)
         P = {k: X^k * Y * (-X)^(m - k) for k in K}

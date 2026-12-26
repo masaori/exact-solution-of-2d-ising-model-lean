@@ -10,6 +10,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 open Matrix
@@ -140,10 +141,10 @@ theorem minusLambda_smul_Qproj_mulVec_of_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 :
           ext i
           change (∑ j, F.Qproj T i j * (lam * x j)) =
             lam * (∑ j, F.Qproj T i j * x j)
-          rw [Finset.mul_sum]
+          rw [complex_mul_finset_sum_by_components]
           apply Finset.sum_congr rfl
           intro j _
-          ring
+          complex_by_components
 
 /-- 本文の `Λ̂_ε ≠ λ` なら `Q̂_εx=0` の鎖。 -/
 theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
@@ -159,7 +160,7 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K
   have hd : d ≠ 0 := by
     intro h0
     apply hne
-    calc a = (a - lam) + lam := by ring
+    calc a = (a - lam) + lam := by complex_by_components
       _ = 0 + lam := by rw [← hd_def, h0]
       _ = lam + 0 := complex_numbers_form_a_field_add_comm 0 lam
       _ = lam := complex_numbers_form_a_field_add_zero lam

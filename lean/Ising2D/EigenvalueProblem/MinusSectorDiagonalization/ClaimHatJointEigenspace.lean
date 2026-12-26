@@ -817,7 +817,8 @@ theorem finrank_range_Qproj (T : Finset (HatIdx M)) :
     ((idempotent_sq_eq_mul_self _).trans ((F.Qproj_mul_Qproj).2 T))  -- `Q̂_ε` は Step 1 の (1) より冪等
   change (F.Qproj T).trace = _ at h
   rw [F.trace_Qproj T] at h
-  exact_mod_cast h.symm
+  have hre : ((1 : ℕ) : ℝ) = _ := Nat.cast_one.trans (congrArg Complex.re h)
+  exact (Nat.cast_injective hre).symm
 
 /-- **本文 `hat_joint_eigenspace_decomposition`**（主の宣言）: (1) `ε ≠ ε'` なら `Q̂_εQ̂_{ε'} = O`、`Q̂_εQ̂_ε = Q̂_ε`、
 (2) `Σ_ε Q̂_ε = I`、(3) `n̂_νQ̂_ε = Q̂_εn̂_ν = ε_νQ̂_ε`（`ε_ν = 1` なら `Q̂_ε`、`ε_ν = 0` なら `O`）、

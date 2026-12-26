@@ -5,6 +5,7 @@
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimMinusProjectorCommutes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -53,7 +54,7 @@ theorem epsilon_projectors_sum_to_identity (M : ℕ) :
     _ = (h * 2) * a := (complex_numbers_form_a_field_mul_assoc h 2 a).symm
     _ = a := by
           dsimp only [h]
-          have hhalf : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by norm_num
+          have hhalf : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := real_inclusion_half_by_components.symm
           rw [hhalf]
           change (((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ)) * a = a
           rw [real_inclusion_mul, show (1 / 2 : ℝ) * 2 = 1 by norm_num]

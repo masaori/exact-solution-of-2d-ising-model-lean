@@ -43,6 +43,7 @@ Lean も `negSpinConf_twice`（`def_negated_row_configuration` を 2 回と `−
 一般化できるのは、行列の列の読み取りと「行の成分が 1 つを除いて `0` なら積の成分は 1 項になる」（どちらも任意の半環・任意の有限添字の行列で成り立つ自明な事実）と、
 `{±1}` の符号反転の組合せだけである。必要十分版にしても何が本質的かについて情報を与えないので、置かない。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
@@ -100,7 +101,7 @@ Lean の `basisVec I` は `Pi.single I 1` で定義してあり（`DefinitionCon
 theorem basisVec_apply_eq_prod (I J : Conf M) :
     basisVec I J = ∏ m : Fin M, (Pi.single (I m) (1 : ℂ) : Fin 2 → ℂ) (J m) := by
   simp only [basisVec, Pi.single_apply]
-  rw [Finset.prod_boole]
+  rw [complex_finset_prod_indicator_by_components]
   simp only [Finset.mem_univ, true_implies, funext_iff]
 
 open Classical in

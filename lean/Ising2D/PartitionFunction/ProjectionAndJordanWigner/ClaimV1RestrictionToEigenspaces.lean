@@ -68,7 +68,7 @@ theorem V1_restriction_epsilon_commute_YZ (a b : Fin M) :
 （Lean の `H1JordanWigner`）とも可換。 -/
 theorem V1_restriction_epsilon_commute_H1JordanWigner : Commute (epsilon M) (H1JordanWigner M) := by
   cases M with
-  | zero => simp [H1JordanWigner]
+  | zero => exact commute_zero_matrix_by_components _          -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
   | succ r =>
     rw [H1JordanWigner]
     exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) _ fun m => by
@@ -113,7 +113,8 @@ theorem V1_restriction_endMap_sum_apply {ι : Type*} (s : Finset ι) (hs : s.Non
       rw [Finset.sum_singleton, Finset.sum_singleton]
   | cons a s ha _ ih =>
       rw [Finset.sum_cons, Finset.sum_cons,
-        congrFun ((end_is_algebra_isomorphism M).1.1 _ _) f, Pi.add_apply, ih]
+        congrFun ((end_is_algebra_isomorphism M).1.1 _ _) f, ← ih]
+      rfl                                                  -- 写像の和の値
 
 /-- 人手本文 Step 3: `εA=Aε` なら、`\hat{A}` は `η`-固有空間を保つ。
 `\hat{ε}(\hat{A}f) = \widehat{εA}f = \widehat{Aε}f = \hat{A}(\hat{ε}f) = \hat{A}(ηf) = η\hat{A}f`
@@ -158,7 +159,7 @@ theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
   -- Step 2: `ε` は `G^{(+)}` の括弧の中（境界符号を一般の `ηsign` にした `Σ lastSign ηsign m • Y_mZ_{m+1}`）とも可換
   have hH1 : Commute (epsilon M) (H1 M ηsign) := by
     cases M with
-    | zero => exact Commute.zero_right _          -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
+    | zero => exact commute_zero_matrix_by_components _          -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
     | succ r =>
       rw [H1]
       exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) _ fun m =>
@@ -204,11 +205,11 @@ theorem H1JordanWigner_mulVec_eq_H1 {ηsign η : ℂ} (hM : 2 ≤ M) (hηsign : 
       _ = (-1 : ℂ) • endMap (epsilon M) (endMap (Y m * Z (nextSite m)) f) := by
               rw [V1_restriction_endMap_smul_apply, V1_restriction_endMap_mul_apply]  -- `end` の線型性と積の保存
       _ = (-1 : ℂ) • (η • endMap (Y m * Z (nextSite m)) f) := by rw [hWf]          -- Step 3
-      _ = (-η) • endMap (Y m * Z (nextSite m)) f := by rw [smul_smul, neg_one_mul]
+      _ = (-η) • endMap (Y m * Z (nextSite m)) f := by rw [vec_smul_smul_by_components, neg_one_mul]
       _ = endMap ((-η) • (Y m * Z (nextSite m))) f :=
               (V1_restriction_endMap_smul_apply _ _ _).symm                          -- `end` の線型性
   · -- 境界でない項は両辺で同じ。係数 `lastSign ηsign m = 1` は Lean だけの書き方で、`end` の線型性で外へ出して消す
-    rw [if_neg hm, lastSign_of_not_last hm, V1_restriction_endMap_smul_apply, one_smul]
+    rw [if_neg hm, lastSign_of_not_last hm, V1_restriction_endMap_smul_apply, vec_one_smul_by_components]
 
 /-- 人手本文 Step 4: 二つの指数生成子は `η`-固有ベクトルへの作用が一致する（`\hat{G}f = \hat{G}^{(+)}f`）。 -/
 theorem V1_generators_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M) (hηsign : ηsign = -η)
@@ -253,6 +254,22 @@ theorem V1_generator_partialSums_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
   intro n _
   rw [V1_generators_pow_mulVec_eq hM hηsign hf n]
 
+/-- `(a − b) + (b − c) = a − c`（ベクトルの成分ごとの計算）。 -/
+private theorem V1_restriction_vec_sub_add_sub_cancel {ι : Type*} (a b c : ι → ℂ) : (a - b) + (b - c) = a - c := by
+  funext i
+  show (a i - b i) + (b i - c i) = a i - c i
+  complex_by_components
+
+/-- `a − b = (−1)(b − a)`（ベクトルの成分ごとの計算）。 -/
+private theorem V1_restriction_vec_sub_eq_neg_one_smul_sub {ι : Type*} (a b : ι → ℂ) : a - b = (-1 : ℂ) • (b - a) := by
+  funext i
+  show a i - b i = (-1) * (b i - a i)
+  complex_by_components
+
+/-- `|−1| = 1`（実数の絶対値へ戻す）。 -/
+private theorem V1_restriction_abs_neg_one : ‖(-1 : ℂ)‖ = 1 := by
+  rw [← Complex.ofReal_one, ← Complex.ofReal_neg, abs_basic_properties_ofReal, abs_neg, abs_one]
+
 /-- 人手本文 Step 6（`exp` への持ち上げ）。`end_preserves_matrix_exponential` を `A = G` と `A = G^{(+)}` に当てて
 `(end(exp(G)))(f) = lim_N S_N`、`(end(exp(G^{(+)})))(f) = lim_N S_N^{(+)}` を得、Step 5 の `S_N = S_N^{(+)}` から、
 同じ点列の二つの極限 `α, β` が等しいことを `matrix_norm_triangle_inequality` のノルムの非負性・三角不等式・非退化性
@@ -280,18 +297,19 @@ theorem V1_mulVec_eq_V1pm {K1 : ℝ} {ηsign η : ℂ} (hM : 2 ≤ M)
   have hle : ∀ N, ‖WithLp.toLp 2 (α - β)‖ ≤ ‖WithLp.toLp 2 (S N - α)‖ + ‖WithLp.toLp 2 (S N - β)‖ := fun N =>
     calc ‖WithLp.toLp 2 (α - β)‖
         = ‖WithLp.toLp 2 ((α - S N) + (S N - β))‖ := by
-          rw [sub_add_sub_cancel]                          -- `α − β = (α − S_N) + (S_N − β)`
+          rw [V1_restriction_vec_sub_add_sub_cancel]                        -- `α − β = (α − S_N) + (S_N − β)`
       _ ≤ ‖WithLp.toLp 2 (α - S N)‖ + ‖WithLp.toLp 2 (S N - β)‖ := vector_norm_add_le _ _
                                                            -- 三角不等式（`matrix_norm_triangle_inequality` の `K^d` の (3)）
       _ = ‖WithLp.toLp 2 (S N - α)‖ + ‖WithLp.toLp 2 (S N - β)‖ := by
           -- `matrix_norm_triangle_inequality` の `K^d` の (2) を `c = −1` に取り、`|−1| = 1`
-          rw [show α - S N = (-1 : ℂ) • (S N - α) by rw [neg_one_smul, neg_sub], vector_norm_smul,
-            norm_neg, norm_one, one_mul]
+          rw [show α - S N = (-1 : ℂ) • (S N - α) from V1_restriction_vec_sub_eq_neg_one_smul_sub _ _,
+            vector_norm_smul, V1_restriction_abs_neg_one, one_mul]
   have hzero : ‖WithLp.toLp 2 (α - β)‖ = 0 :=
     le_antisymm (ge_of_tendsto' (by simpa using hα.add hβ) hle)
       (vector_norm_nonneg_and_eq_zero_iff _).1             -- `S_N → α` かつ `S_N → β`、ノルムの非負性
   -- ノルムの非退化性（`matrix_norm_triangle_inequality` の `K^d` の (1)）: `α − β = 0`、すなわち `α = β`
-  have hαβ : α = β := sub_eq_zero.mp ((vector_norm_nonneg_and_eq_zero_iff _).2.1 hzero)
+  have hαβ : α = β := funext fun I =>
+    (complex_sub_eq_zero_iff_by_components _ _).mp (congrFun ((vector_norm_nonneg_and_eq_zero_iff _).2.1 hzero) I)
   rw [V1_in_Z_Y_epsilon hM, V1pm]
   exact hαβ
 
@@ -304,7 +322,7 @@ theorem V1_restriction_to_eigenspaces {K1 : ℝ} (hM : 2 ≤ M) {f : Conf M → 
   -- 人手 Step 3 の「`f ∈ 𝓕^{(+)}` すなわち `\hat{ε}f = f`」: `𝓕^{(+)}` の定義の `εf = f` を
   -- `end_agrees_with_matrix_vector_product`（`\hat{ε}f = εf`）で読む
   have hε : endMap (epsilon M) f = (1 : ℂ) • f := by
-    rw [endMap_eq_mulVec, one_smul]
+    rw [endMap_eq_mulVec, vec_one_smul_by_components]
     exact hf
   rw [V1plus_eq_V1pm]
   exact V1_mulVec_eq_V1pm (η := 1) hM rfl hε

@@ -224,13 +224,19 @@ theorem recover_checkY (hM : M ≠ 0) (m : Fin M) :
   simp_rw [checkY]
   exact inverse_dft_check hM Y m
 
+/-- `n ≠ 0` ならば `(n)_ℂ ≠ 0_ℂ`（第 1 成分）。 -/
+private theorem complex_natCast_ne_zero_by_components {n : ℕ} (hn : n ≠ 0) : (n : ℂ) ≠ 0 := by
+  intro h
+  have hr : (n : ℝ) = (0 : ℝ) := congrArg Complex.re h  -- 自然数と 0 の実部は定義による
+  exact hn (Nat.cast_eq_zero.mp hr)
+
 /-- **原文第 1 式**: `Z_j = (1/M) ∑_{μ=1}^{M} check(Z)_μ e^{ij θ~_μ}`。 -/
 theorem Z_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
     Z m = ((M : ℂ))⁻¹ • ∑ μ : Fin M,
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkZ M (finIndexToZZ M μ) := by
   rw [recover_checkZ hM, scalar_multiple_is_associative_tensorPow,
     complex_numbers_form_a_field_mul_comm ((M : ℂ)⁻¹) (M : ℂ),
-    multiplicative_group_of_cc_mul_inv_cancel _ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
+    multiplicative_group_of_cc_mul_inv_cancel _ (complex_natCast_ne_zero_by_components hM), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-- **原文第 2 式**: `Y_j = (1/M) ∑_{μ=1}^{M} check(Y)_μ e^{ij θ~_μ}`。 -/
@@ -239,7 +245,7 @@ theorem Y_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkY M (finIndexToZZ M μ) := by
   rw [recover_checkY hM, scalar_multiple_is_associative_tensorPow,
     complex_numbers_form_a_field_mul_comm ((M : ℂ)⁻¹) (M : ℂ),
-    multiplicative_group_of_cc_mul_inv_cancel _ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
+    multiplicative_group_of_cc_mul_inv_cancel _ (complex_natCast_ne_zero_by_components hM), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 

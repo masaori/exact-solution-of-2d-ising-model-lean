@@ -248,6 +248,12 @@ theorem recover_integerHatY (hM : 2 ≤ M) (m : Fin M) :
   simp_rw [integerHatY]                     -- `def_integer_momentum_hatY` を `N` 個の項へ同時適用
   exact inverse_dft_integer (by omega) Y m
 
+/-- `n ≠ 0` ならば `n_ℂ ≠ 0_ℂ`（第 1 成分が実数 `n ≠ 0`）。 -/
+private theorem natCast_ne_zero_of_ne_zero {n : ℕ} (hn : n ≠ 0) : (n : ℂ) ≠ 0 := by
+  intro h
+  have hre : (n : ℝ) = 0 := congrArg Complex.re h
+  exact hn (Nat.cast_eq_zero.mp hre)
+
 /-- **`recover_Z_Y_from_hat_Z_Y` の第 1 式**:
 `(M_col)_ℂ^{-1} ∑_{μ=1}^{N} exp(i(j_ℝ θ_{μ_ℤ})_ℂ) Ẑ_{μ_ℤ} = Z_{j_ℤ}`。 -/
 theorem Z_eq_inverse_dft_integer (hM : 2 ≤ M) (m : Fin M) :
@@ -256,7 +262,7 @@ theorem Z_eq_inverse_dft_integer (hM : 2 ≤ M) (m : Fin M) :
         integerHatZ M (finIndexToZZ M μ)
       = Z m := by
   rw [recover_integerHatZ hM, scalar_multiple_is_associative_tensorPow,
-    complex_inv_mul_cancel _ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
+    complex_inv_mul_cancel _ (natCast_ne_zero_of_ne_zero (by omega : M ≠ 0)), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-- **`recover_Z_Y_from_hat_Z_Y` の第 2 式**:
@@ -267,7 +273,7 @@ theorem Y_eq_inverse_dft_integer (hM : 2 ≤ M) (m : Fin M) :
         integerHatY M (finIndexToZZ M μ)
       = Y m := by
   rw [recover_integerHatY hM, scalar_multiple_is_associative_tensorPow,
-    complex_inv_mul_cancel _ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
+    complex_inv_mul_cancel _ (natCast_ne_zero_of_ne_zero (by omega : M ≠ 0)), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 end Ising2D

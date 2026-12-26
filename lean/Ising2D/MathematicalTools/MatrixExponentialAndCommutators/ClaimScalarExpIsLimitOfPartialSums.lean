@@ -43,6 +43,7 @@
   （収束の定義の読み替え）。Lean の部分和は `Finset.range (N + 1)` の上の和で、人手の `Σ_{m=0}^{N}` に当たる。
 * `K = ℂ` の宣言の名前は、これを最初に使った章「V̌' の固有値」の置き場の名前空間 `CheckFermiSetup` のまま持つ。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionScalarExp
@@ -86,7 +87,9 @@ theorem CheckFermiSetup.complex_exp_partial_sum_tendsto (z : ℂ) :
     intro N
     rw [matrixExpPartialSum, Finset.sum_range, finite_sum_of_matrices_entrywise, Finset.sum_range]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [Matrix.smul_apply, hpow, Matrix.of_apply, smul_eq_mul, inv_mul_eq_div]
+    rw [Matrix.smul_apply, hpow, Matrix.of_apply, smul_eq_mul, div_eq_mul_inv]
+    generalize z ^ (k : ℕ) = p, (((k : ℕ).factorial : ℂ))⁻¹ = q
+    complex_by_components
   -- Step 3 の 2 行目: `exp(z) = (exp([z]))_{11}`（`def_scalar_exp`）
   have hexp : NormedSpace.exp Z 0 0 = Complex.exp z := by
     rw [Complex.exp_eq_exp_ℂ]

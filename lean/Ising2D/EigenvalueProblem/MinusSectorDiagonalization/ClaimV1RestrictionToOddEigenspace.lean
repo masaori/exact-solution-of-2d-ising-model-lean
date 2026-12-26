@@ -15,6 +15,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -128,7 +129,7 @@ theorem odd_eigenspace_invariant_of_commute (r : ℕ) {A : TensorPow (r + 2)}
     (hf : f ∈ oddEigenvectors (r + 2) (by omega)) :
     A *ᵥ f ∈ oddEigenvectors (r + 2) (by omega) := by
   have hfε : endMap (epsilon (r + 2)) f = (-1 : ℂ) • f := by
-    rw [endMap_eq_mulVec, neg_one_smul]
+    rw [endMap_eq_mulVec, vec_neg_one_smul_by_components]
     exact hf
   change epsilon (r + 2) *ᵥ (A *ᵥ f) = -(A *ᵥ f)
   calc
@@ -141,7 +142,7 @@ theorem odd_eigenspace_invariant_of_commute (r : ℕ) {A : TensorPow (r + 2)}
     _ = endMap A (endMap (epsilon (r + 2)) f) :=
       (by simp only [endMap_eq_mulVec, mat_mult_associative_mulVec_tensorPow])
     _ = endMap A ((-1 : ℂ) • f) := by rw [hfε]
-    _ = endMap A (-f) := by rw [neg_one_smul]
+    _ = endMap A (-f) := by rw [vec_neg_one_smul_by_components]
     _ = -(endMap A f) := by
       simp only [endMap_eq_mulVec]
       exact oddMulVecNeg A f
@@ -219,6 +220,27 @@ theorem minus_generator_partial_sums_agree_on_odd (r : ℕ) (K1 : ℝ)
   intro k _
   rw [minus_generator_powers_agree_on_odd r K1 hf k]
 
+private theorem oddVecSubAddSubCancel {ι : Type*} (a b c : ι → ℂ) : (a - b) + (b - c) = a - c := by
+  funext i
+  change (a i - b i) + (b i - c i) = a i - c i
+  complex_by_components
+
+private theorem oddVecSubEqNegOneSmul {ι : Type*} (a b : ι → ℂ) : a - b = (-1 : ℂ) • (b - a) := by
+  funext i
+  change a i - b i = -1 * (b i - a i)
+  complex_by_components
+
+private theorem oddVecEqOfSubEqZero {ι : Type*} {a b : ι → ℂ} (h : a - b = 0) : a = b :=
+  funext fun i => (complex_sub_eq_zero_iff_by_components (a i) (b i)).mp (congrFun h i)
+
+/-- `|-1_ℂ| = √((-1)² + 0²) = 1`。 -/
+private theorem oddNormNegOne : ‖(-1 : ℂ)‖ = 1 := by
+  rw [Complex.norm_def]
+  change Real.sqrt (Complex.normSq ⟨-1, -0⟩) = 1
+  rw [Complex.normSq_mk, show (-1 : ℝ) * -1 + -0 * -0 = 1 by ring]
+  obtain ⟨h0, h1⟩ := real_sqrt_nonneg_and_sq 1 (by norm_num)
+  nlinarith
+
 /-- 本文 `V1_restriction_to_odd_eigenspace`。同じ部分和の極限の一意性を使う。 -/
 theorem V1_restriction_to_odd_eigenspace (r : ℕ) (K1 : ℝ)
     {f : Conf (r + 2) → ℂ} (hf : f ∈ oddEigenvectors (r + 2) (by omega)) :
@@ -239,16 +261,16 @@ theorem V1_restriction_to_odd_eigenspace (r : ℕ) (K1 : ℝ)
       ‖WithLp.toLp 2 (T N - α)‖ + ‖WithLp.toLp 2 (T N - β)‖ := fun N =>
     calc
       ‖WithLp.toLp 2 (α - β)‖
-          = ‖WithLp.toLp 2 ((α - T N) + (T N - β))‖ := by rw [sub_add_sub_cancel]
+          = ‖WithLp.toLp 2 ((α - T N) + (T N - β))‖ := by rw [oddVecSubAddSubCancel]
       _ ≤ ‖WithLp.toLp 2 (α - T N)‖ + ‖WithLp.toLp 2 (T N - β)‖ :=
         vector_norm_add_le _ _
       _ = ‖WithLp.toLp 2 (T N - α)‖ + ‖WithLp.toLp 2 (T N - β)‖ := by
-        rw [show α - T N = (-1 : ℂ) • (T N - α) by rw [neg_one_smul, neg_sub],
-          vector_norm_smul, norm_neg, norm_one, one_mul]
+        rw [show α - T N = (-1 : ℂ) • (T N - α) from oddVecSubEqNegOneSmul _ _,
+          vector_norm_smul, oddNormNegOne, one_mul]
   have hzero : ‖WithLp.toLp 2 (α - β)‖ = 0 :=
     le_antisymm (ge_of_tendsto' (by simpa using hα.add hβ) hle)
       (vector_norm_nonneg_and_eq_zero_iff _).1
-  have hαβ : α = β := sub_eq_zero.mp ((vector_norm_nonneg_and_eq_zero_iff _).2.1 hzero)
+  have hαβ : α = β := oddVecEqOfSubEqZero ((vector_norm_nonneg_and_eq_zero_iff _).2.1 hzero)
   calc
     V1 (r + 2) K1 *ᵥ f = endMap (V1 (r + 2) K1) f :=
       (endMap_eq_mulVec _ _).symm

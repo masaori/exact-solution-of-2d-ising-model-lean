@@ -28,11 +28,12 @@
   `nonnegative_real_square_is_monotone` で引く。`ℝ` の完備性は
   `cauchySeq_tendsto_of_complete`（`ℝ` について）で引く。
 - 人手 (2) の「`Σ_m B_m` は収束する」は部分和 `S_N := Σ_{m=0}^{N} B_m` の収束である。Lean の和 `∑'` は和の順序に依らない収束
-  （無条件収束）なので、`Σ‖B_m‖` の収束の下で部分和の収束と無条件収束が同じであること（`hasSum_iff_tendsto_nat_of_summable_norm`）で
+  （無条件収束）なので、`Σ‖B_m‖` の収束の下で部分和の収束と無条件収束が同じであること（`matrix_completeness_hasSum`）で
   人手の `S` を `∑' m, B m` と書く。この一段は人手の行ではない。
 
 必要十分版は置かない。主張はこのノルムの式についての評価と実数の完備性で、取り払える構造は無い。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
@@ -80,11 +81,13 @@ theorem matrix_completeness_sub_components (z w : 𝕂) :
     · rw [RCLike.im_eq_zero hI, RCLike.im_eq_zero hI, RCLike.im_eq_zero hI]
       exact (real_minus_zero_is_self 0).symm
   · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
-    have hinv : w + e.symm (-(e w)) = 0 := by
-      apply e.injective
-      rw [map_add, e.apply_symm_apply, complex_numbers_form_a_field_add_neg, map_zero]
-    have hneg : e (-w) = -(e w) := by
-      rw [neg_eq_of_add_eq_zero_right hinv, e.apply_symm_apply]
+    have hinv : e w + e (-w) = 0 := by
+      rw [← map_add, show w + -w = 0 by real_or_complex_by_components, map_zero]
+    have hneg : e (-w) = -(e w) :=
+      calc e (-w) = e (-w) + (e w + -(e w)) := by
+            rw [complex_numbers_form_a_field_add_neg]; complex_by_components
+        _ = (e w + e (-w)) + -(e w) := by complex_by_components
+        _ = -(e w) := by rw [hinv]; complex_by_components
     have hsub : e (z - w) = e z - e w := by
       rw [sub_eq_add_neg, map_add, hneg, sub_eq_add_neg]
     constructor
@@ -234,6 +237,60 @@ theorem matrix_completeness_cauchy (A : ℕ → Matrix n n 𝕂)
     tendsto_finsetSum (Finset.univ : Finset n) fun j _ => (ha i j).pow 2
   simpa using hsum
 
+/-- 行列ノルムの三角不等式を有限個の項に繰り返し用いる: `‖Σ_{m∈s} B_m‖ ≤ Σ_{m∈s} ‖B_m‖`。 -/
+private theorem matrix_completeness_norm_finite_sum_le (s : Finset ℕ) (B : ℕ → Matrix n n 𝕂) :
+    ‖∑ m ∈ s, B m‖ ≤ ∑ m ∈ s, ‖B m‖ := by
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, matrix_norm_of_zero_matrix]
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha]
+      exact (matrix_norm_add_le _ _).trans (add_le_add_right ih _)
+
+omit [Fintype n] in
+/-- `(A − B) + B = A`（成分ごとの四則）。 -/
+private theorem matrix_completeness_sub_add_self (A B : Matrix n n 𝕂) : A - B + B = A := by
+  ext i j
+  simp only [Matrix.add_apply, Matrix.sub_apply]
+  real_or_complex_by_components
+
+omit [Fintype n] in
+/-- `(A + B) − C = A + (B − C)`（成分ごとの四則）。 -/
+private theorem matrix_completeness_add_sub_assoc (A B C : Matrix n n 𝕂) : A + B - C = A + (B - C) := by
+  ext i j
+  simp only [Matrix.add_apply, Matrix.sub_apply]
+  real_or_complex_by_components
+
+/-- 部分和 `S_N` が `S` に収束し `Σ‖B_m‖` が収束するなら、`S` は Lean の和 `∑'` である（和の順序に依らない収束）。
+`{0,…,N}` を含む有限集合 `s` について `‖Σ_{m∈s} B_m − S‖ ≤ Σ_{m∈s, m>N} ‖B_m‖ + ‖S_N − S‖` で、右辺の第 1 項は
+`T − T_N` 以下である。 -/
+private theorem matrix_completeness_hasSum (B : ℕ → Matrix n n 𝕂) (hB : Summable fun m => ‖B m‖)
+    (S₀ : Matrix n n 𝕂) (hS₀ : Tendsto (fun N => ‖∑ m ∈ Finset.range (N + 1), B m - S₀‖) atTop (𝓝 0)) :
+    HasSum B S₀ := by
+  have hTlim : Tendsto (fun N => ∑ m ∈ Finset.range (N + 1), ‖B m‖) atTop (𝓝 (∑' m, ‖B m‖)) :=
+    hB.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
+  refine tendsto_iff_norm_sub_tendsto_zero.2 (Metric.tendsto_atTop.2 fun ε hε => ?_)
+  obtain ⟨N₁, h₁⟩ := Metric.tendsto_atTop.1 hS₀ (ε / 2) (by linarith)
+  obtain ⟨N₂, h₂⟩ := Metric.tendsto_atTop.1 hTlim (ε / 2) (by linarith)
+  refine ⟨Finset.range (max N₁ N₂ + 1), fun s hs => ?_⟩
+  have h₁' := h₁ (max N₁ N₂) (le_max_left _ _)
+  have h₂' := h₂ (max N₁ N₂) (le_max_right _ _)
+  rw [Real.dist_eq, real_minus_zero_is_self, abs_of_nonneg (norm_nonneg _)] at h₁' ⊢
+  rw [Real.dist_eq] at h₂'
+  have hsplit : ∑ m ∈ s \ Finset.range (max N₁ N₂ + 1), ‖B m‖ + ∑ m ∈ Finset.range (max N₁ N₂ + 1), ‖B m‖
+      = ∑ m ∈ s, ‖B m‖ := Finset.sum_sdiff hs
+  have htotal : ∑ m ∈ s, ‖B m‖ ≤ ∑' m, ‖B m‖ := hB.sum_le_tsum _ fun m _ => norm_nonneg _
+  have habs := (abs_lt.1 h₂').1
+  calc ‖∑ m ∈ s, B m - S₀‖
+      = ‖∑ m ∈ s \ Finset.range (max N₁ N₂ + 1), B m
+          + (∑ m ∈ Finset.range (max N₁ N₂ + 1), B m - S₀)‖ := by
+        rw [← Finset.sum_sdiff hs, matrix_completeness_add_sub_assoc]
+    _ ≤ ‖∑ m ∈ s \ Finset.range (max N₁ N₂ + 1), B m‖
+          + ‖∑ m ∈ Finset.range (max N₁ N₂ + 1), B m - S₀‖ := matrix_norm_add_le _ _
+    _ ≤ ∑ m ∈ s \ Finset.range (max N₁ N₂ + 1), ‖B m‖
+          + ‖∑ m ∈ Finset.range (max N₁ N₂ + 1), B m - S₀‖ := by
+        linarith [matrix_completeness_norm_finite_sum_le (s \ Finset.range (max N₁ N₂ + 1)) B]
+    _ < ε := by linarith
+
 /-- 人手 Step 4・Step 5（`matrix_completeness` (2)）: `Σ_m ‖B_m‖` が収束するならば、部分和 `S_N = Σ_{m=0}^{N} B_m` は
 `S := Σ_m B_m` に収束し、`‖S‖ ≤ Σ_m ‖B_m‖`。 -/
 theorem matrix_completeness_series (B : ℕ → Matrix n n 𝕂) (hB : Summable fun m => ‖B m‖) :
@@ -259,12 +316,8 @@ theorem matrix_completeness_series (B : ℕ → Matrix n n 𝕂) (hB : Summable 
     calc ‖S N - S M‖
         = ‖∑ m ∈ Finset.Ico (M + 1) (N + 1), B m‖ := by rw [hS]; dsimp only; rw [hsplit]
                                                             -- `S_N` と `S_M` の定義と、有限和の差
-      _ ≤ ∑ m ∈ Finset.Ico (M + 1) (N + 1), ‖B m‖ := by    -- 行列ノルムの三角不等式を繰り返し用いる
-          induction (Finset.Ico (M + 1) (N + 1)) using Finset.induction_on with
-          | empty => simp
-          | insert a s ha ih =>
-              rw [Finset.sum_insert ha, Finset.sum_insert ha]
-              exact (matrix_norm_add_le _ _).trans (add_le_add_right ih _)
+      _ ≤ ∑ m ∈ Finset.Ico (M + 1) (N + 1), ‖B m‖ :=     -- 行列ノルムの三角不等式を繰り返し用いる
+          matrix_completeness_norm_finite_sum_le _ _
       _ = T N - T M := by rw [hT]; dsimp only; rw [hsplitR] -- `T_N` と `T_M` の定義と、有限和の差
   -- `(S_N)` は Cauchy 列
   have hSc : ∀ ε > 0, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ M ≥ N₀, ‖S N - S M‖ < ε := by
@@ -275,24 +328,20 @@ theorem matrix_completeness_series (B : ℕ → Matrix n n 𝕂) (hB : Summable 
     · calc ‖S N - S M‖ ≤ T N - T M := hdiff N M hMN
         _ ≤ |T N - T M| := real_number_is_at_most_its_absolute_value _
         _ < ε := by rw [← Real.dist_eq]; exact hN₀ N hN M hM
-    · calc ‖S N - S M‖ = ‖S M - S N‖ := by rw [← norm_neg, neg_sub]
+    · calc ‖S N - S M‖ = ‖S M - S N‖ := matrix_norm_reversed_difference _ _
         _ ≤ T M - T N := hdiff M N hNM
         _ ≤ |T M - T N| := real_number_is_at_most_its_absolute_value _
         _ < ε := by rw [← Real.dist_eq]; exact hN₀ M hM N hN
   -- (1) より極限 `S` が存在する
   obtain ⟨S₀, hS₀⟩ := matrix_completeness_cauchy S hSc
   -- 人手の `Σ_m B_m = S` を Lean の和 `∑'` で読む（`Σ‖B_m‖` の収束の下で、部分和の収束と無条件収束は同じ）
-  have hS₀' : Tendsto (fun N => ∑ m ∈ Finset.range N, B m) atTop (𝓝 S₀) := by
-    have h1 : Tendsto S atTop (𝓝 S₀) := tendsto_iff_norm_sub_tendsto_zero.2 hS₀
-    rw [← Filter.tendsto_add_atTop_iff_nat 1]
-    exact h1
-  have hhas : HasSum B S₀ := (hasSum_iff_tendsto_nat_of_summable_norm hB).2 hS₀'
+  have hhas : HasSum B S₀ := matrix_completeness_hasSum B hB S₀ hS₀
   have htsum : ∑' m, B m = S₀ := hhas.tsum_eq
   refine ⟨hhas.summable, by rw [htsum]; exact hS₀, ?_⟩
   -- Step 5: `‖S_N‖ ≤ T_N ≤ T`
   have hbound : ∀ N, ‖S N‖ ≤ ∑' m, ‖B m‖ := by
     intro N
-    calc ‖S N‖ = ‖S N - S 0 + S 0‖ := by rw [sub_add_cancel]
+    calc ‖S N‖ = ‖S N - S 0 + S 0‖ := by rw [matrix_completeness_sub_add_self]
       _ ≤ ‖S N - S 0‖ + ‖S 0‖ := matrix_norm_add_le _ _
       _ ≤ (T N - T 0) + T 0 := add_le_add (hdiff N 0 (Nat.zero_le N)) (by simp [hS, hT])
                                                             -- 行列ノルムの三角不等式を有限回適用
@@ -304,8 +353,8 @@ theorem matrix_completeness_series (B : ℕ → Matrix n n 𝕂) (hB : Summable 
     intro N
     have h1 : ‖S₀‖ ≤ ‖S₀ - S N‖ + ‖S N‖ := by
       have := matrix_norm_add_le (S₀ - S N) (S N)          -- `S = (S − S_N) + S_N` と行列ノルムの三角不等式
-      rwa [sub_add_cancel] at this
-    have h2 : ‖S₀ - S N‖ = ‖S N - S₀‖ := by rw [← norm_neg, neg_sub]
+      rwa [matrix_completeness_sub_add_self] at this
+    have h2 : ‖S₀ - S N‖ = ‖S N - S₀‖ := matrix_norm_reversed_difference _ _
     calc ‖S₀‖
         ≤ ‖S₀ - S N‖ + ‖S N‖ := h1
       _ ≤ ‖S₀ - S N‖ + ∑' m, ‖B m‖ := add_le_add le_rfl (hbound N)   -- `‖S_N‖ ≤ T`

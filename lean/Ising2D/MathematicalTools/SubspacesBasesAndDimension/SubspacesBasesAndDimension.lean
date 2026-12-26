@@ -19,6 +19,7 @@
 `SubspacesBasesAndDimensionFromNecSuf.lean`、`def_dimension` の次元と mathlib の `Module.finrank` の一致は
 `DimensionAgreesWithFinrankFromNecSuf.lean`。各宣言の段のコメントの根拠名は人手の行の根拠のラベルである。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteSumOfMatrices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
@@ -740,7 +741,7 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [Nonempty n]
         _ = (C * P) j l := complex_numbers_form_a_field_mul_one _
     have hdiff : ((C * P) * e' l) j 0 - (e' l) j 0 = 0 := by
       simpa only [y, Matrix.sub_apply] using hy j
-    have heq : ((C * P) * e' l) j 0 = (e' l) j 0 := sub_eq_zero.mp hdiff
+    have heq : ((C * P) * e' l) j 0 = (e' l) j 0 := (complex_sub_eq_zero_iff_by_components _ _).mp hdiff
     calc
       (C * P) j l = ((C * P) * e' l) j 0 := hcol.symm
       _ = (e' l) j 0 := heq

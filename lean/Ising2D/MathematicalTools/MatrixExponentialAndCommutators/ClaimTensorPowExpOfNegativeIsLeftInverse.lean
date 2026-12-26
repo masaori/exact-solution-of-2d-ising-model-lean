@@ -20,41 +20,54 @@
   （`numberedMatrix_injective`、`def_complex_matrices`）。
 * 積・符号反転・単位行列を番号で読む（`numberedMatrix_mul`（`mat_mult`）・`numberedMatrix_neg`（`def_matrix_negation`）・
   `numberedMatrix_one`（`def_identity_matrix`））。指数を番号で読む（`numberedMatrix_matExp`。`def_exp` の級数の各項 `(k!)^{-1}A^k` は
-  積とスカラー倍だけで書かれ、番号で読むことはそれらと入れ替わり、成分ごとに連続である）。
+  積とスカラー倍だけで書かれ、番号で読むことはそれらと入れ替わり、行列のノルムを変えないので、級数の和とも入れ替わる）。
 * 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の具体版（`ClaimExpOfNegativeIsLeftInverse.lean` の
   `matrixExp_neg_mul_matrixExp`）を引く。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfNegativeIsLeftInverse
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
 import Ising2D.Representation
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.MatExpAsSeriesSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionFiniteSumOverMultiIndices
 
 namespace Ising2D
 
-open Matrix
+open Matrix Filter Topology
+
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup
 
 set_option backward.isDefEq.respectTransparency false in
 /-- 本文にブロックの無い補助（`def_exp` を番号で読む）: `A ∈ TensorPow M` の指数を `ν^{-1}`（Lean の `σ`）で番号へ移した成分の行列は、
 番号で読んだ成分の行列 `numberedMatrix σ A` の指数である（Lean だけの段の補題。番号で読むことは和・積・単位行列と入れ替わり
-（`numberedMatrix_add`・`numberedMatrix_mul`・`numberedMatrix_one`）、各成分が `A` の一つの成分なので連続であり、
-連続な環の準同型は指数の級数と入れ替わる（`NormedSpace.map_exp`））。 -/
+（`numberedMatrix_add`・`numberedMatrix_mul`・`numberedMatrix_one`）、行列のノルムを変えないので、
+`exp(A)` の級数の有限和の収束（`matExp_hasSum`）を番号で読んだものが `numberedMatrix σ A` の級数の収束である）。 -/
 theorem numberedMatrix_matExp {M n : ℕ} {σ : Fin n → Conf M}
     (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
     (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) (A : TensorPow M) :
     numberedMatrix σ (matExp A) = NormedSpace.exp (numberedMatrix σ A) := by
-  letI : NormedRing (TensorPow M) := Matrix.linftyOpNormedRing
-  letI : NormedAlgebra ℚ (TensorPow M) := Matrix.linftyOpNormedAlgebra
-  haveI : CompleteSpace (TensorPow M) := (inferInstance : CompleteSpace (Conf M → Conf M → ℂ))
-  letI : NormedRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.linftyOpNormedRing
-  let f : TensorPow M →+* Matrix (Fin n) (Fin n) ℂ :=
-    { toFun := numberedMatrix σ
-      map_one' := numberedMatrix_one hσ
-      map_mul' := numberedMatrix_mul hord hσ
-      map_zero' := Matrix.ext fun _ _ => rfl
-      map_add' := numberedMatrix_add }
-  have hf : Continuous f :=
-    continuous_pi fun i => continuous_pi fun k =>
-      (continuous_apply (σ k)).comp (continuous_apply (σ i))
-  exact NormedSpace.map_exp f hf A
+  have hpow : ∀ m : ℕ, numberedMatrix σ (A ^ m) = numberedMatrix σ A ^ m := by
+    intro m
+    induction m with
+    | zero => rw [pow_zero, pow_zero, numberedMatrix_one hσ]
+    | succ m ih => rw [pow_succ, pow_succ, numberedMatrix_mul hord hσ, ih]
+  -- 番号で読んでも行列のノルムは変わらない（`def_matrix_norm` の二重の和に番号を付ける）
+  have hnorm (B : TensorPow M) : ‖numberedMatrix σ B‖ = ‖B‖ := by
+    rw [matrix_norm_eq_sqrt_sum_sq, matrix_norm_eq_sqrt_sum_sq,
+      finset_sum_conf_real_eq_finite_sum_over_multi_indices M n hord σ hσ]
+    refine congrArg Real.sqrt (Finset.sum_congr rfl fun i _ => ?_)
+    rw [finset_sum_conf_real_eq_finite_sum_over_multi_indices M n hord σ hσ]
+    rfl
+  -- 有限和を番号で読む
+  have hfin (s : Finset ℕ) : ∑ k ∈ s, ((k.factorial : ℂ))⁻¹ • numberedMatrix σ A ^ k
+      = numberedMatrix σ (∑ k ∈ s, ((k.factorial : ℂ))⁻¹ • A ^ k) := by
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty]; rfl
+    | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, ih, numberedMatrix_add, ← hpow a]; rfl
+  have hsum : HasSum (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • numberedMatrix σ A ^ k) (numberedMatrix σ (matExp A)) := by
+    refine tendsto_iff_norm_sub_tendsto_zero.2 ((tendsto_iff_norm_sub_tendsto_zero.1 (matExp_hasSum A)).congr fun s => ?_)
+    rw [hfin s, ← hnorm]
+    rfl
+  rw [matrix_exp_eq_tsum, hsum.tsum_eq]
 
 /-- **`exp_of_negative_is_left_inverse`**（`Mat(2^M, ℂ)`）: `exp(-A)exp(A) = I`（`A ∈ TensorPow M`）。 -/
 theorem matExp_neg_mul_matExp_tensorPow {M : ℕ} (A : TensorPow M) : matExp (-A) * matExp A = 1 := by

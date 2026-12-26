@@ -49,12 +49,19 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
 variable {M : ℕ}
 
 /-! ## テンソル積の反交換に関する一般補題 -/
+
+/-- `A + (-A) = O`（`def_matrix_sum`・`def_matrix_negation` の成分ごとに `z + (-z) = 0_ℂ`）。 -/
+private theorem matrix_add_neg_self_by_components (A : TensorPow M) : A + -A = 0 := by
+  ext i j
+  simp only [Matrix.add_apply, Matrix.neg_apply, Matrix.zero_apply]
+  complex_by_components
 
 /-- **原文の計算の一般化**。
 
@@ -80,7 +87,7 @@ theorem siteProd_anticomm_of_single_site
         simpa only [Pi.mul_apply, Function.update_self, ← neg_eq_neg_one_smul_matrix] using hj
       · simpa only [Pi.mul_apply, Function.update_of_ne hij] using hcomm i hij
     rw [hfam, siteProd_update_smul, Function.update_eq_self, ← neg_eq_neg_one_smul_tensorPow]
-  rw [hswap, add_neg_cancel]
+  rw [hswap, matrix_add_neg_self_by_components]
 
 /-! ## Jordan–Wigner 文字列の反交換関係 -/
 
@@ -148,7 +155,7 @@ theorem jw_anticomm (μ ν : Fin M) (A B : Matrix (Fin 2) (Fin 2) ℂ)
           simpa only [Pi.mul_apply, Function.update_self, ← neg_eq_neg_one_smul_matrix] using hj
         · simpa only [Pi.mul_apply, Function.update_of_ne hi] using hcomm i hi
       rw [hfam, siteProd_update_smul, Function.update_eq_self, ← neg_eq_neg_one_smul_tensorPow]
-    rw [hswap, add_neg_cancel]
+    rw [hswap, matrix_add_neg_self_by_components]
   · -- `μ = ν`: 食い違うのはサイト `μ`（`A` と `B`）
     have he : μ = ν := hinj μ ν h
     refine siteProd_anticomm_of_single_site _ _ μ ?_ ?_
@@ -218,7 +225,7 @@ theorem anticomm_Z_Z (μ ν : Fin M) :
   · have he : μ = ν := (finIndexToZZ_bijective_onto_index_set M).1 μ ν h
     have h1 : Z μ * Z ν = 1 := by rw [he, Z_eq_siteProd]; exact jw_sq ν pauliZ pauliZ_mul_pauliZ
     have h2 : Z ν * Z μ = 1 := by rw [he, Z_eq_siteProd]; exact jw_sq ν pauliZ pauliZ_mul_pauliZ
-    rw [h1, h2, deltaM_of_image_eq μ ν h, complex_numbers_form_a_field_mul_one, two_smul]
+    rw [h1, h2, deltaM_of_image_eq μ ν h, complex_numbers_form_a_field_mul_one, matrix_two_smul_by_components]
   · have h0 : Z μ * Z ν + Z ν * Z μ = 0 := by
       simpa only [Z_eq_siteProd] using
         jw_anticomm μ ν pauliZ pauliZ pauliZ_mul_pauliX pauliZ_mul_pauliX
@@ -244,7 +251,7 @@ theorem anticomm_Y_Y (μ ν : Fin M) :
   · have he : μ = ν := (finIndexToZZ_bijective_onto_index_set M).1 μ ν h
     have h1 : Y μ * Y ν = 1 := by rw [he, Y_eq_siteProd]; exact jw_sq ν pauliY pauliY_mul_pauliY
     have h2 : Y ν * Y μ = 1 := by rw [he, Y_eq_siteProd]; exact jw_sq ν pauliY pauliY_mul_pauliY
-    rw [h1, h2, deltaM_of_image_eq μ ν h, complex_numbers_form_a_field_mul_one, two_smul]
+    rw [h1, h2, deltaM_of_image_eq μ ν h, complex_numbers_form_a_field_mul_one, matrix_two_smul_by_components]
   · have h0 : Y μ * Y ν + Y ν * Y μ = 0 := by
       simpa only [Y_eq_siteProd] using
         jw_anticomm μ ν pauliY pauliY pauliY_mul_pauliX pauliY_mul_pauliX

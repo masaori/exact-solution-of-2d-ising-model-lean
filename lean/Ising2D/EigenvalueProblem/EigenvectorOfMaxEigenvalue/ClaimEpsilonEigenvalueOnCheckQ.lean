@@ -33,6 +33,7 @@
 (1)（`η_ε` の存在）だけ**である。(2) の Step 1・Step 2 は必要十分版
 （環の計算だけ）で閉じており、1 次元性を使わない。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimIndexSkippingMapProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -145,6 +146,20 @@ private theorem mulVec_smul_from_matrix (a : ℂ) (A : TensorPow M) (q : Conf M 
 
 /-! ## 原文 (1): `im Q̌_ε` は 1 次元 -/
 
+/-- 体 `ℂ` は零因子を持たない（`complex_numbers_form_a_field` の乗法の逆元・結合律・可換律・単位元）。 -/
+private theorem epsilon_complex_no_zero_divisors (z w : ℂ) (hz : z ≠ 0) (h : z * w = 0) : w = 0 := by
+  obtain ⟨y, _, hy⟩ := complex_numbers_form_a_field_chain_exists_inv z hz
+  calc w = 1 * w := (complex_numbers_form_a_field_one_mul w).symm
+    _ = (y * z) * w := by rw [hy]
+    _ = y * (z * w) := complex_numbers_form_a_field_mul_assoc _ _ _
+    _ = y * 0 := by rw [h]
+    _ = 0 := by complex_by_components
+
+/-- `(n)_ℂ = 1_ℂ` ならば `n = 1`（第 1 成分）。 -/
+private theorem natCast_eq_one_by_components {n : ℕ} (h : (n : ℂ) = 1) : n = 1 := by
+  have hr : (n : ℝ) = (1 : ℝ) := congrArg Complex.re h  -- 自然数と 1 の実部は定義による
+  exact Nat.cast_eq_one.mp hr
+
 /-- **原文 `check_joint_eigenspace_decomposition` (4) の帰結**:
 `tr(Q̌_ε) = 1` と冪等性から、行列列の像の次元は 1。 -/
 theorem finrank_range_Qproj (T : Finset (Fin M)) :
@@ -152,7 +167,7 @@ theorem finrank_range_Qproj (T : Finset (Fin M)) :
       (image_of_matrix_is_subspace (F.Qproj T)) = 1 := by
   have h := trace_of_idempotent (card_conf_is_at_least_one M) (F.Qproj T) ((F.Qproj_mul_Qproj).2 T)
   rw [F.trace_Qproj T] at h                                -- (4) の `tr(Q̌_ε) = 1`
-  exact_mod_cast h.symm
+  exact natCast_eq_one_by_components h.symm
 
 /-- **原文 (1) の冒頭**: `dim_ℂ im Q̌_ε = 1` なので `im Q̌_ε = ℂq` なる `q ≠ 0` が取れ、`q ∈ im Q̌_ε` なので `q = Q̌_ε x` なる
 `x` が取れる。三つ目の成分が「`im Q̌_ε = ℂq`」の `⊆`（`Q̌_ε y = zq` なる `z ∈ ℂ` が取れること）である。
@@ -244,7 +259,7 @@ theorem eta_mul_eta_sub_one_smul_generator {q : Conf M → ℂ} {η : ℂ} (hq2 
       = (η * η) • q - (1 : ℂ) • q := smul_sub_smul_confVec_from_matrix _ _ _
                                                         -- `difference_of_scalar_multiples_of_one_matrix`
     _ = q - (1 : ℂ) • q := by rw [← hq2]                -- 上の式変形の `q = (ηη)q`
-    _ = q - q := by rw [one_smul]                       -- `scalar_multiple_by_one`
+    _ = q - q := by rw [vec_one_smul_by_components]                       -- `scalar_multiple_by_one`
     _ = 0 := (vec_sub_eq_zero_iff_tensorPow q q).mpr rfl
                                                         -- `matrix_difference_zero_iff_equal`（`⟸`。数ベクトル）
 
@@ -272,9 +287,9 @@ theorem eta_mem_of_mul_self_sub_one {η : ℂ} (hηη : η * η - 1 = 0) : η = 
       _ = η * η + (-1) := by rw [complex_zero_plus_is_original] -- `complex_zero_plus_is_original`（`z → -1`）
       _ = η * η - 1 := (sub_eq_add_neg _ _).symm        -- `def_complex_difference`（`z → ηη`、`w → 1`）を右辺から左辺へ
       _ = 0 := hηη                                      -- 上で示した `ηη − 1 = 0`
-  rcases mul_eq_zero.1 hfac with h | h                  -- 体 `ℂ` では `η − 1 = 0` または `η + 1 = 0`
-  · exact Or.inl (sub_eq_zero.1 h)
-  · exact Or.inr (eq_neg_of_add_eq_zero_left h)
+  rcases or_iff_not_imp_left.2 fun hz => epsilon_complex_no_zero_divisors _ _ hz hfac with h | h                  -- 体 `ℂ` では `η − 1 = 0` または `η + 1 = 0`
+  · exact Or.inl ((complex_sub_eq_zero_iff_by_components _ _).1 h)
+  · exact Or.inr (complex_eq_neg_of_add_eq_zero_by_components _ _ h)
 
 /-- `q ≠ 0` なら `aq = bq ⇒ a = b`（人手の「`εq = ηq` なる `η ∈ ℂ` が一意に定まる（`q ≠ 0`）」）。
 `q_k ≠ 0` となる成分を取り、その成分で `ℂ` の積を約す（`def_matrix_scalar_multiple`・`complex_numbers_form_a_field`）。 -/
@@ -287,7 +302,10 @@ theorem smul_generator_cancel {q : Conf M → ℂ} (hq0 : q ≠ 0) {a b : ℂ} (
     have := congrFun h k
     rwa [Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul] at this
                                                         -- `def_matrix_scalar_multiple` の第 `k` 成分
-  exact mul_right_cancel₀ hk hk'
+  have h0 : q k * (a - b) = 0 := by
+    rw [show q k * (a - b) = a * q k - b * q k by complex_by_components, hk']
+    exact complex_sub_self_by_components _
+  exact (complex_sub_eq_zero_iff_by_components a b).mp (epsilon_complex_no_zero_divisors _ _ hk h0)
 
 /-- **原文 (1)** の「`x ∈ ℂ^{2^{M_col}}` について `(εQ̌_ε)x = (ηQ̌_ε)x`」の 9 行の鎖（`Q̌_ε x = cq` の `c` は仮定 `hspan` から取る）。 -/
 theorem epsilon_mul_Qproj_mulVec {T : Finset (Fin M)} {q : Conf M → ℂ} {η : ℂ}
@@ -358,7 +376,9 @@ theorem exists_eta_with_generator (T : Finset (Fin M)) :
     have := congrFun hO k
     rwa [Pi.smul_apply, smul_eq_mul, confVec_zero_apply] at this
                                                         -- 上の式の第 `k` 成分（`def_matrix_scalar_multiple`・`def_zero_matrix`）
-  have hηη : η * η - 1 = 0 := (mul_eq_zero.1 hk0).resolve_right hk
+  have hηη : η * η - 1 = 0 := by
+    rw [complex_numbers_form_a_field_mul_comm] at hk0
+    exact epsilon_complex_no_zero_divisors _ _ hk hk0
                                                         -- `complex_numbers_form_a_field` より `ℂ` は体
   exact ⟨η, eta_mem_of_mul_self_sub_one hηη,
     F.epsilon_mul_Qproj_eq_smul_of_mulVec (F.epsilon_mul_Qproj_mulVec hspan hεq), q, hq0, hqfix, hεq⟩
@@ -440,7 +460,7 @@ theorem ann_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} (hn : 
     _ = q - F.nOp μ *ᵥ q := by rw [identity_matrix_mulVec_tensorPow]
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = q - 0 := by rw [hn]                             -- 上の `ň_μ q = 0`
-    _ = q := sub_zero q                                 -- `matrix_minus_zero_matrix`
+    _ = q := vec_sub_zero_by_components q                                 -- `matrix_minus_zero_matrix`
 
 /-- **原文 (2) Step 1**: `ψ̌_μ^† q ≠ 0`。上の 2 本の鎖と、仮に `ψ̌_μ^† q = 0` とした背理法の 3 行の鎖。 -/
 theorem cre_mulVec_generator_ne_zero {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) {q : Conf M → ℂ}
@@ -611,7 +631,7 @@ theorem defFactor_mulVec_generator_of_notMem {T : Finset (Fin M)} {μ : Fin M} (
     _ = q - F.nOp μ *ᵥ q := by rw [identity_matrix_mulVec_tensorPow]
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = q - 0 := by rw [hn]                             -- Step 1 の `ň_μ q = 0`
-    _ = q := sub_zero q                                 -- `matrix_minus_zero_matrix`
+    _ = q := vec_sub_zero_by_components q                                 -- `matrix_minus_zero_matrix`
 
 /-- **原文 (2) Step 2** の `Π'q = q` の 6 行の鎖。 -/
 theorem omittingDefFactor_mulVec_generator {r : ℕ} (F : CheckFermi (r + 2)) {T : Finset (Fin (r + 2))}

@@ -44,6 +44,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -117,7 +118,7 @@ theorem expPhasePositive_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
       _ = Complex.exp (((((n : ℤ) : ℝ) : ℂ) *
           (Complex.I * (((((2 : ℝ) * Real.pi * (t : ℝ)) / (M : ℝ) : ℝ) : ℂ))))) := by
               congr 1
-              ring
+              complex_by_components
       _ = Complex.exp (Complex.I *
           (((((2 : ℝ) * Real.pi * (t : ℝ)) / (M : ℝ) : ℝ) : ℂ))) ^ n :=
             complex_exp_of_natural_number_multiple_is_power n _

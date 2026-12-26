@@ -14,6 +14,7 @@
 必要十分版は置かない。理由は章 011 の `ThermodynamicLimit/RowLimitAndMaxEigenvalue/DefinitionRayleighSup.lean` と同じで、
 `sSup` は ℝ の完備性そのものであり、ほどく余地がないこと。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
@@ -91,7 +92,8 @@ theorem star_finset_sum_of_complex {ι : Type*} (s : Finset ι) (f : ι → ℂ)
     star (∑ i ∈ s, f i) = ∑ i ∈ s, star (f i) := by
   classical
   refine Finset.induction_on s ?_ ?_
-  · rw [Finset.sum_empty, Finset.sum_empty, star_zero]
+  · rw [Finset.sum_empty, Finset.sum_empty]
+    exact Complex.ext rfl (by ring : -(0 : ℝ) = 0)            -- `\overline{0_ℂ} = (0, -0) = 0_ℂ`
   · intro a s ha ih
     rw [Finset.sum_insert ha, Finset.sum_insert ha, complex_conjugate_of_add, ih]
 
@@ -114,11 +116,11 @@ private theorem dotProduct_mulVec_eq_vecMul_dotProduct {n : Type*} [Fintype n] [
     u ⬝ᵥ (B *ᵥ w) = (u ᵥ* B) ⬝ᵥ w :=
   calc u ⬝ᵥ (B *ᵥ w)
       = ∑ i, u i * ∑ k, B i k * w k := rfl
-    _ = ∑ i, ∑ k, u i * (B i k * w k) := Finset.sum_congr rfl fun i _ => Finset.mul_sum _ _ _
+    _ = ∑ i, ∑ k, u i * (B i k * w k) := Finset.sum_congr rfl fun i _ => complex_mul_finset_sum_by_components _ _ _
     _ = ∑ i, ∑ k, (u i * B i k) * w k :=
         Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ =>
           (complex_numbers_form_a_field_mul_assoc _ _ _).symm
-    _ = ∑ k, ∑ i, (u i * B i k) * w k := Finset.sum_comm
+    _ = ∑ k, ∑ i, (u i * B i k) * w k := complex_finset_sum_comm_by_components _ _ _
     _ = ∑ k, (∑ i, u i * B i k) * w k := Finset.sum_congr rfl fun k _ => by
         obtain ⟨m, hm⟩ : ∃ m, Fintype.card n = m + 1 :=
           Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero

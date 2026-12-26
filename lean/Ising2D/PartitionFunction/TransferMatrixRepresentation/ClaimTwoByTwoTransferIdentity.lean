@@ -181,7 +181,12 @@ theorem inv_factorial_eq_real_inclusion (m : ℕ) :
   have h : ((1 / (m.factorial : ℝ) : ℝ) : ℂ) * (m.factorial : ℂ) = 1 := by
     rw [← Complex.ofReal_natCast, real_inclusion_mul,
       one_div_mul_cancel (Nat.cast_ne_zero.2 m.factorial_ne_zero), Complex.ofReal_one]
-  exact (eq_inv_of_mul_eq_one_left h).symm
+  have hz : (m.factorial : ℂ) ≠ 0 := by
+    rw [← Complex.ofReal_natCast]
+    exact fun h0 => Nat.cast_ne_zero.2 m.factorial_ne_zero (congrArg Complex.re h0)
+  refine (complex_mul_right_cancel_by_components hz (h.trans ?_)).symm
+  rw [show (m.factorial : ℂ)⁻¹ * (m.factorial : ℂ) = (m.factorial : ℂ) * (m.factorial : ℂ)⁻¹ by complex_by_components,
+    complex_mul_inv_cancel _ hz]
 
 /-- 人手の中間目標「指数級数の各項の成分」: `((m!)^{-1} B_τ^m)_{ij} = (1/m! · τ^m · β^{(m)}_{ij})_ℂ`。人手の 6 行の鎖と同じ順で、
 2〜4 行目は `real_smul_pauliX_pow_apply` にまとめてある。最後の行は実数の `1/m! · τ^m = τ^m/m!` である。 -/

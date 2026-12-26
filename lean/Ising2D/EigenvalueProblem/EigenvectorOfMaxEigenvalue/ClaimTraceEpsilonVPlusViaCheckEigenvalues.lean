@@ -357,7 +357,11 @@ theorem checkH_ofReal (F : CheckFermi M) : ((F.checkH : ℝ) : ℂ) = F.eta Fins
   unfold checkH
   rcases (F.epsilon_eigenvalue_on_check_Q.1 Finset.univ).2.1 with h | h   -- `epsilon_eigenvalue_on_check_Q` (1) の `η_{(1,…,1)} ∈ {±1}`
   · rw [if_pos h, Complex.ofReal_one, h]
-  · have hne : F.eta Finset.univ ≠ 1 := by rw [h]; norm_num
+  · have hne : F.eta Finset.univ ≠ 1 := by
+      rw [h]
+      intro h1
+      have hr : (-1 : ℝ) = 1 := congrArg Complex.re h1     -- 第 1 成分
+      linarith
     rw [if_neg hne, Complex.ofReal_neg, Complex.ofReal_one, h]
 
 end CheckFermi

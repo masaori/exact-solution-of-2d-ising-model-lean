@@ -44,6 +44,7 @@
   `matrix_smul_zero_matrix`・`matrix_add_zero_matrix`・`finite_sum_of_zero_matrices` を引く。`finite_sum_of_zero_matrices` は
   和の添字を `Fin (r + 1)` に取るので、`Finset.range` の上の和を `Finset.sum_range` で `Fin` の上の和に読んでから引く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Matrix.Normed
@@ -165,6 +166,29 @@ theorem one_eq_oneByOneReal_one : (1 : Matrix (Fin 1) (Fin 1) ℝ) = oneByOneRea
                                                       -- 単位行列の対角成分は `1`
 
 /-- 本文 `scalar_exp_zero` の準備（`K = ℝ`）: 部分和 `S_N([0]_ℝ) = [1]_ℝ`。 -/
+private theorem one_by_one_real_one_smul (A : Matrix (Fin 1) (Fin 1) ℝ) : (1 : ℝ) • A = A := by
+  ext i j
+  rw [Matrix.smul_apply, smul_eq_mul, one_mul]
+
+/-- 実行列の零行列の和とスカラー倍（成分は実数の `r · 0 = 0` と `x + 0 = x`）。 -/
+private theorem one_by_one_real_smul_zero (r : ℝ) : r • (0 : Matrix (Fin 1) (Fin 1) ℝ) = 0 := by
+  ext i j
+  rw [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply, real_times_zero_is_zero]
+
+private theorem one_by_one_real_add_zero (A : Matrix (Fin 1) (Fin 1) ℝ) : A + 0 = A := by
+  ext i j
+  rw [Matrix.add_apply, Matrix.zero_apply, add_zero]
+
+private theorem one_by_one_real_sum_of_zero (r : ℕ) :
+    ∑ _m ∈ Finset.range (r + 1), (0 : Matrix (Fin 1) (Fin 1) ℝ) = 0 := by
+  induction r with
+  | zero => rw [Finset.sum_range_one]
+  | succ r ih => rw [Finset.sum_range_succ, ih, one_by_one_real_add_zero]
+
+private theorem one_by_one_real_sub_self (A : Matrix (Fin 1) (Fin 1) ℝ) : A - A = 0 := by
+  ext i j
+  rw [Matrix.sub_apply, Matrix.zero_apply, sub_self]
+
 theorem oneByOne_zero_partial_exp_sum_real (N : ℕ) :
     ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℝ))⁻¹ • (oneByOneReal (0 : ℝ)) ^ m
       = oneByOneReal 1 := by
@@ -175,7 +199,7 @@ theorem oneByOne_zero_partial_exp_sum_real (N : ℕ) :
                                                       -- 1 項だけの和はその項
       _ = ((Nat.factorial 0 : ℝ))⁻¹ • (1 : Matrix (Fin 1) (Fin 1) ℝ) := by rw [pow_zero]
                                                       -- 行列の冪の定義 `A^0 := I`（`def_exp`）
-      _ = 1 := by rw [Nat.factorial_zero, inclusion_zz_to_rr_of_one, inv_one, one_smul]
+      _ = 1 := by rw [Nat.factorial_zero, inclusion_zz_to_rr_of_one, inv_one, one_by_one_real_one_smul]
                                                       -- `0! = 1`
       _ = oneByOneReal 1 := one_eq_oneByOneReal_one
                                                       -- `I = [I_{11}]_ℝ = [1]_ℝ`
@@ -184,22 +208,23 @@ theorem oneByOne_zero_partial_exp_sum_real (N : ℕ) :
         = ((Nat.factorial 0 : ℝ))⁻¹ • (oneByOneReal (0 : ℝ)) ^ 0
             + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℝ))⁻¹ • (oneByOneReal (0 : ℝ)) ^ (m + 1) := by
-          rw [Finset.sum_range_succ', add_comm]       -- 第 0 項を分ける
+          rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos _), Finset.sum_Ico_eq_sum_range]
+          simp only [Nat.zero_add, Nat.succ_sub_one, Nat.add_comm 1]  -- 第 0 項を分ける
       _ = ((Nat.factorial 0 : ℝ))⁻¹ • (1 : Matrix (Fin 1) (Fin 1) ℝ)
             + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℝ))⁻¹ • (oneByOneReal (0 : ℝ)) ^ (m + 1) := by
           rw [pow_zero]                               -- 行列の冪の定義 `A^0 := I`（`def_exp`）
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℝ))⁻¹ • (oneByOneReal (0 : ℝ)) ^ (m + 1) := by
-          rw [Nat.factorial_zero, inclusion_zz_to_rr_of_one, inv_one, one_smul]
+          rw [Nat.factorial_zero, inclusion_zz_to_rr_of_one, inv_one, one_by_one_real_one_smul]
                                                       -- `0! = 1`
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℝ))⁻¹ • (0 : Matrix (Fin 1) (Fin 1) ℝ) := by
           simp_rw [oneByOneReal_zero_pow_succ] -- 上の `[0]_ℝ^m = O`（`m ≥ 1`）
       _ = 1 + ∑ _m ∈ Finset.range (n + 1), (0 : Matrix (Fin 1) (Fin 1) ℝ) := by
-          simp_rw [smul_zero]                         -- 零行列のスカラー倍は零行列
-      _ = 1 + 0 := by rw [Finset.sum_const_zero]      -- 零行列どうしの和は零行列
-      _ = 1 := add_zero _                             -- 零行列は行列の加法の単位元
+          simp_rw [one_by_one_real_smul_zero]         -- 零行列のスカラー倍は零行列
+      _ = 1 + 0 := by rw [one_by_one_real_sum_of_zero n] -- 零行列どうしの和は零行列
+      _ = 1 := one_by_one_real_add_zero _             -- 零行列は行列の加法の単位元
       _ = oneByOneReal 1 := one_eq_oneByOneReal_one
                                                       -- `I = [I_{11}]_ℝ = [1]_ℝ`
 
@@ -218,7 +243,7 @@ theorem oneByOne_exp_zero_real : NormedSpace.exp (oneByOneReal (0 : ℝ)) = oneB
           congrArg (fun A => ‖A - oneByOneReal (1 : ℝ)‖) (oneByOne_zero_partial_exp_sum_real N)
                                                       -- `N = 0` と `N ≥ 1` の部分和の鎖
       _ = ‖(0 : Matrix (Fin 1) (Fin 1) ℝ)‖ := by
-          rw [sub_self _]                             -- 行列の差は成分ごと
+          rw [one_by_one_real_sub_self]               -- 行列の差は成分ごと
       _ = 0 := (matrix_norm_nonneg_and_eq_zero_iff _).2.mpr rfl
                                                       -- `matrix_norm_triangle_inequality` (1)
   -- 値が 0 の定数の実数列は 0 に収束するので、`def_matrix_norm` の意味で `S_N([0]_ℝ) → [1]_ℝ`
@@ -252,7 +277,8 @@ theorem real_exp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (x : ι 
   · have h : Real.exp 0 * Real.exp 0 = Real.exp 0 * 1 := by
       rw [← real_exp_add_of_exp_product, add_zero, mul_one]
     rw [Finset.sum_empty, Finset.prod_empty]
-    exact mul_left_cancel₀ (Real.exp_ne_zero 0) h                -- 本文の範囲外（項の無い和）
+    have h0 : Real.exp 0 ≠ 0 := fun h0 => by linarith [Real.add_one_le_exp 0]
+    exact mul_left_cancel₀ h0 h                -- 本文の範囲外（項の無い和）
   · induction hs using Finset.Nonempty.cons_induction with
     | singleton a => rw [Finset.sum_singleton, Finset.prod_singleton]   -- 1 項の和は両辺とも `exp(x_a)`
     | cons a s ha hs ih =>
@@ -362,8 +388,8 @@ theorem oneByOne_zero_partial_exp_sum_complex (N : ℕ) :
                                                       -- 1 項だけの和はその項
       _ = ((Nat.factorial 0 : ℂ))⁻¹ • (1 : Matrix (Fin 1) (Fin 1) ℂ) := by rw [pow_zero]
                                                       -- 行列の冪の定義 `A^0 := I`（`def_exp`）
-      _ = 1 := by rw [Nat.factorial_zero, ← Complex.ofReal_natCast 1, inclusion_zz_to_rr_of_one, ← complex_one_eq_ofReal_one,
-            inv_one, matrix_one_smul]
+      _ = 1 := by rw [Nat.factorial_zero, ← Complex.ofReal_natCast 1,
+            complex_ofReal_inv_components _ (Nat.cast_ne_zero.mpr Nat.one_ne_zero), inclusion_zz_to_rr_of_one, inv_one, ← complex_one_eq_ofReal_one, matrix_one_smul]
                                                       -- `0! = 1`
       _ = oneByOneComplex 1 := one_eq_oneByOneComplex_one
                                                       -- `I = [I_{11}]_ℂ = [1]_ℂ`
@@ -380,8 +406,8 @@ theorem oneByOne_zero_partial_exp_sum_complex (N : ℕ) :
           rw [pow_zero]                               -- 行列の冪の定義 `A^0 := I`（`def_exp`）
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (oneByOneComplex (0 : ℂ)) ^ (m + 1) := by
-          rw [Nat.factorial_zero, ← Complex.ofReal_natCast 1, inclusion_zz_to_rr_of_one, ← complex_one_eq_ofReal_one,
-            inv_one, matrix_one_smul]
+          rw [Nat.factorial_zero, ← Complex.ofReal_natCast 1,
+            complex_ofReal_inv_components _ (Nat.cast_ne_zero.mpr Nat.one_ne_zero), inclusion_zz_to_rr_of_one, inv_one, ← complex_one_eq_ofReal_one, matrix_one_smul]
                                                       -- `0! = 1`
       _ = 1 + ∑ m ∈ Finset.range (n + 1),
                 (((m + 1).factorial : ℂ))⁻¹ • (0 : Matrix (Fin 1) (Fin 1) ℂ) := by

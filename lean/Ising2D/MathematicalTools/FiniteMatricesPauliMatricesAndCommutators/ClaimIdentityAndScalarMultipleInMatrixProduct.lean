@@ -22,6 +22,7 @@
   `kroneckerDelta_self`・`kroneckerDelta_of_ne`（`def_kronecker_delta`）である。
 * 人手の `m, n, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -91,7 +92,7 @@ theorem smul_mul_matrix_apply {m n p : ℕ} (a : ℂ) (A : Matrix (Fin m) (Fin n
     _ = ∑ j, (a * A i j) * B j k := by simp only [matrix_smul_apply] -- `def_matrix_scalar_multiple`
     _ = ∑ j, a * (A i j * B j k) := by
         simp only [complex_numbers_form_a_field_mul_assoc]                          -- `complex_numbers_form_a_field` の積の結合律
-    _ = a * ∑ j, A i j * B j k := (Finset.mul_sum _ _ _).symm       -- 分配律
+    _ = a * ∑ j, A i j * B j k := (complex_mul_finset_sum_by_components _ _ _).symm       -- 分配律
     _ = a * (A * B) i k := by rw [matrix_mul_apply_sum]             -- `mat_mult`
     _ = (a • (A * B)) i k := (matrix_smul_apply _ _ _ _).symm       -- `def_matrix_scalar_multiple`
 
@@ -113,7 +114,7 @@ theorem mul_smul_matrix_apply {m n p : ℕ} (a : ℂ) (A : Matrix (Fin m) (Fin n
         simp only [complex_numbers_form_a_field_mul_comm _ a]                        -- `complex_numbers_form_a_field` の積の交換律
     _ = ∑ j, a * (A i j * B j k) := by
         simp only [complex_numbers_form_a_field_mul_assoc]                          -- `complex_numbers_form_a_field` の積の結合律
-    _ = a * ∑ j, A i j * B j k := (Finset.mul_sum _ _ _).symm       -- 分配律
+    _ = a * ∑ j, A i j * B j k := (complex_mul_finset_sum_by_components _ _ _).symm       -- 分配律
     _ = a * (A * B) i k := by rw [matrix_mul_apply_sum]             -- `mat_mult`
     _ = (a • (A * B)) i k := (matrix_smul_apply _ _ _ _).symm       -- `def_matrix_scalar_multiple`
 

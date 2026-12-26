@@ -56,19 +56,21 @@ noncomputable def epsProjPlus (M : ℕ) : TensorPow M :=
 本文の鎖の各行と 1 対 1 に対応する（`scalar_multiple_is_associative` は `TensorPow M` の具体版 `scalar_multiple_is_associative_tensorPow`）。 -/
 theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
   -- `ℂ` の数の等式 `(1/2)·(1/2) = 1/4`（包含で写した実数の積を `real_inclusion_preserves_product` で読む）
+  have hinc : ((1 / 4 : ℝ) : ℂ) = 1 / 4 := by
+    rw [real_inclusion_div_by_components 1 4 (by norm_num), Complex.ofReal_one, Complex.ofReal_ofNat]
   have hquarter : (1 / 2 : ℂ) * (1 / 2 : ℂ) = (1 / 4 : ℂ) :=
     calc (1 / 2 : ℂ) * (1 / 2 : ℂ)
-        = ((1 / 2 : ℝ) : ℂ) * ((1 / 2 : ℝ) : ℂ) := by norm_num        -- 包含で写した実数 `1/2`
+        = ((1 / 2 : ℝ) : ℂ) * ((1 / 2 : ℝ) : ℂ) := by rw [real_inclusion_half_by_components] -- 包含で写した実数 `1/2`
       _ = (((1 / 2) * (1 / 2) : ℝ) : ℂ) := real_inclusion_mul _ _     -- `real_inclusion_preserves_product`
-      _ = ((1 / 4 : ℝ) : ℂ) := by norm_num                             -- `ℝ` での `1/2·1/2 = 1/4`
-      _ = (1 / 4 : ℂ) := by norm_num                                   -- 包含で写した実数 `1/4`
+      _ = ((1 / 4 : ℝ) : ℂ) := by rw [show (1 / 2 : ℝ) * (1 / 2) = 1 / 4 by norm_num]                             -- `ℝ` での `1/2·1/2 = 1/4`
+      _ = (1 / 4 : ℂ) := hinc                                          -- 包含で写した実数 `1/4`
   -- `ℂ` の数の等式 `(1/4)·2 = 1/2`
   have hhalf : (1 / 4 : ℂ) * (2 : ℂ) = (1 / 2 : ℂ) :=
     calc (1 / 4 : ℂ) * (2 : ℂ)
-        = ((1 / 4 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by norm_num              -- 包含で写した実数 `1/4`・`2`
+        = ((1 / 4 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by rw [hinc, Complex.ofReal_ofNat] -- 包含で写した実数 `1/4`・`2`
       _ = (((1 / 4) * 2 : ℝ) : ℂ) := real_inclusion_mul _ _            -- `real_inclusion_preserves_product`
-      _ = ((1 / 2 : ℝ) : ℂ) := by norm_num                             -- `ℝ` での `1/4·2 = 1/2`
-      _ = (1 / 2 : ℂ) := by norm_num                                   -- 包含で写した実数 `1/2`
+      _ = ((1 / 2 : ℝ) : ℂ) := by rw [show (1 / 4 : ℝ) * 2 = 1 / 2 by norm_num]                             -- `ℝ` での `1/4·2 = 1/2`
+      _ = (1 / 2 : ℂ) := real_inclusion_half_by_components                               -- 包含で写した実数 `1/2`
   calc epsProjPlus M * epsProjPlus M
       = ((1 / 2 : ℂ) • (1 + epsilon M)) * ((1 / 2 : ℂ) • (1 + epsilon M)) := rfl
                                                         -- `def_epsilon_projectors`
@@ -98,7 +100,7 @@ theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
                                                         -- `def_matrix_sum` による成分ごとの加法の可換性
     _ = (1 / 4 : ℂ) • ((2 : ℂ) • (1 + epsilon M)) :=
           congrArg (fun Y : TensorPow M => (1 / 4 : ℂ) • Y)
-            (Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_smul_apply, two_mul])
+            (Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_smul_apply, complex_two_mul_by_components])
                                                         -- `def_matrix_sum` と `def_matrix_scalar_multiple` により成分ごとに `z + z = 2z`
     _ = ((1 / 4 : ℂ) * (2 : ℂ)) • (1 + epsilon M) :=
           scalar_multiple_is_associative_tensorPow _ _ _  -- `scalar_multiple_is_associative`
@@ -186,9 +188,11 @@ theorem epsProjPlus_mulVec_eq_self {f : Conf M → ℂ} (hf : epsilon M *ᵥ f =
     epsProjPlus M *ᵥ f = f := by
   have hhalf : (1 / 2 : ℂ) * 2 = 1 := by                  -- `real_inclusion_preserves_product` と `ℝ` での `1/2·2 = 1`
     calc (1 / 2 : ℂ) * 2
-        = ((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by norm_num
+        = ((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by
+          rw [real_inclusion_half_by_components, Complex.ofReal_ofNat]
       _ = (((1 / 2) * 2 : ℝ) : ℂ) := real_inclusion_mul _ _
-      _ = 1 := by norm_num
+      _ = ((1 : ℝ) : ℂ) := by rw [show (1 / 2 : ℝ) * 2 = 1 by norm_num]
+      _ = 1 := Complex.ofReal_one
   calc epsProjPlus M *ᵥ f
       = ((1 / 2 : ℂ) • (1 + epsilon M)) *ᵥ f := rfl              -- `def_epsilon_projectors`
     _ = (1 / 2 : ℂ) • ((1 + epsilon M) *ᵥ f) :=
@@ -199,7 +203,7 @@ theorem epsProjPlus_mulVec_eq_self {f : Conf M → ℂ} (hf : epsilon M *ᵥ f =
           rw [identity_matrix_mulVec_tensorPow]                   -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = (1 / 2 : ℂ) • (f + f) := by rw [hf]                       -- 仮定 `ε f = f`
     _ = (1 / 2 : ℂ) • ((2 : ℂ) • f) := by
-          rw [two_smul]                                           -- `def_matrix_sum` と `def_matrix_scalar_multiple` により成分ごとに `z + z = 2z`
+          rw [vec_two_smul_by_components]                                           -- `def_matrix_sum` と `def_matrix_scalar_multiple` により成分ごとに `z + z = 2z`
     _ = ((1 / 2 : ℂ) * 2) • f :=
           scalar_multiple_is_associative_confVec _ _ _            -- `scalar_multiple_is_associative`
     _ = (1 : ℂ) • f := by rw [hhalf]

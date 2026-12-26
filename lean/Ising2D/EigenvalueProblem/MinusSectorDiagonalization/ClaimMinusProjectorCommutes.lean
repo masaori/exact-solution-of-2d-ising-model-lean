@@ -15,6 +15,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -66,6 +67,11 @@ private theorem projectorNegMulVec {M : ℕ} (A : TensorPow M) (v : Conf M → �
   simpa only [projectorColumns, Matrix.mul_apply, Matrix.neg_apply,
     Matrix.mulVec, dotProduct, Pi.neg_apply] using h
 
+/-- `(1/4)_ℂ = 1_ℂ / 4_ℂ`。 -/
+private theorem minusProjector_quarter : ((1 / 4 : ℝ) : ℂ) = 1 / 4 := by
+  have h := real_inclusion_div_by_components 1 4 (by norm_num)
+  rwa [Complex.ofReal_one, Complex.ofReal_ofNat] at h
+
 /-- **本文 `epsilon_minus_projector_properties` (1)**。
 本文の `J := I+(-ε)` による鎖を一段ずつ辿る。 -/
 theorem epsProjMinus_sq : epsProjMinus M * epsProjMinus M = epsProjMinus M := by
@@ -74,16 +80,16 @@ theorem epsProjMinus_sq : epsProjMinus M * epsProjMinus M = epsProjMinus M := by
     exact sub_eq_add_neg_tensorPow _ _
   have hquarter : (1 / 2 : ℂ) * (1 / 2 : ℂ) = (1 / 4 : ℂ) :=
     calc (1 / 2 : ℂ) * (1 / 2 : ℂ)
-        = ((1 / 2 : ℝ) : ℂ) * ((1 / 2 : ℝ) : ℂ) := by norm_num
+        = ((1 / 2 : ℝ) : ℂ) * ((1 / 2 : ℝ) : ℂ) := by rw [real_inclusion_half_by_components]
       _ = (((1 / 2) * (1 / 2) : ℝ) : ℂ) := real_inclusion_mul _ _
-      _ = ((1 / 4 : ℝ) : ℂ) := by norm_num
-      _ = (1 / 4 : ℂ) := by norm_num
+      _ = ((1 / 4 : ℝ) : ℂ) := congrArg Complex.ofReal (by norm_num)
+      _ = (1 / 4 : ℂ) := minusProjector_quarter
   have hhalf : (1 / 4 : ℂ) * (2 : ℂ) = (1 / 2 : ℂ) :=
     calc (1 / 4 : ℂ) * (2 : ℂ)
-        = ((1 / 4 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by norm_num
+        = ((1 / 4 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by rw [minusProjector_quarter, Complex.ofReal_ofNat]
       _ = (((1 / 4) * 2 : ℝ) : ℂ) := real_inclusion_mul _ _
-      _ = ((1 / 2 : ℝ) : ℂ) := by norm_num
-      _ = (1 / 2 : ℂ) := by norm_num
+      _ = ((1 / 2 : ℝ) : ℂ) := congrArg Complex.ofReal (by norm_num)
+      _ = (1 / 2 : ℂ) := real_inclusion_half_by_components
   calc epsProjMinus M * epsProjMinus M
       = ((1 / 2 : ℂ) • J) * ((1 / 2 : ℂ) • J) := by rw [epsProjMinus, hJ]
     _ = (1 / 2 : ℂ) • (J * ((1 / 2 : ℂ) • J)) :=
@@ -118,8 +124,8 @@ theorem epsProjMinus_sq : epsProjMinus M * epsProjMinus M = epsProjMinus M := by
     _ = (1 / 4 : ℂ) • ((1 + -epsilon M) + (1 + -epsilon M)) :=
           congrArg (fun Y : TensorPow M => (1 / 4 : ℂ) • ((1 + -epsilon M) + Y))
             (add_comm_tensorPow _ _)
-    _ = (1 / 4 : ℂ) • ((2 : ℂ) • (1 + -epsilon M)) := by
-          rw [two_smul]
+    _ = (1 / 4 : ℂ) • ((2 : ℂ) • (1 + -epsilon M)) :=
+          congrArg (fun Y : TensorPow M => (1 / 4 : ℂ) • Y) (matrix_two_smul_by_components _).symm
     _ = ((1 / 4 : ℂ) * 2) • (1 + -epsilon M) :=
           scalar_multiple_is_associative_tensorPow _ _ _
     _ = (1 / 2 : ℂ) • (1 + -epsilon M) := by rw [hhalf]
@@ -184,11 +190,13 @@ theorem epsProjMinus_mulVec_eq_self {f : Conf M → ℂ}
     _ = (1 / 2 : ℂ) • (f - -f) := by rw [hf]
     _ = (1 / 2 : ℂ) • (f + -(-f)) := by rw [sub_eq_add_neg]
     _ = (1 / 2 : ℂ) • (f + f) := by rw [projectorVecDoubleNeg]
-    _ = (1 / 2 : ℂ) • ((2 : ℂ) • f) := by rw [two_smul]
+    _ = (1 / 2 : ℂ) • ((2 : ℂ) • f) := by rw [vec_two_smul_by_components]
     _ = ((1 / 2 : ℂ) * 2) • f := scalar_multiple_is_associative_confVec _ _ _
-    _ = ((((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ))) • f := by norm_num
+    _ = ((((1 / 2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ))) • f := by
+          rw [real_inclusion_half_by_components, Complex.ofReal_ofNat]
     _ = (((1 / 2 : ℝ) * 2 : ℝ) : ℂ) • f := by rw [real_inclusion_mul]
-    _ = (1 : ℂ) • f := by norm_num
+    _ = (1 : ℂ) • f := by
+          rw [show (1 / 2 : ℝ) * 2 = 1 by norm_num, Complex.ofReal_one]
     _ = f := projectorVecOneSmul f
 
 /-- **本文 `epsilon_minus_projector_properties` (2)**: `im P^{(-)}=𝓕^{(-)}`。 -/

@@ -15,7 +15,10 @@ namespace Ising2D
 theorem epsilon_mul_self {M : ℕ} : epsilon M * epsilon M = 1 := by
   cases M with
   | zero =>
-      rw [epsilon_eq_siteProd_pauliX_by_induction, ← siteProd_mul]
+      -- 本文の範囲外の `M = 0`: 項の無い積 `ε` は定義により単位行列
+      have hε : epsilon 0 = siteProd 0 (fun _ => pauliX) :=
+        (siteProd_one 0).symm.trans (congrArg (siteProd 0) (funext fun i => i.elim0))
+      rw [hε, ← siteProd_mul]
       have h : (fun _ : Fin 0 => pauliX) * (fun _ : Fin 0 => pauliX) = 1 := by
         funext i
         exact i.elim0

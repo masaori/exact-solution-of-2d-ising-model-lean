@@ -135,7 +135,9 @@ theorem VMinus_eq_smul_Vprime :
       exact h.symm
     have hentry := congrArg
       (fun A : TensorPow M => A (fun _ => 0) (fun _ => 0)) hone
-    norm_num at hentry
+    have hentry' : (1 : ℂ) = 0 :=
+      (Matrix.one_apply_eq (α := ℂ) (fun _ => 0 : Conf M)).symm.trans hentry
+    exact one_ne_zero (α := ℝ) (congrArg Complex.re hentry')
   have hc0 : c ≠ 0 := by
     intro hzero
     apply hWne

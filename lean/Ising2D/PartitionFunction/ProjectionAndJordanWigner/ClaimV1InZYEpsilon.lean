@@ -178,7 +178,8 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
       have hin : i ≠ nextSite m := fun h => by rw [h, hnext] at hi; omega
       rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i m).1 hi),
         jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i (nextSite m)).1 (by omega))]
-      simp [-neg_smul, base, him, hin]
+      simp only [base, Pi.mul_apply, Pi.one_apply, Function.update_of_ne him, Function.update_of_ne hin,
+        pauliX_mul_pauliX, identity_matrix_mul]
     · have hieq : i = m := hinj i m hi
       subst i
       have hmn : m ≠ nextSite m := fun h => by
@@ -194,12 +195,13 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
         subst i
         have hnm : nextSite m ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
         rw [jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M m (nextSite m)).1 hi), jwFamily_self]
-        simp [-neg_smul, base, hnm]
+        simp only [base, Pi.mul_apply, Pi.one_apply, Function.update_of_ne hnm, Function.update_self]
       · have him : i ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
         have hin' : i ≠ nextSite m := fun h => by rw [h] at hin; exact lt_irrefl _ hin
         rw [jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M m i).1 hi),
-          jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) i).1 hin), one_mul]
-        simp [-neg_smul, base, him, hin']
+          jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) i).1 hin), identity_matrix_mul]
+        simp only [base, Pi.mul_apply, Pi.one_apply, Function.update_of_ne him, Function.update_of_ne hin',
+          identity_matrix_mul]
   -- 第 `m` 因子についての ℂ-線型性（`kronecker_multilinear`）
   rw [hfamily, siteProd_update_smul, Function.update_eq_self]
 
@@ -236,7 +238,8 @@ theorem epsilon_mul_Y_mul_Z_next_of_last (hM : 2 ≤ M) (m : Fin M)
         have hnm : nextSite m ≠ m := fun h => by rw [h] at hi; exact lt_irrefl _ hi
         rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) m).1 hi), jwFamily_self,
           pauliX_mul_pauliX, identity_matrix_mul]            -- `σ^xσ^x = I` と `identity_matrix_is_left_unit_of_mat_mult`
-        simp [base, hnm]
+        simp only [base, Pi.mul_apply, Pi.one_apply, Function.update_of_ne hnm, Function.update_self,
+          identity_matrix_mul]
       · have hin_gt : finIndexToZZ M (nextSite m) < finIndexToZZ M i := by
           have := (hrange i).1
           omega
@@ -244,7 +247,8 @@ theorem epsilon_mul_Y_mul_Z_next_of_last (hM : 2 ≤ M) (m : Fin M)
         have hin : i ≠ nextSite m := fun h => by rw [h] at hin_gt; exact lt_irrefl _ hin_gt
         rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt M i m).1 hi),
           jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) i).1 hin_gt)]
-        simp [base, him, hin]
+        simp only [base, Pi.mul_apply, Pi.one_apply, Function.update_of_ne him, Function.update_of_ne hin,
+          pauliX_mul_pauliX, identity_matrix_mul]
     · have hieq : i = m := hinj i m hi
       subst i
       have hmn : m ≠ nextSite m := fun h => by

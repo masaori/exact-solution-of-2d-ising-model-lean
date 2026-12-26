@@ -10,6 +10,8 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimFactorizationATheta
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimPairTimesMatrixTimesColumnAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
@@ -31,7 +33,7 @@ theorem TConj_V1minusHalf_integerHatZ (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
     change ((Complex.I / 2) * (K1 : ℂ)) • H1minus M =
       ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M
     apply congrArg (fun c : ℂ => c • H1minus M)
-    ring
+    rw [complex_div_two_by_components, ← real_inclusion_half_by_components]
   calc
     TConj (V1minusHalfUnits M K1) (integerHatZ M μ)
         = matExp X * integerHatZ M μ * matExp (-X) := by rw [hu]; rfl
@@ -44,7 +46,7 @@ theorem TConj_V1minusHalf_integerHatZ (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
             Complex.sinh (K1 : ℂ)) • integerHatY M μ := by
       rw [show X = ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M from rfl,
         (extract_taylor_H1_hatZ_integer hM K1 μ).2,
-        Complex.ofReal_cosh, Complex.ofReal_sinh]
+        real_inclusion_cosh, real_inclusion_sinh]
 
 /-- 本文 `T_actions_on_hat_Z_Y` の第二式。 -/
 theorem TConj_V1minusHalf_integerHatY (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : ℤ) :
@@ -62,7 +64,7 @@ theorem TConj_V1minusHalf_integerHatY (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
     change ((Complex.I / 2) * (K1 : ℂ)) • H1minus M =
       ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M
     apply congrArg (fun c : ℂ => c • H1minus M)
-    ring
+    rw [complex_div_two_by_components, ← real_inclusion_half_by_components]
   calc
     TConj (V1minusHalfUnits M K1) (integerHatY M μ)
         = matExp X * integerHatY M μ * matExp (-X) := by rw [hu]; rfl
@@ -75,7 +77,7 @@ theorem TConj_V1minusHalf_integerHatY (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : 
           Complex.cosh (K1 : ℂ) • integerHatY M μ := by
       rw [show X = ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1minus M from rfl,
         (extract_taylor_H1_hatY_integer hM K1 μ).2,
-        Complex.ofReal_cosh, Complex.ofReal_sinh]
+        real_inclusion_cosh, real_inclusion_sinh]
 
 /-- `V_2` の指数表示で、共役のスカラー因子を相殺する。 -/
 private theorem TConj_V2_as_matExp_integer (M : ℕ) {K2 : ℝ}
@@ -160,13 +162,13 @@ theorem TConj_V2_integerHatY (M : ℕ) (hM : 2 ≤ M)
 private theorem exp_neg_I_mul_eq_B1mat_form (θ : ℂ) :
     Complex.exp (-Complex.I * θ) = Complex.exp (-θ * Complex.I) := by
   congr 1
-  ring
+  complex_by_components
 
 /-- `B1mat` の成分は `exp(iθ)` を `exp(θ i)` と書く。Lean の書き方の読み替えで、本文の行ではない。 -/
 private theorem exp_I_mul_eq_B1mat_form (θ : ℂ) :
     Complex.exp (Complex.I * θ) = Complex.exp (θ * Complex.I) := by
   congr 1
-  ring
+  complex_by_components
 
 /-- 本文 `calc_of_TxT_hat_Z_Y` の第一式。 -/
 theorem actsBy_TConj_V1minusHalf_integer (M : ℕ) (hM : 2 ≤ M)

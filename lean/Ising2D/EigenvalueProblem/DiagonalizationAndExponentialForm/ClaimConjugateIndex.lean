@@ -18,6 +18,7 @@
 (1)(2) は `μ ∈ ℤ` 全体で成り立つので、Lean でも `μ : ℤ` のまま述べる
 （`𝓜̌` への制限は必要ない）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfITwoPiIntegerIsOne
@@ -144,7 +145,7 @@ theorem neg_I_mul_real_inclusion_neg (x : ℝ) :
         rw [real_inclusion_mul]                                             -- `real_inclusion_preserves_product`
     _ = (-Complex.I) * ((-1 : ℂ) * (x : ℂ)) := by
         rw [show ((-1 : ℝ) : ℂ) = (-1 : ℂ) from
-          eq_neg_of_add_eq_zero_left
+          complex_eq_neg_of_add_eq_zero_by_components _ _
             (Complex.ext (show (-1 : ℝ) + 1 = 0 from neg_add_cancel 1) (show (0 : ℝ) + 0 = 0 from add_zero 0))]
                                                                             -- `(-1_ℝ)_ℂ = -1_ℂ`
     _ = ((-1 : ℂ) * Complex.I) * ((-1 : ℂ) * (x : ℂ)) := by

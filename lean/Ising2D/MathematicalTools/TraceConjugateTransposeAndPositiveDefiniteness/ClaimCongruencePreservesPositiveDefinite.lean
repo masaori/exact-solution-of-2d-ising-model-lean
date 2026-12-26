@@ -32,6 +32,7 @@
   `complex_mul_finite_sum`・`finite_sum_complex_mul`（複素数の分配律を有限個の項へ順に当てる補題）と mathlib の `Finset.sum_comm` を、人手と同じ 1 行に当たる段の中でだけ使う。
 - 人手の `n ∈ ℤ_{≥1}` は `0 < n` として仮定に置く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
@@ -62,11 +63,11 @@ theorem conjugate_bilinear_value_of_congruence {n : ℕ} (hn : 0 < n) (A B : Mat
         simp only [← complex_numbers_form_a_field_mul_assoc]                                        -- 積の結合律を各項へ
     _ = ∑ j, ∑ m, ∑ k, ∑ l, star (x k) * star (B j k) * A j m * B m l * y l := by
         -- 加法の結合律・交換律による有限和の順序の入れ替え（`k,l,j,m` → `j,m,k,l`）
-        refine (Finset.sum_congr rfl fun _ _ => Finset.sum_comm).trans ?_          -- `k,l,j,m` → `k,j,l,m`
+        refine (Finset.sum_congr rfl fun _ _ => complex_finset_sum_comm_by_components _ _ _).trans ?_          -- `k,l,j,m` → `k,j,l,m`
         refine (Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-          Finset.sum_comm).trans ?_                                               -- `k,j,l,m` → `k,j,m,l`
-        refine Finset.sum_comm.trans ?_                                           -- `k,j,m,l` → `j,k,m,l`
-        exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm                     -- `j,k,m,l` → `j,m,k,l`
+          complex_finset_sum_comm_by_components _ _ _).trans ?_                                               -- `k,j,l,m` → `k,j,m,l`
+        refine (complex_finset_sum_comm_by_components _ _ _).trans ?_                                           -- `k,j,m,l` → `j,k,m,l`
+        exact Finset.sum_congr rfl fun _ _ => complex_finset_sum_comm_by_components _ _ _                     -- `j,k,m,l` → `j,m,k,l`
     _ = ∑ j, ∑ m, ∑ k, ∑ l, star (B j k) * star (x k) * A j m * B m l * y l := by
         simp only [complex_numbers_form_a_field_mul_comm (star (x _)) (star (B _ _))]                          -- 積の可換律を各項へ
     _ = ∑ j, ∑ m, ∑ k, ∑ l, (star (B j k) * star (x k) * A j m) * (B m l * y l) := by

@@ -3993,6 +3993,15 @@ Z_jZ_j
         "holds.",
       ]),
       paragraph([
+        "In the lines of Steps 3 and 4 below that split the exponential of a sum into a product of exponentials, we use, for integers ",
+        math(String.raw`k,l`),
+        ", ",
+        math(String.raw`(k+l)_{\mathbb R}=k_{\mathbb R}+l_{\mathbb R}`),
+        " (",
+        ref("inclusion_zz_to_rr_preserves_sum"),
+        ").",
+      ]),
+      paragraph([
         "Step 3 ((A)). Before the main computation, we replace the index by ",
         math(String.raw`l := j-1`),
         " (the values ",

@@ -184,7 +184,7 @@ theorem commute_of_two_anticomm {a b c : TensorPow M}
 theorem epsilon_commute_sum_sigmaZ_sigmaZ (M : ℕ) :
     Commute (epsilon M) (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
   cases M with
-  | zero => exact Commute.zero_right _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
+  | zero => exact commute_zero_matrix_by_components _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
   | succ r =>
     have hnext : ∀ m : Fin (r + 1),
         epsilon (r + 1) * sigmaZ (nextSite m) = -(sigmaZ (nextSite m) * epsilon (r + 1)) := by
@@ -202,7 +202,7 @@ theorem epsilon_commute_sum_sigmaZ_sigmaZ (M : ℕ) :
 theorem epsilon_commute_sum_sigmaX (M : ℕ) :
     Commute (epsilon M) (∑ m : Fin M, sigmaX m) := by
   cases M with
-  | zero => exact Commute.zero_right _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
+  | zero => exact commute_zero_matrix_by_components _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
   | succ r =>
     exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) (fun m => sigmaX m)
       (fun m => (epsilon_commute_sigmaX m).eq)             -- `commuting_with_finite_sum`（仮定は `epsilon_commutes_with_site_sigma_x` を各 `m` へ）
@@ -234,7 +234,7 @@ theorem epsilon_commute_V2 {K2 : ℝ} (hK2 : 0 < K2) : Commute (epsilon M) (V2 M
 反可換性を一回ずつ使う）。 -/
 theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
   cases M with
-  | zero => exact Commute.zero_right _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
+  | zero => exact commute_zero_matrix_by_components _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
   | succ n =>
     cases n with
     | zero =>
@@ -242,9 +242,9 @@ theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
       have hone : H1plus (0 + 1) = 0 - Y 0 * Z (nextSite 0) := by
         ext i j
         rw [H1plus, Fin.sum_univ_one, lastSign_of_last rfl, tensorPow_smul_apply, neg_one_mul,
-          Matrix.sub_apply, Matrix.zero_apply, zero_sub]
+          Matrix.sub_apply, Matrix.zero_apply, complex_zero_sub_by_components]
       rw [hone]
-      exact mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ (Commute.zero_right _).eq
+      exact mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ (commute_zero_matrix_by_components _)
         (commute_of_two_anticomm (epsilon_anticomm_Y 0) (epsilon_anticomm_Z (nextSite 0))).eq
     | succ r =>
       rw [H1plus_eq_sub r]

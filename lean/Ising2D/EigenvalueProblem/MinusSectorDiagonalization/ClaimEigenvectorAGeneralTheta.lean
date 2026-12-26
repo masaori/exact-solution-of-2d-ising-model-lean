@@ -7,6 +7,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -175,6 +176,25 @@ private theorem AMat_mulVec_smul_eigen_neg_minus_general_theta (P : IsingParam) 
                 (vector_two_scalar_multiple_is_associative _ _ _).symm
 
 
+/-- 体 `ℂ` は零因子を持たない: `zw = 0_ℂ`、`z ≠ 0_ℂ` なら `w = z^{-1}(zw) = 0_ℂ`（`complex_numbers_form_a_field`）。 -/
+private theorem eigenvectorA_no_zero_divisors (z w : ℂ) (h : z * w = 0) : z = 0 ∨ w = 0 := by
+  by_cases hz : z = 0
+  · exact Or.inl hz
+  · refine Or.inr ?_
+    calc w = 1 * w := (complex_numbers_form_a_field_one_mul w).symm
+      _ = (z⁻¹ * z) * w := by rw [complex_numbers_form_a_field_mul_comm z⁻¹ z, complex_mul_inv_cancel z hz]
+      _ = z⁻¹ * (z * w) := complex_numbers_form_a_field_mul_assoc _ _ _
+      _ = z⁻¹ * 0 := by rw [h]
+      _ = 0 := by complex_by_components
+
+/-- `c ≠ 0`、`v ≠ 0` なら `cv ≠ 0`（`v_k ≠ 0` となる成分で `c v_k ≠ 0`）。 -/
+private theorem eigenvectorA_smul_ne_zero {ι : Type*} {c : ℂ} {v : ι → ℂ} (hc : c ≠ 0) (hv : v ≠ 0) :
+    c • v ≠ 0 := by
+  intro h
+  apply hv
+  funext k
+  exact (eigenvectorA_no_zero_divisors c (v k) (congrFun h k)).resolve_left hc
+
 /-- 本文の固有ベクトルの非零性と固有値等式。 -/
 theorem eigenvector_of_A_general_theta (P : IsingParam) (θ : ℝ)
     (hγ : gamma2 P.const θ ≠ 0) {c : ℂ} (hc : c ≠ 0) :
@@ -191,7 +211,7 @@ theorem eigenvector_of_A_general_theta (P : IsingParam) (θ : ℝ)
     intro h
     exact hb (by simpa using congrFun h 1)
   constructor
-  · exact ⟨smul_ne_zero hc hvplus, AMat_mulVec_smul_eigen_pos_minus_general_theta P θ c⟩
-  · exact ⟨smul_ne_zero hc hvminus, AMat_mulVec_smul_eigen_neg_minus_general_theta P θ c⟩
+  · exact ⟨eigenvectorA_smul_ne_zero hc hvplus, AMat_mulVec_smul_eigen_pos_minus_general_theta P θ c⟩
+  · exact ⟨eigenvectorA_smul_ne_zero hc hvminus, AMat_mulVec_smul_eigen_neg_minus_general_theta P θ c⟩
 
 end Ising2D

@@ -27,6 +27,7 @@
 
 `zero_matrix_plus_matrix` の `Mat(2^M, ℂ)` の場合は、具体版が使わないのでここに置かない（導出の `zero_matrix_add_matrix_tensorPow` だけがある）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 
@@ -77,14 +78,20 @@ theorem finite_sum_of_zero_matrices_tensorPow {M : ℕ} {κ : Type*} [Fintype κ
     (hX : ∀ j, X j = 0) : ∑ j, X j = 0 := by
   have hm := (Nat.succ_pred_eq_of_ne_zero (Fintype.card_ne_zero (α := κ))).symm
   let e : κ ≃ Fin ((Fintype.card κ).pred + 1) := (Fintype.equivFin κ).trans (finCongr hm)
-  let R : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ ≃+ TensorPow M :=
-    Matrix.reindexAddEquiv ℂ finFunctionFinEquiv.symm finFunctionFinEquiv.symm
+  let R : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ → TensorPow M :=
+    Matrix.reindex finFunctionFinEquiv.symm finFunctionFinEquiv.symm
+  -- 添字の付け替えは成分ごとの和を保つ
+  have hR : ∀ (r : ℕ) (s : Finset (Fin (r + 1))), ∑ _i ∈ s, R 0 = R (∑ _i ∈ s, 0) := by
+    intro r s
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty]; rfl
+    | insert a s ha ih => rw [Finset.sum_insert ha, ih, Finset.sum_insert ha]; rfl
   calc ∑ j, X j = ∑ i : Fin ((Fintype.card κ).pred + 1), X (e.symm i) := (e.symm.sum_comp X).symm
                                                                              -- `κ` に番号を付ける
     _ = ∑ _i : Fin ((Fintype.card κ).pred + 1), R 0 :=
-        Finset.sum_congr rfl fun i _ => (hX _).trans R.map_zero.symm
-    _ = R (∑ _i : Fin ((Fintype.card κ).pred + 1), 0) := (map_sum R _ _).symm
+        Finset.sum_congr rfl fun i _ => hX _
+    _ = R (∑ _i : Fin ((Fintype.card κ).pred + 1), 0) := hR _ _
     _ = R 0 := by rw [finite_sum_of_zero_matrices]                           -- `finite_sum_of_zero_matrices`
-    _ = 0 := R.map_zero
+    _ = 0 := rfl
 
 end Ising2D

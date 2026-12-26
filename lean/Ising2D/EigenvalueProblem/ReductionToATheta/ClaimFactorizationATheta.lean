@@ -88,7 +88,7 @@ Step 1 の `N := B_2B_1(θ)` の 4 成分を、記号 `a, b, C, S, e_±` を ℂ
 `B1mat` は `K1 : ℂ` と `Complex.cosh K1` で定義され、指数を `θ * i`・`-θ * i` の順で書くので、人手の `def_B1_theta_B2`
 （`K_1 ∈ ℝ` の `(cosh K_1)_ℂ`、指数 `i(θ)_ℂ`・`-i(θ)_ℂ`）と式の形が違う。実数の `K_1, K_2^*, θ` の像を入れた `B1mat`・`B2mat` については
 `factorization_B1mat_eq_symbols`・`factorization_B2mat_eq_symbols` がその橋で、
-`Complex.cosh (x)_ℂ = (cosh x)_ℂ` は mathlib の `Complex.ofReal_cosh`・`Complex.ofReal_sinh` で受ける。
+`Complex.cosh (x)_ℂ = (cosh x)_ℂ` は `real_inclusion_cosh`・`real_inclusion_sinh` で受ける。
 `mat_mult` は Lean の `Matrix.mul_apply` と `Fin.sum_univ_two`、「`i i = -1_ℂ`」は具体版の `complex_I_mul_I` で受ける。
 
 Step 2・3 の ℂ の元とした版は `C, S` のまま述べる。人手の 11 行目「`C, S` の定義を 2 箇所へ」の置き換えは、`_real` 版で `C, S` に `(cosh 2K_2^*)_ℂ, (sinh 2K_2^*)_ℂ` を入れるところで起き、`c_2^*` を `cosh 2K_2^*` のまま置くので式を変えない。このため calc の段を置かない。
@@ -126,6 +126,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
@@ -226,7 +228,12 @@ theorem factorization_prep_exp_add_exp_neg (θ : ℝ) :
   calc Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp ((-Complex.I) * (θ : ℂ))
       = ((2 : ℝ) : ℂ)
           * ((Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp ((-Complex.I) * (θ : ℂ))) / ((2 : ℝ) : ℂ)) :=
-        (mul_div_cancel₀ _ (by norm_num)).symm                     -- 1 行目: `(2)_ℂ ≠ 0_ℂ` と ℂ の四則
+        by
+        have h2 : ((2 : ℝ) : ℂ) ≠ 0 := by rw [← complex_two_eq_ofReal_two]; exact complex_two_ne_zero_by_re
+        rw [div_eq_mul_inv]
+        exact complex_eq_by_equation_by_components
+          (-(Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp ((-Complex.I) * (θ : ℂ))))
+          (complex_mul_inv_cancel _ h2) (by complex_by_components)                     -- 1 行目: `(2)_ℂ ≠ 0_ℂ` と ℂ の四則
     _ = ((2 : ℝ) : ℂ)
           * ((Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp (-(Complex.I * (θ : ℂ)))) / ((2 : ℝ) : ℂ)) := by
         rw [neg_I_mul_eq_neg_of_I_mul]                             -- 3 行目: `negative_i_times_complex_is_negation_of_i_times`（`z → (θ)_ℂ`）
@@ -273,7 +280,7 @@ theorem factorization_aux_plus (K1 θ : ℝ) :
     _ = Complex.exp (Complex.I * (θ : ℂ))
           * ((Real.cosh K1 : ℂ) ^ 2 * Complex.exp ((-Complex.I) * (θ : ℂ))
             + (Real.sinh K1 : ℂ) ^ 2 * Complex.exp (Complex.I * (θ : ℂ))) := by
-        ring                                                       -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                       -- ℂ の分配律と積の交換律・結合律
     _ = Complex.exp (Complex.I * (θ : ℂ))
           * ((Real.cosh K1 : ℂ) ^ 2 * (((Real.cos θ : ℝ) : ℂ) - Complex.I * ((Real.sin θ : ℝ) : ℂ))
             + (Real.sinh K1 : ℂ) ^ 2 * Complex.exp (Complex.I * (θ : ℂ))) := by
@@ -285,7 +292,7 @@ theorem factorization_aux_plus (K1 θ : ℝ) :
     _ = Complex.exp (Complex.I * (θ : ℂ))
           * (((Real.cosh K1 : ℂ) ^ 2 + (Real.sinh K1 : ℂ) ^ 2) * ((Real.cos θ : ℝ) : ℂ)
             - Complex.I * (((Real.cosh K1 : ℂ) ^ 2 - (Real.sinh K1 : ℂ) ^ 2) * ((Real.sin θ : ℝ) : ℂ))) := by
-        ring                                                       -- ℂ の分配律
+        complex_by_components                                                       -- ℂ の分配律
     _ = Complex.exp (Complex.I * (θ : ℂ))
           * (((Real.cosh (2 * K1) : ℝ) : ℂ) * ((Real.cos θ : ℝ) : ℂ)
             - Complex.I * (((Real.cosh K1 : ℂ) ^ 2 - (Real.sinh K1 : ℂ) ^ 2) * ((Real.sin θ : ℝ) : ℂ))) := by
@@ -311,7 +318,7 @@ theorem factorization_aux_minus (K1 θ : ℝ) :
     _ = Complex.exp ((-Complex.I) * (θ : ℂ))
           * ((Real.cosh K1 : ℂ) ^ 2 * Complex.exp (Complex.I * (θ : ℂ))
             + (Real.sinh K1 : ℂ) ^ 2 * Complex.exp ((-Complex.I) * (θ : ℂ))) := by
-        ring                                                       -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                       -- ℂ の分配律と積の交換律・結合律
     _ = Complex.exp ((-Complex.I) * (θ : ℂ))
           * ((Real.cosh K1 : ℂ) ^ 2 * (((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ))
             + (Real.sinh K1 : ℂ) ^ 2 * Complex.exp ((-Complex.I) * (θ : ℂ))) := by
@@ -323,7 +330,7 @@ theorem factorization_aux_minus (K1 θ : ℝ) :
     _ = Complex.exp ((-Complex.I) * (θ : ℂ))
           * (((Real.cosh K1 : ℂ) ^ 2 + (Real.sinh K1 : ℂ) ^ 2) * ((Real.cos θ : ℝ) : ℂ)
             + Complex.I * (((Real.cosh K1 : ℂ) ^ 2 - (Real.sinh K1 : ℂ) ^ 2) * ((Real.sin θ : ℝ) : ℂ))) := by
-        ring                                                       -- ℂ の分配律
+        complex_by_components                                                       -- ℂ の分配律
     _ = Complex.exp ((-Complex.I) * (θ : ℂ))
           * (((Real.cosh (2 * K1) : ℝ) : ℂ) * ((Real.cos θ : ℝ) : ℂ)
             + Complex.I * (((Real.cosh K1 : ℂ) ^ 2 - (Real.sinh K1 : ℂ) ^ 2) * ((Real.sin θ : ℝ) : ℂ))) := by
@@ -360,7 +367,7 @@ noncomputable def factorizationB2Symbols (C S : ℂ) : Matrix (Fin 2) (Fin 2) �
 
 Lean の `B1mat` は `K1 : ℂ` と `Complex.cosh K1` で定義され、指数を `θ * i`・`-θ * i` の順で書くので、
 人手の `def_B1_theta_B2`（`K_1 ∈ ℝ` の `(cosh K_1)_ℂ`、指数 `i(θ)_ℂ`・`-i(θ)_ℂ`）と式の形が違う。
-この補題がその橋である: `Complex.cosh (K_1)_ℂ = (cosh K_1)_ℂ`（mathlib `Complex.ofReal_cosh`。`sinh` も同じ）と、
+この補題がその橋である: `Complex.cosh (K_1)_ℂ = (cosh K_1)_ℂ`（`real_inclusion_cosh`。`sinh` も同じ）と、
 ℂ の積の交換律で指数を `i(θ)_ℂ` の順にし、人手の括弧書きの `-i(θ)_ℂ = (-i)(θ)_ℂ`（`multiply_by_minus_one`）を当てる。 -/
 theorem factorization_B1mat_eq_symbols (K1 θ : ℝ) :
     B1mat (K1 : ℂ) (θ : ℂ)
@@ -372,20 +379,20 @@ theorem factorization_B1mat_eq_symbols (K1 θ : ℝ) :
         = -((θ : ℂ) * Complex.I) := neg_mul_eq_neg_mul_complex _ _                             -- Lean の `B1mat` の書き方の読み
       _ = -(Complex.I * (θ : ℂ)) := by rw [complex_numbers_form_a_field_mul_comm]                         -- ℂ の積の交換律（人手の `-i(θ)_ℂ`）
       _ = (-Complex.I) * (θ : ℂ) := (neg_I_mul_eq_neg_of_I_mul _).symm                      -- `multiply_by_minus_one` の `-i(θ)_ℂ = (-i)(θ)_ℂ`
-  rw [B1mat, factorizationB1Symbols, Complex.ofReal_cosh, Complex.ofReal_sinh, hplus, hminus]
+  rw [B1mat, factorizationB1Symbols, real_inclusion_cosh, real_inclusion_sinh, hplus, hminus]
 
 /-- **人手 `factorization_of_A_theta_general` の準備の「この記号で `def_B1_theta_B2` は `B_2 = !![C, iS; (-i)S, C]` である」**
 （`C := (cosh 2K_2^*)_ℂ`、`S := (sinh 2K_2^*)_ℂ`、`K_2^* ∈ ℝ`）。
 
 Lean の `B2mat` は `K2star : ℂ` と `Complex.cosh (2 * K2star)` で定義されるので、`2(K_2^*)_ℂ = (2K_2^*)_ℂ`
 （`2 = (2)_ℂ` と `real_inclusion_preserves_product`。人手の `def_B1_theta_B2` は「実数の積 `2K_2^* ∈ ℝ`」の像を取る）と
-`Complex.cosh (x)_ℂ = (cosh x)_ℂ`（mathlib `Complex.ofReal_cosh`。`sinh` も同じ）で人手の形へ移す。 -/
+`Complex.cosh (x)_ℂ = (cosh x)_ℂ`（`real_inclusion_cosh`。`sinh` も同じ）で人手の形へ移す。 -/
 theorem factorization_B2mat_eq_symbols (K2star : ℝ) :
     B2mat (K2star : ℂ)
       = factorizationB2Symbols ((Real.cosh (2 * K2star) : ℝ) : ℂ) ((Real.sinh (2 * K2star) : ℝ) : ℂ) := by
   have h2 : (2 : ℂ) * (K2star : ℂ) = ((2 * K2star : ℝ) : ℂ) := by
     rw [complex_two_eq_ofReal_two, real_inclusion_mul]                        -- `2 = (2)_ℂ`、`real_inclusion_preserves_product`
-  rw [B2mat, factorizationB2Symbols, h2, Complex.ofReal_cosh, Complex.ofReal_sinh]
+  rw [B2mat, factorizationB2Symbols, h2, real_inclusion_cosh, real_inclusion_sinh]
 
 /-! ## Step 1: `N := B_2 B_1(θ)` の成分 -/
 
@@ -408,7 +415,7 @@ theorem factorization_step1_N11 (a b C S ep em : ℂ) :
       = C * a + (Complex.I * S) * ((Complex.I * em) * b) := by
         rw [Matrix.mul_apply, Fin.sum_univ_two]; rfl                  -- `mat_mult`
     _ = C * a - S * b * em := by
-        linear_combination (S * em * b) * factorization_I_mul_I        -- `i i = -1_ℂ` と ℂ の積の交換律・結合律
+        exact complex_eq_by_equation_by_components (S * em * b) factorization_I_mul_I (by complex_by_components)        -- `i i = -1_ℂ` と ℂ の積の交換律・結合律
                                                                      -- （人手が書かない分配律と差の定義も使う）
 
 /-- **人手 Step 1 の `N_{12}`**: `N_{12} = i(Sa - Cbe_+)`。人手の 2 行と calc の 2 段が 1 対 1 である。 -/
@@ -419,7 +426,7 @@ theorem factorization_step1_N12 (a b C S ep em : ℂ) :
       = C * (((-Complex.I) * ep) * b) + (Complex.I * S) * a := by
         rw [Matrix.mul_apply, Fin.sum_univ_two]; rfl                  -- `mat_mult`
     _ = Complex.I * (S * a - C * b * ep) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
                                                                      -- （人手が書かない `(-i)x = -(ix)` と差の定義も使う）
 
 /-- **人手 Step 1 の `N_{21}`**: `N_{21} = i(Cbe_- - Sa)`。人手の 2 行と calc の 2 段が 1 対 1 である。 -/
@@ -430,7 +437,7 @@ theorem factorization_step1_N21 (a b C S ep em : ℂ) :
       = ((-Complex.I) * S) * a + C * ((Complex.I * em) * b) := by
         rw [Matrix.mul_apply, Fin.sum_univ_two]; rfl                  -- `mat_mult`
     _ = Complex.I * (C * b * em - S * a) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
                                                                      -- （人手が書かない `(-i)x = -(ix)` と差の定義も使う）
 
 /-- **人手 Step 1 の `N_{22}`**: `N_{22} = Ca - Sbe_+`。人手の 2 行と calc の 2 段が 1 対 1 である。 -/
@@ -440,7 +447,7 @@ theorem factorization_step1_N22 (a b C S ep em : ℂ) :
       = ((-Complex.I) * S) * (((-Complex.I) * ep) * b) + C * a := by
         rw [Matrix.mul_apply, Fin.sum_univ_two]; rfl                  -- `mat_mult`
     _ = C * a - S * b * ep := by
-        linear_combination (S * ep * b) * factorization_neg_I_mul_neg_I -- `(-i)(-i) = -1_ℂ` と ℂ の積の交換律・結合律
+        exact complex_eq_by_equation_by_components (S * ep * b) factorization_neg_I_mul_neg_I (by complex_by_components) -- `(-i)(-i) = -1_ℂ` と ℂ の積の交換律・結合律
                                                                      -- （人手が書かない分配律と差の定義も使う）
 
 /-! ## Step 2・3: `P := B_1(θ) N` の対角成分 -/
@@ -469,24 +476,24 @@ theorem factorization_step2_P11 (a b C S ep em c1 s1 cθ : ℂ)
     _ = a * (C * a - S * b * em) + (((-Complex.I) * ep) * b) * (Complex.I * (C * b * em - S * a)) := by
         rw [factorization_step1_N11, factorization_step1_N21]        -- Step 1 の `N_{11}, N_{21}`
     _ = a * (C * a - S * b * em) + ep * b * (C * b * em - S * a) := by
-        linear_combination (ep * b * (C * b * em - S * a)) * factorization_neg_I_mul_I
+        exact complex_eq_by_equation_by_components (ep * b * (C * b * em - S * a)) factorization_neg_I_mul_I (by complex_by_components)
                                                                      -- `(-i) i = 1_ℂ` と ℂ の積の交換律・結合律
     _ = C * a ^ 2 - S * a * b * em + C * b ^ 2 * ep * em - S * a * b * ep := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
     _ = C * a ^ 2 - S * a * b * em + C * b ^ 2 - S * a * b * ep := by
         rw [complex_numbers_form_a_field_mul_assoc (C * b ^ 2), hpm, complex_numbers_form_a_field_mul_one]                     -- `e_+ e_- = 1_ℂ`
     _ = C * (a ^ 2 + b ^ 2) - S * a * b * (ep + em) := by
-        ring                                                         -- ℂ の分配律
+        complex_by_components                                                         -- ℂ の分配律
     _ = C * c1 - S * a * b * (ep + em) := by
         rw [hsq]                                                     -- `a^2 + b^2 = (c_1)_ℂ`
     _ = C * c1 - S * a * b * (((2 : ℝ) : ℂ) * cθ) := by
         rw [hsum]                                                    -- `e_+ + e_- = (2)_ℂ(cos θ)_ℂ`
     _ = C * c1 - S * (2 * a * b) * cθ := by
-        rw [← complex_two_eq_ofReal_two]; ring                              -- ℂ の積の交換律・結合律（と `(2)_ℂ = 2`。準備の `2ab` が `2 ∈ ℂ` で述べられているため）
+        rw [← complex_two_eq_ofReal_two]; complex_by_components                              -- ℂ の積の交換律・結合律（と `(2)_ℂ = 2`。準備の `2ab` が `2 ∈ ℂ` で述べられているため）
     _ = C * c1 - S * s1 * cθ := by
         rw [h2ab]                                                    -- `2ab = (s_1)_ℂ`
     _ = c1 * C - s1 * S * cθ := by
-        ring                                                         -- ℂ の積の交換律
+        complex_by_components                                                         -- ℂ の積の交換律
 
 /-- **人手 Step 3 の `P_{22}`**（人手の 12 行目 `P_{22} = (c_1)_ℂ(c_2^*)_ℂ - (s_1)_ℂ(s_2^*)_ℂ(cos θ)_ℂ`。人手の結論（15 行目）はその実数の像 `(c_1c_2^* - s_1s_2^* cos θ)_ℂ`）。
 この版の右辺は `c1 C - s1 S cθ` である。
@@ -504,24 +511,24 @@ theorem factorization_step3_P22 (a b C S ep em c1 s1 cθ : ℂ)
     _ = ((Complex.I * em) * b) * (Complex.I * (S * a - C * b * ep)) + a * (C * a - S * b * ep) := by
         rw [factorization_step1_N12, factorization_step1_N22]        -- Step 1 の `N_{12}, N_{22}`
     _ = (-1 : ℂ) * em * b * (S * a - C * b * ep) + a * (C * a - S * b * ep) := by
-        linear_combination (em * b * (S * a - C * b * ep)) * factorization_I_mul_I
+        exact complex_eq_by_equation_by_components (em * b * (S * a - C * b * ep)) factorization_I_mul_I (by complex_by_components)
                                                                      -- `i i = -1_ℂ` と ℂ の積の交換律・結合律
     _ = -(S * a * b * em) + C * b ^ 2 * ep * em + C * a ^ 2 - S * a * b * ep := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
     _ = -(S * a * b * em) + C * b ^ 2 + C * a ^ 2 - S * a * b * ep := by
         rw [complex_numbers_form_a_field_mul_assoc (C * b ^ 2), hpm, complex_numbers_form_a_field_mul_one]                     -- `e_+ e_- = 1_ℂ`
     _ = C * (a ^ 2 + b ^ 2) - S * a * b * (ep + em) := by
-        ring                                                         -- ℂ の分配律と和の交換律
+        complex_by_components                                                         -- ℂ の分配律と和の交換律
     _ = C * c1 - S * a * b * (ep + em) := by
         rw [hsq]                                                     -- `a^2 + b^2 = (c_1)_ℂ`
     _ = C * c1 - S * a * b * (((2 : ℝ) : ℂ) * cθ) := by
         rw [hsum]                                                    -- `e_+ + e_- = (2)_ℂ(cos θ)_ℂ`
     _ = C * c1 - S * (2 * a * b) * cθ := by
-        rw [← complex_two_eq_ofReal_two]; ring                              -- ℂ の積の交換律・結合律（と `(2)_ℂ = 2`。準備の `2ab` が `2 ∈ ℂ` で述べられているため）
+        rw [← complex_two_eq_ofReal_two]; complex_by_components                              -- ℂ の積の交換律・結合律（と `(2)_ℂ = 2`。準備の `2ab` が `2 ∈ ℂ` で述べられているため）
     _ = C * c1 - S * s1 * cθ := by
         rw [h2ab]                                                    -- `2ab = (s_1)_ℂ`
     _ = c1 * C - s1 * S * cθ := by
-        ring                                                         -- ℂ の積の交換律
+        complex_by_components                                                         -- ℂ の積の交換律
 
 /-- **人手 Step 2・3 の末尾の 3 行**（2 つの Step で同じ 3 行）:
 `(c_1)_ℂ(c_2^*)_ℂ - (s_1)_ℂ(s_2^*)_ℂ(cos θ)_ℂ = (c_1c_2^* - s_1s_2^* cos θ)_ℂ`。
@@ -597,9 +604,9 @@ theorem factorization_step4_P12 (a b C S ep em c1 s1 c2 cθ sθ : ℂ)
     _ = a * (Complex.I * (S * a - C * b * ep)) + (((-Complex.I) * ep) * b) * (C * a - S * b * ep) := by
         rw [factorization_step1_N12, factorization_step1_N22]        -- Step 1 の `N_{12}, N_{22}`
     _ = Complex.I * (S * a ^ 2 - C * a * b * ep) + Complex.I * (-(C * a * b * ep) + S * b ^ 2 * ep * ep) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
     _ = Complex.I * (S * (a ^ 2 + b ^ 2 * ep * ep) - 2 * a * b * C * ep) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
     _ = Complex.I * (S * (ep * (c1 * cθ - Complex.I * sθ)) - 2 * a * b * C * ep) := by
         rw [haux]                                                    -- 準備の補助的な等式の 1 本目
     _ = Complex.I * (S * (ep * (c1 * cθ - Complex.I * sθ)) - s1 * C * ep) := by
@@ -607,7 +614,7 @@ theorem factorization_step4_P12 (a b C S ep em c1 s1 c2 cθ sθ : ℂ)
     _ = Complex.I * (S * (ep * (c1 * cθ - Complex.I * sθ)) - s1 * (S * c2) * ep) := by
         rw [hC]                                                      -- `C = S(c_2)_ℂ`
     _ = Complex.I * ep * S * (c1 * cθ - Complex.I * sθ - s1 * c2) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
 
 /-- **人手 Step 5 の `P_{21}`**（人手の結論 `P_{21} = (-i)e_-(s_2^*)_ℂ((c_1)_ℂ(cos θ)_ℂ + i(sin θ)_ℂ - (s_1)_ℂ(c_2)_ℂ)`）。
 この版の右辺は `(-i)e_-S(c1 cθ + i sθ - s1 c2)` である。
@@ -628,9 +635,9 @@ theorem factorization_step5_P21 (a b C S ep em c1 s1 c2 cθ sθ : ℂ)
     _ = ((Complex.I * em) * b) * (C * a - S * b * em) + a * (Complex.I * (C * b * em - S * a)) := by
         rw [factorization_step1_N11, factorization_step1_N21]        -- Step 1 の `N_{11}, N_{21}`
     _ = Complex.I * (C * a * b * em - S * b ^ 2 * em * em) + Complex.I * (C * a * b * em - S * a ^ 2) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
     _ = (-Complex.I) * (S * (a ^ 2 + b ^ 2 * em * em) - 2 * a * b * C * em) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
     _ = (-Complex.I) * (S * (em * (c1 * cθ + Complex.I * sθ)) - 2 * a * b * C * em) := by
         rw [haux]                                                    -- 準備の補助的な等式の 2 本目
     _ = (-Complex.I) * (S * (em * (c1 * cθ + Complex.I * sθ)) - s1 * C * em) := by
@@ -638,7 +645,7 @@ theorem factorization_step5_P21 (a b C S ep em c1 s1 c2 cθ sθ : ℂ)
     _ = (-Complex.I) * (S * (em * (c1 * cθ + Complex.I * sθ)) - s1 * (S * c2) * em) := by
         rw [hC]                                                      -- `C = S(c_2)_ℂ`
     _ = (-Complex.I) * em * S * (c1 * cθ + Complex.I * sθ - s1 * c2) := by
-        ring                                                         -- ℂ の分配律と積の交換律・結合律
+        complex_by_components                                                         -- ℂ の分配律と積の交換律・結合律
 
 /-- 人手の準備の `C = S(c_2)_ℂ` を、双対関係を仮定 `hdual : s_2^* c_2 = c_2^*`（`s_2^* := sinh 2K_2^*`、
 `c_2^* := cosh 2K_2^*`、`K_2^*, c_2 ∈ ℝ`）として受けた形。人手の 3 行のうち 2・3 行目と calc の 2 段が 1 対 1 である
@@ -755,15 +762,15 @@ theorem factorization_of_A_theta_general (K : IsingConst) (K1 K2star θ : ℝ)
 
 /-- `factorization_of_A_theta_general` の仮定 `hc1`〜`hs2star` を、利用箇所（`TVPlus_checkZ_checkY` など）が持つ
 ℂ の等式の形 `(c_1)_ℂ = cosh(2(K_1)_ℂ)` から実数の等式 `c_1 = cosh 2K_1` へ移す橋。
-`Complex.cosh (x)_ℂ = (cosh x)_ℂ`（mathlib `Complex.ofReal_cosh`）と `2(K)_ℂ = (2K)_ℂ`（`2 = (2)_ℂ` と `real_inclusion_preserves_product`）、`inclusion_rr_to_cc` の単射性で受ける。 -/
+`Complex.cosh (x)_ℂ = (cosh x)_ℂ`（`real_inclusion_cosh`）と `2(K)_ℂ = (2K)_ℂ`（`2 = (2)_ℂ` と `real_inclusion_preserves_product`）、`inclusion_rr_to_cc` の単射性で受ける。 -/
 theorem factorization_real_cosh_of_complex {c K : ℝ} (h : (c : ℂ) = Complex.cosh (2 * (K : ℂ))) :
     c = Real.cosh (2 * K) :=
-  inclusion_rr_to_cc_is_injective (by rw [h, Complex.ofReal_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two])
+  inclusion_rr_to_cc_is_injective (by rw [h, real_inclusion_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two])
 
 /-- `factorization_real_cosh_of_complex` の `sinh` 版。 -/
 theorem factorization_real_sinh_of_complex {s K : ℝ} (h : (s : ℂ) = Complex.sinh (2 * (K : ℂ))) :
     s = Real.sinh (2 * K) :=
-  inclusion_rr_to_cc_is_injective (by rw [h, Complex.ofReal_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two])
+  inclusion_rr_to_cc_is_injective (by rw [h, real_inclusion_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two])
 
 /-- `factorization_of_A_theta_general` を、利用箇所の持つ ℂ の等式の形の仮定で述べたもの
 （仮定の形を `factorization_real_cosh_of_complex`・`factorization_real_sinh_of_complex` と
@@ -797,13 +804,13 @@ theorem factorization_of_A_theta_general_of_coupling (K1 θ : ℝ) {K2 : ℝ} (h
       = AMat (factorizationConst K1 K2) θ := by
   have hC := factorization_prep_C_eq_S_mul_c2 hK2
   have hc1 : ((factorizationConst K1 K2).c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)) := by
-    rw [factorizationConst, Complex.ofReal_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
+    rw [factorizationConst, real_inclusion_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
   have hs1 : ((factorizationConst K1 K2).s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)) := by
-    rw [factorizationConst, Complex.ofReal_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
+    rw [factorizationConst, real_inclusion_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
   have hc2star : ((factorizationConst K1 K2).c2star : ℂ) = Complex.cosh (2 * ((Kstar K2 : ℝ) : ℂ)) := by
-    rw [factorizationConst, Complex.ofReal_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
+    rw [factorizationConst, real_inclusion_cosh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
   have hs2star : ((factorizationConst K1 K2).s2star : ℂ) = Complex.sinh (2 * ((Kstar K2 : ℝ) : ℂ)) := by
-    rw [factorizationConst, Complex.ofReal_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
+    rw [factorizationConst, real_inclusion_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
   exact factorization_of_A_theta_general_of_complex_hyps (factorizationConst K1 K2) K1 (Kstar K2) θ
     hc1 hs1 hc2star hs2star hC.symm
 

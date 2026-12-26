@@ -17,6 +17,7 @@
 
 **必要十分版**: `Ising2D/NecSuf/MatMulAssoc.lean`。具体版をその系として導くのは `ClaimMatMultAssociativeFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin
@@ -31,7 +32,7 @@ theorem finite_sum_complex_mul {n : ℕ} (a : Fin n → ℂ) (b : ℂ) :
   induction n with
   | zero =>
       rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty]
-      exact (AddMonoidHom.mk' (fun x : ℂ => x * b) fun x y => complex_numbers_form_a_field_add_mul x y b).map_zero
+      complex_by_components
   | succ n ih =>
       rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
         complex_numbers_form_a_field_add_mul,
@@ -43,7 +44,7 @@ theorem complex_mul_finite_sum {n : ℕ} (a : ℂ) (b : Fin n → ℂ) :
   induction n with
   | zero =>
       rw [Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_empty]
-      exact (AddMonoidHom.mk' (fun x : ℂ => a * x) fun x y => complex_numbers_form_a_field_mul_add a x y).map_zero
+      complex_by_components
   | succ n ih =>
       rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
         complex_numbers_form_a_field_mul_add,

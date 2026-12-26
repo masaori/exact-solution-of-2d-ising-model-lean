@@ -63,11 +63,6 @@ private theorem TConj_comp_tensorPow (g h : (TensorPow M)ˣ) (x : TensorPow M) :
     (h : TensorPow M) ((h⁻¹ : (TensorPow M)ˣ) : TensorPow M)
     g.mul_inv g.inv_mul h.mul_inv h.inv_mul x).symm
 
-/-- `T_1 = id`（`TConj` の単位性）。 -/
-theorem TConj_one_apply {A : Type*} [Ring A] (x : A) : TConj (1 : Aˣ) x = x := by
-  rw [TConj_apply]
-  simp
-
 /-- **原文 `V_plus_eq_c_check_Vprime` の Step 1・Step 2**:
 共役が一致すれば `W := v^{-1}u` はすべての元と可換。 -/
 theorem commute_of_TConj_eq (u v : (TensorPow M)ˣ)
@@ -78,15 +73,22 @@ theorem commute_of_TConj_eq (u v : (TensorPow M)ˣ)
     rw [TConj_comp_tensorPow]
     show TConj v⁻¹ (TConj u x) = x
     rw [h x]
-    show (TConj v⁻¹ ∘ TConj v) x = x
-    change TConj v⁻¹ (TConj v x) = x
-    rw [← TConj_comp_tensorPow, inv_mul_cancel, TConj_one_apply]
+    calc ((v⁻¹ : (TensorPow M)ˣ) : TensorPow M) * ((v : TensorPow M) * x * ((v⁻¹ : (TensorPow M)ˣ) : TensorPow M))
+          * (v : TensorPow M)
+        = ((v⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+            * ((v : TensorPow M) * x * (((v⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (v : TensorPow M))) := by
+          rw [mat_mult_associative_tensorPow, mat_mult_associative_tensorPow ((v : TensorPow M) * x)]
+      _ = ((v⁻¹ : (TensorPow M)ˣ) : TensorPow M) * ((v : TensorPow M) * x) := by
+          rw [Units.inv_mul, mul_identity_matrix_tensorPow]
+      _ = (((v⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (v : TensorPow M)) * x :=
+          (mat_mult_associative_tensorPow _ _ _).symm
+      _ = x := by rw [Units.inv_mul, identity_matrix_mul_tensorPow]
   rw [TConj_apply] at hWx
   calc ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
       = (((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
           * (((v⁻¹ * u : (TensorPow M)ˣ)⁻¹ : (TensorPow M)ˣ) : TensorPow M))
         * ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) := by
-        rw [mat_mult_associative_tensorPow, Units.inv_mul, mul_one]
+        rw [mat_mult_associative_tensorPow, Units.inv_mul, mul_identity_matrix_tensorPow]
     _ = x * ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) := by rw [hWx]
 
 /-- **原文 `V_plus_eq_c_check_Vprime`**（`V^{(+)}` に依存しない一般形）:
@@ -102,14 +104,17 @@ theorem exists_smul_of_TConj_eq (u v : (TensorPow M)ˣ)
       have := W.mul_inv
       rw [hzero, zero_matrix_mul_tensorPow] at this
       exact this.symm
-    exact one_ne_zero this
+    -- `I` の対角成分は `1_ℂ`、`O` の成分は `0_ℂ`
+    have hentry : (1 : ℂ) = 0 :=
+      (Matrix.one_apply_eq (fun _ => 0 : Conf M)).symm.trans (congrFun (congrFun this (fun _ => 0)) (fun _ => 0))
+    exact one_ne_zero (show (1 : ℝ) = 0 from congrArg Complex.re hentry)
   have hc0 : c ≠ 0 := by
     intro hc0
     apply hWne
     rw [hc, hc0, zero_smul_tensorPow]
   refine ⟨c, hc0, ?_⟩
   have huv : (u : TensorPow M) = (v : TensorPow M) * (W : TensorPow M) := by
-    rw [hWdef, Units.val_mul, ← mat_mult_associative_tensorPow, Units.mul_inv, one_mul]
+    rw [hWdef, Units.val_mul, ← mat_mult_associative_tensorPow, Units.mul_inv, identity_matrix_mul_tensorPow]
   calc (u : TensorPow M)
       = (v : TensorPow M) * (W : TensorPow M) := huv
     _ = (v : TensorPow M) * (c • (1 : TensorPow M)) := by rw [hc]

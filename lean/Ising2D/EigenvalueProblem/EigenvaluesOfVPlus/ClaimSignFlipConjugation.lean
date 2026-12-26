@@ -858,7 +858,7 @@ theorem Uflip_conj_S1plus (hM : M ≠ 0) (K1 : ℂ) :
 -/
 
 /-- 人手本文 `conjugation_commutes_with_matrix_exp` Step 1（冪の共役）: 正則な `B`（`B^{-1}` は `Binv`）について
-`T_B(X^p) = (T_B(X))^p`（`p` についての帰納法。`p = 0` は `BB^{-1} = I`、帰納段階は `conjugation_is_ring_homomorphism` の乗法性
+`T_B(X^p) = (T_B(X))^p`（`p` についての帰納法。`p = 0` は `conjugation_is_ring_homomorphism` の単位性、帰納段階は `conjugation_is_ring_homomorphism` の乗法性
 （`Mat(2^M, ℂ)` の具体版 `Conjugation.conj_mul_tensorPow`。`BB^{-1} = I`・`B^{-1}B = I` を渡す））。
 名前は `constant_c_value_even_sector` Step 2 が `B → U` で使うことによる。必要十分版は `NecSuf.conj_pow_of_inv`。 -/
 theorem Uflip_conj_pow (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
@@ -867,9 +867,10 @@ theorem Uflip_conj_pow (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * 
   induction k with
   | zero =>
     calc B * S ^ 0 * Binv
-        = B * Binv := by
-          rw [(tensorPow_pow_zero_and_succ S).1, mul_one]  -- `def_matrix_power` の `A^0 := I`
-      _ = 1 := hB                                       -- `B` は正則（`BB^{-1} = I`）
+        = B * 1 * Binv := by
+          rw [(tensorPow_pow_zero_and_succ S).1]        -- `def_matrix_power` の `A^0 := I`
+      _ = 1 := Conjugation.conj_one_tensorPow B Binv hB hB'
+                                                        -- `conjugation_is_ring_homomorphism` の単位性
       _ = (B * S * Binv) ^ 0 :=
           (matrix_conf_pow_zero_and_succ _).1.symm      -- `def_matrix_power` の `A^0 := I`（`A → T_B(X)`）
   | succ k ih =>

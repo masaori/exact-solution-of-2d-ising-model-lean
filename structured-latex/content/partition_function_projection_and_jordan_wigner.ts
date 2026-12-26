@@ -1716,7 +1716,15 @@ V_1
         ref("site_pauli_prefix_product_kronecker_form"),
         " を ",
         math(String.raw`r=m`),
-        " として Jordan–Wigner 行列の有限積へ適用する。サイト作用素の定義と合わせると",
+        " として Jordan–Wigner 行列の有限積へ適用する。サイト作用素の定義と合わせ、因子ごとの積を ",
+        math(String.raw`\sigma^x I=\sigma^x`),
+        "（",
+        ref("identity_matrix_is_right_unit_of_mat_mult"),
+        "）と ",
+        math(String.raw`I\sigma^z=\sigma^z,\ I\sigma^y=\sigma^y,\ II=I`),
+        "（",
+        ref("identity_matrix_is_left_unit_of_mat_mult"),
+        "）で計算すると",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -2305,7 +2313,13 @@ S_N := \sum_{n=0}^{N}\frac{1}{n!}\hat{G}^{\,n}f
         math(String.raw`\alpha,\beta`),
         " を持てば、ノルムの三角不等式と極限の定義から次の鎖を得る。",
         ref("matrix_norm_triangle_inequality"),
-        " のノルムの非負性・三角不等式・非退化性を用いる。",
+        " のノルムの非負性・斉次性・三角不等式・非退化性を用いる。斉次性からは、",
+        math(String.raw`|-1|=1`),
+        "（",
+        ref("abs_basic_properties"),
+        " (5)）より ",
+        math(String.raw`\|\alpha-S_N\|=\|(-1)(S_N-\alpha)\|=\|S_N-\alpha\|`),
+        " を得る。",
       ]),
       displayMath(
         String.raw`\begin{aligned}

@@ -55,9 +55,9 @@
   `x^n/n! = (1/n!)x^n` は実数の四則で、人手はこの並べ替えを書いていない。Lean は同じ段の中で `ring` で埋める。
 - `def_matrix_sum`・`def_matrix_scalar_multiple`・`def_matrix_difference` は `matrix_sum_apply`・`matrix_smul_apply`・`matrix_sub_apply`、
   `finite_sum_of_complex_sums` は `finite_sum_of_complex_sums`。人手 8 行目の「実数の有限和の分配律」は
-  `Finset.mul_sum`・`Finset.sum_add_distrib`・`Finset.sum_sub_distrib` である。
+  `complex_mul_finset_sum_by_components`・`Finset.sum_add_distrib`・`Finset.sum_sub_distrib` である。
 - `finite_sum_of_matrices_entrywise` は具体版 `finite_sum_of_matrices_entrywise`（添字 `Fin (N + 1)`）。
-  多項の `real_inclusion_preserves_finite_sum` は具体版 `real_inclusion_of_finite_sum_fintype`（添字 `Fin (N + 1)`）。名前だけの根拠「ℂ の有限和の分配律」は `Finset.sum_mul`・`Finset.mul_sum`、
+  多項の `real_inclusion_preserves_finite_sum` は具体版 `real_inclusion_of_finite_sum_fintype`（添字 `Fin (N + 1)`）。名前だけの根拠「ℂ の有限和の分配律」は `Finset.sum_mul`・`complex_mul_finset_sum_by_components`、
   「実数の有限和の分配律」は本文でラベルを引かない実数の演算律である。
   `def_cosh_sinh` は Lean で定義し直していないので mathlib の `Real.cosh`・`Real.sinh`。
 - 中間目標「部分和」の 9 行目は、人手 8 行目の `(1/2)(…)` を定義の `(…)/2` へ並べ替える `1/2·y = y/2`（実数の四則）を含む。
@@ -104,6 +104,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -282,8 +283,8 @@ theorem evenOddPartialSum_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c 
     _ = (∑ n : Fin (N + 1), ((evenOddCoeffA x n : ℝ) : ℂ)) * A p q
           + (c * ∑ n : Fin (N + 1), ((evenOddCoeffB x n : ℝ) : ℂ)) * B p q := by
         rw [finite_sum_of_complex_numbers_times_complex_number, finite_sum_of_complex_numbers_times_complex_number,
-          ← Finset.mul_sum]
-                                                              -- 人手 6: ℂ の有限和の分配律（`finite_sum_of_complex_numbers_times_complex_number` と mathlib の `Finset.mul_sum`）
+          ← complex_mul_finset_sum_by_components]
+                                                              -- 人手 6: ℂ の有限和の分配律（`finite_sum_of_complex_numbers_times_complex_number` と `complex_mul_finset_sum_by_components`）
     _ = ((∑ n : Fin (N + 1), evenOddCoeffA x n : ℝ) : ℂ) * A p q
           + (c * ((∑ n : Fin (N + 1), evenOddCoeffB x n : ℝ) : ℂ)) * B p q := by
         rw [← real_inclusion_of_finite_sum_fintype, ← real_inclusion_of_finite_sum_fintype]           -- 人手 7: `real_inclusion_preserves_finite_sum` を 2 箇所へ同時適用
@@ -354,7 +355,7 @@ theorem evenOddPartialSum_sub_limit_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x 
         rw [matrix_smul_apply, matrix_smul_apply]             -- 人手 5: `def_matrix_scalar_multiple`
     _ = (((evenOddAlpha x N : ℝ) : ℂ) - ((Real.cosh x : ℝ) : ℂ)) * A p q
           + (c * (((evenOddBeta x N : ℝ) : ℂ) - ((Real.sinh x : ℝ) : ℂ))) * B p q := by
-        ring                                                  -- 人手 6: ℂ の四則
+        complex_by_components                                                  -- 人手 6: ℂ の四則
     _ = ((evenOddAlpha x N - Real.cosh x : ℝ) : ℂ) * A p q
           + (c * ((evenOddBeta x N - Real.sinh x : ℝ) : ℂ)) * B p q := by
         rw [real_inclusion_sub, real_inclusion_sub]           -- 人手 7: `real_inclusion_preserves_difference` を 2 箇所へ同時適用
@@ -512,7 +513,7 @@ theorem evenOddPartialSum_sub_limit_norm_tendsto (A B : Matrix (Fin d) (Fin d) �
   obtain ⟨N0, hN0⟩ := evenOddErr_eventually_lt x hδ
   refine ⟨N0, fun N hN => ?_⟩
   obtain ⟨hu, hv⟩ := hN0 N hN
-  rw [dist_zero_right, norm_norm]                     -- 人手の行ではない。`def_matrix_norm` の収束の定義の読み替え
+  rw [Real.dist_0_eq_abs, abs_of_nonneg (matrix_frobenius_norm_nonneg _)]                     -- 人手の行ではない。`def_matrix_norm` の収束の定義の読み替え
   calc ‖evenOddPartialSum T N - evenOddLimit A B x c‖
       ≤ (evenOddErrPlus x N + evenOddErrMinus x N) / 2 * evenOddKappa A B c :=
         evenOddPartialSum_sub_limit_norm_le A B x c T hTe hTo N   -- 人手 1: ノルムの評価の中間目標

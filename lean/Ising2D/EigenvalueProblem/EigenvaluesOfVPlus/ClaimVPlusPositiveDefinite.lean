@@ -26,6 +26,7 @@
 一般の `s2`, `K2star` で述べた章の定理（`V_plus_is_invertible`・`constant_c_value_even_sector` の Step 1 など）が使う。
 Step 2〜3 は両者に共通の `posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real` である。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
@@ -90,8 +91,7 @@ theorem VPlus_eq_smul (s2 : ℝ) (K1 K2star : ℂ) :
         rw [complex_numbers_form_a_field_mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2H2Form M s2 K2star
           * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
-        push_cast
-        rfl
+        rw [real_inclusion_half_by_components]
     _ = matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) * V2H2Form M s2 K2star
           * matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 6 行目（ℂ の積の結合律 `((1/2)_ℂ i)K_1 = (1/2)_ℂ(iK_1)`）
@@ -153,8 +153,7 @@ theorem VPlusOfTransfer_eq_smul {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
         rw [complex_numbers_form_a_field_mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2 M K2
           * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
-        push_cast
-        rfl
+        rw [real_inclusion_half_by_components]
     _ = matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) * V2 M K2
           * matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 6 行目（ℂ の積の結合律 `((1/2)_ℂ i)K_1 = (1/2)_ℂ(iK_1)`）
@@ -207,7 +206,7 @@ theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus_of_real (K1 K2star : ℝ) 
   -- 主張の略記 `\tfrac12 S_1^{(+)} = (\tfrac12)_ℂ S_1^{(+)}` の `(\tfrac12)_ℂ` は、Lean の `(1 / 2 : ℂ)` と `((1 / 2 : ℝ) : ℂ)` の読み替えで受ける
   have hS1 : ((1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1plus M)).IsHermitian := by
     have h := real_multiple_isHermitian_tensorPow (1 / 2) hS1herm  -- `real_multiple_of_hermitian_is_hermitian`
-    have hhalf : ((1 / 2 : ℝ) : ℂ) = (1 / 2 : ℂ) := by push_cast; rfl
+    have hhalf : ((1 / 2 : ℝ) : ℂ) = (1 / 2 : ℂ) := real_inclusion_half_by_components
     rwa [hhalf] at h
   -- Step 2: `B` はエルミート（`exp_hermitian_is_positive_definite`）
   have hBherm : B.IsHermitian := by

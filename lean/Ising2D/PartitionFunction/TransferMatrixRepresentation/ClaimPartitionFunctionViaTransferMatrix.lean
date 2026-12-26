@@ -150,7 +150,9 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
     | zero =>
       intro μ μ'
       calc (A ^ (0 + 1)) (ordIndex μ) (ordIndex μ')
-          = A (ordIndex μ) (ordIndex μ') := by rw [zero_add, pow_one]   -- 行列の 1 乗はその行列自身である
+          = A (ordIndex μ) (ordIndex μ') := by
+              -- 行列の 1 乗はその行列自身である（`A^1 = A^0 A = IA = A`、`identity_matrix_is_left_unit_of_mat_mult`）
+              rw [zero_add, show (1 : ℕ) = 0 + 1 from rfl, pow_succ, pow_zero, identity_matrix_mul_tensorPow]
         _ = ∏ k : Fin (0 + 1),
               A (ordIndex ((Fin.snoc (Fin.cons μ Fin.elim0 : Fin (0 + 1) → SpinConf M) μ' : Fin (0 + 2) → SpinConf M) k.castSucc))
                 (ordIndex ((Fin.snoc (Fin.cons μ Fin.elim0 : Fin (0 + 1) → SpinConf M) μ' : Fin (0 + 2) → SpinConf M) k.succ)) := by

@@ -30,6 +30,7 @@
 
 置かない。主張は特定の行列 `I` の性質で、正定値の定義（共役転置・`x^*Ax`・`ℝ_{>0}`）と `δ` の値がそのまま効いている。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfPositiveDefiniteIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
@@ -67,7 +68,7 @@ theorem identity_matrix_is_positive_definite {n : ℕ} (hn : 1 ≤ n) :
           Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ =>
             complex_numbers_form_a_field_mul_assoc _ _ _
       _ = ∑ k, star (x k) * ∑ l, (1 : Matrix (Fin n) (Fin n) ℂ) k l * x l :=        -- 分配律を項の数だけ繰り返す（`complex_numbers_form_a_field`）
-          Finset.sum_congr rfl fun k _ => (Finset.mul_sum _ _ _).symm
+          Finset.sum_congr rfl fun k _ => (complex_mul_finset_sum_by_components _ _ _).symm
       _ = ∑ k, star (x k) * ((1 : Matrix (Fin n) (Fin n) ℂ) *ᵥ x) k :=              -- `mat_mult`
           Finset.sum_congr rfl fun k _ => by rw [mulVec_apply_sum]
       _ = ∑ k, star (x k) * x k := by rw [identity_matrix_mulVec]                   -- `identity_matrix_is_left_unit_of_mat_mult`

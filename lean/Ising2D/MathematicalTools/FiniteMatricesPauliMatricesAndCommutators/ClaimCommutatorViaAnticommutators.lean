@@ -19,6 +19,7 @@
 （`ClaimAnticommutatorHatZHatY.lean` など）が使うのでこのファイルに置く。必要十分版の側の同じ式
 `NecSuf.acomm'` との一致は導出 `ClaimCommutatorViaAnticommutatorsFromNecSuf.lean` が述べる。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Mathlib.Algebra.Algebra.Basic
@@ -155,7 +156,7 @@ theorem matAcomm_sum_smul {m ι κ : Type*} [Fintype m] [Fintype ι] [Fintype κ
       simp only [sum_mul_complex_fintype]
     _ = (∑ l : m, ∑ i : ι, ∑ j : κ, (c i * X i p l) * (d j * W j l q)) +
         ∑ l : m, ∑ i : ι, ∑ j : κ, (c i * X i l q) * (d j * W j p l) := by
-      simp only [Finset.mul_sum]
+      simp only [complex_mul_finset_sum_by_components]
     _ = (∑ l : m, ∑ i : ι, ∑ j : κ, (c i * d j) * (X i p l * W j l q)) +
         ∑ l : m, ∑ i : ι, ∑ j : κ, (c i * d j) * (W j p l * X i l q) := by
       apply congrArg₂ (· + ·)
@@ -173,12 +174,12 @@ theorem matAcomm_sum_smul {m ι κ : Type*} [Fintype m] [Fintype ι] [Fintype κ
           _ = (c i * d j) * (W j p l * X i l q) := by rw [hcomm (X i l q) (W j p l)]
     _ = (∑ i : ι, ∑ l : m, ∑ j : κ, (c i * d j) * (X i p l * W j l q)) +
         ∑ i : ι, ∑ l : m, ∑ j : κ, (c i * d j) * (W j p l * X i l q) := by
-      apply congrArg₂ (· + ·) <;> exact Finset.sum_comm
+      apply congrArg₂ (· + ·) <;> exact complex_finset_sum_comm_by_components _ _ _
     _ = (∑ i : ι, ∑ j : κ, ∑ l : m, (c i * d j) * (X i p l * W j l q)) +
         ∑ i : ι, ∑ j : κ, ∑ l : m, (c i * d j) * (W j p l * X i l q) := by
       apply congrArg₂ (· + ·)
-      · exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
-      · exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
+      · exact Finset.sum_congr rfl fun i _ => complex_finset_sum_comm_by_components _ _ _
+      · exact Finset.sum_congr rfl fun i _ => complex_finset_sum_comm_by_components _ _ _
     _ = ∑ i : ι,
         ((∑ j : κ, ∑ l : m, (c i * d j) * (X i p l * W j l q)) +
          ∑ j : κ, ∑ l : m, (c i * d j) * (W j p l * X i l q)) := by
@@ -190,7 +191,7 @@ theorem matAcomm_sum_smul {m ι κ : Type*} [Fintype m] [Fintype ι] [Fintype κ
     _ = ∑ i : ι, ∑ j : κ,
         ((c i * d j) * (∑ l : m, X i p l * W j l q) +
          (c i * d j) * (∑ l : m, W j p l * X i l q)) := by
-      simp only [Finset.mul_sum]
+      simp only [complex_mul_finset_sum_by_components]
     _ = ∑ i : ι, ∑ j : κ,
         (c i * d j) * ((∑ l : m, X i p l * W j l q) +
                        ∑ l : m, W j p l * X i l q) := by
@@ -224,6 +225,12 @@ theorem acomm_sum_smul {m ι κ : Type*} [Fintype m] [DecidableEq m] [Fintype ι
     ∑ i, ∑ j, (c i * d j) • matAcomm (X i) (W j)
   exact matAcomm_sum_smul c d X W
 
+/-- `(X - Y) - Z = X - (Y + Z)`（成分ごとの四則）。 -/
+private theorem matrix_sub_sub_by_components {α β : Type*} (X Y Z : Matrix α β ℂ) : X - Y - Z = X - (Y + Z) := by
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.add_apply]
+  complex_by_components
+
 /-- **`<commutator_via_anticommutators>` の具体版（原文と 1 対 1 に対応する形）**:
 `n ∈ ℤ_{≥1}`、`a, b, c ∈ Mat(n, ℂ)` について `[a b, c] = a [b, c]₊ - [a, c]₊ b`。
 
@@ -248,7 +255,7 @@ theorem matComm_mul_eq_matAcomm_sub_matAcomm (hn : 1 ≤ n)
     _ = a * (b * c + c * b) - a * (c * b) - c * a * b := by
         rw [mul_add_matrix]                                                  -- 行列の積の分配律
     _ = a * (b * c + c * b) - (a * c + c * a) * b := by
-        rw [sub_sub, add_mul_matrix, mat_mult_associative a c b]             -- 行列の積の分配律（人手が括弧を書かない x - y - z = x - (y + z) と結合律も使う）
+        rw [matrix_sub_sub_by_components, add_mul_matrix, mat_mult_associative a c b]             -- 行列の積の分配律（人手が括弧を書かない x - y - z = x - (y + z) と結合律も使う）
     _ = a * matAcomm b c - matAcomm a c * b := by
         rw [matAcomm_def, matAcomm_def]                                      -- 反交換子の定義
 

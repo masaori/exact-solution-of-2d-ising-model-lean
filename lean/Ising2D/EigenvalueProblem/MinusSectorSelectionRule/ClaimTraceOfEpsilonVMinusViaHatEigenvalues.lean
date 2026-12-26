@@ -296,7 +296,11 @@ theorem hatH_ofReal (F : HatFermiSetup M) : ((F.hatH : ℝ) : ℂ) = F.eta Finse
   unfold hatH
   rcases F.eta_mem Finset.univ with h | h               -- `epsilon_eigenvalue_on_hat_Q` (1) の `η̂_{(1,…,1)} ∈ {±1}`
   · rw [if_pos h, ← complex_one_eq_ofReal_one, h]
-  · have hne : F.eta Finset.univ ≠ 1 := by rw [h]; norm_num
+  · have hne : F.eta Finset.univ ≠ 1 := by
+      rw [h]
+      intro h1
+      have hre : (-1 : ℝ) = 1 := congrArg Complex.re h1
+      norm_num at hre
     rw [if_neg hne, ← minus_sector_neg_one_eq_ofReal_neg_one, h]
 
 /-- Step 3 の `t̂_ε := (Π_{μ=1}^{M_col} û^{(ε_μ)}) Λ̂_ε ∈ ℝ`（人手の `M_col` が Lean の `r + 2`）。 -/

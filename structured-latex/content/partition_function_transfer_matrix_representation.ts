@@ -624,7 +624,7 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
         String.raw`\begin{aligned}
 \left(A^1\right)_{\mathrm{ord}(\mu^{(1)}),\mathrm{ord}(\mu^{(2)})}
 &= A_{\mathrm{ord}(\mu^{(1)}),\mathrm{ord}(\mu^{(2)})}
-&&(\because\ \text{行列の}\ 1\ \text{乗はその行列自身である}) \\
+&&(\because\ A^1=A^0A=IA=A\text{。}\blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
 &= \prod_{k=1}^{1} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})}
 &&(\because\ \text{因子が}\ 1\ \text{つの有限積はその因子である}) \\
 &= \sum_{(\ ) \in \mathfrak{M}^{0}} \ \prod_{k=1}^{1} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})}
@@ -3506,7 +3506,21 @@ A
         ref("def_kronecker"),
         " (2) の成分表示による成分ごとの収束（",
         ref("exp_converges"),
-        " (1b)）から",
+        " (1b)。収束する列 ",
+        math(String.raw`x_N\to x`),
+        " に定数 ",
+        math(String.raw`c`),
+        " を掛けた列は、",
+        math(String.raw`|cx_N-cx|=|c|\,|x_N-x|`),
+        "（",
+        ref("abs_basic_properties"),
+        " (3)）が ",
+        math(String.raw`|c|\cdot 0=0`),
+        "（",
+        ref("real_times_zero_is_zero"),
+        "）へ収束するので ",
+        math(String.raw`cx_N\to cx`),
+        " となる）から",
       ]),
       displayMath(
         String.raw`\exp\!\left(K_2^*\sigma_m^x\right)
@@ -3530,7 +3544,11 @@ A
         math(String.raw`\sigma^x`),
         "、他が ",
         math(String.raw`I`),
-        "」になる）。",
+        "」になる。単位行列との積は ",
+        ref("identity_matrix_is_left_unit_of_mat_mult"),
+        " と ",
+        ref("identity_matrix_is_right_unit_of_mat_mult"),
+        " による）。",
         "したがって ",
         ref("commuting_with_scalar_multiple"),
         " を二度使うと ",

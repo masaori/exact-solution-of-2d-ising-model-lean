@@ -10,6 +10,7 @@
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
@@ -19,8 +20,9 @@ namespace Ising2D
 /-! ### 複素数（対の成分での計算） -/
 
 /-- `-0_ℂ = 0_ℂ`（対の成分ごとに `-0 = 0`）。 -/
-theorem complex_neg_zero_by_components : -(0 : ℂ) = 0 :=
-  Complex.ext neg_zero neg_zero
+theorem complex_neg_zero_by_components : -(0 : ℂ) = 0 := by
+  have h : -(0 : ℝ) = 0 := by ring
+  exact Complex.ext h h
 
 /-- `0_ℂ - z = -z`（対の成分ごとに `0 - x = -x`）。 -/
 theorem complex_zero_sub_by_components (z : ℂ) : 0 - z = -z :=
@@ -54,13 +56,29 @@ theorem complex_two_mul_by_components (z : ℂ) : 2 * z = z + z := by
   have him : (2 : ℝ) * z.im + 0 * z.re = z.im + z.im := by ring
   exact Complex.ext hre him
 
-/-- 積が `0_ℂ` なら、どちらかの因子が `0_ℂ` である（`multiplicative_group_of_cc` の、`0_ℂ` でない元の積は `0_ℂ` でないこと）。 -/
+/-- 積が `0_ℂ` なら、どちらかの因子が `0_ℂ` である（`|zw|^2 = |z|^2|w|^2` を実部と虚部で書いた実数の等式）。 -/
 theorem complex_eq_zero_or_eq_zero_of_mul_eq_zero (z w : ℂ) (h : z * w = 0) : z = 0 ∨ w = 0 := by
   by_cases hz : z = 0
   · exact Or.inl hz
   · by_cases hw : w = 0
     · exact Or.inr hw
-    · exact absurd h (multiplicative_group_of_cc.1 z w hz hw)
+    · exfalso
+      have hre : z.re * w.re - z.im * w.im = 0 := congrArg Complex.re h
+      have him : z.re * w.im + z.im * w.re = 0 := congrArg Complex.im h
+      have hprod : (z.re * z.re + z.im * z.im) * (w.re * w.re + w.im * w.im) = 0 := by
+        have e : (z.re * z.re + z.im * z.im) * (w.re * w.re + w.im * w.im)
+            = (z.re * w.re - z.im * w.im) * (z.re * w.re - z.im * w.im)
+              + (z.re * w.im + z.im * w.re) * (z.re * w.im + z.im * w.re) := by ring
+        rw [e, hre, him]; ring
+      have key : ∀ u : ℂ, u ≠ 0 → 0 < u.re * u.re + u.im * u.im := fun u hu => by
+        by_contra hle
+        have h1 := mul_self_nonneg u.re
+        have h2 := mul_self_nonneg u.im
+        exact hu (Complex.ext (mul_self_eq_zero.mp (by linarith)) (mul_self_eq_zero.mp (by linarith)))
+      have hinv := mul_inv_cancel₀ (ne_of_gt (key w hw))
+      have h0 : z.re * z.re + z.im * z.im = 0 := by
+        linear_combination (w.re * w.re + w.im * w.im)⁻¹ * hprod - (z.re * z.re + z.im * z.im) * hinv
+      exact ne_of_gt (key z hz) h0
 
 /-- `y ≠ 0` のとき `(x / y)_ℂ = x_ℂ / y_ℂ`（商と逆数の定義へ戻し、対の成分の積を計算する）。 -/
 theorem real_inclusion_div_by_components (x y : ℝ) (hy : y ≠ 0) :
@@ -126,13 +144,15 @@ theorem complex_mul_finset_sum_by_components (a : ℂ) (s : Finset κ) (f : κ �
   | empty => rw [Finset.sum_empty, Finset.sum_empty]; complex_by_components
   | insert i t hi ih =>
       rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih]
-      exact complex_numbers_form_a_field_mul_add a (f i) (∑ j ∈ t, f j)
+      generalize ∑ j ∈ t, f j = S
+      complex_by_components
 
 /-- `(∑_j f_j) a = ∑_j f_j a`。 -/
 theorem complex_finset_sum_mul_by_components (s : Finset κ) (f : κ → ℂ) (a : ℂ) :
     (∑ j ∈ s, f j) * a = ∑ j ∈ s, f j * a := by
-  rw [complex_numbers_form_a_field_mul_comm, complex_mul_finset_sum_by_components]
-  exact Finset.sum_congr rfl fun j _ => complex_numbers_form_a_field_mul_comm a (f j)
+  have hc : ∀ x y : ℂ, x * y = y * x := fun x y => by complex_by_components
+  rw [hc, complex_mul_finset_sum_by_components]
+  exact Finset.sum_congr rfl fun j _ => hc a (f j)
 
 /-- `∑_j (f_j - g_j) = ∑_j f_j - ∑_j g_j`。 -/
 theorem complex_finset_sum_sub_by_components (s : Finset κ) (f g : κ → ℂ) :
@@ -201,7 +221,7 @@ variable {ι : Type*}
 theorem vec_one_smul_by_components (v : ι → ℂ) : (1 : ℂ) • v = v := by
   funext i
   rw [Pi.smul_apply, smul_eq_mul]
-  exact (complex_numbers_form_a_field_mul_comm 1 (v i)).trans (complex_numbers_form_a_field_mul_one (v i))
+  complex_by_components
 
 theorem vec_zero_smul_by_components (v : ι → ℂ) : (0 : ℂ) • v = 0 := by
   funext i
@@ -218,18 +238,21 @@ theorem vec_smul_zero_by_components (a : ℂ) : a • (0 : ι → ℂ) = 0 := by
 theorem vec_smul_smul_by_components (a b : ℂ) (v : ι → ℂ) : a • (b • v) = (a * b) • v := by
   funext i
   simp only [Pi.smul_apply, smul_eq_mul]
-  exact (complex_numbers_form_a_field_mul_assoc a b (v i)).symm
+  complex_by_components
 
 theorem vec_smul_comm_by_components (a b : ℂ) (v : ι → ℂ) : a • (b • v) = b • (a • v) := by
-  rw [vec_smul_smul_by_components, vec_smul_smul_by_components, complex_numbers_form_a_field_mul_comm a b]
+  rw [vec_smul_smul_by_components, vec_smul_smul_by_components,
+    show a * b = b * a by complex_by_components]
 
 theorem vec_add_smul_by_components (a b : ℂ) (v : ι → ℂ) : (a + b) • v = a • v + b • v := by
   funext i
-  exact complex_numbers_form_a_field_add_mul a b (v i)
+  change (a + b) * v i = a * v i + b * v i
+  complex_by_components
 
 theorem vec_smul_add_by_components (a : ℂ) (v w : ι → ℂ) : a • (v + w) = a • v + a • w := by
   funext i
-  exact complex_numbers_form_a_field_mul_add a (v i) (w i)
+  change a * (v i + w i) = a * v i + a * w i
+  complex_by_components
 
 theorem vec_neg_one_smul_by_components (v : ι → ℂ) : (-1 : ℂ) • v = -v := by
   funext i
@@ -251,11 +274,13 @@ theorem vec_two_smul_by_components (v : ι → ℂ) : (2 : ℂ) • v = v + v :=
 
 theorem vec_sub_zero_by_components (v : ι → ℂ) : v - 0 = v := by
   funext i
-  exact Complex.ext (sub_zero (v i).re) (sub_zero (v i).im)
+  change v i - 0 = v i
+  complex_by_components
 
 theorem vec_add_zero_by_components (v : ι → ℂ) : v + 0 = v := by
   funext i
-  exact complex_numbers_form_a_field_add_zero (v i)
+  change v i + 0 = v i
+  complex_by_components
 
 theorem vec_smul_ne_zero_by_components (a : ℂ) (v : ι → ℂ) (ha : a ≠ 0) (hv : v ≠ 0) : a • v ≠ 0 := by
   intro h
@@ -280,7 +305,8 @@ theorem matrix_smul_comm_by_components (a b : ℂ) (A : Matrix α β ℂ) : a �
 
 theorem matrix_add_smul_by_components (a b : ℂ) (A : Matrix α β ℂ) : (a + b) • A = a • A + b • A := by
   ext i j
-  exact complex_numbers_form_a_field_add_mul a b (A i j)
+  change (a + b) * A i j = a * A i j + b * A i j
+  complex_by_components
 
 theorem matrix_neg_zero_by_components : -(0 : Matrix α β ℂ) = 0 := by
   ext i j

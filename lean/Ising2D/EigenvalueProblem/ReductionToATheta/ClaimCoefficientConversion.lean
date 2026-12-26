@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimM
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -97,14 +98,14 @@ theorem coefficient_power_induction (k : ℂ) : ∀ m : ℕ,
                 rw [(complex_pow_zero_and_succ (Complex.I / 2)).2,
                   (complex_pow_zero_and_succ (2 * k)).2]
       _ = (((Complex.I / 2) ^ m) * (2 * k) ^ m) *
-            ((Complex.I / 2) * (2 * k)) := by ring
+            ((Complex.I / 2) * (2 * k)) := by complex_by_components
       _ = (Complex.I ^ m * k ^ m) * ((Complex.I / 2) * (2 * k)) := by
             rw [coefficient_power_induction k m]
       _ = (Complex.I ^ m * k ^ m) *
             ((Complex.I * (2 : ℂ)⁻¹) * ((2 : ℂ) * k)) := by
               rw [complex_div_eq_mul_inv Complex.I 2 complex_two_ne_zero_by_re]
       _ = (Complex.I ^ m * k ^ m) *
-            ((Complex.I * ((2 : ℂ)⁻¹ * (2 : ℂ))) * k) := by ring
+            ((Complex.I * ((2 : ℂ)⁻¹ * (2 : ℂ))) * k) := by complex_by_components
       _ = (Complex.I ^ m * k ^ m) * ((Complex.I * 1) * k) := by
               have htwo : (2 : ℂ) = (⟨2, 0⟩ : ℂ) := by
                 rw [complex_two_eq_ofReal_two, complex_ofReal_eq_mk]
@@ -120,8 +121,8 @@ theorem coefficient_power_induction (k : ℂ) : ∀ m : ℕ,
                          rw [multiplicative_group_of_cc_chain_inv_eq 2 0 hne]
                   _ = 1 := (multiplicative_group_of_cc_chain_inverse 2 0 hne).2.1
               rw [hinv]
-      _ = (Complex.I ^ m * k ^ m) * (Complex.I * k) := by ring
-      _ = (Complex.I ^ m * Complex.I) * (k ^ m * k) := by ring
+      _ = (Complex.I ^ m * k ^ m) * (Complex.I * k) := by complex_by_components
+      _ = (Complex.I ^ m * Complex.I) * (k ^ m * k) := by complex_by_components
       _ = Complex.I ^ (m + 1) * k ^ (m + 1) := by
             rw [(complex_pow_zero_and_succ Complex.I).2,
               (complex_pow_zero_and_succ k).2]
@@ -167,7 +168,7 @@ theorem imaginary_even_power_induction : ∀ l : ℕ,
       simp only [Nat.mul_zero]
       rw [(complex_pow_zero_and_succ Complex.I).1,
         (complex_pow_zero_and_succ (-1 : ℂ)).1]
-      ring
+      complex_by_components
   | l + 1 => by
     calc
       Complex.I ^ (2 * (l + 1)) * (-1 : ℂ) ^ (l + 1)
@@ -179,12 +180,12 @@ theorem imaginary_even_power_induction : ∀ l : ℕ,
                 (complex_pow_zero_and_succ Complex.I).2,
                 (complex_pow_zero_and_succ (-1 : ℂ)).2]
       _ = (Complex.I ^ (2 * l) * (-1 : ℂ) ^ l) *
-            ((Complex.I * Complex.I) * (-1 : ℂ)) := by ring
+            ((Complex.I * Complex.I) * (-1 : ℂ)) := by complex_by_components
       _ = 1 * ((Complex.I * Complex.I) * (-1 : ℂ)) := by
             rw [imaginary_even_power_induction l]
       _ = 1 * ((-1 : ℂ) * (-1 : ℂ)) := by rw [imaginary_unit_mul_self]
       _ = 1 * 1 := by rw [complex_negative_one_mul_self]
-      _ = 1 := by ring
+      _ = 1 := by complex_by_components
 
 /-! ## 人手 (h1.z)・(h1.y): `α = i/2`、`X = K_1 H_1^{(+)}` -/
 
@@ -207,13 +208,13 @@ theorem conversion_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
           ((-1 : ℂ) ^ k)) • checkZ M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = ((Complex.I ^ (2 * k) * K1 ^ (2 * k)) * (-1 : ℂ) ^ k) • checkZ M μ := by
         rw [coefficient_power_induction]
     -- 準備 (‡) と単位元。
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) * K1 ^ (2 * k)) • checkZ M μ := by
         congr 1
-        ring
+        complex_by_components
     _ = (K1 ^ (2 * k)) • checkZ M μ := by rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h1.z) 奇数側**: `n = 2k+1` のとき `i K_1^{2k+1} e^{-iθ~_μ} check(Y)_μ`。 -/
@@ -236,7 +237,7 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
           ((-1 : ℂ) ^ k * checkPhase M 1 μ)) • checkY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = ((Complex.I ^ (2 * k + 1) * K1 ^ (2 * k + 1)) *
           ((-1 : ℂ) ^ k * checkPhase M 1 μ)) • checkY M μ := by
         rw [coefficient_power_induction]
@@ -247,7 +248,7 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) *
           (Complex.I * K1 ^ (2 * k + 1) * checkPhase M 1 μ)) • checkY M μ := by
         congr 1
-        ring
+        complex_by_components
     _ = (Complex.I * K1 ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
         rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
@@ -270,13 +271,13 @@ theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
           ((-1 : ℂ) ^ k)) • checkY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = ((Complex.I ^ (2 * k) * K1 ^ (2 * k)) * (-1 : ℂ) ^ k) • checkY M μ := by
         rw [coefficient_power_induction]
     -- 準備 (‡) と単位元。
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) * K1 ^ (2 * k)) • checkY M μ := by
         congr 1
-        ring
+        complex_by_components
     _ = (K1 ^ (2 * k)) • checkY M μ := by rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
 /-- **人手 (h1.y) 奇数側**: `n = 2k+1` のとき `-i K_1^{2k+1} e^{iθ~_μ} check(Z)_μ`。 -/
@@ -300,7 +301,7 @@ theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
           ((-1 : ℂ) ^ (k + 1) * checkPhase M (-1) μ)) • checkZ M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = ((Complex.I ^ (2 * k + 1) * K1 ^ (2 * k + 1)) *
           ((-1 : ℂ) ^ (k + 1) * checkPhase M (-1) μ)) • checkZ M μ := by
         rw [coefficient_power_induction]
@@ -312,7 +313,7 @@ theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) *
           (-Complex.I * K1 ^ (2 * k + 1) * checkPhase M (-1) μ)) • checkZ M μ := by
         congr 1
-        ring
+        complex_by_components
     _ = (-Complex.I * K1 ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
         rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
@@ -335,7 +336,7 @@ theorem conversion_H2_checkZ_even (hM : M ≠ 0) (K2star : ℂ) (μ : ℤ) (k : 
           (2 * K2star) ^ (2 * k)) • checkZ M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = ((2 * K2star) ^ (2 * k)) • checkZ M μ := by
         rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
@@ -361,7 +362,7 @@ theorem conversion_H2_checkZ_odd (hM : M ≠ 0) (K2star : ℂ) (μ : ℤ) (k : �
           (-Complex.I * (2 * K2star) ^ (2 * k + 1))) • checkY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = (-Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkY M μ := by
         rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
@@ -382,7 +383,7 @@ theorem conversion_H2_checkY_even (hM : M ≠ 0) (K2star : ℂ) (μ : ℤ) (k : 
           (2 * K2star) ^ (2 * k)) • checkY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = ((2 * K2star) ^ (2 * k)) • checkY M μ := by
         rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 
@@ -407,7 +408,7 @@ theorem conversion_H2_checkY_odd (hM : M ≠ 0) (K2star : ℂ) (μ : ℤ) (k : �
           (Complex.I * (2 * K2star) ^ (2 * k + 1))) • checkZ M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
-        ring
+        complex_by_components
     _ = (Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ := by
         rw [imaginary_even_power_induction, complex_numbers_form_a_field_one_mul]
 

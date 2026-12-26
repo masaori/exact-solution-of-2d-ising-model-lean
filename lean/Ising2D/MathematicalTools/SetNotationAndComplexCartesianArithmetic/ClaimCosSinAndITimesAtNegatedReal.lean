@@ -27,6 +27,7 @@
 `double_negation_in_cc`（`-(-z) = z`）を 1 回ずつ当てるだけで、可換環で同じ段が通る（取り払える構造をこの説明以上に示す計算が無い）。
 `real_inclusion_cos_neg`・`real_inclusion_sin_neg` は特定の関数 `cos`・`sin` の性質で、`euler_formula_cos_sin` の当てはめと体の演算だけなので対象にならない。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
@@ -76,7 +77,7 @@ theorem sin_neg_prep_two_mul_I_ne_zero : (2 : ℂ) * Complex.I ≠ 0 := by
         _ = 0 := Complex.zero_im
                                       -- `0_ℂ = (0, 0)` の第 2 成分
     exact one_ne_zero h1              -- 第 2 成分が `ℝ` で `1 ≠ 0`
-  exact mul_ne_zero complex_two_ne_zero_by_re hI
+  exact multiplicative_group_of_cc.1 _ _ complex_two_ne_zero_by_re hI
                                       -- `multiplicative_group_of_cc` の群の積（`2_ℂ, i ∈ ℂ^×`）
 
 /-- 人手 `sin_of_negated_real`: `(sin(-θ))_ℂ = -(sin θ)_ℂ`（人手の 10 行）。 -/

@@ -29,6 +29,7 @@ Step 3・Step 3' の具体版 `Vprime_mul_Qproj`・`Qproj_mul_Vprime` は人手�
 `γ(θ~_μ) > 0` が要るところ（章 017 の単純性）でだけ狭義正値性を仮定に加える
 （`TheoremMaxEigenvalueSimple.lean` で `gammaFn` との同定と狭義正値性を証明する）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumFromIndexZero
@@ -170,10 +171,10 @@ theorem nOp_sub_half_mul_Qproj_of_mem {μ : CheckIdx M} {T : Finset (CheckIdx M)
                                                         -- `difference_of_scalar_multiples_of_one_matrix`
     _ = (1 / 2 : ℂ) • F.Qproj T := by
         rw [show ((1 : ℂ) - 1 / 2) = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) by
-          rw [← real_inclusion_sub, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat],
-          real_one_minus_half_is_half]
-        push_cast; rfl                                  -- `real_one_minus_half_is_half`（ℝ の等式を包含で ℂ へ）
-    _ = ((halfSign 1 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_one]; push_cast; rfl
+          rw [← real_inclusion_sub, real_inclusion_half_by_components, Complex.ofReal_one],
+          real_one_minus_half_is_half, real_inclusion_half_by_components]
+                                                        -- `real_one_minus_half_is_half`（ℝ の等式を包含で ℂ へ）
+    _ = ((halfSign 1 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_one, real_inclusion_half_by_components]
                                                         -- `def_half_sign_of_binary_value` の `h(1) := ½` を右辺から左辺へ
     _ = ((halfSign (binOfMem T μ) : ℝ) : ℂ) • F.Qproj T := by rw [binOfMem_of_mem hμ]
                                                         -- 場合の仮定 `ε(μ) = 1` を右辺から左辺へ
@@ -191,8 +192,9 @@ theorem nOp_sub_half_mul_Qproj_of_not_mem {μ : CheckIdx M} {T : Finset (CheckId
                                                         -- `zero_scalar_multiple_is_zero_matrix` を右辺から左辺へ
     _ = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
                                                         -- `difference_of_scalar_multiples_of_one_matrix`
-    _ = (-(1 / 2 : ℂ)) • F.Qproj T := by rw [zero_sub] -- `0 - a = -a`（`a → ½`）
-    _ = ((halfSign 0 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_zero]; push_cast; rfl
+    _ = (-(1 / 2 : ℂ)) • F.Qproj T := by rw [complex_zero_sub_by_components] -- `0 - a = -a`（`a → ½`）
+    _ = ((halfSign 0 : ℝ) : ℂ) • F.Qproj T := by
+        rw [halfSign_zero, Complex.ofReal_neg, real_inclusion_half_by_components]
                                                         -- `def_half_sign_of_binary_value` の `h(0) := −(½)` を右辺から左辺へ
     _ = ((halfSign (binOfMem T μ) : ℝ) : ℂ) • F.Qproj T := by rw [binOfMem_of_not_mem hμ]
                                                         -- 場合の仮定 `ε(μ) = 0` を右辺から左辺へ
@@ -237,10 +239,10 @@ theorem Qproj_mul_nOp_sub_half_of_mem {μ : CheckIdx M} {T : Finset (CheckIdx M)
                                                         -- `difference_of_scalar_multiples_of_one_matrix`
     _ = (1 / 2 : ℂ) • F.Qproj T := by
         rw [show ((1 : ℂ) - 1 / 2) = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) by
-          rw [← real_inclusion_sub, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat],
-          real_one_minus_half_is_half]
-        push_cast; rfl                                  -- `real_one_minus_half_is_half`（ℝ の等式を包含で ℂ へ）
-    _ = ((halfSign 1 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_one]; push_cast; rfl
+          rw [← real_inclusion_sub, real_inclusion_half_by_components, Complex.ofReal_one],
+          real_one_minus_half_is_half, real_inclusion_half_by_components]
+                                                        -- `real_one_minus_half_is_half`（ℝ の等式を包含で ℂ へ）
+    _ = ((halfSign 1 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_one, real_inclusion_half_by_components]
                                                         -- `def_half_sign_of_binary_value` の `h(1) := ½` を右辺から左辺へ
     _ = ((halfSign (binOfMem T μ) : ℝ) : ℂ) • F.Qproj T := by rw [binOfMem_of_mem hμ]
                                                         -- 場合の仮定 `ε(μ) = 1` を右辺から左辺へ
@@ -258,8 +260,9 @@ theorem Qproj_mul_nOp_sub_half_of_not_mem {μ : CheckIdx M} {T : Finset (CheckId
                                                         -- `zero_scalar_multiple_is_zero_matrix` を右辺から左辺へ
     _ = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
                                                         -- `difference_of_scalar_multiples_of_one_matrix`
-    _ = (-(1 / 2 : ℂ)) • F.Qproj T := by rw [zero_sub] -- `0 - a = -a`（`a → ½`）
-    _ = ((halfSign 0 : ℝ) : ℂ) • F.Qproj T := by rw [halfSign_zero]; push_cast; rfl
+    _ = (-(1 / 2 : ℂ)) • F.Qproj T := by rw [complex_zero_sub_by_components] -- `0 - a = -a`（`a → ½`）
+    _ = ((halfSign 0 : ℝ) : ℂ) • F.Qproj T := by
+        rw [halfSign_zero, Complex.ofReal_neg, real_inclusion_half_by_components]
                                                         -- `def_half_sign_of_binary_value` の `h(0) := −(½)` を右辺から左辺へ
     _ = ((halfSign (binOfMem T μ) : ℝ) : ℂ) • F.Qproj T := by rw [binOfMem_of_not_mem hμ]
                                                         -- 場合の仮定 `ε(μ) = 0` を右辺から左辺へ
@@ -579,7 +582,7 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
     rw [F.partialExpSum_mul_Qproj g T K]
     congr 1
-    exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
+    exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, one_div, ← div_eq_mul_inv]
   have hunique : F.Vprime g * Q = Complex.exp G • Q :=
     matrix_limit_unique (fun K => F.partialExpSum g K * Q) _ _
       (tendsto_iff_norm_sub_tendsto_zero.1 hEQ)
@@ -597,7 +600,7 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
                                                         -- 鎖の係数 `ǧ(ε) ∈ ℝ` は `inclusion_rr_to_cc` の `ǧ(ε)_ℂ` として掛けている
     _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
           congr 1; funext K; congr 1
-          exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
+          exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, one_div, ← div_eq_mul_inv]
                                                         -- `(1/k!) z = z (1/k!) =: z/k!` を各項へ
     _ = Complex.exp G • Q := by
           calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))
@@ -652,7 +655,7 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
     rw [F.Qproj_mul_partialExpSum g T K]
     congr 1
-    exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
+    exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, one_div, ← div_eq_mul_inv]
   have hunique : Q * F.Vprime g = Complex.exp G • Q :=
     matrix_limit_unique (fun K => Q * F.partialExpSum g K) _ _
       (tendsto_iff_norm_sub_tendsto_zero.1 hQE)
@@ -670,7 +673,7 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
                                                         -- 鎖の係数 `ǧ(ε) ∈ ℝ` は `inclusion_rr_to_cc` の `ǧ(ε)_ℂ` として掛けている
     _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
           congr 1; funext K; congr 1
-          exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, mul_one_div]
+          exact Finset.sum_congr rfl fun k _ => by rw [complex_numbers_form_a_field_mul_comm, one_div, ← div_eq_mul_inv]
                                                         -- `(1/k!) z = z (1/k!) =: z/k!` を各項へ
     _ = Complex.exp G • Q := by
           calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))

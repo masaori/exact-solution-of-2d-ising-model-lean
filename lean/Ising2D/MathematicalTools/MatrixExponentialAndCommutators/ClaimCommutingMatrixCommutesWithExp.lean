@@ -141,10 +141,12 @@ theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B)
                                                                       -- `matrix_norm_triangle_inequality` (1)
     obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.1 hSE0 (η / (‖A‖ + 1)) (div_real_pos hη hA)
                                                                       -- `η' := η/(‖A‖ + 1)` に対する番号
+    have hsub (r : ℝ) : r - 0 = r := by ring
     refine ⟨N₀, fun N hN => ?_⟩
     have hN' : ‖matrixExpPartialSumComplex B N - matExp B‖ < η / (‖A‖ + 1) := by
-      simpa only [dist_zero_right, norm_norm] using hN₀ N hN
-    rw [dist_zero_right, norm_norm]
+      have h := hN₀ N hN
+      rwa [Real.dist_eq, hsub, abs_of_nonneg (norm_nonneg _)] at h
+    rw [Real.dist_eq, hsub, abs_of_nonneg (norm_nonneg _)]
     calc ‖A * matrixExpPartialSumComplex B N - A * matExp B‖
         ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ := hle N   -- 上の鎖と `matrix_norm_submultiplicativity`
       _ ≤ (‖A‖ + 1) * ‖matrixExpPartialSumComplex B N - matExp B‖ :=

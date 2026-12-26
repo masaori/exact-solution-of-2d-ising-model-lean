@@ -87,6 +87,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -110,6 +111,50 @@ noncomputable def checkPhase (M : ℕ) (k μ : ℤ) : ℂ :=
 theorem checkPhase_eq_exp (_hM : M ≠ 0) (k μ : ℤ) :
     checkPhase M k μ = Complex.exp (-(Complex.I * (k : ℂ) * (thetaTilde M μ : ℂ))) := rfl
 
+/-- 整数の像の符号 `(-k)_ℂ = -(k)_ℂ`（対の成分ごとに、実数の像の符号）。 -/
+theorem int_inclusion_neg_by_components (k : ℤ) : ((-k : ℤ) : ℂ) = -(k : ℂ) :=
+  Complex.ext (Int.cast_neg k) (show (0 : ℝ) = -0 by ring)
+
+/-- 整数の像の和 `(k + l)_ℂ = (k)_ℂ + (l)_ℂ`（対の成分ごとに、`inclusion_zz_to_rr_preserves_sum`）。 -/
+private theorem int_inclusion_add_by_components (k l : ℤ) : ((k + l : ℤ) : ℂ) = (k : ℂ) + (l : ℂ) :=
+  Complex.ext (inclusion_zz_to_rr_preserves_sum k l) (add_zero 0).symm
+
+/-- `-1_ℂ` の整数冪の再帰 `(-1)^{n+1} = (-1)^n (-1)`。`n ≥ 0` では冪の定義、`n < 0` では冪が逆数の自然数冪で、
+`(-1)(-1) = 1_ℂ` から出る。 -/
+private theorem minus_one_int_pow_succ (n : ℤ) : (-1 : ℂ) ^ (n + 1) = (-1 : ℂ) ^ n * (-1) := by
+  have hsq : (-1 : ℂ) * (-1) = 1 := by complex_by_components
+  have hne : ∀ m : ℕ, (-1 : ℂ) ^ m * (-1 : ℂ) ^ m = 1 := by
+    intro m
+    induction m with
+    | zero => rw [pow_zero]; complex_by_components
+    | succ m ih =>
+        rw [pow_succ]
+        exact complex_eq_by_equation_by_components ((-1 : ℂ) * (-1)) ih (by complex_by_components)
+  have hinv : ∀ m : ℕ, ((-1 : ℂ) ^ m)⁻¹ = (-1 : ℂ) ^ m := by
+    intro m
+    have h0 : (-1 : ℂ) ^ m ≠ 0 := by
+      intro h
+      have h1 := hne m
+      rw [h] at h1
+      have hre := congrArg Complex.re h1
+      simp only [Complex.mul_re, Complex.zero_re, Complex.zero_im, Complex.one_re] at hre
+      norm_num at hre
+    have h2 := complex_mul_inv_cancel _ h0
+    exact complex_mul_right_cancel_by_components h0
+      ((complex_numbers_form_a_field_mul_comm _ _).trans (h2.trans (hne m).symm))
+  cases n with
+  | ofNat m => exact pow_succ (-1 : ℂ) m
+  | negSucc m =>
+      have hl : (-1 : ℂ) ^ (Int.negSucc m + 1) = ((-1 : ℂ) ^ m)⁻¹ := by
+        cases m with
+        | zero =>
+            rw [hinv]
+            exact (pow_zero (-1 : ℂ)).trans (pow_zero (-1 : ℂ)).symm
+        | succ m => rfl
+      have hr : (-1 : ℂ) ^ Int.negSucc m = ((-1 : ℂ) ^ (m + 1))⁻¹ := rfl
+      rw [hl, hr, hinv, hinv, pow_succ, complex_numbers_form_a_field_mul_assoc, hsq,
+        complex_numbers_form_a_field_mul_one]
+
 /-- `checkPhase M k l` を `def_half_integer_checkZ`・`def_half_integer_checkY` の係数の書き方
 `exp(-i(k_ℝ θ~_l)_ℂ)`（`-i(·)_ℂ` は `(-i)(·)_ℂ` の読み）で読む。`checkPhase` の `-(i · k_ℂ · θ~_ℂ)` を、
 積の像 `real_inclusion_mul`（`real_inclusion_preserves_product`）を右辺から左辺へ当てて直す。 -/
@@ -122,7 +167,7 @@ theorem checkPhase_eq_exp_neg_I_mul (hM : M ≠ 0) (k l : ℤ) :
 theorem checkPhase_zero_left (M : ℕ) (μ : ℤ) : checkPhase M 0 μ = 1 := by
   have h : -(Complex.I * ((0 : ℤ) : ℂ) * (thetaTilde M μ : ℂ)) = 0 := by
     rw [Int.cast_zero]
-    ring
+    complex_by_components
   rw [checkPhase, h, complex_scalar_exp_zero]
 
 /-- 位相因子は掛けると周波数が足される: `e^{-i(k+l)θ~_μ} = e^{-ikθ~_μ}e^{-ilθ~_μ}`
@@ -131,8 +176,8 @@ theorem checkPhase_add_left (M : ℕ) (k l μ : ℤ) :
     checkPhase M (k + l) μ = checkPhase M k μ * checkPhase M l μ := by
   rw [checkPhase, checkPhase, checkPhase, ← complex_exp_add_of_exp_product]
   congr 1
-  push_cast
-  ring
+  rw [int_inclusion_add_by_components]
+  complex_by_components
 
 /-- **原文 `half_integer_phase_antiperiodicity`（反周期性）**: `e^{-iM θ~_μ} = -1`。
 
@@ -203,15 +248,15 @@ private theorem sum_range_even_odd (f : ℕ → ℂ) (M : ℕ) :
       rw [show 2 * (M + 1) = 2 * M + 2 by omega]
       simp only [Finset.sum_range_succ]
       rw [ih]
-      ring
+      complex_by_components
 
 /-- `checkPhase M (-k) m` は人手の `S_{M,k}` の項 `exp(i(k_ℝ θ~_m)_ℂ)` である
 （`k_ℝ θ~_m` の像を `real_inclusion_preserves_product` で積に直し、符号を外す読み替え）。 -/
 private theorem checkPhase_neg_eq_exp_I_mul_real (k m : ℤ) :
     checkPhase M (-k) m = Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M m : ℝ) : ℂ)) := by
-  rw [checkPhase, ← real_inclusion_mul, Complex.ofReal_intCast, Int.cast_neg]
+  rw [checkPhase, ← real_inclusion_mul, Complex.ofReal_intCast, int_inclusion_neg_by_components]
   congr 1
-  ring
+  complex_by_components
 
 /-- 人手証明の奇偶分割そのもの:
 
@@ -354,7 +399,7 @@ theorem antiperiodic_exp_sum_delta_difference (hM : M ≠ 0) (k : ℤ) :
     _ = (∑ r ∈ Finset.range (2 * M), term (2 * M) (inclusionNNtoZZ r + 1)) -
           ∑ μ ∈ Finset.range M, term (2 * M) (inclusionNNtoZZ (2 * μ + 1) + 1) := by
               rw [hsplit]
-              ring
+              complex_by_components
     _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 -
           ∑ μ ∈ Finset.range M, term (2 * M) (inclusionNNtoZZ (2 * μ + 1) + 1) := by rw [hfull]
     _ = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 - ∑ μ : Fin M, term M (finIndexToZZ M μ) := by rw [heven]
@@ -369,9 +414,9 @@ theorem antiperiodic_complex_exp_sum_eq_checkPhase (_hM : M ≠ 0) (k : ℤ) :
       = ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ) := by
   apply Finset.sum_congr rfl
   intro μ _
-  rw [checkPhase, Int.cast_neg]
+  rw [checkPhase, int_inclusion_neg_by_components]
   congr 1
-  ring
+  complex_by_components
 
 /-- 人手 `antiperiodic_exp_sum` の `l` が偶数の鎖の 8 行目の根拠
 `2_ℂ - 1_ℂ = (2_ℝ - 1_ℝ, 0_ℝ) = (1_ℝ, 0_ℝ) = 1_ℂ`（`inclusion_rr_to_cc`・`definition_of_cc`・
@@ -424,13 +469,12 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
       _ = 2 * ((inclusionNNtoZZ M : ℤ) : ℝ) := htwoR (inclusionNNtoZZ M)    -- `(2M_col)_ℝ = 2_ℝ(M_col)_ℝ`
       _ = 2 * (M : ℝ) := by
           rw [inclusionNNtoZZ_eq_natCast, Int.cast_natCast]                 -- `(M_col)_ℕ` の定義と略記 `n_ℝ` を右辺から左辺へ
-  have hminus_square : (-1 : ℂ) ^ (2 : ℤ) = 1 := by
-    calc
-      (-1 : ℂ) ^ (2 : ℤ) = (-1 : ℂ) * (-1 : ℂ) := zpow_two _   -- 整数冪の定義
-      _ = 1 := by simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
   have hminus_period (n : ℤ) : (-1 : ℂ) ^ (n + 2) = (-1 : ℂ) ^ n := by
-    rw [zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0), hminus_square,
-      complex_numbers_form_a_field_mul_one]
+    -- `(-1)^{n+2} = (-1)^n ((-1)(-1))` と `(-1)(-1) = 1`
+    have hprod : (-1 : ℂ) * (-1 : ℂ) = 1 := by
+      simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
+    rw [show n + 2 = (n + 1) + 1 by ring, minus_one_int_pow_succ, minus_one_int_pow_succ,
+      complex_numbers_form_a_field_mul_assoc, hprod, complex_numbers_form_a_field_mul_one]
   have hminus_even_power (q : ℤ) : (-1 : ℂ) ^ (2 * q) = 1 := by
     refine Int.induction_on q ?_ ?_ ?_
     · simp only [mul_zero, zpow_zero]
@@ -491,8 +535,8 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
       exact hl ⟨q, by rw [hlq, two_mul]⟩
     have hpow : (-1 : ℂ) ^ l = -1 := by
       rcases hodd with ⟨q, hq⟩
-      rw [hq, zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0),
-        hminus_even_power, zpow_one, complex_numbers_form_a_field_one_mul]
+      rw [hq, minus_one_int_pow_succ,
+        hminus_even_power, complex_numbers_form_a_field_one_mul]
     calc
       ∑ μ : Fin M, checkPhase M (-(l * (M : ℤ))) (finIndexToZZ M μ) =
           ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) (l * (M : ℤ)) 0 -

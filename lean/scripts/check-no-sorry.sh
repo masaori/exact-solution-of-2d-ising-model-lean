@@ -272,6 +272,7 @@ targets=(
   Ising2D.NecSuf.single_mul_single_eq_ite
   Ising2D.NecSuf.one_eq_sum_single
   Ising2D.matExp_hasSum
+  Ising2D.matrix_exp_hasSum
   Ising2D.Y_mul_Z_next_of_not_last
   Ising2D.epsilon_mul_Y_mul_Z_next_of_last
   Ising2D.sum_sigmaZ_sigmaZ_eq_jordanWigner
@@ -2462,6 +2463,8 @@ targets=(
   Ising2D.det_checkPmat_eq_mul_inv
   Ising2D.det_checkPmat
   Ising2D.det_checkPmat_ne_zero
+  Ising2D.checkPmat_mul_inv
+  Ising2D.checkPmat_inv_mul
   Ising2D.checkLambdas
   Ising2D.checkPmat_eq_cols
   Ising2D.checkDmat_offdiag

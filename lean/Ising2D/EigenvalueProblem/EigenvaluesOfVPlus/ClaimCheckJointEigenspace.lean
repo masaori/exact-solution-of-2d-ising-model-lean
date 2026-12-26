@@ -40,6 +40,7 @@ Step 3 の鎖は `nOp_mul_projFactor_comm_step3`・`nOp_mul_Qproj_common_step3`�
 `𝓜̌ = {1,…,M}` すなわち `m = M` が**無条件に**確定するので、
 `tr(Q̌_ε) = 2^0 = 1` であり、同時固有空間は**すべて 1 次元**である。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimTraceCheckNumberOperatorProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
@@ -855,6 +856,11 @@ theorem trace_Qproj_step4 (T : Finset (CheckIdx M)) : tensorPowTrace (card_conf_
 theorem trace_Qproj (T : Finset (CheckIdx M)) : tensorPowTrace (card_conf_is_at_least_one M) (F.Qproj T) = 1 :=
   F.trace_Qproj_step4 T
 
+/-- `(n)_ℂ = 1_ℂ` ならば `n = 1`（第 1 成分）。 -/
+private theorem natCast_eq_one_by_components {n : ℕ} (h : (n : ℂ) = 1) : n = 1 := by
+  have hr : (n : ℝ) = (1 : ℝ) := congrArg Complex.re h  -- 自然数と 1 の実部は定義による
+  exact Nat.cast_eq_one.mp hr
+
 /-- **原文 (4) 後半**: `dim_ℂ (im Q̌_ε) = 1`。本文の `dim_ℂ` は `matDim`。 -/
 theorem finrank_range_Qproj (T : Finset (CheckIdx M)) :
     matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
@@ -862,7 +868,7 @@ theorem finrank_range_Qproj (T : Finset (CheckIdx M)) :
   have h := trace_of_idempotent (card_conf_is_at_least_one M) (F.Qproj T)
     ((idempotent_sq_eq_mul_self _).trans ((F.Qproj_mul_Qproj).2 T))  -- `Q̌_ε` は Step 1 の (1) より冪等
   rw [F.trace_Qproj T] at h                                -- (4) の `tr(Q̌_ε) = 1`
-  exact_mod_cast h.symm
+  exact natCast_eq_one_by_components h.symm
 
 end CheckFermiSetup
 

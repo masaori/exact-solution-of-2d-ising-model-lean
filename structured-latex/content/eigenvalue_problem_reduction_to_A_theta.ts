@@ -3932,6 +3932,15 @@ Z_jZ_j
         "を得る。",
       ]),
       paragraph([
+        "以下の Step 3・Step 4 で指数の和を指数の積に分ける行では、整数 ",
+        math(String.raw`k,l`),
+        " について ",
+        math(String.raw`(k+l)_{\mathbb R}=k_{\mathbb R}+l_{\mathbb R}`),
+        "（",
+        ref("inclusion_zz_to_rr_preserves_sum"),
+        "）を使う。",
+      ]),
+      paragraph([
         "Step 3（(A)）。主計算に先立ち、添字を ",
         math(String.raw`l := j-1`),
         " と置き換える（",

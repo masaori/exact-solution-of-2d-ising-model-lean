@@ -162,8 +162,9 @@ theorem matrix_norm_vector_bound (A : Matrix n n 𝕂) (w : n → 𝕂) :
     ‖WithLp.toLp 2 (A *ᵥ w)‖ ≤ ‖A‖ * ‖WithLp.toLp 2 w‖ := by
   rcases isEmpty_or_nonempty n with hn | ⟨⟨j₀⟩⟩
   · -- 添字が一つも無いときは `‖Aw‖ = 0`
-    rw [Subsingleton.elim (WithLp.toLp 2 (A *ᵥ w)) 0, norm_zero]
-    exact mul_nonneg (norm_nonneg _) (norm_nonneg _)
+    have h : 0 ≤ ‖A‖ * ‖WithLp.toLp 2 w‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+    rw [vector_norm_eq_sqrt_sum_sq, Finset.univ_eq_empty, Finset.sum_empty]
+    exact Real.sqrt_le_iff.2 ⟨h, sq_nonneg _⟩
   calc ‖WithLp.toLp 2 (A *ᵥ w)‖
       = ‖A * vectorAsFirstColumn w j₀‖ := (norm_mul_vectorAsFirstColumn A w j₀).symm  -- 第 1 の等式
     _ ≤ ‖A‖ * ‖vectorAsFirstColumn w j₀‖ := matrix_norm_submultiplicativity _ _

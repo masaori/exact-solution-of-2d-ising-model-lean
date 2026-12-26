@@ -14,6 +14,12 @@ namespace Ising2D
 
 open Matrix
 
+/-- `2_ℂ ≠ 0_ℂ`（第 1 成分が実数 `2 ≠ 0`）。 -/
+private theorem minus_sector_two_ne_zero : (2 : ℂ) ≠ 0 := by
+  intro h
+  have hre : (2 : ℝ) = 0 := congrArg Complex.re h
+  norm_num at hre
+
 /-- 本文 `symmetrized_transfer_matrix_on_minus_sector`: `W P⁽⁻⁾ = V⁽⁻⁾ P⁽⁻⁾`。 -/
 theorem symmetrized_transfer_matrix_on_minus_sector (r : ℕ) (K1 : ℝ)
     {K2 : ℝ} (hK2 : 0 < K2) :
@@ -49,10 +55,9 @@ theorem symmetrized_transfer_matrix_on_minus_sector (r : ℕ) (K1 : ℝ)
           H1minus (r + 2))) *ᵥ f := by rw [complex_numbers_form_a_field_mul_assoc]
       _ = (matExp (((Complex.I * (2 : ℂ)⁻¹) * (K1 : ℂ)) •
           H1minus (r + 2))) *ᵥ f := by
-        rw [real_inclusion_half_eq_inv_two]
-        norm_num
+        rw [real_inclusion_half_eq_inv_two, Complex.ofReal_ofNat]
       _ = (matExp (((Complex.I / 2) * (K1 : ℂ)) • H1minus (r + 2))) *ᵥ f := by
-        rw [complex_div_eq_mul_inv Complex.I 2 (by norm_num : (2 : ℂ) ≠ 0)]
+        rw [complex_div_eq_mul_inv Complex.I 2 minus_sector_two_ne_zero]
       _ = V1minusHalf (r + 2) K1 *ᵥ f := rfl
       _ = C *ᵥ f := rfl
   have hBP : B * P = C * P := by

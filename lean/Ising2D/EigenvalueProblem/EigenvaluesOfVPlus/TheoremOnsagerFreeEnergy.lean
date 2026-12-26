@@ -72,7 +72,11 @@ theorem log_LambdaM (P : IsingParam) (δ : ℝ) (M : ℕ) :
     -- 第 3 行（∵ 冪の対数 `log(x^r) = r log x`。`x > 0`）
     _ = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2))
           + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) := by
-        rw [Real.log_rpow hA]
+        have hpow : Real.log ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
+            = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2)) := by
+          rw [Real.rpow_def_of_pos hA, Real.log_exp, mul_comm]
+                      -- `x^r = exp((log x) r)`（`x > 0` の実数冪の定義）と `log(exp y) = y`
+        rw [hpow]
     -- 第 4 行（∵ `log(exp(y)) = y`）
     _ = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2))
           + 1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ) := by

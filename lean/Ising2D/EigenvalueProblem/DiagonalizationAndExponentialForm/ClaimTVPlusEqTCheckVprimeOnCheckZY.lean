@@ -15,7 +15,7 @@
 | --- | --- |
 | 準備 1（`ψ̌_μ^†, ψ̌_μ` を `Ž_μ, Y̌_μ` で書く 7 個の等号） | `checkPsi_row_eq_rowMul_checkPmat`（`ClaimCommutationVPlusCheckPsi.lean`） |
 | 準備 2 の鎖 `X_l = q_{1l}Ψ_1 + q_{2l}Ψ_2`（`P̌_μ P̌_μ^{-1} = I` から 14 個の等号） | `rowMul_one_checkZY` の単一非零項の有限和、`rowMul_rowMul` の二重和の鎖、`checkZY_row_eq_rowMul_checkPmat_inv`、`checkZ_eq_checkPmat_inv_col`・`checkY_eq_checkPmat_inv_col` |
-| 準備 2 が使う `P̌_μ P̌_μ^{-1} = I` | `Matrix.mul_nonsing_inv` と `det_checkPmat_ne_zero`（`diagonalization_check_P_D`） |
+| 準備 2 が使う `P̌_μ P̌_μ^{-1} = I` | `checkPmat_mul_inv`（`diagonalization_check_P_D`） |
 | 準備 3（`T_{(V^{(+)})} = T_{V^{(+)}}`、`T_{(V̌')} = T_{V̌'}`） | 呼び出し元が `TConj` の線型写像を渡すこと |
 | 本体の 10 個の等号（`l = 1, 2`） | `eq_on_checkZY_of_eq_on_checkPsi` の 2 つの `calc` と `TVPlus_eq_TCheckVprime_on_checkZY` の 2 つの `calc` |
 
@@ -74,11 +74,9 @@ private theorem rowMul_one_checkZY (p : TensorPow M × TensorPow M) :
 theorem checkZY_row_eq_rowMul_checkPmat_inv (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
     (checkZ M μ, checkY M μ)
       = rowMul (checkPsiDag P.const M μ, checkPsi P.const M μ) (checkPmat P.const M μ)⁻¹ := by
-  have hdet : IsUnit (checkPmat P.const M μ).det :=
-    isUnit_iff_ne_zero.2 (det_checkPmat_ne_zero P hM μ)               -- `det P̌_μ ≠ 0`
   calc (checkZ M μ, checkY M μ)
       = rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ * (checkPmat P.const M μ)⁻¹) := by
-        rw [Matrix.mul_nonsing_inv _ hdet, rowMul_one_checkZY]         -- `P̌_μ P̌_μ^{-1} = I`、人手の準備 2 の最初の三行
+        rw [checkPmat_mul_inv P hM μ, rowMul_one_checkZY]         -- `P̌_μ P̌_μ^{-1} = I`、人手の準備 2 の最初の三行
     _ = rowMul (rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ)) (checkPmat P.const M μ)⁻¹ :=
         (rowMul_rowMul _ _ _).symm                                      -- 結合律
     _ = rowMul (checkPsiDag P.const M μ, checkPsi P.const M μ) (checkPmat P.const M μ)⁻¹ := by

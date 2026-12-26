@@ -24,6 +24,7 @@ Lean は (1)・(2) の「基底である」を「係数がただ一つ存在す�
 直接使わないので、導出のファイル `TheoremTensorBasisFromNecSuf.lean` に置く（参照用ノート
 `structured-latex/notes/002_linear_space_general.ts` が抽象版の置き場として指す）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
@@ -48,7 +49,7 @@ theorem vecKron_single_apply (I K : Conf M) :
     _ = ∏ k, (if K k = I k then (1 : ℂ) else 0) := by
         simp only [Pi.single_apply]                                       -- `(e_i)_t = δ_{it}`
     _ = (if I = K then (1 : ℂ) else 0) := by
-        rw [Finset.prod_boole]                                            -- 添字の一致による場合分け
+        rw [complex_finset_prod_indicator_by_components]                                            -- 添字の一致による場合分け
         simp [funext_iff, eq_comm]
 
 /-- 人手 Step 2 の 3 行の鎖: Lean の `E I J`（`TensorPow M` の第 `(ν(I),ν(J))` 行列単位）は、
@@ -66,7 +67,7 @@ theorem E_eq_siteProd_single (I J : Conf M) :
       _ = ∏ k, (if I k = K k ∧ J k = L k then (1 : ℂ) else 0) := by
           simp only [Matrix.single_apply]
       _ = (if I = K ∧ J = L then (1 : ℂ) else 0) := by
-          rw [Finset.prod_boole]
+          rw [complex_finset_prod_indicator_by_components]
           simp [funext_iff, forall_and]
       _ = E I J K L := by
           show _ = Matrix.single I J (1 : ℂ) K L

@@ -26,6 +26,7 @@
   人手の 12 行目「ℝ の四則」の 1 段に当たる）。
 - 人手の `n ∈ ℤ_{≥1}` は効かないので仮定に置かない（`n = 0` でも主張は成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimCongruencePreservesPositiveDefinite
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealMultipleOfHermitianIsHermitian
@@ -52,7 +53,7 @@ theorem conjugate_bilinear_value_of_positive_real_multiple {n : ℕ} (α : ℝ) 
     _ = ∑ k, ∑ l, (α : ℂ) * ((star (x k) * A k l) * x l) := by
         simp only [complex_numbers_form_a_field_mul_assoc (α : ℂ) (star (x _) * A _ _)]                        -- 積の結合律を各項へ
     _ = (α : ℂ) * ∑ k, ∑ l, (star (x k) * A k l) * x l := by
-        simp only [Finset.mul_sum]                                                -- 分配律を項の数だけ繰り返す
+        simp only [complex_mul_finset_sum_by_components]                                                -- 分配律を項の数だけ繰り返す
     _ = (α : ℂ) * conjugateBilinearValue x A x := rfl                             -- `def_conjugate_bilinear_value`
     _ = (α : ℂ) * (r : ℂ) := by rw [hr]                                           -- `r` の取り方
     _ = (⟨α, 0⟩ : ℂ) * ⟨r, 0⟩ := rfl                                              -- `inclusion_rr_to_cc`

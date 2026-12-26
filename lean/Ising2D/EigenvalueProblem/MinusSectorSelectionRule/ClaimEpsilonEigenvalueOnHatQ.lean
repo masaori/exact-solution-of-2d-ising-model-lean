@@ -57,6 +57,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithScalarMultiple
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteProductOverIndexSet
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -199,13 +200,24 @@ theorem generator_eq_eta_mul_eta_smul {q : Conf M → ℂ} {η : ℂ} (hεq : ep
     _ = (η * η) • q := scalar_multiple_is_associative_confVec _ _ _
                                                         -- `scalar_multiple_is_associative`
 
+/-- 体 `ℂ` は零因子を持たない: `zw = 0_ℂ`、`z ≠ 0_ℂ` なら `w = z^{-1}(zw) = 0_ℂ`（`complex_numbers_form_a_field`）。 -/
+private theorem hatEta_no_zero_divisors (z w : ℂ) (h : z * w = 0) : z = 0 ∨ w = 0 := by
+  by_cases hz : z = 0
+  · exact Or.inl hz
+  · refine Or.inr ?_
+    calc w = 1 * w := (complex_numbers_form_a_field_one_mul w).symm
+      _ = (z⁻¹ * z) * w := by rw [complex_numbers_form_a_field_mul_comm z⁻¹ z, complex_mul_inv_cancel z hz]
+      _ = z⁻¹ * (z * w) := complex_numbers_form_a_field_mul_assoc _ _ _
+      _ = z⁻¹ * 0 := by rw [h]
+      _ = 0 := by complex_by_components
+
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (1)** の `(η̂η̂ − 1)q = O` の 4 行の鎖。 -/
 theorem eta_mul_eta_sub_one_smul_generator {q : Conf M → ℂ} {η : ℂ} (hq2 : q = (η * η) • q) :
     (η * η - 1) • q = 0 :=
   calc (η * η - 1) • q
       = (η * η) • q - (1 : ℂ) • q := smul_sub_smul_confVec_from_matrix _ _ _
     _ = q - (1 : ℂ) • q := by rw [← hq2]                -- 上の式変形の `q = (η̂η̂)q`
-    _ = q - q := by rw [one_smul]                       -- `scalar_multiple_by_one`
+    _ = q - q := by rw [vec_one_smul_by_components]                       -- `scalar_multiple_by_one`
     _ = 0 := (vec_sub_eq_zero_iff_tensorPow q q).mpr rfl
                                                         -- `matrix_difference_zero_iff_equal`
 
@@ -233,9 +245,9 @@ theorem eta_mem_of_mul_self_sub_one {η : ℂ} (hηη : η * η - 1 = 0) : η = 
       _ = η * η + (-1) := by rw [complex_zero_plus_is_original] -- `complex_zero_plus_is_original`（`z → −1`）
       _ = η * η - 1 := (sub_eq_add_neg _ _).symm        -- `def_complex_difference` を右辺から左辺へ
       _ = 0 := hηη                                      -- 上で示した `η̂η̂ − 1 = 0`
-  rcases mul_eq_zero.1 hfac with h | h                  -- 体 `ℂ` では `η̂ − 1 = 0` または `η̂ + 1 = 0`
-  · exact Or.inl (sub_eq_zero.1 h)
-  · exact Or.inr (eq_neg_of_add_eq_zero_left h)
+  rcases hatEta_no_zero_divisors _ _ hfac with h | h    -- 体 `ℂ` では `η̂ − 1 = 0` または `η̂ + 1 = 0`
+  · exact Or.inl ((complex_sub_eq_zero_iff_by_components _ _).mp h)
+  · exact Or.inr (complex_eq_neg_of_add_eq_zero_by_components _ _ h)
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (1)** の「`εq = η̂q` なる `η̂ ∈ ℂ` が一意に定まる（`q ≠ 0`）」: `q ≠ 0` なら `aq = bq ⇒ a = b`。
 `q_k ≠ 0` となる成分を取り、その成分で `ℂ` の積を約す（`def_matrix_scalar_multiple`・`complex_numbers_form_a_field`）。 -/
@@ -248,7 +260,10 @@ theorem smul_generator_cancel {q : Conf M → ℂ} (hq0 : q ≠ 0) {a b : ℂ} (
     have := congrFun h k
     rwa [Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul] at this
                                                         -- `def_matrix_scalar_multiple` の第 `k` 成分
-  exact mul_right_cancel₀ hk hk'
+  have hfac : (a - b) * q k = 0 := by
+    rw [show (a - b) * q k = a * q k - b * q k by complex_by_components, hk']
+    exact complex_sub_self_by_components _
+  exact (complex_sub_eq_zero_iff_by_components a b).mp ((hatEta_no_zero_divisors _ _ hfac).resolve_right hk)
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (1)** の `(εQ̂_ε)x = (η̂Q̂_ε)x` の 9 行の鎖（`Q̂_ε x = cq` の `c` は仮定 `hspan` から取る）。 -/
 theorem epsilon_mul_Qproj_mulVec {T : Finset (HatIdx M)} {q : Conf M → ℂ} {η : ℂ}
@@ -319,7 +334,7 @@ theorem exists_eta_with_generator (T : Finset (HatIdx M)) :
     have := congrFun hO k
     rwa [Pi.smul_apply, smul_eq_mul, confVec_zero_apply] at this
                                                         -- 上の式の第 `k` 成分（`def_matrix_scalar_multiple`）
-  have hηη : η * η - 1 = 0 := (mul_eq_zero.1 hk0).resolve_right hk
+  have hηη : η * η - 1 = 0 := (hatEta_no_zero_divisors _ _ hk0).resolve_right hk
                                                         -- `complex_numbers_form_a_field` より `ℂ` は体
   exact ⟨η, eta_mem_of_mul_self_sub_one hηη,
     F.epsilon_mul_Qproj_eq_smul_of_mulVec (F.epsilon_mul_Qproj_mulVec hspan hεq), q, hq0, hqfix, hεq⟩
@@ -418,7 +433,7 @@ theorem ann_mulVec_cre_mulVec_generator {μ : HatIdx M} {q : Conf M → ℂ} (hn
     _ = q - F.nOp μ *ᵥ q := by rw [identity_matrix_mulVec_tensorPow]
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = q - 0 := by rw [hn]                             -- 上の `n̂_μ q = 0`
-    _ = q := sub_zero q                                 -- `matrix_minus_zero_matrix`
+    _ = q := vec_sub_zero_by_components q                                 -- `matrix_minus_zero_matrix`
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (2) Step 1**: `ψ̂_μ^† q ≠ 0`。上の 2 本の鎖と、仮に `ψ̂_μ^† q = 0` とした背理法の 3 行の鎖。 -/
 theorem cre_mulVec_generator_ne_zero {T : Finset (HatIdx M)} {μ : HatIdx M} (hμ : μ ∉ T) {q : Conf M → ℂ}
@@ -615,7 +630,7 @@ theorem coefFactor_mulVec_generator_of_notMem {T : Finset (HatIdx M)} {μ : HatI
     _ = q - F.nOp μ *ᵥ q := by rw [identity_matrix_mulVec_tensorPow]
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = q - 0 := by rw [hn]                             -- Step 1 の `n̂_μ q = 0`
-    _ = q := sub_zero q                                 -- `matrix_minus_zero_matrix`
+    _ = q := vec_sub_zero_by_components q                                 -- `matrix_minus_zero_matrix`
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (2) Step 2** の `Π'q = q` の 5 行の鎖。 -/
 theorem omittingCoefFactor_mulVec_generator {r : ℕ} (F : HatFermiSetup (r + 2)) {T : Finset (HatIdx (r + 2))}

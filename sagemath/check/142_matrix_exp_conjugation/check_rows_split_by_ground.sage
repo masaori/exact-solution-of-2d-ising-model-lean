@@ -1,5 +1,5 @@
 # 対象ラベル: matrix_exp_conjugation
-# Step 3 の 1/m! を二重和の中へ入れる二行、C_N = C + (C_N - C) の行、-X = (-1)X の行、Step 5 の ‖Y‖ を和の外へ出す行と
+# Step 3 の 1/m! を二重和の中へ入れる二行、C_N = C + (C_N - C) の行、-X = (-1)X の行、Step 4 の単位行列を消す行、Step 5 の ‖Y‖ を和の外へ出す行と
 # 単調性の行、極限の値 (‖C‖+1)·0 + 0·‖D‖ = 0 の鎖を確かめる。
 # 等号は QQ(i) 上の多項式環の不定元で厳密に、‖·‖ の不等号は平方が有理数になる行列の平方同士を QQ で比べる。
 GAUSSIAN = QuadraticField(-1, "i")
@@ -11,6 +11,15 @@ X, Y = matrix(R, n, n, g[:4]), matrix(R, n, n, g[4:])
 O = zero_matrix(R, n)
 msum = lambda ms: sum(ms, O)
 assert -X == R(-1) * X
+# Step 4: p = 0 と q = 0 の場合に、左の単位行列と右の単位行列を一つずつ消す行
+I = identity_matrix(R, n)
+assert X^0 == (-X)^0 == I
+for e in range(5):
+    assert X^0 * Y * (-X)^e == I * Y * (-X)^e == Y * (-X)^e, e
+    assert X^e * Y * (-X)^0 == X^e * Y * I == X^e * Y, e
+assert X^0 * Y * (-X)^0 == Y * (-X)^0 == Y * I == Y
+# 対照: 指数が 1 なら消えない
+assert X^1 * Y * (-X)^0 != Y and X^0 * Y * (-X)^1 != Y
 for N in range(5):
     term = lambda m, k: X^k * Y * (-X)^(m - k)
     rows = [
@@ -40,4 +49,4 @@ for N in range(1, 6):
     for (p, q) in DN:
         assert norm_sq(X0^p * Y0 * (-X0)^q / (factorial(p) * factorial(q))) <= (y * bound[p, q])^2, (N, p, q)
     assert sum(y * bound[pq] for pq in DN) == y * sum(bound[pq] for pq in DN), N
-print("PASS: 二重和の係数の二行・差の相殺・−X = (−1)X・各項の評価と係数を外へ出す行・極限の値の鎖を確かめた")
+print("PASS: 二重和の係数の二行・差の相殺・−X = (−1)X・単位行列を消す行・各項の評価と係数を外へ出す行・極限の値の鎖を確かめた")

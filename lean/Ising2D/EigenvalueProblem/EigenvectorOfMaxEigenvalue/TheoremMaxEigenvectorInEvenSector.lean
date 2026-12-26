@@ -61,10 +61,31 @@ variable {M : ℕ}
 
 /-! ## 準備 -/
 
+/-- 可換な二数の冪の積 `(zw)^k = z^k w^k`（`k` の帰納法。冪の定義と、ℂ の積の結合律・可換律）。 -/
+private theorem complex_mul_pow_by_induction (z w : ℂ) (k : ℕ) : (z * w) ^ k = z ^ k * w ^ k := by
+  induction k with
+  | zero => rw [pow_zero, pow_zero, pow_zero, complex_numbers_form_a_field_mul_one]
+  | succ k ih =>
+      rw [pow_succ, pow_succ, pow_succ, ih, complex_numbers_form_a_field_mul_assoc,
+        complex_numbers_form_a_field_mul_assoc, ← complex_numbers_form_a_field_mul_assoc (w ^ k) z w,
+        complex_numbers_form_a_field_mul_comm (w ^ k) z, complex_numbers_form_a_field_mul_assoc z (w ^ k) w]
+
+/-- `1_ℂ^k = 1_ℂ`（`k` の帰納法。冪の定義と積の単位元）。 -/
+private theorem complex_one_pow_by_induction (k : ℕ) : (1 : ℂ) ^ k = 1 := by
+  induction k with
+  | zero => rw [pow_zero]
+  | succ k ih => rw [pow_succ, ih, complex_numbers_form_a_field_mul_one]
+
+/-- 指数法則 `z^{a+b} = z^a z^b`（`b` の帰納法。冪の定義と、ℂ の積の結合律・単位元）。 -/
+private theorem complex_pow_add_by_induction (z : ℂ) (a b : ℕ) : z ^ (a + b) = z ^ a * z ^ b := by
+  induction b with
+  | zero => rw [Nat.add_zero, pow_zero, complex_numbers_form_a_field_mul_one]
+  | succ b ih => rw [← Nat.add_assoc, pow_succ, pow_succ, ih, complex_numbers_form_a_field_mul_assoc]
+
 /-- **人手 準備 (P1)**: `k ∈ ℤ_{≥0}` について `(-1)^k(-1)^k = 1_ℂ`。 -/
 theorem neg_one_pow_mul_neg_one_pow (k : ℕ) : (-1 : ℂ) ^ k * (-1 : ℂ) ^ k = 1 :=
   calc (-1 : ℂ) ^ k * (-1 : ℂ) ^ k
-      = ((-1 : ℂ) * (-1 : ℂ)) ^ k := (mul_pow _ _ k).symm   -- 人手 1: 可換な二数の冪の積
+      = ((-1 : ℂ) * (-1 : ℂ)) ^ k := (complex_mul_pow_by_induction _ _ k).symm   -- 人手 1: 可換な二数の冪の積
     _ = (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) ^ k := by
           rw [Complex.ofReal_neg, Complex.ofReal_one]         -- 準備の略記 `-1_ℂ := (−1)_ℂ` を開く
     _ = (((-1 : ℝ) * (-1 : ℝ) : ℝ) : ℂ) ^ k := by
@@ -72,7 +93,7 @@ theorem neg_one_pow_mul_neg_one_pow (k : ℕ) : (-1 : ℂ) ^ k * (-1 : ℂ) ^ k 
     _ = ((1 : ℝ) : ℂ) ^ k := by
           rw [show ((-1 : ℝ) * (-1 : ℝ)) = 1 by norm_num]      -- 人手 3: ℝ の四則 `(−1)(−1) = 1`
     _ = (1 : ℂ) ^ k := by rw [Complex.ofReal_one]            -- `(1)_ℂ = 1_ℂ`（`inclusion_rr_to_cc` の像）
-    _ = 1 := one_pow k                                       -- 人手 4: `1_ℂ^k = 1_ℂ`（`k` の帰納法）
+    _ = 1 := complex_one_pow_by_induction k                                       -- 人手 4: `1_ℂ^k = 1_ℂ`（`k` の帰納法）
 
 /-- **人手 準備 (P2)**: `|ε| ≤ M_col`。人手の 1 行目 `|ε| = #{μ ∈ 𝓜̌ | ε(μ) = 1}`（`def_number_of_ones_of_binary_assignment`）は、Lean では `ε` を
 その集合 `T` で表すので `T.card` そのものである。 -/
@@ -109,8 +130,8 @@ theorem eta_eq_neg_one_pow_add_card (heta : F.eta Finset.univ = 1) (T : Finset (
     _ = ((-1 : ℂ) ^ (M - T.card) * (-1 : ℂ) ^ T.card) * (-1 : ℂ) ^ T.card :=
           (complex_numbers_form_a_field_mul_assoc _ _ _).symm                  -- 人手 6: 乗法の結合律
     _ = (-1 : ℂ) ^ M * (-1 : ℂ) ^ T.card := by
-          rw [← pow_add, Nat.sub_add_cancel (card_le_of_finset T)]             -- 人手 7: 指数法則（`a → M_col − |ε|`、(P2)）
-    _ = (-1 : ℂ) ^ (M + T.card) := (pow_add _ _ _).symm                        -- 人手 8: 指数法則（`a → M_col`）
+          rw [← complex_pow_add_by_induction, Nat.sub_add_cancel (card_le_of_finset T)]             -- 人手 7: 指数法則（`a → M_col − |ε|`、(P2)）
+    _ = (-1 : ℂ) ^ (M + T.card) := (complex_pow_add_by_induction _ _ _).symm                        -- 人手 8: 指数法則（`a → M_col`）
 
 /-- **人手 (2) の行列の式**: `εQ̌_ε = (-1)^{M_col + |ε|}Q̌_ε`。 -/
 theorem epsilon_mul_Qproj_eq_neg_one_pow_add_card (heta : F.eta Finset.univ = 1) (T : Finset (Fin M)) :

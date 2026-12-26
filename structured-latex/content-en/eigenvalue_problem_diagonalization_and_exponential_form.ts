@@ -4078,7 +4078,7 @@ A(\theta)(cv)
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 7 },
     title: { tex: String.raw`A(\tilde\theta_\mu) \text{: diagonalization } (\check{P}_\mu,\, \check{D}_\mu)` },
     labels: ["diagonalization_check_P_D"],
-    lean: ["Ising2D.AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv", "Ising2D.det_checkPmat_ne_zero", "Ising2D.checkU_ne_zero"],
+    lean: ["Ising2D.AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv", "Ising2D.det_checkPmat_ne_zero", "Ising2D.checkPmat_mul_inv", "Ising2D.checkPmat_inv_mul", "Ising2D.checkU_ne_zero"],
     statement: [
       paragraph([
         "For ",
@@ -7342,6 +7342,8 @@ T_{(V^{(+)})}\!\left(\check\psi_\mu\right) = \left(\exp(-\gamma(\tilde\theta_\mu
         ref("real_inclusion_preserves_product"),
         ", the arguments of the complex cosh and sinh in its proof are read as ",
         math(String.raw`(2K_1)_{\mathbb{C}} = 2_{\mathbb{C}}(K_1)_{\mathbb{C}},\ (2K_2)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2)_{\mathbb{C}},\ (2K_2^*)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2^*)_{\mathbb{C}}`),
+        ". The images of the values of the real cosh and sinh and the values of the complex cosh and sinh are both half the sum and half the difference of values of exp, and they agree by ",
+        ref("complex_exp_of_real_argument"),
         ".",
       ]),
       paragraph([
@@ -9426,7 +9428,7 @@ T_{(V^{(+)})}(I)
 &= I\,V^{(+)}
    \quad (\because \text{the definition of invertible elements}) \\
 &= V^{(+)}
-   \quad (\because \text{the identity element of matrix multiplication})
+   \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (A \to V^{(+)}))
 \end{aligned}`,
       ),
       paragraph([

@@ -13,6 +13,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -66,20 +67,20 @@ theorem epsilon_minus_projector_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow
             rw [complex_numbers_form_a_field_mul_add]
       _ = 1 + -((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * η) := by rw [sub_eq_add_neg]
       _ = 1 + (-((1 / 2 : ℂ) * 1) + -((1 / 2 : ℂ) * η)) := by
-        rw [neg_add_rev]
-        congr 1
-        exact complex_numbers_form_a_field_add_comm _ _
+        rw [show -((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * η) = -((1 / 2 : ℂ) * 1) + -((1 / 2 : ℂ) * η) by complex_by_components]
       _ = (1 + -((1 / 2 : ℂ) * 1)) + -((1 / 2 : ℂ) * η) := by
         rw [complex_numbers_form_a_field_add_assoc]
       _ = (1 - (1 / 2 : ℂ) * 1) - (1 / 2 : ℂ) * η := by rw [sub_eq_add_neg, sub_eq_add_neg]
       _ = (1 - (1 / 2 : ℂ)) - (1 / 2 : ℂ) * η := by
         rw [complex_numbers_form_a_field_mul_one]
-      _ = (((1 : ℝ) : ℂ) - ((1 / 2 : ℝ) : ℂ)) - (1 / 2 : ℂ) * η := by norm_num
+      _ = (((1 : ℝ) : ℂ) - ((1 / 2 : ℝ) : ℂ)) - (1 / 2 : ℂ) * η := by
+        rw [real_inclusion_half_by_components, Complex.ofReal_one]
       _ = (((1 : ℝ) - (1 / 2 : ℝ) : ℝ) : ℂ) - (1 / 2 : ℂ) * η := by
         rw [real_inclusion_sub]
       _ = ((1 / 2 : ℝ) : ℂ) - (1 / 2 : ℂ) * η := by
         rw [real_one_minus_half_is_half]
-      _ = (1 / 2 : ℂ) - (1 / 2 : ℂ) * η := by norm_num
+      _ = (1 / 2 : ℂ) - (1 / 2 : ℂ) * η := by
+        rw [real_inclusion_half_by_components]
       _ = (1 / 2 : ℂ) * 1 - (1 / 2 : ℂ) * η := by
         rw [complex_numbers_form_a_field_mul_one]
       _ = (1 / 2 : ℂ) * (1 - η) := by
@@ -140,7 +141,7 @@ theorem plus_sector_weight_by_value_of_eta {M : ℕ} (F : CheckFermi M)
         complex_numbers_form_a_field_mul_add _ _ _
       _ = (1 / 2 : ℂ) + (1 / 2 : ℂ) := by
         rw [complex_one_is_multiplicative_identity_right]
-      _ = 1 := by norm_num
+      _ = 1 := by rw [← real_inclusion_half_by_components]; complex_by_components
   · intro h
     calc
       plusSectorWeight F T = (1 / 2 : ℂ) * (1 + F.eta T) := rfl
@@ -166,7 +167,7 @@ theorem minus_sector_weight_by_value_of_hat_eta {M : ℕ} (F : HatFermiSetup M)
         complex_numbers_form_a_field_mul_add _ _ _
       _ = (1 / 2 : ℂ) + (1 / 2 : ℂ) := by
         rw [complex_one_is_multiplicative_identity_right]
-      _ = 1 := by norm_num
+      _ = 1 := by rw [← real_inclusion_half_by_components]; complex_by_components
   · intro h
     calc
       minusSectorWeight F T = (1 / 2 : ℂ) * (1 - F.eta T) := rfl

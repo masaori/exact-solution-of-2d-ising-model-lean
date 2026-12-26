@@ -4048,7 +4048,7 @@ A(\theta)(cv)
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 7 },
     title: { tex: String.raw`A(\tilde\theta_\mu) \text{ の対角化 } (\check{P}_\mu,\, \check{D}_\mu)` },
     labels: ["diagonalization_check_P_D"],
-    lean: ["Ising2D.AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv", "Ising2D.det_checkPmat_ne_zero", "Ising2D.checkU_ne_zero"],
+    lean: ["Ising2D.AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv", "Ising2D.det_checkPmat_ne_zero", "Ising2D.checkPmat_mul_inv", "Ising2D.checkPmat_inv_mul", "Ising2D.checkU_ne_zero"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -7290,7 +7290,9 @@ T_{(V^{(+)})}\!\left(\check\psi_\mu\right) = \left(\exp(-\gamma(\tilde\theta_\mu
         ref("real_inclusion_preserves_product"),
         " により ",
         math(String.raw`(2K_1)_{\mathbb{C}} = 2_{\mathbb{C}}(K_1)_{\mathbb{C}},\ (2K_2)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2)_{\mathbb{C}},\ (2K_2^*)_{\mathbb{C}} = 2_{\mathbb{C}}(K_2^*)_{\mathbb{C}}`),
-        " と読む。",
+        " と読む。実数の cosh、sinh の値の像と複素数の cosh、sinh の値は、どちらも exp の和と差の半分であり、",
+        ref("complex_exp_of_real_argument"),
+        " により一致する。",
       ]),
       paragraph([
         "準備 1（組と ",
@@ -9362,7 +9364,7 @@ T_{(V^{(+)})}(I)
 &= I\,V^{(+)}
    \quad (\because \text{可逆元の定義}) \\
 &= V^{(+)}
-   \quad (\because \text{行列積の単位元})
+   \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (A \to V^{(+)}))
 \end{aligned}`,
       ),
       paragraph([

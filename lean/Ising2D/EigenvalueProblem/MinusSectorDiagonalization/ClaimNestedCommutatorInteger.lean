@@ -7,6 +7,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -81,7 +82,7 @@ theorem nesting_H1_hatZ_step_odd_to_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * (((-1 : ℂ) * 2) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
+          _ = (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * (((-1 : ℂ) * 2) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by complex_by_components]
           _ = ((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * ((-1 : ℂ) * 2)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
           _ = ((((-1 : ℂ) * 2) * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) ((-1 : ℂ) * 2)]
           _ = (((-1 : ℂ) * (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
@@ -156,7 +157,7 @@ theorem nesting_H1_hatY_step_even_to_odd_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * ((-1 : ℂ) * 2 * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
+          _ = (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * ((-1 : ℂ) * 2 * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by complex_by_components]
           _ = (((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * ((-1 : ℂ) * 2)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
           _ = ((((-1 : ℂ) * 2) * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) ((-1 : ℂ) * 2)]
           _ = (((-1 : ℂ) * (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
@@ -269,7 +270,7 @@ theorem nesting_H2_hatZMinus_step_even_to_odd_integer (hM : 2 ≤ M) (K2star : �
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * ((-1 : ℂ) * 2)) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
+          _ = (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * ((-1 : ℂ) * 2)) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by complex_by_components]
           _ = (((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) * ((-1 : ℂ) * 2))) := by simp only [complex_numbers_form_a_field_mul_assoc]
           _ = ((((-1 : ℂ) * 2) * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))))) := by rw [complex_numbers_form_a_field_mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) ((-1 : ℂ) * 2)]
           _ = (((-1 : ℂ) * (2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)))))) := by simp only [complex_numbers_form_a_field_mul_assoc]
@@ -393,7 +394,7 @@ theorem nesting_H2_hatY_step_odd_to_even_integer (hM : 2 ≤ M) (K2star : ℂ) (
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)) * ((-1 : ℂ) * 2)) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
+          _ = (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)) * ((-1 : ℂ) * 2)) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by complex_by_components]
           _ = (((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) * ((-1 : ℂ) * 2))) := by simp only [complex_numbers_form_a_field_mul_assoc]
           _ = ((((-1 : ℂ) * 2) * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))))) := by rw [complex_numbers_form_a_field_mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) ((-1 : ℂ) * 2)]
           _ = (((-1 : ℂ) * (2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)))))) := by simp only [complex_numbers_form_a_field_mul_assoc]

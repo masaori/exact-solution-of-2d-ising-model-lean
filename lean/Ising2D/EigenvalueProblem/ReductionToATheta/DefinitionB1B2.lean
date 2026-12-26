@@ -23,6 +23,7 @@
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
@@ -45,7 +46,7 @@ theorem B2mat_ofReal (k : ℝ) :
     B2mat ((k : ℝ) : ℂ) =
       !![((Real.cosh (2 * k) : ℝ) : ℂ), Complex.I * ((Real.sinh (2 * k) : ℝ) : ℂ);
          -Complex.I * ((Real.sinh (2 * k) : ℝ) : ℂ), ((Real.cosh (2 * k) : ℝ) : ℂ)] := by
-  simp only [B2mat, Complex.ofReal_cosh, Complex.ofReal_sinh, ← real_inclusion_mul,
+  simp only [B2mat, real_inclusion_cosh, real_inclusion_sinh, ← real_inclusion_mul,
     ← complex_two_eq_ofReal_two]
 
 end Ising2D

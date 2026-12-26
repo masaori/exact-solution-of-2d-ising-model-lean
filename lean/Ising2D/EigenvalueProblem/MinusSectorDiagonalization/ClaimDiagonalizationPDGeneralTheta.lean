@@ -9,6 +9,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 open Matrix
@@ -138,13 +139,23 @@ private theorem aGeneralDmat_offdiag (K : IsingConst) (θ : ℝ) :
   · rfl
   · exact absurd rfl hkl
 
+/-- 分子と分母が `0_ℂ` でない商は `0_ℂ` でない（商は逆数との積で、逆数は `0_ℂ` でない）。 -/
+private theorem complex_div_ne_zero_of_ne_zero {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0) : z / w ≠ 0 := by
+  have hinv : w⁻¹ ≠ 0 := by
+    intro h
+    have h1 := complex_mul_inv_cancel w hw
+    rw [h, show w * 0 = 0 by complex_by_components] at h1
+    exact zero_ne_one (α := ℝ) (congrArg Complex.re h1)
+  rw [div_eq_mul_inv]
+  exact fun h => (complex_eq_zero_or_eq_zero_of_mul_eq_zero _ _ h).elim hz hinv
+
 private theorem aGeneralPmat_mul (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)
     (θ : ℝ) (hγ : gamma2 P.const θ ≠ 0) :
     AMat P.const θ * aGeneralPmat P.const M θ =
       aGeneralPmat P.const M θ * aGeneralDmat P.const θ := by
   have hc : aGeneralC P.const M θ ≠ 0 := by
     unfold aGeneralC
-    exact div_ne_zero complex_numbers_form_a_field_chain_one_ne_zero (aGeneralD_ne_zero P hM θ hγ)
+    exact complex_div_ne_zero_of_ne_zero complex_numbers_form_a_field_chain_one_ne_zero (aGeneralD_ne_zero P hM θ hγ)
   have heig := eigenvector_of_A_general_theta P θ hγ hc
   calc AMat P.const θ * aGeneralPmat P.const M θ
       = AMat P.const θ * Matrix.of (fun j k => aGeneralCols P.const M θ k j) := rfl
@@ -314,9 +325,9 @@ private theorem aGeneralPmat_det_ne_zero (P : IsingParam) {M : ℤ} (hM : 2 ≤ 
     norm_num at hre
   have hnegρ : -((absGamma2 P.const θ : ℝ) : ℂ) ≠ 0 := by
     rw [← neg_one_mul]
-    exact mul_ne_zero hm1 hρ
+    exact fun h => (complex_eq_zero_or_eq_zero_of_mul_eq_zero _ _ h).elim hm1 hρ
   rw [aGeneralPmat_det_formula P hM θ hγ]
-  exact div_ne_zero hnegρ (aGeneralW_ne_zero P hM θ hγ)
+  exact complex_div_ne_zero_of_ne_zero hnegρ (aGeneralW_ne_zero P hM θ hγ)
 
 /-- 本文の正規化した二列による対角化。 -/
 theorem diagonalization_P_D_general_theta (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)

@@ -43,6 +43,7 @@ Step 5 の積の極限は、本文が引く `matrix_multiplication_continuity`�
   `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` ただ 1 つで、仮定 `hgconj` として明示する。
 * `anticommutator_of_check_psi` の三式を仮定 `hcar` として受け取り、Step 1・1′ で直接使う。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
@@ -102,7 +103,7 @@ theorem matExp_mul_eq_mul_matExp_add_smul_one {X a : TensorPow M} {c : ℂ}
     calc
       X * a = a * X + (X * a - a * X) := (add_sub_cancel_tensorPow (a * X) (X * a)).symm
       _ = a * X + c • a := by rw [h]
-      _ = a * X + c • (a * 1) := by rw [mul_one]
+      _ = a * X + c • (a * 1) := by rw [mul_identity_matrix_tensorPow]
       _ = a * X + a * (c • 1) := by rw [mul_smul_matrix_tensorPow]
       _ = a * (X + c • 1) := (mul_add_matrix_tensorPow a X (c • 1)).symm
   -- Step 4: 同じ等式を冪について帰納する。
@@ -550,7 +551,7 @@ theorem lie_checkX_checkPsi
           (fun j : Fin M => g (finIndexToZZ M j) •
             (-((if j = Fin.rev j₀ then (1 : ℂ) else 0)
               • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)))) (Fin.rev j₀) fun j hj => ?_
-        rw [if_neg hj, zero_smul_tensorPow, neg_zero, smul_zero_tensorPow_concrete]
+        rw [if_neg hj, zero_smul_tensorPow, matrix_neg_zero_by_components, smul_zero_tensorPow_concrete]
                                                           -- `finite_sum_of_matrices_with_single_nonzero_term`
     _ = g (finIndexToZZ M (Fin.rev j₀)) •
           (-((if Fin.rev j₀ = Fin.rev j₀ then (1 : ℂ) else 0) • checkPsi K M (finIndexToZZ M j₀))) := by

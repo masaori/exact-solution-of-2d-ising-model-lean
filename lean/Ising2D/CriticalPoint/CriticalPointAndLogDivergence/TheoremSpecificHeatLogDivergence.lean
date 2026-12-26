@@ -250,7 +250,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
       ring
     have hlogq : Real.log (1 / q) ≤ 1 / q - 1 := by
       have h := (log_one_plus_at_most_argument hqinv).2
-      simpa [show (1:ℝ) + (1 / q - 1) = 1 / q by ring] using h
+      rwa [show (1:ℝ) + (1 / q - 1) = 1 / q by ring] at h
     calc x * Real.log (1 / x)
         = q ^ 2 * (2 * Real.log (1 / q)) := by rw [hq2, hlog]
       _ ≤ q ^ 2 * (2 * (1 / q - 1)) := by gcongr

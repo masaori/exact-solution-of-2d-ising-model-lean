@@ -11,6 +11,7 @@
 `tensorPowAlgEquiv` は mathlib の抽象テンソル積の一般論で述べるので、導出のファイル
 `MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean` に置く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Multilinear.Basic
@@ -112,7 +113,7 @@ theorem siteProd_mul (x y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
       ext s t
       rw [Matrix.mul_apply, Fintype.sum_unique]
       simp only [siteProd_apply, Fin.prod_univ_zero]
-      ring
+      complex_by_components
   | succ m => exact siteProd_mul_positive m x y
 
 end Bridge

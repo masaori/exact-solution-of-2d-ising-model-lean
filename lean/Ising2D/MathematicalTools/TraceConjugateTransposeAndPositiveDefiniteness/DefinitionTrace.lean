@@ -25,6 +25,7 @@
 部分空間・基底・次元・直和を自前の定義で読む（具体版は `SubspacesBasesAndDimension.lean`、必要十分版は
 `Ising2D/NecSuf/SubspacesBasesAndDimension.lean`）。段の対応表は必要十分版の冒頭にある。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -87,7 +88,7 @@ theorem trace_cyclic {n : ℕ} (hd : 1 ≤ Fintype.card (Fin n)) (A B : Matrix (
     _ = ∑ k, ∑ j, B j k * A k j :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => complex_numbers_form_a_field_mul_comm _ _
                                     -- `ℂ` の積の交換律（`complex_numbers_form_a_field`）
-    _ = ∑ j, ∑ k, B j k * A k j := Finset.sum_comm
+    _ = ∑ j, ∑ k, B j k * A k j := complex_finset_sum_comm_by_components _ _ _
                                     -- `ℂ` の加法の結合律・交換律による有限和の順序交換（`complex_numbers_form_a_field`）
     _ = ∑ j, (B * A) j j :=
         Finset.sum_congr rfl fun j _ => (matrix_mul_apply_sum _ _ j j).symm  -- `mat_mult`
@@ -150,7 +151,7 @@ private theorem rectangular_trace_cyclic {α β : Type*} [Fintype α] [Fintype �
     _ = ∑ i, ∑ j, Y j i * X i j :=
         Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
           complex_numbers_form_a_field_mul_comm _ _
-    _ = ∑ j, ∑ i, Y j i * X i j := Finset.sum_comm
+    _ = ∑ j, ∑ i, Y j i * X i j := complex_finset_sum_comm_by_components _ _ _
     _ = ∑ j, (Y * X) j j := by simp only [Matrix.mul_apply]
     _ = tensorPowTrace hβ (Y * X) := rfl
 
@@ -432,6 +433,12 @@ theorem idempotentAdaptedBasis_length (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
     (idempotentAdaptedBasis_isBasis Q hQ) (matrix_units_form_basis π)
   simpa only [Fintype.card_prod, Fintype.card_fin, mul_one] using hlen
 
+/-- `1_ℂ` を `r` 個足した和は、自然数 `r` の `ℂ` での値である（`r` についての帰納法）。 -/
+private theorem complex_sum_of_ones (r : ℕ) : ∑ _k : Fin r, (1 : ℂ) = (r : ℂ) := by
+  induction r with
+  | zero => rw [Fin.sum_univ_zero, Nat.cast_zero]
+  | succ r ih => rw [Fin.sum_univ_castSucc, ih, Nat.cast_succ]
+
 /-- **人手 `trace_of_idempotent`**: `n ∈ ℤ_{≥1}`（添字 `n` の個数が 1 以上であることの証明 `hd`）、`Q^2 = Q` なら
 `tr(Q) = dim_ℂ (im Q)`（直和分解は `isCompl_range_ker_of_idempotent`）。トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提に `hd` を当てる。
 人手の `im Q = {Qx}` は `matImage`（部分空間であることは `image_of_matrix_is_subspace`）、`dim_ℂ` は `def_dimension` の `matDim` で、右辺の自然数は `ℂ` への像
@@ -499,7 +506,7 @@ theorem trace_of_idempotent (hd : 1 ≤ Fintype.card n) (Q : Matrix n n ℂ) (hQ
         · exact Finset.sum_congr rfl fun k _ => if_neg fun h => by simp at h
     _ = ∑ _k : Fin r, (1 : ℂ) := by rw [finset_sum_of_complex_zeros, complex_numbers_form_a_field_add_zero]   -- `0_ℂ` は加法の単位元
     _ = (r : ℂ) := by                                       -- `r` の定め方と、主張の右辺の読み方（`1_ℂ` を `r` 個足した元）
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_one]
+        exact complex_sum_of_ones r
 
 end TraceIdempotent
 

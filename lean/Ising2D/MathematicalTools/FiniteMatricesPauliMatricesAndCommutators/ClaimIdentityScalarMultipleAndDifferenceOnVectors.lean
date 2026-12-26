@@ -40,6 +40,7 @@
   `k` 列目を 1 列だけにしたものである）。
 * 人手の `n, m, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、どの主張もそのまま成り立つ）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -130,7 +131,7 @@ theorem matrix_sub_eq_zero_iff {m p : ℕ} (A B : Matrix (Fin m) (Fin p) ℂ) : 
         intro i
         apply forall_congr'
         intro k
-        exact sub_eq_zero                                                                -- 成分ごとの移項
+        exact complex_sub_eq_zero_iff_by_components _ _                                                                -- 成分ごとの移項
     _ ↔ A = B := Matrix.ext_iff                                                         -- 行列の等号は成分ごと
 
 /-- **`matrix_difference_zero_iff_equal`** の数ベクトルの場合（`p = 1`）: `u - w = 0 ⟺ u = w`。 -/
@@ -142,7 +143,7 @@ theorem vec_sub_eq_zero_iff {m : ℕ} (u w : Fin m → ℂ) : u - w = 0 ↔ u = 
     _ ↔ ∀ i, u i = w i := by
         apply forall_congr'
         intro i
-        exact sub_eq_zero                                             -- 成分ごとの移項
+        exact complex_sub_eq_zero_iff_by_components _ _                                             -- 成分ごとの移項
     _ ↔ u = w := funext_iff.symm                                        -- 数ベクトルの等号は成分ごと
 
 /-- `0` が加法の単位元であることを、`0` の項の数だけ繰り返す: `x + (0 + ⋯ + 0) = x`。 -/
@@ -183,7 +184,7 @@ theorem smul_mulVec_eq_apply {m n : ℕ} (lam : ℂ) (B : Matrix (Fin m) (Fin n)
     _ = ∑ j, (lam * B i j) * v j := by simp only [matrix_smul_apply]       -- `def_matrix_scalar_multiple`
     _ = ∑ j, lam * (B i j * v j) := by
         simp only [complex_numbers_form_a_field_mul_assoc]                 -- 積の結合律
-    _ = lam * ∑ j, B i j * v j := (Finset.mul_sum _ _ _).symm              -- 分配律
+    _ = lam * ∑ j, B i j * v j := (complex_mul_finset_sum_by_components _ _ _).symm              -- 分配律
     _ = lam * (B *ᵥ v) i := by rw [mulVec_apply_sum]                       -- `mat_mult`
     _ = (lam • (B *ᵥ v)) i := (vec_smul_apply _ _ _).symm                  -- `def_matrix_scalar_multiple`
 
@@ -199,7 +200,7 @@ theorem sub_mulVec_eq_apply {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ) (v : 
       = (A *ᵥ v) i - (B *ᵥ v) i := vec_sub_apply _ _ _                     -- `def_matrix_difference`
     _ = ∑ j, A i j * v j - ∑ j, B i j * v j := by
         rw [mulVec_apply_sum, mulVec_apply_sum]                            -- `mat_mult`
-    _ = ∑ j, (A i j * v j - B i j * v j) := (Finset.sum_sub_distrib _ _).symm  -- 有限和の差は項ごとの差の和
+    _ = ∑ j, (A i j * v j - B i j * v j) := (complex_finset_sum_sub_by_components _ _ _).symm  -- 有限和の差は項ごとの差の和
     _ = ∑ j, (A i j - B i j) * v j := by
         simp only [complex_sub_eq_add_neg, complex_numbers_form_a_field_add_mul,
           neg_mul_eq_neg_mul_complex]                                      -- 分配律（`def_complex_difference` の `z - w = z + (-w)` へ）

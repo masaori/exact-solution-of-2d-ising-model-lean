@@ -10,6 +10,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -44,7 +45,7 @@ private theorem plus_weight_pair {r : ℕ} (F : CheckFermi (r + 2))
     _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * (-F.eta T0) +
           ((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * F.eta T0) := by
       rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
-    _ = 1 := by ring
+    _ = 1 := by rw [← real_inclusion_half_by_components]; complex_by_components
 
 private theorem minus_weight_pair {r : ℕ} (F : HatFermiSetup (r + 2))
     (ε' : Fin (r + 1) → Fin 2) :
@@ -75,7 +76,7 @@ private theorem minus_weight_pair {r : ℕ} (F : HatFermiSetup (r + 2))
     _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * F.eta T0 +
           ((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * (-F.eta T0)) := by
       rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
-    _ = 1 := by ring
+    _ = 1 := by rw [← real_inclusion_half_by_components]; complex_by_components
 
 /-- **本文 `count_of_plus_sector_weights`**。 -/
 theorem count_of_plus_sector_weights {r : ℕ} (F : CheckFermi (r + 2)) :

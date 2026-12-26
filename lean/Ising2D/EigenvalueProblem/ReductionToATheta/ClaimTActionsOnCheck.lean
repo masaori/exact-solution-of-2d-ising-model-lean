@@ -48,7 +48,7 @@
 （`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。逆元は人手 `V2_invertible` の `(a^{-1})_ℂ exp(-Y)`）による共役
 （`TConj_V2_checkZ`・`TConj_V2_checkY`）を人手の鎖と 1 対 1 に示す。主張の係数は人手どおり `(cosh 2K_2^*)_ℂ` の像で書く。
 Lean の `B2mat`（`DefinitionB1B2.lean`）の成分は複素数の `cosh (2K)`・`sinh (2K)` で、人手 `def_B1_theta_B2` の
-`(cosh 2K_2^*)_ℂ` と定義が違う。`actsBy_TConj_V2_check` はその読み替えを `Complex.ofReal_cosh`・`Complex.ofReal_mul` の段で行う
+`(cosh 2K_2^*)_ℂ` と定義が違う。`actsBy_TConj_V2_check` はその読み替えを `B2mat_ofReal` で行う
 （人手の行ではない）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExtractTaylor
@@ -60,6 +60,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.RealInclusionOfCoshSinh
 
 namespace Ising2D
 
@@ -72,16 +74,16 @@ theorem checkPhase_one_eq_exp (hM : M ≠ 0) (μ : ℤ) :
     checkPhase M 1 μ = Complex.exp (-((thetaTilde M μ : ℝ) : ℂ) * Complex.I) := by
   rw [checkPhase_eq_exp hM]
   congr 1
-  push_cast
-  ring
+  rw [Int.cast_one]
+  complex_by_components
 
 /-- `e^{iθ~_μ} = exp(θ~_μ i)`。 -/
 theorem checkPhase_neg_one_eq_exp (hM : M ≠ 0) (μ : ℤ) :
     checkPhase M (-1) μ = Complex.exp (((thetaTilde M μ : ℝ) : ℂ) * Complex.I) := by
   rw [checkPhase_eq_exp hM]
   congr 1
-  push_cast
-  ring
+  rw [int_inclusion_neg_by_components, Int.cast_one]
+  complex_by_components
 
 /-! ## 原文 `T_actions_on_check_Z_Y` の 4 式 -/
 
@@ -120,7 +122,7 @@ theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     _ = Complex.cosh K1 • checkZ M μ
           + (Complex.I * checkPhase M 1 μ * Complex.sinh K1) • checkY M μ :=
         (extract_taylor_H1Plus_checkZ hM K1 μ).2.trans (by
-          rw [Complex.ofReal_cosh, Complex.ofReal_sinh])
+          rw [real_inclusion_cosh, real_inclusion_sinh])
           -- 右の `rw` は値の像 `(cosh K_1)_ℂ` を mathlib の `Complex.cosh` で書き直す段（人手の行ではない）
 
 /-- **原文 第 2 式**: `T_{(V_1^{(+)})^{1/2}}(check(Y)_μ)
@@ -152,7 +154,7 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     _ = (-Complex.I * checkPhase M (-1) μ * Complex.sinh K1) • checkZ M μ
           + Complex.cosh K1 • checkY M μ :=
         (extract_taylor_H1Plus_checkY hM K1 μ).2.trans (by
-          rw [Complex.ofReal_cosh, Complex.ofReal_sinh])
+          rw [real_inclusion_cosh, real_inclusion_sinh])
           -- 右の `rw` は値の像 `(cosh K_1)_ℂ` を mathlib の `Complex.cosh` で書き直す段（人手の行ではない）
 
 /-- **原文 第 3 式**（`V_2` は `def_transfer_matrix` の `V_2`、`K_2^*` はその双対結合定数）:

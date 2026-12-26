@@ -59,6 +59,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -98,6 +99,24 @@ theorem pauliZ_eq_diagonal : pauliZ = Matrix.diagonal sgnC := by
   fin_cases i <;> fin_cases j <;>
     simp [pauliZ, Matrix.diagonal, sgnC, sgn]
 
+/-- 第 `m` 因子のほかが全て `1` の有限積は、第 `m` 因子である（因子を 1 つずつ足す帰納法）。 -/
+private theorem finset_prod_single_factor_by_components {ι : Type*} [DecidableEq ι] (s : Finset ι) (m : ι) (f : ι → ℂ) :
+    ∏ i ∈ s, (if i = m then f i else 1) = if m ∈ s then f m else 1 := by
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.prod_empty, if_neg (Finset.notMem_empty m)]
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha, ih]
+    by_cases h : a = m
+    · subst h
+      rw [if_pos rfl, if_neg ha, if_pos (Finset.mem_insert_self a s)]
+      complex_by_components
+    · rw [if_neg h]
+      by_cases hs : m ∈ s
+      · rw [if_pos hs, if_pos (Finset.mem_insert_of_mem hs)]
+        complex_by_components
+      · rw [if_neg hs, if_neg fun hm => (Finset.mem_insert.mp hm).elim (fun e => h e.symm) hs]
+        complex_by_components
+
 /-- **`σ^z_m` は基底 `(f_I)` に関して対角行列で、`f_I` の固有値は `sgn(I m)`。**
 人手の `site_sigma_z_is_diagonal` に当たる。 -/
 theorem sigmaZ_eq_diagonal (m : Fin M) :
@@ -111,7 +130,7 @@ theorem sigmaZ_eq_diagonal (m : Fin M) :
   rw [sigmaZ, siteOp_apply, h, siteProd_diagonal]
   congr 1
   funext I
-  simp
+  rw [finset_prod_single_factor_by_components, if_pos (Finset.mem_univ m)]
 
 /-- 人手 `sigma_z_diagonal_action` の証明の準備と場合分け: `σ^z e_i = sgn(i)_ℂ e_i`
 （`e_1 = (1,0)`, `e_2 = (0,1)` は Lean の `Pi.single 0 1`, `Pi.single 1 1`、`sgn(i)_ℂ` は `μ(m) = ±1` の `μ(m)_ℂ`）。
@@ -140,7 +159,10 @@ theorem pauliZ_mulVec_single (i : Fin 2) :
       h.trans (by
         funext j
         exact (matrix_one_smul_apply (vecToColumn e) j 0).symm)
-    simpa [sgnC, sgn, e] using hv
+    have hs : sgnC 0 = 1 := Complex.ofReal_one
+    show pauliZ *ᵥ e = sgnC 0 • e
+    rw [hs]
+    exact hv
   · let e : Fin 2 → ℂ := Pi.single 1 1
     have hnegCast : (((-1 : ℝ) : ℂ)) = (-1 : ℂ) := by norm_num
     have h : pauliZ *ᵥ e = -e := by
@@ -173,7 +195,10 @@ theorem pauliZ_mulVec_single (i : Fin 2) :
         funext j
         exact congrArg (fun A : Matrix (Fin 2) (Fin 1) ℂ => A j 0)
           (neg_eq_neg_one_smul_matrix (vecToColumn e)))
-    simpa [-neg_smul, sgnC, sgn, e] using hv
+    have hs : sgnC 1 = -1 := by rw [← hnegCast]; rfl
+    show pauliZ *ᵥ e = sgnC 1 • e
+    rw [hs]
+    exact hv
 
 /-- `f_I = e_{i_1} ⊠ ⋯ ⊠ e_{i_M}`（`def_end_iso` と `def_kronecker` (1)）。Lean の `basisVec I` は `Pi.single I 1` で
 定義してあるので、これは Lean の定義を人手の定義の形へ読み替える段である。 -/
@@ -181,7 +206,7 @@ theorem basisVec_eq_vecKron (I : Conf M) :
     basisVec I = vecKron M (fun k => (Pi.single (I k) (1 : ℂ) : Fin 2 → ℂ)) := by
   funext J
   simp only [basisVec, vecKron_apply, Pi.single_apply]
-  rw [Finset.prod_boole]
+  rw [complex_finset_prod_indicator_by_components]
   simp only [Finset.mem_univ, true_implies, funext_iff]
 
 /-- **人手 `config_basis_vector_own_component`**: `(f_I)_{ν(I)} = 1_ℂ`。人手の 4 行と同じ順の `calc` である。

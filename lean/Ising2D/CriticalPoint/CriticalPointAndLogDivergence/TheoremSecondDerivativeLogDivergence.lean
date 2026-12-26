@@ -329,6 +329,24 @@ theorem Sfun_le_cosh_sq (θ κ : ℝ) : Sfun θ κ ≤ Real.cosh (κ / 2) ^ 2 :=
   simp only [Sfun]
   linarith
 
+/-- `S ≥ 0` なら `√(S(1+S)) = √S √(1+S)`（両辺は `0` 以上で二乗が等しい。`definition_of_sqrt_r_positive` と
+`nonnegative_real_order_from_squares`）。 -/
+private theorem sqrt_Qfun_eq {θ κ : ℝ} (hS : 0 ≤ Sfun θ κ) :
+    Real.sqrt (Qfun θ κ) = Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) := by
+  have h1S : 0 ≤ 1 + Sfun θ κ := by linarith
+  have hQ : 0 ≤ Qfun θ κ := mul_nonneg hS h1S
+  obtain ⟨hr, hr2⟩ := real_sqrt_nonneg_and_sq _ hS
+  obtain ⟨ht, ht2⟩ := real_sqrt_nonneg_and_sq _ h1S
+  obtain ⟨hq, hq2⟩ := real_sqrt_nonneg_and_sq _ hQ
+  have hrt : 0 ≤ Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) := mul_nonneg hr ht
+  have hsq : (Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)) ^ 2 = Real.sqrt (Qfun θ κ) ^ 2 :=
+    calc (Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)) ^ 2
+        = Real.sqrt (Sfun θ κ) ^ 2 * Real.sqrt (1 + Sfun θ κ) ^ 2 := by ring
+      _ = Sfun θ κ * (1 + Sfun θ κ) := by rw [hr2, ht2]
+      _ = Real.sqrt (Qfun θ κ) ^ 2 := by rw [hq2, Qfun]
+  exact le_antisymm (nonnegative_real_order_from_squares hq hrt hsq.ge)
+    (nonnegative_real_order_from_squares hrt hq hsq.le)
+
 /-- **人手証明 Step 4 の各点評価**: `0 ≤ 1/√S - 1/√(S(1+S)) ≤ cosh(κ/2)/2`。 -/
 theorem inv_sqrt_diff_S_Q {θ κ : ℝ} (hκ : κ ≠ 0) :
     0 ≤ (Real.sqrt (Sfun θ κ))⁻¹ - (Real.sqrt (Qfun θ κ))⁻¹ ∧
@@ -347,7 +365,7 @@ theorem inv_sqrt_diff_S_Q {θ κ : ℝ} (hκ : κ ≠ 0) :
       real_product_of_positives_is_positive _ _ (sub_pos.mpr hvlt) (by linarith)
     nlinarith [hprod, hvsq]
   have hQ : Real.sqrt (Qfun θ κ) = a * v := by
-    rw [ha, hv, Qfun, Real.sqrt_mul hS.le]
+    rw [ha, hv, sqrt_Qfun_eq hS.le]
   rw [hQ]
   have hvpos : 0 < v := by linarith
   have hav : 0 < a * v := real_product_of_positives_is_positive _ _ hapos hvpos
@@ -421,7 +439,7 @@ theorem coshgamma_div_sinhgamma_cube_le {θ κ : ℝ} (hκ : κ ≠ 0) :
       real_product_of_positives_is_positive _ _ (sub_pos.mpr hvlt) (by linarith)
     nlinarith [hprod, hvsq]
   have hQ : Real.sqrt (Qfun θ κ) = a * v := by
-    rw [ha, hv, Qfun, Real.sqrt_mul hS.le]
+    rw [ha, hv, sqrt_Qfun_eq hS.le]
   have hQval : Qfun θ κ = Sfun θ κ * (1 + Sfun θ κ) := rfl
   rw [hQ, hQval]
   -- `S > 0`、`1 + S > 0`、`r > 0`、`t > 0` から、二つの分母は正
@@ -447,7 +465,10 @@ theorem inv_pow_three_half_mono {w S : ℝ} (hw : 0 < w) (hle : w ≤ S) :
   have hS : 0 < S := lt_of_lt_of_le hw hle
   have hsw : 0 < Real.sqrt w := sqrt_of_positive_real_is_positive w hw
   have hsS : 0 < Real.sqrt S := sqrt_of_positive_real_is_positive S hS
-  have hsle : Real.sqrt w ≤ Real.sqrt S := Real.sqrt_le_sqrt hle
+  have hsle : Real.sqrt w ≤ Real.sqrt S :=
+    nonnegative_real_order_from_squares (real_sqrt_nonneg_and_sq _ hw.le).1 (real_sqrt_nonneg_and_sq _ hS.le).1
+      (by rw [(real_sqrt_nonneg_and_sq _ hw.le).2, (real_sqrt_nonneg_and_sq _ hS.le).2]; exact hle)
+                                      -- `nonnegative_real_order_from_squares`
   have hden (x : ℝ) (hx : 0 < x) (hsx : 0 < Real.sqrt x) : 0 < 4 * x * Real.sqrt x :=
     real_product_of_positives_is_positive _ _
       (real_product_of_positives_is_positive _ _ (by norm_num) hx) hsx

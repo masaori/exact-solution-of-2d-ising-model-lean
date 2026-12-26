@@ -76,6 +76,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -145,6 +146,102 @@ private theorem finite_sum_of_real_scalar_multiples_finset {α : Type*} (s : Fin
 theorem neg_pow_mul_self (X : TensorPow M) (l : ℕ) : (-X) ^ l * X = -((-X) ^ (l + 1)) := by
   rw [_root_.pow_succ, mul_neg_matrix_tensorPow, neg_neg_tensorPow]
 
+/-- `X^{k+1} = X X^k`（冪の再帰 `X^{k+1} = X^k X` と結合律による `k` についての帰納法）。 -/
+private theorem matrix_pow_succ_left (X : TensorPow M) : ∀ k : ℕ, X ^ (k + 1) = X * X ^ k
+  | 0 => by
+      rw [_root_.pow_succ, pow_zero, identity_matrix_mul_tensorPow, mul_identity_matrix_tensorPow]
+  | k + 1 => by
+      calc X ^ (k + 1 + 1)
+          = X ^ (k + 1) * X := _root_.pow_succ _ _
+        _ = X * X ^ k * X := by rw [matrix_pow_succ_left X k]
+        _ = X * (X ^ k * X) := mat_mult_associative_tensorPow _ _ _
+        _ = X * X ^ (k + 1) := by rw [← _root_.pow_succ]
+
+/-- `ι(a + b) = ι(a) + ι(b)`（自然数の `ℂ` への包含。実数の等式の像の成分ごとの計算）。 -/
+private theorem complex_natCast_add_by_components (a b : ℕ) : ((a + b : ℕ) : ℂ) = (a : ℂ) + (b : ℂ) := by
+  rw [← Complex.ofReal_natCast, ← Complex.ofReal_natCast, ← Complex.ofReal_natCast,
+    inclusion_zz_to_rr_preserves_sum_of_nonnegatives]
+  exact Complex.ext rfl (add_zero (0 : ℝ)).symm
+
+section MatrixSums
+variable {ι κ : Type*}
+
+private theorem matrix_add_assoc_by_components (A B C : Matrix ι ι ℂ) : A + B + C = A + (B + C) := by
+  ext i j
+  simp only [Matrix.add_apply]
+  complex_by_components
+
+/-- `Σ (F_k + G_k) = Σ F_k + Σ G_k`（項を 1 つずつ足す帰納法と成分ごとの計算）。 -/
+private theorem matrix_finset_sum_add_by_components (s : Finset κ) (F G : κ → Matrix ι ι ℂ) :
+    ∑ k ∈ s, (F k + G k) = ∑ k ∈ s, F k + ∑ k ∈ s, G k := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    rw [Finset.sum_empty, Finset.sum_empty, Finset.sum_empty]
+    ext i j
+    simp only [Matrix.add_apply, Matrix.zero_apply]
+    complex_by_components
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, Finset.sum_insert ha, ih]
+    ext i j
+    simp only [Matrix.add_apply]
+    complex_by_components
+
+/-- `Σ (F_k − G_k) = Σ F_k − Σ G_k`（項を 1 つずつ足す帰納法と成分ごとの計算）。 -/
+private theorem matrix_finset_sum_sub_by_components (s : Finset κ) (F G : κ → Matrix ι ι ℂ) :
+    ∑ k ∈ s, (F k - G k) = ∑ k ∈ s, F k - ∑ k ∈ s, G k := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    rw [Finset.sum_empty, Finset.sum_empty, Finset.sum_empty]
+    ext i j
+    simp only [Matrix.sub_apply, Matrix.zero_apply]
+    complex_by_components
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, Finset.sum_insert ha, ih]
+    ext i j
+    simp only [Matrix.add_apply, Matrix.sub_apply]
+    complex_by_components
+
+private theorem matrix_add_sub_cancel_left_by_components (A B : Matrix ι ι ℂ) : A + B - A = B := by
+  ext i j
+  simp only [Matrix.add_apply, Matrix.sub_apply]
+  complex_by_components
+
+private theorem matrix_neg_sub_by_components (A B : Matrix ι ι ℂ) : -(A - B) = B - A := by
+  ext i j
+  simp only [Matrix.neg_apply, Matrix.sub_apply]
+  complex_by_components
+
+private theorem matrix_add_sub_add_comm_by_components (A B C D : Matrix ι ι ℂ) :
+    A + B - (C + D) = (A - C) + (B - D) := by
+  ext i j
+  calc (A i j + B i j) - (C i j + D i j)
+      = (A i j + B i j) + (-C i j + -D i j) := by complex_by_components
+    _ = A i j + (B i j + (-C i j + -D i j)) := complex_numbers_form_a_field_add_assoc _ _ _
+    _ = A i j + ((B i j + -C i j) + -D i j) := by rw [complex_numbers_form_a_field_add_assoc (B i j)]
+    _ = A i j + ((-C i j + B i j) + -D i j) := by rw [complex_numbers_form_a_field_add_comm (B i j)]
+    _ = A i j + (-C i j + (B i j + -D i j)) := by rw [complex_numbers_form_a_field_add_assoc (-C i j)]
+    _ = (A i j + -C i j) + (B i j + -D i j) := (complex_numbers_form_a_field_add_assoc _ _ _).symm
+    _ = (A i j - C i j) + (B i j - D i j) := by complex_by_components
+
+private theorem matrix_add_neg_self_and_neg_add_self_by_components (A : Matrix ι ι ℂ) :
+    A + -A = 0 ∧ -A + A = 0 := by
+  constructor <;>
+  · ext i j
+    simp only [Matrix.add_apply, Matrix.neg_apply, Matrix.zero_apply]
+    complex_by_components
+
+end MatrixSums
+
+/-- 正の自然数の `ℂ` での逆数は、実数の逆数の像である。 -/
+private theorem complex_natCast_inv (n : ℕ) (hn : n ≠ 0) : ((n : ℕ) : ℂ)⁻¹ = (((n : ℝ)⁻¹ : ℝ) : ℂ) := by
+  rw [← Complex.ofReal_natCast, complex_ofReal_inv_components _ (Nat.cast_ne_zero.2 hn)]
+
+/-- `|−1| = 1`（実数の絶対値へ戻す）。 -/
+private theorem complex_abs_neg_one : ‖(-1 : ℂ)‖ = 1 := by
+  rw [← Complex.ofReal_one, ← Complex.ofReal_neg, abs_basic_properties_ofReal, abs_neg, abs_one]
+
 /-- **`ad_binomial`**（`K = ℂ`、`d = 2^M`）: `ad_X^m(Y) = Σ_{k=0}^{m} C(m,k) X^k Y (-X)^{m-k}`。
 `m` についての帰納法で、`m+1` の段は `ad_X^{m+1}(Y) = X ad_X^m(Y) - ad_X^m(Y) X` に帰納法の仮定を入れ、
 `(-X)^l X = -(-X)^{l+1}`（`neg_pow_mul_self`）とパスカルの公式 `C(m,k-1) + C(m,k) = C(m+1,k)`
@@ -155,11 +252,11 @@ theorem adPow_eq_sum_choose (X Y : TensorPow M) :
   | 0 => by
       rw [Finset.sum_range_one, Nat.choose_self, ← Complex.ofReal_natCast 1, inclusion_zz_to_rr_of_one, ← complex_one_eq_ofReal_one,
         one_smul_tensorPow, Nat.sub_zero, pow_zero, pow_zero,
-        one_mul, mul_one]
+        identity_matrix_mul_tensorPow, mul_identity_matrix_tensorPow]
       rfl
   | m + 1 => by
       rw [adPow_succ, adPow_eq_sum_choose X Y m, mul_finite_sum_range_tensorPow, finite_sum_mul_range_tensorPow,
-        ← Finset.sum_sub_distrib]
+        ← matrix_finset_sum_sub_by_components]
       -- 各項: `X (c X^k Y (-X)^{m-k}) - (c X^k Y (-X)^{m-k}) X = c X^{k+1} Y (-X)^{m-k} + c X^k Y (-X)^{m+1-k}`
       have hterm : ∀ k ∈ Finset.range (m + 1),
           X * (((m.choose k : ℕ) : ℂ) • (X ^ k * Y * (-X) ^ (m - k)))
@@ -170,21 +267,22 @@ theorem adPow_eq_sum_choose (X Y : TensorPow M) :
         have hk' : m + 1 - k = m - k + 1 := by
           have := Finset.mem_range.1 hk; omega
         have h1 : X * (X ^ k * Y * (-X) ^ (m - k)) = X ^ (k + 1) * Y * (-X) ^ (m - k) := by
-          rw [_root_.pow_succ', mat_mult_associative_tensorPow, mat_mult_associative_tensorPow,
+          rw [matrix_pow_succ_left, mat_mult_associative_tensorPow, mat_mult_associative_tensorPow,
             mat_mult_associative_tensorPow]
         have h2 : X ^ k * Y * (-X) ^ (m - k) * X = -(X ^ k * Y * (-X) ^ (m + 1 - k)) := by
           rw [mat_mult_associative_tensorPow, neg_pow_mul_self, mul_neg_matrix_tensorPow, hk']
         rw [mul_smul_matrix_tensorPow, smul_mul_matrix_tensorPow, h1, h2, smul_neg_matrix_tensorPow, sub_eq_add_neg_tensorPow, neg_neg_tensorPow]
-      rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib]
+      rw [Finset.sum_congr rfl hterm, matrix_finset_sum_add_by_components]
       -- 右辺を `k = 0` と `k + 1` に分け、パスカルの公式で 2 つの和に割る
       rw [Finset.sum_range_succ' _ (m + 1)]
-      simp only [← ad_binomial_pascal, Nat.cast_add, add_smul, Finset.sum_add_distrib]
+      simp only [← ad_binomial_pascal, complex_natCast_add_by_components, matrix_add_smul_by_components,
+        matrix_finset_sum_add_by_components]
       rw [Finset.sum_range_succ' (fun k => ((m.choose k : ℕ) : ℂ) • (X ^ k * Y * (-X) ^ (m + 1 - k))),
         Finset.sum_range_succ (fun k => ((m.choose (k + 1) : ℕ) : ℂ) •
           (X ^ (k + 1) * Y * (-X) ^ (m + 1 - (k + 1))))]
       simp only [Nat.choose_succ_self, Nat.cast_zero, zero_smul_tensorPow, matrix_add_zero_matrix_tensorPow,
         Nat.choose_zero_right, Nat.sub_zero, Nat.add_sub_add_right]
-      rw [add_assoc]
+      rw [matrix_add_assoc_by_components]
 
 /-- 本文 `<ad_binomial>` の主張の第 1 の等号: `m` 重の入れ子交換子 `[X,[X,…,[X,Y]…]]`（写像 `Z ↦ XZ - ZX` の `m` 回の反復）は
 `ad_X^m(Y)` に等しい（`m = 0` のときは括弧なしで `Y`）。`m` についての再帰を反復する。 -/
@@ -227,7 +325,7 @@ theorem tendsto_norm_mul_sub_of_tendsto (C D : TensorPow M) (CN DN : ℕ → Ten
             = ‖C + (CN N - C)‖ := by rw [add_sub_cancel_tensorPow]      -- `C_N = C + (C_N − C)`
           _ ≤ ‖C‖ + ‖CN N - C‖ := matrix_norm_add_le _ _     -- 三角不等式（`matrix_norm_triangle_inequality`）
       calc ‖CN N * DN N - C * D‖
-          = ‖CN N * DN N - CN N * D + (CN N * D - C * D)‖ := by rw [sub_add_sub_cancel]
+          = ‖CN N * DN N - CN N * D + (CN N * D - C * D)‖ := by rw [matrix_sub_add_sub_cancel_by_components]
                                                              -- 中間項 `C_N D` を引いて足した
         _ = ‖CN N * (DN N - D) + (CN N - C) * D‖ := by
             rw [sub_eq_add_neg_tensorPow (DN N) D, sub_eq_add_neg_tensorPow (CN N) C,
@@ -262,7 +360,7 @@ theorem matExpPartialSum_conj_tendsto_of_series (X Y : TensorPow M)
   -- 1 回目: `C_N = S_N(X)`、`D_N = Y`（定数列）
   have h1 := tendsto_norm_mul_sub_of_tendsto (NormedSpace.exp X) Y (matExpPartialSum X) (fun _ => Y)
     (hS X (Or.inl rfl)) (by
-      simp only [(matrix_sub_eq_zero_iff_tensorPow Y Y).2 rfl, norm_zero]
+      simp only [(matrix_sub_eq_zero_iff_tensorPow Y Y).2 rfl, (matrix_norm_nonneg_and_eq_zero_iff (0 : TensorPow M)).2.2 rfl]
       exact tendsto_const_nhds)
   -- 2 回目: `C_N = S_N(X) Y`、`D_N = S_N(-X)`
   exact tendsto_norm_mul_sub_of_tendsto _ _ _ _ h1 (hS (-X) (Or.inr rfl))
@@ -300,40 +398,33 @@ theorem adPartialSum_eq (X Y : TensorPow M) (N : ℕ) :
     rw [scalar_multiple_is_associative_tensorPow]
     congr 1
     have hkm : k ≤ m := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
-    have hk0 : ((k ! : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
-    have hmk0 : (((m - k) ! : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
-    have hm0 : ((m ! : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)
-    have hfacC : ((m.choose k : ℕ) : ℂ) * (k ! : ℂ) * ((m - k) ! : ℂ) = (m ! : ℂ) := by
-      exact_mod_cast Nat.choose_mul_factorial_mul_factorial hkm
-    have hfacC' : ((m.choose k : ℕ) : ℂ) * ((k ! : ℂ) * ((m - k) ! : ℂ)) = (m ! : ℂ) :=
-      calc
-        _ = (((m.choose k : ℕ) : ℂ) * (k ! : ℂ)) * ((m - k) ! : ℂ) :=
-          (complex_numbers_form_a_field_mul_assoc _ _ _).symm
-        _ = (m ! : ℂ) := hfacC
-    rw [← mul_inv]
-    exact (inv_mul_eq_iff_eq_mul₀ hm0).2 ((eq_mul_inv_iff_mul_eq₀ (mul_ne_zero hk0 hmk0)).2 hfacC')
+    exact inv_factorial_mul_choose m k hkm             -- `(1/m!) C(m,k) = 1/(k!(m-k)!)`
   rw [h1, Finset.sum_sigma']
-  -- 添字の全単射 `(m,k) ↦ (k, m-k)`
-  refine Finset.sum_nbij' (fun mk => (mk.2, mk.1 - mk.2)) (fun pq => ⟨pq.1 + pq.2, pq.1⟩)
-    ?_ ?_ ?_ ?_ ?_
-  · intro mk hmk
-    simp only [Finset.mem_sigma, Finset.mem_range] at hmk
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range]
-    omega
-  · intro pq hpq
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hpq
-    simp only [Finset.mem_sigma, Finset.mem_range]
-    omega
-  · intro mk hmk
-    simp only [Finset.mem_sigma, Finset.mem_range] at hmk
-    obtain ⟨m, k⟩ := mk
-    simp only at hmk ⊢
-    have : k + (m - k) = m := by omega
-    rw [this]
-  · intro pq _
-    simp
-  · intro mk _
-    rfl
+  -- 添字の全単射 `(m,k) ↦ (k, m-k)`（逆写像 `(p,q) ↦ (p+q, p)`）
+  let e : ((Finset.range (N + 1)).sigma fun m => Finset.range (m + 1)) ≃
+      ((Finset.range (N + 1) ×ˢ Finset.range (N + 1)).filter (fun pq : ℕ × ℕ => pq.1 + pq.2 ≤ N)) :=
+    { toFun := fun mk => ⟨(mk.1.2, mk.1.1 - mk.1.2), by
+        have hmk := mk.2
+        simp only [Finset.mem_sigma, Finset.mem_range] at hmk
+        simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range]
+        omega⟩
+      invFun := fun pq => ⟨⟨pq.1.1 + pq.1.2, pq.1.1⟩, by
+        have hpq := pq.2
+        simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hpq
+        simp only [Finset.mem_sigma, Finset.mem_range]
+        omega⟩
+      left_inv := by
+        rintro ⟨⟨m, k⟩, hmk⟩
+        simp only [Finset.mem_sigma, Finset.mem_range] at hmk
+        have h : k + (m - k) = m := by omega
+        simp only [h]
+      right_inv := by
+        rintro ⟨⟨p, q⟩, hpq⟩
+        simp only [Nat.add_sub_cancel_left] }
+  rw [← Finset.sum_coe_sort ((Finset.range (N + 1)).sigma fun m => Finset.range (m + 1)),
+    ← Finset.sum_coe_sort ((Finset.range (N + 1) ×ˢ Finset.range (N + 1)).filter
+      (fun pq : ℕ × ℕ => pq.1 + pq.2 ≤ N))]
+  exact Fintype.sum_equiv e _ _ fun _ => rfl
 
 /-- 本文 Step 3 の最後: `Q_N - P_N = Σ_{(p,q) ∈ D_N} (1/(p! q!)) X^p Y (-X)^q`、
 `D_N = {(p,q) | 0 ≤ p,q ≤ N, p + q > N}`（`T_N ⊂ {0,…,N}^2` による有限和の差）。 -/
@@ -342,32 +433,28 @@ theorem matExpPartialSum_conj_sub_adPartialSum (X Y : TensorPow M) (N : ℕ) :
       = ∑ pq ∈ (Finset.range (N + 1) ×ˢ Finset.range (N + 1)).filter (fun pq => ¬ pq.1 + pq.2 ≤ N),
           (((pq.1 ! : ℂ))⁻¹ * ((pq.2 ! : ℂ))⁻¹) • (X ^ pq.1 * Y * (-X) ^ pq.2) := by
   rw [matExpPartialSum_conj_eq, adPartialSum_eq, ← Finset.sum_filter_add_sum_filter_not _
-    (fun pq : ℕ × ℕ => pq.1 + pq.2 ≤ N), add_sub_cancel_left]
+    (fun pq : ℕ × ℕ => pq.1 + pq.2 ≤ N), matrix_add_sub_cancel_left_by_components]
 
 /-- 本文 Step 4 の準備: `‖(-X)^l‖ ≤ ‖-X‖^l = ‖X‖^l`。 -/
 theorem norm_neg_pow_le (X : TensorPow M) (l : ℕ) (hl : 1 ≤ l) :
     ‖(-X) ^ l‖ ≤ ‖X‖ ^ l := by
-  have habs : ‖(-1 : ℂ)‖ = 1 := by
-    have hcast : (-1 : ℂ) = ((-1 : ℝ) : ℂ) := by norm_num
-    rw [hcast, abs_basic_properties_ofReal]
-    norm_num
   have hneg : ‖-X‖ = ‖(-1 : ℂ)‖ * ‖X‖ := by
     rw [neg_eq_neg_one_smul_tensorPow X, matrix_norm_smul]
   calc ‖(-X) ^ l‖ ≤ ‖-X‖ ^ l := norm_matrix_pow_le (-X) l hl
     _ = (‖(-1 : ℂ)‖ * ‖X‖) ^ l := by rw [hneg]
-    _ = ‖X‖ ^ l := by rw [habs, one_mul]
+    _ = ‖X‖ ^ l := by rw [complex_abs_neg_one, one_mul]
 
 /-- 本文 Step 4 の `p = 0` と `p ≥ 1` の場合: `‖X^p Z‖ ≤ ‖X‖^p ‖Z‖`。 -/
 theorem norm_pow_mul_le (X Z : TensorPow M) (p : ℕ) : ‖X ^ p * Z‖ ≤ ‖X‖ ^ p * ‖Z‖ := by
   rcases Nat.eq_zero_or_pos p with rfl | hp
-  · rw [pow_zero, one_mul, pow_zero, one_mul]
+  · rw [pow_zero, identity_matrix_mul_tensorPow, pow_zero, one_mul]
   · calc ‖X ^ p * Z‖ ≤ ‖X ^ p‖ * ‖Z‖ := matrix_norm_submultiplicativity _ _   -- 劣乗法性
       _ ≤ ‖X‖ ^ p * ‖Z‖ := mul_le_mul_of_nonneg_right (norm_matrix_pow_le X p hp) (norm_nonneg _)
 
 /-- 本文 Step 4 の `q = 0` と `q ≥ 1` の場合: `‖Z (-X)^q‖ ≤ ‖Z‖ ‖X‖^q`。 -/
 theorem norm_mul_neg_pow_le (X Z : TensorPow M) (q : ℕ) : ‖Z * (-X) ^ q‖ ≤ ‖Z‖ * ‖X‖ ^ q := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
-  · rw [pow_zero, mul_one, pow_zero, mul_one]
+  · rw [pow_zero, mul_identity_matrix_tensorPow, pow_zero, mul_one]
   · calc ‖Z * (-X) ^ q‖ ≤ ‖Z‖ * ‖(-X) ^ q‖ := matrix_norm_submultiplicativity _ _  -- 劣乗法性
       _ ≤ ‖Z‖ * ‖X‖ ^ q := mul_le_mul_of_nonneg_left (norm_neg_pow_le X q hq) (norm_nonneg _)
 
@@ -383,7 +470,7 @@ theorem norm_pow_mul_mul_neg_pow_le (X Y : TensorPow M) (p q : ℕ) :
 theorem matrix_norm_finset_sum_le {α : Type*} [DecidableEq α] (s : Finset α) (B : α → TensorPow M) :
     ‖∑ k ∈ s, B k‖ ≤ ∑ k ∈ s, ‖B k‖ := by
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, (matrix_norm_nonneg_and_eq_zero_iff (0 : TensorPow M)).2.2 rfl]
   | insert a s ha ih =>
       calc ‖∑ k ∈ insert a s, B k‖
           = ‖B a + ∑ k ∈ s, B k‖ := by rw [Finset.sum_insert ha]
@@ -468,7 +555,10 @@ theorem matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail (X Y : Tenso
         dsimp only
         rw [matrix_norm_smul]                                -- 斉次性（`matrix_norm_triangle_inequality`）
         have hc : ‖((pq.1 ! : ℂ))⁻¹ * ((pq.2 ! : ℂ))⁻¹‖ = ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ := by
-          rw [abs_basic_properties_mul, norm_inv, norm_inv, Complex.norm_natCast, Complex.norm_natCast]
+          rw [abs_basic_properties_mul, complex_natCast_inv _ (Nat.factorial_ne_zero _),
+            complex_natCast_inv _ (Nat.factorial_ne_zero _), abs_basic_properties_ofReal, abs_basic_properties_ofReal,
+            abs_of_nonneg (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _)))),
+            abs_of_nonneg (inv_nonneg.2 (inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _))))]
         rw [hc]
         calc ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ * ‖X ^ pq.1 * Y * (-X) ^ pq.2‖
             ≤ ((pq.1 ! : ℝ))⁻¹ * ((pq.2 ! : ℝ))⁻¹ * (‖X‖ ^ pq.1 * ‖X‖ ^ pq.2 * ‖Y‖) :=
@@ -497,7 +587,7 @@ theorem adPartialSum_tendsto_of_series (X Y : TensorPow M)
         = ‖(adPartialSum X Y N - matExpPartialSum X N * Y * matExpPartialSum (-X) N)
             + (matExpPartialSum X N * Y * matExpPartialSum (-X) N
               - NormedSpace.exp X * Y * NormedSpace.exp (-X))‖ := by
-          rw [sub_add_sub_cancel]                            -- 行列の和の結合律と `(-Q_N) + Q_N = O`
+          rw [matrix_sub_add_sub_cancel_by_components]                            -- 行列の和の結合律と `(-Q_N) + Q_N = O`
       _ ≤ ‖adPartialSum X Y N - matExpPartialSum X N * Y * matExpPartialSum (-X) N‖
             + ‖matExpPartialSum X N * Y * matExpPartialSum (-X) N
               - NormedSpace.exp X * Y * NormedSpace.exp (-X)‖ := matrix_norm_add_le _ _
@@ -505,9 +595,9 @@ theorem adPartialSum_tendsto_of_series (X Y : TensorPow M)
       _ = ‖matExpPartialSum X N * Y * matExpPartialSum (-X) N - adPartialSum X Y N‖
             + ‖matExpPartialSum X N * Y * matExpPartialSum (-X) N
               - NormedSpace.exp X * Y * NormedSpace.exp (-X)‖ := by
-          rw [← neg_sub (matExpPartialSum X N * Y * matExpPartialSum (-X) N) (adPartialSum X Y N),
+          rw [← matrix_neg_sub_by_components (matExpPartialSum X N * Y * matExpPartialSum (-X) N) (adPartialSum X Y N),
             neg_eq_neg_one_smul_tensorPow (matExpPartialSum X N * Y * matExpPartialSum (-X) N - adPartialSum X Y N),
-            matrix_norm_smul, norm_neg, norm_one, one_mul]   -- ノルムの斉次性を `c = -1` に取る
+            matrix_norm_smul, complex_abs_neg_one, one_mul]   -- ノルムの斉次性を `c = -1` に取る
   have hsum := h5.add h2
   rw [add_zero] at hsum
   exact squeeze_zero (fun N => norm_nonneg _) hbound hsum    -- 左辺は非負
@@ -528,11 +618,11 @@ theorem matExp_mul_matExp_neg (X : TensorPow M) :
   constructor
   · calc matExp X * matExp (-X)
         = NormedSpace.exp (X + -X) := matrix_exp_product X (-X) hcomm   -- `theorem_exp_product`
-      _ = NormedSpace.exp (0 : TensorPow M) := by rw [add_neg_cancel]     -- `X + (-X) = O`
+      _ = NormedSpace.exp (0 : TensorPow M) := by rw [(matrix_add_neg_self_and_neg_add_self_by_components X).1]     -- `X + (-X) = O`
       _ = 1 := matrix_exp_zero                                          -- `theorem_exp_zero`
   · calc matExp (-X) * matExp X
         = NormedSpace.exp (-X + X) := matrix_exp_product (-X) X hcomm.symm  -- `theorem_exp_product`
-      _ = NormedSpace.exp (0 : TensorPow M) := by rw [neg_add_cancel]       -- `(-X) + X = O`
+      _ = NormedSpace.exp (0 : TensorPow M) := by rw [(matrix_add_neg_self_and_neg_add_self_by_components X).2]       -- `(-X) + X = O`
       _ = 1 := matrix_exp_zero                                            -- `theorem_exp_zero`
 
 /-- 本文 Step 7 の結び: 2 つの積 `exp(X) exp(-X)`・`exp(-X) exp(X)` がどちらも `I` なので（`matExp_mul_matExp_neg`）、
@@ -558,7 +648,7 @@ theorem matrix_exp_conjugation (X Y : TensorPow M) :
   -- Step 1: `ad_X` は和と定数倍を保つ
   have hadd : ∀ Z W : TensorPow M,
       X * (Z + W) - (Z + W) * X = (X * Z - Z * X) + (X * W - W * X) := fun Z W => by
-    rw [mul_add_matrix_tensorPow, add_mul_matrix_tensorPow]; exact add_sub_add_comm _ _ _ _                              -- 行列の積の分配律、加法の交換律と結合律
+    rw [mul_add_matrix_tensorPow, add_mul_matrix_tensorPow]; exact matrix_add_sub_add_comm_by_components _ _ _ _                              -- 行列の積の分配律、加法の交換律と結合律
   have hsmul : ∀ (c : ℂ) (Z : TensorPow M), X * (c • Z) - (c • Z) * X = c • (X * Z - Z * X) :=
     fun c Z => by
       rw [mul_smul_matrix_tensorPow, smul_mul_matrix_tensorPow, smul_sub_tensorPow]

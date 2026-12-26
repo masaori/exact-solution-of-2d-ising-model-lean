@@ -27,6 +27,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorP
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowScalarSequenceTimesMatrixConverges
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuityInRightFactor
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -151,8 +152,8 @@ theorem nOp_sub_half_mul_Qproj (i : HatIdx M) (T : Finset (HatIdx M)) :
     _ = (((if i ∈ T then (1 : ℝ) else 0) - 1 / 2 : ℝ) : ℂ) • F.Qproj T :=
       congrArg (· • F.Qproj T) (by
         by_cases hi : i ∈ T
-        · norm_num [epsC, hi]
-        · norm_num [epsC, hi])
+        · rw [epsC, if_pos hi, if_pos hi, ← real_inclusion_half_by_components]; complex_by_components
+        · rw [epsC, if_neg hi, if_neg hi, ← real_inclusion_half_by_components]; complex_by_components)
 
 /-- 本文 Step 1 の左の和: `X̂Q̂_ε = ĝ(ε)Q̂_ε`。 -/
 theorem Xop_mul_Qproj (T : Finset (HatIdx M)) :
@@ -202,8 +203,8 @@ theorem Qproj_mul_nOp_sub_half (i : HatIdx M) (T : Finset (HatIdx M)) :
     _ = (((if i ∈ T then (1 : ℝ) else 0) - 1 / 2 : ℝ) : ℂ) • F.Qproj T :=
       congrArg (· • F.Qproj T) (by
         by_cases hi : i ∈ T
-        · norm_num [epsC, hi]
-        · norm_num [epsC, hi])
+        · rw [epsC, if_pos hi, if_pos hi, ← real_inclusion_half_by_components]; complex_by_components
+        · rw [epsC, if_neg hi, if_neg hi, ← real_inclusion_half_by_components]; complex_by_components)
 
 /-- 本文 Step 1 の右の和: `Q̂_εX̂ = ĝ(ε)Q̂_ε`。 -/
 theorem Qproj_mul_Xop (T : Finset (HatIdx M)) :
@@ -230,6 +231,22 @@ theorem Qproj_mul_Xop (T : Finset (HatIdx M)) :
           congr 1
           exact real_inclusion_of_finite_sum_fintype_or_empty _
 
+/-- `X^{k+1} = X X^k`（冪の定義 `X^{k+1} = X^k X` からの `k` の帰納法）。 -/
+private theorem tensorPow_pow_succ_left (X : TensorPow M) (k : ℕ) : X ^ (k + 1) = X * X ^ k := by
+  induction k with
+  | zero => rw [pow_succ, pow_zero, identity_matrix_mul_tensorPow, mul_identity_matrix_tensorPow]
+  | succ k ih =>
+    calc X ^ (k + 1 + 1) = X ^ (k + 1) * X := by rw [pow_succ]
+      _ = (X * X ^ k) * X := by rw [ih]
+      _ = X * (X ^ k * X) := mat_mult_associative_tensorPow X (X ^ k) X
+      _ = X * X ^ (k + 1) := by rw [← pow_succ]
+
+/-- `n ≠ 0` ならば `n_ℂ ≠ 0_ℂ`（第 1 成分が実数 `n ≠ 0`）。 -/
+private theorem natCast_ne_zero_of_ne_zero {n : ℕ} (hn : n ≠ 0) : (n : ℂ) ≠ 0 := by
+  intro h
+  have hre : (n : ℝ) = 0 := congrArg Complex.re h
+  exact hn (Nat.cast_eq_zero.mp hre)
+
 /-- 本文 Step 2 の左の鎖: `X̂^k Q̂_ε = ĝ(ε)^k Q̂_ε`。 -/
 theorem Xop_pow_mul_Qproj (T : Finset (HatIdx M)) (k : ℕ) :
     F.Xop ^ k * F.Qproj T = ((F.gval T : ℝ) : ℂ) ^ k • F.Qproj T := by
@@ -243,7 +260,7 @@ theorem Xop_pow_mul_Qproj (T : Finset (HatIdx M)) (k : ℕ) :
       _ = (1 : ℂ) • Q := (one_smul_tensorPow Q).symm
       _ = G ^ 0 • Q := by rw [pow_zero]
   | succ k ih =>
-    calc X ^ (k + 1) * Q = (X * X ^ k) * Q := by rw [pow_succ']
+    calc X ^ (k + 1) * Q = (X * X ^ k) * Q := by rw [tensorPow_pow_succ_left]
       _ = X * (X ^ k * Q) := mat_mult_associative_tensorPow X (X ^ k) Q
       _ = X * (G ^ k • Q) := by rw [ih]
       _ = G ^ k • (X * Q) := mul_smul_matrix_tensorPow (G ^ k) X Q
@@ -302,8 +319,7 @@ theorem partialExpSum_mul_Qproj (T : Finset (HatIdx M)) (K : ℕ) :
                   = G ^ k * (1 / (k.factorial : ℂ)) :=
                     complex_numbers_form_a_field_mul_comm _ _
               _ = G ^ k / (k.factorial : ℂ) := by
-                    have hk : (k.factorial : ℂ) ≠ 0 := by
-                      exact_mod_cast nat_factorial_ne_zero k
+                    have hk : (k.factorial : ℂ) ≠ 0 := natCast_ne_zero_of_ne_zero (nat_factorial_ne_zero k)
                     calc
                       G ^ k * (1 / (k.factorial : ℂ))
                           = G ^ k * (1 * (k.factorial : ℂ)⁻¹) := by
@@ -339,8 +355,7 @@ theorem Qproj_mul_partialExpSum (T : Finset (HatIdx M)) (K : ℕ) :
                   = G ^ k * (1 / (k.factorial : ℂ)) :=
                     complex_numbers_form_a_field_mul_comm _ _
               _ = G ^ k / (k.factorial : ℂ) := by
-                    have hk : (k.factorial : ℂ) ≠ 0 := by
-                      exact_mod_cast nat_factorial_ne_zero k
+                    have hk : (k.factorial : ℂ) ≠ 0 := natCast_ne_zero_of_ne_zero (nat_factorial_ne_zero k)
                     calc
                       G ^ k * (1 / (k.factorial : ℂ))
                           = G ^ k * (1 * (k.factorial : ℂ)⁻¹) := by

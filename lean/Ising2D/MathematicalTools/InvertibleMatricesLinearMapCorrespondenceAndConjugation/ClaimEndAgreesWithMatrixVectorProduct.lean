@@ -41,7 +41,9 @@ private theorem endTheta_sum {ι : Type*} (s : Finset ι) (x : ι → Conf M →
     endTheta I J (∑ k ∈ s, x k) = ∑ k ∈ s, endTheta I J (x k) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [endTheta]
+  | empty =>
+      rw [Finset.sum_empty, Finset.sum_empty]
+      exact vec_finset_sum_zero_by_components _ _ fun _ _ => vec_zero_smul_by_components _
   | insert a t ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, endTheta_add, ih]
 
 /-- **人手 `end_agrees_with_matrix_vector_product`**: `((end(A))(v))_k = Σ_l A_{kl} v_l`。 -/
@@ -68,9 +70,8 @@ theorem end_agrees_with_matrix_vector_product (A : TensorPow M) (v : Conf M → 
         refine congrFun (?_ : (_ : Conf M → ℂ) = _) L
         refine Finset.sum_congr rfl fun I _ => ?_
         refine Finset.sum_congr rfl fun J _ => ?_
-        rw [Finset.sum_eq_single J, if_pos rfl, smul_smul]
-        · intro K _ hK; rw [if_neg hK, smul_zero]
-        · intro hJ; exact absurd (Finset.mem_univ J) hJ
+        rw [vec_finset_sum_single_by_components J, if_pos rfl, vec_smul_smul_by_components]
+        intro K hK; rw [if_neg hK, vec_smul_zero_by_components]
     _ = ∑ I : Conf M, ∑ J : Conf M, (A I J * v J) * endBasisVec I L := by
         -- 一列行列の有限和として `finite_sum_of_matrices_entrywise` を二重の和へ適用
         simp only [vector_sum_apply_from_matrix, Pi.smul_apply, smul_eq_mul]

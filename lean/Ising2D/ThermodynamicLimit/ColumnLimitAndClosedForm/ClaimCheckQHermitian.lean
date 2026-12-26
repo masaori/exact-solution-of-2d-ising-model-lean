@@ -82,6 +82,10 @@ private theorem conjTranspose_finite_sum {ι : Type*} (s : Finset ι) (f : ι �
           conjTranspose_add_from_linear _ _
         _ = (f a)ᴴ + ∑ i ∈ s, (f i)ᴴ := by rw [ih]
 
+/-- `a + b = a + c` ならば `b = c`（対の成分ごとに、両辺から同じ実数を引く）。 -/
+private theorem checkQ_complex_add_left_cancel {a b c : ℂ} (h : a + b = a + c) : b = c :=
+  Complex.ext (add_left_cancel (congrArg Complex.re h)) (add_left_cancel (congrArg Complex.im h))
+
 /-- `\overline{exp((-i)x_ℂ)} = exp(ix_ℂ)`（`x ∈ ℝ`）。 -/
 theorem conj_exp_neg_I_mul_real (x : ℝ) :
     star (Complex.exp ((-Complex.I) * (x : ℂ))) = Complex.exp (Complex.I * (x : ℂ)) := by
@@ -106,7 +110,7 @@ theorem conj_exp_neg_I_mul_real (x : ℝ) :
       have h₂ : -z + z = 0 :=
         (complex_numbers_form_a_field_add_comm (-z) z).trans
           (complex_numbers_form_a_field_add_neg z)
-      have hneg : -(-z) = z := add_left_cancel (h₁.trans h₂.symm)
+      have hneg : -(-z) = z := checkQ_complex_add_left_cancel (h₁.trans h₂.symm)
       calc
         ((Real.cos x : ℝ) : ℂ) - (-Complex.I) * ((Real.sin x : ℝ) : ℂ)
             = ((Real.cos x : ℝ) : ℂ) + -((-Complex.I) * ((Real.sin x : ℝ) : ℂ)) :=

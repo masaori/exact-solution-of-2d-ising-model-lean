@@ -41,12 +41,17 @@ variable {M : ℕ}
 /-- `end` は和を保つ（`end` は `ℂ`-線型。`end(A) = Σ A_{I,J} Θ_{I,J}` の係数の和）。 -/
 theorem endMap_add (A B : TensorPow M) : endMap (A + B) = endMap A + endMap B := by
   funext v
-  simp only [endMap, Matrix.add_apply, add_smul, Finset.sum_add_distrib, Pi.add_apply]
+  simp only [endMap, Matrix.add_apply, vec_add_smul_by_components, vec_finset_sum_add_by_components, Pi.add_apply]
 
 /-- `end` はスカラー倍を保つ（`end` は `ℂ`-線型）。 -/
 theorem endMap_smul (c : ℂ) (A : TensorPow M) : endMap (c • A) = c • endMap A := by
   funext v
-  simp only [endMap, Matrix.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum, Pi.smul_apply]
+  simp only [endMap, Matrix.smul_apply, smul_eq_mul, ← vec_smul_smul_by_components, vec_smul_finset_sum_by_components, Pi.smul_apply]
+
+/-- `end(O) = 0`（各項が零ベクトルの有限和）。 -/
+private theorem endMap_zero_apply (v : Conf M → ℂ) : endMap (0 : TensorPow M) v = 0 :=
+  vec_finset_sum_zero_by_components _ _ fun _ _ => vec_finset_sum_zero_by_components _ _ fun _ _ =>
+    vec_zero_smul_by_components _
 
 /-- `end` は有限和を保つ（`endMap_add` の繰り返し）。 -/
 theorem endMap_sum {ι : Type*} (s : Finset ι) (A : ι → TensorPow M) :
@@ -55,7 +60,8 @@ theorem endMap_sum {ι : Type*} (s : Finset ι) (A : ι → TensorPow M) :
   induction s using Finset.induction_on with
   | empty =>
       funext v
-      simp [endMap]
+      rw [Finset.sum_empty, Finset.sum_empty]
+      exact endMap_zero_apply v
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, endMap_add, ih]
 
 /-- 和とスカラー倍を保つ写像 `T` は有限和を保つ（`End(𝓕)` の元の和の保存の繰り返し）。 -/
@@ -66,7 +72,7 @@ theorem end_iso_map_sum (T : (Conf M → ℂ) → (Conf M → ℂ))
   classical
   have h0 : T 0 = 0 := by
     have := hsmul 0 0
-    rwa [zero_smul, zero_smul] at this
+    rwa [vec_zero_smul_by_components, vec_zero_smul_by_components] at this
   induction s using Finset.induction_on with
   | empty => simp [h0]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, hadd, ih]
@@ -79,7 +85,7 @@ theorem end_iso_map_sum_smul (T : (Conf M → ℂ) → (Conf M → ℂ))
   classical
   have h0 : T 0 = 0 := by
     have := hsmul 0 0
-    rwa [zero_smul, zero_smul] at this
+    rwa [vec_zero_smul_by_components, vec_zero_smul_by_components] at this
   induction s using Finset.induction_on with
   | empty => simp [h0]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, hadd, hsmul, ih]
@@ -104,10 +110,9 @@ theorem end_iso_sum_theta_endBasisVec (c : Conf M → Conf M → ℂ) (K : Conf 
       = ∑ I : Conf M, c I K • endBasisVec I := by
   refine Finset.sum_congr rfl fun I _ => ?_
   simp only [endTheta_endBasisVec]                       -- `Θ_{I,J}(f_K) = δ_{J,K} f_I`
-  rw [Finset.sum_eq_single K]                            -- `δ_{J,K}` は `J = K` のときだけ `1`
+  rw [vec_finset_sum_single_by_components K]             -- `δ_{J,K}` は `J = K` のときだけ `1`
   · rw [if_pos rfl]
-  · intro J _ hJ; rw [if_neg (fun h => hJ h.symm), smul_zero]
-  · intro hK; exact absurd (Finset.mem_univ K) hK
+  · intro J hJ; rw [if_neg (fun h => hJ h.symm), vec_smul_zero_by_components]
 
 /-- 人手 Step 1 張ること: 和とスカラー倍を保つ `T` は、`t_{I,J} := (T(f_J))_I`（`T(f_J) = Σ_I t_{I,J} f_I` の係数）について
 `T = Σ_{I,J} t_{I,J}Θ_{I,J}`。両辺を `f_K` で比べ、基底上で一致する線型写像は等しいことを使う。 -/
@@ -116,10 +121,10 @@ theorem end_iso_step1_spans (T : (Conf M → ℂ) → (Conf M → ℂ))
     (fun v => ∑ I : Conf M, ∑ J : Conf M, T (endBasisVec J) I • endTheta I J v) = T := by
   refine end_iso_eq_of_eq_on_basis _ T ?_ ?_ hadd hsmul fun K => ?_
   · intro v w
-    simp only [endTheta_add, smul_add, Finset.sum_add_distrib]
+    simp only [endTheta_add, vec_smul_add_by_components, vec_finset_sum_add_by_components]
   · intro c v
-    simp only [endTheta_smul, Finset.smul_sum]
-    exact Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => smul_comm _ _ _
+    simp only [endTheta_smul, vec_smul_finset_sum_by_components]
+    exact Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => vec_smul_comm_by_components _ _ _
   · -- `(Σ t_{I,J}Θ_{I,J})(f_K) = Σ_I t_{I,K} f_I = T(f_K)`（表示の取り方）
     rw [end_iso_sum_theta_endBasisVec (fun I J => T (endBasisVec J) I) K]
     exact sum_smul_endBasisVec (T (endBasisVec K))
@@ -135,14 +140,14 @@ theorem end_iso_step1_linearIndependent (c : Conf M → Conf M → ℂ)
   rw [vector_sum_apply_from_matrix, finite_sum_with_single_nonzero_term_fintype _ I, Pi.smul_apply,
     endBasisVec_apply, if_pos rfl, smul_eq_mul, complex_numbers_form_a_field_mul_one] at hI  -- 第 `I` 成分
   · exact hI
-  · intro J hJ; rw [Pi.smul_apply, endBasisVec_apply, if_neg hJ, smul_zero]
+  · intro J hJ; rw [Pi.smul_apply, endBasisVec_apply, if_neg hJ, smul_eq_mul]; complex_by_components
 
 /-! ## Step 3: 積の保存 -/
 
 /-- 冒頭の `δ_{I,J} = Π_m δ_{i_m,j_m}`（`I = J ⟺ ∀m, i_m = j_m` と `δ` の定義）。 -/
 theorem end_iso_delta_eq_prod (J K : Conf M) :
     (if J = K then (1 : ℂ) else 0) = ∏ m : Fin M, (if J m = K m then (1 : ℂ) else 0) := by
-  rw [Finset.prod_boole]
+  rw [complex_finset_prod_indicator_by_components]
   simp only [Finset.mem_univ, true_implies]
   by_cases h : J = K
   · subst h; simp
@@ -153,8 +158,29 @@ theorem end_iso_single_mul_single (i j k l : Fin 2) :
     Matrix.single i j (1 : ℂ) * Matrix.single k l (1 : ℂ)
       = (if j = k then (1 : ℂ) else 0) • Matrix.single i l (1 : ℂ) := by
   by_cases h : j = k
-  · subst h; rw [if_pos rfl, matrix_one_smul, Matrix.single_mul_single_same, complex_numbers_form_a_field_mul_one]
-  · rw [if_neg h, matrix_zero_smul]; exact Matrix.single_mul_single_of_ne (1 : ℂ) i j k h 1
+  · subst h
+    rw [if_pos rfl, matrix_one_smul]
+    ext p q
+    -- 和は `r = j` の項だけが残る
+    rw [Matrix.mul_apply, finite_sum_with_single_nonzero_term_fintype _ j fun r hr => by
+      rw [Matrix.single_apply, if_neg fun hc => hr hc.2.symm]
+      complex_by_components]
+    simp only [Matrix.single_apply, true_and, and_true]
+    by_cases h1 : i = p
+    · by_cases h2 : l = q
+      · rw [if_pos h1, if_pos h2, if_pos ⟨h1, h2⟩, complex_numbers_form_a_field_mul_one]
+      · rw [if_pos h1, if_neg h2, if_neg fun hc : i = p ∧ l = q => h2 hc.2]; complex_by_components
+    · rw [if_neg h1, if_neg fun hc : i = p ∧ l = q => h1 hc.1]; complex_by_components
+  · rw [if_neg h, matrix_zero_smul]
+    ext p q
+    -- どの `r` についても、`r = j` と `r = k` の一方は成り立たない
+    have hterm : ∀ r : Fin 2, Matrix.single i j (1 : ℂ) p r * Matrix.single k l (1 : ℂ) r q = 0 := fun r => by
+      simp only [Matrix.single_apply]
+      by_cases h1 : i = p ∧ j = r
+      · rw [if_neg fun hc : k = r ∧ l = q => h (h1.2.trans hc.1.symm)]; complex_by_components
+      · rw [if_neg h1]; complex_by_components
+    rw [Matrix.mul_apply, Fin.sum_univ_two, hterm, hterm, Matrix.zero_apply]
+    complex_by_components
 
 /-- 人手 Step 3 の 3 行目「各因子についての `ℂ`-線型性」: `kronecker_multilinear` の `r = 1` の場合（`siteProd_update_smul`）を
 因子 `m ∈ S` へ一つずつ当て、各因子のスカラー `c_m` をクロネッカー積の外へ出す
@@ -209,10 +235,10 @@ theorem end_iso_step3_theta_comp (I J K L : Conf M) :
   · intro c v; simp only [Function.comp_apply, endTheta_smul]
   · intro v w; split_ifs
     · exact endTheta_add I L v w
-    · simp
+    · exact (vec_add_zero_by_components _).symm
   · intro c v; split_ifs
     · exact endTheta_smul I L c v
-    · simp
+    · exact (vec_smul_zero_by_components _).symm
   · rw [Function.comp_apply, endTheta_endBasisVec K L P]  -- `Θ_{K,L}(f_P) = δ_{L,P}f_K`
     by_cases hJK : J = K
     · subst hJK
@@ -221,13 +247,13 @@ theorem end_iso_step3_theta_comp (I J K L : Conf M) :
       · rw [if_pos hPL, if_pos hPL, endTheta_endBasisVec, if_pos rfl]   -- `Θ_{I,J}(f_J) = f_I`
       · rw [if_neg hPL, if_neg hPL]
         have := endTheta_smul I J 0 0                    -- `Θ_{I,J}` の線型性（`Θ(0) = 0`）
-        rwa [zero_smul, zero_smul] at this
+        rwa [vec_zero_smul_by_components, vec_zero_smul_by_components] at this
     · rw [if_neg hJK]
       by_cases hPL : P = L
       · rw [if_pos hPL, endTheta_endBasisVec, if_neg (fun h => hJK h.symm)]  -- `Θ_{I,J}(f_K) = δ_{J,K}f_I`
       · rw [if_neg hPL]
         have := endTheta_smul I J 0 0
-        rwa [zero_smul, zero_smul] at this
+        rwa [vec_zero_smul_by_components, vec_zero_smul_by_components] at this
 
 /-- 人手 Step 3 の最後の鎖: `end(E_{I,J}E_{K,L}) = end(E_{I,J}) ∘ end(E_{K,L})`
 （`E_{I,J}E_{K,L} = δ_{J,K}E_{I,L}`、`end` の線型性、`end(E_{I,L}) = Θ_{I,L}`、`Θ_{I,J}∘Θ_{K,L} = δ_{J,K}Θ_{I,L}`、
@@ -238,7 +264,7 @@ theorem end_iso_step3_basis_mul (I J K L : Conf M) :
   rw [end_iso_step3_basisMat_mul, endMap_endBasisMat, endMap_endBasisMat, end_iso_step3_theta_comp]
   split_ifs
   · exact endMap_endBasisMat I L
-  · funext v; simp [endMap]
+  · funext v; exact endMap_zero_apply v
 
 /-- `finite_sum_of_matrices_distributes_in_left_factor` を、多重添字の番号付けで `Conf M` の上の和へ読み替える。 -/
 theorem tensorPow_sum_mul_conf (X : Conf M → TensorPow M) (C : TensorPow M) :
@@ -260,6 +286,14 @@ theorem tensorPow_mul_sum_conf (C : TensorPow M) (X : Conf M → TensorPow M) :
     _ = ∑ j, C * X (e.symm j) := mul_finite_sum_of_matrices_tensorPow C r _
     _ = ∑ I, C * X I := Fintype.sum_equiv e.symm _ _ fun _ => rfl
 
+/-- 行列の積の双線型性のスカラー倍の段: `(aX)(bY) = (ab)(XY)`（成分ごとの四則）。 -/
+private theorem tensorPow_smul_mul_smul_by_components (a b : ℂ) (X Y : TensorPow M) :
+    (a • X) * (b • Y) = (a * b) • (X * Y) := by
+  ext I J
+  simp only [Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul]
+  rw [complex_mul_finset_sum_by_components]
+  exact Finset.sum_congr rfl fun K _ => by complex_by_components
+
 /-- 人手 Step 3 (2): `end(AB) = end(A) ∘ end(B)`。両辺は `(A,B)` について双線型なので、`A = Σ A_{I,J}E_{I,J}`、
 `B = Σ B_{K,L}E_{K,L}` と展開して基底の元の場合（`end_iso_step3_basis_mul`）へ帰着する。 -/
 theorem end_iso_step3_mul (A B : TensorPow M) : endMap (A * B) = endMap A ∘ endMap B := by
@@ -277,10 +311,10 @@ theorem end_iso_step3_mul (A B : TensorPow M) : endMap (A * B) = endMap A ∘ en
   -- 左辺: 積の双線型性と `end` の線型性で、基底の元の積 `E_{I,J}E_{K,L}` の和にし、基底の元の場合を使う
   simp only [tensorPow_sum_mul_conf]
   simp only [tensorPow_mul_sum_conf]
-  simp only [smul_mul_smul_comm, endMap_sum, endMap_smul, end_iso_step3_basis_mul, endMap_endBasisMat,
+  simp only [tensorPow_smul_mul_smul_by_components, endMap_sum, endMap_smul, end_iso_step3_basis_mul, endMap_endBasisMat,
     Finset.sum_apply, Pi.smul_apply, Function.comp_apply]
   -- 右辺: `end(A)(end(B)v) = Σ A_{I,J} Θ_{I,J}(Σ B_{K,L} Θ_{K,L} v)` を `Θ_{I,J}` の線型性で展開する
-  simp only [endMap, hlin, Finset.smul_sum, smul_smul]
+  simp only [endMap, hlin, vec_smul_finset_sum_by_components, vec_smul_smul_by_components]
 
 /-! ## Step 4: 単位元の保存 -/
 
@@ -333,29 +367,37 @@ theorem end_iso_siteProd_expand_factors (y : Fin M → Fin 2 → Matrix (Fin 2) 
       simp only [one_smul_tensorPow, hupd, ih]
       -- 和の添字 `(a, I)` を `I` の第 `j` 成分を `a` に置いた多重添字へ付け替える
       rw [← Finset.sum_product']
-      refine Finset.sum_nbij' (fun p => Function.update p.2 j p.1) (fun I => (I j, Function.update I j 0))
-        ?_ ?_ ?_ ?_ ?_
-      · rintro ⟨a, I⟩ hp
+      refine (Finset.sum_coe_sort _ _).symm.trans (Eq.trans ?_ (Finset.sum_coe_sort _ _))
+      refine Fintype.sum_equiv ⟨fun p => ⟨Function.update p.1.2 j p.1.1, ?hto⟩,
+        fun I => ⟨(I.1 j, Function.update I.1 j 0), ?hinv⟩, ?hleft, ?hright⟩ _ _ ?hvalue
+      case hto =>
+        obtain ⟨⟨a, I⟩, hp⟩ := p
         obtain ⟨-, hI⟩ := Finset.mem_product.mp hp
         refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun m hm => ?_⟩
         have hmj : m ≠ j := fun h => hm (h ▸ Finset.mem_insert_self j S)
         rw [Function.update_of_ne hmj]
         exact (Finset.mem_filter.mp hI).2 m (fun h => hm (Finset.mem_insert_of_mem h))
-      · intro I hI
+      case hinv =>
+        obtain ⟨I, hI⟩ := I
         refine Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun m hm => ?_⟩⟩
         by_cases hmj : m = j
         · subst hmj; exact Function.update_self _ _ _
         · show Function.update I j 0 m = 0
           rw [Function.update_of_ne hmj]
           exact (Finset.mem_filter.mp hI).2 m (by simp [hmj, hm])
-      · rintro ⟨a, I⟩ hp
+      case hleft =>
+        rintro ⟨⟨a, I⟩, hp⟩
         obtain ⟨-, hI⟩ := Finset.mem_product.mp hp
+        refine Subtype.ext ?_
         have hIj : I j = 0 := (Finset.mem_filter.mp hI).2 j hj
         simp only [Function.update_self, Function.update_idem, Prod.mk.injEq, true_and]
         rw [Function.update_eq_self_iff, hIj]
-      · intro I _
+      case hright =>
+        rintro ⟨I, hI⟩
+        refine Subtype.ext ?_
         simp only [Function.update_idem, Function.update_eq_self]
-      · rintro ⟨a, I⟩ _
+      case hvalue =>
+        rintro ⟨⟨a, I⟩, hp⟩
         congr 1
         funext m
         by_cases hm : m = j
@@ -386,12 +428,11 @@ theorem end_iso_step4_one (M : ℕ) : endMap (1 : TensorPow M) = id := by
   rw [end_iso_step4_one_eq_sum, endMap_sum]
   simp only [endMap_endBasisMat]
   refine end_iso_eq_of_eq_on_basis _ id ?_ ?_ (fun _ _ => rfl) (fun _ _ => rfl) fun K => ?_
-  · intro v w; simp only [Finset.sum_apply, endTheta_add, Finset.sum_add_distrib]
-  · intro c v; simp only [Finset.sum_apply, endTheta_smul, Finset.smul_sum]
+  · intro v w; simp only [Finset.sum_apply, endTheta_add, vec_finset_sum_add_by_components]
+  · intro c v; simp only [Finset.sum_apply, endTheta_smul, vec_smul_finset_sum_by_components]
   · -- `(Σ_I Θ_{I,I})(f_K) = Σ_I δ_{I,K} f_I = f_K = id(f_K)`
-    rw [Finset.sum_apply, Finset.sum_eq_single K, endTheta_endBasisVec, if_pos rfl, id]
-    · intro I _ hI; rw [endTheta_endBasisVec, if_neg (fun h => hI h.symm)]
-    · intro hK; exact absurd (Finset.mem_univ K) hK
+    rw [Finset.sum_apply, vec_finset_sum_single_by_components K, endTheta_endBasisVec, if_pos rfl, id]
+    intro I hI; rw [endTheta_endBasisVec, if_neg (fun h => hI h.symm)]
 
 /-! ## 主張 -/
 
@@ -413,8 +454,10 @@ theorem end_is_algebra_isomorphism (M : ℕ) :
     have h := end_iso_step1_linearIndependent (fun I J => A I J - B I J) (fun v => by
       have hv := congrFun hAB v
       simp only [endMap] at hv
-      simp only [sub_smul, Finset.sum_sub_distrib, hv, sub_self]) I K
-    exact sub_eq_zero.mp h
+      simp only [vec_sub_smul_by_components, vec_finset_sum_sub_by_components, hv]
+      funext L
+      exact complex_sub_self_by_components _) I K
+    exact (complex_sub_eq_zero_iff_by_components _ _).mp h
   · -- Step 2 全射: Step 1 の `T = Σ t_{I,J}Θ_{I,J} = end(t)`
     intro T hadd hsmul
     exact ⟨Matrix.of fun I J => T (endBasisVec J) I, end_iso_step1_spans T hadd hsmul⟩

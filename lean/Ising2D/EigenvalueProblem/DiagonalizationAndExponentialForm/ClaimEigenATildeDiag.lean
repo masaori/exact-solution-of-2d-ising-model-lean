@@ -56,6 +56,7 @@
 人手証明と同じく `γ_2 = 0` の場合分けは無い。`gamma_2_theta_tilde_nonzero`
 （`Ising2D.gamma2_thetaTilde_ne_zero`）が無条件だからである。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
@@ -243,7 +244,7 @@ theorem AMat_mulVec_smul_eigen_pos (M : ℕ) (μ : ℤ) (c : ℂ) :
     _ = c • (((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) := by
         rw [AMat_mulVec_eigen_pos K M μ]                     -- `A(θ)v = λv` の代入
     _ = ((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
-        smul_comm _ _ _                                -- 積の可換性とスカラー倍の結合
+        vec_smul_comm_by_components _ _ _                                -- 積の可換性とスカラー倍の結合
 
 /-- **人手証明 Step 2**: `c` 倍しても固有ベクトルである（`v_{-,μ}` の側）。 -/
 theorem AMat_mulVec_smul_eigen_neg (M : ℕ) (μ : ℤ) (c : ℂ) :
@@ -255,7 +256,20 @@ theorem AMat_mulVec_smul_eigen_neg (M : ℕ) (μ : ℤ) (c : ℂ) :
     _ = c • (((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) := by
         rw [AMat_mulVec_eigen_neg K M μ]                     -- `A(θ)v = λv` の代入
     _ = ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
-        smul_comm _ _ _                                -- 積の可換性とスカラー倍の結合
+        vec_smul_comm_by_components _ _ _                                -- 積の可換性とスカラー倍の結合
+
+/-- 体 `ℂ` は零因子を持たない（`complex_numbers_form_a_field` の乗法の逆元・結合律・可換律・単位元）。 -/
+private theorem eigen_complex_no_zero_divisors (z w : ℂ) (hz : z ≠ 0) (h : z * w = 0) : w = 0 := by
+  obtain ⟨y, _, hy⟩ := complex_numbers_form_a_field_chain_exists_inv z hz
+  calc w = 1 * w := (complex_numbers_form_a_field_one_mul w).symm
+    _ = (y * z) * w := by rw [hy]
+    _ = y * (z * w) := complex_numbers_form_a_field_mul_assoc _ _ _
+    _ = y * 0 := by rw [h]
+    _ = 0 := by complex_by_components
+
+/-- `c ≠ 0`、`v ≠ 0` ならば `cv ≠ 0`（`v_k ≠ 0` となる成分 `k` で `(cv)_k = c v_k ≠ 0`）。 -/
+private theorem eigen_smul_ne_zero {c : ℂ} {v : Fin 2 → ℂ} (hc : c ≠ 0) (hv : v ≠ 0) : c • v ≠ 0 := fun h =>
+  hv (funext fun k => eigen_complex_no_zero_divisors c (v k) hc (congrFun h k))
 
 /-- **人手証明の statement**: `c ∈ ℂ^×` について `c v_{+,μ}` は `A(θ~_μ)` の `λ_{+,μ}` に属する固有ベクトル
 （`def_eigenvector`）。`c v_{+,μ} ≠ 0` は `c ≠ 0` と `eigenvector_pos_ne_zero`、`A(c v_+) = λ_+ (c v_+)` は
@@ -264,7 +278,7 @@ theorem isEigenvector_smul_eigen_pos (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
     (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) {c : ℂ} (hc : c ≠ 0) :
     IsEigenvector (AMat P.const (thetaTilde M μ)) ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ)
       (vPlusThetaTilde P M hM2 μ hμ (Units.mk0 c hc)) := by
-  exact ⟨smul_ne_zero hc (eigenvector_pos_ne_zero P hM μ), AMat_mulVec_smul_eigen_pos P.const M μ c⟩
+  exact ⟨eigen_smul_ne_zero hc (eigenvector_pos_ne_zero P hM μ), AMat_mulVec_smul_eigen_pos P.const M μ c⟩
 
 /-- **人手証明の statement**: `c ∈ ℂ^×` について `c v_{-,μ}` は `A(θ~_μ)` の `λ_{-,μ}` に属する固有ベクトル
 （`def_eigenvector`）。 -/
@@ -272,7 +286,7 @@ theorem isEigenvector_smul_eigen_neg (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
     (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) {c : ℂ} (hc : c ≠ 0) :
     IsEigenvector (AMat P.const (thetaTilde M μ)) ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ)
       (vMinusThetaTilde P M hM2 μ hμ (Units.mk0 c hc)) := by
-  exact ⟨smul_ne_zero hc (eigenvector_neg_ne_zero P hM μ), AMat_mulVec_smul_eigen_neg P.const M μ c⟩
+  exact ⟨eigen_smul_ne_zero hc (eigenvector_neg_ne_zero P hM μ), AMat_mulVec_smul_eigen_neg P.const M μ c⟩
 
 /-! ## 対角化（人手証明 `diagonalization_check_P_D`） -/
 
@@ -330,7 +344,10 @@ theorem checkD_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
   have ha : gamma2 P.const (thetaTilde M μ) ≠ 0 := gamma2_thetaTilde_ne_zero P hM μ
   have hb : gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
     rw [gamma2_neg_thetaTilde_eq]
-    simpa using ha
+    -- `-\overline{z}` の成分は `(-x, y)` なので、`z ≠ 0` なら `0` でない
+    intro h0
+    have him : -(-(gamma2 P.const (thetaTilde M μ)).im) = 0 := congrArg Complex.im h0
+    exact ha (Complex.ext (neg_eq_zero.mp (congrArg Complex.re h0)) (by linarith : (gamma2 P.const (thetaTilde M μ)).im = 0))
   exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ (checkU_ne_zero hM) hb
 
 /-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
@@ -694,6 +711,18 @@ theorem det_checkPmat_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : �
   exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ hnegρ
     (complex_inv_ne_zero_from_mul_group _ (checkW_ne_zero P hM μ))
                                         -- `q^{-1} ∈ ℂ^×`（逆元）と群の積
+
+/-- `P̌_μ P̌_μ^{-1} = I`（`two_sided_inverse_of_two_by_two_with_nonzero_det`（`B → P̌_μ`）と逆元の一意性）。 -/
+theorem checkPmat_mul_inv (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+    checkPmat P.const M μ * (checkPmat P.const M μ)⁻¹ = 1 := by
+  rw [inv_eq_detInv_smul_adjTwo _ (det_checkPmat_ne_zero P hM μ),
+    mul_detInv_smul_adjTwo _ (det_checkPmat_ne_zero P hM μ)]
+
+/-- `P̌_μ^{-1} P̌_μ = I`（`two_sided_inverse_of_two_by_two_with_nonzero_det`（`B → P̌_μ`）と逆元の一意性）。 -/
+theorem checkPmat_inv_mul (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+    (checkPmat P.const M μ)⁻¹ * checkPmat P.const M μ = 1 := by
+  rw [inv_eq_detInv_smul_adjTwo _ (det_checkPmat_ne_zero P hM μ),
+    detInv_smul_adjTwo_mul _ (det_checkPmat_ne_zero P hM μ)]
 
 /-- **人手証明 `diagonalization_check_P_D`**（Step 4）: `A(θ~_μ) = P̌_μ Ď_μ P̌_μ⁻¹`（**場合分けなし**）。
 

@@ -703,8 +703,7 @@ theorem VMinus_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {M : ℕ} (hM : 2 ≤
     calc
       (Complex.I / 2) * (K1 : ℂ)
           = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (K1 : ℂ) := by
-              rw [div_eq_mul_inv]
-              norm_num
+              rw [div_eq_mul_inv, Complex.ofReal_ofNat]
       _ = (Complex.I * ((1 / 2 : ℝ) : ℂ)) * (K1 : ℂ) := by
             rw [real_inclusion_half_eq_inv_two]
       _ = (((1 / 2 : ℝ) : ℂ) * Complex.I) * (K1 : ℂ) := by

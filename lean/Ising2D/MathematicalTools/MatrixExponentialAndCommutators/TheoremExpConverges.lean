@@ -205,12 +205,13 @@ theorem exp_converges_matrix_unit_expansion (Y : Matrix n n 𝕂) :
     simp only [RingEquiv.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.single_apply, smul_eq_mul,
       map_mul, apply_ite e, map_one, map_zero]
 
+omit [DecidableEq n] in
 /-- `matrix_norm_triangle_inequality` (3) を有限個の項に繰り返し用いる: `‖Σ_{i∈s} F_i‖ ≤ Σ_{i∈s} ‖F_i‖`。 -/
 private theorem exp_converges_norm_finite_sum_le {ι : Type*} (s : Finset ι) (F : ι → Matrix n n 𝕂) :
     ‖∑ i ∈ s, F i‖ ≤ ∑ i ∈ s, ‖F i‖ := by
   classical
   induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, norm_zero]
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, matrix_norm_of_zero_matrix]
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact (matrix_norm_add_le _ _).trans (by linarith)
@@ -221,12 +222,23 @@ private theorem exp_converges_linear_map_bound_of_expansion
     (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
     (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y : Matrix n n 𝕂) :
     ‖Φ Y‖ ≤ expConvergesConstant Φ * ‖Y‖ := by
-  let Φh : Matrix n n 𝕂 →+ Matrix n n 𝕂 := AddMonoidHom.mk' Φ hadd
+  classical
+  have hzero : Φ 0 = 0 := by
+    have h0 : ∀ X : Matrix n n 𝕂, (0 : 𝕂) • X = 0 := fun X => by
+      ext i j
+      rw [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply]
+      real_or_complex_by_components
+    have h := hsmul 0 0
+    rwa [h0, h0] at h
+  have hΦsum : ∀ (s : Finset n) (F : n → Matrix n n 𝕂), Φ (∑ k ∈ s, F k) = ∑ k ∈ s, Φ (F k) := by
+    intro s F
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty, hzero]
+    | insert a t ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, hadd, ih]
   -- `Φ` の線型性を Step 4 の有限和に繰り返し適用する
   have hexpand : Φ Y = ∑ k : n, ∑ l : n, Y k l • Φ (Matrix.single k l (1 : 𝕂)) := by
     conv_lhs => rw [hexp Y]
-    change Φh _ = _
-    simp only [map_sum]
+    simp only [hΦsum]
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => hsmul _ _
   set u : n × n → ℝ := fun p => ‖Y p.1 p.2‖
   set w : n × n → ℝ := fun p => ‖Φ (Matrix.single p.1 p.2 (1 : 𝕂))‖
@@ -313,7 +325,7 @@ theorem exp_converges_linear_map_series_tendsto (Φ : Matrix n n 𝕂 → Matrix
     calc ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖
         = ∑ m ∈ Finset.range (N + 1), ‖Φ^[m] Y‖ / (Nat.factorial m : ℝ) := by
           refine Finset.sum_congr rfl fun m _ => ?_
-          rw [matrix_norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]  -- スカラー倍のノルムと `|1/m!| = 1/m!`
+          rw [matrix_norm_smul, real_or_complex_norm_inv_factorial, inv_mul_eq_div]  -- スカラー倍のノルムと `|1/m!| = 1/m!`
       _ ≤ ∑ m ∈ Finset.range (N + 1), ‖Y‖ * (c ^ m / (Nat.factorial m : ℝ)) := by
           rw [Finset.sum_range, Finset.sum_range]
           refine finite_sum_of_real_numbers_is_monotone _ _ _ fun m => ?_
@@ -332,9 +344,7 @@ theorem exp_converges_linear_map_series_tendsto (Φ : Matrix n n 𝕂 → Matrix
     exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
       fun _ _ _ => norm_nonneg _).trans (hpart k)
   -- `matrix_completeness` (2)（絶対収束判定）
-  have hsum : Summable fun m : ℕ => ((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y :=
-    ((matrix_completeness (𝕂 := 𝕂) (n := n)).2 _ hnorm).1
-  exact hsum.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
+  exact tendsto_iff_norm_sub_tendsto_zero.2 ((matrix_completeness (𝕂 := 𝕂) (n := n)).2 _ hnorm).2.1
 
 /-- 人手 `exp_converges` Step 8 の (2d) の前半: `T(Y + Z) = T(Y) + T(Z)`。 -/
 theorem exp_converges_linear_map_series_add (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
@@ -346,13 +356,25 @@ theorem exp_converges_linear_map_series_add (Φ : Matrix n n 𝕂 → Matrix n n
   have hTN : ∀ N, linMapExpPartialSum Φ (Y + Z) N = linMapExpPartialSum Φ Y N + linMapExpPartialSum Φ Z N := by
     intro N
     simp only [linMapExpPartialSum, (exp_converges_linear_map_iterate Φ hadd hsmul _).1,
-      real_or_complex_matrix_smul_add, Finset.sum_add_distrib]
+      real_or_complex_matrix_smul_add]
+    -- 有限和を項ごとに分ける（項の数の帰納法と、成分ごとの四則）
+    induction N with
+    | zero => rw [Finset.sum_range_one, Finset.sum_range_one, Finset.sum_range_one]
+    | succ N ih =>
+        rw [Finset.sum_range_succ, ih, Finset.sum_range_succ _ (N + 1), Finset.sum_range_succ _ (N + 1)]
+        ext i j
+        simp only [Matrix.add_apply]
+        real_or_complex_by_components
   have hlim : Tendsto (linMapExpPartialSum Φ (Y + Z)) atTop (𝓝 (linMapExpSum Φ Y + linMapExpSum Φ Z)) := by
     refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => norm_nonneg _) (fun N => ?_)
       (by simpa using (tendsto_iff_norm_sub_tendsto_zero.1 hY).add (tendsto_iff_norm_sub_tendsto_zero.1 hZ)))
     calc ‖linMapExpPartialSum Φ (Y + Z) N - (linMapExpSum Φ Y + linMapExpSum Φ Z)‖
         = ‖(linMapExpPartialSum Φ Y N - linMapExpSum Φ Y) + (linMapExpPartialSum Φ Z N - linMapExpSum Φ Z)‖ := by
-          rw [hTN, add_sub_add_comm]                       -- `T_N` の線型性
+          rw [hTN]                                         -- `T_N` の線型性
+          congr 1
+          ext i j
+          simp only [Matrix.add_apply, Matrix.sub_apply]
+          real_or_complex_by_components
       _ ≤ ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ + ‖linMapExpPartialSum Φ Z N - linMapExpSum Φ Z‖ :=
           matrix_norm_add_le _ _                                 -- 三角不等式
   -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
@@ -370,7 +392,10 @@ theorem exp_converges_linear_map_series_smul (Φ : Matrix n n 𝕂 → Matrix n 
     intro N
     rw [linMapExpPartialSum, linMapExpPartialSum, real_or_complex_matrix_smul_sum]
     exact Finset.sum_congr rfl fun k _ => by
-      rw [(exp_converges_linear_map_iterate Φ hadd hsmul _).2.1, smul_comm c]
+      rw [(exp_converges_linear_map_iterate Φ hadd hsmul _).2.1]
+      ext i j
+      simp only [Matrix.smul_apply, smul_eq_mul]
+      real_or_complex_by_components
   have hlim : Tendsto (linMapExpPartialSum Φ (c • Y)) atTop (𝓝 (c • linMapExpSum Φ Y)) := by
     refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => norm_nonneg _) (fun N => le_of_eq ?_)
       (by simpa only [real_times_zero_is_zero] using (tendsto_iff_norm_sub_tendsto_zero.1 hY).const_mul ‖c‖))

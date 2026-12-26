@@ -635,7 +635,7 @@ A_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
         String.raw`\begin{aligned}
 \left(A^1\right)_{\mathrm{ord}(\mu^{(1)}),\mathrm{ord}(\mu^{(2)})}
 &= A_{\mathrm{ord}(\mu^{(1)}),\mathrm{ord}(\mu^{(2)})}
-&&(\because\ \text{the power of a matrix with exponent}\ 1\ \text{is the matrix itself}) \\
+&&(\because\ A^1=A^0A=IA=A\text{; }\blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
 &= \prod_{k=1}^{1} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})}
 &&(\because\ \text{a finite product with}\ 1\ \text{factor is that factor}) \\
 &= \sum_{(\ ) \in \mathfrak{M}^{0}} \ \prod_{k=1}^{1} A_{\mathrm{ord}(\mu^{(k)}),\mathrm{ord}(\mu^{(k+1)})}
@@ -3553,7 +3553,21 @@ A
         ref("def_kronecker"),
         " (2) (",
         ref("exp_converges"),
-        " (1b)), we get",
+        " (1b); for a convergent sequence ",
+        math(String.raw`x_N\to x`),
+        " and a constant ",
+        math(String.raw`c`),
+        ", ",
+        math(String.raw`|cx_N-cx|=|c|\,|x_N-x|`),
+        " (",
+        ref("abs_basic_properties"),
+        " (3)) converges to ",
+        math(String.raw`|c|\cdot 0=0`),
+        " (",
+        ref("real_times_zero_is_zero"),
+        "), so ",
+        math(String.raw`cx_N\to cx`),
+        "), we get",
       ]),
       displayMath(
         String.raw`\exp\!\left(K_2^*\sigma_m^x\right)
@@ -3577,7 +3591,11 @@ A
         math(String.raw`\sigma^x`),
         " and the others are ",
         math(String.raw`I`),
-        "\").",
+        "\"; the products with the identity matrix are computed by ",
+        ref("identity_matrix_is_left_unit_of_mat_mult"),
+        " and ",
+        ref("identity_matrix_is_right_unit_of_mat_mult"),
+        ").",
         " Hence, applying ",
         ref("commuting_with_scalar_multiple"),
         " twice, ",

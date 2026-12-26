@@ -25,6 +25,7 @@ Step 0「`𝓕^{(+)}` の上で `W` と `V^{(+)}` が一致すること」。
 導出 `ClaimWEqVPlusOnEvenSectorFromNecSuf.lean` の `epsProjPlus_mulVec_of_even_of_necSuf`・`W_mulVec_eq_VPlus_mulVec_of_even_of_necSuf` に書く
 （行列 `A` を線型写像 `x ↦ A x` へ送り、`Conf M → ℂ` 上の線型写像の環の加群として作用させる）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremCPlusEqualsLambda
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
@@ -80,7 +81,8 @@ theorem epsProjPlus_mulVec_of_even {f : Conf M → ℂ} (hf : epsilon M *ᵥ f =
       _ = f := by
         funext i
         change (1 / 2 : ℂ) * (f i + f i) = f i
-        ring
+        rw [← real_inclusion_half_by_components]
+        complex_by_components
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` Step 0 の後半（複素ベクトル上）**:
 `x ∈ 𝓕^{(+)}` なら `W x = V^{(+)} x`（`W` は `def_symmetrized_transfer_matrix` の `physicalSymTransferC`、

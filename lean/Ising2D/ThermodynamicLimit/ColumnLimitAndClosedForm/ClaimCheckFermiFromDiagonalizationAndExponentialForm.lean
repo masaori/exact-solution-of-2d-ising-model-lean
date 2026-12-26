@@ -22,6 +22,7 @@
 `gamma2_neg_thetaTilde_eq`・`gamma2_thetaTilde_conj`・`gamma2_neg_thetaTilde_conj` を使う。これが**噛み合わせのための橋渡し補題**である。
 `star_checkQ` は同じ (3) の準備 (f)（`\overline{β} = β`、`β = 1_ℂ/u`）の 8 行に 1 段ずつ対応し（`1_ℂ` を略記 `r_ℂ` の `r = 1` と読み替える 2 段を挟む）、`complex_conjugate_of_inverse`・`checkU_ne_zero_from_def_check_P_mu`・準備 (b) の `star_two_mul_sqrtM` を使う。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimCheckQHermitian
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiResultsUnconditional
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfInverse
@@ -64,6 +65,29 @@ theorem checkU_ne_zero_from_def_check_P_mu {M : ℕ} (hM : M ≠ 0) :
     exact hpos.ne' h0
   exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ complex_two_ne_zero_by_re hsqrt
 
+/-- `z ≠ 0_ℂ` ならば `z^{-1} ≠ 0_ℂ`（`z^{-1} = 0_ℂ` なら `z z^{-1}` の第 1 成分が `0` になり、`z z^{-1} = 1_ℂ` と矛盾する）。 -/
+private theorem complex_inv_ne_zero_by_components {z : ℂ} (hz : z ≠ 0) : z⁻¹ ≠ 0 := by
+  intro h
+  have h1 := complex_mul_inv_cancel z hz
+  rw [h] at h1
+  have hr : z.re * 0 - z.im * 0 = 1 := congrArg Complex.re h1
+  linarith
+
+/-- `I^* = I`（成分 `\overline{δ_{ji}} = δ_{ij}`）。 -/
+private theorem tensorPow_one_conjTranspose_by_components {N : ℕ} : (1 : TensorPow N)ᴴ = 1 := by
+  ext i j
+  rw [Matrix.conjTranspose_apply, Matrix.one_apply, Matrix.one_apply]
+  by_cases h : i = j
+  · rw [if_pos h, if_pos h.symm]
+    exact Complex.ext rfl (by ring : -(0 : ℝ) = 0)
+  · rw [if_neg h, if_neg fun h' => h h'.symm]
+    exact Complex.ext rfl (by ring : -(0 : ℝ) = 0)
+
+/-- `(A^*)^* = A`（成分 `\overline{\overline{z}} = z`）。 -/
+private theorem tensorPow_conjTranspose_conjTranspose_by_components {N : ℕ} (A : TensorPow N) : Aᴴᴴ = A := by
+  ext i j
+  exact Complex.ext rfl (by linarith [show (Aᴴᴴ i j).im = -(-(A i j).im) from rfl] : (Aᴴᴴ i j).im = (A i j).im)
+
 /-- `def_check_P_mu` で確かめた分母 `2_ℂ (√M)_ℂ γ₂(-θ̃_ν) ∈ ℂˣ`。 -/
 theorem checkD_ne_zero_from_def_check_P_mu (P : IsingParam) {M : ℕ}
     (hM : M ≠ 0) (ν : ℤ) :
@@ -71,7 +95,7 @@ theorem checkD_ne_zero_from_def_check_P_mu (P : IsingParam) {M : ℕ}
   apply multiplicative_group_of_cc.1 _ _
     (checkU_ne_zero_from_def_check_P_mu hM)
   rw [gamma2_neg_thetaTilde_eq]
-  exact neg_ne_zero.mpr (complex_conjugate_ne_zero (gamma2_thetaTilde_ne_zero P hM ν))
+  exact complex_neg_ne_zero_by_components _ (complex_conjugate_ne_zero (gamma2_thetaTilde_ne_zero P hM ν))
 
 /-! ## 係数の複素共役 -/
 
@@ -229,7 +253,7 @@ theorem check_hermitian_prep_neg_one_mul_inv {d : ℂ} (hd : d ≠ 0) :
     ((-1) * d) * ((-1) * d⁻¹) = 1 := by
   obtain ⟨w, hw, hUnique⟩ := multiplicative_group_of_cc.2.2.2.1 d hd
   have hwEq : w = d⁻¹ :=
-    (hUnique d⁻¹ ⟨inv_ne_zero hd, complex_mul_inv_cancel d hd,
+    (hUnique d⁻¹ ⟨complex_inv_ne_zero_by_components hd, complex_mul_inv_cancel d hd,
       complex_inv_mul_cancel d hd⟩).symm
   have hGroupInv : d * d⁻¹ = 1 := by rw [← hwEq]; exact hw.2.1
   calc ((-1) * d) * ((-1) * d⁻¹)
@@ -266,7 +290,7 @@ theorem check_hermitian_prep_inv_neg_one_mul {d : ℂ} (hd : d ≠ 0) :
                                       -- `t = (-1_ℂ)d ∈ ℂ^×`（`multiplicative_group_of_cc` の群の積）
   obtain ⟨w, hw, hUnique⟩ := multiplicative_group_of_cc.2.2.2.1 ((-1) * d) ht
   have hwEq : w = ((-1) * d)⁻¹ :=
-    (hUnique _ ⟨inv_ne_zero ht, complex_mul_inv_cancel _ ht,
+    (hUnique _ ⟨complex_inv_ne_zero_by_components ht, complex_mul_inv_cancel _ ht,
       complex_inv_mul_cancel _ ht⟩).symm
   have hGroupInv : ((-1) * d)⁻¹ * ((-1) * d) = 1 := by
     rw [← hwEq]
@@ -300,7 +324,7 @@ theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
   have hdμ0 : dμ ≠ 0 := by
     apply multiplicative_group_of_cc.1 _ _ (checkU_ne_zero_from_def_check_P_mu hM)
     rw [gamma2_neg_thetaTilde_eq]
-    exact neg_ne_zero.mpr
+    exact complex_neg_ne_zero_by_components _
       (complex_conjugate_ne_zero (gamma2_thetaTilde_ne_zero P hM μ))
                                       -- `d_μ ∈ ℂ^×`（`μ` に）
   have hdν0 : dν ≠ 0 :=
@@ -384,7 +408,7 @@ theorem hstar (i : Fin M) : (F.cre i)ᴴ = F.ann i := by
 
 /-- `(ψ̌_{M+1-μ})^* = ψ̌_μ^†`（`CheckFermi.hstar` の帰結）。 -/
 theorem ann_conjTranspose (i : Fin M) : (F.ann i)ᴴ = F.cre i := by
-  rw [← F.hstar i, Matrix.conjTranspose_conjTranspose]
+  rw [← F.hstar i, tensorPow_conjTranspose_conjTranspose_by_components]
 
 /-- **原文 (4) 前半**: `ň_μ^* = ň_μ`。 -/
 theorem nOp_conjTranspose (i : Fin M) : (F.nOp i)ᴴ = F.nOp i := by
@@ -418,7 +442,7 @@ theorem defFactor_conjTranspose (T : Finset (Fin M)) (ν : Fin M) : (F.defFactor
 
 /-- **原文 (4) 後半**: `Q̌_ε^* = Q̌_ε`（`Q̌_ε` の定義（冒頭）の積を開き、積の順の反転・各因子のエルミート性・因子の可換性を当てる）。 -/
 theorem Qproj_conjTranspose : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), (F.Qproj T)ᴴ = F.Qproj T
-  | 0, F, T => by rw [Qproj_zero, Matrix.conjTranspose_one]
+  | 0, F, T => by rw [Qproj_zero, tensorPow_one_conjTranspose_by_components]
   | r + 1, F, T => by
     rw [Qproj_succ]
     exact finiteMatrixProduct_conjTranspose r _ (fun j => F.defFactor_conjTranspose T j)

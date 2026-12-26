@@ -46,6 +46,7 @@ Lean ではそれぞれ `F.trace_Vprime_pos g`・`trace_VPlus_pos` の存在の�
 `V^{(+)} = cV̌'` を仮定 `hVeq` に、`c ≠ 0` を仮定 `hcne` に、準備の `r` を仮定 `hr` に取る。
 `constant_c_value_even_sector` は、補助の一般形 `VPlus`（`s2`, `K2star` は独立な引数）について `hr` を `trace_VPlus_pos` から渡したもので、章の一般の `V̌'` の定理（`TheoremEigenvaluesVPlus.lean`）が使う。一般形も `c ≠ 0` を仮定として受け取る。具体形の `c ≠ 0` は `V_plus_eq_c_check_Vprime` から取る。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
@@ -86,7 +87,8 @@ theorem half_smul_add_half_smul (S : TensorPow M) : (1 / 2 : ℂ) • S + (1 / 2
     _ = ((1 / 2 : ℂ) + (1 / 2 : ℂ)) * S k l := (complex_numbers_form_a_field_add_mul _ _ _).symm   -- 分配律（`complex_numbers_form_a_field`）
     _ = ((⟨1 / 2, 0⟩ : ℂ) + ⟨1 / 2, 0⟩) * S k l := by
         -- `inclusion_rr_to_cc`（Lean の `(1 / 2 : ℂ)` を人手の `(1/2)_ℂ = (1/2, 0)` に読み替える）
-        rw [show (1 / 2 : ℂ) = ⟨1 / 2, 0⟩ from Complex.ext (by norm_num) (by norm_num)]
+        rw [show (1 / 2 : ℂ) = ⟨1 / 2, 0⟩ from
+          real_inclusion_half_by_components.symm.trans (complex_ofReal_eq_mk _)]
     _ = (⟨1 / 2 + 1 / 2, 0 + 0⟩ : ℂ) * S k l := rfl                   -- `definition_of_cc` の和
     _ = (⟨1, 0⟩ : ℂ) * S k l := by
         -- ℝ の四則

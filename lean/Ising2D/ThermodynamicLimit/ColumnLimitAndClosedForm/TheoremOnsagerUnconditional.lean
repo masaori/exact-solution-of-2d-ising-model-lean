@@ -41,6 +41,7 @@ Step 1 で `log c(M)` を定めるための `c(M) > 0` は、人手 `limit_of_lo
 `c_+(M)` を経る挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` が引く `c_+(M) = Λ^{(1/2)}_M`（`c_plus_eq_LambdaM_half_physical`）も、
 同じ具体的な `W` について述べる。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
@@ -471,9 +472,9 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
         _ = ∑ T : Finset (Fin (r + 1)), ∑ k, star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k := rfl
                                       -- 準備 3
         _ = ∑ k, ∑ T : Finset (Fin (r + 1)), star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
-            Finset.sum_comm           -- 有限個の複素数の和の順序の入れ替え
+            complex_finset_sum_comm_by_components _ _ _           -- 有限個の複素数の和の順序の入れ替え
         _ = ∑ k, star (cvec x) k * ∑ T : Finset (Fin (r + 1)), ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
-            Finset.sum_congr rfl fun k _ => (Finset.mul_sum _ _ _).symm
+            Finset.sum_congr rfl fun k _ => (complex_mul_finset_sum_by_components _ _ _).symm
                                       -- `ℂ` の分配律
         _ = ∑ k, star (cvec x) k * cvec x k := Finset.sum_congr rfl fun k _ => by rw [← huk k]
                                       -- `u_k = Σ_ε (w_ε)_k`
@@ -505,7 +506,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
         _ = ∑ k, ∑ T : Finset (Fin (r + 1)),
               ((L T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
             Finset.sum_congr rfl fun k _ => by
-              rw [Finset.mul_sum]
+              rw [complex_mul_finset_sum_by_components]
               exact Finset.sum_congr rfl fun T _ => by
                 rw [← complex_numbers_form_a_field_mul_assoc,
                   complex_numbers_form_a_field_mul_comm (star (cvec x) k) ((L T : ℝ) : ℂ),
@@ -513,10 +514,10 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
                                       -- `ℂ` の分配律・交換律・結合律
         _ = ∑ T : Finset (Fin (r + 1)), ∑ k,
               ((L T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
-            Finset.sum_comm           -- 有限個の複素数の和の順序の入れ替え
+            complex_finset_sum_comm_by_components _ _ _           -- 有限個の複素数の和の順序の入れ替え
         _ = ∑ T : Finset (Fin (r + 1)),
               ((L T : ℝ) : ℂ) * ∑ k, star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
-            Finset.sum_congr rfl fun T _ => (Finset.mul_sum _ _ _).symm
+            Finset.sum_congr rfl fun T _ => (complex_mul_finset_sum_by_components _ _ _).symm
                                       -- `ℂ` の分配律
         _ = ∑ T : Finset (Fin (r + 1)),
               ((L T : ℝ) : ℂ) * (star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x)) := rfl
@@ -594,6 +595,10 @@ private theorem scalar_multiple_stays_in_matrix_image {M : ℕ} (A : TensorPow M
   simpa only [wcol, Matrix.of_apply, Matrix.smul_apply, Pi.smul_apply,
     Matrix.mul_apply, Matrix.mulVec_apply_eq_sum] using hi
 
+/-- `\overline{\overline{c}} = c`（`def_complex_conjugate` の成分 `(x, -(-y)) = (x, y)`）。 -/
+private theorem complex_star_star_by_components (c : ℂ) : star (star c) = c :=
+  Complex.ext rfl (by linarith [show (star (star c)).im = -(-c.im) from rfl] : (star (star c)).im = c.im)
+
 /-- `u^*(cw) = c(u^*w)`: 各項の `\bar u_i(cw_i) = c(\bar u_iw_i)`（積の結合律・可換律）と分配律。 -/
 private theorem dotProduct_smul_eq_mul_dotProduct {n : Type*} [Fintype n] (c : ℂ) (u w : n → ℂ) :
     u ⬝ᵥ (c • w) = c * (u ⬝ᵥ w) :=
@@ -602,7 +607,7 @@ private theorem dotProduct_smul_eq_mul_dotProduct {n : Type*} [Fintype n] (c : �
     _ = ∑ i, c * (u i * w i) := Finset.sum_congr rfl fun i _ => by
         rw [← complex_numbers_form_a_field_mul_assoc, complex_numbers_form_a_field_mul_comm (u i) c,
           complex_numbers_form_a_field_mul_assoc]
-    _ = c * (u ⬝ᵥ w) := (Finset.mul_sum _ _ _).symm
+    _ = c * (u ⬝ᵥ w) := (complex_mul_finset_sum_by_components _ _ _).symm
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 2 と Step 3**: `ε_ℝx_0 = x_0`、`‖x_0‖ = 1`、
 `x_0^⊤W_ℝx_0 = Λ̌_max` を満たす実ベクトル `x_0` がある（`x_0^⊤W_ℝx_0` は `def_real_bilinear_value` の具体版 `realBilinearValue`。
@@ -664,7 +669,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
   have hp : star (q + star q) = q + star q := by
     funext k
     show star (q k + star (q k)) = q k + star (q k)
-    rw [complex_conjugate_of_add, star_star, complex_numbers_form_a_field_add_comm]
+    rw [complex_conjugate_of_add, complex_star_star_by_components, complex_numbers_form_a_field_add_comm]
   have hp' : star (Complex.I • (q - star q)) = Complex.I • (q - star q) := by
     have hconjI : star Complex.I = -Complex.I := by
       calc star Complex.I = star (⟨0, 1⟩ : ℂ) := rfl
@@ -672,19 +677,20 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
         _ = -Complex.I := Complex.ext real_negation_of_zero_is_zero.symm rfl
     funext k
     show star (Complex.I * (q k - star (q k))) = Complex.I * (q k - star (q k))
-    rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, star_star, hconjI]
+    rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, complex_star_star_by_components,
+      hconjI]
     calc (-Complex.I) * (star (q k) - q k)
         = (-Complex.I) * (-(q k - star (q k))) := by rw [complex_reversed_difference]
       _ = -(Complex.I * (-(q k - star (q k)))) := neg_I_mul_eq_neg_of_I_mul _
       _ = -(-(Complex.I * (q k - star (q k)))) := by rw [mul_neg_eq_neg_mul_complex]
       _ = Complex.I * (q k - star (q k)) := complex_double_negation _
   have hpc : q + star q = (1 + zc) • q := by
-    rw [hqbar, add_smul, one_smul_confVec_from_matrix_for_half_integer_product]
+    rw [hqbar, vec_add_smul_by_components, one_smul_confVec_from_matrix_for_half_integer_product]
   have hp'c : Complex.I • (q - star q) = (Complex.I * (1 - zc)) • q := by
     calc Complex.I • (q - star q)
         = Complex.I • (q - zc • q) := by rw [hqbar]
       _ = Complex.I • ((1 - zc) • q) := by
-          rw [sub_smul, one_smul_confVec_from_matrix_for_half_integer_product]
+          rw [vec_sub_smul_by_components, one_smul_confVec_from_matrix_for_half_integer_product]
       _ = (Complex.I * (1 - zc)) • q := scalar_multiple_is_associative_confVec _ _ _
   have hpIm : ∃ z, q + star q = F.Qproj Finset.univ *ᵥ z := by
     rw [hpc]
@@ -709,10 +715,18 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     · -- `1 + z = 0` と `i(1 − z) = 0` が同時に成り立つと `z = -1` かつ `z = 1` で矛盾する
       have h2 : Complex.I * (1 - zc) ≠ 0 := by
         intro h2
-        have h3 : 1 - zc = 0 := (mul_eq_zero.mp h2).resolve_left Complex.I_ne_zero
-        have hz1 : zc = 1 := (sub_eq_zero.mp h3).symm
+        -- `i ≠ 0` なので `i^{-1}` を掛けて `1 − z = 0`
+        have hI : Complex.I ≠ 0 := fun h0 => one_ne_zero (α := ℝ) (congrArg Complex.im h0)
+        obtain ⟨y, _, hy⟩ := complex_numbers_form_a_field_chain_exists_inv Complex.I hI
+        have h3 : 1 - zc = 0 :=
+          calc 1 - zc = 1 * (1 - zc) := (complex_numbers_form_a_field_one_mul _).symm
+            _ = (y * Complex.I) * (1 - zc) := by rw [hy]
+            _ = y * (Complex.I * (1 - zc)) := complex_numbers_form_a_field_mul_assoc _ _ _
+            _ = 0 := by rw [h2, complex_times_zero_is_zero]
+        have hz1 : zc = 1 := ((complex_sub_eq_zero_iff_by_components _ _).1 h3).symm
         rw [hz1] at h1
-        norm_num at h1
+        have hr : (1 : ℝ) + 1 = 0 := congrArg Complex.re h1     -- 第 1 成分
+        linarith
       refine ⟨Complex.I • (q - star q), ?_, hp', hp'Im⟩
       rw [hp'c]
       exact hcq _ h2

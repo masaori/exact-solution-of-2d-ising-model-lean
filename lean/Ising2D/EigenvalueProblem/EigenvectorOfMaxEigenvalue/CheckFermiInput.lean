@@ -33,6 +33,7 @@
 
 `V^{(+)}` の固有値は別途 `Ising2D.VPlusData`（`ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean` 冒頭）で受け取る。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonAnticommutesWithCheckZY
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
@@ -195,7 +196,7 @@ noncomputable def defFactor (T : Finset (Fin M)) (ν : Fin M) : TensorPow M := F
 theorem defFactor_eq_weighted_sum (T : Finset (Fin M)) (ν : Fin M) :
     F.defFactor T ν = epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν) := by
   by_cases h : ν ∈ T
-  · rw [defFactor, epsVal_of_mem h, rFactor_one, epsC_of_mem h, sub_self, one_smul_tensorPow, zero_smul_tensorPow,
+  · rw [defFactor, epsVal_of_mem h, rFactor_one, epsC_of_mem h, complex_sub_self_by_components, one_smul_tensorPow, zero_smul_tensorPow,
       matrix_add_zero_matrix_tensorPow]
   · rw [defFactor, epsVal_of_notMem h, rFactor_zero, epsC_of_notMem h, complex_sub_eq_add_neg,
       complex_neg_eq_ofReal_neg_one_mul 0, complex_times_zero_is_zero, complex_numbers_form_a_field_add_zero,

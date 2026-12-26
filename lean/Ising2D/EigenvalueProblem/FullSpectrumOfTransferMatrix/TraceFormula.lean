@@ -27,6 +27,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -215,6 +216,11 @@ theorem signed_eigenvalue_sum_vanishes_at_zero_mode (r n : ℕ)
     _ = (0 : ℂ) + 0 := by rw [complex_zero_times_is_zero]
     _ = 0 := complex_zero_plus_is_original 0
 
+/-- `-1_ℂ / 2_ℂ = (-1/2)_ℂ`（`2_ℂ` の逆数を実数の包含に直し、対の成分で計算する）。 -/
+private theorem complex_neg_half_eq_inclusion : (-1 / 2 : ℂ) = ((-1 / 2 : ℝ) : ℂ) := by
+  rw [complex_div_two_by_components]
+  complex_by_components
+
 /-- 本文 `trace_of_W_power_four_term_formula` の Step 7。
 `sigma = 1` が正の側、`sigma = -1` が負の側の射影重みである。 -/
 theorem weighted_eigenvalue_sum_from_unsigned_and_signed (r n : ℕ)
@@ -267,7 +273,7 @@ theorem weighted_eigenvalue_sum_from_unsigned_and_signed (r n : ℕ)
           rw [hUnsigned]
     _ = (1 / 2 : ℂ) * (C : ℂ) + ((1 / 2 : ℂ) * sigma) * (S : ℂ) := by
           rw [hSigned]
-    _ = (1 / 2 : ℂ) * ((C : ℂ) + sigma * (S : ℂ)) := by ring
+    _ = (1 / 2 : ℂ) * ((C : ℂ) + sigma * (S : ℂ)) := by complex_by_components
 
 /-- 本文の臨界点での Step 7。
 零モードの対消滅により、負セクターの符号つきの和は零になる。 -/
@@ -294,7 +300,8 @@ theorem weighted_eigenvalue_sum_at_zero_mode (r n : ℕ)
       _ = (1 / 2 : ℂ) * (1 * z) + ((1 / 2 : ℂ) * (-eta e)) * z := by
             rw [complex_multiplication_is_associative]
       _ = (1 / 2 : ℂ) * z + ((1 / 2 : ℂ) * (-eta e)) * z := by rw [complex_one_is_multiplicative_identity_left]
-      _ = (1 / 2 : ℂ) * z + ((-1 / 2 : ℂ) * eta e) * z := by ring
+      _ = (1 / 2 : ℂ) * z + ((-1 / 2 : ℂ) * eta e) * z := by
+            rw [complex_neg_half_eq_inclusion, ← real_inclusion_half_by_components]; complex_by_components
       _ = (1 / 2 : ℂ) * z + (-1 / 2 : ℂ) * (eta e * z) := by rw [complex_multiplication_is_associative]
   calc
     binaryWordComplexSum r (fun e => chi e * ((lam e ^ n : ℝ) : ℂ))
@@ -475,11 +482,12 @@ theorem trace_four_term_of_sector_sums (M n : ℕ) (K1 K2 c : ℝ)
         ((1 / 2 : ℂ) * (Cm : ℂ) + (1 / 2 : ℂ) * (-(Sm : ℂ))) := by
           rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
     _ = ((1 / 2 : ℂ) * (Cp : ℂ) + (1 / 2 : ℂ) * (Sp : ℂ)) +
-        ((1 / 2 : ℂ) * (Cm : ℂ) + (-1 / 2 : ℂ) * (Sm : ℂ)) := by ring
+        ((1 / 2 : ℂ) * (Cm : ℂ) + (-1 / 2 : ℂ) * (Sm : ℂ)) := by
+          rw [complex_neg_half_eq_inclusion, ← real_inclusion_half_by_components]; complex_by_components
     _ = ((((1 / 2 : ℝ) * Cp + (1 / 2 : ℝ) * Sp) +
         ((1 / 2 : ℝ) * Cm + (-1 / 2 : ℝ) * Sm) : ℝ) : ℂ) := by
-          have hhalf : (1 / 2 : ℂ) = (((1 / 2 : ℝ) : ℂ)) := by norm_num
-          have hminusHalf : (-1 / 2 : ℂ) = (((-1 / 2 : ℝ) : ℂ)) := by norm_num
+          have hhalf : (1 / 2 : ℂ) = (((1 / 2 : ℝ) : ℂ)) := real_inclusion_half_by_components.symm
+          have hminusHalf : (-1 / 2 : ℂ) = (((-1 / 2 : ℝ) : ℂ)) := complex_neg_half_eq_inclusion
           simp only [hhalf, hminusHalf, real_inclusion_mul, real_inclusion_add]
     _ = ((((1 / 2 : ℝ) * Cp + (1 / 2 : ℝ) * Sp +
         (1 / 2 : ℝ) * Cm) + (-1 / 2 : ℝ) * Sm : ℝ) : ℂ) := by
@@ -561,9 +569,9 @@ theorem trace_four_term_of_eigenvalue_data_offcritical (r n : ℕ) (hn : 1 ≤ n
       (1 / 2 : ℂ) * ((Cm : ℂ) - (Sm : ℂ)) := by
     convert weighted_eigenvalue_sum_from_unsigned_and_signed
       (r + 1) n chiMinus etaMinus s lamMinus (-1) Cm Sm
-      (by intro e; rw [hChiMinus e]; ring)
+      (by intro e; rw [hChiMinus e]; complex_by_components)
       (fun e => (hEtaMinus e).trans (real_inclusion_of_power (-1) _).symm) hCm hSm using 1
-    ring
+    complex_by_components
   have hSectorTrace : (physicalSymTransferC (r + 2) K1 K2 ^ n).trace =
       (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) +
       (1 / 2 : ℂ) * ((Cm : ℂ) - (Sm : ℂ)) := by
@@ -652,7 +660,7 @@ theorem trace_four_term_of_eigenvalue_data_at_critical_point (r n : ℕ) (hn : 1
       _ = (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) +
           (1 / 2 : ℂ) * (Cm : ℂ) := by rw [hWeightedMinus]
       _ = (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) +
-          (1 / 2 : ℂ) * ((Cm : ℂ) - (Sm : ℂ)) := by rw [hSmComplex]; ring
+          (1 / 2 : ℂ) * ((Cm : ℂ) - (Sm : ℂ)) := by rw [hSmComplex]; complex_by_components
   apply trace_four_term_of_sector_sums (r + 2) n K1 K2 c a b Cp Sp Cm Sm
   · exact hSectorTrace
   · rfl

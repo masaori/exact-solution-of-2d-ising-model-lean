@@ -4,10 +4,15 @@
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2TildeAllParts
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
 open Real
+
+/-- `a + b = a + c` ならば `b = c`（対の成分ごとに実数の移項）。 -/
+private theorem complex_add_left_cancel_by_components {a b c : ℂ} (h : a + b = a + c) : b = c :=
+  Complex.ext (add_left_cancel (congrArg Complex.re h)) (add_left_cancel (congrArg Complex.im h))
 
 private theorem complex_zero_mul_from_field (z : ℂ) : (0 : ℂ) * z = 0 := by
   have h : (0 : ℂ) * z + 0 * z = 0 * z + 0 := by
@@ -16,7 +21,7 @@ private theorem complex_zero_mul_from_field (z : ℂ) : (0 : ℂ) * z = 0 := by
         (complex_numbers_form_a_field_add_mul 0 0 z).symm
       _ = 0 * z := by rw [complex_numbers_form_a_field_add_zero]
       _ = 0 * z + 0 := (complex_numbers_form_a_field_add_zero _).symm
-  exact add_left_cancel h
+  exact complex_add_left_cancel_by_components h
 
 private theorem complex_neg_mul_from_field (x y : ℂ) : (-x) * y = -(x * y) := by
   have h₁ : x * y + (-x) * y = 0 := by
@@ -26,14 +31,14 @@ private theorem complex_neg_mul_from_field (x y : ℂ) : (-x) * y = -(x * y) := 
       _ = 0 * y := by rw [complex_numbers_form_a_field_add_neg]
       _ = 0 := complex_zero_mul_from_field y
   have h₂ : x * y + -(x * y) = 0 := complex_numbers_form_a_field_add_neg (x * y)
-  exact add_left_cancel (h₁.trans h₂.symm)
+  exact complex_add_left_cancel_by_components (h₁.trans h₂.symm)
 
 private theorem complex_double_neg_from_field (z : ℂ) : -(-z) = z := by
   have h₁ : -z + -(-z) = 0 := complex_numbers_form_a_field_add_neg (-z)
   have h₂ : -z + z = 0 := by
     rw [complex_numbers_form_a_field_add_comm]
     exact complex_numbers_form_a_field_add_neg z
-  exact add_left_cancel (h₁.trans h₂.symm)
+  exact complex_add_left_cancel_by_components (h₁.trans h₂.symm)
 
 private theorem real_zero_mul_from_field (a : ℝ) : (0 : ℝ) * a = 0 := by
   have h : (0 : ℝ) * a + 0 * a = 0 * a + 0 := by

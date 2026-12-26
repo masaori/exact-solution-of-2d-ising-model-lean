@@ -191,27 +191,68 @@ private theorem real_or_complex_matrix_eq_of_difference_eq_zero {A A' : Matrix n
     have hij := congrFun (congrFun hmat (f i)) (f j)
     simpa only [Matrix.of_apply, Equiv.symm_apply_apply] using hij
 
+/-- `K`（`ℝ` または `ℂ`）の四則（和・差・積・符号）だけの等式を、実部と虚部の実数の等式に戻し、実数の公理（`ring`）で示す。 -/
+macro "real_or_complex_by_components" : tactic => `(tactic|
+  (refine RCLike.ext ?_ ?_ <;>
+    simp only [map_add, map_sub, map_neg, map_zero, RCLike.mul_re, RCLike.mul_im, RCLike.one_re, RCLike.one_im] <;>
+    ring))
+
+/-- `|−1| = 1`（`K = ℝ`・`K = ℂ` のそれぞれで読む）。 -/
+theorem real_or_complex_norm_neg_one : ‖(-1 : 𝕂)‖ = 1 := by
+  calc ‖(-1 : 𝕂)‖
+      = ‖((-1 : ℝ) : 𝕂)‖ := by rw [RCLike.ofReal_neg, RCLike.ofReal_one]
+    _ = |(-1 : ℝ)| := RCLike.norm_ofReal _
+    _ = 1 := by norm_num
+
+/-- `|a − b| = |b − a|`（`K = ℝ`・`K = ℂ` のそれぞれで、絶対値の定義の平方和は符号を変えても同じ）。 -/
+theorem real_or_complex_norm_reversed_difference (a b : 𝕂) : ‖a - b‖ = ‖b - a‖ := by
+  rw [show a - b = -(b - a) by real_or_complex_by_components, ← RCLike.sqrt_normSq_eq_norm, RCLike.normSq_neg,
+    RCLike.sqrt_normSq_eq_norm]
+
+/-- 人手 Step 6 の `|−1| = 1`（`K = ℂ` は `abs_basic_properties` の実数の絶対値の式で読む）。 -/
+private theorem real_or_complex_norm_neg_one_by_abs_basic_properties : ‖(-1 : 𝕂)‖ = 1 := by
+  rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
+  · exact real_or_complex_norm_neg_one
+  · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
+    calc ‖(-1 : 𝕂)‖
+        = ‖e (-1 : 𝕂)‖ := (RCLike.norm_to_complex (-1 : 𝕂)).symm
+      _ = ‖((-1 : ℝ) : ℂ)‖ := by rw [map_neg, map_one, Complex.ofReal_neg, Complex.ofReal_one]
+      _ = |(-1 : ℝ)| := abs_basic_properties_ofReal (-1)
+      _ = 1 := by norm_num
+
+/-- 人手 Step 6 の `‖A − B‖ = ‖(−1)(B − A)‖ = ‖B − A‖`（Step 3 を `c = −1` で、と `|−1| = 1`）。 -/
+private theorem matrix_norm_reversed_difference_by_minus_one (A B : Matrix n n 𝕂) : ‖A - B‖ = ‖B - A‖ := by
+  rw [show A - B = (-1 : 𝕂) • (B - A)
+    from Matrix.ext fun i j => real_or_complex_difference_eq_minus_one_mul _ _, matrix_norm_smul,
+    real_or_complex_norm_neg_one_by_abs_basic_properties, one_mul]
+
+omit [Fintype n] in
+/-- `(A − B) + (B − C) = A − C`（`K = ℝ` または `ℂ`、成分ごとの四則）。 -/
+theorem real_or_complex_matrix_difference_split (A B C : Matrix n n 𝕂) : (A - B) + (B - C) = A - C := by
+  ext i j
+  simp only [Matrix.add_apply, Matrix.sub_apply]
+  real_or_complex_by_components
+
+/-- `‖O‖ = 0`（(1) の `‖A‖ = 0 ⟺ A = O`）。 -/
+theorem matrix_norm_of_zero_matrix : ‖(0 : Matrix n n 𝕂)‖ = 0 :=
+  (matrix_norm_nonneg_and_eq_zero_iff _).2.2 rfl
+
+/-- `‖A − B‖ = ‖B − A‖`（ノルムの定め方の各成分で `|a − b| = |b − a|`）。 -/
+theorem matrix_norm_reversed_difference (A B : Matrix n n 𝕂) : ‖A - B‖ = ‖B - A‖ := by
+  rw [matrix_norm_eq_sqrt_sum_sq, matrix_norm_eq_sqrt_sum_sq]
+  refine congrArg Real.sqrt (Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_)
+  rw [Matrix.sub_apply, Matrix.sub_apply, real_or_complex_norm_reversed_difference]
+
 /-- 人手 Step 6 の (4): `A_N → A` かつ `A_N → A'` ならば `A = A'`（収束は `‖A_N − A‖ → 0`）。 -/
 theorem matrix_limit_unique (AN : ℕ → Matrix n n 𝕂) (A A' : Matrix n n 𝕂)
     (h : Tendsto (fun N => ‖AN N - A‖) atTop (𝓝 0)) (h' : Tendsto (fun N => ‖AN N - A'‖) atTop (𝓝 0)) :
     A = A' := by
-  have hneg_one : ‖(-1 : 𝕂)‖ = 1 := by
-    rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
-    · rw [norm_neg, norm_one]
-    · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
-      calc ‖(-1 : 𝕂)‖
-          = ‖e (-1 : 𝕂)‖ := (RCLike.norm_to_complex (-1 : 𝕂)).symm
-        _ = ‖((-1 : ℝ) : ℂ)‖ := by simp [e]
-        _ = |(-1 : ℝ)| := abs_basic_properties_ofReal (-1)
-        _ = 1 := by norm_num
   have hbound : ∀ N, ‖A - A'‖ ≤ ‖AN N - A‖ + ‖AN N - A'‖ := fun N =>
     calc ‖A - A'‖
-        = ‖(A - AN N) + (AN N - A')‖ := by rw [sub_add_sub_cancel]
+        = ‖(A - AN N) + (AN N - A')‖ := by rw [real_or_complex_matrix_difference_split]
       _ ≤ ‖A - AN N‖ + ‖AN N - A'‖ := matrix_norm_add_le _ _   -- Step 5
       _ = ‖AN N - A‖ + ‖AN N - A'‖ := by                         -- Step 3（`c = −1`）と `|−1| = 1`
-          rw [show A - AN N = (-1 : 𝕂) • (AN N - A) 
-            from Matrix.ext fun i j => real_or_complex_difference_eq_minus_one_mul _ _, matrix_norm_smul,
-            hneg_one, one_mul]
+          rw [matrix_norm_reversed_difference_by_minus_one A]
   have hsum : Tendsto (fun N => ‖AN N - A‖ + ‖AN N - A'‖) atTop (𝓝 0) := by
     simpa using h.add h'
   -- 非負の定数が `0` に収束する列で上から抑えられるなら、その定数は `0`

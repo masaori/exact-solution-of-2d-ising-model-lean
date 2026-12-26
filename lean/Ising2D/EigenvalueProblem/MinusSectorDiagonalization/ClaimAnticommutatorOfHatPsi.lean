@@ -53,6 +53,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -69,10 +70,10 @@ private theorem hatPsiCar_mul_pair_rearrange (a b c d : ℂ) :
 
 private theorem hatPsiCar_two_mul_two : (2 : ℂ) * 2 = 4 :=
   calc (2 : ℂ) * 2
-      = ((2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by norm_num
+      = ((2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by rw [Complex.ofReal_ofNat]
     _ = (((2 : ℝ) * 2 : ℝ) : ℂ) := real_inclusion_mul 2 2
-    _ = ((4 : ℝ) : ℂ) := by norm_num
-    _ = 4 := by norm_num
+    _ = ((4 : ℝ) : ℂ) := congrArg Complex.ofReal (by norm_num)
+    _ = 4 := Complex.ofReal_ofNat 4
 
 /-- 準備 4 (iv): 符号を二度反転した積。 -/
 private theorem hatPsiCar_neg_mul_neg (z w : ℂ) : (-z) * (-w) = z * w :=
@@ -86,7 +87,7 @@ private theorem hatPsiCar_neg_ne_zero {z : ℂ} (hz : z ≠ 0) : -z ≠ 0 := by
   apply hz
   calc z = -(-z) := (complex_double_negation z).symm
     _ = -0 := by rw [h]
-    _ = 0 := neg_zero
+    _ = 0 := complex_neg_zero_by_components
 
 /-- 準備 4 (v)・(vii): 非零の複素数の積の逆元。 -/
 private theorem hatPsiCar_mul_inv (z w : ℂ) (hz : z ≠ 0) (hw : w ≠ 0) :
@@ -301,6 +302,13 @@ theorem hatPsiCar_h_mul_h {M : ℕ} (hM : 2 ≤ M) :
       (hatPsiCar_mul_inv _ _ (hatPsiCar_t_ne_zero hM) (hatPsiCar_t_ne_zero hM)).symm
                                                       -- (∵ 準備 4 (vii) を右辺から左辺へ)
 
+/-- `|-\overline{z}|² = |z|²`: `z = (x, y)` なら `-\overline{z} = (-x, y)` で、`(-x)² + y² = x² + y²`。 -/
+private theorem hatPsiCar_normSq_neg_star (z : ℂ) : Complex.normSq (-star z) = Complex.normSq z := by
+  obtain ⟨x, y⟩ := z
+  change Complex.normSq ⟨-x, - -y⟩ = _
+  rw [Complex.normSq_mk, Complex.normSq_mk]
+  ring
+
 /-- 本文の準備 5 場合 (a): `μ ∈ 𝓜̂°`、`ν = μ̄` で `r_ν = r_μ`（すなわち `ρ_ν = ρ_μ`）。 -/
 theorem hatPsiCar_r_conj (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}
     (hμ : IntegerMomentumIndex M μ) :
@@ -316,8 +324,7 @@ theorem hatPsiCar_r_conj (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}
                                                       -- (∵ 上の a_ν = b_μ)
     _ = Real.sqrt (Complex.normSq (-star (gamma2 P.const (thetaInteger M μ)))) := by rw [hb]
                                                       -- (∵ relation_of_gamma_2_general_theta (1))
-    _ = Real.sqrt (Complex.normSq (gamma2 P.const (thetaInteger M μ))) := by
-        rw [Complex.normSq_neg]; exact congrArg Real.sqrt (Complex.normSq_conj _)
+    _ = Real.sqrt (Complex.normSq (gamma2 P.const (thetaInteger M μ))) := congrArg Real.sqrt (hatPsiCar_normSq_neg_star _)
                                                       -- (∵ |(-1)(x, -y)| = |(-x, y)| = √((-x)²+y²) = √(x²+y²)。
                                                       --    def_complex_conjugate・definition_of_cc・abs_basic_properties (1)・
                                                       --    square_of_real_number_is_product)

@@ -124,13 +124,13 @@ theorem rowMul_rowMul (p : TensorPow M × TensorPow M) (G H : Matrix (Fin 2) (Fi
 theorem checkPsiDag_eq_checkPmat_col (K : IsingConst) (M : ℕ) (μ : ℤ) :
     checkPsiDag K M μ
       = checkPmat K M μ 0 0 • checkZ M μ + checkPmat K M μ 1 0 • checkY M μ := by
-  simp [checkPsiDag, checkP, checkQ, checkPmat, sqrtM, checkR, absGamma2]
+  rfl
 
 /-- **`def_check_fermi` の行ベクトル記法との一致**（`P̌_μ` の第 1 列が `ψ̌_μ`）。 -/
 theorem checkPsi_eq_checkPmat_col (K : IsingConst) (M : ℕ) (μ : ℤ) :
     checkPsi K M μ
       = checkPmat K M μ 0 1 • checkZ M μ + checkPmat K M μ 1 1 • checkY M μ := by
-  simp [checkPsi, checkPPlus, checkQ, checkPmat, sqrtM, checkR, absGamma2]
+  rfl
 
 /-- **`def_check_fermi`**: `(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ) P̌_μ`（上の 2 列を並べたもの）。 -/
 theorem checkPsi_row_eq_rowMul_checkPmat (K : IsingConst) (M : ℕ) (μ : ℤ) :
@@ -166,8 +166,6 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0)
       = (((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ,
          ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ) := by
   have hrow := checkPsi_row_eq_rowMul_checkPmat P.const M μ
-  have hdet : IsUnit (checkPmat P.const M μ).det :=
-    isUnit_iff_ne_zero.2 (det_checkPmat_ne_zero P hM μ)
   calc rowApply T (checkPsiDag P.const M μ, checkPsi P.const M μ)
       = rowApply T (rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ)) := by
         rw [hrow]                                                       -- `ψ̌_μ, ψ̌_μ^†` の定義
@@ -185,7 +183,7 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0)
         rw [← AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM hM2 μ hμ] -- `A = P̌ Ď P̌^{-1}`
     _ = rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ * checkDmat P.const M μ) := by
         rw [mat_mult_associative (checkPmat P.const M μ * checkDmat P.const M μ),
-          Matrix.nonsing_inv_mul _ hdet, mul_identity_matrix]         -- `mat_mult_associative`、`P̌^{-1} P̌ = I`、右単位元
+          checkPmat_inv_mul P hM μ, mul_identity_matrix]         -- `mat_mult_associative`、`P̌^{-1} P̌ = I`、右単位元
     _ = rowMul (rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ)) (checkDmat P.const M μ) :=
         (rowMul_rowMul _ _ _).symm                                      -- 準備 2（結合律）
     _ = rowMul (checkPsiDag P.const M μ, checkPsi P.const M μ) (checkDmat P.const M μ) := by

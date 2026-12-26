@@ -20,6 +20,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 
 namespace Ising2D.DetAGeneralTheta
@@ -264,6 +265,14 @@ theorem cos_sq_add_sin_sq_complex_chain (θ : ℝ) :
     _ = 1 := exp_I_mul_exp_neg_I_mul θ
                           -- 5 行目: 上の `e_+e_- = 1_ℂ`（`exp_I_mul_exp_neg_I_mul`）
 
+/-- `a - b - c = a - c - b`（和の結合律・可換律を対の成分ごとに）。 -/
+private theorem complex_sub_sub_swap (a b c : ℂ) : a - b - c = a - c - b := by
+  complex_by_components
+
+/-- `a + b - c = a - c + b`（和の結合律・可換律を対の成分ごとに）。 -/
+private theorem complex_add_sub_swap (a b c : ℂ) : a + b - c = a - c + b := by
+  complex_by_components
+
 /-- **人手証明 `det_A_general_theta` の第二の準備の `γ_2(θ)` の鎖**（人手の 3 行）:
 `γ_2(θ) = i e_+ s_2^*(a_0 - iv)`。`a_0 := c_1u - s_1c_2` は、人手の前置きの読み（実数の和・差・積の像は像の和・差・積）の
 とおり、`ℂ` へ埋めた `c_1, u, s_1, c_2` の式で書き、定義を仮定 `ha` で受ける。 -/
@@ -277,9 +286,9 @@ theorem gamma2_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
                           -- 1 行目: `def_gamma1_gamma2_of_theta`
     _ = Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (K.s2star : ℂ)
           * (((K.c1 : ℂ) * (Real.cos θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) - Complex.I * (Real.sin θ : ℂ)) := by
-        rw [sub_right_comm]
+        rw [complex_sub_sub_swap]
                           -- 2 行目: `complex_numbers_form_a_field` の和の結合律・可換律
-                          -- （差は `def_complex_difference` の `z + (-w)`。mathlib の `sub_right_comm` は `a - b - c = a - c - b`）
+                          -- （差は `def_complex_difference` の `z + (-w)`。`complex_sub_sub_swap` は `a - b - c = a - c - b`）
     _ = Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (K.s2star : ℂ) * (a₀ - Complex.I * (Real.sin θ : ℂ)) := by
         rw [← ha]
                           -- 3 行目: `a_0` の定義（`ha` を右辺から左辺へ）
@@ -318,9 +327,9 @@ theorem gamma2_neg_a0_form (K : IsingConst) (θ : ℝ) (a₀ : ℂ)
                           -- 7 行目: 上の `-(-z) = z`（`complex_neg_neg_chain`）
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ)
           * (((K.c1 : ℂ) * (Real.cos θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) + Complex.I * (Real.sin θ : ℂ)) := by
-        rw [add_sub_right_comm]
+        rw [complex_add_sub_swap]
                           -- 8 行目: `complex_numbers_form_a_field` の和の結合律・可換律
-                          -- （差は `def_complex_difference` の `z + (-w)`。mathlib の `add_sub_right_comm` は `a + b - c = a - c + b`）
+                          -- （差は `def_complex_difference` の `z + (-w)`。`complex_add_sub_swap` は `a + b - c = a - c + b`）
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) * (a₀ + Complex.I * (Real.sin θ : ℂ)) := by
         rw [← ha]
                           -- 9 行目: `a_0` の定義（`ha` を右辺から左辺へ）

@@ -110,7 +110,7 @@ theorem hatFermi_two_sqrt_ne_zero {M : ℕ} (hM : 2 ≤ M) :
 theorem hatFermi_two_sqrt_mul_b_ne_zero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}
     (hμ : IntegerMomentumNonzeroIndex M μ) :
     ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) * gamma2 P.const (-thetaInteger M μ) ≠ 0 :=
-  mul_ne_zero (hatFermi_two_sqrt_ne_zero hM)
+  multiplicative_group_of_cc_chain_mul_ne_zero _ _ (hatFermi_two_sqrt_ne_zero hM)
     (relation_of_gamma_2_nonzero_general_theta P (thetaInteger M μ)
       (hatPmat_diagonalizes_of_nonzero P hM hμ).1).2
 

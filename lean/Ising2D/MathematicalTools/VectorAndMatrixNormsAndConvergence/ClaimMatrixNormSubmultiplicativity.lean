@@ -32,7 +32,9 @@ variable {𝕂 : Type*} [RCLike 𝕂]
 theorem norm_finite_sum_le {α : Type*} [DecidableEq α] (s : Finset α) (z : α → 𝕂) :
     ‖∑ k ∈ s, z k‖ ≤ ∑ k ∈ s, ‖z k‖ := by
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty =>
+      rw [Finset.sum_empty, Finset.sum_empty]
+      exact ((absolute_value_of_real_or_complex_basic_properties (0 : 𝕂) 0).2.2.2 rfl).le
   | insert a s ha ih =>
       calc ‖∑ k ∈ insert a s, z k‖
           = ‖z a + ∑ k ∈ s, z k‖ := by rw [Finset.sum_insert ha]

@@ -49,6 +49,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorOfScalarMultiples
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -75,7 +76,8 @@ theorem checkPhase_mul_neg_chain (hM : M ≠ 0) (μ : ℤ) :
       = Complex.exp ((-Complex.I) * (thetaTilde M μ : ℂ))
           * Complex.exp (Complex.I * (thetaTilde M μ : ℂ)) := by
         rw [checkPhase_eq_exp hM, checkPhase_eq_exp hM]
-        congr 2 <;> push_cast <;> ring
+        rw [int_inclusion_neg_by_components, Int.cast_one]
+        congr 2 <;> complex_by_components
     -- 人手 1 行目: `scalar_exp_product` を `K = ℂ` で
     _ = Complex.exp ((-Complex.I) * (thetaTilde M μ : ℂ) + Complex.I * (thetaTilde M μ : ℂ)) :=
         complex_scalar_exp_product _ _

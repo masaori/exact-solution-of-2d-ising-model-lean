@@ -35,6 +35,7 @@
 無条件の形（`checkPsi_car'`、`ClaimCheckFermiActionsUnconditional.lean`）は、`def_check_fermi` の具体版
 `checkFermi_r_pos`・`checkFermi_u_d_ne_zero`（`ClaimCommutationVPlusCheckPsi.lean`）でこの二つを埋める。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckZY
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
@@ -110,11 +111,7 @@ private theorem checkPsi_inverse_product {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 
 
 /-- 準備 4 (vi)–(viii): 符号反転した数の逆元を求める。 -/
 private theorem checkPsi_inverse_neg {z : ℂ} (hz : z ≠ 0) : (-z)⁻¹ = -(z⁻¹) := by
-  have hnz : -z ≠ 0 := by
-    intro h0
-    apply hz
-    have := congrArg Neg.neg h0
-    simpa only [complex_double_negation, neg_zero] using this
+  have hnz : -z ≠ 0 := complex_neg_ne_zero_by_components z hz
   have hleft : (-z) * (-(z⁻¹)) = 1 := calc
     (-z) * (-(z⁻¹)) = -(z * (-(z⁻¹))) := neg_mul_eq_neg_mul_complex z (-(z⁻¹))
     _ = -(-(z * z⁻¹)) := by rw [mul_neg_eq_neg_mul_complex]
@@ -214,7 +211,7 @@ theorem checkP_mul_checkP_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
     checkPsi_gamma2_product K M μ
   have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
     rw [hab]
-    exact neg_ne_zero.mpr hρρ
+    exact complex_neg_ne_zero_by_components _ hρρ
   have hga : gamma2 K (thetaTilde M μ) ≠ 0 := by
     intro ha
     apply hprod
@@ -280,7 +277,7 @@ private theorem checkPPlus_mul_checkPPlus_conj (K : IsingConst) (hM : M ≠ 0) {
     checkPsi_gamma2_product K M μ
   have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
     rw [hab]
-    exact neg_ne_zero.mpr hρρ
+    exact complex_neg_ne_zero_by_components _ hρρ
   have hga : gamma2 K (thetaTilde M μ) ≠ 0 := by
     intro ha
     apply hprod
@@ -346,7 +343,7 @@ private theorem checkP_mul_checkPPlus_conj (K : IsingConst) (hM : M ≠ 0) {μ :
   have hab : a * b = -(ρ * ρ) := checkPsi_gamma2_product K M μ
   have hprod : a * b ≠ 0 := by
     rw [hab]
-    exact neg_ne_zero.mpr hρρ
+    exact complex_neg_ne_zero_by_components _ hρρ
   have ha : a ≠ 0 := by
     intro h0
     apply hprod
@@ -469,7 +466,7 @@ theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
                 (complex_numbers_form_a_field_add_mul 1 1 (t * t)⁻¹).symm
         _ = (2 * (t * t)⁻¹) * (2 * (M : ℂ) * 1) := by
               have h11 : (1 : ℂ) + 1 = 2 := by
-                apply Complex.ext <;> norm_num
+                complex_by_components
               rw [h11]
         _ = (2 * (t * t)⁻¹) * (2 * (M : ℂ)) := by
               rw [complex_numbers_form_a_field_mul_one]
@@ -481,7 +478,8 @@ theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
         _ = (t * t) * (t * t)⁻¹ := by
               have h22 : (2 : ℂ) * 2 = 4 := calc
                 (2 : ℂ) * 2 = (((2 : ℝ) * 2 : ℝ) : ℂ) := real_inclusion_mul (2 : ℝ) 2
-                _ = 4 := by norm_num
+                _ = ((4 : ℝ) : ℂ) := by rw [show (2 : ℝ) * 2 = 4 by norm_num]
+                _ = 4 := Complex.ofReal_ofNat 4
               rw [h22, ← htt]
         _ = 1 := (checkPsi_field_inverse _ httne).1
     · rw [hδ, if_neg h, complex_times_zero_is_zero, complex_times_zero_is_zero]

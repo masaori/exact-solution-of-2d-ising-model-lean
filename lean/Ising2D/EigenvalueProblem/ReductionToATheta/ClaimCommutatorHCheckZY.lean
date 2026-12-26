@@ -98,6 +98,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Tenso
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 
@@ -246,11 +247,14 @@ theorem Y_mul_Z_anticomm (j k : Fin M) : Y j * Z k = -(Z k * Y j) := by
 /-- 人手の準備の「両辺を `2` で割る」段: `X + X = 2I` なら `X = I`。 -/
 private theorem eq_one_of_add_self_eq_two_smul_one {X : TensorPow M}
     (h : X + X = (2 : ℂ) • (1 : TensorPow M)) : X = 1 := by
-  obtain ⟨y, -, hy⟩ := complex_numbers_form_a_field_chain_exists_inv (2 : ℂ) (by norm_num)
+  -- `2^{-1}` は実数 `1/2` の像で、`2^{-1}·2 = 1` は成分の計算
+  let y : ℂ := ((1 / 2 : ℝ) : ℂ)
+  have hy : y * 2 = 1 :=
+    Complex.ext (show (1 / 2 : ℝ) * 2 - 0 * 0 = 1 by norm_num) (show (1 / 2 : ℝ) * 0 + 0 * 2 = 0 by norm_num)
   calc X = (1 : ℂ) • X := (one_smul_tensorPow X).symm
     _ = (y * 2) • X := by rw [hy]
     _ = y • ((2 : ℂ) • X) := (scalar_multiple_is_associative_tensorPow _ _ _).symm
-    _ = y • (X + X) := by rw [two_smul]
+    _ = y • (X + X) := by rw [matrix_two_smul_by_components]
     _ = y • ((2 : ℂ) • (1 : TensorPow M)) := by rw [h]
     _ = (y * 2) • (1 : TensorPow M) := scalar_multiple_is_associative_tensorPow _ _ _
     _ = (1 : ℂ) • (1 : TensorPow M) := by rw [hy]
@@ -340,7 +344,7 @@ theorem lie_ZY_Z_self (j : Fin M) : ⁅Z j * Y j, Z j⁆ = (-2 : ℂ) • Y j :=
     _ = -Y j - Y j := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = -Y j + -Y j := sub_eq_add_neg_tensorPow _ _
     _ = -(Y j + Y j) := (neg_add_tensorPow _ _).symm
-    _ = (-2 : ℂ) • Y j := by rw [negated_scalar_smul_tensorPow, two_smul]
+    _ = (-2 : ℂ) • Y j := by rw [negated_scalar_smul_tensorPow, matrix_two_smul_by_components]
 
 /-- `[Z_j Y_j, Y_j] = 2 Z_j`。 -/
 theorem lie_ZY_Y_self (j : Fin M) : ⁅Z j * Y j, Y j⁆ = (2 : ℂ) • Z j := by
@@ -353,7 +357,7 @@ theorem lie_ZY_Y_self (j : Fin M) : ⁅Z j * Y j, Y j⁆ = (2 : ℂ) • Z j := 
     _ = Z j + Z j * (Y j * Y j) := by rw [neg_mul_matrix_tensorPow, sub_eq_add_neg_tensorPow, neg_neg_tensorPow, mat_mult_associative_tensorPow]
     _ = Z j + Z j * 1 := by rw [Y_mul_self_from_anticomm]
     _ = Z j + Z j := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = (2 : ℂ) • Z j := (two_smul ℂ _).symm
+    _ = (2 : ℂ) • Z j := (matrix_two_smul_by_components _).symm
 
 /-- `[Y_a Z_b, Z_b] = 2 Y_a`（人手の `[Y_m Z_{m+1}, Z_{m+1}] = 2Y_m` と、境界項 `[Y_M Z_1, Z_1]` の内側）。 -/
 theorem lie_YZ_Z_right (a b : Fin M) : ⁅Y a * Z b, Z b⁆ = (2 : ℂ) • Y a := by
@@ -366,7 +370,7 @@ theorem lie_YZ_Z_right (a b : Fin M) : ⁅Y a * Z b, Z b⁆ = (2 : ℂ) • Y a 
     _ = Y a + Y a * (Z b * Z b) := by rw [neg_mul_matrix_tensorPow, sub_eq_add_neg_tensorPow, neg_neg_tensorPow, mat_mult_associative_tensorPow]
     _ = Y a + Y a * 1 := by rw [Z_mul_self_from_anticomm]
     _ = Y a + Y a := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = (2 : ℂ) • Y a := (two_smul ℂ _).symm
+    _ = (2 : ℂ) • Y a := (matrix_two_smul_by_components _).symm
 
 /-- `[Y_a Z_b, Y_a] = -2 Z_b`（人手の `[Y_m Z_{m+1}, Y_m] = -2Z_{m+1}` と、境界項 `[Y_M Z_1, Y_M]` の内側）。 -/
 theorem lie_YZ_Y_left (a b : Fin M) : ⁅Y a * Z b, Y a⁆ = (-2 : ℂ) • Z b := by
@@ -379,7 +383,7 @@ theorem lie_YZ_Y_left (a b : Fin M) : ⁅Y a * Z b, Y a⁆ = (-2 : ℂ) • Z b 
     _ = -Z b - Z b := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = -Z b + -Z b := sub_eq_add_neg_tensorPow _ _
     _ = -(Z b + Z b) := (neg_add_tensorPow _ _).symm
-    _ = (-2 : ℂ) • Z b := by rw [negated_scalar_smul_tensorPow, two_smul]
+    _ = (-2 : ℂ) • Z b := by rw [negated_scalar_smul_tensorPow, matrix_two_smul_by_components]
 
 /-! ## Step 1: 反周期的な延長 `Y♭_l`, `Z♭_l` -/
 
@@ -631,7 +635,7 @@ theorem lie_H1Plus_Z (k : Fin M) : ⁅H1plus M, Z k⁆ = (2 : ℂ) • Yflat M (
                 rw [lastSign_of_last hlast, hnext, lie_YZ_Z_right, hk0, Yflat_zero hM.ne',
                   scalar_multiple_is_associative_tensorPow, smul_neg_matrix_tensorPow, ← negated_scalar_smul_tensorPow]
                 congr 1
-                norm_num
+                complex_by_components
     · have hM2 : 2 ≤ M := by omega
       obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
       exact lie_H1Plus_Z_first r k hk
@@ -783,7 +787,7 @@ theorem lie_H1Plus_Y (k : Fin M) : ⁅H1plus M, Y k⁆ = (-2 : ℂ) • Zflat M 
                   show (k : ℕ) + 2 = M + 1 by omega, Zflat_last hM.ne', smul_neg_matrix_tensorPow,
                   ← negated_scalar_smul_tensorPow, hnext]
                 congr 1
-                norm_num
+                complex_by_components
     · have hM2 : 2 ≤ M := by omega
       obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
       exact lie_H1Plus_Y_last r k hkZ
@@ -810,7 +814,7 @@ theorem lie_H2_checkZ (hM : M ≠ 0) (ν : ℤ) :
           simp only [lie_H2_Z]
     _ = (-2 : ℂ) • ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • Y j := by
           rw [← finite_sum_smul_tensorPow_all]
-          exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
+          exact Finset.sum_congr rfl fun j _ => matrix_smul_comm_by_components _ _ _
     _ = (-2 : ℂ) • checkY M ν := rfl
 
 /-- **原文 (D) の形式化**: `[H_2, check(Y)_μ] = 2 check(Z)_μ`。 -/
@@ -824,7 +828,7 @@ theorem lie_H2_checkY (hM : M ≠ 0) (ν : ℤ) :
           simp only [lie_H2_Y]
     _ = (2 : ℂ) • ∑ j : Fin M, checkPhase M (finIndexToZZ M j) ν • Z j := by
           rw [← finite_sum_smul_tensorPow_all]
-          exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
+          exact Finset.sum_congr rfl fun j _ => matrix_smul_comm_by_components _ _ _
     _ = (2 : ℂ) • checkZ M ν := rfl
 
 /-- 有限和の最後の項を分ける（`linear_combination_splits_off_last_term`）。 -/
@@ -891,7 +895,7 @@ theorem lie_H1Plus_checkZ (hM : M ≠ 0) (ν : ℤ) :
     _ = (2 : ℂ) • ∑ j : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) j) ν •
           Yflat (n + 1) (j : ℕ) := by
           rw [← finite_sum_smul_tensorPow_all]
-          exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
+          exact Finset.sum_congr rfl fun j _ => matrix_smul_comm_by_components _ _ _
     -- 人手の添字の付け替え `l = j - 1` と `theorem_exp_product`: 人手の `j_ℤ` は像 `finIndexToZZ (n+1) j`
     -- （`def_index_set_from_one_to_n`）で、人手の `l = j - 1` は Lean の `finIndexToZZ (n+1) j - 1_ℤ`
     _ = (2 : ℂ) • ∑ j : Fin (n + 1),
@@ -929,7 +933,7 @@ theorem checkPhase_smul_Zflat_boundary (hM : M ≠ 0) (ν : ℤ) :
     _ = (checkPhase M (inclusionNNtoZZ M) ν * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [Zflat_last hM]
     _ = ((-1) * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [checkPhase_antiperiodic hM]
     _ = checkPhase M 1 ν • Z (firstSite M hM) := by
-          rw [smul_neg_matrix_tensorPow, ← negated_scalar_smul_tensorPow]; congr 1; ring
+          rw [smul_neg_matrix_tensorPow, ← negated_scalar_smul_tensorPow]; congr 1; complex_by_components
     _ = checkPhase M 1 ν • Zflat M 1 := by
           rw [show (1 : ℕ) = ((firstSite M hM : Fin M) : ℕ) + 1 from rfl, Zflat_succ]
 
@@ -971,7 +975,7 @@ theorem lie_H1Plus_checkY (hM : M ≠ 0) (ν : ℤ) :
     _ = (-2 : ℂ) • ∑ j : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) j) ν •
           Zflat (n + 1) ((j : ℕ) + 2) := by
           rw [← finite_sum_smul_tensorPow_all]
-          exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
+          exact Finset.sum_congr rfl fun j _ => matrix_smul_comm_by_components _ _ _
     -- 人手の添字の付け替え `l = j + 1` と `theorem_exp_product`: 人手の `j_ℤ` は像 `finIndexToZZ (n+1) j`
     -- （`def_index_set_from_one_to_n`）で、人手の `l = j + 1` は Lean の `finIndexToZZ (n+1) j + 1_ℤ`
     _ = (-2 : ℂ) • ∑ j : Fin (n + 1),

@@ -18,6 +18,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 open Matrix
@@ -76,6 +77,12 @@ noncomputable def zeroModeSignedD (P : IsingParam) (M : ℕ) (_hM : 2 ≤ M) : M
   !![((Real.exp (zeroModeEnergy P) : ℝ) : ℂ), 0;
      0, ((Real.exp (-zeroModeEnergy P) : ℝ) : ℂ)]
 
+/-- `2_ℂ ≠ 0_ℂ`（第 1 成分が実数 `2 ≠ 0`）。 -/
+private theorem zeroMode_two_ne_zero : (2 : ℂ) ≠ 0 := by
+  intro h
+  have hre : (2 : ℝ) = 0 := congrArg Complex.re h
+  norm_num at hre
+
 private theorem zeroModeH_sigma (M : ℕ) (hM : 2 ≤ M) :
     (2 : ℂ) * (zeroModeH M * zeroModeSigma M) = 1 := by
   have hs : zeroModeSigma M ≠ 0 := by
@@ -86,7 +93,7 @@ private theorem zeroModeH_sigma (M : ℕ) (hM : 2 ≤ M) :
     exact fun h =>
       (sqrt_of_positive_real_is_positive _ hp).ne' (congrArg Complex.re h)
   have ht : (2 : ℂ) * zeroModeSigma M ≠ 0 :=
-    multiplicative_group_of_cc_chain_mul_ne_zero _ _ (by norm_num) hs
+    multiplicative_group_of_cc_chain_mul_ne_zero _ _ zeroMode_two_ne_zero hs
   have hmul : ∀ z : ℂ, z ≠ 0 → z * z⁻¹ = 1 := by
     intro z hz
     obtain ⟨a, b⟩ := z
@@ -247,14 +254,32 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
                 _ = 2 * (h * σ) := complex_twice _
         _ = 1 := f6
 
+/-- `det P₀ = 2_ℂ i h²` は `0_ℂ` でない（`2_ℂ (hσ) = 1_ℂ` より `h ≠ 0_ℂ`）。 -/
+private theorem zeroModeSignedP_det_ne_zero (M : ℕ) (hM : 2 ≤ M) :
+    (zeroModeSignedP M hM).det ≠ 0 := by
+  have hh : zeroModeH M ≠ 0 := by
+    intro h0
+    have h1 := zeroModeH_sigma M hM
+    rw [h0, show (2 : ℂ) * (0 * zeroModeSigma M) = 0 by complex_by_components] at h1
+    exact zero_ne_one (α := ℝ) (congrArg Complex.re h1)
+  have hI : Complex.I ≠ 0 := fun h => one_ne_zero (α := ℝ) (congrArg Complex.im h)
+  have hdet : (zeroModeSignedP M hM).det
+      = ((2 : ℂ) * Complex.I) * (zeroModeH M * zeroModeH M) := by
+    rw [Matrix.det_fin_two]
+    change (Complex.I * zeroModeH M) * zeroModeH M - (-Complex.I * zeroModeH M) * zeroModeH M = _
+    complex_by_components
+  rw [hdet]
+  exact multiplicative_group_of_cc_chain_mul_ne_zero _ _
+    (multiplicative_group_of_cc_chain_mul_ne_zero _ _ zeroMode_two_ne_zero hI)
+    (multiplicative_group_of_cc_chain_mul_ne_zero _ _ hh hh)
+
 /-- 本文の逆元の一意性: `P₀⁻¹=R₀`。 -/
 theorem zeroModeSignedP_inv (M : ℕ) (hM : 2 ≤ M) :
     (zeroModeSignedP M hM)⁻¹ = zeroModeSignedR M hM := by
-  have hdet : IsUnit (zeroModeSignedP M hM).det :=
-    Matrix.isUnit_det_of_left_inverse (zeroModeSignedP_R M hM).2
+  have hdet := zeroModeSignedP_det_ne_zero M hM
   -- `inverse_of_matrix_is_unique`（`h → P₀⁻¹`、`k → R₀`）
   exact inverse_of_matrix_is_unique (by norm_num) (zeroModeSignedP M hM) _ _
-    (Matrix.nonsing_inv_mul _ hdet) (zeroModeSignedP_R M hM).1
+    (inverse_symbol_is_left_inverse_two_by_two _ hdet) (zeroModeSignedP_R M hM).1
 
 private theorem zeroModeSigned_A_form (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
     AMat P.const (thetaInteger M (inclusionNNtoZZ M)) =

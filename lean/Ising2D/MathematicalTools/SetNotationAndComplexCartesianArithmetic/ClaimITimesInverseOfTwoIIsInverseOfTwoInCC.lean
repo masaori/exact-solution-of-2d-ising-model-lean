@@ -20,6 +20,7 @@
 必要十分版は置かない。2 つの具体的な数についての等式で、使う構造は積の結合律・単位元と、`2_ℂ`・`2_ℂi` の逆元だけであり、
 取り払える構造をこの説明以上に示す計算が無い（`complex_one_add_one` と同じ扱い）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Analysis.Complex.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
@@ -62,6 +63,6 @@ theorem complex_I_ne_zero_by_im : Complex.I ≠ 0 := by
 
 /-- 人手 `i_times_inverse_of_two_i_is_inverse_of_two_in_cc` の主張の前置きの `2_ℂi ∈ ℂ^×`（`2_ℂ, i ∈ ℂ^×` と `multiplicative_group_of_cc` の群の積）。 -/
 theorem complex_two_mul_I_ne_zero : (2 : ℂ) * Complex.I ≠ 0 :=
-  mul_ne_zero complex_two_ne_zero_by_re complex_I_ne_zero_by_im
+  multiplicative_group_of_cc.1 _ _ complex_two_ne_zero_by_re complex_I_ne_zero_by_im
 
 end Ising2D

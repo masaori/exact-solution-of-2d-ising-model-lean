@@ -14,13 +14,15 @@ namespace Ising2D
 
 /-- `(cosh x)_ℂ = Complex.cosh x_ℂ`（両辺とも `(exp x + exp(-x)) / 2`）。 -/
 theorem real_inclusion_cosh (x : ℝ) : ((Real.cosh x : ℝ) : ℂ) = Complex.cosh (x : ℂ) := by
-  rw [Real.cosh_eq, real_inclusion_div_by_components _ _ two_ne_zero, ← complex_exp_of_real_argument_add,
+  have h2 : (2 : ℝ) ≠ 0 := fun h => by linarith
+  rw [Real.cosh_eq, real_inclusion_div_by_components _ _ h2, ← complex_exp_of_real_argument_add,
     ← complex_exp_of_real_argument x, ← complex_exp_of_real_argument (-x), Complex.ofReal_neg]
   rfl
 
 /-- `(sinh x)_ℂ = Complex.sinh x_ℂ`（両辺とも `(exp x - exp(-x)) / 2`）。 -/
 theorem real_inclusion_sinh (x : ℝ) : ((Real.sinh x : ℝ) : ℂ) = Complex.sinh (x : ℂ) := by
-  rw [Real.sinh_eq, real_inclusion_div_by_components _ _ two_ne_zero, ← complex_exp_of_real_argument_sub,
+  have h2 : (2 : ℝ) ≠ 0 := fun h => by linarith
+  rw [Real.sinh_eq, real_inclusion_div_by_components _ _ h2, ← complex_exp_of_real_argument_sub,
     ← complex_exp_of_real_argument x, ← complex_exp_of_real_argument (-x), Complex.ofReal_neg]
   rfl
 

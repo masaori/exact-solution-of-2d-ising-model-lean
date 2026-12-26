@@ -27,6 +27,7 @@
 人手が引く演算律（`real_zero_times_is_zero`・`real_times_zero_is_zero`・`real_minus_zero_is_self`・`multiply_by_minus_one`）と
 `abs_basic_properties` (6)（`|a_ℂ| = |a|`）はそれぞれの具体版を引く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
@@ -133,7 +134,10 @@ theorem complex_exp_of_real_argument_term (x : ℝ) (m : ℕ) :
     (x : ℂ) ^ m / (m.factorial : ℂ) = ((x ^ m / (m.factorial : ℝ) : ℝ) : ℂ) :=
   calc (x : ℂ) ^ m / (m.factorial : ℂ)
       = ((1 / (m.factorial : ℝ) : ℝ) : ℂ) * (x : ℂ) ^ m := by
-        rw [Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_natCast, one_div_mul_eq_div]
+        rw [real_inclusion_div_by_components _ _ (Nat.cast_ne_zero.mpr m.factorial_ne_zero), Complex.ofReal_one,
+          Complex.ofReal_natCast, div_eq_mul_inv, div_eq_mul_inv]
+        generalize (x : ℂ) ^ m = p, ((m.factorial : ℂ))⁻¹ = q
+        complex_by_components
                                         -- `K = ℂ` の `x^m/m!` は実数係数 `1/m!` を `inclusion_rr_to_cc` で掛けたもの
                                         -- （`scalar_exp_is_limit_of_partial_sums` の Step 2、`def_exp`）
     _ = ((1 / (m.factorial : ℝ) : ℝ) : ℂ) * ((x ^ m : ℝ) : ℂ) := by

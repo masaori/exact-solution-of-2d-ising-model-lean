@@ -75,6 +75,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 
 namespace Ising2D
 
@@ -332,7 +334,7 @@ theorem pauliZ_mul_pauliX : pauliZ * pauliX = -(pauliX * pauliZ) := by
     _ = !![0, 1; -1, 0] := by
       simp only [complex_numbers_form_a_field_add_zero]
     -- ℂ で `0 = -0`（`-z` は `multiply_by_minus_one` の記号）
-    _ = !![-0, 1; -1, -0] := by rw [neg_zero]
+    _ = !![-0, 1; -1, -0] := by rw [complex_neg_zero_by_components]
     -- `double_negation_in_cc`（`z → 1`）を右辺から左辺へ
     _ = !![-0, -(-1); -1, -0] := by rw [complex_double_negation 1]
     -- `def_matrix_negation`
@@ -369,7 +371,7 @@ theorem pauliY_mul_pauliX : pauliY * pauliX = -(pauliX * pauliY) := by
     _ = !![-Complex.I, 0; 0, Complex.I] := by
       simp only [complex_numbers_form_a_field_add_zero]
     -- ℂ で `0 = -0`
-    _ = !![-Complex.I, -0; -0, Complex.I] := by rw [neg_zero]
+    _ = !![-Complex.I, -0; -0, Complex.I] := by rw [complex_neg_zero_by_components]
     -- `double_negation_in_cc`（`z → i`）を右辺から左辺へ
     _ = !![-Complex.I, -0; -0, -(-Complex.I)] := by rw [complex_double_negation Complex.I]
     -- `def_matrix_negation`
@@ -413,7 +415,7 @@ theorem pauliY_mul_pauliZ_anticomm : pauliY * pauliZ = -(pauliZ * pauliY) := by
     -- `double_negation_in_cc`（`z → i`）
     _ = !![0, Complex.I; Complex.I, 0] := by rw [complex_double_negation Complex.I]
     -- ℂ で `0 = -0`
-    _ = !![-0, Complex.I; Complex.I, -0] := by rw [neg_zero]
+    _ = !![-0, Complex.I; Complex.I, -0] := by rw [complex_neg_zero_by_components]
     -- `double_negation_in_cc`（`z → i`）を右辺から左辺へ
     _ = !![-0, -(-Complex.I); -(-Complex.I), -0] := by rw [complex_double_negation Complex.I]
     -- `def_matrix_negation`
@@ -594,7 +596,7 @@ theorem pauliY_transpose : pauliYᵀ = -pauliY := by
     -- `def_pauli_matrices` の σ^y の成分
     _ = !![0, Complex.I; -Complex.I, 0] := rfl
     -- ℂ で `0 = -0`（`-z` は `multiply_by_minus_one` の記号）
-    _ = !![-0, Complex.I; -Complex.I, -0] := by rw [neg_zero]
+    _ = !![-0, Complex.I; -Complex.I, -0] := by rw [complex_neg_zero_by_components]
     -- `double_negation_in_cc`（`z → i`）を右辺から左辺へ
     _ = !![-0, -(-Complex.I); -Complex.I, -0] := by rw [complex_double_negation Complex.I]
     -- `def_matrix_negation`
@@ -616,6 +618,15 @@ end PauliTransposes
 section SiteOp
 
 variable {M : ℕ}
+
+/-- 零行列は全ての行列と可換である（項の無い和の場合。両辺の成分の各項が `0`）。 -/
+theorem commute_zero_matrix_by_components {ι : Type*} [Fintype ι] (A : Matrix ι ι ℂ) :
+    A * (0 : Matrix ι ι ℂ) = 0 * A := by
+  ext i j
+  rw [Matrix.mul_apply, Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Matrix.zero_apply, Matrix.zero_apply]
+  complex_by_components
 
 /-- 第 `k` テンソル因子だけを `A` に置き換えたテンソル積
 `I ⊗ ⋯ ⊗ A (k 番目) ⊗ ⋯ ⊗ I ∈ Mat(2, ℂ)^{⊗M}`（人手 `def_site_pauli_matrices`）。
@@ -812,15 +823,15 @@ theorem xString_succ (m : ℕ) (h : m < M) :
   rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M ⟨m, h⟩) with hi | hi | hi
   · have hv : (i : ℕ) < m := (finIndexToZZ_lt_iff_val_lt M i ⟨m, h⟩).1 hi
     have hne : i ≠ (⟨m, h⟩ : Fin M) := fun he => by rw [he] at hi; exact lt_irrefl _ hi
-    rw [if_pos (by omega : (i : ℕ) < m + 1), if_pos hv, if_neg hne, mul_one]
+    rw [if_pos (by omega : (i : ℕ) < m + 1), if_pos hv, if_neg hne, mul_identity_matrix]
   · have he : i = (⟨m, h⟩ : Fin M) := (finIndexToZZ_bijective_onto_index_set M).1 _ _ hi
     have hv : (i : ℕ) = m := by rw [he]
     rw [if_pos (by omega : (i : ℕ) < m + 1), if_neg (by omega : ¬ ((i : ℕ) < m)),
-      if_pos he, one_mul]
+      if_pos he, identity_matrix_mul]
   · have hv : m < (i : ℕ) := (finIndexToZZ_lt_iff_val_lt M ⟨m, h⟩ i).1 hi
     have hne : i ≠ (⟨m, h⟩ : Fin M) := fun he => by rw [he] at hi; exact lt_irrefl _ hi
     rw [if_neg (by omega : ¬ ((i : ℕ) < m + 1)), if_neg (by omega : ¬ ((i : ℕ) < m)),
-      if_neg hne, mul_one]
+      if_neg hne, mul_identity_matrix]
 
 /-- 原文どおりの分解 `Z_m = (σ^x_1 ⋯ σ^x_{m-1}) σ^z_m`。 -/
 theorem jwPrefix_eq_xString : ∀ r : ℕ, r ≤ M → jwPrefix M r = xString M r
@@ -843,13 +854,13 @@ theorem siteProd_jwZ_eq_xString_mul (m : Fin M) :
       rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M m) with h | h | h
       · have hv : (i : ℕ) < (m : ℕ) := (finIndexToZZ_lt_iff_val_lt M i m).1 h
         have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-        rw [jwFamily_of_lt hv, if_pos hv, if_neg hne, mul_one]
+        rw [jwFamily_of_lt hv, if_pos hv, if_neg hne, mul_identity_matrix]
       · have he : i = m := (finIndexToZZ_bijective_onto_index_set M).1 _ _ h
         subst i
-        rw [jwFamily_self, if_neg (lt_irrefl _), if_pos rfl, one_mul]
+        rw [jwFamily_self, if_neg (lt_irrefl _), if_pos rfl, identity_matrix_mul]
       · have hv : (m : ℕ) < (i : ℕ) := (finIndexToZZ_lt_iff_val_lt M m i).1 h
         have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-        rw [jwFamily_of_gt hv, if_neg (by omega), if_neg hne, mul_one]
+        rw [jwFamily_of_gt hv, if_neg (by omega), if_neg hne, mul_identity_matrix]
     -- 本文: クロネッカー積の積の規則を逆向きに適用する。
     _ = siteProd M (fun i : Fin M => if (i : ℕ) < (m : ℕ) then pauliX else 1) *
         siteProd M (Function.update 1 m pauliZ) := siteProd_mul M _ _
@@ -873,13 +884,13 @@ theorem siteProd_jwY_eq_xString_mul (m : Fin M) :
       rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M m) with h | h | h
       · have hv : (i : ℕ) < (m : ℕ) := (finIndexToZZ_lt_iff_val_lt M i m).1 h
         have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-        rw [jwFamily_of_lt hv, if_pos hv, if_neg hne, mul_one]
+        rw [jwFamily_of_lt hv, if_pos hv, if_neg hne, mul_identity_matrix]
       · have he : i = m := (finIndexToZZ_bijective_onto_index_set M).1 _ _ h
         subst i
-        rw [jwFamily_self, if_neg (lt_irrefl _), if_pos rfl, one_mul]
+        rw [jwFamily_self, if_neg (lt_irrefl _), if_pos rfl, identity_matrix_mul]
       · have hv : (m : ℕ) < (i : ℕ) := (finIndexToZZ_lt_iff_val_lt M m i).1 h
         have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-        rw [jwFamily_of_gt hv, if_neg (by omega), if_neg hne, mul_one]
+        rw [jwFamily_of_gt hv, if_neg (by omega), if_neg hne, mul_identity_matrix]
     -- 本文: クロネッカー積の積の規則を逆向きに適用する。
     _ = siteProd M (fun i : Fin M => if (i : ℕ) < (m : ℕ) then pauliX else 1) *
         siteProd M (Function.update 1 m pauliY) := siteProd_mul M _ _
@@ -903,8 +914,7 @@ theorem Y_eq_siteProd (m : Fin M) : Y m = siteProd M (jwFamily m pauliY) := by
 /-- 原文の `Z_1 = σ^z_1`（Lean の添字では `Z 0 = σ^z_0`）。
 旧 Typst の原文では場合分けで与えている（いまの人手は有限積の `r = 1` の場合として導く）が、`xString` の空積が `I` になるので自動的に従う。 -/
 theorem Z_zero (h : 0 < M) : Z (⟨0, h⟩ : Fin M) = sigmaZ ⟨0, h⟩ := by
-  rw [Z_eq_xString_mul]
-  simp
+  rw [Z_eq_xString_mul, show (((⟨0, h⟩ : Fin M) : ℕ)) = 0 from rfl, xString_zero, identity_matrix_mul_tensorPow]
 
 /-- **`Z_mY_m = (-i)σ^x_m` の 8 行の鎖**（人手 `iH_is_real_symmetric` Step 1 ほかが共有する）（`global_spin_flip_jordan_wigner_representation` の
 `Z_mY_m` の鎖も同じ道で、そちらは 1・2 行目を 1 行にまとめている）。
@@ -1017,13 +1027,13 @@ theorem sigmaXPrefixProduct_eq_xString (m : ℕ) (hm : m ≤ M) :
           rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M ⟨m, hlt⟩) with hi | hi | hi
           · have hv : (i : ℕ) < m := (finIndexToZZ_lt_iff_val_lt M i ⟨m, hlt⟩).1 hi
             have hne : i ≠ (⟨m, hlt⟩ : Fin M) := fun he => by rw [he] at hi; exact lt_irrefl _ hi
-            rw [if_pos hv, if_neg hne, mul_one, if_pos (by omega)]
+            rw [if_pos hv, if_neg hne, mul_identity_matrix, if_pos (by omega)]
           · have he : i = (⟨m, hlt⟩ : Fin M) := (finIndexToZZ_bijective_onto_index_set M).1 _ _ hi
             have hv : (i : ℕ) = m := by rw [he]
-            rw [if_neg (by omega), if_pos he, one_mul, if_pos (by omega)]
+            rw [if_neg (by omega), if_pos he, identity_matrix_mul, if_pos (by omega)]
           · have hv : m < (i : ℕ) := (finIndexToZZ_lt_iff_val_lt M ⟨m, hlt⟩ i).1 hi
             have hne : i ≠ (⟨m, hlt⟩ : Fin M) := fun he => by rw [he] at hi; exact lt_irrefl _ hi
-            rw [if_neg (by omega), if_neg hne, mul_one, if_neg (by omega)]
+            rw [if_neg (by omega), if_neg hne, mul_identity_matrix, if_neg (by omega)]
         _ = xString M (m + 1) := rfl
 
 /-- 本文の有限帰納法の終端: `ε` は全因子が `σˣ` のクロネッカー積である。 -/

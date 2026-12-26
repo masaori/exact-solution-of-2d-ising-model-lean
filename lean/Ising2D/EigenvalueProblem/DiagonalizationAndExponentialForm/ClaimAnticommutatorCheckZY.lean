@@ -40,6 +40,7 @@
   `μ+ν-1` に直接当てるので、具体版の `κ = -(μ+ν-1)` と `deltaMod_neg_sub_one` の符号反転の段に当たる段が無い
   （段の対応はここだけ 1 段ずれる）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
@@ -79,18 +80,8 @@ private theorem checkZY_finite_sum_of_zero_matrices (M n : ℕ) :
     exact Fin.sum_univ_zero _
   · obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero hn
     subst n
-    -- 行・列の添字を番号に付け替える同型 `R` で、番号の行列の和へ移す
-    let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
-    let R : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ ≃+ TensorPow M :=
-      Matrix.reindexAddEquiv ℂ e.symm e.symm
-    calc
-      ∑ _j : Fin (r + 1), (0 : TensorPow M)
-          = ∑ _j : Fin (r + 1), R (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ) := by
-            simp only [R.map_zero]
-      _ = R (∑ _j : Fin (r + 1), (0 : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ)) := by
-            rw [map_sum R]
-      _ = R 0 := by rw [finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r]
-      _ = 0 := R.map_zero
+    exact finite_sum_of_zero_matrices_tensorPow (fun _ : Fin (r + 1) => (0 : TensorPow M)) fun _ => rfl
+                                                        -- `finite_sum_of_zero_matrices`
 
 /-- 原文の行「`1 ≤ j, k ≤ M` では `δ^M_{(j,k)} = 1 ⟺ j = k`」:
 二重和 `∑_j ∑_k c_j d_k · 2I δ^M_{(j,k)}` は `j = k` の項だけが残り `2I ∑_j c_j d_j` になる。 -/

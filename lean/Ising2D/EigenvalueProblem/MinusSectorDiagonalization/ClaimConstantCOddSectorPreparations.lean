@@ -3,6 +3,7 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimVMinusPositiveD
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimVMinusExplicitInverse
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimSignFlipConjugationMinus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSector
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ComplexScalarVectorMatrixCalculationsByComponents
 
 namespace Ising2D
 open Matrix
@@ -18,7 +19,8 @@ theorem half_S1minus_eq (M : ℕ) (K1 : ℝ) :
   unfold S1minusMat
   rw [scalar_multiple_is_associative_tensorPow]
   congr 1
-  ring
+  rw [complex_div_two_by_components, ← real_inclusion_half_by_components]
+  complex_by_components
 
 theorem V1minusHalf_as_half_S1minus (M : ℕ) (K1 : ℝ) :
     V1minusHalf M K1 = matExp ((1 / 2 : ℂ) • S1minusMat M K1) :=

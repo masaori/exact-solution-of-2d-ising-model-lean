@@ -76,10 +76,34 @@ section Frobenius
 
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
 
+omit [DecidableEq n] in
+/-- `i` 以外の項が全て `0` なら、`K` の有限和は `i` の項に等しい（項の個数の帰納法）。 -/
+private theorem real_or_complex_sum_with_single_nonzero_term (f : n → 𝕂) (i : n) (h : ∀ k, k ≠ i → f k = 0) :
+    ∑ k, f k = f i := by
+  classical
+  have hzero : ∀ s : Finset n, (∀ k ∈ s, f k = 0) → ∑ k ∈ s, f k = 0 := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => intro _; rw [Finset.sum_empty]
+    | insert a t ha ih =>
+        intro hs
+        rw [Finset.sum_insert ha, hs a (Finset.mem_insert_self a t), ih fun k hk => hs k (Finset.mem_insert_of_mem hk)]
+        real_or_complex_by_components
+  rw [← Finset.add_sum_erase Finset.univ f (Finset.mem_univ i), hzero _ fun k hk => h k (Finset.ne_of_mem_erase hk)]
+  real_or_complex_by_components
+
 /-- 人手 Step 1: `m ≥ 1` について `‖A^m‖ ≤ ‖A‖^m`（`m` についての帰納法）。 -/
 theorem norm_matrix_pow_le (A : Matrix n n 𝕂) : ∀ m : ℕ, 1 ≤ m → ‖A ^ m‖ ≤ ‖A‖ ^ m
   | 0, h => absurd h (by norm_num)
-  | 1, _ => by rw [pow_one, pow_one]                         -- `m = 1` のときは等号
+  | 1, _ => by
+    -- `m = 1` のときは `A^1 = A^0A = IA = A` で等号
+    have h1 : A ^ 1 = A := by
+      ext i j
+      rw [pow_succ, pow_zero, Matrix.mul_apply, real_or_complex_sum_with_single_nonzero_term _ i]
+      · rw [Matrix.one_apply_eq]; real_or_complex_by_components
+      · intro k hk
+        rw [Matrix.one_apply_ne hk.symm]; real_or_complex_by_components
+    rw [h1, pow_one]
   | m + 2, _ =>
     calc ‖A ^ (m + 2)‖
         = ‖A ^ (m + 1) * A‖ := by rw [pow_succ A (m + 1)]  -- `A^{m+1} = A^mA`
@@ -88,10 +112,17 @@ theorem norm_matrix_pow_le (A : Matrix n n 𝕂) : ∀ m : ℕ, 1 ≤ m → ‖A
           mul_le_mul_of_nonneg_right (norm_matrix_pow_le A (m + 1) (by omega)) (norm_nonneg _)  -- 帰納法の仮定
       _ = ‖A‖ ^ (m + 2) := (pow_succ _ _).symm               -- 冪の定義
 
+/-- `|(1/m!)_K| = 1/m!`（`(1/m!)_K` は実数 `1/m! ≥ 0` の `K` での値）。 -/
+theorem real_or_complex_norm_inv_factorial (m : ℕ) : ‖((Nat.factorial m : 𝕂))⁻¹‖ = ((Nat.factorial m : ℝ))⁻¹ := by
+  have h0 : (0 : ℝ) ≤ (Nat.factorial m : ℝ) :=
+    inclusion_zz_to_rr_zero.symm.trans_le (inclusion_zz_to_rr_is_monotone_natCast 0 _ (Nat.zero_le _))
+  rw [← RCLike.ofReal_natCast, ← RCLike.ofReal_inv, RCLike.norm_ofReal,
+    (real_abs_of_nonneg_and_of_neg _).1 (inv_nonneg.2 h0)]
+
 /-- 人手 Step 2 の項の等式: `‖(1/m!)A^m‖ = (1/m!)‖A^m‖`（`matrix_norm_triangle_inequality` (2)、`|1/m!| = 1/m!`）。 -/
 theorem norm_matrix_exp_term (A : Matrix n n 𝕂) (m : ℕ) :
     ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ = ‖A ^ m‖ / (Nat.factorial m : ℝ) := by
-  rw [matrix_norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]
+  rw [matrix_norm_smul, real_or_complex_norm_inv_factorial, inv_mul_eq_div]
 
 /-- 人手 Step 2 の 6 行の鎖: `∑_{m=0}^{N}‖(1/m!)A^m‖ ≤ ‖I‖ + E(‖A‖) = M_A`。 -/
 theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
@@ -147,14 +178,14 @@ theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
   refine ⟨?_, fun N => ?_, ?_⟩
   · -- (1): 和 `∑'` は部分和の極限
     rw [hexp]
-    exact hsum.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
+    exact tendsto_iff_norm_sub_tendsto_zero.2 hcompl.2.1
   · -- Step 4 の有限和: `matrix_norm_triangle_inequality` (3) を繰り返し用いる、と Step 2 の評価
     have hfinite (s : Finset ℕ) :
         ‖∑ m ∈ s, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
           ≤ ∑ m ∈ s, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by
       classical
       induction s using Finset.induction_on with
-      | empty => simp
+      | empty => rw [Finset.sum_empty, Finset.sum_empty, matrix_norm_of_zero_matrix]
       | @insert m s hm ih =>
           simp only [Finset.sum_insert hm]
           exact (matrix_norm_add_le _ _).trans (add_le_add_right ih _)
@@ -168,9 +199,16 @@ theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
         = ‖∑' m : ℕ, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by rw [hexp]
       _ ≤ ∑' m : ℕ, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := hcompl.2.2   -- `matrix_completeness` (2) の後半
       _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ :=
-          Real.tsum_le_of_sum_range_le (fun _ => norm_nonneg _) fun k =>
+          le_of_tendsto' hnorm.hasSum.tendsto_sum_nat fun k =>
             (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
               fun _ _ _ => norm_nonneg _).trans (sum_norm_matrix_exp_term_le A k)
+
+/-- `def_exp` (1) の級数 `exp(A) = Σ_{m=0}^{∞} (1/m!)A^m` を Lean の収束する和で述べた形（`matrix_completeness` (2) を
+`matrix_exp_series_converges` の Step 2 の級数へ当てる）。 -/
+theorem matrix_exp_hasSum (A : Matrix n n 𝕂) :
+    HasSum (fun m : ℕ => ((Nat.factorial m : 𝕂))⁻¹ • A ^ m) (NormedSpace.exp A) := by
+  rw [matrix_exp_eq_tsum]
+  exact ((matrix_completeness (𝕂 := 𝕂) (n := n)).2 _ (summable_norm_matrix_exp_term A)).1.hasSum
 
 /-- **`def_exp`** (1) の `exp(A) := lim_{N→∞} S_N(A)`: 部分和 `S_N(A)` は `exp(A)` へ収束する。
 本文はこの極限が在ることを `matrix_exp_series_converges` (1) で示すので、その (1) を引く。 -/
