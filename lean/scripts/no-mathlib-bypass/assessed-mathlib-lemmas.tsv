@@ -1,0 +1,2318 @@
+AddCommMagma.to_isCommutative	R	実数の公理: 足し算と掛け算の交換法則
+AddGroup.addLeftReflectLE_of_addLeftMono	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+AddGroup.existsAddOfLE	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+AddGroup.existsAddOfLE	Z	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+AddGroup.toOrderedSub	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+AddLeftCancelSemigroup.toIsLeftCancelAdd	-	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+AddLeftCancelSemigroup.toIsLeftCancelAdd	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+AddMonoidHom.instAddMonoidHomClass	K,R	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+AddMonoidHomClass.toAddHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+AddMonoidHomClass.toZeroHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+AddRightCancelSemigroup.toIsRightCancelAdd	Z	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+AddSemigroup.to_isAssociative	R	実数の公理: 足し算と掛け算の結合法則
+And.left	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+And.right	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+BddAbove.mono	R	実数の完備性と数列の極限: 上に有界な実数の集合の上限の存在と性質（`set_and_algebra_notation`）
+BorelSpace.opensMeasurable	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+CharP.cast_eq_zero	R	実数の公理: 自然数の 0 を実数とみなすと 0 である
+CharP.ofCharZero	R	実数の公理: 異なる自然数を実数とみなしたものは異なる（1 は正なので、和も正である）
+CharZero.NeZero.two	R	実数の公理: 異なる自然数を実数とみなしたものは異なる（1 は正なので、和も正である）
+Classical.choose_spec	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.choose_spec	K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.choose_spec	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.choose_spec	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.choose_spec	s(s(R))	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.choose_spec	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.not_not	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.not_not._simp_2	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Classical.or_iff_not_imp_left	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+CommMagma.to_isCommutative	R	実数の公理: 足し算と掛け算の交換法則
+Commute.all	R	実数の公理: 掛け算の交換法則と結合法則
+Commute.eq	mC	定義の展開: 可換であることは AB = BA である
+Commute.mul_self_sub_mul_self_eq'	R	実数の公理: 自然数乗の定義と、指数についての帰納法・交換法則・分配法則
+Commute.refl	mC	定義の展開: 可換であることは AB = BA である
+Commute.symm	mC	定義の展開: 可換であることは AB = BA である
+CompactIccSpace.isCompact_Icc	R	本文が証明せずに使う性質: 有界閉区間の上の連続関数が有界で一様に連続であること（`remark_real_analysis_escape_point`）
+Complex.I_im	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.conj_im	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.dist_eq	-	定義の展開: 複素数の絶対値は、実部と虚部の二乗の和の平方根である
+Complex.eta	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.exp_eq_exp_ℂ	-	定義の展開: mathlib の二つの指数関数（複素数のものと級数で定めたもの）は同じ級数の和である
+Complex.exp_mul_I	-	本文が証明せずに使う性質: オイラーの公式の具体版の中だけで使う（`real_cos_sin_and_pi_used_without_proof`）
+Complex.ext	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.instCharZero	-	定義の展開: 自然数 n の像は対 (n, 0) で、異なる自然数の像は成分が異なる
+Complex.instT2Space	-	定義の展開: 複素数の列の収束は、実部と虚部の列の収束である
+Complex.mk_eq_add_mul_I	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.mul_im	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.mul_re	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.normSq_mk	-	定義の展開: 複素数の絶対値は、実部と虚部の二乗の和の平方根である
+Complex.normSq_nonneg	-	定義の展開: 複素数の絶対値は、実部と虚部の二乗の和の平方根である
+Complex.norm_def	-	定義の展開: 複素数の絶対値は、実部と虚部の二乗の和の平方根である
+Complex.ofRealHom_eq_coe	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.ofReal_cos	-	本文が証明せずに使う性質: オイラーの公式の具体版の中だけで使う（`real_cos_sin_and_pi_used_without_proof`）
+Complex.ofReal_intCast	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.ofReal_natCast	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.ofReal_neg	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.ofReal_ofNat	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.ofReal_one	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.ofReal_re	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.ofReal_sin	-	本文が証明せずに使う性質: オイラーの公式の具体版の中だけで使う（`real_cos_sin_and_pi_used_without_proof`）
+Complex.ofReal_zero	-	定義の展開: 実数 x の像は対 (x, 0) で、0・1・自然数・符号の像は成分ごとに等しい
+Complex.star_def	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.zero_im	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+Complex.zero_re	-	定義の展開: 複素数は実部と虚部の対で、和・積・共役・0・i は成分で定める
+ConditionallyCompleteLinearOrder.toCompactIccSpace	R	本文が証明せずに使う性質: 有界閉区間の上の連続関数が有界で一様に連続であること（`remark_real_analysis_escape_point`）
+Continuous.add	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.add	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.aestronglyMeasurable	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+Continuous.comp	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.comp	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.comp'	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.comp'	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.comp_continuousOn'	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.const_add	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.const_mul	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.continuousAt	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.continuousOn	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.continuousOn	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.div	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.div_const	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.div_const	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.fun_pow	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.intervalIntegrable	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+Continuous.inv₀	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.mul	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.mul	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.pow	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.pow	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.prodMk	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.sqrt	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.sqrt	s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Continuous.sub	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.add	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.comp'	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.const_mul	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.continuousWithinAt	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.div	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.fun_neg	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.fun_pow	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.mul	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousAt.sub	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousMul.to_continuousSMul	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+ContinuousOn.add	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.comp	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.comp_continuous	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.congr	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.div	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.div	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.fun_sub	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.intervalIntegrable	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+ContinuousOn.mono	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+ContinuousOn.sub	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Decidable.byContradiction	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Decidable.not_not._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Decidable.of_not_not	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Distrib.leftDistribClass	-	集合・写像・自然数・整数: 自然数・整数の分配法則
+Distrib.leftDistribClass	R	実数の公理: 分配法則
+Distrib.leftDistribClass	Z	集合・写像・自然数・整数: 自然数・整数の分配法則
+Distrib.rightDistribClass	R	実数の公理: 分配法則
+Distrib.rightDistribClass	Z	集合・写像・自然数・整数: 自然数・整数の分配法則
+DistribMulActionSemiHomClass.toAddMonoidHomClass	s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+DistribMulActionSemiHomClass.toAddMonoidHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+EMetricSpace.metrizableSpace	K	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+EMetricSpace.metrizableSpace	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+Eq.ge	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.ge	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.le	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.propIntro	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	mK	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	mR	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	s(Z)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	s(mC)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	s(s(R))	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.symm	vR	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	mK	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	mR	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	s(mC)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	s(s(R))	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Eq.trans_le	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Equiv.apply_eq_iff_eq	s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.apply_symm_apply	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.apply_symm_apply	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Equiv.apply_symm_apply	s(C)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Equiv.apply_symm_apply	s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.bijective	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.bijective	s(C)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Equiv.bijective	s(R)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.bijective	s(Z)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.bijective	s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.bijective	s(s(R)),s(s(R)+s(s(R)))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.injective	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.injective	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Equiv.injective	s(Z)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.injective	s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.sum_comp	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Equiv.sum_comp	C,s(C)	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Equiv.sum_comp	C,s(Z)	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Equiv.sum_comp	C,s(s(s(R)))	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Equiv.sum_comp	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Equiv.sum_comp	mC,s(Z)	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Equiv.surjective	s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.symm_apply_apply	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.symm_apply_apply	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Equiv.symm_apply_apply	s(C)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Equiv.symm_apply_apply	s(Z)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Equiv.symm_apply_apply	s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+EuclideanDomain.toMulDivCancelClass	R	実数の公理: 0 でない数には逆数があり、0 と 1 は異なる
+EuclideanSpace.norm_eq	K	定義の展開: 行列とベクトルのノルムは、成分の絶対値の二乗の和の平方根である
+Even.add_one	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Even.neg_one_pow	R	実数の公理: 自然数乗の定義と、指数についての帰納法・交換法則・分配法則
+Even.pow_nonneg	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+Even.two_dvd	Z	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Exists.choose_spec	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Exists.choose_spec	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Exists.choose_spec	s(mC)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Exists.nonempty	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ExistsUnique.unique	R	論理: ただ一つ存在することの定義と、等しいものは以下であること
+Filter.Eventually.of_forall	-	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.Eventually.of_forall	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.EventuallyEq.deriv	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+Filter.EventuallyEq.deriv_eq	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+Filter.Tendsto.add	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.add_const	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.cauchySeq	R	実数の完備性と数列の極限: 極限の一意性と、収束列がコーシー列であること（`set_and_algebra_notation`）
+Filter.Tendsto.comp	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.Tendsto.congr	C	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+Filter.Tendsto.congr	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.Tendsto.congr	mC	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+Filter.Tendsto.congr'	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.Tendsto.congr'	mC	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+Filter.Tendsto.const_add	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.const_mul	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.mul	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.mul_const	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.pow	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.sub	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.Tendsto.sub_const	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+Filter.atTop_neBot	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+Filter.eventually_ge_atTop	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+Filter.eventually_gt_atTop	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+Filter.eventually_of_mem	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.mp_mem	-	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.mp_mem	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.tendsto_add_atTop_iff_nat	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.tendsto_add_atTop_nat	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+Filter.tendsto_atTop_atTop	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+Filter.univ_mem'	-	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Filter.univ_mem'	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+Fin.append_left	C	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Fin.append_left	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Fin.append_right	C	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Fin.append_right	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Fin.castSucc_castPred	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_injective	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_le_castSucc_iff	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_lt_castSucc_iff	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_lt_last	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_lt_last._simp_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_ne_last	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_ne_last._simp_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_succ	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.castSucc_succAbove_castSucc	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.cons_snoc_eq_snoc_cons	s(s(R))	集合・写像・自然数・整数: 有限の列の先頭と末尾に元を足す順序
+Fin.cons_zero	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.eq_castSucc_or_eq_last	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.ext	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.fin_one_eq_zero	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.instNeZeroHAddNatOfNat_mathlib_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.isEmpty'	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Fin.isLt	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.is_lt._simp_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.le_last	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.mk.congr_simp	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+Fin.mk_lt_mk	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.ne_of_gt	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.ne_of_lt	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.ofNat._proof_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.one_eq_zero_iff._simp_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.pos	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.prod_univ_castSucc	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.prod_univ_castSucc	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.prod_univ_one	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.prod_univ_one	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.prod_univ_three	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.prod_univ_zero	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.revPerm_apply	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.rev_injective	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.rev_rev	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.snoc_castSucc	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.snoc_init_self	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.snoc_last	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.subsingleton_one	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Fin.succAbove_of_castSucc_lt	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.succAbove_of_le_castSucc	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.succ_last	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.succ_ne_zero	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.succ_pred	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.sum_univ_add	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fin.sum_univ_castSucc	-	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_castSucc	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_castSucc	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_castSucc	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_eq_sum_range	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fin.sum_univ_eq_sum_range	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Fin.sum_univ_eq_sum_range	Z	集合・写像・自然数・整数: 自然数・整数の有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Fin.sum_univ_eq_sum_range	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fin.sum_univ_four	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_four	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_one	-	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_one	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_one	K	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_one	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_one	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_succ	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_succ	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_three	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_two	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_two	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_two	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_zero	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_zero	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.sum_univ_zero	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fin.val_add_one_le_of_lt	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.val_castSucc	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.val_congr	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.val_eq_zero	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.val_fin_lt._simp_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.val_last	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.val_zero	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.zero_eq_one_iff._simp_1	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.zero_le	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Fin.zero_ne_one	-	集合・写像・自然数・整数: 1 から n までの番号の、値・大小・端の番号・一つずらした番号の規則
+Finset.HasAntidiagonal.mem_antidiagonal	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.Icc_eq_empty	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.Icc_eq_empty_of_lt	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.Ico_add_one_right_eq_Icc	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk	mK	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.Nonempty.cons_induction	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.Nonempty.cons_induction	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Finset.abs_sum_le_sum_abs	Z	集合・写像・自然数・整数: 自然数・整数の有限和の項の個数についての帰納法と、不等式を足し合わせること
+Finset.add_sum_erase	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.add_sum_erase	K	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.add_sum_erase	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.add_sum_erase	vC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.attach_eq_univ	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.card_empty	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_eq_zero	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_filter	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_filter_le	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_image_of_injective	Z	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_image_of_injective	Z,s(s(R))	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_image_of_injective	s(Z)	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_insert_of_notMem	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_insert_of_notMem	s(Z)	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_le_card	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_le_univ	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_le_univ	s(Z)	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_map	s(Z)	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_pair	R	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_range	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_univ	-	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_univ	s(Z)	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.card_univ	s(s(R))	集合・写像・自然数・整数: 有限集合の元の個数
+Finset.coe_insert	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.coe_subset	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.cons_eq_insert	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.disjoint_left	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_empty_of_forall_notMem	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_empty_or_nonempty	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_of_subset_of_card_le	Z	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_univ_iff_forall	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_univ_iff_forall	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_univ_of_card	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_univ_of_card	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.eq_univ_of_forall	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.ext	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.ext	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.filter_congr	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.filter_mem_eq_of_subset	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.filter_true	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.finite_toSet	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Finset.forall_mem_insert	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.image_insert	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.induction_on	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.insert_erase	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.map_eq_image	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.map_univ_equiv	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_Icc	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_Icc	Z	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_Ico	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_biUnion	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_coe	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_cons	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_erase	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_erase	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_erase._simp_1	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_filter	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_filter	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_filter._simp_1	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_image	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_image	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Finset.mem_image	Z	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_image	Z,s(s(R))	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_image	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_image._simp_1	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert._simp_1	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert._simp_1	R	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert._simp_1	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert_of_mem	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert_self	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_insert_self	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_map	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_map_equiv	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_map_mk._simp_1	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_product	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_range	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_sdiff	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_sigma	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_singleton	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_singleton._simp_1	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_singleton._simp_1	R	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_singleton_self	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_union	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_univ	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_univ	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_univ._simp_1	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.mem_univ._simp_1	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.min'_le	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.min'_mem	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.ne_of_mem_erase	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.noncommProd_congr	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.noncommProd_congr._proof_1	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.noncommProd_empty	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.noncommProd_insert_of_notMem	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.nonempty_iff_ne_empty	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.notMem_empty	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.notMem_empty	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.notMem_empty._simp_1	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.notMem_erase	s(Z)	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.notMem_range_self	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.not_nonempty_empty	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.pair_comm	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.prod_congr	-	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.prod_congr	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.prod_congr	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.prod_cons	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.prod_const	-	集合・写像・自然数・整数: 同じ数を個数の回数だけ掛けたものは自然数乗であること
+Finset.prod_empty	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.prod_empty	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.prod_erase_mul	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.prod_insert	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.prod_singleton	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.range_eq_Ico	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.range_subset_range	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.subset_insert	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.subset_univ	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.subset_univ._simp_1	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.sum_Icc_succ_top	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_Ico_add'	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_Ico_eq_sub	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_Ico_eq_sub	mK	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_Ico_eq_sum_range	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_Ico_eq_sum_range	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_Ico_eq_sum_range	mR	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_Ico_reflect	Z	集合・写像・自然数・整数: 自然数・整数の有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_Ico_succ_top	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_add_distrib	Z	集合・写像・自然数・整数: 自然数・整数の有限和の項の個数についての帰納法と、足し算の計算
+Finset.sum_apply	-	定義の展開: 関数の有限和は、値ごとの有限和である
+Finset.sum_apply	vC	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Finset.sum_attach	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_attach	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_biUnion	mK	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_coe_sort	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_coe_sort	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_coe_sort	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_congr	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	C,s(Z)	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	C,s(s(R))	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	C,s(s(s(R)))	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	K	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	R,s(R)	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	R,s(Z)	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	R,s(s(R))	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	Z	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	mC,s(Z)	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	mR	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_congr	vC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_cons	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_cons	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_cons	vC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_const_zero	R	実数の公理: 有限和の項の個数についての帰納法と、足し算の計算
+Finset.sum_empty	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_empty	K	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_empty	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_empty	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_empty	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_empty	vC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_eq_sum_Ico_succ_bot	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_eq_sum_Ico_succ_bot	mR	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_eq_zero	R	実数の公理: 有限和の項の個数についての帰納法と、足し算の計算
+Finset.sum_eq_zero_iff_of_nonneg	R	実数の公理: 有限和の項の個数についての帰納法と、不等式を足し合わせること
+Finset.sum_erase_add	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_filter	Z	集合・写像・自然数・整数: 自然数・整数の有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_filter_add_sum_filter_not	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_induction_nonempty	mC	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Finset.sum_insert	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_insert	K	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_insert	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_insert	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_insert	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_insert	vC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_ite_eq'	Z	集合・写像・自然数・整数: 自然数・整数の有限和の項の個数についての帰納法と、足し算の計算
+Finset.sum_le_sum	Z	集合・写像・自然数・整数: 自然数・整数の有限和の項の個数についての帰納法と、不等式を足し合わせること
+Finset.sum_le_sum_of_subset_of_nonneg	R	実数の公理: 有限和の項の個数についての帰納法と、不等式を足し合わせること
+Finset.sum_mul_sum	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_nonneg	R	実数の公理: 有限和の項の個数についての帰納法と、不等式を足し合わせること
+Finset.sum_nonneg	Z	集合・写像・自然数・整数: 自然数・整数の有限和の項の個数についての帰納法と、不等式を足し合わせること
+Finset.sum_pair	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_pos'	R	実数の公理: 有限和の項の個数についての帰納法と、不等式を足し合わせること
+Finset.sum_product	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_product	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_product	mK	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_product'	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_range	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_add_sum_Ico	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_range_one	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_one	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_one	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_one	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_one	mR	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_sub	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_range_succ	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ	Z	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ	mR	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ'	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ'	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_succ'	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_range_zero	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_sdiff	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.sum_sdiff	mK	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_sigma'	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_singleton	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_singleton	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_singleton	mC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_singleton	mK	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_singleton	vC	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Finset.sum_sub_distrib	Z	集合・写像・自然数・整数: 自然数・整数の有限和の項の個数についての帰納法と、足し算の計算
+Finset.sum_subtype	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_subtype	C,R	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Finset.sum_union_inter	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Finset.univ_eq_empty	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.univ_nonempty	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Finset.univ_unique	-	集合・写像・自然数・整数: 有限集合の元であること・部分集合・和集合・像などの定義と、元の追加についての帰納法
+Fintype.card_coe	Z	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_congr	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_congr'	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_eq_zero_iff	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_fin	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_fun	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_fun	s(R)	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_le_of_injective	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_le_of_injective	s(Z)	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_ne_zero	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_ne_zero	s(C)	集合・写像・自然数・整数: 空でない有限集合の元の個数は 0 でない
+Fintype.card_ne_zero	s(s(s(R)))	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_of_bijective	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_of_subtype	R	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_pi	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_pos	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_pos_iff	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_prod	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.card_unique	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.complete	-	集合・写像・自然数・整数: 有限集合の元の個数
+Fintype.sum_bijective	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_bijective	C,s(Z)	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_bijective	C,s(s(R))	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_bijective	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_bijective	mC,s(Z)	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_bijective	vC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_empty	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fintype.sum_equiv	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_equiv	C,s(s(R)),s(s(s(R)))	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_equiv	C,s(s(s(R))),s(s(s(R))+s(s(s(R))))	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_equiv	Z	集合・写像・自然数・整数: 自然数・整数の有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Fintype.sum_equiv	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_prod_type	C	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_prod_type	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Fintype.sum_prod_type	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_prod_type'	C,s(s(R)),s(s(s(R)))	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_prod_type'	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Fintype.sum_prod_type'	R,s(R),s(s(R))	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Fintype.sum_prod_type'	mC	定義の展開: 有限和と有限積は番号の集合だけで決まるので、番号の付け替えと、番号の集合を分けることができる
+Fintype.sum_prod_type_right	R	実数の公理: 有限和の番号の付け替え・分け方・二重の和の順序で、足し算の交換法則・結合法則・分配法則と、項の個数についての帰納法による
+Fintype.sum_unique	C	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fintype.sum_unique	C,s(s(s(R)))	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Fintype.sum_unique	R	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+FloorSemiring.instCharZero	R	実数の公理: 異なる自然数を実数とみなしたものは異なる（1 は正なので、和も正である）
+Function.Bijective.comp	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Bijective.comp	s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Bijective.comp	s(s(R)),s(s(R)+s(s(R)))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Injective.comp	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Injective.comp	s(Z)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Injective.eq_iff	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Injective.eq_iff	s(Z)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Injective.injOn	Z,s(s(R))	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Injective.ne	s(Z)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.Involutive.injective	s(Z)	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.comp_apply	vC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.injective_id	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.iterate_succ	vC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.iterate_succ_apply	vC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.iterate_succ_apply'	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.iterate_succ_apply'	mK	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.ne_iff	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.onFun.eq_1	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+Function.sometimes_spec	vC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.update_apply	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.update_apply	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.update_congr	mC	集合・写像・自然数・整数: 写像の合成・一対一・逆写像・列のつなぎ方・一点での値の取り替えの定義
+Function.update_eq_self	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.update_eq_self_iff	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.update_idem	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.update_of_ne	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+Function.update_self	-	集合・写像・自然数・整数: 写像の合成・一対一・逆写像と、一点での値の取り替えの定義
+GroupWithZero.toMulDivCancelClass	R	実数の公理: 0 でない数には逆数があり、0 と 1 は異なる
+GroupWithZero.toNontrivial	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 が異なること
+GroupWithZero.toNontrivial	R	実数の公理: 0 でない数には逆数があり、0 と 1 は異なる
+HasDerivAt.add	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.add_const	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.comp	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.congr_deriv	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.congr_of_eventuallyEq	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.congr_simp	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+HasDerivAt.const_add	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.const_mul	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.continuousAt	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.deriv	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.div	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.div_const	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.inv	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.log	-	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.mul	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.mul_const	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.neg	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.pow	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.sqrt	-	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.sub	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasDerivAt.sub_const	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+HasSolidNorm.orderClosedTopology	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+HasSum.summable	mK	定義の展開: 級数の和は、部分和の極限である
+HasSum.tendsto_sum_nat	R	実数の完備性と数列の極限: 級数の和は部分和の極限で、非負の項の級数は部分和が上に有界なら収束すること（`set_and_algebra_notation`）
+HasSum.tendsto_sum_nat	mC	定義の展開: 級数の和は、部分和の極限である
+HasSum.tsum_eq	K	定義の展開: 級数の和は、部分和の極限である
+HasSum.tsum_eq	mC	定義の展開: 級数の和は、部分和の極限である
+HasSum.tsum_eq	mK	定義の展開: 級数の和は、部分和の極限である
+Iff.mp	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Iff.mpr	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Iff.of_eq	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Iff.rfl	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Iff.symm	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Iff.trans	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Int.add_one_le_iff	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.add_one_le_of_lt	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.add_sub_cancel	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.card_Icc	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.cast_eq_one	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_eq_zero	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_inj._simp_1	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_injective	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_natCast	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_ne_zero	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_neg	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_negSucc	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_ofNat	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.cast_one	C	定義の展開: 自然数の像は、1 を足し合わせた数である
+Int.cast_zero	C	定義の展開: 自然数の像は、1 を足し合わせた数である
+Int.cast_zero	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Int.eq_zero_of_abs_lt_dvd	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.even_or_odd	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Int.induction_on	-	集合・写像・自然数・整数: 自然数・整数についての帰納法
+Int.instAddLeftMono	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.instCharZero	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.instIsCancelMulZero	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.instIsOrderedAddMonoid	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.instIsStrictOrderedRing	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.instNeZeroOfNatOfNat	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.instNontrivial	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.instZeroLEOneClass	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Int.lt_mul_ediv_self_add	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.lt_or_gt_of_ne	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.max_def	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.mul_ediv_self_le	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.natCast_add	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.natCast_ediv	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.natCast_mul	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.natCast_ne_zero	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.natCast_nonneg	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.natCast_succ	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.negSucc_eq	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.negSucc_lt_zero	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.neg_neg	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.not_even_iff_odd	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Int.not_odd_iff_even	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Int.ofNat_le	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.ofNat_sub	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.one_nonneg	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.sub_add_cancel	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.sub_eq_zero_of_eq	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.sub_nonneg_of_le	-	集合・写像・自然数・整数: 整数の足し算・掛け算・大小と、割り算の商の定義
+Int.toNat_eq_max	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.toNat_le._simp_1	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Int.toNat_of_nonneg	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+IntervalIntegrable.sub	R	本文が証明せずに使う性質: 積分の線型性と単調性（`remark_real_analysis_facts_R3_R4`）
+IsAddCommutative.is_comm	R	実数の公理: 足し算と掛け算の交換法則
+IsBoundedSMul.continuousSMul	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsCancelMulZero.toIsLeftCancelMulZero	-	集合・写像・自然数・整数: 自然数・整数の0 でない数の積は 0 でないこと
+IsCancelMulZero.toIsLeftCancelMulZero	R	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+IsCancelMulZero.toIsRightCancelMulZero	Z	集合・写像・自然数・整数: 自然数・整数の0 でない数の積は 0 でないこと
+IsCompact.exists_bound_of_continuousOn	R,s(R)	本文が証明せずに使う性質: 有界閉区間の上の連続関数が有界で一様に連続であること（`remark_real_analysis_escape_point`）
+IsCompact.prod	R	本文が証明せずに使う性質: 有界閉区間の上の連続関数が有界で一様に連続であること（`remark_real_analysis_escape_point`）
+IsCompact.uniformContinuousOn_of_continuous	R	本文が証明せずに使う性質: 有界閉区間の上の連続関数が有界で一様に連続であること（`remark_real_analysis_escape_point`）
+IsDomain.toIsCancelMulZero	R	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+IsDomain.to_noZeroDivisors	-	集合・写像・自然数・整数: 自然数・整数の0 でない数の積は 0 でないこと
+IsDomain.to_noZeroDivisors	R	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+IsEmpty.forall_iff	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT	-	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono	-	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+IsModuleTopology.toContinuousSMul	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsMulCommutative.is_comm	R	実数の公理: 足し算と掛け算の交換法則
+IsOpen.mem_nhds	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+IsOrderedAddMonoid.toAddLeftMono	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsOrderedAddMonoid.toAddLeftMono	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsOrderedCancelAddMonoid.toAddLeftReflectLE	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsOrderedRing.toMulPosMono	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsOrderedRing.toMulPosMono	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsOrderedRing.toPosMulMono	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsOrderedRing.toPosMulMono	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsOrderedRing.toZeroLEOneClass	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT	-	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+IsRightCancelAdd.addRightReflectLE_of_addRightReflectLT	Z	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+IsRightCancelAdd.addRightStrictMono_of_addRightMono	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+IsScalarTower.nnrat	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+IsSemitopologicalRing.toContinuousNeg	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+IsSemitopologicalRing.toIsSemitopologicalSemiring	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+IsSemitopologicalSemiring.toContinuousAdd	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+IsSemitopologicalSemiring.toSeparatelyContinuousMul	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+IsStrictOrderedRing.noZeroDivisors	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsStrictOrderedRing.toCharZero	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsStrictOrderedRing.toIsOrderedRing	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsStrictOrderedRing.toIsOrderedRing	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsStrictOrderedRing.toIsOrderedRing	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsStrictOrderedRing.toMulPosStrictMono	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsStrictOrderedRing.toPosMulStrictMono	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsStrictOrderedRing.toPosMulStrictMono	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsStrictOrderedRing.toZeroLEOneClass	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+IsStrictOrderedRing.toZeroLEOneClass	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+IsTopologicalAddGroup.to_continuousSub	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsTopologicalDivisionRing.toContinuousInv₀	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsTopologicalDivisionRing.toIsTopologicalRing	C	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+IsTopologicalDivisionRing.toIsTopologicalRing	K	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+IsTopologicalDivisionRing.toIsTopologicalRing	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsTopologicalRing.toIsSemitopologicalRing	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsTopologicalRing.toIsTopologicalSemiring	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsTopologicalSemiring.toContinuousMul	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsTopologicalSemiring.toIsModuleTopology	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+IsUnit.unit_spec	C	定義の展開: 可逆な行列は、逆行列との組として持ち、両側からの積が単位行列である
+IsUnit.unit_spec	mC	定義の展開: 可逆な行列は、逆行列との組として持ち、両側からの積が単位行列である
+LE.le.eq_or_lt	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LE.le.lt_or_eq	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LE.le.lt_or_eq	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LE.le.trans	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LE.le.trans	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LE.le.trans_eq	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LT.lt.le	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LT.lt.le	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LT.lt.ne	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LT.lt.ne	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LT.lt.ne'	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LT.lt.ne'	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+LT.lt.trans	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+Lean.Data.AC.Context.eq_of_norm	-	集合・写像・自然数・整数: 自然数・整数の足し算と掛け算の交換法則と結合法則
+Lean.Data.AC.Context.eq_of_norm	R	実数の公理: 足し算と掛け算の交換法則と結合法則
+Lean.Omega.Constraint.addEquality_sat	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Constraint.addInequality_sat	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Constraint.combine_sat'	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Constraint.not_sat'_of_isImpossible	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Decidable.and_not_or_not_and_of_not_iff	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Decidable.or_not_not_of_not_and	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Fin.lt_or_gt_of_ne	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.add_congr	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.le_of_not_lt	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.lt_of_not_le	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.mul_congr	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.neg_congr	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.ofNat_congr	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.ofNat_le_of_le	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.ofNat_lt_of_lt	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.ofNat_mul_nonneg	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.ofNat_sub_dichotomy	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.ofNat_sub_sub	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.Int.sub_congr	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.add_eval	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_0	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_1	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_2	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_3	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_4	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_5	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_6	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_7	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.coordinate_eval_8	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.mul_eval	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.neg_eval	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.LinearCombo.sub_eval	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.and_not_not_of_not_or	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.combo_sat'	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.ite_disjunction	Z	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.Omega.tidy_sat	-	集合・写像・自然数・整数: 自然数と整数の一次の等式・不等式を判定する 戦術 omega が作る、係数の四則と大小の規則
+Lean.injEq_helper	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+LinearOrder.supConvergenceClass	R	実数の完備性と数列の極限: 上に有界な単調な列は上限に収束すること（`set_and_algebra_notation`）
+LinearOrderedCommMonoidWithZero.toIsBotZeroClass	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+List.get_mem	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.length_flatMap	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.map_const'	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.mem_cons	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.mem_cons._simp_1	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.mem_flatMap	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.mem_iff_get	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.not_mem_nil	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.not_mem_nil._simp_1	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+List.sum_replicate	-	集合・写像・自然数・整数: 有限の列の長さ・元・並べ方の規則
+Mathlib.Meta.Finset.range_succ'	-	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Mathlib.Meta.Finset.range_zero'	-	定義の展開: 有限和と有限積は、番号の順に一項ずつ足す・掛ける
+Mathlib.Meta.NormNum.Finset.sum_empty	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsInt.neg_to_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsInt.of_raw	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsInt.of_raw	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsInt.to_isNat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsInt.to_isNat	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsInt.to_isRat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsInt.to_raw_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsInt.to_raw_eq	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNNRat.den_nz	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNNRat.of_raw	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNNRat.to_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNNRat.to_isNat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNNRat.to_isRat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNNRat.to_raw_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNat.of_raw	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNat.of_raw	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNat.of_raw	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNat.raw_refl	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNat.to_eq	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNat.to_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNat.to_isInt	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNat.to_isInt	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNat.to_isNNRat	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNat.to_isNNRat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNat.to_raw_eq	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNat.to_raw_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsNat.to_raw_eq	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNatPowT.bit0	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNatPowT.bit1	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNatPowT.run	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsNatPowT.trans	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.IsRat.den_nz	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsRat.neg_to_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsRat.of_raw	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsRat.to_isInt	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsRat.to_isNNRat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.IsRat.to_raw_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.instAtLeastTwo	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.intPow_negOfNat_bit0	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.intPow_negOfNat_bit1	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isInt_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_add	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isInt_eq_false	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_eq_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_lt_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_mul	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isInt_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_neg	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isInt_pow	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_sub	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isInt_sub	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNNRat_abs_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_abs_nonneg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_div	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNNRat_div	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_divNat	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNNRat_eq_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_inv_pos	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNNRat_inv_pos	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_lt_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_mul	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNNRat_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_nnratCast	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_ofScientific_of_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNNRat_pow	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_abs_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_abs_nonneg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_add	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_add	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_eq_false	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_eq_false	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_eq_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_eq_true	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_factorial	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_intCast	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_le_false	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_le_false	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_le_true	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_le_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_lt_true	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_lt_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_lt_true	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_mul	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_mul	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_natCast	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_natCast	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_natMod	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_natSucc	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_ofNat	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_ofNat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isNat_ofNat	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_pow	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.isNat_pow	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_div	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_eq_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_le_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_lt_true	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_pow	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.isRat_sub	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.NormNum.natPow_one	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.natPow_zero	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.one_natPow	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.NormNum.zero_natPow	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.Positivity.abs_pos_of_ne_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.Positivity.div_nonneg_of_nonneg_of_pos	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.Positivity.pos_of_isNNRat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.Positivity.pos_of_isNat	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Meta.Positivity.pos_of_isNat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Meta.Positivity.pos_of_isNat	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.CancelDenoms.add_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.CancelDenoms.derive_trans	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.CancelDenoms.div_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.CancelDenoms.mul_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.CancelDenoms.neg_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.CancelDenoms.pow_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.CancelDenoms.sub_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.atom_eq_eval	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.atom_eq_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.cons_eq_div_of_eq_div'	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.cons_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.cons_ne_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.div_eq_eval	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.div_eq_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.div_eq_eval₁	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.div_eq_eval₂	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.div_eq_eval₃	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.eval_cons	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.eval_cons	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval_cons_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.inv_eq_eval	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.inv_eq_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₁	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.one_div_eq_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.one_eq_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.NF.pow_eq_eval	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.eq_div_of_subst	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.subst_add	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.subst_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.subst_sub	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.zpow'_ofNat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.FieldSimp.zpow'_one	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.FieldSimp.zpow'_one	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.add_lt_of_le_of_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.add_lt_of_neg_of_le	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.add_lt_of_neg_of_le	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.add_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.add_nonpos	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.eq_of_eq_of_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.le_of_eq_of_le	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.le_of_le_of_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.lt_irrefl	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.lt_irrefl	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.lt_of_eq_of_lt	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.lt_of_lt_of_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.lt_of_lt_of_eq	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.mul_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.mul_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.mul_neg	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.mul_nonpos	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.mul_nonpos	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.natCast_nonneg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.natCast_nonneg	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.sub_neg_of_lt	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.sub_nonpos_of_le	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.sub_nonpos_of_le	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Linarith.without_one_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.zero_lt_one	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Linarith.zero_lt_one	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.LinearCombination.add_eq_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.LinearCombination.eq_of_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.LinearCombination.eq_rearrange	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.LinearCombination.mul_const_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Push.not_and_eq	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Mathlib.Tactic.Push.not_exists._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Mathlib.Tactic.Push.not_exists._simp_1	s(Z)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Mathlib.Tactic.Push.not_forall_eq	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Mathlib.Tactic.Ring.Common.add_congr	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_congr	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_congr	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_mul	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_mul	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_overlap_pf	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_overlap_pf	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_overlap_pf_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_overlap_pf_zero	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_gt	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_gt	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_pf_add_gt	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_lt	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_lt	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_pf_add_lt	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_overlap	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_overlap	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_pf_add_overlap	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_zero	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_add_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_pf_add_zero	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_zero_add	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.add_pf_zero_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.add_pf_zero_add	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.atom_pf	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.atom_pf	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.atom_pf	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.atom_pf'	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.coeff_one	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.const_pos	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.div_congr	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.div_pf	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.inv_congr	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.inv_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.inv_single	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_add	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_add	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_congr	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_congr	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_congr	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_pf_left	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_pf_left	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_pf_right	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_pf_right	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_pf_right	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_pow_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_zero	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.mul_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.mul_zero	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.neg_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.neg_add	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.neg_congr	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.neg_congr	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.neg_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.neg_mul	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.neg_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.neg_zero	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.one_pow	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_add	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_add	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.pow_atom	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_bit0	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_congr	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_congr	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.pow_nat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_one	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_prod_atom	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_prod_atom	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.pow_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.pow_zero	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.single_pow	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.single_pow	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.sub_congr	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.sub_congr	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.sub_pf	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.sub_pf	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.zero_mul	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.zero_mul	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.Common.zero_mul	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.Common.zero_pow	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.cast_nnrat	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.cast_pos	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.cast_pos	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.cast_pos	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.cast_zero	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.cast_zero	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.of_eq	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.Ring.of_eq	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.Ring.of_eq	Z	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.RingNF.add_assoc_rev	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.RingNF.int_rawCast_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.RingNF.mul_assoc_rev	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.RingNF.mul_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.RingNF.nat_rawCast_1	-	集合・写像・自然数・整数: 自然数・整数の多項式の計算と数値の比較を、戦術が分けた一段ずつの規則
+Mathlib.Tactic.RingNF.nat_rawCast_1	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.RingNF.nnrat_rawCast	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Mathlib.Tactic.RingNF.rat_rawCast_neg	R	実数の公理: 戦術が作る、多項式の計算・分数の計算・有理数の数値の比較（体と順序の公理だけによる）
+Matrix.add_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.add_apply	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.add_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.adjugate_apply	C	定義の展開: mathlib の逆行列 B⁻¹ の定義（余因子行列を行列式で割る）を開く段だけで使う
+Matrix.conjTranspose_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.cons_val'	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.cons_val_fin_one	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.cons_val_fin_one	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.cons_val_fin_one	mC	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.det.congr_simp	C	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+Matrix.det_fin_two	C	定義の展開: 二次の行列式は ad − bc である
+Matrix.det_fin_two_of	C	定義の展開: 二次の行列式は ad − bc である
+Matrix.diagonal_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.diagonal_apply_eq	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.diagonal_apply_ne	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.eta_fin_two	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.ext	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.ext	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.ext	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.ext_iff	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.frobenius_norm_def	C	定義の展開: 行列とベクトルのノルムは、成分の絶対値の二乗の和の平方根である
+Matrix.frobenius_norm_def	K	定義の展開: 行列とベクトルのノルムは、成分の絶対値の二乗の和の平方根である
+Matrix.frobenius_norm_def	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.map_apply	C,R	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.mulVec.eq_1	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.mulVec.eq_1	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.mul_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.mul_apply	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.mul_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.neg_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.of_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.of_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.one_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.one_apply	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.one_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.one_apply_eq	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.one_apply_eq	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.one_apply_eq	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.one_apply_ne	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.one_apply_ne	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.one_apply_ne	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.reindex_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.replicateCol_injective	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.replicateCol_mulVec	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.single.congr_simp	C	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+Matrix.single_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.single_apply_same	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.smul_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.smul_apply	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.smul_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.sub_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.sub_apply	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.sub_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.submatrix_id_id	C	型の変換: 行と列の番号の付け替えだけで、成分の値は変わらない
+Matrix.submatrix_mulVec_equiv	C	型の変換: 行と列の番号の付け替えだけで、成分の値は変わらない
+Matrix.submatrix_mul_equiv	C	型の変換: 行と列の番号の付け替えだけで、成分の値は変わらない
+Matrix.submatrix_one_equiv	C	型の変換: 行と列の番号の付け替えだけで、成分の値は変わらない
+Matrix.subsingleton_of_empty_right	K	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Matrix.sum_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.topologicalRing	C	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+Matrix.topologicalRing	K	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+Matrix.topologicalRing	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+Matrix.transpose_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.transpose_reindex	C	型の変換: 行と列の番号の付け替えだけで、成分の値は変わらない
+Matrix.updateRow_apply	C	定義の展開: mathlib の逆行列 B⁻¹ の定義（余因子行列を行列式で割る）を開く段だけで使う
+Matrix.zero_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.zero_apply	K	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Matrix.zero_apply	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+MeasureTheory.Measure.instOuterMeasureClass	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+Metric.ball_mem_nhds	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Metric.ball_subset_closedBall	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Metric.cauchySeq_iff	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Metric.continuous_iff	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Metric.eventually_nhds_iff	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Metric.isBounded_iff_subset_closedBall	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Metric.isBounded_range_of_tendsto	R	実数の完備性と数列の極限: 収束する列は有界であること（`set_and_algebra_notation`）
+Metric.tendsto_atTop	C	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+Metric.tendsto_atTop	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Metric.uniformContinuousOn_iff_le	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+MonoidHomClass.toOneHomClass	s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+MonoidHomClass.toOneHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+MonoidWithZeroHomClass.toMonoidHomClass	s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+MonoidWithZeroHomClass.toMonoidHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+MonoidWithZeroHomClass.toZeroHomClass	s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+MonoidWithZeroHomClass.toZeroHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+Monotone.ge_of_tendsto	R	実数の完備性と数列の極限: 上に有界な単調な列は上限に収束すること（`set_and_algebra_notation`）
+MulPosReflectLE.toMulPosReflectLT	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+MulPosStrictMono.toMulPosReflectLE	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+MulZeroClass.mul_zero	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+MulZeroClass.mul_zero	Z	集合・写像・自然数・整数: 自然数・整数の0 と、足して 0 になる数の定義による計算
+MulZeroClass.zero_mul	Z	集合・写像・自然数・整数: 自然数・整数の0 と、足して 0 になる数の定義による計算
+NNRat.instCharZero	-	実数の公理: 異なる自然数を実数とみなしたものは異なる（1 は正なので、和も正である）
+NNRat.instContinuousSMulOfIsScalarTowerOfRat	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+NNRat.instContinuousSMulRatReal	-	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+Nat.add_assoc	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_comm	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_le_add_left	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_le_add_right	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_left_cancel_iff._simp_1	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_mul	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_right_cancel_iff._simp_1	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_sub_add_right	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_sub_cancel	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_sub_cancel_left	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.add_zero	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.brecOn.eq	-	集合・写像・自然数・整数: 自然数・整数についての帰納法
+Nat.cast_add	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_add	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_add._simp_1	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_eq_one	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_eq_zero	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_inj._simp_1	-	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.cast_inj._simp_1	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_inj._simp_1	Z	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.cast_injective	-	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.cast_injective	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_le._simp_1	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_lt._simp_1	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_lt._simp_1	Z	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.cast_mul	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_mul._simp_1	-	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_mul._simp_1	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_ne_zero	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_nonneg'	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_ofNat	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_ofNat	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_one	-	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.cast_one	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_one	Z	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.cast_pos'	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_pow	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_pow._simp_1	Z	集合・写像・自然数・整数: 自然数を整数とみなしたときの和・積・大小
+Nat.cast_succ	C	定義の展開: 自然数の像は、1 を足し合わせた数である
+Nat.cast_succ	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_zero	-	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.cast_zero	C	定義の展開: 自然数の像は、1 を足し合わせた数である
+Nat.cast_zero	K	定義の展開: 自然数の像は、1 を足し合わせた数である
+Nat.cast_zero	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Nat.cast_zero	Z	集合・写像・自然数・整数: 自然数・整数の包含（自然数を整数とみなすこと）が 0・1・和・積・大小を保つこと
+Nat.choose_eq_zero_of_lt	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.choose_mul_factorial_mul_factorial	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.choose_self	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.choose_succ_self	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.choose_zero_right	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.eq_zero_of_not_pos	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.eq_zero_or_eq_succ_pred	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.eq_zero_or_pos	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.even_iff	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Nat.even_or_odd	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Nat.even_or_odd'	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Nat.exists_eq_succ_of_ne_zero	-	集合・写像・自然数・整数: 0 でない自然数は 1 を足した形に書け、0 は最小であること
+Nat.factorial_ne_zero	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.factorial_pos	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.factorial_zero	-	集合・写像・自然数・整数: 階乗と二項係数の漸化式
+Nat.findGreatest_is_greatest	-	集合・写像・自然数・整数: 有限個の自然数のうち条件を満たす最大のものの性質
+Nat.findGreatest_le	-	集合・写像・自然数・整数: 有限個の自然数のうち条件を満たす最大のものの性質
+Nat.findGreatest_spec	-	集合・写像・自然数・整数: 有限個の自然数のうち条件を満たす最大のものの性質
+Nat.instAssociativeHAdd	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instAtLeastTwoHAddOfNat	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instCanonicallyOrderedAdd	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instCharZero	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instCommutativeHAdd	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instIsOrderedAddMonoid	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instIsOrderedCancelAddMonoid	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instIsStrictOrderedRing	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instNeZeroHPow	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.instNeZeroSucc	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.instNoMaxOrder	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.instNontrivial	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.instOrderedSub	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instStarOrderedRing	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.instZeroLEOneClass	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+Nat.le.dest	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_add_left	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_induction	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_of_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_of_lt_succ	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_of_not_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_of_succ_le	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_refl	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.le_succ	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_floor_add_one	R	実数の完備性と数列の極限: 実数より大きい自然数の存在（アルキメデスの原理。`set_and_algebra_notation`）
+Nat.lt_of_le_of_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_of_le_of_ne	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_of_lt_of_le	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_of_not_le	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_of_succ_le	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_of_succ_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_or_ge	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_or_gt_of_ne	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_succ_iff	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_succ_of_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.lt_succ_self	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.mod_eq_of_lt	-	集合・写像・自然数・整数: 自然数の割り算の余りの定義と範囲
+Nat.mod_lt	-	集合・写像・自然数・整数: 自然数の割り算の余りの定義と範囲
+Nat.mod_self	-	集合・写像・自然数・整数: 自然数の割り算の余りの定義と範囲
+Nat.mod_succ	-	集合・写像・自然数・整数: 自然数の割り算の余りの定義と範囲
+Nat.mul_add	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.mul_comm	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.mul_ne_zero	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.mul_one	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.mul_zero	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.ne_of_gt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.ne_of_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.not_even_iff_odd	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.not_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.not_lt_zero	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.one_le_iff_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.one_mul	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.one_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.pos_iff_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.pos_of_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.strong_induction_on	-	集合・写像・自然数・整数: 自然数・整数についての帰納法
+Nat.sub_add_cancel	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.sub_add_comm	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.sub_add_eq	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.sub_le	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.sub_lt	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.sub_self	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.sub_zero	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.succ_le_of_lt	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.succ_lt_succ	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.succ_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.succ_pos	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.succ_pred_eq_of_ne_zero	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.zero_add	-	集合・写像・自然数・整数: 自然数の足し算・掛け算・引き算の計算規則
+Nat.zero_le	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.zero_lt_one	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Nat.zero_lt_succ	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Ne.symm	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Ne.symm	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Ne.symm	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Ne.symm	s(Z)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Ne.symm	s(s(R))	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+NeZero.charZero_one	R	実数の公理: 0 と 1 は異なり、1 を足し合わせた数は 0 でない
+NeZero.one	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+NeZero.one	R	実数の公理: 0 と 1 は異なり、1 を足し合わせた数は 0 でない
+NonUnitalRingHomClass.toMulHomClass	s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+NonUnitalRingHomClass.toMulHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+NormMulClass.toNoZeroDivisors	R	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+NormedDivisionRing.toNormMulClass	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+NormedDivisionRing.to_isTopologicalDivisionRing	C	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+NormedDivisionRing.to_isTopologicalDivisionRing	K	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+NormedDivisionRing.to_isTopologicalDivisionRing	R	定義の展開: 実数の近さを差の絶対値で測り、積の絶対値が絶対値の積であることの登録（`remark_real_analysis_escape_point`）
+NormedSpace.exp_eq_tsum	K	定義の展開: mathlib の二つの指数関数（複素数のものと級数で定めたもの）は同じ級数の和である
+NormedSpace.exp_eq_tsum	K,mK	定義の展開: mathlib の二つの指数関数（複素数のものと級数で定めたもの）は同じ級数の和である
+NormedSpace.toIsBoundedSMul	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+Not.intro	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Odd._proof_1	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Odd.add_one	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+Odd.neg_one_pow	R	実数の公理: 自然数乗の定義と、指数についての帰納法・交換法則・分配法則
+OfNat.ofNat_ne_one._simp_1	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+OfNat.ofNat_ne_zero._simp_1	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+OfNat.ofNat_ne_zero._simp_1	R	実数の公理: 0 と 1 は異なり、1 を足し合わせた数は 0 でない
+Or.elim	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Or.imp	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Or.resolve_left	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Or.resolve_right	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Or.symm	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+Order.add_one_le_iff._simp_1	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Order.lt_add_one_iff._simp_1	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+Order.lt_one_iff._simp_1	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+OrderTopology.to_orderClosedTopology	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+Pi.instNonempty	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Pi.instSubsingleton	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Pi.mul_apply	-	定義の展開: 関数の和・積・1 は、値ごとの和・積・1 である
+Pi.one_apply	-	定義の展開: 関数の和・積・1 は、値ごとの和・積・1 である
+Pi.single_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+Pi.single_eq_of_ne	-	定義の展開: 関数の和・積・1 は、値ごとの和・積・1 である
+Pi.single_eq_same	-	定義の展開: 関数の和・積・1 は、値ごとの和・積・1 である
+Pi.smul_apply	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+PiLp.innerProductSpace._proof_1	-	定義の展開: ベクトルのノルムの、成分による定義
+PosMulReflectLE.toPosMulReflectLT	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+PosMulStrictMono.toPosMulReflectLE	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+Prod.ext	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Prod.ext	mC	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Prod.ext	s(R),s(s(R))	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Prod.mk.eta	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Prod.mk.injEq	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Prod.mk.injEq	K	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+ProperSpace.isCompact_closedBall	R	本文が証明せずに使う性質: 有界閉区間の上の連続関数が有界で一様に連続であること（`remark_real_analysis_escape_point`）
+PseudoEMetricSpace.pseudoMetrizableSpace	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+RCLike.I_eq_zero_or_im_I_eq_one	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.I_re	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.charZero_rclike	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ext	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.im_eq_zero	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.im_ofReal_mul	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.mul_im	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.mul_re	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.normSq_neg	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.norm_ofReal	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.norm_to_complex	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_add	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_im	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_inv	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_mul	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_natCast	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_neg	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_one	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_re	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.ofReal_zero	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.one_im	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.one_re	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.re_ofReal_mul	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+RCLike.sqrt_normSq_eq_norm	K	型の変換: ℝ と ℂ をまとめて受ける型変数の、実部・虚部・絶対値の読み替え
+Rat.cast_inv	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Rat.cast_mul	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Rat.cast_natCast	R	実数の公理: 自然数・整数・有理数を実数とみなすことは、0・1・和・積・商・大小を保つ（1 を足し合わせた数とその商）
+Rat.instCharZero	-	実数の公理: 異なる自然数を実数とみなしたものは異なる（1 は正なので、和も正である）
+Rat.isDomain	-	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+Real.arsinh.eq_1	-	定義の展開: 双曲線関数は指数関数の値の和と差の半分で、逆双曲線正弦は対数で定まる
+Real.borelSpace	-	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+Real.closedBall_eq_Icc	-	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Real.continuousOn_log	-	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Real.continuous_arsinh	-	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Real.continuous_cos	-	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Real.continuous_cosh	-	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Real.continuous_sin	-	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Real.continuous_sinh	-	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Real.continuous_sqrt	-	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+Real.cos_add_int_mul_two_pi	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.cos_eq_one_iff	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.cos_le_one	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.cos_neg	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.cos_pi	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.cos_two_mul_eq_one_sub	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.cos_zero	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.cosh_eq	-	定義の展開: 双曲線関数は指数関数の値の和と差の半分で、逆双曲線正弦は対数で定まる
+Real.dist_0_eq_abs	-	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Real.dist_eq	-	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+Real.exp_bound	-	本文が証明せずに使う性質: 指数関数と対数の数値の評価（`remark_real_analysis_escape_chapter_E`）
+Real.exp_bound'	-	本文が証明せずに使う性質: 指数関数と対数の数値の評価（`remark_real_analysis_escape_chapter_E`）
+Real.exp_eq_exp_ℝ	-	定義の展開: mathlib の二つの指数関数（実数のものと級数で定めたもの）の値は同じ級数の和である
+Real.exp_log	-	本文が証明せずに使う性質: 正の実数の自然対数は指数関数の逆関数（`def_real_logarithm_positive`）
+Real.exp_neg	-	本文が証明せずに使う性質: 指数関数と対数の数値の評価（`remark_real_analysis_escape_chapter_E`）
+Real.hasDerivAt_exp	-	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+Real.hasDerivAt_log	-	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+Real.instArchimedean	-	実数の完備性と数列の極限: アルキメデスの原理（`set_and_algebra_notation`）
+Real.instCompleteSpace	-	実数の完備性と数列の極限: コーシー列が収束すること（`set_and_algebra_notation`）
+Real.instIsDomain	-	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+Real.instIsOrderedAddMonoid	-	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+Real.instIsOrderedCancelAddMonoid	-	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+Real.instIsOrderedRing	-	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+Real.instIsStrictOrderedRing	-	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+Real.instNontrivial	-	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+Real.instZeroLEOneClass	-	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+Real.locallyFinite_volume	-	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+Real.log_exp	-	本文が証明せずに使う性質: 正の実数の自然対数は指数関数の逆関数（`def_real_logarithm_positive`）
+Real.log_two_gt_d9	-	本文が証明せずに使う性質: 指数関数と対数の数値の評価（`remark_real_analysis_escape_chapter_E`）
+Real.log_two_lt_d9	-	本文が証明せずに使う性質: 指数関数と対数の数値の評価（`remark_real_analysis_escape_chapter_E`）
+Real.pi_gt_d6	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.pi_lt_d6	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.quadratic_le_exp_of_nonneg	-	本文が証明せずに使う性質: 指数関数と対数の数値の評価（`remark_real_analysis_escape_chapter_E`）
+Real.rpow_add_of_nonneg	-	定義の展開: mathlib の実数乗の値を、平方根と自然数乗で書き直す（本文の冪は平方根の自然数乗である）
+Real.rpow_two	-	定義の展開: mathlib の実数乗の値を、平方根と自然数乗で書き直す（本文の冪は平方根の自然数乗である）
+Real.rpow_zero	-	定義の展開: mathlib の実数乗の値を、平方根と自然数乗で書き直す（本文の冪は平方根の自然数乗である）
+Real.sin_add_int_mul_two_pi	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_eq_zero_iff	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_ge_sub_cube	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_le	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_neg	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_pi	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_pi_sub	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_sq_le_one	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sin_zero	-	本文が証明せずに使う性質: 余弦・正弦・円周率の性質（`real_cos_sin_and_pi_used_without_proof`）
+Real.sinh_eq	-	定義の展開: 双曲線関数は指数関数の値の和と差の半分で、逆双曲線正弦は対数で定まる
+Real.sqrt_eq_rpow	-	定義の展開: mathlib の実数乗の値を、平方根と自然数乗で書き直す（本文の冪は平方根の自然数乗である）
+Real.sqrt_sq	-	定義の展開: 平方根は、二乗して元の数になる非負の数である
+Real.sum_le_exp_of_nonneg	-	本文が証明せずに使う性質: 指数関数と対数の数値の評価（`remark_real_analysis_escape_chapter_E`）
+Real.tanh_eq_sinh_div_cosh	-	定義の展開: 双曲線関数は指数関数の値の和と差の半分で、逆双曲線正弦は対数で定まる
+Right.add_pos_of_nonneg_of_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+Ring.lie_def	mC	定義の展開: 交換子は AB − BA である
+RingEquiv.injective	C,K	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.injective	K,R	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.injective	mC,mK	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.injective	mK,mR	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.instRingEquivClass	C,K	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.instRingEquivClass	K,R	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.instRingEquivClass	mC,mK	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.instRingEquivClass	mK,mR	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.mapMatrix_apply	C,K	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.mapMatrix_apply	K,R	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquiv.symm_apply_apply	K,R	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquivClass.toNonUnitalRingHomClass	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquivClass.toNonUnitalRingHomClass	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquivClass.toRingHomClass	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquivClass.toRingHomClass	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquivClass.toRingHomClass	mC,mK,s(mC+mK)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingEquivClass.toRingHomClass	mK,mR,s(mK+mR)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHom.instRingHomClass	C,K	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHomClass.toAddMonoidHomClass	s(mC+mK)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHomClass.toAddMonoidHomClass	s(mK+mR)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHomClass.toLinearMapClassNNRat	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHomClass.toLinearMapClassNNRat	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHomClass.toMonoidWithZeroHomClass	s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHomClass.toMonoidWithZeroHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+RingHomClass.toNonUnitalRingHomClass	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+Semigroup.to_isAssociative	R	実数の公理: 足し算と掛け算の結合法則
+SemilinearMapClass.distribMulActionSemiHomClass	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+SemilinearMapClass.distribMulActionSemiHomClass	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+SemilinearMapClass.toAddHomClass	s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+SemilinearMapClass.toAddHomClass	s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+Set.BijOn.injOn	Z,s(s(R))	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.BijOn.mapsTo	Z,s(s(R))	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.BijOn.surjOn	Z,s(s(R))	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.Finite.mem_toFinset	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.Finite.subset	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.Finite.union	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.Pairwise.mono	-	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.eq_univ_of_forall	mC	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.ext	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.ext	mC	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.ext	vC	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.mem_Icc	R	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.mem_Ici	R	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.mem_Ioi	R	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.mem_sdiff._simp_1	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.mem_singleton_iff._simp_1	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.mem_univ	s(s(R))	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.mem_univ._simp_1	C	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.mk_mem_prod	R	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.subset_insert._simp_1	-	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.subset_univ	mC	集合・写像・自然数・整数: 集合の元であることの定義と、有限集合の元の追加についての帰納法
+Set.uIcc_of_le	R	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.uIoc_of_le	R	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+Set.uIoc_subset_uIcc	R	集合・写像・自然数・整数: 集合の元であること・区間・部分集合・一対一の写像の定義
+StarOrderedRing.toExistsAddOfLE	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+StarOrderedRing.toIsOrderedRing	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+Std.le_refl._simp_1	-	論理: ただ一つ存在することの定義と、等しいものは以下であること
+Std.le_refl._simp_1	R	論理: ただ一つ存在することの定義と、等しいものは以下であること
+Std.le_refl._simp_1	Z	論理: ただ一つ存在することの定義と、等しいものは以下であること
+Subsingleton.elim	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subsingleton.elim	mK	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.ext	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.ext	C	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.ext	R	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.ext	Z	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.mk.congr_simp	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+Subtype.mk.congr_simp	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+Subtype.property	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.property	C	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.property	R	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Subtype.property	Z	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Summable.hasSum	R	実数の完備性と数列の極限: 級数の和は部分和の極限で、非負の項の級数は部分和が上に有界なら収束すること（`set_and_algebra_notation`）
+Summable.hasSum	mC	定義の展開: 級数の和は、部分和の極限である
+Summable.hasSum	mK	定義の展開: 級数の和は、部分和の極限である
+Summable.sum_le_tsum	R	実数の完備性と数列の極限: 級数の和は部分和の極限で、非負の項の級数は部分和が上に有界なら収束すること（`set_and_algebra_notation`）
+SummationFilter.instLeAtTopUnconditional	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+SummationFilter.instNeBotUnconditional	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+T5Space.toT1Space	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+T6Space.toT5Space	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+TopologicalSpace.t2Space_of_metrizableSpace	K	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+TopologicalSpace.t2Space_of_metrizableSpace	R	定義の展開: 実数の近さを差の絶対値で測るので、異なる二つの数は離れた範囲に分けられることの登録（`remark_real_analysis_escape_point`）
+Unique.instSubsingleton	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Units.ext	mC	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+Units.inv_mul	mC	定義の展開: 可逆な行列は、逆行列との組として持ち、両側からの積が単位行列である
+Units.mul_inv	mC	定義の展開: 可逆な行列は、逆行列との組として持ち、両側からの積が単位行列である
+Units.val_mul	mC	定義の展開: 可逆な行列は、逆行列との組として持ち、両側からの積が単位行列である
+abs_div	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_le	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_le	Z	集合・写像・自然数・整数: 自然数・整数の絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_lt	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_lt	Z	集合・写像・自然数・整数: 自然数・整数の絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_mul	Z	集合・写像・自然数・整数: 自然数・整数の絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_ne_zero	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_neg	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_nonneg	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_of_neg	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_of_neg	Z	集合・写像・自然数・整数: 自然数・整数の絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_of_nonneg	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_of_nonneg	Z	集合・写像・自然数・整数: 自然数・整数の絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_of_pos	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_of_pos	Z	集合・写像・自然数・整数: 自然数・整数の絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_one	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_pos	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_sub	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_sub_comm	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_two	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_zero	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+abs_zero	Z	集合・写像・自然数・整数: 自然数・整数の絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+addRightReflectLE_of_addLeftReflectLE	-	集合・写像・自然数・整数: 自然数・整数の等式・不等式の両辺から同じ数を引ける
+addRightReflectLE_of_addLeftReflectLE	R	実数の公理: 等式・不等式の両辺から同じ数を引ける
+add_assoc	R	実数の公理: 足し算と掛け算の結合法則
+add_assoc	Z	集合・写像・自然数・整数: 自然数・整数の足し算と掛け算の結合法則
+add_comm	R	実数の公理: 足し算と掛け算の交換法則
+add_comm	Z	集合・写像・自然数・整数: 自然数・整数の足し算と掛け算の交換法則
+add_div	-	集合・写像・自然数・整数: 自然数・整数の分配法則
+add_div	R	実数の公理: 分配法則
+add_eq_left	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_halves	R	実数の公理: 分配法則
+add_le_add	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_le_add_iff_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_le_add_iff_right._simp_1	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+add_le_add_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_le_add_left	Z	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+add_le_add_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_left_cancel	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_lt_add_iff_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_lt_add_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_lt_iff_neg_left._simp_1	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+add_mul	R	実数の公理: 分配法則
+add_mul	Z	集合・写像・自然数・整数: 自然数・整数の分配法則
+add_neg_cancel	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+add_neg_cancel	Z	集合・写像・自然数・整数: 自然数・整数の0 と、足して 0 になる数の定義による計算
+add_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_pos'	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_pos_of_nonneg_of_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_pos_of_pos_of_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+add_right_cancel	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_sub_add_left_eq_sub	Z	集合・写像・自然数・整数: 自然数・整数の引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_sub_cancel	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_sub_cancel_left	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_sub_cancel_right	Z	集合・写像・自然数・整数: 自然数・整数の引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_tsub_cancel_right	-	集合・写像・自然数・整数: 自然数・整数の引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+add_zero	-	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+add_zero	R	実数の公理: 0 を足すこと・1 を掛けることは数を変えない
+add_zero	Z	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+and_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+and_iff_right	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+and_self	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+and_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+apply_ite	C,K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+apply_ite	K,R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+by_contra	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+cauchySeq_tendsto_of_complete	R	実数の完備性と数列の極限: コーシー列が収束すること（`set_and_algebra_notation`）
+congr	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	C	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	C,R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	K	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	Z	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	mC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	mC,s(mC)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	mK	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	mR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	s(s(R))	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr	vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C,K	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C,R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C,Z	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C,mC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C,s(C)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C,s(mC)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	C,vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	K	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	K,R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	K,s(mK)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	K,vK	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,Z	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,mC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,mK	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,mR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,s(R)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,s(mR)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,s(vC)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	R,vR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	Z	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	Z,s(Z)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	Z,vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	Z,vZ	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	mC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	mC,s(mC)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	mC,vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	mK	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	mK,s(mK)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	mR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(C)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(R)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(Z)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(mC)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(mC),s(s(s(mC)))	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(mC),vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(mK)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(mR),vR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(s(R))	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(s(Z))	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(s(s(R)))	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	s(vC),vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	vK	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg	vR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrArg₂	C	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun	K	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun	mC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun	mK	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun	vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	C	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	C,R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	C,Z	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	C,vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	R,mR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	R,s(R)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	R,vR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	Z	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	mC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	mC,s(mC)	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	mK	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	mR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	s(s(mC))	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congrFun'	vR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr_arg	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr_arg	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr_arg	vR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr_arg₂	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr_arg₂	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+congr_fun	vR	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+continuousAt_const	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuousAt_id	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuousAt_id'	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuousOn_const	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuousOn_id	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_const	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_const	R,s(R)	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_fst	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_id	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_id'	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_iff_continuousAt	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_mul	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+continuous_snd	R	本文が証明せずに使う性質: 四則・合成と初等関数の連続性（`remark_real_analysis_escape_point`）
+contravariant_lt_of_covariant_le	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+contravariant_lt_of_covariant_le	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+contravariant_lt_of_covariant_le	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+contravariant_swap_add_of_contravariant_add	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+contravariant_swap_add_of_contravariant_add	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+contravariant_swap_add_of_contravariant_add	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+covariant_swap_add_of_covariant_add	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+covariant_swap_add_of_covariant_add	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+covariant_swap_add_of_covariant_add	Z	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+csSup_le	R	実数の完備性と数列の極限: 上に有界な実数の集合の上限の存在と性質（`set_and_algebra_notation`）
+csSup_le_csSup	R	実数の完備性と数列の極限: 上に有界な実数の集合の上限の存在と性質（`set_and_algebra_notation`）
+deriv_comp_neg	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+dif_neg	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+dif_neg	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+dif_pos	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+dif_pos	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+dif_pos	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+dist_self	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+dite_cond_eq_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+dite_congr	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+div_add_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_div_eq_mul_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_eq_div_iff	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_eq_iff	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_eq_inv_mul	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_eq_mul_inv	C	定義の展開: 割り算は、逆数との積である
+div_eq_mul_inv	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_eq_mul_one_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_le_div_iff₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_le_div_of_nonneg_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_le_div_of_nonneg_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_le_div₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_le_iff₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_le_one	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_lt_div_of_pos_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_lt_iff₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_mul_cancel₀	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_mul_div_comm	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_mul_eq_mul_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_ne_zero	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_neg_of_neg_of_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+div_one	-	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+div_one	R	実数の公理: 0 を足すこと・1 を掛けることは数を変えない
+div_pow	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_right_comm	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_self	-	集合・写像・自然数・整数: 自然数・整数の割り切れるときの割り算と約分、0 でない数の積が 0 でないこと
+div_self	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_self_eq_one₀._simp_1	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_sub_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+div_sub_div_same	R	実数の公理: 分配法則
+dotProduct.eq_1	C	定義の展開: 行列とベクトルの和・積・スカラー倍・転置の、成分による定義
+dotProduct.eq_1	R	定義の展開: 行列の和・積・単位行列・行列とベクトルの積・ノルムの、成分による定義
+dvd_neg	Z	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+dvd_trans	Z	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+dvd_zero	Z	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+dvd_zero._simp_1	Z	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+em	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_comm	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_comm	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_comm	s(Z)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_div_iff	-	集合・写像・自然数・整数: 自然数・整数の割り切れるときの割り算と約分、0 でない数の積が 0 でないこと
+eq_div_iff	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+eq_div_of_mul_eq	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+eq_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_false'	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_false_of_decide	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_neg_of_add_eq_zero_left	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+eq_of_heq	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_of_heq	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_of_heq	s(mC)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_of_heq	vR	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_or_lt_of_le	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+eq_or_lt_of_le	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+eq_or_ne	vR	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	mK	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	mR	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	s(Z)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_self	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+eq_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+even_two_mul	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+eventually_gt_nhds	R	実数の完備性と数列の極限: 極限が不等式を保つことと、はさみうち（`set_and_algebra_notation`）
+exists_eq_right._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+exists_int_gt	R	実数の完備性と数列の極限: 実数より大きい整数の存在（アルキメデスの原理。`set_and_algebra_notation`）
+exists_lt_of_lt_csSup	R	実数の完備性と数列の極限: 上に有界な実数の集合の上限の存在と性質（`set_and_algebra_notation`）
+exists_nat_ge	R	実数の完備性と数列の極限: 定数を n で割った列が 0 に収束すること（アルキメデスの原理。`set_and_algebra_notation`）
+fact_one_le_two_ennreal	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+false_or	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_and	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_congr	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_congr	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_congr	s(Z)	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_congr	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_congr'	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_const	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+forall_const._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+funext	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+funext	C	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+funext	R	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+funext	mC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+funext	vC	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+funext_iff	-	論理: 等しいものを代入した式は等しいことと、関数は値で決まること
+ge_iff_le._simp_1	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+ge_of_tendsto	R	実数の完備性と数列の極限: 極限が不等式を保つことと、はさみうち（`set_and_algebra_notation`）
+ge_of_tendsto'	R	実数の完備性と数列の極限: 極限が不等式を保つことと、はさみうち（`set_and_algebra_notation`）
+half_lt_self	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+half_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+hasDerivAt_add_const_iff._simp_1	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+hasDerivAt_const	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+hasDerivAt_id	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+hasDerivAt_id'	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+hasDerivAt_neg	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+hasDerivAt_pow	R	本文が証明せずに使う性質: 微分の公式（和・定数倍・積・商・合成と、指数関数・対数・平方根の微分。`remark_real_analysis_facts_R3_R4`）
+heq_of_eq	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+id.eq_1	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_congr	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_false	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_false	K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_false	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_false	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_neg	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_neg	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_neg	K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_neg	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_neg	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_neg	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_neg	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_pos	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_pos	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_pos	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_pos	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_pos	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_pos	vC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_true	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_true	K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+if_true	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+iff_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+iff_self	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+iff_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+imp_false._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+implies_congr	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+implies_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+instArchimedeanNat	-	集合・写像・自然数・整数: 自然数と整数が、足し算・掛け算・大小について持つ規則（分配法則、和と積が大小を保つことなど）
+instClosedIciTopology	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instClosedIicTopology	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instHasSolidNormReal	-	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instIsBotZeroClass	-	集合・写像・自然数・整数: 0 でない自然数は 1 を足した形に書け、0 は最小であること
+instIsCancelMulZero	-	集合・写像・自然数・整数: 自然数・整数の0 でない数の積は 0 でないこと
+instIsCancelMulZero	R	実数の公理: 0 でない数の積は 0 でない（逆数を掛けて示す）
+instIsDirectedOrder	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+instIsEmptyFalse	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+instIsLeftCancelAddOfAddLeftReflectLE	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+instIsLeftCancelAddOfAddLeftReflectLE	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+instIsRightCancelAddOfAddRightReflectLE	-	集合・写像・自然数・整数: 自然数・整数の大小が、同じ数を足すことと、正の数を掛けることで保たれること
+instIsRightCancelAddOfAddRightReflectLE	R	実数の公理: 大小が、同じ数を足すことと、正の数を掛けることで保たれる（順序体の公理）
+instIsTopologicalAddGroupReal	-	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instIsTopologicalDivisionRingReal	-	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instIsTopologicalRingReal	-	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instNeZeroNatHAdd_1	-	集合・写像・自然数・整数: 0 でない自然数は 1 を足した形に書け、0 は最小であること
+instNoTopOrderOfNoMaxOrder	-	集合・写像・自然数・整数: 「十分大きい自然数について成り立つ」ことの定義と、添字を一定数ずらすこと
+instNonemptyOfInhabited	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+instNonemptyOfInhabited	C	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+instNonemptyOfInhabited	R	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+instNonemptyOfInhabited	mC	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+instNonemptyProd	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+instOrderTopologyReal	-	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instProperSpaceReal	-	実数の完備性と数列の極限: コーシー列が収束すること（`set_and_algebra_notation`）
+instReflLe	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+instReflLe	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+instReflLe	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+instSecondCountableTopologyReal	-	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instSeparatelyContinuousAddOfContinuousAdd	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+instSubsingletonDecidable	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+instT2SpaceMatrix	C	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+instT2SpaceMatrix	K	定義の展開: 級数の和の記号を書くために要る、行列と複素数の近さをノルムで測ることの登録
+instT6SpaceOfMetrizableSpace	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+integral_id	-	本文が証明せずに使う性質: 微積分学の基本定理（`remark_real_analysis_facts_R3_R4`）
+intervalIntegrable_const	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le	R	本文が証明せずに使う性質: 積分記号の下の微分（`remark_real_analysis_escape_chapter_E`）
+intervalIntegral.integral_add	R	本文が証明せずに使う性質: 積分の線型性と単調性（`remark_real_analysis_facts_R3_R4`）
+intervalIntegral.integral_add_adjacent_intervals	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+intervalIntegral.integral_comp_sub_left	R	本文が証明せずに使う性質: 積分の変数の置き換え（`remark_real_analysis_escape_chapter_E`）
+intervalIntegral.integral_const	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+intervalIntegral.integral_const_mul	R	本文が証明せずに使う性質: 積分の線型性と単調性（`remark_real_analysis_facts_R3_R4`）
+intervalIntegral.integral_eq_sub_of_hasDerivAt	R	本文が証明せずに使う性質: 微積分学の基本定理（`remark_real_analysis_facts_R3_R4`）
+intervalIntegral.integral_mono_on	-	本文が証明せずに使う性質: 積分の線型性と単調性（`remark_real_analysis_facts_R3_R4`）
+intervalIntegral.integral_nonneg	-	本文が証明せずに使う性質: 積分の線型性と単調性（`remark_real_analysis_facts_R3_R4`）
+intervalIntegral.integral_sub	R	本文が証明せずに使う性質: 積分の線型性と単調性（`remark_real_analysis_facts_R3_R4`）
+intervalIntegral.integral_zero	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+intervalIntegral.norm_integral_le_of_norm_le_const	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+intervalIntegral.sum_integral_adjacent_intervals	R	本文が証明せずに使う性質: 連続関数が積分できること、区間をつなぐこと、定数の積分と積分の評価（`remark_real_analysis_escape_point`）
+inv_le_comm₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+inv_le_one_of_one_le₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+inv_mul_cancel₀	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+inv_mul_eq_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+inv_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+inv_one	R	実数の公理: 0 を足すこと・1 を掛けることは数を変えない
+inv_pow	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+isCompact_uIcc	R	本文が証明せずに使う性質: 有界閉区間の上の連続関数が有界で一様に連続であること（`remark_real_analysis_escape_point`）
+isEmpty_or_nonempty	-	論理: 組・部分型・元が無い型・元がただ一つの型の、元の等しさと存在の規則
+isOpen_lt	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+isOpen_ne	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+isReduced_of_noZeroDivisors	R	実数の公理: 0 でない数には逆数があり、0 と 1 は異なる
+isUnit_iff_ne_zero	C	定義の展開: mathlib の逆行列 B⁻¹ の定義（行列式が可逆のとき）を開く段だけで使う
+ite_cond_eq_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_false	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_false	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_false	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_false	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_true	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_true	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_true	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_cond_eq_true	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_congr	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_congr	C	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_congr	K	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_congr	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_congr	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_congr	mC	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_eq_left_iff._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+ite_eq_right_iff._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+le_add_of_le_of_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+le_add_of_nonneg_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+le_add_of_nonneg_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+le_antisymm	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_antisymm	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_antisymm	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_csSup	R	実数の完備性と数列の極限: 上に有界な実数の集合の上限の存在と性質（`set_and_algebra_notation`）
+le_div_iff₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+le_inv_comm₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+le_max_left	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_max_right	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_min	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_mul_of_one_le_left	Z	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+le_of_eq	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_le_of_eq	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_lt	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_lt	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_lt	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_max_le_left	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_max_le_right	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_mul_le_mul_right	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_not_gt	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_not_gt	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_of_tendsto'	R	実数の完備性と数列の極限: 極限が不等式を保つことと、はさみうち（`set_and_algebra_notation`）
+le_of_tendsto_of_tendsto	R	実数の完備性と数列の極限: 極限が不等式を保つことと、はさみうち（`set_and_algebra_notation`）
+le_or_gt	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_or_gt	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_refl	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_refl	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_refl	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_rfl	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_rfl	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_rfl	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_total	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_total	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_total	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_trans	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_trans	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+le_trans	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_asymm	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_div_iff₀	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+lt_iff_le_and_ne	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_irrefl	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_irrefl	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_irrefl	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_min	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_le_of_lt	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_le_of_lt	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_le_of_ne	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_le_of_ne	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_le_of_ne'	-	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+lt_of_le_of_ne'	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+lt_of_lt_of_le	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_lt_of_le	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_not_ge	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_of_not_ge	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_one_div	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+lt_or_eq_of_le	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_or_gt_of_ne	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_or_gt_of_ne	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_self_iff_false._simp_1	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+lt_trans	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_trans	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_trans	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_trichotomy	-	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_trichotomy	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+lt_trichotomy	Z	集合・写像・自然数・整数: 自然数・整数の大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+map_add	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_add	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_mul	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_mul	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_neg	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_neg	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_one	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_one	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_sub	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_sub	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_sum	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_sum	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_sum	mC,mK,s(mC+mK)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_sum	mK,mR,s(mK+mR)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_zero	C,K,s(C+K)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+map_zero	K,R,s(K+R)	型の変換: 型変数 K の元を、実部と虚部を保って ℝ か ℂ の元と読む
+max_eq_left	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+max_eq_right	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+max_le	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+max_sub_min_eq_abs'	R	実数の公理: 絶対値の定義（非負ならその数、負なら符号を変えた数）の場合分け
+min_eq_left	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+min_eq_right	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+min_le_left	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+min_le_max	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+min_le_right	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+monotone_nat_of_le_succ	R	実数の完備性と数列の極限: 上に有界な単調な列は上限に収束すること（`set_and_algebra_notation`）
+mul_add	-	集合・写像・自然数・整数: 自然数・整数の分配法則
+mul_add	R	実数の公理: 分配法則
+mul_add	Z	集合・写像・自然数・整数: 自然数・整数の分配法則
+mul_assoc	-	集合・写像・自然数・整数: 自然数・整数の足し算と掛け算の結合法則
+mul_assoc	R	実数の公理: 足し算と掛け算の結合法則
+mul_comm	-	集合・写像・自然数・整数: 自然数・整数の掛け算の交換法則と結合法則
+mul_comm	R	実数の公理: 掛け算の交換法則と結合法則
+mul_comm	Z	集合・写像・自然数・整数: 自然数・整数の掛け算の交換法則と結合法則
+mul_div_assoc	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_div_assoc'	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_div_cancel_left₀	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_div_cancel_right₀	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_div_mul_left	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_div_mul_right	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_inv_cancel₀	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_le_mul	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_le_mul_of_nonneg_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_le_mul_of_nonneg_left	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+mul_le_mul_of_nonneg_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_le_mul_of_nonneg_right	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+mul_le_mul_of_nonpos_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_left_cancel₀	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_left_comm	R	実数の公理: 掛け算の交換法則と結合法則
+mul_lt_mul	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_lt_mul_of_neg_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_lt_mul_of_pos_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_lt_mul_of_pos_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_mul_mul_comm	R	実数の公理: 掛け算の交換法則と結合法則
+mul_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の割り切れるときの割り算と約分、0 でない数の積が 0 でないこと
+mul_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_nonneg	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+mul_nonneg_of_nonpos_of_nonpos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_nonneg_of_nonpos_of_nonpos	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+mul_nonpos_of_nonneg_of_nonpos	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+mul_nonpos_of_nonpos_of_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_nonpos_of_nonpos_of_nonneg	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+mul_one	-	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+mul_one	R	実数の公理: 0 を足すこと・1 を掛けることは数を変えない
+mul_one	Z	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+mul_one_div_cancel	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_pos_iff_of_pos_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_pos_of_neg_of_neg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+mul_pow	-	集合・写像・自然数・整数: 自然数・整数の自然数乗の定義と、指数についての帰納法・交換法則・分配法則
+mul_right_cancel₀	Z	集合・写像・自然数・整数: 自然数・整数の割り切れるときの割り算と約分、0 でない数の積が 0 でないこと
+mul_right_comm	R	実数の公理: 掛け算の交換法則と結合法則
+mul_self_eq_zero	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+mul_self_nonneg	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+mul_self_pos	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+mul_sub	R	実数の公理: 分配法則
+ne_of_gt	-	集合・写像・自然数・整数: 0 でない自然数は 1 を足した形に書け、0 は最小であること
+ne_of_gt	R	実数の公理: 大小の反射律・反対称律・推移律と、どの二つの数も比べられること
+ne_of_gt	Z	集合・写像・自然数・整数: 0 でない自然数は 1 を足した形に書け、0 は最小であること
+ne_of_lt	-	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+ne_of_lt	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_add_cancel	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+neg_add_cancel	Z	集合・写像・自然数・整数: 自然数・整数の0 と、足して 0 になる数の定義による計算
+neg_add_cancel_left	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+neg_div	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+neg_eq_of_add_eq_zero_right	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+neg_eq_zero	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+neg_eq_zero	Z	集合・写像・自然数・整数: 自然数・整数の足して 0 になる数の一意性による符号の計算
+neg_eq_zero._simp_1	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+neg_le_neg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_le_sub_iff_le_add._simp_1	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_lt_neg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_neg_of_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_neg_of_pos	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+neg_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_nonpos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_one_mul	C	定義の展開: 符号を変えた数は、−1 を掛けた数である（`multiply_by_minus_one`）
+neg_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+neg_pow	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+neg_sq	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+neg_sub	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+noConfusion_of_Nat	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+norm_nonneg	C	定義の展開: 絶対値とノルムは平方根なので、非負である
+norm_nonneg	K	定義の展開: 絶対値とノルムは平方根なので、非負である
+norm_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+norm_nonneg	mC	定義の展開: 絶対値とノルムは平方根なので、非負である
+norm_nonneg	mK	定義の展開: 絶対値とノルムは平方根なので、非負である
+norm_nonneg	s(vK)	定義の展開: 絶対値とノルムは平方根なので、非負である
+not_congr	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_exists	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_false_eq_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_le	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_le	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_le	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_le._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_le._simp_1	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_lt	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_lt_of_ge	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_lt_of_gt	Z	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_lt_zero._simp_1	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_ne_iff	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_ne_iff	R	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_not_intro	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_or._simp_2	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+not_true_eq_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+odd_two_mul_add_one	-	集合・写像・自然数・整数: 偶数・奇数と、割り切れることの定義
+of_decide_eq_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+of_eq_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+one_add_div	R	実数の公理: 分配法則
+one_add_one_eq_two	R	実数の公理: 0 と 1 は異なり、1 を足し合わせた数は 0 でない
+one_div	C	定義の展開: 割り算は、逆数との積である
+one_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+one_div_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+one_div_le_one_div_of_le	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+one_div_mul_cancel	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+one_div_mul_eq_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+one_div_mul_one_div	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+one_half_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+one_le_pow₀	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+one_le_two	-	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+one_mul	-	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+one_mul	R	実数の公理: 0 を足すこと・1 を掛けることは数を変えない
+one_mul	Z	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+one_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+one_ne_zero	R	実数の公理: 0 と 1 は異なり、1 を足し合わせた数は 0 でない
+one_ne_zero._simp_1	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+one_ne_zero._simp_1	R	実数の公理: 0 と 1 は異なり、1 を足し合わせた数は 0 でない
+one_ne_zero._simp_1	Z	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+or_false	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+or_iff_right	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+or_self	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+or_true	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+pow_add	R	実数の公理: 自然数乗の定義と、指数についての帰納法・交換法則・分配法則
+pow_eq_zero_iff	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+pow_mul	R	実数の公理: 自然数乗の定義と、指数についての帰納法・交換法則・分配法則
+pow_ne_zero	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+pow_nonneg	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+pow_one	-	集合・写像・自然数・整数: 自然数乗の定義と、2 倍は二つの和であること
+pow_one	R	実数の公理: 自然数乗の定義と、2 倍は二つの和であること
+pow_pos	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+pow_pos	Z	集合・写像・自然数・整数: 自然数・整数の非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+pow_succ	-	集合・写像・自然数・整数: 自然数乗の定義と、2 倍は二つの和であること
+pow_succ	C	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_succ	K	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_succ	R	実数の公理: 自然数乗の定義と、2 倍は二つの和であること
+pow_succ	Z	集合・写像・自然数・整数: 自然数乗の定義と、2 倍は二つの和であること
+pow_succ	mC	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_succ	mK	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_succ	mR	実数の公理: 自然数乗の定義と、2 倍は二つの和であること
+pow_succ'	R	実数の公理: 自然数乗の定義と、2 倍は二つの和であること
+pow_two	mC	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_zero	-	集合・写像・自然数・整数: 自然数乗の定義と、2 倍は二つの和であること
+pow_zero	C	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_zero	K	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_zero	R	実数の公理: 自然数乗の定義と、2 倍は二つの和であること
+pow_zero	Z	集合・写像・自然数・整数: 自然数乗の定義と、2 倍は二つの和であること
+pow_zero	mC	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_zero	mK	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+pow_zero	mR	実数の公理: 自然数乗の定義と、2 倍は二つの和であること
+secondCountableTopologyEither_of_right	R	定義の展開: 実数の近さを差の絶対値で測ることと、四則がその近さについて連続であることの登録（`remark_real_analysis_escape_point`）
+smul_eq_mul	C	定義の展開: 複素数による複素数のスカラー倍は、複素数の積である
+smul_eq_mul	K	定義の展開: 複素数による複素数のスカラー倍は、複素数の積である
+smul_eq_mul	R	定義の展開: 実数による実数のスカラー倍は、実数の積である
+sq	mC	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
+sq_eq_zero_iff	R	実数の公理: 0 でない数の逆数を掛けることによる、割り算と約分の計算
+sq_nonneg	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+sq_pos_of_ne_zero	R	実数の公理: 非負の数の積は非負、正の数の積は正である（自然数乗は指数についての帰納法）
+squeeze_zero	-	実数の完備性と数列の極限: 極限が不等式を保つことと、はさみうち（`set_and_algebra_notation`）
+sub_add_cancel	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_add_sub_cancel	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_div	R	実数の公理: 分配法則
+sub_eq_add_neg	C	定義の展開: 差は、符号を変えたものとの和である
+sub_eq_add_neg	K	定義の展開: 差は、符号を変えたものとの和である
+sub_eq_add_neg	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_eq_add_neg	vC	定義の展開: 差は、符号を変えたものとの和である
+sub_eq_iff_eq_add	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_eq_zero	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_eq_zero_of_eq	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_eq_zero_of_eq	Z	集合・写像・自然数・整数: 自然数・整数の引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_le_iff_le_add'	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+sub_le_sub_left	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+sub_le_sub_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+sub_lt_sub_right	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+sub_mul	R	実数の公理: 分配法則
+sub_ne_zero	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_ne_zero_of_ne	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_neg_eq_add	R	実数の公理: 足して 0 になる数の一意性による符号の計算
+sub_nonneg	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+sub_pos	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+sub_self	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+sub_self	Z	集合・写像・自然数・整数: 自然数・整数の0 と、足して 0 になる数の定義による計算
+sub_sub_cancel	Z	集合・写像・自然数・整数: 自然数・整数の引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_sub_cancel_left	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_sub_self	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_sub_sub_cancel_right	R	実数の公理: 引き算は足して 0 になる数を足すことであり、等式の両辺に同じ数を足し引きする
+sub_zero	Z	集合・写像・自然数・整数: 自然数・整数の0 と、足して 0 になる数の定義による計算
+summable_of_sum_range_le	-	実数の完備性と数列の極限: 級数の和は部分和の極限で、非負の項の級数は部分和が上に有界なら収束すること（`set_and_algebra_notation`）
+tendsto_atTop_ciSup	R	実数の完備性と数列の極限: 上に有界な単調な列は上限に収束すること（`set_and_algebra_notation`）
+tendsto_const_div_atTop_nhds_zero_nat	R	実数の完備性と数列の極限: 定数を n で割った列が 0 に収束すること（アルキメデスの原理。`set_and_algebra_notation`）
+tendsto_const_nhds	R	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+tendsto_finsetSum	R	実数の完備性と数列の極限: 収束する列の和・差・積・定数倍の極限（`set_and_algebra_notation`）
+tendsto_iff_dist_tendsto_zero	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+tendsto_iff_norm_sub_tendsto_zero	C	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+tendsto_iff_norm_sub_tendsto_zero	K	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+tendsto_iff_norm_sub_tendsto_zero	R	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+tendsto_iff_norm_sub_tendsto_zero	mC	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+tendsto_iff_norm_sub_tendsto_zero	mK	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+tendsto_iff_norm_sub_tendsto_zero	mR	定義の展開: 実数の近さは差の絶対値で測り、収束・コーシー列・連続は ε と N（δ）で述べる
+tendsto_nhds_limUnder	R	実数の完備性と数列の極限: 極限の一意性と、収束列がコーシー列であること（`set_and_algebra_notation`）
+tendsto_nhds_limUnder	mC	定義の展開: 収束は、差の絶対値やノルムが 0 に収束することである
+tendsto_nhds_unique	R	実数の完備性と数列の極限: 極限の一意性と、収束列がコーシー列であること（`set_and_algebra_notation`）
+tendsto_of_tendsto_of_tendsto_of_le_of_le'	R	実数の完備性と数列の極限: 極限が不等式を保つことと、はさみうち（`set_and_algebra_notation`）
+tendsto_pi_nhds	-	実数の完備性と数列の極限: 「十分大きい n で成り立つ」「十分近い点で成り立つ」という極限の定義の言い換え（`set_and_algebra_notation`）
+trivial	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+true_and	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+true_iff	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+true_implies	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+true_or	-	論理: 等号・「かつ」「または」「ならば」・量化・場合分けの規則だけで、数の計算を含まない
+tsub_le_iff_right._simp_1	R	実数の公理: 不等式の両辺に同じ数を足すことと、正の数・負の数・逆数を掛けること（順序体の公理）
+two_mul	-	集合・写像・自然数・整数: 自然数乗の定義と、2 倍は二つの和であること
+two_mul	Z	集合・写像・自然数・整数: 自然数乗の定義と、2 倍は二つの和であること
+two_ne_zero	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+zero_add	-	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+zero_add	R	実数の公理: 0 を足すこと・1 を掛けることは数を変えない
+zero_add	Z	集合・写像・自然数・整数: 自然数・整数の0 を足すこと・1 を掛けることは数を変えない
+zero_div	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+zero_le	-	集合・写像・自然数・整数: 自然数・整数の大小と、0 や 1 との比較
+zero_le_one	Z	集合・写像・自然数・整数: 自然数・整数の不等式の両辺に同じ数を足すことと、正の数・負の数を掛けること
+zero_ne_one	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+zero_ne_one	R	実数の公理: 0 と 1 は異なり、1 を足し合わせた数は 0 でない
+zero_ne_one	Z	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+zero_ne_one._simp_1	-	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+zero_ne_one._simp_1	Z	集合・写像・自然数・整数: 自然数・整数の0 と 1 は異なり、1 を足し合わせた数は 0 でない
+zero_pow	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+zero_sub	R	実数の公理: 0 と、足して 0 になる数の定義による計算
+zero_sub	Z	集合・写像・自然数・整数: 自然数・整数の0 と、足して 0 になる数の定義による計算
+zpow_zero	C	定義の展開: 自然数乗は、0 乗が 1 で、指数を 1 増やすごとに一つ掛ける
